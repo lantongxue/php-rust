@@ -492,32 +492,11 @@ pub type func_status = ::core::ffi::c_uint;
 pub const FAIL: func_status = 1;
 pub const PASS: func_status = 0;
 pub type enum_func_status = func_status;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_string {
-    pub s: *mut ::core::ffi::c_char,
-    pub l: size_t,
-}
+pub type st_mysqlnd_string = php_zend_layout::StMysqlndString;
 pub type MYSQLND_STRING = st_mysqlnd_string;
 pub type MYSQLND_STATS = st_mysqlnd_stats;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_stats {
-    pub count: size_t,
-    pub values: [uint64_t; 0],
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_plugin_header {
-    pub plugin_api_version: ::core::ffi::c_uint,
-    pub plugin_name: *const ::core::ffi::c_char,
-    pub plugin_version: zend_ulong,
-    pub plugin_string_version: *const ::core::ffi::c_char,
-    pub plugin_license: *const ::core::ffi::c_char,
-    pub plugin_author: *const ::core::ffi::c_char,
-    pub plugin_stats: C2RustUnnamed_16,
-    pub m: C2RustUnnamed_15,
-}
+pub type st_mysqlnd_stats = php_zend_layout::StMysqlndStats;
+pub type st_mysqlnd_plugin_header = php_zend_layout::StMysqlndPluginHeader<C2RustUnnamed_16, C2RustUnnamed_15>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_15 {

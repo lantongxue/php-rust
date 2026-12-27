@@ -299,20 +299,10 @@ pub type zend_object_clone_obj_t =
     Option<unsafe extern "C" fn(*mut zend_object) -> *mut zend_object>;
 pub type zend_object_dtor_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
 pub type zend_object_free_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_string {
-    pub s: *mut ::core::ffi::c_char,
-    pub l: size_t,
-}
+pub type st_mysqlnd_string = php_zend_layout::StMysqlndString;
 pub type MYSQLND_STRING = st_mysqlnd_string;
 pub type MYSQLND_STATS = st_mysqlnd_stats;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_stats {
-    pub count: size_t,
-    pub values: [uint64_t; 0],
-}
+pub type st_mysqlnd_stats = php_zend_layout::StMysqlndStats;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const IS_TYPE_REFCOUNTED: ::core::ffi::c_int =

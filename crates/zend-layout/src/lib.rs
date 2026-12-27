@@ -3467,6 +3467,12 @@ const _: () = {
 #[cfg(test)]
 mod xdebug_layout_tests {
     #[test]
+    fn mysqlnd_layout_sizes() {
+        assert_eq!(core::mem::size_of::<super::StMysqlndString>(), 16);
+        assert_eq!(core::mem::size_of::<super::StMysqlndConstString>(), 16);
+        assert_eq!(core::mem::size_of::<super::StMysqlndCmdBuffer>(), 16);
+    }
+    #[test]
     fn xdebug_layout_sizes() {
         assert_eq!(core::mem::size_of::<super::XdebugBaseGlobals<u8, u8, u8>>(), 216);
         assert_eq!(core::mem::size_of::<super::XdebugCon<u8, u8, u8, u8, u8, u8>>(), 208);
@@ -3487,5 +3493,1008 @@ impl<Un, Str, Zv, Hash, ExecuteData, OpArray, Llist, VarName> FunctionStackEntry
     pub fn set_level(&mut self, val: core::ffi::c_ushort) {
         let cur = u16::from_le_bytes(self.user_defined_level);
         self.user_defined_level = ((cur & 1u16) | ((val as u16 & 0x7fff) << 1)).to_le_bytes();
+    }
+}
+/// st_mysqlnd_stats (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndStats {
+    pub count: usize,
+    pub values: [u64; 0],
+}
+impl Copy for StMysqlndStats {}
+impl Clone for StMysqlndStats {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_string (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndString {
+    pub s: *mut core::ffi::c_char,
+    pub l: usize,
+}
+impl Copy for StMysqlndString {}
+impl Clone for StMysqlndString {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_plugin_header (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndPluginHeader<Un1, Un2> {
+    pub plugin_api_version: core::ffi::c_uint,
+    pub plugin_name: *const core::ffi::c_char,
+    pub plugin_version: u64,
+    pub plugin_string_version: *const core::ffi::c_char,
+    pub plugin_license: *const core::ffi::c_char,
+    pub plugin_author: *const core::ffi::c_char,
+    pub plugin_stats: Un1,
+    pub m: Un2,
+}
+impl<Un1: Copy, Un2: Copy> Copy for StMysqlndPluginHeader<Un1, Un2> {}
+impl<Un1: Copy, Un2: Copy> Clone for StMysqlndPluginHeader<Un1, Un2> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_read_buffer (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndReadBuffer {
+    pub data: *mut u8,
+    pub offset: usize,
+    pub size: usize,
+    pub len: usize,
+    pub is_empty: Option<unsafe extern "C" fn(*const Self) -> bool>,
+    pub read:
+        Option<unsafe extern "C" fn(*mut Self, usize, *mut u8) -> ()>,
+    pub bytes_left: Option<unsafe extern "C" fn(*const Self) -> usize>,
+    pub free_buffer: Option<unsafe extern "C" fn(*mut *mut Self) -> ()>,
+}
+impl Copy for StMysqlndReadBuffer {}
+impl Clone for StMysqlndReadBuffer {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_memory_pool (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndMemoryPool<ZendArena, MysqlndMemoryPool> {
+    pub arena: *mut ZendArena,
+    pub checkpoint: *mut core::ffi::c_void,
+    pub get_chunk:
+        Option<unsafe extern "C" fn(*mut MysqlndMemoryPool, usize) -> *mut core::ffi::c_void>,
+}
+impl<ZendArena, MysqlndMemoryPool> Copy for StMysqlndMemoryPool<ZendArena, MysqlndMemoryPool> {}
+impl<ZendArena, MysqlndMemoryPool> Clone for StMysqlndMemoryPool<ZendArena, MysqlndMemoryPool> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_charset (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndCharset {
+    pub nr: core::ffi::c_uint,
+    pub name: *const core::ffi::c_char,
+    pub collation: *const core::ffi::c_char,
+    pub char_minlen: core::ffi::c_uint,
+    pub char_maxlen: core::ffi::c_uint,
+    pub comment: *const core::ffi::c_char,
+    pub mb_charlen: core::ffi::c_short,
+    pub mb_valid: core::ffi::c_short,
+    pub lowest_mb_byte: core::ffi::c_uint,
+}
+impl Copy for StMysqlndCharset {}
+impl Clone for StMysqlndCharset {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_connection (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndConnection<MysqlndConnData, StMysqlndConnMethods> {
+    pub data: *mut MysqlndConnData,
+    pub persistent: bool,
+    pub m: *mut StMysqlndConnMethods,
+}
+impl<MysqlndConnData, StMysqlndConnMethods> Copy for StMysqlndConnection<MysqlndConnData, StMysqlndConnMethods> {}
+impl<MysqlndConnData, StMysqlndConnMethods> Clone for StMysqlndConnection<MysqlndConnData, StMysqlndConnMethods> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_conn_methods (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndConnMethods<FuncMysqlndDataConnect, FuncMysqlndConnCloneObject, FuncMysqlndConnDtor, FuncMysqlndConnClose> {
+    pub connect: FuncMysqlndDataConnect,
+    pub clone_object: FuncMysqlndConnCloneObject,
+    pub dtor: FuncMysqlndConnDtor,
+    pub close: FuncMysqlndConnClose,
+}
+impl<FuncMysqlndDataConnect: Copy, FuncMysqlndConnCloneObject: Copy, FuncMysqlndConnDtor: Copy, FuncMysqlndConnClose: Copy> Copy for StMysqlndConnMethods<FuncMysqlndDataConnect, FuncMysqlndConnCloneObject, FuncMysqlndConnDtor, FuncMysqlndConnClose> {}
+impl<FuncMysqlndDataConnect: Copy, FuncMysqlndConnCloneObject: Copy, FuncMysqlndConnDtor: Copy, FuncMysqlndConnClose: Copy> Clone for StMysqlndConnMethods<FuncMysqlndDataConnect, FuncMysqlndConnCloneObject, FuncMysqlndConnDtor, FuncMysqlndConnClose> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_const_string (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndConstString {
+    pub s: *const core::ffi::c_char,
+    pub l: usize,
+}
+impl Copy for StMysqlndConstString {}
+impl Clone for StMysqlndConstString {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_connection_data (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndConnectionData<Zv, MysqlndPfc, MysqlndVio, MysqlndProtocolPayloadDecoderFactory, MysqlndString, MysqlndCharset, MysqlndInfile, MysqlndUpsertStatus, MysqlndErrorInfo, MysqlndConnectionState, EnumMysqlndQueryType, MysqlndRes, MysqlndSessionOptions, MysqlndStats, StMysqlndCommandMethods, StMysqlndConnDataMethods, FuncMysqlndObjectFactoryGetConnection, FuncMysqlndObjectFactoryCloneConnectionObject, FuncMysqlndObjectFactoryGetPreparedStatement, FuncMysqlndObjectFactoryGetPfc, FuncMysqlndObjectFactoryGetVio, FuncMysqlndObjectFactoryGetProtocolPayloadDecoderFactory> {
+    pub protocol_frame_codec: *mut MysqlndPfc,
+    pub vio: *mut MysqlndVio,
+    pub payload_decoder_factory: *mut MysqlndProtocolPayloadDecoderFactory,
+    pub scheme: MysqlndString,
+    pub thread_id: u64,
+    pub server_version: *mut core::ffi::c_char,
+    pub host_info: *mut core::ffi::c_char,
+    pub authentication_plugin_data: MysqlndString,
+    pub charset: *const MysqlndCharset,
+    pub greet_charset: *const MysqlndCharset,
+    pub infile: MysqlndInfile,
+    pub protocol_version: core::ffi::c_uint,
+    pub port: core::ffi::c_uint,
+    pub server_capabilities: u64,
+    pub upsert_status: *mut MysqlndUpsertStatus,
+    pub upsert_status_impl: MysqlndUpsertStatus,
+    pub last_message: MysqlndString,
+    pub error_info: *mut MysqlndErrorInfo,
+    pub error_info_impl: MysqlndErrorInfo,
+    pub state: MysqlndConnectionState,
+    pub last_query_type: EnumMysqlndQueryType,
+    pub current_result: *mut MysqlndRes,
+    pub refcount: core::ffi::c_uint,
+    pub field_count: core::ffi::c_uint,
+    pub options: *mut MysqlndSessionOptions,
+    pub options_impl: MysqlndSessionOptions,
+    pub stats: *mut MysqlndStats,
+    pub client_api_capabilities: usize,
+    pub async_read_cb: Zv,
+    pub async_err_cb: Zv,
+    pub in_async_read_cb: bool,
+    pub in_async_err_cb: bool,
+    pub object_factory: StMysqlndObjectFactoryMethods<FuncMysqlndObjectFactoryGetConnection, FuncMysqlndObjectFactoryCloneConnectionObject, FuncMysqlndObjectFactoryGetPreparedStatement, FuncMysqlndObjectFactoryGetPfc, FuncMysqlndObjectFactoryGetVio, FuncMysqlndObjectFactoryGetProtocolPayloadDecoderFactory>,
+    pub command: *mut StMysqlndCommandMethods,
+    pub m: *mut StMysqlndConnDataMethods,
+    pub persistent: bool,
+}
+impl<Zv: Copy, MysqlndPfc, MysqlndVio, MysqlndProtocolPayloadDecoderFactory, MysqlndString: Copy, MysqlndCharset, MysqlndInfile: Copy, MysqlndUpsertStatus: Copy, MysqlndErrorInfo: Copy, MysqlndConnectionState: Copy, EnumMysqlndQueryType: Copy, MysqlndRes, MysqlndSessionOptions: Copy, MysqlndStats, StMysqlndCommandMethods, StMysqlndConnDataMethods, FuncMysqlndObjectFactoryGetConnection: Copy, FuncMysqlndObjectFactoryCloneConnectionObject: Copy, FuncMysqlndObjectFactoryGetPreparedStatement: Copy, FuncMysqlndObjectFactoryGetPfc: Copy, FuncMysqlndObjectFactoryGetVio: Copy, FuncMysqlndObjectFactoryGetProtocolPayloadDecoderFactory: Copy> Copy for StMysqlndConnectionData<Zv, MysqlndPfc, MysqlndVio, MysqlndProtocolPayloadDecoderFactory, MysqlndString, MysqlndCharset, MysqlndInfile, MysqlndUpsertStatus, MysqlndErrorInfo, MysqlndConnectionState, EnumMysqlndQueryType, MysqlndRes, MysqlndSessionOptions, MysqlndStats, StMysqlndCommandMethods, StMysqlndConnDataMethods, FuncMysqlndObjectFactoryGetConnection, FuncMysqlndObjectFactoryCloneConnectionObject, FuncMysqlndObjectFactoryGetPreparedStatement, FuncMysqlndObjectFactoryGetPfc, FuncMysqlndObjectFactoryGetVio, FuncMysqlndObjectFactoryGetProtocolPayloadDecoderFactory> {}
+impl<Zv: Copy, MysqlndPfc, MysqlndVio, MysqlndProtocolPayloadDecoderFactory, MysqlndString: Copy, MysqlndCharset, MysqlndInfile: Copy, MysqlndUpsertStatus: Copy, MysqlndErrorInfo: Copy, MysqlndConnectionState: Copy, EnumMysqlndQueryType: Copy, MysqlndRes, MysqlndSessionOptions: Copy, MysqlndStats, StMysqlndCommandMethods, StMysqlndConnDataMethods, FuncMysqlndObjectFactoryGetConnection: Copy, FuncMysqlndObjectFactoryCloneConnectionObject: Copy, FuncMysqlndObjectFactoryGetPreparedStatement: Copy, FuncMysqlndObjectFactoryGetPfc: Copy, FuncMysqlndObjectFactoryGetVio: Copy, FuncMysqlndObjectFactoryGetProtocolPayloadDecoderFactory: Copy> Clone for StMysqlndConnectionData<Zv, MysqlndPfc, MysqlndVio, MysqlndProtocolPayloadDecoderFactory, MysqlndString, MysqlndCharset, MysqlndInfile, MysqlndUpsertStatus, MysqlndErrorInfo, MysqlndConnectionState, EnumMysqlndQueryType, MysqlndRes, MysqlndSessionOptions, MysqlndStats, StMysqlndCommandMethods, StMysqlndConnDataMethods, FuncMysqlndObjectFactoryGetConnection, FuncMysqlndObjectFactoryCloneConnectionObject, FuncMysqlndObjectFactoryGetPreparedStatement, FuncMysqlndObjectFactoryGetPfc, FuncMysqlndObjectFactoryGetVio, FuncMysqlndObjectFactoryGetProtocolPayloadDecoderFactory> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_conn_data_methods (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndConnDataMethods<FuncMysqlndConnDataConnect, FuncMysqlndConnDataEscapeString, FuncMysqlndConnDataSetCharset, FuncMysqlndConnDataQuery, FuncMysqlndConnDataSendQuery, FuncMysqlndConnDataReapQuery, FuncMysqlndConnDataUseResult, FuncMysqlndConnDataStoreResult, FuncMysqlndConnDataNextResult, FuncMysqlndConnDataMoreResults, FuncMysqlndConnDataStmtInit, FuncMysqlndConnDataRefreshServer, FuncMysqlndConnDataPing, FuncMysqlndConnDataKillConnection, FuncMysqlndConnDataSelectDb, FuncMysqlndConnDataServerDumpDebugInformation, FuncMysqlndConnDataChangeUser, FuncMysqlndConnDataGetErrorNo, FuncMysqlndConnDataGetErrorStr, FuncMysqlndConnDataGetSqlstate, FuncMysqlndConnDataGetThreadId, FuncMysqlndConnDataGetStatistics, FuncMysqlndConnDataGetServerVersion, FuncMysqlndConnDataGetServerInformation, FuncMysqlndConnDataGetServerStatistics, FuncMysqlndConnDataGetHostInformation, FuncMysqlndConnDataGetProtocolInformation, FuncMysqlndConnDataGetLastMessage, FuncMysqlndConnDataCharsetName, FuncMysqlndConnDataListMethod, FuncMysqlndConnDataGetLastInsertId, FuncMysqlndConnDataGetAffectedRows, FuncMysqlndConnDataGetWarningCount, FuncMysqlndConnDataGetFieldCount, FuncMysqlndConnDataGetServerStatus, FuncMysqlndConnDataSetServerOption, FuncMysqlndConnDataSetClientOption, FuncMysqlndConnDataFreeContents, FuncMysqlndConnDataFreeOptions, FuncMysqlndConnDataDtor, FuncMysqlndConnDataQueryReadResultSetHeader, FuncMysqlndConnDataGetReference, FuncMysqlndConnDataFreeReference, FuncMysqlndConnDataRestartPsession, FuncMysqlndConnDataEndPsession, FuncMysqlndConnDataSendClose, FuncMysqlndConnDataSslSet, FuncMysqlndConnDataResultInit, FuncMysqlndConnDataSetAutocommit, FuncMysqlndConnDataTxCommit, FuncMysqlndConnDataTxRollback, FuncMysqlndConnDataTxBegin, FuncMysqlndConnDataTxCommitOrRollback, FuncMysqlndConnDataTxCorOptionsToString, FuncMysqlndConnDataTxSavepoint, FuncMysqlndConnDataTxSavepointRelease, FuncMysqlndConnDataExecuteInitCommands, FuncMysqlndConnDataGetUpdatedConnectFlags, FuncMysqlndConnDataConnectHandshake, FuncMysqlndConnDataFetchAuthPluginByName, FuncMysqlndConnDataSetClientOption2d, FuncMysqlndConnDataNegotiateClientApiCapabilities, FuncMysqlndConnDataGetClientApiCapabilities, FuncMysqlndConnDataGetScheme> {
+    pub connect: FuncMysqlndConnDataConnect,
+    pub escape_string: FuncMysqlndConnDataEscapeString,
+    pub set_charset: FuncMysqlndConnDataSetCharset,
+    pub query: FuncMysqlndConnDataQuery,
+    pub send_query: FuncMysqlndConnDataSendQuery,
+    pub reap_query: FuncMysqlndConnDataReapQuery,
+    pub use_result: FuncMysqlndConnDataUseResult,
+    pub store_result: FuncMysqlndConnDataStoreResult,
+    pub next_result: FuncMysqlndConnDataNextResult,
+    pub more_results: FuncMysqlndConnDataMoreResults,
+    pub stmt_init: FuncMysqlndConnDataStmtInit,
+    pub refresh_server: FuncMysqlndConnDataRefreshServer,
+    pub ping: FuncMysqlndConnDataPing,
+    pub kill_connection: FuncMysqlndConnDataKillConnection,
+    pub select_db: FuncMysqlndConnDataSelectDb,
+    pub server_dump_debug_information: FuncMysqlndConnDataServerDumpDebugInformation,
+    pub change_user: FuncMysqlndConnDataChangeUser,
+    pub get_error_no: FuncMysqlndConnDataGetErrorNo,
+    pub get_error_str: FuncMysqlndConnDataGetErrorStr,
+    pub get_sqlstate: FuncMysqlndConnDataGetSqlstate,
+    pub get_thread_id: FuncMysqlndConnDataGetThreadId,
+    pub get_statistics: FuncMysqlndConnDataGetStatistics,
+    pub get_server_version: FuncMysqlndConnDataGetServerVersion,
+    pub get_server_information: FuncMysqlndConnDataGetServerInformation,
+    pub get_server_statistics: FuncMysqlndConnDataGetServerStatistics,
+    pub get_host_information: FuncMysqlndConnDataGetHostInformation,
+    pub get_protocol_information: FuncMysqlndConnDataGetProtocolInformation,
+    pub get_last_message: FuncMysqlndConnDataGetLastMessage,
+    pub charset_name: FuncMysqlndConnDataCharsetName,
+    pub list_method: FuncMysqlndConnDataListMethod,
+    pub get_last_insert_id: FuncMysqlndConnDataGetLastInsertId,
+    pub get_affected_rows: FuncMysqlndConnDataGetAffectedRows,
+    pub get_warning_count: FuncMysqlndConnDataGetWarningCount,
+    pub get_field_count: FuncMysqlndConnDataGetFieldCount,
+    pub get_server_status: FuncMysqlndConnDataGetServerStatus,
+    pub set_server_option: FuncMysqlndConnDataSetServerOption,
+    pub set_client_option: FuncMysqlndConnDataSetClientOption,
+    pub free_contents: FuncMysqlndConnDataFreeContents,
+    pub free_options: FuncMysqlndConnDataFreeOptions,
+    pub dtor: FuncMysqlndConnDataDtor,
+    pub query_read_result_set_header: FuncMysqlndConnDataQueryReadResultSetHeader,
+    pub get_reference: FuncMysqlndConnDataGetReference,
+    pub free_reference: FuncMysqlndConnDataFreeReference,
+    pub restart_psession: FuncMysqlndConnDataRestartPsession,
+    pub end_psession: FuncMysqlndConnDataEndPsession,
+    pub send_close: FuncMysqlndConnDataSendClose,
+    pub ssl_set: FuncMysqlndConnDataSslSet,
+    pub result_init: FuncMysqlndConnDataResultInit,
+    pub set_autocommit: FuncMysqlndConnDataSetAutocommit,
+    pub tx_commit: FuncMysqlndConnDataTxCommit,
+    pub tx_rollback: FuncMysqlndConnDataTxRollback,
+    pub tx_begin: FuncMysqlndConnDataTxBegin,
+    pub tx_commit_or_rollback: FuncMysqlndConnDataTxCommitOrRollback,
+    pub tx_cor_options_to_string: FuncMysqlndConnDataTxCorOptionsToString,
+    pub tx_savepoint: FuncMysqlndConnDataTxSavepoint,
+    pub tx_savepoint_release: FuncMysqlndConnDataTxSavepointRelease,
+    pub execute_init_commands: FuncMysqlndConnDataExecuteInitCommands,
+    pub get_updated_connect_flags: FuncMysqlndConnDataGetUpdatedConnectFlags,
+    pub connect_handshake: FuncMysqlndConnDataConnectHandshake,
+    pub fetch_auth_plugin_by_name: FuncMysqlndConnDataFetchAuthPluginByName,
+    pub set_client_option_2d: FuncMysqlndConnDataSetClientOption2d,
+    pub negotiate_client_api_capabilities:
+        FuncMysqlndConnDataNegotiateClientApiCapabilities,
+    pub get_client_api_capabilities: FuncMysqlndConnDataGetClientApiCapabilities,
+    pub get_scheme: FuncMysqlndConnDataGetScheme,
+}
+impl<FuncMysqlndConnDataConnect: Copy, FuncMysqlndConnDataEscapeString: Copy, FuncMysqlndConnDataSetCharset: Copy, FuncMysqlndConnDataQuery: Copy, FuncMysqlndConnDataSendQuery: Copy, FuncMysqlndConnDataReapQuery: Copy, FuncMysqlndConnDataUseResult: Copy, FuncMysqlndConnDataStoreResult: Copy, FuncMysqlndConnDataNextResult: Copy, FuncMysqlndConnDataMoreResults: Copy, FuncMysqlndConnDataStmtInit: Copy, FuncMysqlndConnDataRefreshServer: Copy, FuncMysqlndConnDataPing: Copy, FuncMysqlndConnDataKillConnection: Copy, FuncMysqlndConnDataSelectDb: Copy, FuncMysqlndConnDataServerDumpDebugInformation: Copy, FuncMysqlndConnDataChangeUser: Copy, FuncMysqlndConnDataGetErrorNo: Copy, FuncMysqlndConnDataGetErrorStr: Copy, FuncMysqlndConnDataGetSqlstate: Copy, FuncMysqlndConnDataGetThreadId: Copy, FuncMysqlndConnDataGetStatistics: Copy, FuncMysqlndConnDataGetServerVersion: Copy, FuncMysqlndConnDataGetServerInformation: Copy, FuncMysqlndConnDataGetServerStatistics: Copy, FuncMysqlndConnDataGetHostInformation: Copy, FuncMysqlndConnDataGetProtocolInformation: Copy, FuncMysqlndConnDataGetLastMessage: Copy, FuncMysqlndConnDataCharsetName: Copy, FuncMysqlndConnDataListMethod: Copy, FuncMysqlndConnDataGetLastInsertId: Copy, FuncMysqlndConnDataGetAffectedRows: Copy, FuncMysqlndConnDataGetWarningCount: Copy, FuncMysqlndConnDataGetFieldCount: Copy, FuncMysqlndConnDataGetServerStatus: Copy, FuncMysqlndConnDataSetServerOption: Copy, FuncMysqlndConnDataSetClientOption: Copy, FuncMysqlndConnDataFreeContents: Copy, FuncMysqlndConnDataFreeOptions: Copy, FuncMysqlndConnDataDtor: Copy, FuncMysqlndConnDataQueryReadResultSetHeader: Copy, FuncMysqlndConnDataGetReference: Copy, FuncMysqlndConnDataFreeReference: Copy, FuncMysqlndConnDataRestartPsession: Copy, FuncMysqlndConnDataEndPsession: Copy, FuncMysqlndConnDataSendClose: Copy, FuncMysqlndConnDataSslSet: Copy, FuncMysqlndConnDataResultInit: Copy, FuncMysqlndConnDataSetAutocommit: Copy, FuncMysqlndConnDataTxCommit: Copy, FuncMysqlndConnDataTxRollback: Copy, FuncMysqlndConnDataTxBegin: Copy, FuncMysqlndConnDataTxCommitOrRollback: Copy, FuncMysqlndConnDataTxCorOptionsToString: Copy, FuncMysqlndConnDataTxSavepoint: Copy, FuncMysqlndConnDataTxSavepointRelease: Copy, FuncMysqlndConnDataExecuteInitCommands: Copy, FuncMysqlndConnDataGetUpdatedConnectFlags: Copy, FuncMysqlndConnDataConnectHandshake: Copy, FuncMysqlndConnDataFetchAuthPluginByName: Copy, FuncMysqlndConnDataSetClientOption2d: Copy, FuncMysqlndConnDataNegotiateClientApiCapabilities: Copy, FuncMysqlndConnDataGetClientApiCapabilities: Copy, FuncMysqlndConnDataGetScheme: Copy> Copy for StMysqlndConnDataMethods<FuncMysqlndConnDataConnect, FuncMysqlndConnDataEscapeString, FuncMysqlndConnDataSetCharset, FuncMysqlndConnDataQuery, FuncMysqlndConnDataSendQuery, FuncMysqlndConnDataReapQuery, FuncMysqlndConnDataUseResult, FuncMysqlndConnDataStoreResult, FuncMysqlndConnDataNextResult, FuncMysqlndConnDataMoreResults, FuncMysqlndConnDataStmtInit, FuncMysqlndConnDataRefreshServer, FuncMysqlndConnDataPing, FuncMysqlndConnDataKillConnection, FuncMysqlndConnDataSelectDb, FuncMysqlndConnDataServerDumpDebugInformation, FuncMysqlndConnDataChangeUser, FuncMysqlndConnDataGetErrorNo, FuncMysqlndConnDataGetErrorStr, FuncMysqlndConnDataGetSqlstate, FuncMysqlndConnDataGetThreadId, FuncMysqlndConnDataGetStatistics, FuncMysqlndConnDataGetServerVersion, FuncMysqlndConnDataGetServerInformation, FuncMysqlndConnDataGetServerStatistics, FuncMysqlndConnDataGetHostInformation, FuncMysqlndConnDataGetProtocolInformation, FuncMysqlndConnDataGetLastMessage, FuncMysqlndConnDataCharsetName, FuncMysqlndConnDataListMethod, FuncMysqlndConnDataGetLastInsertId, FuncMysqlndConnDataGetAffectedRows, FuncMysqlndConnDataGetWarningCount, FuncMysqlndConnDataGetFieldCount, FuncMysqlndConnDataGetServerStatus, FuncMysqlndConnDataSetServerOption, FuncMysqlndConnDataSetClientOption, FuncMysqlndConnDataFreeContents, FuncMysqlndConnDataFreeOptions, FuncMysqlndConnDataDtor, FuncMysqlndConnDataQueryReadResultSetHeader, FuncMysqlndConnDataGetReference, FuncMysqlndConnDataFreeReference, FuncMysqlndConnDataRestartPsession, FuncMysqlndConnDataEndPsession, FuncMysqlndConnDataSendClose, FuncMysqlndConnDataSslSet, FuncMysqlndConnDataResultInit, FuncMysqlndConnDataSetAutocommit, FuncMysqlndConnDataTxCommit, FuncMysqlndConnDataTxRollback, FuncMysqlndConnDataTxBegin, FuncMysqlndConnDataTxCommitOrRollback, FuncMysqlndConnDataTxCorOptionsToString, FuncMysqlndConnDataTxSavepoint, FuncMysqlndConnDataTxSavepointRelease, FuncMysqlndConnDataExecuteInitCommands, FuncMysqlndConnDataGetUpdatedConnectFlags, FuncMysqlndConnDataConnectHandshake, FuncMysqlndConnDataFetchAuthPluginByName, FuncMysqlndConnDataSetClientOption2d, FuncMysqlndConnDataNegotiateClientApiCapabilities, FuncMysqlndConnDataGetClientApiCapabilities, FuncMysqlndConnDataGetScheme> {}
+impl<FuncMysqlndConnDataConnect: Copy, FuncMysqlndConnDataEscapeString: Copy, FuncMysqlndConnDataSetCharset: Copy, FuncMysqlndConnDataQuery: Copy, FuncMysqlndConnDataSendQuery: Copy, FuncMysqlndConnDataReapQuery: Copy, FuncMysqlndConnDataUseResult: Copy, FuncMysqlndConnDataStoreResult: Copy, FuncMysqlndConnDataNextResult: Copy, FuncMysqlndConnDataMoreResults: Copy, FuncMysqlndConnDataStmtInit: Copy, FuncMysqlndConnDataRefreshServer: Copy, FuncMysqlndConnDataPing: Copy, FuncMysqlndConnDataKillConnection: Copy, FuncMysqlndConnDataSelectDb: Copy, FuncMysqlndConnDataServerDumpDebugInformation: Copy, FuncMysqlndConnDataChangeUser: Copy, FuncMysqlndConnDataGetErrorNo: Copy, FuncMysqlndConnDataGetErrorStr: Copy, FuncMysqlndConnDataGetSqlstate: Copy, FuncMysqlndConnDataGetThreadId: Copy, FuncMysqlndConnDataGetStatistics: Copy, FuncMysqlndConnDataGetServerVersion: Copy, FuncMysqlndConnDataGetServerInformation: Copy, FuncMysqlndConnDataGetServerStatistics: Copy, FuncMysqlndConnDataGetHostInformation: Copy, FuncMysqlndConnDataGetProtocolInformation: Copy, FuncMysqlndConnDataGetLastMessage: Copy, FuncMysqlndConnDataCharsetName: Copy, FuncMysqlndConnDataListMethod: Copy, FuncMysqlndConnDataGetLastInsertId: Copy, FuncMysqlndConnDataGetAffectedRows: Copy, FuncMysqlndConnDataGetWarningCount: Copy, FuncMysqlndConnDataGetFieldCount: Copy, FuncMysqlndConnDataGetServerStatus: Copy, FuncMysqlndConnDataSetServerOption: Copy, FuncMysqlndConnDataSetClientOption: Copy, FuncMysqlndConnDataFreeContents: Copy, FuncMysqlndConnDataFreeOptions: Copy, FuncMysqlndConnDataDtor: Copy, FuncMysqlndConnDataQueryReadResultSetHeader: Copy, FuncMysqlndConnDataGetReference: Copy, FuncMysqlndConnDataFreeReference: Copy, FuncMysqlndConnDataRestartPsession: Copy, FuncMysqlndConnDataEndPsession: Copy, FuncMysqlndConnDataSendClose: Copy, FuncMysqlndConnDataSslSet: Copy, FuncMysqlndConnDataResultInit: Copy, FuncMysqlndConnDataSetAutocommit: Copy, FuncMysqlndConnDataTxCommit: Copy, FuncMysqlndConnDataTxRollback: Copy, FuncMysqlndConnDataTxBegin: Copy, FuncMysqlndConnDataTxCommitOrRollback: Copy, FuncMysqlndConnDataTxCorOptionsToString: Copy, FuncMysqlndConnDataTxSavepoint: Copy, FuncMysqlndConnDataTxSavepointRelease: Copy, FuncMysqlndConnDataExecuteInitCommands: Copy, FuncMysqlndConnDataGetUpdatedConnectFlags: Copy, FuncMysqlndConnDataConnectHandshake: Copy, FuncMysqlndConnDataFetchAuthPluginByName: Copy, FuncMysqlndConnDataSetClientOption2d: Copy, FuncMysqlndConnDataNegotiateClientApiCapabilities: Copy, FuncMysqlndConnDataGetClientApiCapabilities: Copy, FuncMysqlndConnDataGetScheme: Copy> Clone for StMysqlndConnDataMethods<FuncMysqlndConnDataConnect, FuncMysqlndConnDataEscapeString, FuncMysqlndConnDataSetCharset, FuncMysqlndConnDataQuery, FuncMysqlndConnDataSendQuery, FuncMysqlndConnDataReapQuery, FuncMysqlndConnDataUseResult, FuncMysqlndConnDataStoreResult, FuncMysqlndConnDataNextResult, FuncMysqlndConnDataMoreResults, FuncMysqlndConnDataStmtInit, FuncMysqlndConnDataRefreshServer, FuncMysqlndConnDataPing, FuncMysqlndConnDataKillConnection, FuncMysqlndConnDataSelectDb, FuncMysqlndConnDataServerDumpDebugInformation, FuncMysqlndConnDataChangeUser, FuncMysqlndConnDataGetErrorNo, FuncMysqlndConnDataGetErrorStr, FuncMysqlndConnDataGetSqlstate, FuncMysqlndConnDataGetThreadId, FuncMysqlndConnDataGetStatistics, FuncMysqlndConnDataGetServerVersion, FuncMysqlndConnDataGetServerInformation, FuncMysqlndConnDataGetServerStatistics, FuncMysqlndConnDataGetHostInformation, FuncMysqlndConnDataGetProtocolInformation, FuncMysqlndConnDataGetLastMessage, FuncMysqlndConnDataCharsetName, FuncMysqlndConnDataListMethod, FuncMysqlndConnDataGetLastInsertId, FuncMysqlndConnDataGetAffectedRows, FuncMysqlndConnDataGetWarningCount, FuncMysqlndConnDataGetFieldCount, FuncMysqlndConnDataGetServerStatus, FuncMysqlndConnDataSetServerOption, FuncMysqlndConnDataSetClientOption, FuncMysqlndConnDataFreeContents, FuncMysqlndConnDataFreeOptions, FuncMysqlndConnDataDtor, FuncMysqlndConnDataQueryReadResultSetHeader, FuncMysqlndConnDataGetReference, FuncMysqlndConnDataFreeReference, FuncMysqlndConnDataRestartPsession, FuncMysqlndConnDataEndPsession, FuncMysqlndConnDataSendClose, FuncMysqlndConnDataSslSet, FuncMysqlndConnDataResultInit, FuncMysqlndConnDataSetAutocommit, FuncMysqlndConnDataTxCommit, FuncMysqlndConnDataTxRollback, FuncMysqlndConnDataTxBegin, FuncMysqlndConnDataTxCommitOrRollback, FuncMysqlndConnDataTxCorOptionsToString, FuncMysqlndConnDataTxSavepoint, FuncMysqlndConnDataTxSavepointRelease, FuncMysqlndConnDataExecuteInitCommands, FuncMysqlndConnDataGetUpdatedConnectFlags, FuncMysqlndConnDataConnectHandshake, FuncMysqlndConnDataFetchAuthPluginByName, FuncMysqlndConnDataSetClientOption2d, FuncMysqlndConnDataNegotiateClientApiCapabilities, FuncMysqlndConnDataGetClientApiCapabilities, FuncMysqlndConnDataGetScheme> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_authentication_plugin (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndAuthenticationPlugin<Un, Un1, Un2> {
+    pub plugin_header: StMysqlndPluginHeader<Un1, Un2>,
+    pub methods: Un,
+}
+impl<Un: Copy, Un1: Copy, Un2: Copy> Copy for StMysqlndAuthenticationPlugin<Un, Un1, Un2> {}
+impl<Un: Copy, Un1: Copy, Un2: Copy> Clone for StMysqlndAuthenticationPlugin<Un, Un1, Un2> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_protocol_frame_codec_data (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndProtocolFrameCodecData<PhpStream, MysqlndReadBuffer, FuncMysqlndPfcInit, FuncMysqlndPfcDtor, FuncMysqlndPfcReset, FuncMysqlndPfcSetClientOption, FuncMysqlndPfcDecode, FuncMysqlndPfcEncode, FuncMysqlndPfcSend, FuncMysqlndPfcReceive, FuncMysqlndPfcReadCompressedPacketFromStreamAndFillReadBuffer, FuncMysqlndPfcFreeContents> {
+    pub stream: *mut PhpStream,
+    pub compressed: bool,
+    pub ssl: bool,
+    pub flags: u64,
+    pub sha256_server_public_key: *mut core::ffi::c_char,
+    pub uncompressed_data: *mut MysqlndReadBuffer,
+    pub packet_no: u8,
+    pub compressed_envelope_packet_no: u8,
+    pub persistent: bool,
+    pub m: StMysqlndProtocolPacketFrameCodecMethods<FuncMysqlndPfcInit, FuncMysqlndPfcDtor, FuncMysqlndPfcReset, FuncMysqlndPfcSetClientOption, FuncMysqlndPfcDecode, FuncMysqlndPfcEncode, FuncMysqlndPfcSend, FuncMysqlndPfcReceive, FuncMysqlndPfcReadCompressedPacketFromStreamAndFillReadBuffer, FuncMysqlndPfcFreeContents>,
+}
+impl<PhpStream, MysqlndReadBuffer, FuncMysqlndPfcInit: Copy, FuncMysqlndPfcDtor: Copy, FuncMysqlndPfcReset: Copy, FuncMysqlndPfcSetClientOption: Copy, FuncMysqlndPfcDecode: Copy, FuncMysqlndPfcEncode: Copy, FuncMysqlndPfcSend: Copy, FuncMysqlndPfcReceive: Copy, FuncMysqlndPfcReadCompressedPacketFromStreamAndFillReadBuffer: Copy, FuncMysqlndPfcFreeContents: Copy> Copy for StMysqlndProtocolFrameCodecData<PhpStream, MysqlndReadBuffer, FuncMysqlndPfcInit, FuncMysqlndPfcDtor, FuncMysqlndPfcReset, FuncMysqlndPfcSetClientOption, FuncMysqlndPfcDecode, FuncMysqlndPfcEncode, FuncMysqlndPfcSend, FuncMysqlndPfcReceive, FuncMysqlndPfcReadCompressedPacketFromStreamAndFillReadBuffer, FuncMysqlndPfcFreeContents> {}
+impl<PhpStream, MysqlndReadBuffer, FuncMysqlndPfcInit: Copy, FuncMysqlndPfcDtor: Copy, FuncMysqlndPfcReset: Copy, FuncMysqlndPfcSetClientOption: Copy, FuncMysqlndPfcDecode: Copy, FuncMysqlndPfcEncode: Copy, FuncMysqlndPfcSend: Copy, FuncMysqlndPfcReceive: Copy, FuncMysqlndPfcReadCompressedPacketFromStreamAndFillReadBuffer: Copy, FuncMysqlndPfcFreeContents: Copy> Clone for StMysqlndProtocolFrameCodecData<PhpStream, MysqlndReadBuffer, FuncMysqlndPfcInit, FuncMysqlndPfcDtor, FuncMysqlndPfcReset, FuncMysqlndPfcSetClientOption, FuncMysqlndPfcDecode, FuncMysqlndPfcEncode, FuncMysqlndPfcSend, FuncMysqlndPfcReceive, FuncMysqlndPfcReadCompressedPacketFromStreamAndFillReadBuffer, FuncMysqlndPfcFreeContents> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_protocol_packet_frame_codec_methods (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndProtocolPacketFrameCodecMethods<FuncMysqlndPfcInit, FuncMysqlndPfcDtor, FuncMysqlndPfcReset, FuncMysqlndPfcSetClientOption, FuncMysqlndPfcDecode, FuncMysqlndPfcEncode, FuncMysqlndPfcSend, FuncMysqlndPfcReceive, FuncMysqlndPfcReadCompressedPacketFromStreamAndFillReadBuffer, FuncMysqlndPfcFreeContents> {
+    pub init: FuncMysqlndPfcInit,
+    pub dtor: FuncMysqlndPfcDtor,
+    pub reset: FuncMysqlndPfcReset,
+    pub set_client_option: FuncMysqlndPfcSetClientOption,
+    pub decode: FuncMysqlndPfcDecode,
+    pub encode: FuncMysqlndPfcEncode,
+    pub send: FuncMysqlndPfcSend,
+    pub receive: FuncMysqlndPfcReceive,
+    pub read_compressed_packet_from_stream_and_fill_read_buffer:
+        FuncMysqlndPfcReadCompressedPacketFromStreamAndFillReadBuffer,
+    pub free_contents: FuncMysqlndPfcFreeContents,
+}
+impl<FuncMysqlndPfcInit: Copy, FuncMysqlndPfcDtor: Copy, FuncMysqlndPfcReset: Copy, FuncMysqlndPfcSetClientOption: Copy, FuncMysqlndPfcDecode: Copy, FuncMysqlndPfcEncode: Copy, FuncMysqlndPfcSend: Copy, FuncMysqlndPfcReceive: Copy, FuncMysqlndPfcReadCompressedPacketFromStreamAndFillReadBuffer: Copy, FuncMysqlndPfcFreeContents: Copy> Copy for StMysqlndProtocolPacketFrameCodecMethods<FuncMysqlndPfcInit, FuncMysqlndPfcDtor, FuncMysqlndPfcReset, FuncMysqlndPfcSetClientOption, FuncMysqlndPfcDecode, FuncMysqlndPfcEncode, FuncMysqlndPfcSend, FuncMysqlndPfcReceive, FuncMysqlndPfcReadCompressedPacketFromStreamAndFillReadBuffer, FuncMysqlndPfcFreeContents> {}
+impl<FuncMysqlndPfcInit: Copy, FuncMysqlndPfcDtor: Copy, FuncMysqlndPfcReset: Copy, FuncMysqlndPfcSetClientOption: Copy, FuncMysqlndPfcDecode: Copy, FuncMysqlndPfcEncode: Copy, FuncMysqlndPfcSend: Copy, FuncMysqlndPfcReceive: Copy, FuncMysqlndPfcReadCompressedPacketFromStreamAndFillReadBuffer: Copy, FuncMysqlndPfcFreeContents: Copy> Clone for StMysqlndProtocolPacketFrameCodecMethods<FuncMysqlndPfcInit, FuncMysqlndPfcDtor, FuncMysqlndPfcReset, FuncMysqlndPfcSetClientOption, FuncMysqlndPfcDecode, FuncMysqlndPfcEncode, FuncMysqlndPfcSend, FuncMysqlndPfcReceive, FuncMysqlndPfcReadCompressedPacketFromStreamAndFillReadBuffer, FuncMysqlndPfcFreeContents> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_protocol_frame_codec (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndProtocolFrameCodec<MysqlndCmdBuffer, StMysqlndProtocolFrameCodecData> {
+    pub cmd_buffer: MysqlndCmdBuffer,
+    pub data: *mut StMysqlndProtocolFrameCodecData,
+    pub persistent: bool,
+}
+impl<MysqlndCmdBuffer: Copy, StMysqlndProtocolFrameCodecData> Copy for StMysqlndProtocolFrameCodec<MysqlndCmdBuffer, StMysqlndProtocolFrameCodecData> {}
+impl<MysqlndCmdBuffer: Copy, StMysqlndProtocolFrameCodecData> Clone for StMysqlndProtocolFrameCodec<MysqlndCmdBuffer, StMysqlndProtocolFrameCodecData> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_cmd_buffer (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndCmdBuffer {
+    pub buffer: *mut u8,
+    pub length: usize,
+}
+impl Copy for StMysqlndCmdBuffer {}
+impl Clone for StMysqlndCmdBuffer {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_error_info (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndErrorInfo<ZendLlist, StMysqlndErrorInfoMethods> {
+    pub error: [core::ffi::c_char; 513],
+    pub sqlstate: [core::ffi::c_char; 6],
+    pub error_no: core::ffi::c_uint,
+    pub error_list: ZendLlist,
+    pub persistent: bool,
+    pub m: *mut StMysqlndErrorInfoMethods,
+}
+impl<ZendLlist: Copy, StMysqlndErrorInfoMethods> Copy for StMysqlndErrorInfo<ZendLlist, StMysqlndErrorInfoMethods> {}
+impl<ZendLlist: Copy, StMysqlndErrorInfoMethods> Clone for StMysqlndErrorInfo<ZendLlist, StMysqlndErrorInfoMethods> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_error_info_methods (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndErrorInfoMethods<FuncMysqlndErrorInfoReset, FuncMysqlndErrorInfoSetClientError> {
+    pub reset: FuncMysqlndErrorInfoReset,
+    pub set_client_error: FuncMysqlndErrorInfoSetClientError,
+}
+impl<FuncMysqlndErrorInfoReset: Copy, FuncMysqlndErrorInfoSetClientError: Copy> Copy for StMysqlndErrorInfoMethods<FuncMysqlndErrorInfoReset, FuncMysqlndErrorInfoSetClientError> {}
+impl<FuncMysqlndErrorInfoReset: Copy, FuncMysqlndErrorInfoSetClientError: Copy> Clone for StMysqlndErrorInfoMethods<FuncMysqlndErrorInfoReset, FuncMysqlndErrorInfoSetClientError> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_vio (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndVio<StMysqlndVioData> {
+    pub data: *mut StMysqlndVioData,
+    pub persistent: bool,
+}
+impl<StMysqlndVioData> Copy for StMysqlndVio<StMysqlndVioData> {}
+impl<StMysqlndVioData> Clone for StMysqlndVio<StMysqlndVioData> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_vio_data (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndVioData<PhpStream, MysqlndVioOptions, FuncMysqlndVioInit, FuncMysqlndVioDtor, FuncMysqlndVioConnect, FuncMysqlndVioCloseStream, FuncMysqlndVioOpenStream, FuncMysqlndVioGetStream, FuncMysqlndVioSetStream, FuncMysqlndVioHasValidStream, FuncMysqlndVioGetOpenStream, FuncMysqlndVioSetClientOption, FuncMysqlndVioPostConnectSetOpt, FuncMysqlndVioEnableSsl, FuncMysqlndVioDisableSsl, FuncMysqlndVioNetworkRead, FuncMysqlndVioNetworkWrite, FuncMysqlndVioConsumeUneatenData, FuncMysqlndVioFreeContents> {
+    pub stream: *mut PhpStream,
+    pub ssl: bool,
+    pub options: MysqlndVioOptions,
+    pub unused_pad1: u8,
+    pub persistent: bool,
+    pub m: StMysqlndVioMethods<FuncMysqlndVioInit, FuncMysqlndVioDtor, FuncMysqlndVioConnect, FuncMysqlndVioCloseStream, FuncMysqlndVioOpenStream, FuncMysqlndVioGetStream, FuncMysqlndVioSetStream, FuncMysqlndVioHasValidStream, FuncMysqlndVioGetOpenStream, FuncMysqlndVioSetClientOption, FuncMysqlndVioPostConnectSetOpt, FuncMysqlndVioEnableSsl, FuncMysqlndVioDisableSsl, FuncMysqlndVioNetworkRead, FuncMysqlndVioNetworkWrite, FuncMysqlndVioConsumeUneatenData, FuncMysqlndVioFreeContents>,
+}
+impl<PhpStream, MysqlndVioOptions: Copy, FuncMysqlndVioInit: Copy, FuncMysqlndVioDtor: Copy, FuncMysqlndVioConnect: Copy, FuncMysqlndVioCloseStream: Copy, FuncMysqlndVioOpenStream: Copy, FuncMysqlndVioGetStream: Copy, FuncMysqlndVioSetStream: Copy, FuncMysqlndVioHasValidStream: Copy, FuncMysqlndVioGetOpenStream: Copy, FuncMysqlndVioSetClientOption: Copy, FuncMysqlndVioPostConnectSetOpt: Copy, FuncMysqlndVioEnableSsl: Copy, FuncMysqlndVioDisableSsl: Copy, FuncMysqlndVioNetworkRead: Copy, FuncMysqlndVioNetworkWrite: Copy, FuncMysqlndVioConsumeUneatenData: Copy, FuncMysqlndVioFreeContents: Copy> Copy for StMysqlndVioData<PhpStream, MysqlndVioOptions, FuncMysqlndVioInit, FuncMysqlndVioDtor, FuncMysqlndVioConnect, FuncMysqlndVioCloseStream, FuncMysqlndVioOpenStream, FuncMysqlndVioGetStream, FuncMysqlndVioSetStream, FuncMysqlndVioHasValidStream, FuncMysqlndVioGetOpenStream, FuncMysqlndVioSetClientOption, FuncMysqlndVioPostConnectSetOpt, FuncMysqlndVioEnableSsl, FuncMysqlndVioDisableSsl, FuncMysqlndVioNetworkRead, FuncMysqlndVioNetworkWrite, FuncMysqlndVioConsumeUneatenData, FuncMysqlndVioFreeContents> {}
+impl<PhpStream, MysqlndVioOptions: Copy, FuncMysqlndVioInit: Copy, FuncMysqlndVioDtor: Copy, FuncMysqlndVioConnect: Copy, FuncMysqlndVioCloseStream: Copy, FuncMysqlndVioOpenStream: Copy, FuncMysqlndVioGetStream: Copy, FuncMysqlndVioSetStream: Copy, FuncMysqlndVioHasValidStream: Copy, FuncMysqlndVioGetOpenStream: Copy, FuncMysqlndVioSetClientOption: Copy, FuncMysqlndVioPostConnectSetOpt: Copy, FuncMysqlndVioEnableSsl: Copy, FuncMysqlndVioDisableSsl: Copy, FuncMysqlndVioNetworkRead: Copy, FuncMysqlndVioNetworkWrite: Copy, FuncMysqlndVioConsumeUneatenData: Copy, FuncMysqlndVioFreeContents: Copy> Clone for StMysqlndVioData<PhpStream, MysqlndVioOptions, FuncMysqlndVioInit, FuncMysqlndVioDtor, FuncMysqlndVioConnect, FuncMysqlndVioCloseStream, FuncMysqlndVioOpenStream, FuncMysqlndVioGetStream, FuncMysqlndVioSetStream, FuncMysqlndVioHasValidStream, FuncMysqlndVioGetOpenStream, FuncMysqlndVioSetClientOption, FuncMysqlndVioPostConnectSetOpt, FuncMysqlndVioEnableSsl, FuncMysqlndVioDisableSsl, FuncMysqlndVioNetworkRead, FuncMysqlndVioNetworkWrite, FuncMysqlndVioConsumeUneatenData, FuncMysqlndVioFreeContents> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_vio_methods (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndVioMethods<FuncMysqlndVioInit, FuncMysqlndVioDtor, FuncMysqlndVioConnect, FuncMysqlndVioCloseStream, FuncMysqlndVioOpenStream, FuncMysqlndVioGetStream, FuncMysqlndVioSetStream, FuncMysqlndVioHasValidStream, FuncMysqlndVioGetOpenStream, FuncMysqlndVioSetClientOption, FuncMysqlndVioPostConnectSetOpt, FuncMysqlndVioEnableSsl, FuncMysqlndVioDisableSsl, FuncMysqlndVioNetworkRead, FuncMysqlndVioNetworkWrite, FuncMysqlndVioConsumeUneatenData, FuncMysqlndVioFreeContents> {
+    pub init: FuncMysqlndVioInit,
+    pub dtor: FuncMysqlndVioDtor,
+    pub connect: FuncMysqlndVioConnect,
+    pub close_stream: FuncMysqlndVioCloseStream,
+    pub open_pipe: FuncMysqlndVioOpenStream,
+    pub open_tcp_or_unix: FuncMysqlndVioOpenStream,
+    pub get_stream: FuncMysqlndVioGetStream,
+    pub set_stream: FuncMysqlndVioSetStream,
+    pub has_valid_stream: FuncMysqlndVioHasValidStream,
+    pub get_open_stream: FuncMysqlndVioGetOpenStream,
+    pub set_client_option: FuncMysqlndVioSetClientOption,
+    pub post_connect_set_opt: FuncMysqlndVioPostConnectSetOpt,
+    pub enable_ssl: FuncMysqlndVioEnableSsl,
+    pub disable_ssl: FuncMysqlndVioDisableSsl,
+    pub network_read: FuncMysqlndVioNetworkRead,
+    pub network_write: FuncMysqlndVioNetworkWrite,
+    pub consume_uneaten_data: FuncMysqlndVioConsumeUneatenData,
+    pub free_contents: FuncMysqlndVioFreeContents,
+}
+impl<FuncMysqlndVioInit: Copy, FuncMysqlndVioDtor: Copy, FuncMysqlndVioConnect: Copy, FuncMysqlndVioCloseStream: Copy, FuncMysqlndVioOpenStream: Copy, FuncMysqlndVioGetStream: Copy, FuncMysqlndVioSetStream: Copy, FuncMysqlndVioHasValidStream: Copy, FuncMysqlndVioGetOpenStream: Copy, FuncMysqlndVioSetClientOption: Copy, FuncMysqlndVioPostConnectSetOpt: Copy, FuncMysqlndVioEnableSsl: Copy, FuncMysqlndVioDisableSsl: Copy, FuncMysqlndVioNetworkRead: Copy, FuncMysqlndVioNetworkWrite: Copy, FuncMysqlndVioConsumeUneatenData: Copy, FuncMysqlndVioFreeContents: Copy> Copy for StMysqlndVioMethods<FuncMysqlndVioInit, FuncMysqlndVioDtor, FuncMysqlndVioConnect, FuncMysqlndVioCloseStream, FuncMysqlndVioOpenStream, FuncMysqlndVioGetStream, FuncMysqlndVioSetStream, FuncMysqlndVioHasValidStream, FuncMysqlndVioGetOpenStream, FuncMysqlndVioSetClientOption, FuncMysqlndVioPostConnectSetOpt, FuncMysqlndVioEnableSsl, FuncMysqlndVioDisableSsl, FuncMysqlndVioNetworkRead, FuncMysqlndVioNetworkWrite, FuncMysqlndVioConsumeUneatenData, FuncMysqlndVioFreeContents> {}
+impl<FuncMysqlndVioInit: Copy, FuncMysqlndVioDtor: Copy, FuncMysqlndVioConnect: Copy, FuncMysqlndVioCloseStream: Copy, FuncMysqlndVioOpenStream: Copy, FuncMysqlndVioGetStream: Copy, FuncMysqlndVioSetStream: Copy, FuncMysqlndVioHasValidStream: Copy, FuncMysqlndVioGetOpenStream: Copy, FuncMysqlndVioSetClientOption: Copy, FuncMysqlndVioPostConnectSetOpt: Copy, FuncMysqlndVioEnableSsl: Copy, FuncMysqlndVioDisableSsl: Copy, FuncMysqlndVioNetworkRead: Copy, FuncMysqlndVioNetworkWrite: Copy, FuncMysqlndVioConsumeUneatenData: Copy, FuncMysqlndVioFreeContents: Copy> Clone for StMysqlndVioMethods<FuncMysqlndVioInit, FuncMysqlndVioDtor, FuncMysqlndVioConnect, FuncMysqlndVioCloseStream, FuncMysqlndVioOpenStream, FuncMysqlndVioGetStream, FuncMysqlndVioSetStream, FuncMysqlndVioHasValidStream, FuncMysqlndVioGetOpenStream, FuncMysqlndVioSetClientOption, FuncMysqlndVioPostConnectSetOpt, FuncMysqlndVioEnableSsl, FuncMysqlndVioDisableSsl, FuncMysqlndVioNetworkRead, FuncMysqlndVioNetworkWrite, FuncMysqlndVioConsumeUneatenData, FuncMysqlndVioFreeContents> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_vio_options (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndVioOptions<MysqlndSslPeer> {
+    pub timeout_connect: core::ffi::c_uint,
+    pub timeout_read: core::ffi::c_uint,
+    pub timeout_write: core::ffi::c_uint,
+    pub net_read_buffer_size: usize,
+    pub ssl_key: *mut core::ffi::c_char,
+    pub ssl_cert: *mut core::ffi::c_char,
+    pub ssl_ca: *mut core::ffi::c_char,
+    pub ssl_capath: *mut core::ffi::c_char,
+    pub ssl_cipher: *mut core::ffi::c_char,
+    pub ssl_passphrase: *mut core::ffi::c_char,
+    pub ssl_verify_peer: MysqlndSslPeer,
+}
+impl<MysqlndSslPeer: Copy> Copy for StMysqlndVioOptions<MysqlndSslPeer> {}
+impl<MysqlndSslPeer: Copy> Clone for StMysqlndVioOptions<MysqlndSslPeer> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_session_options (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndSessionOptions<Hash, EnumMysqlndSessionProtocolType> {
+    pub flags: core::ffi::c_uint,
+    pub num_commands: core::ffi::c_uint,
+    pub init_commands: *mut *mut core::ffi::c_char,
+    pub cfg_file: *mut core::ffi::c_char,
+    pub cfg_section: *mut core::ffi::c_char,
+    pub auth_protocol: *mut core::ffi::c_char,
+    pub connect_attr: *mut Hash,
+    pub unused1: *mut core::ffi::c_char,
+    pub unused2: *mut core::ffi::c_char,
+    pub unused3: *mut core::ffi::c_char,
+    pub protocol: EnumMysqlndSessionProtocolType,
+    pub charset_name: *mut core::ffi::c_char,
+    pub max_allowed_packet: core::ffi::c_uint,
+    pub int_and_float_native: bool,
+    pub local_infile_directory: *mut core::ffi::c_char,
+}
+impl<Hash, EnumMysqlndSessionProtocolType: Copy> Copy for StMysqlndSessionOptions<Hash, EnumMysqlndSessionProtocolType> {}
+impl<Hash, EnumMysqlndSessionProtocolType: Copy> Clone for StMysqlndSessionOptions<Hash, EnumMysqlndSessionProtocolType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_res (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndRes<Zv, MysqlndConnData, EnumMysqlndResType, MysqlndResMetadata, MysqlndResBuffered, MysqlndResUnbuffered, MysqlndMemoryPool, MysqlndFetchRowFunc, FuncMysqlndResUseResult, FuncMysqlndResStoreResult, FuncMysqlndResFetchInto, FuncMysqlndResFetchRowC, FuncMysqlndResNumRows, FuncMysqlndResNumFields, FuncMysqlndResSkipResult, FuncMysqlndResSeekData, FuncMysqlndResSeekField, FuncMysqlndResFieldTell, FuncMysqlndResFetchField, FuncMysqlndResFetchFieldDirect, FuncMysqlndResFetchFields, FuncMysqlndResReadResultMetadata, FuncMysqlndResFetchLengths, FuncMysqlndResStoreResultFetchData, FuncMysqlndResFreeResultBuffers, FuncMysqlndResFreeResult, FuncMysqlndResFreeResultContents, FuncMysqlndResResultMetaInit> {
+    pub conn: *mut MysqlndConnData,
+    pub type_0: EnumMysqlndResType,
+    pub field_count: core::ffi::c_uint,
+    pub row_data: *mut Zv,
+    pub free_row_data: bool,
+    pub meta: *mut MysqlndResMetadata,
+    pub stored_data: *mut MysqlndResBuffered,
+    pub unbuf: *mut MysqlndResUnbuffered,
+    pub memory_pool: *mut MysqlndMemoryPool,
+    pub m: StMysqlndResMethods<MysqlndFetchRowFunc, FuncMysqlndResUseResult, FuncMysqlndResStoreResult, FuncMysqlndResFetchInto, FuncMysqlndResFetchRowC, FuncMysqlndResNumRows, FuncMysqlndResNumFields, FuncMysqlndResSkipResult, FuncMysqlndResSeekData, FuncMysqlndResSeekField, FuncMysqlndResFieldTell, FuncMysqlndResFetchField, FuncMysqlndResFetchFieldDirect, FuncMysqlndResFetchFields, FuncMysqlndResReadResultMetadata, FuncMysqlndResFetchLengths, FuncMysqlndResStoreResultFetchData, FuncMysqlndResFreeResultBuffers, FuncMysqlndResFreeResult, FuncMysqlndResFreeResultContents, FuncMysqlndResResultMetaInit>,
+}
+impl<Zv: Copy, MysqlndConnData, EnumMysqlndResType: Copy, MysqlndResMetadata, MysqlndResBuffered, MysqlndResUnbuffered, MysqlndMemoryPool, MysqlndFetchRowFunc: Copy, FuncMysqlndResUseResult: Copy, FuncMysqlndResStoreResult: Copy, FuncMysqlndResFetchInto: Copy, FuncMysqlndResFetchRowC: Copy, FuncMysqlndResNumRows: Copy, FuncMysqlndResNumFields: Copy, FuncMysqlndResSkipResult: Copy, FuncMysqlndResSeekData: Copy, FuncMysqlndResSeekField: Copy, FuncMysqlndResFieldTell: Copy, FuncMysqlndResFetchField: Copy, FuncMysqlndResFetchFieldDirect: Copy, FuncMysqlndResFetchFields: Copy, FuncMysqlndResReadResultMetadata: Copy, FuncMysqlndResFetchLengths: Copy, FuncMysqlndResStoreResultFetchData: Copy, FuncMysqlndResFreeResultBuffers: Copy, FuncMysqlndResFreeResult: Copy, FuncMysqlndResFreeResultContents: Copy, FuncMysqlndResResultMetaInit: Copy> Copy for StMysqlndRes<Zv, MysqlndConnData, EnumMysqlndResType, MysqlndResMetadata, MysqlndResBuffered, MysqlndResUnbuffered, MysqlndMemoryPool, MysqlndFetchRowFunc, FuncMysqlndResUseResult, FuncMysqlndResStoreResult, FuncMysqlndResFetchInto, FuncMysqlndResFetchRowC, FuncMysqlndResNumRows, FuncMysqlndResNumFields, FuncMysqlndResSkipResult, FuncMysqlndResSeekData, FuncMysqlndResSeekField, FuncMysqlndResFieldTell, FuncMysqlndResFetchField, FuncMysqlndResFetchFieldDirect, FuncMysqlndResFetchFields, FuncMysqlndResReadResultMetadata, FuncMysqlndResFetchLengths, FuncMysqlndResStoreResultFetchData, FuncMysqlndResFreeResultBuffers, FuncMysqlndResFreeResult, FuncMysqlndResFreeResultContents, FuncMysqlndResResultMetaInit> {}
+impl<Zv: Copy, MysqlndConnData, EnumMysqlndResType: Copy, MysqlndResMetadata, MysqlndResBuffered, MysqlndResUnbuffered, MysqlndMemoryPool, MysqlndFetchRowFunc: Copy, FuncMysqlndResUseResult: Copy, FuncMysqlndResStoreResult: Copy, FuncMysqlndResFetchInto: Copy, FuncMysqlndResFetchRowC: Copy, FuncMysqlndResNumRows: Copy, FuncMysqlndResNumFields: Copy, FuncMysqlndResSkipResult: Copy, FuncMysqlndResSeekData: Copy, FuncMysqlndResSeekField: Copy, FuncMysqlndResFieldTell: Copy, FuncMysqlndResFetchField: Copy, FuncMysqlndResFetchFieldDirect: Copy, FuncMysqlndResFetchFields: Copy, FuncMysqlndResReadResultMetadata: Copy, FuncMysqlndResFetchLengths: Copy, FuncMysqlndResStoreResultFetchData: Copy, FuncMysqlndResFreeResultBuffers: Copy, FuncMysqlndResFreeResult: Copy, FuncMysqlndResFreeResultContents: Copy, FuncMysqlndResResultMetaInit: Copy> Clone for StMysqlndRes<Zv, MysqlndConnData, EnumMysqlndResType, MysqlndResMetadata, MysqlndResBuffered, MysqlndResUnbuffered, MysqlndMemoryPool, MysqlndFetchRowFunc, FuncMysqlndResUseResult, FuncMysqlndResStoreResult, FuncMysqlndResFetchInto, FuncMysqlndResFetchRowC, FuncMysqlndResNumRows, FuncMysqlndResNumFields, FuncMysqlndResSkipResult, FuncMysqlndResSeekData, FuncMysqlndResSeekField, FuncMysqlndResFieldTell, FuncMysqlndResFetchField, FuncMysqlndResFetchFieldDirect, FuncMysqlndResFetchFields, FuncMysqlndResReadResultMetadata, FuncMysqlndResFetchLengths, FuncMysqlndResStoreResultFetchData, FuncMysqlndResFreeResultBuffers, FuncMysqlndResFreeResult, FuncMysqlndResFreeResultContents, FuncMysqlndResResultMetaInit> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_res_methods (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndResMethods<MysqlndFetchRowFunc, FuncMysqlndResUseResult, FuncMysqlndResStoreResult, FuncMysqlndResFetchInto, FuncMysqlndResFetchRowC, FuncMysqlndResNumRows, FuncMysqlndResNumFields, FuncMysqlndResSkipResult, FuncMysqlndResSeekData, FuncMysqlndResSeekField, FuncMysqlndResFieldTell, FuncMysqlndResFetchField, FuncMysqlndResFetchFieldDirect, FuncMysqlndResFetchFields, FuncMysqlndResReadResultMetadata, FuncMysqlndResFetchLengths, FuncMysqlndResStoreResultFetchData, FuncMysqlndResFreeResultBuffers, FuncMysqlndResFreeResult, FuncMysqlndResFreeResultContents, FuncMysqlndResResultMetaInit> {
+    pub fetch_row: MysqlndFetchRowFunc,
+    pub use_result: FuncMysqlndResUseResult,
+    pub store_result: FuncMysqlndResStoreResult,
+    pub fetch_into: FuncMysqlndResFetchInto,
+    pub fetch_row_c: FuncMysqlndResFetchRowC,
+    pub num_rows: FuncMysqlndResNumRows,
+    pub num_fields: FuncMysqlndResNumFields,
+    pub skip_result: FuncMysqlndResSkipResult,
+    pub seek_data: FuncMysqlndResSeekData,
+    pub seek_field: FuncMysqlndResSeekField,
+    pub field_tell: FuncMysqlndResFieldTell,
+    pub fetch_field: FuncMysqlndResFetchField,
+    pub fetch_field_direct: FuncMysqlndResFetchFieldDirect,
+    pub fetch_fields: FuncMysqlndResFetchFields,
+    pub read_result_metadata: FuncMysqlndResReadResultMetadata,
+    pub fetch_lengths: FuncMysqlndResFetchLengths,
+    pub store_result_fetch_data: FuncMysqlndResStoreResultFetchData,
+    pub free_result_buffers: FuncMysqlndResFreeResultBuffers,
+    pub free_result: FuncMysqlndResFreeResult,
+    pub free_result_contents: FuncMysqlndResFreeResultContents,
+    pub result_meta_init: FuncMysqlndResResultMetaInit,
+    pub unused1: *mut core::ffi::c_void,
+    pub unused2: *mut core::ffi::c_void,
+    pub unused3: *mut core::ffi::c_void,
+    pub unused4: *mut core::ffi::c_void,
+    pub unused5: *mut core::ffi::c_void,
+}
+impl<MysqlndFetchRowFunc: Copy, FuncMysqlndResUseResult: Copy, FuncMysqlndResStoreResult: Copy, FuncMysqlndResFetchInto: Copy, FuncMysqlndResFetchRowC: Copy, FuncMysqlndResNumRows: Copy, FuncMysqlndResNumFields: Copy, FuncMysqlndResSkipResult: Copy, FuncMysqlndResSeekData: Copy, FuncMysqlndResSeekField: Copy, FuncMysqlndResFieldTell: Copy, FuncMysqlndResFetchField: Copy, FuncMysqlndResFetchFieldDirect: Copy, FuncMysqlndResFetchFields: Copy, FuncMysqlndResReadResultMetadata: Copy, FuncMysqlndResFetchLengths: Copy, FuncMysqlndResStoreResultFetchData: Copy, FuncMysqlndResFreeResultBuffers: Copy, FuncMysqlndResFreeResult: Copy, FuncMysqlndResFreeResultContents: Copy, FuncMysqlndResResultMetaInit: Copy> Copy for StMysqlndResMethods<MysqlndFetchRowFunc, FuncMysqlndResUseResult, FuncMysqlndResStoreResult, FuncMysqlndResFetchInto, FuncMysqlndResFetchRowC, FuncMysqlndResNumRows, FuncMysqlndResNumFields, FuncMysqlndResSkipResult, FuncMysqlndResSeekData, FuncMysqlndResSeekField, FuncMysqlndResFieldTell, FuncMysqlndResFetchField, FuncMysqlndResFetchFieldDirect, FuncMysqlndResFetchFields, FuncMysqlndResReadResultMetadata, FuncMysqlndResFetchLengths, FuncMysqlndResStoreResultFetchData, FuncMysqlndResFreeResultBuffers, FuncMysqlndResFreeResult, FuncMysqlndResFreeResultContents, FuncMysqlndResResultMetaInit> {}
+impl<MysqlndFetchRowFunc: Copy, FuncMysqlndResUseResult: Copy, FuncMysqlndResStoreResult: Copy, FuncMysqlndResFetchInto: Copy, FuncMysqlndResFetchRowC: Copy, FuncMysqlndResNumRows: Copy, FuncMysqlndResNumFields: Copy, FuncMysqlndResSkipResult: Copy, FuncMysqlndResSeekData: Copy, FuncMysqlndResSeekField: Copy, FuncMysqlndResFieldTell: Copy, FuncMysqlndResFetchField: Copy, FuncMysqlndResFetchFieldDirect: Copy, FuncMysqlndResFetchFields: Copy, FuncMysqlndResReadResultMetadata: Copy, FuncMysqlndResFetchLengths: Copy, FuncMysqlndResStoreResultFetchData: Copy, FuncMysqlndResFreeResultBuffers: Copy, FuncMysqlndResFreeResult: Copy, FuncMysqlndResFreeResultContents: Copy, FuncMysqlndResResultMetaInit: Copy> Clone for StMysqlndResMethods<MysqlndFetchRowFunc, FuncMysqlndResUseResult, FuncMysqlndResStoreResult, FuncMysqlndResFetchInto, FuncMysqlndResFetchRowC, FuncMysqlndResNumRows, FuncMysqlndResNumFields, FuncMysqlndResSkipResult, FuncMysqlndResSeekData, FuncMysqlndResSeekField, FuncMysqlndResFieldTell, FuncMysqlndResFetchField, FuncMysqlndResFetchFieldDirect, FuncMysqlndResFetchFields, FuncMysqlndResReadResultMetadata, FuncMysqlndResFetchLengths, FuncMysqlndResStoreResultFetchData, FuncMysqlndResFreeResultBuffers, FuncMysqlndResFreeResult, FuncMysqlndResFreeResultContents, FuncMysqlndResResultMetaInit> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_result_metadata (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndResultMetadata<MysqlndField, StMysqlndResMetaMethods> {
+    pub fields: *mut MysqlndField,
+    pub m: *mut StMysqlndResMetaMethods,
+    pub current_field: core::ffi::c_uint,
+    pub field_count: core::ffi::c_uint,
+}
+impl<MysqlndField, StMysqlndResMetaMethods> Copy for StMysqlndResultMetadata<MysqlndField, StMysqlndResMetaMethods> {}
+impl<MysqlndField, StMysqlndResMetaMethods> Clone for StMysqlndResultMetadata<MysqlndField, StMysqlndResMetaMethods> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_res_meta_methods (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndResMetaMethods<FuncMysqlndResMetaFetchField, FuncMysqlndResMetaFetchFieldDirect, FuncMysqlndResMetaFetchFields, FuncMysqlndResMetaFieldTell, FuncMysqlndResMetaFieldSeek, FuncMysqlndResMetaReadMetadata, FuncMysqlndResMetaCloneMetadata, FuncMysqlndResMetaFreeMetadata> {
+    pub fetch_field: FuncMysqlndResMetaFetchField,
+    pub fetch_field_direct: FuncMysqlndResMetaFetchFieldDirect,
+    pub fetch_fields: FuncMysqlndResMetaFetchFields,
+    pub field_tell: FuncMysqlndResMetaFieldTell,
+    pub field_seek: FuncMysqlndResMetaFieldSeek,
+    pub read_metadata: FuncMysqlndResMetaReadMetadata,
+    pub clone_metadata: FuncMysqlndResMetaCloneMetadata,
+    pub free_metadata: FuncMysqlndResMetaFreeMetadata,
+}
+impl<FuncMysqlndResMetaFetchField: Copy, FuncMysqlndResMetaFetchFieldDirect: Copy, FuncMysqlndResMetaFetchFields: Copy, FuncMysqlndResMetaFieldTell: Copy, FuncMysqlndResMetaFieldSeek: Copy, FuncMysqlndResMetaReadMetadata: Copy, FuncMysqlndResMetaCloneMetadata: Copy, FuncMysqlndResMetaFreeMetadata: Copy> Copy for StMysqlndResMetaMethods<FuncMysqlndResMetaFetchField, FuncMysqlndResMetaFetchFieldDirect, FuncMysqlndResMetaFetchFields, FuncMysqlndResMetaFieldTell, FuncMysqlndResMetaFieldSeek, FuncMysqlndResMetaReadMetadata, FuncMysqlndResMetaCloneMetadata, FuncMysqlndResMetaFreeMetadata> {}
+impl<FuncMysqlndResMetaFetchField: Copy, FuncMysqlndResMetaFetchFieldDirect: Copy, FuncMysqlndResMetaFetchFields: Copy, FuncMysqlndResMetaFieldTell: Copy, FuncMysqlndResMetaFieldSeek: Copy, FuncMysqlndResMetaReadMetadata: Copy, FuncMysqlndResMetaCloneMetadata: Copy, FuncMysqlndResMetaFreeMetadata: Copy> Clone for StMysqlndResMetaMethods<FuncMysqlndResMetaFetchField, FuncMysqlndResMetaFetchFieldDirect, FuncMysqlndResMetaFetchFields, FuncMysqlndResMetaFieldTell, FuncMysqlndResMetaFieldSeek, FuncMysqlndResMetaReadMetadata, FuncMysqlndResMetaCloneMetadata, FuncMysqlndResMetaFreeMetadata> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_field (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndField<Str, MysqlndFieldTypes> {
+    pub sname: *mut Str,
+    pub is_numeric: bool,
+    pub num_key: u64,
+    pub name: *const core::ffi::c_char,
+    pub org_name: *const core::ffi::c_char,
+    pub table: *const core::ffi::c_char,
+    pub org_table: *const core::ffi::c_char,
+    pub db: *const core::ffi::c_char,
+    pub catalog: *const core::ffi::c_char,
+    pub def: *mut core::ffi::c_char,
+    pub length: u64,
+    pub name_length: core::ffi::c_uint,
+    pub org_name_length: core::ffi::c_uint,
+    pub table_length: core::ffi::c_uint,
+    pub org_table_length: core::ffi::c_uint,
+    pub db_length: core::ffi::c_uint,
+    pub catalog_length: core::ffi::c_uint,
+    pub def_length: core::ffi::c_uint,
+    pub flags: core::ffi::c_uint,
+    pub decimals: core::ffi::c_uint,
+    pub charsetnr: core::ffi::c_uint,
+    pub type_0: MysqlndFieldTypes,
+    pub root: *mut core::ffi::c_char,
+    pub root_len: usize,
+}
+impl<Str, MysqlndFieldTypes: Copy> Copy for StMysqlndField<Str, MysqlndFieldTypes> {}
+impl<Str, MysqlndFieldTypes: Copy> Clone for StMysqlndField<Str, MysqlndFieldTypes> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_row_buffer (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndRowBuffer {
+    pub ptr: *mut core::ffi::c_void,
+    pub size: usize,
+}
+impl Copy for StMysqlndRowBuffer {}
+impl Clone for StMysqlndRowBuffer {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_stmt_data (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndStmtData<Zv, MysqlndConnData, EnumMysqlndStmtState, MysqlndRes, MysqlndParamBind, MysqlndResultBind, MysqlndUpsertStatus, MysqlndErrorInfo, MysqlndStmtUseOrStoreFunc, MysqlndCmdBuffer> {
+    pub conn: *mut MysqlndConnData,
+    pub stmt_id: u64,
+    pub flags: u64,
+    pub state: EnumMysqlndStmtState,
+    pub result: *mut MysqlndRes,
+    pub field_count: core::ffi::c_uint,
+    pub param_count: core::ffi::c_uint,
+    pub send_types_to_server: core::ffi::c_uchar,
+    pub param_bind: *mut MysqlndParamBind,
+    pub result_bind: *mut MysqlndResultBind,
+    pub upsert_status: *mut MysqlndUpsertStatus,
+    pub upsert_status_impl: MysqlndUpsertStatus,
+    pub error_info: *mut MysqlndErrorInfo,
+    pub error_info_impl: MysqlndErrorInfo,
+    pub update_max_length: bool,
+    pub cursor_exists: bool,
+    pub default_rset_handler: MysqlndStmtUseOrStoreFunc,
+    pub execute_read_cb: Zv,
+    pub execute_err_cb: Zv,
+    pub in_execute_read_cb: bool,
+    pub in_execute_err_cb: bool,
+    pub execute_cmd_buffer: MysqlndCmdBuffer,
+    pub execute_count: core::ffi::c_uint,
+}
+impl<Zv: Copy, MysqlndConnData, EnumMysqlndStmtState: Copy, MysqlndRes, MysqlndParamBind, MysqlndResultBind, MysqlndUpsertStatus: Copy, MysqlndErrorInfo: Copy, MysqlndStmtUseOrStoreFunc: Copy, MysqlndCmdBuffer: Copy> Copy for StMysqlndStmtData<Zv, MysqlndConnData, EnumMysqlndStmtState, MysqlndRes, MysqlndParamBind, MysqlndResultBind, MysqlndUpsertStatus, MysqlndErrorInfo, MysqlndStmtUseOrStoreFunc, MysqlndCmdBuffer> {}
+impl<Zv: Copy, MysqlndConnData, EnumMysqlndStmtState: Copy, MysqlndRes, MysqlndParamBind, MysqlndResultBind, MysqlndUpsertStatus: Copy, MysqlndErrorInfo: Copy, MysqlndStmtUseOrStoreFunc: Copy, MysqlndCmdBuffer: Copy> Clone for StMysqlndStmtData<Zv, MysqlndConnData, EnumMysqlndStmtState, MysqlndRes, MysqlndParamBind, MysqlndResultBind, MysqlndUpsertStatus, MysqlndErrorInfo, MysqlndStmtUseOrStoreFunc, MysqlndCmdBuffer> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_stmt (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndStmt<MysqlndStmtData, StMysqlndStmtMethods> {
+    pub data: *mut MysqlndStmtData,
+    pub m: *mut StMysqlndStmtMethods,
+}
+impl<MysqlndStmtData, StMysqlndStmtMethods> Copy for StMysqlndStmt<MysqlndStmtData, StMysqlndStmtMethods> {}
+impl<MysqlndStmtData, StMysqlndStmtMethods> Clone for StMysqlndStmt<MysqlndStmtData, StMysqlndStmtMethods> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_stmt_methods (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndStmtMethods<FuncMysqlndStmtPrepare, FuncMysqlndStmtSendExecute, FuncMysqlndStmtExecute, FuncMysqlndStmtUseResult, FuncMysqlndStmtStoreResult, FuncMysqlndStmtGetResult, FuncMysqlndStmtMoreResults, FuncMysqlndStmtNextResult, FuncMysqlndStmtFreeResult, FuncMysqlndStmtSeekData, FuncMysqlndStmtReset, FuncMysqlndStmtCloseOnServer, FuncMysqlndStmtDtor, FuncMysqlndStmtFetch, FuncMysqlndStmtBindParameters, FuncMysqlndStmtBindOneParameter, FuncMysqlndStmtRefreshBindParam, FuncMysqlndStmtBindResult, FuncMysqlndStmtBindOneResult, FuncMysqlndStmtSendLongData, FuncMysqlndStmtGetResultMetadata, FuncMysqlndStmtGetLastInsertId, FuncMysqlndStmtGetAffectedRows, FuncMysqlndStmtGetNumRows, FuncMysqlndStmtGetParamCount, FuncMysqlndStmtGetFieldCount, FuncMysqlndStmtGetWarningCount, FuncMysqlndStmtGetErrorNo, FuncMysqlndStmtGetErrorStr, FuncMysqlndStmtGetSqlstate, FuncMysqlndStmtGetAttribute, FuncMysqlndStmtSetAttribute, FuncMysqlndStmtAllocParamBind, FuncMysqlndStmtAllocResultBind, FuncMysqlndStmtFreeParameterBind, FuncMysqlndStmtFreeResultBind, FuncMysqlndStmtServerStatus, FuncMysqlndStmtGenerateExecuteRequest, FuncMysqlndStmtParseExecuteResponse, FuncMysqlndStmtFreeStmtContent, FuncMysqlndStmtFlush, FuncMysqlndStmtFreeStmtResult> {
+    pub prepare: FuncMysqlndStmtPrepare,
+    pub send_execute: FuncMysqlndStmtSendExecute,
+    pub execute: FuncMysqlndStmtExecute,
+    pub use_result: FuncMysqlndStmtUseResult,
+    pub store_result: FuncMysqlndStmtStoreResult,
+    pub get_result: FuncMysqlndStmtGetResult,
+    pub more_results: FuncMysqlndStmtMoreResults,
+    pub next_result: FuncMysqlndStmtNextResult,
+    pub free_result: FuncMysqlndStmtFreeResult,
+    pub seek_data: FuncMysqlndStmtSeekData,
+    pub reset: FuncMysqlndStmtReset,
+    pub close_on_server: FuncMysqlndStmtCloseOnServer,
+    pub dtor: FuncMysqlndStmtDtor,
+    pub fetch: FuncMysqlndStmtFetch,
+    pub bind_parameters: FuncMysqlndStmtBindParameters,
+    pub bind_one_parameter: FuncMysqlndStmtBindOneParameter,
+    pub refresh_bind_param: FuncMysqlndStmtRefreshBindParam,
+    pub bind_result: FuncMysqlndStmtBindResult,
+    pub bind_one_result: FuncMysqlndStmtBindOneResult,
+    pub send_long_data: FuncMysqlndStmtSendLongData,
+    pub get_result_metadata: FuncMysqlndStmtGetResultMetadata,
+    pub get_last_insert_id: FuncMysqlndStmtGetLastInsertId,
+    pub get_affected_rows: FuncMysqlndStmtGetAffectedRows,
+    pub get_num_rows: FuncMysqlndStmtGetNumRows,
+    pub get_param_count: FuncMysqlndStmtGetParamCount,
+    pub get_field_count: FuncMysqlndStmtGetFieldCount,
+    pub get_warning_count: FuncMysqlndStmtGetWarningCount,
+    pub get_error_no: FuncMysqlndStmtGetErrorNo,
+    pub get_error_str: FuncMysqlndStmtGetErrorStr,
+    pub get_sqlstate: FuncMysqlndStmtGetSqlstate,
+    pub get_attribute: FuncMysqlndStmtGetAttribute,
+    pub set_attribute: FuncMysqlndStmtSetAttribute,
+    pub alloc_parameter_bind: FuncMysqlndStmtAllocParamBind,
+    pub alloc_result_bind: FuncMysqlndStmtAllocResultBind,
+    pub free_parameter_bind: FuncMysqlndStmtFreeParameterBind,
+    pub free_result_bind: FuncMysqlndStmtFreeResultBind,
+    pub get_server_status: FuncMysqlndStmtServerStatus,
+    pub generate_execute_request: FuncMysqlndStmtGenerateExecuteRequest,
+    pub parse_execute_response: FuncMysqlndStmtParseExecuteResponse,
+    pub free_stmt_content: FuncMysqlndStmtFreeStmtContent,
+    pub flush: FuncMysqlndStmtFlush,
+    pub free_stmt_result: FuncMysqlndStmtFreeStmtResult,
+}
+impl<FuncMysqlndStmtPrepare: Copy, FuncMysqlndStmtSendExecute: Copy, FuncMysqlndStmtExecute: Copy, FuncMysqlndStmtUseResult: Copy, FuncMysqlndStmtStoreResult: Copy, FuncMysqlndStmtGetResult: Copy, FuncMysqlndStmtMoreResults: Copy, FuncMysqlndStmtNextResult: Copy, FuncMysqlndStmtFreeResult: Copy, FuncMysqlndStmtSeekData: Copy, FuncMysqlndStmtReset: Copy, FuncMysqlndStmtCloseOnServer: Copy, FuncMysqlndStmtDtor: Copy, FuncMysqlndStmtFetch: Copy, FuncMysqlndStmtBindParameters: Copy, FuncMysqlndStmtBindOneParameter: Copy, FuncMysqlndStmtRefreshBindParam: Copy, FuncMysqlndStmtBindResult: Copy, FuncMysqlndStmtBindOneResult: Copy, FuncMysqlndStmtSendLongData: Copy, FuncMysqlndStmtGetResultMetadata: Copy, FuncMysqlndStmtGetLastInsertId: Copy, FuncMysqlndStmtGetAffectedRows: Copy, FuncMysqlndStmtGetNumRows: Copy, FuncMysqlndStmtGetParamCount: Copy, FuncMysqlndStmtGetFieldCount: Copy, FuncMysqlndStmtGetWarningCount: Copy, FuncMysqlndStmtGetErrorNo: Copy, FuncMysqlndStmtGetErrorStr: Copy, FuncMysqlndStmtGetSqlstate: Copy, FuncMysqlndStmtGetAttribute: Copy, FuncMysqlndStmtSetAttribute: Copy, FuncMysqlndStmtAllocParamBind: Copy, FuncMysqlndStmtAllocResultBind: Copy, FuncMysqlndStmtFreeParameterBind: Copy, FuncMysqlndStmtFreeResultBind: Copy, FuncMysqlndStmtServerStatus: Copy, FuncMysqlndStmtGenerateExecuteRequest: Copy, FuncMysqlndStmtParseExecuteResponse: Copy, FuncMysqlndStmtFreeStmtContent: Copy, FuncMysqlndStmtFlush: Copy, FuncMysqlndStmtFreeStmtResult: Copy> Copy for StMysqlndStmtMethods<FuncMysqlndStmtPrepare, FuncMysqlndStmtSendExecute, FuncMysqlndStmtExecute, FuncMysqlndStmtUseResult, FuncMysqlndStmtStoreResult, FuncMysqlndStmtGetResult, FuncMysqlndStmtMoreResults, FuncMysqlndStmtNextResult, FuncMysqlndStmtFreeResult, FuncMysqlndStmtSeekData, FuncMysqlndStmtReset, FuncMysqlndStmtCloseOnServer, FuncMysqlndStmtDtor, FuncMysqlndStmtFetch, FuncMysqlndStmtBindParameters, FuncMysqlndStmtBindOneParameter, FuncMysqlndStmtRefreshBindParam, FuncMysqlndStmtBindResult, FuncMysqlndStmtBindOneResult, FuncMysqlndStmtSendLongData, FuncMysqlndStmtGetResultMetadata, FuncMysqlndStmtGetLastInsertId, FuncMysqlndStmtGetAffectedRows, FuncMysqlndStmtGetNumRows, FuncMysqlndStmtGetParamCount, FuncMysqlndStmtGetFieldCount, FuncMysqlndStmtGetWarningCount, FuncMysqlndStmtGetErrorNo, FuncMysqlndStmtGetErrorStr, FuncMysqlndStmtGetSqlstate, FuncMysqlndStmtGetAttribute, FuncMysqlndStmtSetAttribute, FuncMysqlndStmtAllocParamBind, FuncMysqlndStmtAllocResultBind, FuncMysqlndStmtFreeParameterBind, FuncMysqlndStmtFreeResultBind, FuncMysqlndStmtServerStatus, FuncMysqlndStmtGenerateExecuteRequest, FuncMysqlndStmtParseExecuteResponse, FuncMysqlndStmtFreeStmtContent, FuncMysqlndStmtFlush, FuncMysqlndStmtFreeStmtResult> {}
+impl<FuncMysqlndStmtPrepare: Copy, FuncMysqlndStmtSendExecute: Copy, FuncMysqlndStmtExecute: Copy, FuncMysqlndStmtUseResult: Copy, FuncMysqlndStmtStoreResult: Copy, FuncMysqlndStmtGetResult: Copy, FuncMysqlndStmtMoreResults: Copy, FuncMysqlndStmtNextResult: Copy, FuncMysqlndStmtFreeResult: Copy, FuncMysqlndStmtSeekData: Copy, FuncMysqlndStmtReset: Copy, FuncMysqlndStmtCloseOnServer: Copy, FuncMysqlndStmtDtor: Copy, FuncMysqlndStmtFetch: Copy, FuncMysqlndStmtBindParameters: Copy, FuncMysqlndStmtBindOneParameter: Copy, FuncMysqlndStmtRefreshBindParam: Copy, FuncMysqlndStmtBindResult: Copy, FuncMysqlndStmtBindOneResult: Copy, FuncMysqlndStmtSendLongData: Copy, FuncMysqlndStmtGetResultMetadata: Copy, FuncMysqlndStmtGetLastInsertId: Copy, FuncMysqlndStmtGetAffectedRows: Copy, FuncMysqlndStmtGetNumRows: Copy, FuncMysqlndStmtGetParamCount: Copy, FuncMysqlndStmtGetFieldCount: Copy, FuncMysqlndStmtGetWarningCount: Copy, FuncMysqlndStmtGetErrorNo: Copy, FuncMysqlndStmtGetErrorStr: Copy, FuncMysqlndStmtGetSqlstate: Copy, FuncMysqlndStmtGetAttribute: Copy, FuncMysqlndStmtSetAttribute: Copy, FuncMysqlndStmtAllocParamBind: Copy, FuncMysqlndStmtAllocResultBind: Copy, FuncMysqlndStmtFreeParameterBind: Copy, FuncMysqlndStmtFreeResultBind: Copy, FuncMysqlndStmtServerStatus: Copy, FuncMysqlndStmtGenerateExecuteRequest: Copy, FuncMysqlndStmtParseExecuteResponse: Copy, FuncMysqlndStmtFreeStmtContent: Copy, FuncMysqlndStmtFlush: Copy, FuncMysqlndStmtFreeStmtResult: Copy> Clone for StMysqlndStmtMethods<FuncMysqlndStmtPrepare, FuncMysqlndStmtSendExecute, FuncMysqlndStmtExecute, FuncMysqlndStmtUseResult, FuncMysqlndStmtStoreResult, FuncMysqlndStmtGetResult, FuncMysqlndStmtMoreResults, FuncMysqlndStmtNextResult, FuncMysqlndStmtFreeResult, FuncMysqlndStmtSeekData, FuncMysqlndStmtReset, FuncMysqlndStmtCloseOnServer, FuncMysqlndStmtDtor, FuncMysqlndStmtFetch, FuncMysqlndStmtBindParameters, FuncMysqlndStmtBindOneParameter, FuncMysqlndStmtRefreshBindParam, FuncMysqlndStmtBindResult, FuncMysqlndStmtBindOneResult, FuncMysqlndStmtSendLongData, FuncMysqlndStmtGetResultMetadata, FuncMysqlndStmtGetLastInsertId, FuncMysqlndStmtGetAffectedRows, FuncMysqlndStmtGetNumRows, FuncMysqlndStmtGetParamCount, FuncMysqlndStmtGetFieldCount, FuncMysqlndStmtGetWarningCount, FuncMysqlndStmtGetErrorNo, FuncMysqlndStmtGetErrorStr, FuncMysqlndStmtGetSqlstate, FuncMysqlndStmtGetAttribute, FuncMysqlndStmtSetAttribute, FuncMysqlndStmtAllocParamBind, FuncMysqlndStmtAllocResultBind, FuncMysqlndStmtFreeParameterBind, FuncMysqlndStmtFreeResultBind, FuncMysqlndStmtServerStatus, FuncMysqlndStmtGenerateExecuteRequest, FuncMysqlndStmtParseExecuteResponse, FuncMysqlndStmtFreeStmtContent, FuncMysqlndStmtFlush, FuncMysqlndStmtFreeStmtResult> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_result_bind (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndResultBind<Zv> {
+    pub zv: Zv,
+    pub bound: bool,
+}
+impl<Zv: Copy> Copy for StMysqlndResultBind<Zv> {}
+impl<Zv: Copy> Clone for StMysqlndResultBind<Zv> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_param_bind (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndParamBind<Zv, EnumParamBindFlags> {
+    pub zv: Zv,
+    pub type_0: u8,
+    pub flags: EnumParamBindFlags,
+}
+impl<Zv: Copy, EnumParamBindFlags: Copy> Copy for StMysqlndParamBind<Zv, EnumParamBindFlags> {}
+impl<Zv: Copy, EnumParamBindFlags: Copy> Clone for StMysqlndParamBind<Zv, EnumParamBindFlags> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_upsert_status (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndUpsertStatus<StMysqlndUpsertStatusMethods> {
+    pub warning_count: core::ffi::c_uint,
+    pub server_status: core::ffi::c_uint,
+    pub affected_rows: u64,
+    pub last_insert_id: u64,
+    pub m: *mut StMysqlndUpsertStatusMethods,
+}
+impl<StMysqlndUpsertStatusMethods> Copy for StMysqlndUpsertStatus<StMysqlndUpsertStatusMethods> {}
+impl<StMysqlndUpsertStatusMethods> Clone for StMysqlndUpsertStatus<StMysqlndUpsertStatusMethods> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_upsert_status_methods (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndUpsertStatusMethods<FuncMysqlndUpsertStatusReset, FuncMysqlndUpsertStatusSetAffectedRowsToError> {
+    pub reset: FuncMysqlndUpsertStatusReset,
+    pub set_affected_rows_to_error: FuncMysqlndUpsertStatusSetAffectedRowsToError,
+}
+impl<FuncMysqlndUpsertStatusReset: Copy, FuncMysqlndUpsertStatusSetAffectedRowsToError: Copy> Copy for StMysqlndUpsertStatusMethods<FuncMysqlndUpsertStatusReset, FuncMysqlndUpsertStatusSetAffectedRowsToError> {}
+impl<FuncMysqlndUpsertStatusReset: Copy, FuncMysqlndUpsertStatusSetAffectedRowsToError: Copy> Clone for StMysqlndUpsertStatusMethods<FuncMysqlndUpsertStatusReset, FuncMysqlndUpsertStatusSetAffectedRowsToError> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_unbuffered_result (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndUnbufferedResult<MysqlndRowBuffer, MysqlndMemoryPool, StMysqlndPacketRow, MysqlndStmtData, MysqlndFetchRowFunc, FuncMysqlndResRowDecoder, FuncMysqlndResultUnbufferedNumRows, FuncMysqlndResultUnbufferedFetchLengths, FuncMysqlndResultUnbufferedFreeResult> {
+    pub m: StMysqlndResultUnbufferedMethods<MysqlndFetchRowFunc, FuncMysqlndResRowDecoder, FuncMysqlndResultUnbufferedNumRows, FuncMysqlndResultUnbufferedFetchLengths, FuncMysqlndResultUnbufferedFreeResult>,
+    pub row_count: u64,
+    pub last_row_buffer: MysqlndRowBuffer,
+    pub lengths: *mut usize,
+    pub result_set_memory_pool: *mut MysqlndMemoryPool,
+    pub row_packet: *mut StMysqlndPacketRow,
+    pub field_count: core::ffi::c_uint,
+    pub eof_reached: bool,
+    pub stmt: *mut MysqlndStmtData,
+}
+impl<MysqlndRowBuffer: Copy, MysqlndMemoryPool, StMysqlndPacketRow, MysqlndStmtData, MysqlndFetchRowFunc: Copy, FuncMysqlndResRowDecoder: Copy, FuncMysqlndResultUnbufferedNumRows: Copy, FuncMysqlndResultUnbufferedFetchLengths: Copy, FuncMysqlndResultUnbufferedFreeResult: Copy> Copy for StMysqlndUnbufferedResult<MysqlndRowBuffer, MysqlndMemoryPool, StMysqlndPacketRow, MysqlndStmtData, MysqlndFetchRowFunc, FuncMysqlndResRowDecoder, FuncMysqlndResultUnbufferedNumRows, FuncMysqlndResultUnbufferedFetchLengths, FuncMysqlndResultUnbufferedFreeResult> {}
+impl<MysqlndRowBuffer: Copy, MysqlndMemoryPool, StMysqlndPacketRow, MysqlndStmtData, MysqlndFetchRowFunc: Copy, FuncMysqlndResRowDecoder: Copy, FuncMysqlndResultUnbufferedNumRows: Copy, FuncMysqlndResultUnbufferedFetchLengths: Copy, FuncMysqlndResultUnbufferedFreeResult: Copy> Clone for StMysqlndUnbufferedResult<MysqlndRowBuffer, MysqlndMemoryPool, StMysqlndPacketRow, MysqlndStmtData, MysqlndFetchRowFunc, FuncMysqlndResRowDecoder, FuncMysqlndResultUnbufferedNumRows, FuncMysqlndResultUnbufferedFetchLengths, FuncMysqlndResultUnbufferedFreeResult> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_result_unbuffered_methods (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndResultUnbufferedMethods<MysqlndFetchRowFunc, FuncMysqlndResRowDecoder, FuncMysqlndResultUnbufferedNumRows, FuncMysqlndResultUnbufferedFetchLengths, FuncMysqlndResultUnbufferedFreeResult> {
+    pub fetch_row: MysqlndFetchRowFunc,
+    pub row_decoder: FuncMysqlndResRowDecoder,
+    pub num_rows: FuncMysqlndResultUnbufferedNumRows,
+    pub fetch_lengths: FuncMysqlndResultUnbufferedFetchLengths,
+    pub free_result: FuncMysqlndResultUnbufferedFreeResult,
+}
+impl<MysqlndFetchRowFunc: Copy, FuncMysqlndResRowDecoder: Copy, FuncMysqlndResultUnbufferedNumRows: Copy, FuncMysqlndResultUnbufferedFetchLengths: Copy, FuncMysqlndResultUnbufferedFreeResult: Copy> Copy for StMysqlndResultUnbufferedMethods<MysqlndFetchRowFunc, FuncMysqlndResRowDecoder, FuncMysqlndResultUnbufferedNumRows, FuncMysqlndResultUnbufferedFetchLengths, FuncMysqlndResultUnbufferedFreeResult> {}
+impl<MysqlndFetchRowFunc: Copy, FuncMysqlndResRowDecoder: Copy, FuncMysqlndResultUnbufferedNumRows: Copy, FuncMysqlndResultUnbufferedFetchLengths: Copy, FuncMysqlndResultUnbufferedFreeResult: Copy> Clone for StMysqlndResultUnbufferedMethods<MysqlndFetchRowFunc, FuncMysqlndResRowDecoder, FuncMysqlndResultUnbufferedNumRows, FuncMysqlndResultUnbufferedFetchLengths, FuncMysqlndResultUnbufferedFreeResult> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_buffered_result (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndBufferedResult<MysqlndRowBuffer, MysqlndMemoryPool, MysqlndErrorInfo, MysqlndStmtData, MysqlndFetchRowFunc, FuncMysqlndResRowDecoder, FuncMysqlndResultBufferedNumRows, FuncMysqlndResultBufferedFetchLengths, FuncMysqlndResultBufferedDataSeek, FuncMysqlndResultBufferedFreeResult> {
+    pub m: StMysqlndResultBufferedMethods<MysqlndFetchRowFunc, FuncMysqlndResRowDecoder, FuncMysqlndResultBufferedNumRows, FuncMysqlndResultBufferedFetchLengths, FuncMysqlndResultBufferedDataSeek, FuncMysqlndResultBufferedFreeResult>,
+    pub row_buffers: *mut MysqlndRowBuffer,
+    pub row_count: u64,
+    pub lengths: *mut usize,
+    pub result_set_memory_pool: *mut MysqlndMemoryPool,
+    pub references: core::ffi::c_uint,
+    pub error_info: MysqlndErrorInfo,
+    pub field_count: core::ffi::c_uint,
+    pub stmt: *mut MysqlndStmtData,
+    pub current_row: u64,
+    pub unused1: *mut core::ffi::c_void,
+    pub unused2: *mut core::ffi::c_void,
+    pub unused3: *mut core::ffi::c_void,
+}
+impl<MysqlndRowBuffer, MysqlndMemoryPool, MysqlndErrorInfo: Copy, MysqlndStmtData, MysqlndFetchRowFunc: Copy, FuncMysqlndResRowDecoder: Copy, FuncMysqlndResultBufferedNumRows: Copy, FuncMysqlndResultBufferedFetchLengths: Copy, FuncMysqlndResultBufferedDataSeek: Copy, FuncMysqlndResultBufferedFreeResult: Copy> Copy for StMysqlndBufferedResult<MysqlndRowBuffer, MysqlndMemoryPool, MysqlndErrorInfo, MysqlndStmtData, MysqlndFetchRowFunc, FuncMysqlndResRowDecoder, FuncMysqlndResultBufferedNumRows, FuncMysqlndResultBufferedFetchLengths, FuncMysqlndResultBufferedDataSeek, FuncMysqlndResultBufferedFreeResult> {}
+impl<MysqlndRowBuffer, MysqlndMemoryPool, MysqlndErrorInfo: Copy, MysqlndStmtData, MysqlndFetchRowFunc: Copy, FuncMysqlndResRowDecoder: Copy, FuncMysqlndResultBufferedNumRows: Copy, FuncMysqlndResultBufferedFetchLengths: Copy, FuncMysqlndResultBufferedDataSeek: Copy, FuncMysqlndResultBufferedFreeResult: Copy> Clone for StMysqlndBufferedResult<MysqlndRowBuffer, MysqlndMemoryPool, MysqlndErrorInfo, MysqlndStmtData, MysqlndFetchRowFunc, FuncMysqlndResRowDecoder, FuncMysqlndResultBufferedNumRows, FuncMysqlndResultBufferedFetchLengths, FuncMysqlndResultBufferedDataSeek, FuncMysqlndResultBufferedFreeResult> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_result_buffered_methods (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndResultBufferedMethods<MysqlndFetchRowFunc, FuncMysqlndResRowDecoder, FuncMysqlndResultBufferedNumRows, FuncMysqlndResultBufferedFetchLengths, FuncMysqlndResultBufferedDataSeek, FuncMysqlndResultBufferedFreeResult> {
+    pub fetch_row: MysqlndFetchRowFunc,
+    pub row_decoder: FuncMysqlndResRowDecoder,
+    pub num_rows: FuncMysqlndResultBufferedNumRows,
+    pub fetch_lengths: FuncMysqlndResultBufferedFetchLengths,
+    pub data_seek: FuncMysqlndResultBufferedDataSeek,
+    pub free_result: FuncMysqlndResultBufferedFreeResult,
+}
+impl<MysqlndFetchRowFunc: Copy, FuncMysqlndResRowDecoder: Copy, FuncMysqlndResultBufferedNumRows: Copy, FuncMysqlndResultBufferedFetchLengths: Copy, FuncMysqlndResultBufferedDataSeek: Copy, FuncMysqlndResultBufferedFreeResult: Copy> Copy for StMysqlndResultBufferedMethods<MysqlndFetchRowFunc, FuncMysqlndResRowDecoder, FuncMysqlndResultBufferedNumRows, FuncMysqlndResultBufferedFetchLengths, FuncMysqlndResultBufferedDataSeek, FuncMysqlndResultBufferedFreeResult> {}
+impl<MysqlndFetchRowFunc: Copy, FuncMysqlndResRowDecoder: Copy, FuncMysqlndResultBufferedNumRows: Copy, FuncMysqlndResultBufferedFetchLengths: Copy, FuncMysqlndResultBufferedDataSeek: Copy, FuncMysqlndResultBufferedFreeResult: Copy> Clone for StMysqlndResultBufferedMethods<MysqlndFetchRowFunc, FuncMysqlndResRowDecoder, FuncMysqlndResultBufferedNumRows, FuncMysqlndResultBufferedFetchLengths, FuncMysqlndResultBufferedDataSeek, FuncMysqlndResultBufferedFreeResult> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_command_methods (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndCommandMethods<FuncMysqlndExecuteComSetOption, FuncMysqlndExecuteComDebug, FuncMysqlndExecuteComInitDb, FuncMysqlndExecuteComPing, FuncMysqlndExecuteComStatistics, FuncMysqlndExecuteComProcessKill, FuncMysqlndExecuteComRefresh, FuncMysqlndExecuteComQuit, FuncMysqlndExecuteComQuery, FuncMysqlndExecuteComChangeUser, FuncMysqlndExecuteComReapResult, FuncMysqlndExecuteComStmtPrepare, FuncMysqlndExecuteComStmtExecute, FuncMysqlndExecuteComStmtFetch, FuncMysqlndExecuteComStmtReset, FuncMysqlndExecuteComStmtSendLongData, FuncMysqlndExecuteComStmtClose, FuncMysqlndExecuteComEnableSsl, FuncMysqlndExecuteComHandshake> {
+    pub set_option: FuncMysqlndExecuteComSetOption,
+    pub debug: FuncMysqlndExecuteComDebug,
+    pub init_db: FuncMysqlndExecuteComInitDb,
+    pub ping: FuncMysqlndExecuteComPing,
+    pub statistics: FuncMysqlndExecuteComStatistics,
+    pub process_kill: FuncMysqlndExecuteComProcessKill,
+    pub refresh: FuncMysqlndExecuteComRefresh,
+    pub quit: FuncMysqlndExecuteComQuit,
+    pub query: FuncMysqlndExecuteComQuery,
+    pub change_user: FuncMysqlndExecuteComChangeUser,
+    pub reap_result: FuncMysqlndExecuteComReapResult,
+    pub stmt_prepare: FuncMysqlndExecuteComStmtPrepare,
+    pub stmt_execute: FuncMysqlndExecuteComStmtExecute,
+    pub stmt_fetch: FuncMysqlndExecuteComStmtFetch,
+    pub stmt_reset: FuncMysqlndExecuteComStmtReset,
+    pub stmt_send_long_data: FuncMysqlndExecuteComStmtSendLongData,
+    pub stmt_close: FuncMysqlndExecuteComStmtClose,
+    pub enable_ssl: FuncMysqlndExecuteComEnableSsl,
+    pub handshake: FuncMysqlndExecuteComHandshake,
+}
+impl<FuncMysqlndExecuteComSetOption: Copy, FuncMysqlndExecuteComDebug: Copy, FuncMysqlndExecuteComInitDb: Copy, FuncMysqlndExecuteComPing: Copy, FuncMysqlndExecuteComStatistics: Copy, FuncMysqlndExecuteComProcessKill: Copy, FuncMysqlndExecuteComRefresh: Copy, FuncMysqlndExecuteComQuit: Copy, FuncMysqlndExecuteComQuery: Copy, FuncMysqlndExecuteComChangeUser: Copy, FuncMysqlndExecuteComReapResult: Copy, FuncMysqlndExecuteComStmtPrepare: Copy, FuncMysqlndExecuteComStmtExecute: Copy, FuncMysqlndExecuteComStmtFetch: Copy, FuncMysqlndExecuteComStmtReset: Copy, FuncMysqlndExecuteComStmtSendLongData: Copy, FuncMysqlndExecuteComStmtClose: Copy, FuncMysqlndExecuteComEnableSsl: Copy, FuncMysqlndExecuteComHandshake: Copy> Copy for StMysqlndCommandMethods<FuncMysqlndExecuteComSetOption, FuncMysqlndExecuteComDebug, FuncMysqlndExecuteComInitDb, FuncMysqlndExecuteComPing, FuncMysqlndExecuteComStatistics, FuncMysqlndExecuteComProcessKill, FuncMysqlndExecuteComRefresh, FuncMysqlndExecuteComQuit, FuncMysqlndExecuteComQuery, FuncMysqlndExecuteComChangeUser, FuncMysqlndExecuteComReapResult, FuncMysqlndExecuteComStmtPrepare, FuncMysqlndExecuteComStmtExecute, FuncMysqlndExecuteComStmtFetch, FuncMysqlndExecuteComStmtReset, FuncMysqlndExecuteComStmtSendLongData, FuncMysqlndExecuteComStmtClose, FuncMysqlndExecuteComEnableSsl, FuncMysqlndExecuteComHandshake> {}
+impl<FuncMysqlndExecuteComSetOption: Copy, FuncMysqlndExecuteComDebug: Copy, FuncMysqlndExecuteComInitDb: Copy, FuncMysqlndExecuteComPing: Copy, FuncMysqlndExecuteComStatistics: Copy, FuncMysqlndExecuteComProcessKill: Copy, FuncMysqlndExecuteComRefresh: Copy, FuncMysqlndExecuteComQuit: Copy, FuncMysqlndExecuteComQuery: Copy, FuncMysqlndExecuteComChangeUser: Copy, FuncMysqlndExecuteComReapResult: Copy, FuncMysqlndExecuteComStmtPrepare: Copy, FuncMysqlndExecuteComStmtExecute: Copy, FuncMysqlndExecuteComStmtFetch: Copy, FuncMysqlndExecuteComStmtReset: Copy, FuncMysqlndExecuteComStmtSendLongData: Copy, FuncMysqlndExecuteComStmtClose: Copy, FuncMysqlndExecuteComEnableSsl: Copy, FuncMysqlndExecuteComHandshake: Copy> Clone for StMysqlndCommandMethods<FuncMysqlndExecuteComSetOption, FuncMysqlndExecuteComDebug, FuncMysqlndExecuteComInitDb, FuncMysqlndExecuteComPing, FuncMysqlndExecuteComStatistics, FuncMysqlndExecuteComProcessKill, FuncMysqlndExecuteComRefresh, FuncMysqlndExecuteComQuit, FuncMysqlndExecuteComQuery, FuncMysqlndExecuteComChangeUser, FuncMysqlndExecuteComReapResult, FuncMysqlndExecuteComStmtPrepare, FuncMysqlndExecuteComStmtExecute, FuncMysqlndExecuteComStmtFetch, FuncMysqlndExecuteComStmtReset, FuncMysqlndExecuteComStmtSendLongData, FuncMysqlndExecuteComStmtClose, FuncMysqlndExecuteComEnableSsl, FuncMysqlndExecuteComHandshake> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_object_factory_methods (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndObjectFactoryMethods<FuncMysqlndObjectFactoryGetConnection, FuncMysqlndObjectFactoryCloneConnectionObject, FuncMysqlndObjectFactoryGetPreparedStatement, FuncMysqlndObjectFactoryGetPfc, FuncMysqlndObjectFactoryGetVio, FuncMysqlndObjectFactoryGetProtocolPayloadDecoderFactory> {
+    pub get_connection: FuncMysqlndObjectFactoryGetConnection,
+    pub clone_connection_object: FuncMysqlndObjectFactoryCloneConnectionObject,
+    pub get_prepared_statement: FuncMysqlndObjectFactoryGetPreparedStatement,
+    pub get_protocol_frame_codec: FuncMysqlndObjectFactoryGetPfc,
+    pub get_vio: FuncMysqlndObjectFactoryGetVio,
+    pub get_protocol_payload_decoder_factory:
+        FuncMysqlndObjectFactoryGetProtocolPayloadDecoderFactory,
+}
+impl<FuncMysqlndObjectFactoryGetConnection: Copy, FuncMysqlndObjectFactoryCloneConnectionObject: Copy, FuncMysqlndObjectFactoryGetPreparedStatement: Copy, FuncMysqlndObjectFactoryGetPfc: Copy, FuncMysqlndObjectFactoryGetVio: Copy, FuncMysqlndObjectFactoryGetProtocolPayloadDecoderFactory: Copy> Copy for StMysqlndObjectFactoryMethods<FuncMysqlndObjectFactoryGetConnection, FuncMysqlndObjectFactoryCloneConnectionObject, FuncMysqlndObjectFactoryGetPreparedStatement, FuncMysqlndObjectFactoryGetPfc, FuncMysqlndObjectFactoryGetVio, FuncMysqlndObjectFactoryGetProtocolPayloadDecoderFactory> {}
+impl<FuncMysqlndObjectFactoryGetConnection: Copy, FuncMysqlndObjectFactoryCloneConnectionObject: Copy, FuncMysqlndObjectFactoryGetPreparedStatement: Copy, FuncMysqlndObjectFactoryGetPfc: Copy, FuncMysqlndObjectFactoryGetVio: Copy, FuncMysqlndObjectFactoryGetProtocolPayloadDecoderFactory: Copy> Clone for StMysqlndObjectFactoryMethods<FuncMysqlndObjectFactoryGetConnection, FuncMysqlndObjectFactoryCloneConnectionObject, FuncMysqlndObjectFactoryGetPreparedStatement, FuncMysqlndObjectFactoryGetPfc, FuncMysqlndObjectFactoryGetVio, FuncMysqlndObjectFactoryGetProtocolPayloadDecoderFactory> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_protocol_payload_decoder_factory (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndProtocolPayloadDecoderFactory<MysqlndConnData, FuncMysqlndProtocolPayloadDecoderFactoryInitGreetPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitAuthPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitAuthResponsePacket, FuncMysqlndProtocolPayloadDecoderFactoryInitChangeAuthResponsePacket, FuncMysqlndProtocolPayloadDecoderFactoryInitOkPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitCommandPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitEofPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitRsetHeaderPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitResultFieldPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitRowPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitStatsPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitPrepareResponsePacket, FuncMysqlndProtocolPayloadDecoderFactoryInitChangeUserResponsePacket, FuncMysqlndProtocolPayloadDecoderFactoryInitSha256PkRequestPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitSha256PkRequestResponsePacket, FuncMysqlndProtocolPayloadDecoderFactoryInitCachedSha2ResultPacket, FuncMysqlndProtocolPayloadDecoderFactorySendCommand, FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleResponse, FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleOk, FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleEof> {
+    pub conn: *mut MysqlndConnData,
+    pub persistent: bool,
+    pub m: StMysqlndProtocolPayloadDecoderFactoryMethods<FuncMysqlndProtocolPayloadDecoderFactoryInitGreetPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitAuthPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitAuthResponsePacket, FuncMysqlndProtocolPayloadDecoderFactoryInitChangeAuthResponsePacket, FuncMysqlndProtocolPayloadDecoderFactoryInitOkPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitCommandPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitEofPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitRsetHeaderPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitResultFieldPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitRowPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitStatsPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitPrepareResponsePacket, FuncMysqlndProtocolPayloadDecoderFactoryInitChangeUserResponsePacket, FuncMysqlndProtocolPayloadDecoderFactoryInitSha256PkRequestPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitSha256PkRequestResponsePacket, FuncMysqlndProtocolPayloadDecoderFactoryInitCachedSha2ResultPacket, FuncMysqlndProtocolPayloadDecoderFactorySendCommand, FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleResponse, FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleOk, FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleEof>,
+}
+impl<MysqlndConnData, FuncMysqlndProtocolPayloadDecoderFactoryInitGreetPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitAuthPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitAuthResponsePacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitChangeAuthResponsePacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitOkPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitCommandPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitEofPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitRsetHeaderPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitResultFieldPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitRowPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitStatsPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitPrepareResponsePacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitChangeUserResponsePacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitSha256PkRequestPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitSha256PkRequestResponsePacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitCachedSha2ResultPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactorySendCommand: Copy, FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleResponse: Copy, FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleOk: Copy, FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleEof: Copy> Copy for StMysqlndProtocolPayloadDecoderFactory<MysqlndConnData, FuncMysqlndProtocolPayloadDecoderFactoryInitGreetPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitAuthPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitAuthResponsePacket, FuncMysqlndProtocolPayloadDecoderFactoryInitChangeAuthResponsePacket, FuncMysqlndProtocolPayloadDecoderFactoryInitOkPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitCommandPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitEofPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitRsetHeaderPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitResultFieldPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitRowPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitStatsPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitPrepareResponsePacket, FuncMysqlndProtocolPayloadDecoderFactoryInitChangeUserResponsePacket, FuncMysqlndProtocolPayloadDecoderFactoryInitSha256PkRequestPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitSha256PkRequestResponsePacket, FuncMysqlndProtocolPayloadDecoderFactoryInitCachedSha2ResultPacket, FuncMysqlndProtocolPayloadDecoderFactorySendCommand, FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleResponse, FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleOk, FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleEof> {}
+impl<MysqlndConnData, FuncMysqlndProtocolPayloadDecoderFactoryInitGreetPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitAuthPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitAuthResponsePacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitChangeAuthResponsePacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitOkPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitCommandPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitEofPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitRsetHeaderPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitResultFieldPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitRowPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitStatsPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitPrepareResponsePacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitChangeUserResponsePacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitSha256PkRequestPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitSha256PkRequestResponsePacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitCachedSha2ResultPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactorySendCommand: Copy, FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleResponse: Copy, FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleOk: Copy, FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleEof: Copy> Clone for StMysqlndProtocolPayloadDecoderFactory<MysqlndConnData, FuncMysqlndProtocolPayloadDecoderFactoryInitGreetPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitAuthPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitAuthResponsePacket, FuncMysqlndProtocolPayloadDecoderFactoryInitChangeAuthResponsePacket, FuncMysqlndProtocolPayloadDecoderFactoryInitOkPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitCommandPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitEofPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitRsetHeaderPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitResultFieldPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitRowPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitStatsPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitPrepareResponsePacket, FuncMysqlndProtocolPayloadDecoderFactoryInitChangeUserResponsePacket, FuncMysqlndProtocolPayloadDecoderFactoryInitSha256PkRequestPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitSha256PkRequestResponsePacket, FuncMysqlndProtocolPayloadDecoderFactoryInitCachedSha2ResultPacket, FuncMysqlndProtocolPayloadDecoderFactorySendCommand, FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleResponse, FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleOk, FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleEof> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_protocol_payload_decoder_factory_methods (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndProtocolPayloadDecoderFactoryMethods<FuncMysqlndProtocolPayloadDecoderFactoryInitGreetPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitAuthPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitAuthResponsePacket, FuncMysqlndProtocolPayloadDecoderFactoryInitChangeAuthResponsePacket, FuncMysqlndProtocolPayloadDecoderFactoryInitOkPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitCommandPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitEofPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitRsetHeaderPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitResultFieldPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitRowPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitStatsPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitPrepareResponsePacket, FuncMysqlndProtocolPayloadDecoderFactoryInitChangeUserResponsePacket, FuncMysqlndProtocolPayloadDecoderFactoryInitSha256PkRequestPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitSha256PkRequestResponsePacket, FuncMysqlndProtocolPayloadDecoderFactoryInitCachedSha2ResultPacket, FuncMysqlndProtocolPayloadDecoderFactorySendCommand, FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleResponse, FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleOk, FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleEof> {
+    pub init_greet_packet: FuncMysqlndProtocolPayloadDecoderFactoryInitGreetPacket,
+    pub init_auth_packet: FuncMysqlndProtocolPayloadDecoderFactoryInitAuthPacket,
+    pub init_auth_response_packet:
+        FuncMysqlndProtocolPayloadDecoderFactoryInitAuthResponsePacket,
+    pub init_change_auth_response_packet:
+        FuncMysqlndProtocolPayloadDecoderFactoryInitChangeAuthResponsePacket,
+    pub init_ok_packet: FuncMysqlndProtocolPayloadDecoderFactoryInitOkPacket,
+    pub init_command_packet: FuncMysqlndProtocolPayloadDecoderFactoryInitCommandPacket,
+    pub init_eof_packet: FuncMysqlndProtocolPayloadDecoderFactoryInitEofPacket,
+    pub init_rset_header_packet:
+        FuncMysqlndProtocolPayloadDecoderFactoryInitRsetHeaderPacket,
+    pub init_result_field_packet:
+        FuncMysqlndProtocolPayloadDecoderFactoryInitResultFieldPacket,
+    pub init_row_packet: FuncMysqlndProtocolPayloadDecoderFactoryInitRowPacket,
+    pub init_stats_packet: FuncMysqlndProtocolPayloadDecoderFactoryInitStatsPacket,
+    pub init_prepare_response_packet:
+        FuncMysqlndProtocolPayloadDecoderFactoryInitPrepareResponsePacket,
+    pub init_change_user_response_packet:
+        FuncMysqlndProtocolPayloadDecoderFactoryInitChangeUserResponsePacket,
+    pub init_sha256_pk_request_packet:
+        FuncMysqlndProtocolPayloadDecoderFactoryInitSha256PkRequestPacket,
+    pub init_sha256_pk_request_response_packet:
+        FuncMysqlndProtocolPayloadDecoderFactoryInitSha256PkRequestResponsePacket,
+    pub init_cached_sha2_result_packet:
+        FuncMysqlndProtocolPayloadDecoderFactoryInitCachedSha2ResultPacket,
+    pub send_command: FuncMysqlndProtocolPayloadDecoderFactorySendCommand,
+    pub send_command_handle_response:
+        FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleResponse,
+    pub send_command_handle_OK:
+        FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleOk,
+    pub send_command_handle_EOF:
+        FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleEof,
+}
+impl<FuncMysqlndProtocolPayloadDecoderFactoryInitGreetPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitAuthPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitAuthResponsePacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitChangeAuthResponsePacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitOkPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitCommandPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitEofPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitRsetHeaderPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitResultFieldPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitRowPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitStatsPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitPrepareResponsePacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitChangeUserResponsePacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitSha256PkRequestPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitSha256PkRequestResponsePacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitCachedSha2ResultPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactorySendCommand: Copy, FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleResponse: Copy, FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleOk: Copy, FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleEof: Copy> Copy for StMysqlndProtocolPayloadDecoderFactoryMethods<FuncMysqlndProtocolPayloadDecoderFactoryInitGreetPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitAuthPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitAuthResponsePacket, FuncMysqlndProtocolPayloadDecoderFactoryInitChangeAuthResponsePacket, FuncMysqlndProtocolPayloadDecoderFactoryInitOkPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitCommandPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitEofPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitRsetHeaderPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitResultFieldPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitRowPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitStatsPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitPrepareResponsePacket, FuncMysqlndProtocolPayloadDecoderFactoryInitChangeUserResponsePacket, FuncMysqlndProtocolPayloadDecoderFactoryInitSha256PkRequestPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitSha256PkRequestResponsePacket, FuncMysqlndProtocolPayloadDecoderFactoryInitCachedSha2ResultPacket, FuncMysqlndProtocolPayloadDecoderFactorySendCommand, FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleResponse, FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleOk, FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleEof> {}
+impl<FuncMysqlndProtocolPayloadDecoderFactoryInitGreetPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitAuthPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitAuthResponsePacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitChangeAuthResponsePacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitOkPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitCommandPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitEofPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitRsetHeaderPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitResultFieldPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitRowPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitStatsPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitPrepareResponsePacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitChangeUserResponsePacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitSha256PkRequestPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitSha256PkRequestResponsePacket: Copy, FuncMysqlndProtocolPayloadDecoderFactoryInitCachedSha2ResultPacket: Copy, FuncMysqlndProtocolPayloadDecoderFactorySendCommand: Copy, FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleResponse: Copy, FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleOk: Copy, FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleEof: Copy> Clone for StMysqlndProtocolPayloadDecoderFactoryMethods<FuncMysqlndProtocolPayloadDecoderFactoryInitGreetPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitAuthPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitAuthResponsePacket, FuncMysqlndProtocolPayloadDecoderFactoryInitChangeAuthResponsePacket, FuncMysqlndProtocolPayloadDecoderFactoryInitOkPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitCommandPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitEofPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitRsetHeaderPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitResultFieldPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitRowPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitStatsPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitPrepareResponsePacket, FuncMysqlndProtocolPayloadDecoderFactoryInitChangeUserResponsePacket, FuncMysqlndProtocolPayloadDecoderFactoryInitSha256PkRequestPacket, FuncMysqlndProtocolPayloadDecoderFactoryInitSha256PkRequestResponsePacket, FuncMysqlndProtocolPayloadDecoderFactoryInitCachedSha2ResultPacket, FuncMysqlndProtocolPayloadDecoderFactorySendCommand, FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleResponse, FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleOk, FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleEof> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_connection_state (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndConnectionState<MysqlndConnectionState, StMysqlndConnectionStateMethods> {
+    pub state: MysqlndConnectionState,
+    pub m: *mut StMysqlndConnectionStateMethods,
+}
+impl<MysqlndConnectionState: Copy, StMysqlndConnectionStateMethods> Copy for StMysqlndConnectionState<MysqlndConnectionState, StMysqlndConnectionStateMethods> {}
+impl<MysqlndConnectionState: Copy, StMysqlndConnectionStateMethods> Clone for StMysqlndConnectionState<MysqlndConnectionState, StMysqlndConnectionStateMethods> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_connection_state_methods (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndConnectionStateMethods<FuncMysqlndConnectionStateGet, FuncMysqlndConnectionStateSet> {
+    pub get: FuncMysqlndConnectionStateGet,
+    pub set: FuncMysqlndConnectionStateSet,
+}
+impl<FuncMysqlndConnectionStateGet: Copy, FuncMysqlndConnectionStateSet: Copy> Copy for StMysqlndConnectionStateMethods<FuncMysqlndConnectionStateGet, FuncMysqlndConnectionStateSet> {}
+impl<FuncMysqlndConnectionStateGet: Copy, FuncMysqlndConnectionStateSet: Copy> Clone for StMysqlndConnectionStateMethods<FuncMysqlndConnectionStateGet, FuncMysqlndConnectionStateSet> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_infile (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndInfile<FuncMysqlndLocalInfileInit, FuncMysqlndLocalInfileRead, FuncMysqlndLocalInfileError, FuncMysqlndLocalInfileEnd> {
+    pub local_infile_init: FuncMysqlndLocalInfileInit,
+    pub local_infile_read: FuncMysqlndLocalInfileRead,
+    pub local_infile_error: FuncMysqlndLocalInfileError,
+    pub local_infile_end: FuncMysqlndLocalInfileEnd,
+}
+impl<FuncMysqlndLocalInfileInit: Copy, FuncMysqlndLocalInfileRead: Copy, FuncMysqlndLocalInfileError: Copy, FuncMysqlndLocalInfileEnd: Copy> Copy for StMysqlndInfile<FuncMysqlndLocalInfileInit, FuncMysqlndLocalInfileRead, FuncMysqlndLocalInfileError, FuncMysqlndLocalInfileEnd> {}
+impl<FuncMysqlndLocalInfileInit: Copy, FuncMysqlndLocalInfileRead: Copy, FuncMysqlndLocalInfileError: Copy, FuncMysqlndLocalInfileEnd: Copy> Clone for StMysqlndInfile<FuncMysqlndLocalInfileInit, FuncMysqlndLocalInfileRead, FuncMysqlndLocalInfileError, FuncMysqlndLocalInfileEnd> {
+    fn clone(&self) -> Self {
+        *self
     }
 }

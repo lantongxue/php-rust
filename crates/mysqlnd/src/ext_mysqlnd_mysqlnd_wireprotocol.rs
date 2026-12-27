@@ -848,19 +848,9 @@ pub const COM_QUERY: php_mysqlnd_server_command = 3;
 pub const COM_INIT_DB: php_mysqlnd_server_command = 2;
 pub const COM_QUIT: php_mysqlnd_server_command = 1;
 pub const COM_SLEEP: php_mysqlnd_server_command = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_string {
-    pub s: *mut ::core::ffi::c_char,
-    pub l: size_t,
-}
+pub type st_mysqlnd_string = php_zend_layout::StMysqlndString;
 pub type MYSQLND_STRING = st_mysqlnd_string;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_const_string {
-    pub s: *const ::core::ffi::c_char,
-    pub l: size_t,
-}
+pub type st_mysqlnd_const_string = php_zend_layout::StMysqlndConstString;
 pub type MYSQLND_CSTRING = st_mysqlnd_const_string;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -871,48 +861,11 @@ pub struct st_mysqlnd_memory_pool {
         Option<unsafe extern "C" fn(*mut MYSQLND_MEMORY_POOL, size_t) -> *mut ::core::ffi::c_void>,
 }
 pub type MYSQLND_MEMORY_POOL = st_mysqlnd_memory_pool;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_row_buffer {
-    pub ptr: *mut ::core::ffi::c_void,
-    pub size: size_t,
-}
+pub type st_mysqlnd_row_buffer = php_zend_layout::StMysqlndRowBuffer;
 pub type MYSQLND_ROW_BUFFER = st_mysqlnd_row_buffer;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_cmd_buffer {
-    pub buffer: *mut zend_uchar,
-    pub length: size_t,
-}
+pub type st_mysqlnd_cmd_buffer = php_zend_layout::StMysqlndCmdBuffer;
 pub type MYSQLND_CMD_BUFFER = st_mysqlnd_cmd_buffer;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_field {
-    pub sname: *mut zend_string,
-    pub is_numeric: bool,
-    pub num_key: zend_ulong,
-    pub name: *const ::core::ffi::c_char,
-    pub org_name: *const ::core::ffi::c_char,
-    pub table: *const ::core::ffi::c_char,
-    pub org_table: *const ::core::ffi::c_char,
-    pub db: *const ::core::ffi::c_char,
-    pub catalog: *const ::core::ffi::c_char,
-    pub def: *mut ::core::ffi::c_char,
-    pub length: zend_ulong,
-    pub name_length: ::core::ffi::c_uint,
-    pub org_name_length: ::core::ffi::c_uint,
-    pub table_length: ::core::ffi::c_uint,
-    pub org_table_length: ::core::ffi::c_uint,
-    pub db_length: ::core::ffi::c_uint,
-    pub catalog_length: ::core::ffi::c_uint,
-    pub def_length: ::core::ffi::c_uint,
-    pub flags: ::core::ffi::c_uint,
-    pub decimals: ::core::ffi::c_uint,
-    pub charsetnr: ::core::ffi::c_uint,
-    pub type_0: mysqlnd_field_types,
-    pub root: *mut ::core::ffi::c_char,
-    pub root_len: size_t,
-}
+pub type st_mysqlnd_field = php_zend_layout::StMysqlndField<zend_string, mysqlnd_field_types>;
 pub type MYSQLND_FIELD = st_mysqlnd_field;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -923,12 +876,7 @@ pub struct st_mysqlnd_upsert_status {
     pub last_insert_id: uint64_t,
     pub m: *mut st_mysqlnd_upsert_status_methods,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_upsert_status_methods {
-    pub reset: func_mysqlnd_upsert_status__reset,
-    pub set_affected_rows_to_error: func_mysqlnd_upsert_status__set_affected_rows_to_error,
-}
+pub type st_mysqlnd_upsert_status_methods = php_zend_layout::StMysqlndUpsertStatusMethods<func_mysqlnd_upsert_status__reset, func_mysqlnd_upsert_status__set_affected_rows_to_error>;
 pub type func_mysqlnd_upsert_status__set_affected_rows_to_error =
     Option<unsafe extern "C" fn(*mut MYSQLND_UPSERT_STATUS) -> ()>;
 pub type MYSQLND_UPSERT_STATUS = st_mysqlnd_upsert_status;
@@ -944,12 +892,7 @@ pub struct st_mysqlnd_error_info {
     pub persistent: bool,
     pub m: *mut st_mysqlnd_error_info_methods,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_error_info_methods {
-    pub reset: func_mysqlnd_error_info__reset,
-    pub set_client_error: func_mysqlnd_error_info__set_client_error,
-}
+pub type st_mysqlnd_error_info_methods = php_zend_layout::StMysqlndErrorInfoMethods<func_mysqlnd_error_info__reset, func_mysqlnd_error_info__set_client_error>;
 pub type func_mysqlnd_error_info__set_client_error = Option<
     unsafe extern "C" fn(
         *mut MYSQLND_ERROR_INFO,
@@ -983,64 +926,13 @@ pub type func_mysqlnd_local_infile__error = Option<
 >;
 pub type func_mysqlnd_local_infile__end =
     Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_charset {
-    pub nr: ::core::ffi::c_uint,
-    pub name: *const ::core::ffi::c_char,
-    pub collation: *const ::core::ffi::c_char,
-    pub char_minlen: ::core::ffi::c_uint,
-    pub char_maxlen: ::core::ffi::c_uint,
-    pub comment: *const ::core::ffi::c_char,
-    pub mb_charlen: ::core::ffi::c_short,
-    pub mb_valid: ::core::ffi::c_short,
-    pub lowest_mb_byte: ::core::ffi::c_uint,
-}
+pub type st_mysqlnd_charset = php_zend_layout::StMysqlndCharset;
 pub type MYSQLND_CHARSET = st_mysqlnd_charset;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_infile {
-    pub local_infile_init: func_mysqlnd_local_infile__init,
-    pub local_infile_read: func_mysqlnd_local_infile__read,
-    pub local_infile_error: func_mysqlnd_local_infile__error,
-    pub local_infile_end: func_mysqlnd_local_infile__end,
-}
+pub type st_mysqlnd_infile = php_zend_layout::StMysqlndInfile<func_mysqlnd_local_infile__init, func_mysqlnd_local_infile__read, func_mysqlnd_local_infile__error, func_mysqlnd_local_infile__end>;
 pub type MYSQLND_INFILE = st_mysqlnd_infile;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_session_options {
-    pub flags: ::core::ffi::c_uint,
-    pub num_commands: ::core::ffi::c_uint,
-    pub init_commands: *mut *mut ::core::ffi::c_char,
-    pub cfg_file: *mut ::core::ffi::c_char,
-    pub cfg_section: *mut ::core::ffi::c_char,
-    pub auth_protocol: *mut ::core::ffi::c_char,
-    pub connect_attr: *mut HashTable,
-    pub unused1: *mut ::core::ffi::c_char,
-    pub unused2: *mut ::core::ffi::c_char,
-    pub unused3: *mut ::core::ffi::c_char,
-    pub protocol: enum_mysqlnd_session_protocol_type,
-    pub charset_name: *mut ::core::ffi::c_char,
-    pub max_allowed_packet: ::core::ffi::c_uint,
-    pub int_and_float_native: bool,
-    pub local_infile_directory: *mut ::core::ffi::c_char,
-}
+pub type st_mysqlnd_session_options = php_zend_layout::StMysqlndSessionOptions<HashTable, enum_mysqlnd_session_protocol_type>;
 pub type MYSQLND_SESSION_OPTIONS = st_mysqlnd_session_options;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_vio_options {
-    pub timeout_connect: ::core::ffi::c_uint,
-    pub timeout_read: ::core::ffi::c_uint,
-    pub timeout_write: ::core::ffi::c_uint,
-    pub net_read_buffer_size: size_t,
-    pub ssl_key: *mut ::core::ffi::c_char,
-    pub ssl_cert: *mut ::core::ffi::c_char,
-    pub ssl_ca: *mut ::core::ffi::c_char,
-    pub ssl_capath: *mut ::core::ffi::c_char,
-    pub ssl_cipher: *mut ::core::ffi::c_char,
-    pub ssl_passphrase: *mut ::core::ffi::c_char,
-    pub ssl_verify_peer: mysqlnd_ssl_peer,
-}
+pub type st_mysqlnd_vio_options = php_zend_layout::StMysqlndVioOptions<mysqlnd_ssl_peer>;
 pub type mysqlnd_ssl_peer = ::core::ffi::c_uint;
 pub const MYSQLND_SSL_PEER_DONT_VERIFY: mysqlnd_ssl_peer = 2;
 pub const MYSQLND_SSL_PEER_VERIFY: mysqlnd_ssl_peer = 1;
@@ -1120,75 +1012,7 @@ pub struct st_mysqlnd_connection_data {
     pub m: *mut st_mysqlnd_conn_data_methods,
     pub persistent: bool,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_conn_data_methods {
-    pub connect: func_mysqlnd_conn_data__connect,
-    pub escape_string: func_mysqlnd_conn_data__escape_string,
-    pub set_charset: func_mysqlnd_conn_data__set_charset,
-    pub query: func_mysqlnd_conn_data__query,
-    pub send_query: func_mysqlnd_conn_data__send_query,
-    pub reap_query: func_mysqlnd_conn_data__reap_query,
-    pub use_result: func_mysqlnd_conn_data__use_result,
-    pub store_result: func_mysqlnd_conn_data__store_result,
-    pub next_result: func_mysqlnd_conn_data__next_result,
-    pub more_results: func_mysqlnd_conn_data__more_results,
-    pub stmt_init: func_mysqlnd_conn_data__stmt_init,
-    pub refresh_server: func_mysqlnd_conn_data__refresh_server,
-    pub ping: func_mysqlnd_conn_data__ping,
-    pub kill_connection: func_mysqlnd_conn_data__kill_connection,
-    pub select_db: func_mysqlnd_conn_data__select_db,
-    pub server_dump_debug_information: func_mysqlnd_conn_data__server_dump_debug_information,
-    pub change_user: func_mysqlnd_conn_data__change_user,
-    pub get_error_no: func_mysqlnd_conn_data__get_error_no,
-    pub get_error_str: func_mysqlnd_conn_data__get_error_str,
-    pub get_sqlstate: func_mysqlnd_conn_data__get_sqlstate,
-    pub get_thread_id: func_mysqlnd_conn_data__get_thread_id,
-    pub get_statistics: func_mysqlnd_conn_data__get_statistics,
-    pub get_server_version: func_mysqlnd_conn_data__get_server_version,
-    pub get_server_information: func_mysqlnd_conn_data__get_server_information,
-    pub get_server_statistics: func_mysqlnd_conn_data__get_server_statistics,
-    pub get_host_information: func_mysqlnd_conn_data__get_host_information,
-    pub get_protocol_information: func_mysqlnd_conn_data__get_protocol_information,
-    pub get_last_message: func_mysqlnd_conn_data__get_last_message,
-    pub charset_name: func_mysqlnd_conn_data__charset_name,
-    pub list_method: func_mysqlnd_conn_data__list_method,
-    pub get_last_insert_id: func_mysqlnd_conn_data__get_last_insert_id,
-    pub get_affected_rows: func_mysqlnd_conn_data__get_affected_rows,
-    pub get_warning_count: func_mysqlnd_conn_data__get_warning_count,
-    pub get_field_count: func_mysqlnd_conn_data__get_field_count,
-    pub get_server_status: func_mysqlnd_conn_data__get_server_status,
-    pub set_server_option: func_mysqlnd_conn_data__set_server_option,
-    pub set_client_option: func_mysqlnd_conn_data__set_client_option,
-    pub free_contents: func_mysqlnd_conn_data__free_contents,
-    pub free_options: func_mysqlnd_conn_data__free_options,
-    pub dtor: func_mysqlnd_conn_data__dtor,
-    pub query_read_result_set_header: func_mysqlnd_conn_data__query_read_result_set_header,
-    pub get_reference: func_mysqlnd_conn_data__get_reference,
-    pub free_reference: func_mysqlnd_conn_data__free_reference,
-    pub restart_psession: func_mysqlnd_conn_data__restart_psession,
-    pub end_psession: func_mysqlnd_conn_data__end_psession,
-    pub send_close: func_mysqlnd_conn_data__send_close,
-    pub ssl_set: func_mysqlnd_conn_data__ssl_set,
-    pub result_init: func_mysqlnd_conn_data__result_init,
-    pub set_autocommit: func_mysqlnd_conn_data__set_autocommit,
-    pub tx_commit: func_mysqlnd_conn_data__tx_commit,
-    pub tx_rollback: func_mysqlnd_conn_data__tx_rollback,
-    pub tx_begin: func_mysqlnd_conn_data__tx_begin,
-    pub tx_commit_or_rollback: func_mysqlnd_conn_data__tx_commit_or_rollback,
-    pub tx_cor_options_to_string: func_mysqlnd_conn_data__tx_cor_options_to_string,
-    pub tx_savepoint: func_mysqlnd_conn_data__tx_savepoint,
-    pub tx_savepoint_release: func_mysqlnd_conn_data__tx_savepoint_release,
-    pub execute_init_commands: func_mysqlnd_conn_data__execute_init_commands,
-    pub get_updated_connect_flags: func_mysqlnd_conn_data__get_updated_connect_flags,
-    pub connect_handshake: func_mysqlnd_conn_data__connect_handshake,
-    pub fetch_auth_plugin_by_name: func_mysqlnd_conn_data__fetch_auth_plugin_by_name,
-    pub set_client_option_2d: func_mysqlnd_conn_data__set_client_option_2d,
-    pub negotiate_client_api_capabilities:
-        func_mysqlnd_conn_data__negotiate_client_api_capabilities,
-    pub get_client_api_capabilities: func_mysqlnd_conn_data__get_client_api_capabilities,
-    pub get_scheme: func_mysqlnd_conn_data__get_scheme,
-}
+pub type st_mysqlnd_conn_data_methods = php_zend_layout::StMysqlndConnDataMethods<func_mysqlnd_conn_data__connect, func_mysqlnd_conn_data__escape_string, func_mysqlnd_conn_data__set_charset, func_mysqlnd_conn_data__query, func_mysqlnd_conn_data__send_query, func_mysqlnd_conn_data__reap_query, func_mysqlnd_conn_data__use_result, func_mysqlnd_conn_data__store_result, func_mysqlnd_conn_data__next_result, func_mysqlnd_conn_data__more_results, func_mysqlnd_conn_data__stmt_init, func_mysqlnd_conn_data__refresh_server, func_mysqlnd_conn_data__ping, func_mysqlnd_conn_data__kill_connection, func_mysqlnd_conn_data__select_db, func_mysqlnd_conn_data__server_dump_debug_information, func_mysqlnd_conn_data__change_user, func_mysqlnd_conn_data__get_error_no, func_mysqlnd_conn_data__get_error_str, func_mysqlnd_conn_data__get_sqlstate, func_mysqlnd_conn_data__get_thread_id, func_mysqlnd_conn_data__get_statistics, func_mysqlnd_conn_data__get_server_version, func_mysqlnd_conn_data__get_server_information, func_mysqlnd_conn_data__get_server_statistics, func_mysqlnd_conn_data__get_host_information, func_mysqlnd_conn_data__get_protocol_information, func_mysqlnd_conn_data__get_last_message, func_mysqlnd_conn_data__charset_name, func_mysqlnd_conn_data__list_method, func_mysqlnd_conn_data__get_last_insert_id, func_mysqlnd_conn_data__get_affected_rows, func_mysqlnd_conn_data__get_warning_count, func_mysqlnd_conn_data__get_field_count, func_mysqlnd_conn_data__get_server_status, func_mysqlnd_conn_data__set_server_option, func_mysqlnd_conn_data__set_client_option, func_mysqlnd_conn_data__free_contents, func_mysqlnd_conn_data__free_options, func_mysqlnd_conn_data__dtor, func_mysqlnd_conn_data__query_read_result_set_header, func_mysqlnd_conn_data__get_reference, func_mysqlnd_conn_data__free_reference, func_mysqlnd_conn_data__restart_psession, func_mysqlnd_conn_data__end_psession, func_mysqlnd_conn_data__send_close, func_mysqlnd_conn_data__ssl_set, func_mysqlnd_conn_data__result_init, func_mysqlnd_conn_data__set_autocommit, func_mysqlnd_conn_data__tx_commit, func_mysqlnd_conn_data__tx_rollback, func_mysqlnd_conn_data__tx_begin, func_mysqlnd_conn_data__tx_commit_or_rollback, func_mysqlnd_conn_data__tx_cor_options_to_string, func_mysqlnd_conn_data__tx_savepoint, func_mysqlnd_conn_data__tx_savepoint_release, func_mysqlnd_conn_data__execute_init_commands, func_mysqlnd_conn_data__get_updated_connect_flags, func_mysqlnd_conn_data__connect_handshake, func_mysqlnd_conn_data__fetch_auth_plugin_by_name, func_mysqlnd_conn_data__set_client_option_2d, func_mysqlnd_conn_data__negotiate_client_api_capabilities, func_mysqlnd_conn_data__get_client_api_capabilities, func_mysqlnd_conn_data__get_scheme>;
 pub type func_mysqlnd_conn_data__get_scheme = Option<
     unsafe extern "C" fn(
         *mut MYSQLND_CONN_DATA,
@@ -1270,21 +1094,7 @@ pub struct st_mysqlnd_protocol_frame_codec_data {
     pub persistent: bool,
     pub m: st_mysqlnd_protocol_packet_frame_codec_methods,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_protocol_packet_frame_codec_methods {
-    pub init: func_mysqlnd_pfc__init,
-    pub dtor: func_mysqlnd_pfc__dtor,
-    pub reset: func_mysqlnd_pfc__reset,
-    pub set_client_option: func_mysqlnd_pfc__set_client_option,
-    pub decode: func_mysqlnd_pfc__decode,
-    pub encode: func_mysqlnd_pfc__encode,
-    pub send: func_mysqlnd_pfc__send,
-    pub receive: func_mysqlnd_pfc__receive,
-    pub read_compressed_packet_from_stream_and_fill_read_buffer:
-        func_mysqlnd_pfc__read_compressed_packet_from_stream_and_fill_read_buffer,
-    pub free_contents: func_mysqlnd_pfc__free_contents,
-}
+pub type st_mysqlnd_protocol_packet_frame_codec_methods = php_zend_layout::StMysqlndProtocolPacketFrameCodecMethods<func_mysqlnd_pfc__init, func_mysqlnd_pfc__dtor, func_mysqlnd_pfc__reset, func_mysqlnd_pfc__set_client_option, func_mysqlnd_pfc__decode, func_mysqlnd_pfc__encode, func_mysqlnd_pfc__send, func_mysqlnd_pfc__receive, func_mysqlnd_pfc__read_compressed_packet_from_stream_and_fill_read_buffer, func_mysqlnd_pfc__free_contents>;
 pub type func_mysqlnd_pfc__free_contents = Option<unsafe extern "C" fn(*mut MYSQLND_PFC) -> ()>;
 pub type MYSQLND_PFC = st_mysqlnd_protocol_frame_codec;
 #[derive(Copy, Clone)]
@@ -1304,12 +1114,7 @@ pub type func_mysqlnd_pfc__read_compressed_packet_from_stream_and_fill_read_buff
     ) -> enum_func_status,
 >;
 pub type MYSQLND_STATS = st_mysqlnd_stats;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_stats {
-    pub count: size_t,
-    pub values: [uint64_t; 0],
-}
+pub type st_mysqlnd_stats = php_zend_layout::StMysqlndStats;
 pub type MYSQLND_VIO = st_mysqlnd_vio;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1327,28 +1132,7 @@ pub struct st_mysqlnd_vio_data {
     pub persistent: bool,
     pub m: st_mysqlnd_vio_methods,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_vio_methods {
-    pub init: func_mysqlnd_vio__init,
-    pub dtor: func_mysqlnd_vio__dtor,
-    pub connect: func_mysqlnd_vio__connect,
-    pub close_stream: func_mysqlnd_vio__close_stream,
-    pub open_pipe: func_mysqlnd_vio__open_stream,
-    pub open_tcp_or_unix: func_mysqlnd_vio__open_stream,
-    pub get_stream: func_mysqlnd_vio__get_stream,
-    pub set_stream: func_mysqlnd_vio__set_stream,
-    pub has_valid_stream: func_mysqlnd_vio__has_valid_stream,
-    pub get_open_stream: func_mysqlnd_vio__get_open_stream,
-    pub set_client_option: func_mysqlnd_vio__set_client_option,
-    pub post_connect_set_opt: func_mysqlnd_vio__post_connect_set_opt,
-    pub enable_ssl: func_mysqlnd_vio__enable_ssl,
-    pub disable_ssl: func_mysqlnd_vio__disable_ssl,
-    pub network_read: func_mysqlnd_vio__network_read,
-    pub network_write: func_mysqlnd_vio__network_write,
-    pub consume_uneaten_data: func_mysqlnd_vio__consume_uneaten_data,
-    pub free_contents: func_mysqlnd_vio__free_contents,
-}
+pub type st_mysqlnd_vio_methods = php_zend_layout::StMysqlndVioMethods<func_mysqlnd_vio__init, func_mysqlnd_vio__dtor, func_mysqlnd_vio__connect, func_mysqlnd_vio__close_stream, func_mysqlnd_vio__open_stream, func_mysqlnd_vio__get_stream, func_mysqlnd_vio__set_stream, func_mysqlnd_vio__has_valid_stream, func_mysqlnd_vio__get_open_stream, func_mysqlnd_vio__set_client_option, func_mysqlnd_vio__post_connect_set_opt, func_mysqlnd_vio__enable_ssl, func_mysqlnd_vio__disable_ssl, func_mysqlnd_vio__network_read, func_mysqlnd_vio__network_write, func_mysqlnd_vio__consume_uneaten_data, func_mysqlnd_vio__free_contents>;
 pub type func_mysqlnd_vio__free_contents = Option<unsafe extern "C" fn(*mut MYSQLND_VIO) -> ()>;
 pub type func_mysqlnd_vio__consume_uneaten_data =
     Option<unsafe extern "C" fn(*mut MYSQLND_VIO, php_mysqlnd_server_command) -> size_t>;
@@ -1477,31 +1261,8 @@ pub type func_mysqlnd_pfc__init = Option<
     unsafe extern "C" fn(*mut MYSQLND_PFC, *mut MYSQLND_STATS, *mut MYSQLND_ERROR_INFO) -> (),
 >;
 pub type MYSQLND_READ_BUFFER = st_mysqlnd_read_buffer;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_read_buffer {
-    pub data: *mut zend_uchar,
-    pub offset: size_t,
-    pub size: size_t,
-    pub len: size_t,
-    pub is_empty: Option<unsafe extern "C" fn(*const st_mysqlnd_read_buffer) -> bool>,
-    pub read:
-        Option<unsafe extern "C" fn(*mut st_mysqlnd_read_buffer, size_t, *mut zend_uchar) -> ()>,
-    pub bytes_left: Option<unsafe extern "C" fn(*const st_mysqlnd_read_buffer) -> size_t>,
-    pub free_buffer: Option<unsafe extern "C" fn(*mut *mut st_mysqlnd_read_buffer) -> ()>,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_plugin_header {
-    pub plugin_api_version: ::core::ffi::c_uint,
-    pub plugin_name: *const ::core::ffi::c_char,
-    pub plugin_version: zend_ulong,
-    pub plugin_string_version: *const ::core::ffi::c_char,
-    pub plugin_license: *const ::core::ffi::c_char,
-    pub plugin_author: *const ::core::ffi::c_char,
-    pub plugin_stats: C2RustUnnamed_17,
-    pub m: C2RustUnnamed_16,
-}
+pub type st_mysqlnd_read_buffer = php_zend_layout::StMysqlndReadBuffer;
+pub type st_mysqlnd_plugin_header = php_zend_layout::StMysqlndPluginHeader<C2RustUnnamed_17, C2RustUnnamed_16>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_16 {
@@ -1575,36 +1336,7 @@ pub struct st_mysqlnd_res {
     pub memory_pool: *mut MYSQLND_MEMORY_POOL,
     pub m: st_mysqlnd_res_methods,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_res_methods {
-    pub fetch_row: mysqlnd_fetch_row_func,
-    pub use_result: func_mysqlnd_res__use_result,
-    pub store_result: func_mysqlnd_res__store_result,
-    pub fetch_into: func_mysqlnd_res__fetch_into,
-    pub fetch_row_c: func_mysqlnd_res__fetch_row_c,
-    pub num_rows: func_mysqlnd_res__num_rows,
-    pub num_fields: func_mysqlnd_res__num_fields,
-    pub skip_result: func_mysqlnd_res__skip_result,
-    pub seek_data: func_mysqlnd_res__seek_data,
-    pub seek_field: func_mysqlnd_res__seek_field,
-    pub field_tell: func_mysqlnd_res__field_tell,
-    pub fetch_field: func_mysqlnd_res__fetch_field,
-    pub fetch_field_direct: func_mysqlnd_res__fetch_field_direct,
-    pub fetch_fields: func_mysqlnd_res__fetch_fields,
-    pub read_result_metadata: func_mysqlnd_res__read_result_metadata,
-    pub fetch_lengths: func_mysqlnd_res__fetch_lengths,
-    pub store_result_fetch_data: func_mysqlnd_res__store_result_fetch_data,
-    pub free_result_buffers: func_mysqlnd_res__free_result_buffers,
-    pub free_result: func_mysqlnd_res__free_result,
-    pub free_result_contents: func_mysqlnd_res__free_result_contents,
-    pub result_meta_init: func_mysqlnd_res__result_meta_init,
-    pub unused1: *mut ::core::ffi::c_void,
-    pub unused2: *mut ::core::ffi::c_void,
-    pub unused3: *mut ::core::ffi::c_void,
-    pub unused4: *mut ::core::ffi::c_void,
-    pub unused5: *mut ::core::ffi::c_void,
-}
+pub type st_mysqlnd_res_methods = php_zend_layout::StMysqlndResMethods<mysqlnd_fetch_row_func, func_mysqlnd_res__use_result, func_mysqlnd_res__store_result, func_mysqlnd_res__fetch_into, func_mysqlnd_res__fetch_row_c, func_mysqlnd_res__num_rows, func_mysqlnd_res__num_fields, func_mysqlnd_res__skip_result, func_mysqlnd_res__seek_data, func_mysqlnd_res__seek_field, func_mysqlnd_res__field_tell, func_mysqlnd_res__fetch_field, func_mysqlnd_res__fetch_field_direct, func_mysqlnd_res__fetch_fields, func_mysqlnd_res__read_result_metadata, func_mysqlnd_res__fetch_lengths, func_mysqlnd_res__store_result_fetch_data, func_mysqlnd_res__free_result_buffers, func_mysqlnd_res__free_result, func_mysqlnd_res__free_result_contents, func_mysqlnd_res__result_meta_init>;
 pub type func_mysqlnd_res__result_meta_init = Option<
     unsafe extern "C" fn(*mut MYSQLND_RES, ::core::ffi::c_uint) -> *mut MYSQLND_RES_METADATA,
 >;
@@ -1617,18 +1349,7 @@ pub struct st_mysqlnd_result_metadata {
     pub current_field: ::core::ffi::c_uint,
     pub field_count: ::core::ffi::c_uint,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_res_meta_methods {
-    pub fetch_field: func_mysqlnd_res_meta__fetch_field,
-    pub fetch_field_direct: func_mysqlnd_res_meta__fetch_field_direct,
-    pub fetch_fields: func_mysqlnd_res_meta__fetch_fields,
-    pub field_tell: func_mysqlnd_res_meta__field_tell,
-    pub field_seek: func_mysqlnd_res_meta__field_seek,
-    pub read_metadata: func_mysqlnd_res_meta__read_metadata,
-    pub clone_metadata: func_mysqlnd_res_meta__clone_metadata,
-    pub free_metadata: func_mysqlnd_res_meta__free_metadata,
-}
+pub type st_mysqlnd_res_meta_methods = php_zend_layout::StMysqlndResMetaMethods<func_mysqlnd_res_meta__fetch_field, func_mysqlnd_res_meta__fetch_field_direct, func_mysqlnd_res_meta__fetch_fields, func_mysqlnd_res_meta__field_tell, func_mysqlnd_res_meta__field_seek, func_mysqlnd_res_meta__read_metadata, func_mysqlnd_res_meta__clone_metadata, func_mysqlnd_res_meta__free_metadata>;
 pub type func_mysqlnd_res_meta__free_metadata =
     Option<unsafe extern "C" fn(*mut MYSQLND_RES_METADATA) -> ()>;
 pub type func_mysqlnd_res_meta__clone_metadata = Option<
@@ -1705,33 +1426,7 @@ pub type func_mysqlnd_res__store_result = Option<
     ) -> *mut MYSQLND_RES,
 >;
 pub type MYSQLND_STMT_DATA = st_mysqlnd_stmt_data;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_stmt_data {
-    pub conn: *mut MYSQLND_CONN_DATA,
-    pub stmt_id: zend_ulong,
-    pub flags: zend_ulong,
-    pub state: enum_mysqlnd_stmt_state,
-    pub result: *mut MYSQLND_RES,
-    pub field_count: ::core::ffi::c_uint,
-    pub param_count: ::core::ffi::c_uint,
-    pub send_types_to_server: ::core::ffi::c_uchar,
-    pub param_bind: *mut MYSQLND_PARAM_BIND,
-    pub result_bind: *mut MYSQLND_RESULT_BIND,
-    pub upsert_status: *mut MYSQLND_UPSERT_STATUS,
-    pub upsert_status_impl: MYSQLND_UPSERT_STATUS,
-    pub error_info: *mut MYSQLND_ERROR_INFO,
-    pub error_info_impl: MYSQLND_ERROR_INFO,
-    pub update_max_length: bool,
-    pub cursor_exists: bool,
-    pub default_rset_handler: mysqlnd_stmt_use_or_store_func,
-    pub execute_read_cb: zval,
-    pub execute_err_cb: zval,
-    pub in_execute_read_cb: bool,
-    pub in_execute_err_cb: bool,
-    pub execute_cmd_buffer: MYSQLND_CMD_BUFFER,
-    pub execute_count: ::core::ffi::c_uint,
-}
+pub type st_mysqlnd_stmt_data = php_zend_layout::StMysqlndStmtData<zval, MYSQLND_CONN_DATA, enum_mysqlnd_stmt_state, MYSQLND_RES, MYSQLND_PARAM_BIND, MYSQLND_RESULT_BIND, MYSQLND_UPSERT_STATUS, MYSQLND_ERROR_INFO, mysqlnd_stmt_use_or_store_func, MYSQLND_CMD_BUFFER>;
 pub type mysqlnd_stmt_use_or_store_func =
     Option<unsafe extern "C" fn(*mut MYSQLND_STMT) -> *mut MYSQLND_RES>;
 pub type MYSQLND_STMT = st_mysqlnd_stmt;
@@ -1741,52 +1436,7 @@ pub struct st_mysqlnd_stmt {
     pub data: *mut MYSQLND_STMT_DATA,
     pub m: *mut st_mysqlnd_stmt_methods,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_stmt_methods {
-    pub prepare: func_mysqlnd_stmt__prepare,
-    pub send_execute: func_mysqlnd_stmt__send_execute,
-    pub execute: func_mysqlnd_stmt__execute,
-    pub use_result: func_mysqlnd_stmt__use_result,
-    pub store_result: func_mysqlnd_stmt__store_result,
-    pub get_result: func_mysqlnd_stmt__get_result,
-    pub more_results: func_mysqlnd_stmt__more_results,
-    pub next_result: func_mysqlnd_stmt__next_result,
-    pub free_result: func_mysqlnd_stmt__free_result,
-    pub seek_data: func_mysqlnd_stmt__seek_data,
-    pub reset: func_mysqlnd_stmt__reset,
-    pub close_on_server: func_mysqlnd_stmt__close_on_server,
-    pub dtor: func_mysqlnd_stmt__dtor,
-    pub fetch: func_mysqlnd_stmt__fetch,
-    pub bind_parameters: func_mysqlnd_stmt__bind_parameters,
-    pub bind_one_parameter: func_mysqlnd_stmt__bind_one_parameter,
-    pub refresh_bind_param: func_mysqlnd_stmt__refresh_bind_param,
-    pub bind_result: func_mysqlnd_stmt__bind_result,
-    pub bind_one_result: func_mysqlnd_stmt__bind_one_result,
-    pub send_long_data: func_mysqlnd_stmt__send_long_data,
-    pub get_result_metadata: func_mysqlnd_stmt__get_result_metadata,
-    pub get_last_insert_id: func_mysqlnd_stmt__get_last_insert_id,
-    pub get_affected_rows: func_mysqlnd_stmt__get_affected_rows,
-    pub get_num_rows: func_mysqlnd_stmt__get_num_rows,
-    pub get_param_count: func_mysqlnd_stmt__get_param_count,
-    pub get_field_count: func_mysqlnd_stmt__get_field_count,
-    pub get_warning_count: func_mysqlnd_stmt__get_warning_count,
-    pub get_error_no: func_mysqlnd_stmt__get_error_no,
-    pub get_error_str: func_mysqlnd_stmt__get_error_str,
-    pub get_sqlstate: func_mysqlnd_stmt__get_sqlstate,
-    pub get_attribute: func_mysqlnd_stmt__get_attribute,
-    pub set_attribute: func_mysqlnd_stmt__set_attribute,
-    pub alloc_parameter_bind: func_mysqlnd_stmt__alloc_param_bind,
-    pub alloc_result_bind: func_mysqlnd_stmt__alloc_result_bind,
-    pub free_parameter_bind: func_mysqlnd_stmt__free_parameter_bind,
-    pub free_result_bind: func_mysqlnd_stmt__free_result_bind,
-    pub get_server_status: func_mysqlnd_stmt__server_status,
-    pub generate_execute_request: func_mysqlnd_stmt__generate_execute_request,
-    pub parse_execute_response: func_mysqlnd_stmt__parse_execute_response,
-    pub free_stmt_content: func_mysqlnd_stmt__free_stmt_content,
-    pub flush: func_mysqlnd_stmt__flush,
-    pub free_stmt_result: func_mysqlnd_stmt__free_stmt_result,
-}
+pub type st_mysqlnd_stmt_methods = php_zend_layout::StMysqlndStmtMethods<func_mysqlnd_stmt__prepare, func_mysqlnd_stmt__send_execute, func_mysqlnd_stmt__execute, func_mysqlnd_stmt__use_result, func_mysqlnd_stmt__store_result, func_mysqlnd_stmt__get_result, func_mysqlnd_stmt__more_results, func_mysqlnd_stmt__next_result, func_mysqlnd_stmt__free_result, func_mysqlnd_stmt__seek_data, func_mysqlnd_stmt__reset, func_mysqlnd_stmt__close_on_server, func_mysqlnd_stmt__dtor, func_mysqlnd_stmt__fetch, func_mysqlnd_stmt__bind_parameters, func_mysqlnd_stmt__bind_one_parameter, func_mysqlnd_stmt__refresh_bind_param, func_mysqlnd_stmt__bind_result, func_mysqlnd_stmt__bind_one_result, func_mysqlnd_stmt__send_long_data, func_mysqlnd_stmt__get_result_metadata, func_mysqlnd_stmt__get_last_insert_id, func_mysqlnd_stmt__get_affected_rows, func_mysqlnd_stmt__get_num_rows, func_mysqlnd_stmt__get_param_count, func_mysqlnd_stmt__get_field_count, func_mysqlnd_stmt__get_warning_count, func_mysqlnd_stmt__get_error_no, func_mysqlnd_stmt__get_error_str, func_mysqlnd_stmt__get_sqlstate, func_mysqlnd_stmt__get_attribute, func_mysqlnd_stmt__set_attribute, func_mysqlnd_stmt__alloc_param_bind, func_mysqlnd_stmt__alloc_result_bind, func_mysqlnd_stmt__free_parameter_bind, func_mysqlnd_stmt__free_result_bind, func_mysqlnd_stmt__server_status, func_mysqlnd_stmt__generate_execute_request, func_mysqlnd_stmt__parse_execute_response, func_mysqlnd_stmt__free_stmt_content, func_mysqlnd_stmt__flush, func_mysqlnd_stmt__free_stmt_result>;
 pub type func_mysqlnd_stmt__free_stmt_result =
     Option<unsafe extern "C" fn(*mut MYSQLND_STMT) -> ()>;
 pub type func_mysqlnd_stmt__flush =
@@ -1812,22 +1462,11 @@ pub type func_mysqlnd_stmt__server_status =
 pub type func_mysqlnd_stmt__free_result_bind =
     Option<unsafe extern "C" fn(*mut MYSQLND_STMT, *mut MYSQLND_RESULT_BIND) -> ()>;
 pub type MYSQLND_RESULT_BIND = st_mysqlnd_result_bind;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_result_bind {
-    pub zv: zval,
-    pub bound: bool,
-}
+pub type st_mysqlnd_result_bind = php_zend_layout::StMysqlndResultBind<zval>;
 pub type func_mysqlnd_stmt__free_parameter_bind =
     Option<unsafe extern "C" fn(*mut MYSQLND_STMT, *mut MYSQLND_PARAM_BIND) -> ()>;
 pub type MYSQLND_PARAM_BIND = st_mysqlnd_param_bind;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_param_bind {
-    pub zv: zval,
-    pub type_0: zend_uchar,
-    pub flags: enum_param_bind_flags,
-}
+pub type st_mysqlnd_param_bind = php_zend_layout::StMysqlndParamBind<zval, enum_param_bind_flags>;
 pub type func_mysqlnd_stmt__alloc_result_bind =
     Option<unsafe extern "C" fn(*mut MYSQLND_STMT) -> *mut MYSQLND_RESULT_BIND>;
 pub type func_mysqlnd_stmt__alloc_param_bind =
@@ -1982,15 +1621,7 @@ pub struct st_mysqlnd_packet_methods {
         Option<unsafe extern "C" fn(*mut MYSQLND_CONN_DATA, *mut ::core::ffi::c_void) -> size_t>,
     pub free_mem: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_result_unbuffered_methods {
-    pub fetch_row: mysqlnd_fetch_row_func,
-    pub row_decoder: func_mysqlnd_res__row_decoder,
-    pub num_rows: func_mysqlnd_result_unbuffered__num_rows,
-    pub fetch_lengths: func_mysqlnd_result_unbuffered__fetch_lengths,
-    pub free_result: func_mysqlnd_result_unbuffered__free_result,
-}
+pub type st_mysqlnd_result_unbuffered_methods = php_zend_layout::StMysqlndResultUnbufferedMethods<mysqlnd_fetch_row_func, func_mysqlnd_res__row_decoder, func_mysqlnd_result_unbuffered__num_rows, func_mysqlnd_result_unbuffered__fetch_lengths, func_mysqlnd_result_unbuffered__free_result>;
 pub type func_mysqlnd_result_unbuffered__free_result =
     Option<unsafe extern "C" fn(*mut MYSQLND_RES_UNBUFFERED, *mut MYSQLND_STATS) -> ()>;
 pub type func_mysqlnd_result_unbuffered__fetch_lengths =
@@ -2025,16 +1656,7 @@ pub struct st_mysqlnd_buffered_result {
     pub unused2: *mut ::core::ffi::c_void,
     pub unused3: *mut ::core::ffi::c_void,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_result_buffered_methods {
-    pub fetch_row: mysqlnd_fetch_row_func,
-    pub row_decoder: func_mysqlnd_res__row_decoder,
-    pub num_rows: func_mysqlnd_result_buffered__num_rows,
-    pub fetch_lengths: func_mysqlnd_result_buffered__fetch_lengths,
-    pub data_seek: func_mysqlnd_result_buffered__data_seek,
-    pub free_result: func_mysqlnd_result_buffered__free_result,
-}
+pub type st_mysqlnd_result_buffered_methods = php_zend_layout::StMysqlndResultBufferedMethods<mysqlnd_fetch_row_func, func_mysqlnd_res__row_decoder, func_mysqlnd_result_buffered__num_rows, func_mysqlnd_result_buffered__fetch_lengths, func_mysqlnd_result_buffered__data_seek, func_mysqlnd_result_buffered__free_result>;
 pub type func_mysqlnd_result_buffered__free_result =
     Option<unsafe extern "C" fn(*mut MYSQLND_RES_BUFFERED) -> ()>;
 pub type func_mysqlnd_result_buffered__data_seek =
@@ -2198,29 +1820,7 @@ pub type func_mysqlnd_conn_data__connect = Option<
         ::core::ffi::c_uint,
     ) -> enum_func_status,
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_command_methods {
-    pub set_option: func_mysqlnd_execute_com_set_option,
-    pub debug: func_mysqlnd_execute_com_debug,
-    pub init_db: func_mysqlnd_execute_com_init_db,
-    pub ping: func_mysqlnd_execute_com_ping,
-    pub statistics: func_mysqlnd_execute_com_statistics,
-    pub process_kill: func_mysqlnd_execute_com_process_kill,
-    pub refresh: func_mysqlnd_execute_com_refresh,
-    pub quit: func_mysqlnd_execute_com_quit,
-    pub query: func_mysqlnd_execute_com_query,
-    pub change_user: func_mysqlnd_execute_com_change_user,
-    pub reap_result: func_mysqlnd_execute_com_reap_result,
-    pub stmt_prepare: func_mysqlnd_execute_com_stmt_prepare,
-    pub stmt_execute: func_mysqlnd_execute_com_stmt_execute,
-    pub stmt_fetch: func_mysqlnd_execute_com_stmt_fetch,
-    pub stmt_reset: func_mysqlnd_execute_com_stmt_reset,
-    pub stmt_send_long_data: func_mysqlnd_execute_com_stmt_send_long_data,
-    pub stmt_close: func_mysqlnd_execute_com_stmt_close,
-    pub enable_ssl: func_mysqlnd_execute_com_enable_ssl,
-    pub handshake: func_mysqlnd_execute_com_handshake,
-}
+pub type st_mysqlnd_command_methods = php_zend_layout::StMysqlndCommandMethods<func_mysqlnd_execute_com_set_option, func_mysqlnd_execute_com_debug, func_mysqlnd_execute_com_init_db, func_mysqlnd_execute_com_ping, func_mysqlnd_execute_com_statistics, func_mysqlnd_execute_com_process_kill, func_mysqlnd_execute_com_refresh, func_mysqlnd_execute_com_quit, func_mysqlnd_execute_com_query, func_mysqlnd_execute_com_change_user, func_mysqlnd_execute_com_reap_result, func_mysqlnd_execute_com_stmt_prepare, func_mysqlnd_execute_com_stmt_execute, func_mysqlnd_execute_com_stmt_fetch, func_mysqlnd_execute_com_stmt_reset, func_mysqlnd_execute_com_stmt_send_long_data, func_mysqlnd_execute_com_stmt_close, func_mysqlnd_execute_com_enable_ssl, func_mysqlnd_execute_com_handshake>;
 pub type func_mysqlnd_execute_com_handshake = Option<
     unsafe extern "C" fn(
         *mut MYSQLND_CONN_DATA,
@@ -2299,42 +1899,7 @@ pub struct st_mysqlnd_protocol_payload_decoder_factory {
     pub persistent: bool,
     pub m: st_mysqlnd_protocol_payload_decoder_factory_methods,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_protocol_payload_decoder_factory_methods {
-    pub init_greet_packet: func_mysqlnd_protocol_payload_decoder_factory__init_greet_packet,
-    pub init_auth_packet: func_mysqlnd_protocol_payload_decoder_factory__init_auth_packet,
-    pub init_auth_response_packet:
-        func_mysqlnd_protocol_payload_decoder_factory__init_auth_response_packet,
-    pub init_change_auth_response_packet:
-        func_mysqlnd_protocol_payload_decoder_factory__init_change_auth_response_packet,
-    pub init_ok_packet: func_mysqlnd_protocol_payload_decoder_factory__init_ok_packet,
-    pub init_command_packet: func_mysqlnd_protocol_payload_decoder_factory__init_command_packet,
-    pub init_eof_packet: func_mysqlnd_protocol_payload_decoder_factory__init_eof_packet,
-    pub init_rset_header_packet:
-        func_mysqlnd_protocol_payload_decoder_factory__init_rset_header_packet,
-    pub init_result_field_packet:
-        func_mysqlnd_protocol_payload_decoder_factory__init_result_field_packet,
-    pub init_row_packet: func_mysqlnd_protocol_payload_decoder_factory__init_row_packet,
-    pub init_stats_packet: func_mysqlnd_protocol_payload_decoder_factory__init_stats_packet,
-    pub init_prepare_response_packet:
-        func_mysqlnd_protocol_payload_decoder_factory__init_prepare_response_packet,
-    pub init_change_user_response_packet:
-        func_mysqlnd_protocol_payload_decoder_factory__init_change_user_response_packet,
-    pub init_sha256_pk_request_packet:
-        func_mysqlnd_protocol_payload_decoder_factory__init_sha256_pk_request_packet,
-    pub init_sha256_pk_request_response_packet:
-        func_mysqlnd_protocol_payload_decoder_factory__init_sha256_pk_request_response_packet,
-    pub init_cached_sha2_result_packet:
-        func_mysqlnd_protocol_payload_decoder_factory__init_cached_sha2_result_packet,
-    pub send_command: func_mysqlnd_protocol_payload_decoder_factory__send_command,
-    pub send_command_handle_response:
-        func_mysqlnd_protocol_payload_decoder_factory__send_command_handle_response,
-    pub send_command_handle_OK:
-        func_mysqlnd_protocol_payload_decoder_factory__send_command_handle_OK,
-    pub send_command_handle_EOF:
-        func_mysqlnd_protocol_payload_decoder_factory__send_command_handle_EOF,
-}
+pub type st_mysqlnd_protocol_payload_decoder_factory_methods = php_zend_layout::StMysqlndProtocolPayloadDecoderFactoryMethods<func_mysqlnd_protocol_payload_decoder_factory__init_greet_packet, func_mysqlnd_protocol_payload_decoder_factory__init_auth_packet, func_mysqlnd_protocol_payload_decoder_factory__init_auth_response_packet, func_mysqlnd_protocol_payload_decoder_factory__init_change_auth_response_packet, func_mysqlnd_protocol_payload_decoder_factory__init_ok_packet, func_mysqlnd_protocol_payload_decoder_factory__init_command_packet, func_mysqlnd_protocol_payload_decoder_factory__init_eof_packet, func_mysqlnd_protocol_payload_decoder_factory__init_rset_header_packet, func_mysqlnd_protocol_payload_decoder_factory__init_result_field_packet, func_mysqlnd_protocol_payload_decoder_factory__init_row_packet, func_mysqlnd_protocol_payload_decoder_factory__init_stats_packet, func_mysqlnd_protocol_payload_decoder_factory__init_prepare_response_packet, func_mysqlnd_protocol_payload_decoder_factory__init_change_user_response_packet, func_mysqlnd_protocol_payload_decoder_factory__init_sha256_pk_request_packet, func_mysqlnd_protocol_payload_decoder_factory__init_sha256_pk_request_response_packet, func_mysqlnd_protocol_payload_decoder_factory__init_cached_sha2_result_packet, func_mysqlnd_protocol_payload_decoder_factory__send_command, func_mysqlnd_protocol_payload_decoder_factory__send_command_handle_response, func_mysqlnd_protocol_payload_decoder_factory__send_command_handle_OK, func_mysqlnd_protocol_payload_decoder_factory__send_command_handle_EOF>;
 pub type func_mysqlnd_protocol_payload_decoder_factory__send_command_handle_EOF = Option<
     unsafe extern "C" fn(
         *mut MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY,
@@ -2385,12 +1950,7 @@ pub struct st_mysqlnd_connection_state {
     pub state: mysqlnd_connection_state,
     pub m: *mut st_mysqlnd_connection_state_methods,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_connection_state_methods {
-    pub get: func_mysqlnd_connection_state__get,
-    pub set: func_mysqlnd_connection_state__set,
-}
+pub type st_mysqlnd_connection_state_methods = php_zend_layout::StMysqlndConnectionStateMethods<func_mysqlnd_connection_state__get, func_mysqlnd_connection_state__set>;
 pub type func_mysqlnd_connection_state__set =
     Option<unsafe extern "C" fn(*mut MYSQLND_CONNECTION_STATE, mysqlnd_connection_state) -> ()>;
 pub type func_mysqlnd_connection_state__get =

@@ -9,19 +9,7 @@ extern "C" {
 pub type size_t = usize;
 pub type zend_uchar = ::core::ffi::c_uchar;
 pub type MYSQLND_READ_BUFFER = st_mysqlnd_read_buffer;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_read_buffer {
-    pub data: *mut zend_uchar,
-    pub offset: size_t,
-    pub size: size_t,
-    pub len: size_t,
-    pub is_empty: Option<unsafe extern "C" fn(*const st_mysqlnd_read_buffer) -> bool>,
-    pub read:
-        Option<unsafe extern "C" fn(*mut st_mysqlnd_read_buffer, size_t, *mut zend_uchar) -> ()>,
-    pub bytes_left: Option<unsafe extern "C" fn(*const st_mysqlnd_read_buffer) -> size_t>,
-    pub free_buffer: Option<unsafe extern "C" fn(*mut *mut st_mysqlnd_read_buffer) -> ()>,
-}
+pub type st_mysqlnd_read_buffer = php_zend_layout::StMysqlndReadBuffer;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct st_mysqlnd_allocator_methods {

@@ -564,12 +564,7 @@ pub const STAT_BYTES_RECEIVED: mysqlnd_collected_stats = 1;
 pub const STAT_BYTES_SENT: mysqlnd_collected_stats = 0;
 pub type enum_mysqlnd_collected_stats = mysqlnd_collected_stats;
 pub type MYSQLND_STATS = st_mysqlnd_stats;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_stats {
-    pub count: size_t,
-    pub values: [uint64_t; 0],
-}
+pub type st_mysqlnd_stats = php_zend_layout::StMysqlndStats;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct st_mysqlnd_debug {
