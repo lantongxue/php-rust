@@ -11534,3 +11534,43 @@ impl<Pid: Copy, Uid: Copy, Sigval: Copy> Clone for C2rustunnamed22V4<Pid, Uid, S
         *self
     }
 }
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed15V5 {
+    pub set: bool,
+    pub value: i64,
+}
+impl Copy for C2rustunnamed15V5 {}
+impl Clone for C2rustunnamed15V5 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed16V5<Str, Xmlchar> {
+    pub local: *mut Xmlchar,
+    pub local_lower: *mut Str,
+    pub ns: *mut Xmlchar,
+}
+impl<Str, Xmlchar> Copy for C2rustunnamed16V5<Str, Xmlchar> {}
+impl<Str, Xmlchar> Clone for C2rustunnamed16V5<Str, Xmlchar> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed17V5 {
+    pub si_band: core::ffi::c_long,
+    pub si_fd: core::ffi::c_int,
+}
+impl Copy for C2rustunnamed17V5 {}
+impl Clone for C2rustunnamed17V5 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

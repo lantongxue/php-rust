@@ -520,13 +520,7 @@ pub union C2RustUnnamed_15 {
     pub array: *mut HashTable,
     pub c2rust_unnamed: C2RustUnnamed_16,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_16 {
-    pub local: *mut xmlChar,
-    pub local_lower: *mut zend_string,
-    pub ns: *mut xmlChar,
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V5<zend_string, xmlChar>;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;

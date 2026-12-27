@@ -508,13 +508,7 @@ pub union C2RustUnnamed_15 {
     pub array: *mut HashTable,
     pub c2rust_unnamed: C2RustUnnamed_16,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_16 {
-    pub local: *mut xmlChar,
-    pub local_lower: *mut zend_string,
-    pub ns: *mut xmlChar,
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V5<zend_string, xmlChar>;
 pub type dom_nodelist_dimension_index_type = ::core::ffi::c_uint;
 pub const DOM_NODELIST_DIM_LONG: dom_nodelist_dimension_index_type = 2;
 pub const DOM_NODELIST_DIM_STRING: dom_nodelist_dimension_index_type = 1;
