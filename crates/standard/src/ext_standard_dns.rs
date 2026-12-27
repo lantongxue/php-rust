@@ -559,12 +559,7 @@ pub struct __res_state {
     pub _flags: ::core::ffi::c_uint,
     pub _u: C2RustUnnamed_16,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_16 {
-    pub pad: [::core::ffi::c_char; 52],
-    pub _ext: C2RustUnnamed_17,
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V46<C2RustUnnamed_17>;
 pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V44<sockaddr_in6>;
 pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V31<in_addr>;
 

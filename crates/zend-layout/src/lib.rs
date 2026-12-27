@@ -21320,3 +21320,29 @@ impl<SockaddrIn6> Clone for C2rustunnamed17V44<SockaddrIn6> {
         *self
     }
 }
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed16V46<Un: Copy> {
+    pub pad: [core::ffi::c_char; 52],
+    pub _ext: Un,
+}
+impl<Un: Copy> Copy for C2rustunnamed16V46<Un> {}
+impl<Un: Copy> Clone for C2rustunnamed16V46<Un> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed17V45<SyscallSlong: Copy> {
+    pub ru_nsignals: core::ffi::c_long,
+    pub __ru_nsignals_word: SyscallSlong,
+}
+impl<SyscallSlong: Copy> Copy for C2rustunnamed17V45<SyscallSlong> {}
+impl<SyscallSlong: Copy> Clone for C2rustunnamed17V45<SyscallSlong> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
