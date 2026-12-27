@@ -212,13 +212,7 @@ pub type lexbor_hash_cmp_f = Option<
 pub type lexbor_hash_id_f = Option<
     unsafe extern "C" fn(*const lxb_char_t, size_t) -> uint32_t,
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_hash_insert {
-    pub hash: lexbor_hash_id_f,
-    pub cmp: lexbor_hash_cmp_f,
-    pub copy: lexbor_hash_copy_f,
-}
+pub type lexbor_hash_insert = php_lexbor_layout::LexborHashInsert<lexbor_hash_id_f, lexbor_hash_cmp_f, lexbor_hash_copy_f>;
 pub type lexbor_hash_copy_f = Option<
     unsafe extern "C" fn(
         *mut lexbor_hash_t,
@@ -526,14 +520,7 @@ pub struct lxb_dom_collection_t {
     pub document: *mut lxb_dom_document_t,
 }
 pub type lxb_ns_data_t = php_lexbor_layout::LxbNsData<lexbor_hash_entry_t, lxb_ns_id_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_ns_prefix_data_t {
-    pub entry: lexbor_hash_entry_t,
-    pub prefix_id: lxb_ns_prefix_id_t,
-    pub ref_count: size_t,
-    pub read_only: bool,
-}
+pub type lxb_ns_prefix_data_t = php_lexbor_layout::LxbNsPrefixData<lexbor_hash_entry_t, lxb_ns_prefix_id_t>;
 pub type C2RustUnnamed_3 = ::core::ffi::c_uint;
 pub const LXB_DOM_ATTR__LAST_ENTRY: C2RustUnnamed_3 = 37;
 pub const LXB_DOM_ATTR_WIDTH: C2RustUnnamed_3 = 36;

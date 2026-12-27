@@ -113,13 +113,7 @@ pub type lexbor_hash_id_f = Option<
     unsafe extern "C" fn(*const lxb_char_t, size_t) -> uint32_t,
 >;
 pub type lexbor_hash_search_t = lexbor_hash_search;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_hash_insert {
-    pub hash: lexbor_hash_id_f,
-    pub cmp: lexbor_hash_cmp_f,
-    pub copy: lexbor_hash_copy_f,
-}
+pub type lexbor_hash_insert = php_lexbor_layout::LexborHashInsert<lexbor_hash_id_f, lexbor_hash_cmp_f, lexbor_hash_copy_f>;
 pub type lexbor_hash_copy_f = Option<
     unsafe extern "C" fn(
         *mut lexbor_hash_t,

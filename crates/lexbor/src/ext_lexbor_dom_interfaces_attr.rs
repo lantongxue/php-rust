@@ -148,13 +148,7 @@ pub type lexbor_hash_id_f = Option<
     unsafe extern "C" fn(*const lxb_char_t, size_t) -> uint32_t,
 >;
 pub type lexbor_hash_search_t = lexbor_hash_search;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_hash_insert {
-    pub hash: lexbor_hash_id_f,
-    pub cmp: lexbor_hash_cmp_f,
-    pub copy: lexbor_hash_copy_f,
-}
+pub type lexbor_hash_insert = php_lexbor_layout::LexborHashInsert<lexbor_hash_id_f, lexbor_hash_cmp_f, lexbor_hash_copy_f>;
 pub type lexbor_hash_copy_f = Option<
     unsafe extern "C" fn(
         *mut lexbor_hash_t,
@@ -184,14 +178,7 @@ pub const LXB_NS_HTML: C2RustUnnamed_1 = 2;
 pub const LXB_NS__ANY: C2RustUnnamed_1 = 1;
 pub const LXB_NS__UNDEF: C2RustUnnamed_1 = 0;
 pub type lxb_ns_data_t = php_lexbor_layout::LxbNsData<lexbor_hash_entry_t, lxb_ns_id_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_ns_prefix_data_t {
-    pub entry: lexbor_hash_entry_t,
-    pub prefix_id: lxb_ns_prefix_id_t,
-    pub ref_count: size_t,
-    pub read_only: bool,
-}
+pub type lxb_ns_prefix_data_t = php_lexbor_layout::LxbNsPrefixData<lexbor_hash_entry_t, lxb_ns_prefix_id_t>;
 pub type lxb_tag_id_t = uintptr_t;
 pub type lxb_dom_event_target = php_lexbor_layout::LxbDomEventTarget;
 pub type lxb_dom_event_target_t = lxb_dom_event_target;

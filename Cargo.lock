@@ -464,6 +464,7 @@ name = "php-c2rust-lexbor-html"
 version = "0.1.0"
 dependencies = [
  "php-lexbor-layout",
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 

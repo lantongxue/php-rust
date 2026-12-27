@@ -604,20 +604,9 @@ pub union C2RustUnnamed_1 {
     pub text_decoration: *mut lxb_css_property_text_decoration_t,
     pub user: *mut ::core::ffi::c_void,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_text_decoration_t {
-    pub line: lxb_css_property_text_decoration_line_t,
-    pub style: lxb_css_property_text_decoration_style_t,
-    pub color: lxb_css_property_text_decoration_color_t,
-}
+pub type lxb_css_property_text_decoration_t = php_lexbor_layout::LxbCssPropertyTextDecoration<lxb_css_property_text_decoration_line_t, lxb_css_property_text_decoration_style_t, lxb_css_property_text_decoration_color_t>;
 pub type lxb_css_value_color_t = lxb_css_property_text_decoration_color_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_text_decoration_color_t {
-    pub type_0: lxb_css_value_type_t,
-    pub u: C2RustUnnamed_2,
-}
+pub type lxb_css_property_text_decoration_color_t = php_lexbor_layout::LxbCssPropertyTextDecorationColor<C2RustUnnamed_2, lxb_css_value_type_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_2 {
@@ -665,98 +654,35 @@ pub const LXB_CSS_PROPERTY_COLOR_HEX_TYPE_6: lxb_css_value_color_hex_type_t = 2;
 pub const LXB_CSS_PROPERTY_COLOR_HEX_TYPE_4: lxb_css_value_color_hex_type_t = 1;
 pub const LXB_CSS_PROPERTY_COLOR_HEX_TYPE_3: lxb_css_value_color_hex_type_t = 0;
 pub type lxb_css_value_color_hex_rgba_t = php_lexbor_layout::LxbCssValueColorHexRgba;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_text_decoration_style_t {
-    pub type_0: lxb_css_text_decoration_style_type_t,
-}
+pub type lxb_css_property_text_decoration_style_t = php_lexbor_layout::LxbCssPropertyTextDecorationStyle<lxb_css_text_decoration_style_type_t>;
 pub type lxb_css_text_decoration_style_type_t = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_text_decoration_line_t {
-    pub type_0: lxb_css_text_decoration_line_type_t,
-    pub underline: lxb_css_text_decoration_line_type_t,
-    pub overline: lxb_css_text_decoration_line_type_t,
-    pub line_through: lxb_css_text_decoration_line_type_t,
-    pub blink: lxb_css_text_decoration_line_type_t,
-}
+pub type lxb_css_property_text_decoration_line_t = php_lexbor_layout::LxbCssPropertyTextDecorationLine<lxb_css_text_decoration_line_type_t>;
 pub type lxb_css_text_decoration_line_type_t = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_text_overflow_t {
-    pub type_0: lxb_css_text_overflow_type_t,
-}
+pub type lxb_css_property_text_overflow_t = php_lexbor_layout::LxbCssPropertyTextOverflow<lxb_css_text_overflow_type_t>;
 pub type lxb_css_text_overflow_type_t = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_overflow_inline_t {
-    pub type_0: lxb_css_overflow_inline_type_t,
-}
+pub type lxb_css_property_overflow_inline_t = php_lexbor_layout::LxbCssPropertyOverflowInline<lxb_css_overflow_inline_type_t>;
 pub type lxb_css_overflow_inline_type_t = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_overflow_block_t {
-    pub type_0: lxb_css_overflow_block_type_t,
-}
+pub type lxb_css_property_overflow_block_t = php_lexbor_layout::LxbCssPropertyOverflowBlock<lxb_css_overflow_block_type_t>;
 pub type lxb_css_overflow_block_type_t = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_overflow_y_t {
-    pub type_0: lxb_css_overflow_y_type_t,
-}
+pub type lxb_css_property_overflow_y_t = php_lexbor_layout::LxbCssPropertyOverflowY<lxb_css_overflow_y_type_t>;
 pub type lxb_css_overflow_y_type_t = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_overflow_x_t {
-    pub type_0: lxb_css_overflow_x_type_t,
-}
+pub type lxb_css_property_overflow_x_t = php_lexbor_layout::LxbCssPropertyOverflowX<lxb_css_overflow_x_type_t>;
 pub type lxb_css_overflow_x_type_t = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_text_combine_upright_t {
-    pub type_0: lxb_css_text_combine_upright_type_t,
-    pub digits: lxb_css_value_integer_t,
-}
+pub type lxb_css_property_text_combine_upright_t = php_lexbor_layout::LxbCssPropertyTextCombineUpright<lxb_css_text_combine_upright_type_t, lxb_css_value_integer_t>;
 pub type lxb_css_value_integer_t = php_lexbor_layout::LxbCssValueInteger;
 pub type lxb_css_text_combine_upright_type_t = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_text_orientation_t {
-    pub type_0: lxb_css_text_orientation_type_t,
-}
+pub type lxb_css_property_text_orientation_t = php_lexbor_layout::LxbCssPropertyTextOrientation<lxb_css_text_orientation_type_t>;
 pub type lxb_css_text_orientation_type_t = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_writing_mode_t {
-    pub type_0: lxb_css_writing_mode_type_t,
-}
+pub type lxb_css_property_writing_mode_t = php_lexbor_layout::LxbCssPropertyWritingMode<lxb_css_writing_mode_type_t>;
 pub type lxb_css_writing_mode_type_t = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_unicode_bidi_t {
-    pub type_0: lxb_css_unicode_bidi_type_t,
-}
+pub type lxb_css_property_unicode_bidi_t = php_lexbor_layout::LxbCssPropertyUnicodeBidi<lxb_css_unicode_bidi_type_t>;
 pub type lxb_css_unicode_bidi_type_t = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_direction_t {
-    pub type_0: lxb_css_direction_type_t,
-}
+pub type lxb_css_property_direction_t = php_lexbor_layout::LxbCssPropertyDirection<lxb_css_direction_type_t>;
 pub type lxb_css_direction_type_t = ::core::ffi::c_uint;
 pub type lxb_css_value_integer_type_t = lxb_css_property_z_index_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_z_index_t {
-    pub type_0: lxb_css_value_type_t,
-    pub integer: lxb_css_value_integer_t,
-}
+pub type lxb_css_property_z_index_t = php_lexbor_layout::LxbCssPropertyZIndex<lxb_css_value_type_t, lxb_css_value_integer_t>;
 pub type lxb_css_value_number_length_percentage_t = lxb_css_property_line_height_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_line_height_t {
-    pub type_0: lxb_css_value_type_t,
-    pub u: C2RustUnnamed_5,
-}
+pub type lxb_css_property_line_height_t = php_lexbor_layout::LxbCssPropertyLineHeight<C2RustUnnamed_5, lxb_css_value_type_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_5 {
@@ -769,172 +695,63 @@ pub type lxb_css_unit_t = ::core::ffi::c_uint;
 pub const LXB_CSS_UNIT__LAST_ENTRY: lxb_css_unit_t = 34;
 pub const LXB_CSS_UNIT__UNDEF: lxb_css_unit_t = 0;
 pub type lxb_css_value_length_percentage_t = lxb_css_property_baseline_shift_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_baseline_shift_t {
-    pub type_0: lxb_css_value_type_t,
-    pub u: C2RustUnnamed_6,
-}
+pub type lxb_css_property_baseline_shift_t = php_lexbor_layout::LxbCssPropertyBaselineShift<C2RustUnnamed_6, lxb_css_value_type_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_6 {
     pub length: lxb_css_value_length_t,
     pub percentage: lxb_css_value_percentage_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_alignment_baseline_t {
-    pub type_0: lxb_css_alignment_baseline_type_t,
-}
+pub type lxb_css_property_alignment_baseline_t = php_lexbor_layout::LxbCssPropertyAlignmentBaseline<lxb_css_alignment_baseline_type_t>;
 pub type lxb_css_alignment_baseline_type_t = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_baseline_source_t {
-    pub type_0: lxb_css_baseline_source_type_t,
-}
+pub type lxb_css_property_baseline_source_t = php_lexbor_layout::LxbCssPropertyBaselineSource<lxb_css_baseline_source_type_t>;
 pub type lxb_css_baseline_source_type_t = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_vertical_align_t {
-    pub type_0: lxb_css_vertical_align_type_t,
-    pub alignment: lxb_css_property_alignment_baseline_t,
-    pub shift: lxb_css_property_baseline_shift_t,
-}
+pub type lxb_css_property_vertical_align_t = php_lexbor_layout::LxbCssPropertyVerticalAlign<lxb_css_vertical_align_type_t, lxb_css_property_alignment_baseline_t, lxb_css_property_baseline_shift_t>;
 pub type lxb_css_vertical_align_type_t = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_dominant_baseline_t {
-    pub type_0: lxb_css_dominant_baseline_type_t,
-}
+pub type lxb_css_property_dominant_baseline_t = php_lexbor_layout::LxbCssPropertyDominantBaseline<lxb_css_dominant_baseline_type_t>;
 pub type lxb_css_dominant_baseline_type_t = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_align_content_t {
-    pub type_0: lxb_css_align_content_type_t,
-}
+pub type lxb_css_property_align_content_t = php_lexbor_layout::LxbCssPropertyAlignContent<lxb_css_align_content_type_t>;
 pub type lxb_css_align_content_type_t = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_align_self_t {
-    pub type_0: lxb_css_align_self_type_t,
-}
+pub type lxb_css_property_align_self_t = php_lexbor_layout::LxbCssPropertyAlignSelf<lxb_css_align_self_type_t>;
 pub type lxb_css_align_self_type_t = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_align_items_t {
-    pub type_0: lxb_css_align_items_type_t,
-}
+pub type lxb_css_property_align_items_t = php_lexbor_layout::LxbCssPropertyAlignItems<lxb_css_align_items_type_t>;
 pub type lxb_css_align_items_type_t = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_justify_content_t {
-    pub type_0: lxb_css_justify_content_type_t,
-}
+pub type lxb_css_property_justify_content_t = php_lexbor_layout::LxbCssPropertyJustifyContent<lxb_css_justify_content_type_t>;
 pub type lxb_css_justify_content_type_t = ::core::ffi::c_uint;
 pub type lxb_css_property_flex_basis_t = lxb_css_property_width_t;
 pub type lxb_css_property_width_t = lxb_css_value_length_percentage_t;
 pub type lxb_css_value_number_type_t = lxb_css_property_flex_shrink_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_flex_shrink_t {
-    pub type_0: lxb_css_value_type_t,
-    pub number: lxb_css_value_number_t,
-}
+pub type lxb_css_property_flex_shrink_t = php_lexbor_layout::LxbCssPropertyFlexShrink<lxb_css_value_type_t, lxb_css_value_number_t>;
 pub type lxb_css_property_flex_grow_t = lxb_css_value_number_type_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_flex_t {
-    pub type_0: lxb_css_flex_type_t,
-    pub grow: lxb_css_property_flex_grow_t,
-    pub shrink: lxb_css_property_flex_shrink_t,
-    pub basis: lxb_css_property_flex_basis_t,
-}
+pub type lxb_css_property_flex_t = php_lexbor_layout::LxbCssPropertyFlex<lxb_css_flex_type_t, lxb_css_property_flex_grow_t, lxb_css_property_flex_shrink_t, lxb_css_property_flex_basis_t>;
 pub type lxb_css_flex_type_t = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_flex_flow_t {
-    pub type_direction: lxb_css_flex_direction_type_t,
-    pub wrap: lxb_css_flex_wrap_type_t,
-}
+pub type lxb_css_property_flex_flow_t = php_lexbor_layout::LxbCssPropertyFlexFlow<lxb_css_flex_direction_type_t, lxb_css_flex_wrap_type_t>;
 pub type lxb_css_flex_wrap_type_t = ::core::ffi::c_uint;
 pub type lxb_css_flex_direction_type_t = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_flex_wrap_t {
-    pub type_0: lxb_css_flex_wrap_type_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_flex_direction_t {
-    pub type_0: lxb_css_flex_direction_type_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_wrap_through_t {
-    pub type_0: lxb_css_wrap_through_type_t,
-}
+pub type lxb_css_property_flex_wrap_t = php_lexbor_layout::LxbCssPropertyFlexWrap<lxb_css_flex_wrap_type_t>;
+pub type lxb_css_property_flex_direction_t = php_lexbor_layout::LxbCssPropertyFlexDirection<lxb_css_flex_direction_type_t>;
+pub type lxb_css_property_wrap_through_t = php_lexbor_layout::LxbCssPropertyWrapThrough<lxb_css_wrap_through_type_t>;
 pub type lxb_css_wrap_through_type_t = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_wrap_flow_t {
-    pub type_0: lxb_css_wrap_flow_type_t,
-}
+pub type lxb_css_property_wrap_flow_t = php_lexbor_layout::LxbCssPropertyWrapFlow<lxb_css_wrap_flow_type_t>;
 pub type lxb_css_wrap_flow_type_t = ::core::ffi::c_uint;
 pub type lxb_css_property_float_offset_t = lxb_css_value_length_percentage_t;
 pub type lxb_css_property_float_defer_t = lxb_css_value_integer_type_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_clear_t {
-    pub type_0: lxb_css_clear_type_t,
-}
+pub type lxb_css_property_clear_t = php_lexbor_layout::LxbCssPropertyClear<lxb_css_clear_type_t>;
 pub type lxb_css_clear_type_t = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_float_t {
-    pub type_0: lxb_css_float_type_t,
-    pub length: lxb_css_value_length_type_t,
-    pub snap_type: lxb_css_float_type_t,
-}
+pub type lxb_css_property_float_t = php_lexbor_layout::LxbCssPropertyFloat<lxb_css_float_type_t, lxb_css_value_length_type_t>;
 pub type lxb_css_float_type_t = ::core::ffi::c_uint;
 pub type lxb_css_value_length_type_t = php_lexbor_layout::LxbCssValueLengthType<lxb_css_value_type_t, lxb_css_value_length_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_float_reference_t {
-    pub type_0: lxb_css_float_reference_type_t,
-}
+pub type lxb_css_property_float_reference_t = php_lexbor_layout::LxbCssPropertyFloatReference<lxb_css_float_reference_type_t>;
 pub type lxb_css_float_reference_type_t = ::core::ffi::c_uint;
 pub type lxb_css_value_length_percentage_type_t = lxb_css_property_font_size_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_font_size_t {
-    pub type_0: lxb_css_value_type_t,
-    pub length: lxb_css_value_length_percentage_t,
-}
+pub type lxb_css_property_font_size_t = php_lexbor_layout::LxbCssPropertyFontSize<lxb_css_value_type_t, lxb_css_value_length_percentage_t>;
 pub type lxb_css_value_angle_type_t = lxb_css_property_font_style_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_font_style_t {
-    pub type_0: lxb_css_value_type_t,
-    pub angle: lxb_css_value_angle_t,
-}
+pub type lxb_css_property_font_style_t = php_lexbor_layout::LxbCssPropertyFontStyle<lxb_css_value_type_t, lxb_css_value_angle_t>;
 pub type lxb_css_property_font_stretch_t = lxb_css_value_percentage_type_t;
 pub type lxb_css_property_font_weight_t = lxb_css_value_number_type_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_font_family_t {
-    pub first: *mut lxb_css_property_family_name_t,
-    pub last: *mut lxb_css_property_family_name_t,
-    pub count: size_t,
-}
+pub type lxb_css_property_font_family_t = php_lexbor_layout::LxbCssPropertyFontFamily<lxb_css_property_family_name_t>;
 pub type lxb_css_property_family_name_t = lxb_css_property_family_name;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_family_name {
-    pub generic: bool,
-    pub u: C2RustUnnamed_7,
-    pub next: *mut lxb_css_property_family_name_t,
-    pub prev: *mut lxb_css_property_family_name_t,
-}
+pub type lxb_css_property_family_name = php_lexbor_layout::LxbCssPropertyFamilyName<C2RustUnnamed_7>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_7 {
@@ -942,105 +759,41 @@ pub union C2RustUnnamed_7 {
     pub str_0: lexbor_str_t,
 }
 pub type lxb_css_font_family_type_t = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_hanging_punctuation_t {
-    pub type_first: lxb_css_hanging_punctuation_type_t,
-    pub force_allow: lxb_css_hanging_punctuation_type_t,
-    pub last: lxb_css_hanging_punctuation_type_t,
-}
+pub type lxb_css_property_hanging_punctuation_t = php_lexbor_layout::LxbCssPropertyHangingPunctuation<lxb_css_hanging_punctuation_type_t>;
 pub type lxb_css_hanging_punctuation_type_t = ::core::ffi::c_uint;
 pub type lxb_css_property_letter_spacing_t = lxb_css_value_length_type_t;
 pub type lxb_css_property_word_spacing_t = lxb_css_value_length_type_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_word_wrap_t {
-    pub type_0: lxb_css_word_wrap_type_t,
-}
+pub type lxb_css_property_word_wrap_t = php_lexbor_layout::LxbCssPropertyWordWrap<lxb_css_word_wrap_type_t>;
 pub type lxb_css_word_wrap_type_t = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_overflow_wrap_t {
-    pub type_0: lxb_css_overflow_wrap_type_t,
-}
+pub type lxb_css_property_overflow_wrap_t = php_lexbor_layout::LxbCssPropertyOverflowWrap<lxb_css_overflow_wrap_type_t>;
 pub type lxb_css_overflow_wrap_type_t = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_hyphens_t {
-    pub type_0: lxb_css_hyphens_type_t,
-}
+pub type lxb_css_property_hyphens_t = php_lexbor_layout::LxbCssPropertyHyphens<lxb_css_hyphens_type_t>;
 pub type lxb_css_hyphens_type_t = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_line_break_t {
-    pub type_0: lxb_css_line_break_type_t,
-}
+pub type lxb_css_property_line_break_t = php_lexbor_layout::LxbCssPropertyLineBreak<lxb_css_line_break_type_t>;
 pub type lxb_css_line_break_type_t = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_word_break_t {
-    pub type_0: lxb_css_word_break_type_t,
-}
+pub type lxb_css_property_word_break_t = php_lexbor_layout::LxbCssPropertyWordBreak<lxb_css_word_break_type_t>;
 pub type lxb_css_word_break_type_t = ::core::ffi::c_uint;
 pub type lxb_css_value_number_length_t = lxb_css_property_tab_size_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_tab_size_t {
-    pub type_0: lxb_css_value_type_t,
-    pub u: C2RustUnnamed_8,
-}
+pub type lxb_css_property_tab_size_t = php_lexbor_layout::LxbCssPropertyTabSize<C2RustUnnamed_8, lxb_css_value_type_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_8 {
     pub number: lxb_css_value_number_t,
     pub length: lxb_css_value_length_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_white_space_t {
-    pub type_0: lxb_css_white_space_type_t,
-}
+pub type lxb_css_property_white_space_t = php_lexbor_layout::LxbCssPropertyWhiteSpace<lxb_css_white_space_type_t>;
 pub type lxb_css_white_space_type_t = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_text_indent_t {
-    pub length: lxb_css_value_length_percentage_t,
-    pub type_0: lxb_css_text_indent_type_t,
-    pub hanging: lxb_css_text_indent_type_t,
-    pub each_line: lxb_css_text_indent_type_t,
-}
+pub type lxb_css_property_text_indent_t = php_lexbor_layout::LxbCssPropertyTextIndent<lxb_css_value_length_percentage_t, lxb_css_text_indent_type_t>;
 pub type lxb_css_text_indent_type_t = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_text_justify_t {
-    pub type_0: lxb_css_text_justify_type_t,
-}
+pub type lxb_css_property_text_justify_t = php_lexbor_layout::LxbCssPropertyTextJustify<lxb_css_text_justify_type_t>;
 pub type lxb_css_text_justify_type_t = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_text_align_last_t {
-    pub type_0: lxb_css_text_align_last_type_t,
-}
+pub type lxb_css_property_text_align_last_t = php_lexbor_layout::LxbCssPropertyTextAlignLast<lxb_css_text_align_last_type_t>;
 pub type lxb_css_text_align_last_type_t = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_text_align_all_t {
-    pub type_0: lxb_css_text_align_all_type_t,
-}
+pub type lxb_css_property_text_align_all_t = php_lexbor_layout::LxbCssPropertyTextAlignAll<lxb_css_text_align_all_type_t>;
 pub type lxb_css_text_align_all_type_t = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_text_align_t {
-    pub type_0: lxb_css_text_align_type_t,
-}
+pub type lxb_css_property_text_align_t = php_lexbor_layout::LxbCssPropertyTextAlign<lxb_css_text_align_type_t>;
 pub type lxb_css_text_align_type_t = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_text_transform_t {
-    pub type_case: lxb_css_text_transform_type_t,
-    pub full_width: lxb_css_text_transform_type_t,
-    pub full_size_kana: lxb_css_text_transform_type_t,
-}
+pub type lxb_css_property_text_transform_t = php_lexbor_layout::LxbCssPropertyTextTransform<lxb_css_text_transform_type_t>;
 pub type lxb_css_text_transform_type_t = ::core::ffi::c_uint;
 pub type lxb_css_property_inset_inline_end_t = lxb_css_value_length_percentage_t;
 pub type lxb_css_property_inset_block_end_t = lxb_css_value_length_percentage_t;
@@ -1050,11 +803,7 @@ pub type lxb_css_property_left_t = lxb_css_value_length_percentage_t;
 pub type lxb_css_property_bottom_t = lxb_css_value_length_percentage_t;
 pub type lxb_css_property_right_t = lxb_css_value_length_percentage_t;
 pub type lxb_css_property_top_t = lxb_css_value_length_percentage_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_position_t {
-    pub type_0: lxb_css_position_type_t,
-}
+pub type lxb_css_property_position_t = php_lexbor_layout::LxbCssPropertyPosition<lxb_css_position_type_t>;
 pub type lxb_css_position_type_t = ::core::ffi::c_uint;
 pub type lxb_css_property_opacity_t = lxb_css_value_number_percentage_t;
 pub type lxb_css_property_color_t = lxb_css_value_color_t;
@@ -1064,13 +813,7 @@ pub type lxb_css_property_border_bottom_color_t = lxb_css_value_color_t;
 pub type lxb_css_property_border_right_color_t = lxb_css_value_color_t;
 pub type lxb_css_property_border_top_color_t = lxb_css_value_color_t;
 pub type lxb_css_property_border_t = lxb_css_property_border_left_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_border_left_t {
-    pub style: lxb_css_value_type_t,
-    pub width: lxb_css_value_length_type_t,
-    pub color: lxb_css_value_color_t,
-}
+pub type lxb_css_property_border_left_t = php_lexbor_layout::LxbCssPropertyBorderLeft<lxb_css_value_type_t, lxb_css_value_length_type_t, lxb_css_value_color_t>;
 pub type lxb_css_property_border_bottom_t = lxb_css_property_border_t;
 pub type lxb_css_property_border_right_t = lxb_css_property_border_t;
 pub type lxb_css_property_border_top_t = lxb_css_property_border_t;
@@ -1078,60 +821,22 @@ pub type lxb_css_property_padding_left_t = lxb_css_value_length_percentage_t;
 pub type lxb_css_property_padding_bottom_t = lxb_css_value_length_percentage_t;
 pub type lxb_css_property_padding_right_t = lxb_css_value_length_percentage_t;
 pub type lxb_css_property_padding_top_t = lxb_css_value_length_percentage_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_padding_t {
-    pub top: lxb_css_property_padding_top_t,
-    pub right: lxb_css_property_padding_right_t,
-    pub bottom: lxb_css_property_padding_bottom_t,
-    pub left: lxb_css_property_padding_left_t,
-}
+pub type lxb_css_property_padding_t = php_lexbor_layout::LxbCssPropertyPadding<lxb_css_property_padding_top_t, lxb_css_property_padding_right_t, lxb_css_property_padding_bottom_t, lxb_css_property_padding_left_t>;
 pub type lxb_css_property_margin_left_t = lxb_css_value_length_percentage_t;
 pub type lxb_css_property_margin_bottom_t = lxb_css_value_length_percentage_t;
 pub type lxb_css_property_margin_right_t = lxb_css_value_length_percentage_t;
 pub type lxb_css_property_margin_top_t = lxb_css_value_length_percentage_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_margin_t {
-    pub top: lxb_css_property_margin_top_t,
-    pub right: lxb_css_property_margin_right_t,
-    pub bottom: lxb_css_property_margin_bottom_t,
-    pub left: lxb_css_property_margin_left_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_box_sizing_t {
-    pub type_0: lxb_css_box_sizing_type_t,
-}
+pub type lxb_css_property_margin_t = php_lexbor_layout::LxbCssPropertyMargin<lxb_css_property_margin_top_t, lxb_css_property_margin_right_t, lxb_css_property_margin_bottom_t, lxb_css_property_margin_left_t>;
+pub type lxb_css_property_box_sizing_t = php_lexbor_layout::LxbCssPropertyBoxSizing<lxb_css_box_sizing_type_t>;
 pub type lxb_css_box_sizing_type_t = ::core::ffi::c_uint;
 pub type lxb_css_property_height_t = lxb_css_value_length_percentage_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_visibility_t {
-    pub type_0: lxb_css_visibility_type_t,
-}
+pub type lxb_css_property_visibility_t = php_lexbor_layout::LxbCssPropertyVisibility<lxb_css_visibility_type_t>;
 pub type lxb_css_visibility_type_t = ::core::ffi::c_uint;
 pub type lxb_css_property_order_t = lxb_css_value_integer_type_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property_display_t {
-    pub a: lxb_css_display_type_t,
-    pub b: lxb_css_display_type_t,
-    pub c: lxb_css_display_type_t,
-}
+pub type lxb_css_property_display_t = php_lexbor_layout::LxbCssPropertyDisplay<lxb_css_display_type_t>;
 pub type lxb_css_display_type_t = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property__custom_t {
-    pub name: lexbor_str_t,
-    pub value: lexbor_str_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_property__undef_t {
-    pub type_0: lxb_css_property_type_t,
-    pub value: lexbor_str_t,
-}
+pub type lxb_css_property__custom_t = php_lexbor_layout::LxbCssPropertyCustom<lexbor_str_t>;
+pub type lxb_css_property__undef_t = php_lexbor_layout::LxbCssPropertyUndef<lxb_css_property_type_t, lexbor_str_t>;
 pub type lxb_css_property_type_t = uintptr_t;
 pub type lxb_css_rule_declaration_t = lxb_css_rule_declaration;
 #[derive(Copy, Clone)]

@@ -628,14 +628,7 @@ pub struct lxb_dom_comment {
     pub char_data: lxb_dom_character_data_t,
 }
 pub type lxb_dom_comment_t = lxb_dom_comment;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_ns_prefix_data_t {
-    pub entry: lexbor_hash_entry_t,
-    pub prefix_id: lxb_ns_prefix_id_t,
-    pub ref_count: size_t,
-    pub read_only: bool,
-}
+pub type lxb_ns_prefix_data_t = php_lexbor_layout::LxbNsPrefixData<lexbor_hash_entry_t, lxb_ns_prefix_id_t>;
 pub type lxb_dom_attr_data_t = php_lexbor_layout::LxbDomAttrData<lexbor_hash_entry_t>;
 pub type lxb_html_tokenizer = php_lexbor_layout::LxbHtmlTokenizer<lxb_html_token_t, lxb_html_tree_t, lexbor_sbst_entry_static_t>;
 pub type lxb_html_tokenizer_t = lxb_html_tokenizer;

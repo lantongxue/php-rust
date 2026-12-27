@@ -581,14 +581,7 @@ pub type lxb_dom_node_simple_walker_f = Option<
         *mut ::core::ffi::c_void,
     ) -> lexbor_action_t,
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_ns_prefix_data_t {
-    pub entry: lexbor_hash_entry_t,
-    pub prefix_id: lxb_ns_prefix_id_t,
-    pub ref_count: size_t,
-    pub read_only: bool,
-}
+pub type lxb_ns_prefix_data_t = php_lexbor_layout::LxbNsPrefixData<lexbor_hash_entry_t, lxb_ns_prefix_id_t>;
 pub type lxb_ns_data_t = php_lexbor_layout::LxbNsData<lexbor_hash_entry_t, lxb_ns_id_t>;
 pub type lxb_tag_data_t = php_lexbor_layout::LxbTagData<lexbor_hash_entry_t, lxb_tag_id_t>;
 pub type lxb_dom_attr_data_t = php_lexbor_layout::LxbDomAttrData<lexbor_hash_entry_t>;

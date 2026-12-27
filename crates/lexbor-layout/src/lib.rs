@@ -1600,3 +1600,823 @@ impl<LxbHtmlElement: Copy, LxbDomDocumentFragment> Clone for LxbHtmlTemplateElem
         *self
     }
 }
+
+/// lexbor_hash_insert (shared layout, round 83).
+#[repr(C)]
+pub struct LexborHashInsert<LexborHashIdF, LexborHashCmpF, LexborHashCopyF> {
+    pub hash: LexborHashIdF,
+    pub cmp: LexborHashCmpF,
+    pub copy: LexborHashCopyF,
+}
+impl<LexborHashIdF: Copy, LexborHashCmpF: Copy, LexborHashCopyF: Copy> Copy for LexborHashInsert<LexborHashIdF, LexborHashCmpF, LexborHashCopyF> {}
+impl<LexborHashIdF: Copy, LexborHashCmpF: Copy, LexborHashCopyF: Copy> Clone for LexborHashInsert<LexborHashIdF, LexborHashCmpF, LexborHashCopyF> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property__custom_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyCustom<LexborStr> {
+    pub name: LexborStr,
+    pub value: LexborStr,
+}
+impl<LexborStr: Copy> Copy for LxbCssPropertyCustom<LexborStr> {}
+impl<LexborStr: Copy> Clone for LxbCssPropertyCustom<LexborStr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property__undef_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyUndef<LxbCssPropertyType, LexborStr> {
+    pub type_0: LxbCssPropertyType,
+    pub value: LexborStr,
+}
+impl<LxbCssPropertyType: Copy, LexborStr: Copy> Copy for LxbCssPropertyUndef<LxbCssPropertyType, LexborStr> {}
+impl<LxbCssPropertyType: Copy, LexborStr: Copy> Clone for LxbCssPropertyUndef<LxbCssPropertyType, LexborStr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_align_content_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyAlignContent<LxbCssAlignContentType> {
+    pub type_0: LxbCssAlignContentType,
+}
+impl<LxbCssAlignContentType: Copy> Copy for LxbCssPropertyAlignContent<LxbCssAlignContentType> {}
+impl<LxbCssAlignContentType: Copy> Clone for LxbCssPropertyAlignContent<LxbCssAlignContentType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_align_items_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyAlignItems<LxbCssAlignItemsType> {
+    pub type_0: LxbCssAlignItemsType,
+}
+impl<LxbCssAlignItemsType: Copy> Copy for LxbCssPropertyAlignItems<LxbCssAlignItemsType> {}
+impl<LxbCssAlignItemsType: Copy> Clone for LxbCssPropertyAlignItems<LxbCssAlignItemsType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_align_self_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyAlignSelf<LxbCssAlignSelfType> {
+    pub type_0: LxbCssAlignSelfType,
+}
+impl<LxbCssAlignSelfType: Copy> Copy for LxbCssPropertyAlignSelf<LxbCssAlignSelfType> {}
+impl<LxbCssAlignSelfType: Copy> Clone for LxbCssPropertyAlignSelf<LxbCssAlignSelfType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_alignment_baseline_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyAlignmentBaseline<LxbCssAlignmentBaselineType> {
+    pub type_0: LxbCssAlignmentBaselineType,
+}
+impl<LxbCssAlignmentBaselineType: Copy> Copy for LxbCssPropertyAlignmentBaseline<LxbCssAlignmentBaselineType> {}
+impl<LxbCssAlignmentBaselineType: Copy> Clone for LxbCssPropertyAlignmentBaseline<LxbCssAlignmentBaselineType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_baseline_shift_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyBaselineShift<Un, LxbCssValueType> {
+    pub type_0: LxbCssValueType,
+    pub u: Un,
+}
+impl<Un: Copy, LxbCssValueType: Copy> Copy for LxbCssPropertyBaselineShift<Un, LxbCssValueType> {}
+impl<Un: Copy, LxbCssValueType: Copy> Clone for LxbCssPropertyBaselineShift<Un, LxbCssValueType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_baseline_source_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyBaselineSource<LxbCssBaselineSourceType> {
+    pub type_0: LxbCssBaselineSourceType,
+}
+impl<LxbCssBaselineSourceType: Copy> Copy for LxbCssPropertyBaselineSource<LxbCssBaselineSourceType> {}
+impl<LxbCssBaselineSourceType: Copy> Clone for LxbCssPropertyBaselineSource<LxbCssBaselineSourceType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_border_left_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyBorderLeft<LxbCssValueType, LxbCssValueLengthType, LxbCssValueColor> {
+    pub style: LxbCssValueType,
+    pub width: LxbCssValueLengthType,
+    pub color: LxbCssValueColor,
+}
+impl<LxbCssValueType: Copy, LxbCssValueLengthType: Copy, LxbCssValueColor: Copy> Copy for LxbCssPropertyBorderLeft<LxbCssValueType, LxbCssValueLengthType, LxbCssValueColor> {}
+impl<LxbCssValueType: Copy, LxbCssValueLengthType: Copy, LxbCssValueColor: Copy> Clone for LxbCssPropertyBorderLeft<LxbCssValueType, LxbCssValueLengthType, LxbCssValueColor> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_box_sizing_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyBoxSizing<LxbCssBoxSizingType> {
+    pub type_0: LxbCssBoxSizingType,
+}
+impl<LxbCssBoxSizingType: Copy> Copy for LxbCssPropertyBoxSizing<LxbCssBoxSizingType> {}
+impl<LxbCssBoxSizingType: Copy> Clone for LxbCssPropertyBoxSizing<LxbCssBoxSizingType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_clear_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyClear<LxbCssClearType> {
+    pub type_0: LxbCssClearType,
+}
+impl<LxbCssClearType: Copy> Copy for LxbCssPropertyClear<LxbCssClearType> {}
+impl<LxbCssClearType: Copy> Clone for LxbCssPropertyClear<LxbCssClearType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_direction_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyDirection<LxbCssDirectionType> {
+    pub type_0: LxbCssDirectionType,
+}
+impl<LxbCssDirectionType: Copy> Copy for LxbCssPropertyDirection<LxbCssDirectionType> {}
+impl<LxbCssDirectionType: Copy> Clone for LxbCssPropertyDirection<LxbCssDirectionType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_display_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyDisplay<LxbCssDisplayType> {
+    pub a: LxbCssDisplayType,
+    pub b: LxbCssDisplayType,
+    pub c: LxbCssDisplayType,
+}
+impl<LxbCssDisplayType: Copy> Copy for LxbCssPropertyDisplay<LxbCssDisplayType> {}
+impl<LxbCssDisplayType: Copy> Clone for LxbCssPropertyDisplay<LxbCssDisplayType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_dominant_baseline_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyDominantBaseline<LxbCssDominantBaselineType> {
+    pub type_0: LxbCssDominantBaselineType,
+}
+impl<LxbCssDominantBaselineType: Copy> Copy for LxbCssPropertyDominantBaseline<LxbCssDominantBaselineType> {}
+impl<LxbCssDominantBaselineType: Copy> Clone for LxbCssPropertyDominantBaseline<LxbCssDominantBaselineType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_family_name (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyFamilyName<Un> {
+    pub generic: bool,
+    pub u: Un,
+    pub next: *mut Self,
+    pub prev: *mut Self,
+}
+impl<Un: Copy> Copy for LxbCssPropertyFamilyName<Un> {}
+impl<Un: Copy> Clone for LxbCssPropertyFamilyName<Un> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_flex_direction_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyFlexDirection<LxbCssFlexDirectionType> {
+    pub type_0: LxbCssFlexDirectionType,
+}
+impl<LxbCssFlexDirectionType: Copy> Copy for LxbCssPropertyFlexDirection<LxbCssFlexDirectionType> {}
+impl<LxbCssFlexDirectionType: Copy> Clone for LxbCssPropertyFlexDirection<LxbCssFlexDirectionType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_flex_flow_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyFlexFlow<LxbCssFlexDirectionType, LxbCssFlexWrapType> {
+    pub type_direction: LxbCssFlexDirectionType,
+    pub wrap: LxbCssFlexWrapType,
+}
+impl<LxbCssFlexDirectionType: Copy, LxbCssFlexWrapType: Copy> Copy for LxbCssPropertyFlexFlow<LxbCssFlexDirectionType, LxbCssFlexWrapType> {}
+impl<LxbCssFlexDirectionType: Copy, LxbCssFlexWrapType: Copy> Clone for LxbCssPropertyFlexFlow<LxbCssFlexDirectionType, LxbCssFlexWrapType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_flex_shrink_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyFlexShrink<LxbCssValueType, LxbCssValueNumber> {
+    pub type_0: LxbCssValueType,
+    pub number: LxbCssValueNumber,
+}
+impl<LxbCssValueType: Copy, LxbCssValueNumber: Copy> Copy for LxbCssPropertyFlexShrink<LxbCssValueType, LxbCssValueNumber> {}
+impl<LxbCssValueType: Copy, LxbCssValueNumber: Copy> Clone for LxbCssPropertyFlexShrink<LxbCssValueType, LxbCssValueNumber> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_flex_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyFlex<LxbCssFlexType, LxbCssPropertyFlexGrow, LxbCssPropertyFlexShrink, LxbCssPropertyFlexBasis> {
+    pub type_0: LxbCssFlexType,
+    pub grow: LxbCssPropertyFlexGrow,
+    pub shrink: LxbCssPropertyFlexShrink,
+    pub basis: LxbCssPropertyFlexBasis,
+}
+impl<LxbCssFlexType: Copy, LxbCssPropertyFlexGrow: Copy, LxbCssPropertyFlexShrink: Copy, LxbCssPropertyFlexBasis: Copy> Copy for LxbCssPropertyFlex<LxbCssFlexType, LxbCssPropertyFlexGrow, LxbCssPropertyFlexShrink, LxbCssPropertyFlexBasis> {}
+impl<LxbCssFlexType: Copy, LxbCssPropertyFlexGrow: Copy, LxbCssPropertyFlexShrink: Copy, LxbCssPropertyFlexBasis: Copy> Clone for LxbCssPropertyFlex<LxbCssFlexType, LxbCssPropertyFlexGrow, LxbCssPropertyFlexShrink, LxbCssPropertyFlexBasis> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_flex_wrap_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyFlexWrap<LxbCssFlexWrapType> {
+    pub type_0: LxbCssFlexWrapType,
+}
+impl<LxbCssFlexWrapType: Copy> Copy for LxbCssPropertyFlexWrap<LxbCssFlexWrapType> {}
+impl<LxbCssFlexWrapType: Copy> Clone for LxbCssPropertyFlexWrap<LxbCssFlexWrapType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_float_reference_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyFloatReference<LxbCssFloatReferenceType> {
+    pub type_0: LxbCssFloatReferenceType,
+}
+impl<LxbCssFloatReferenceType: Copy> Copy for LxbCssPropertyFloatReference<LxbCssFloatReferenceType> {}
+impl<LxbCssFloatReferenceType: Copy> Clone for LxbCssPropertyFloatReference<LxbCssFloatReferenceType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_float_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyFloat<LxbCssFloatType, LxbCssValueLengthType> {
+    pub type_0: LxbCssFloatType,
+    pub length: LxbCssValueLengthType,
+    pub snap_type: LxbCssFloatType,
+}
+impl<LxbCssFloatType: Copy, LxbCssValueLengthType: Copy> Copy for LxbCssPropertyFloat<LxbCssFloatType, LxbCssValueLengthType> {}
+impl<LxbCssFloatType: Copy, LxbCssValueLengthType: Copy> Clone for LxbCssPropertyFloat<LxbCssFloatType, LxbCssValueLengthType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_font_family_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyFontFamily<LxbCssPropertyFamilyName> {
+    pub first: *mut LxbCssPropertyFamilyName,
+    pub last: *mut LxbCssPropertyFamilyName,
+    pub count: usize,
+}
+impl<LxbCssPropertyFamilyName> Copy for LxbCssPropertyFontFamily<LxbCssPropertyFamilyName> {}
+impl<LxbCssPropertyFamilyName> Clone for LxbCssPropertyFontFamily<LxbCssPropertyFamilyName> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_font_size_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyFontSize<LxbCssValueType, LxbCssValueLengthPercentage> {
+    pub type_0: LxbCssValueType,
+    pub length: LxbCssValueLengthPercentage,
+}
+impl<LxbCssValueType: Copy, LxbCssValueLengthPercentage: Copy> Copy for LxbCssPropertyFontSize<LxbCssValueType, LxbCssValueLengthPercentage> {}
+impl<LxbCssValueType: Copy, LxbCssValueLengthPercentage: Copy> Clone for LxbCssPropertyFontSize<LxbCssValueType, LxbCssValueLengthPercentage> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_font_style_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyFontStyle<LxbCssValueType, LxbCssValueAngle> {
+    pub type_0: LxbCssValueType,
+    pub angle: LxbCssValueAngle,
+}
+impl<LxbCssValueType: Copy, LxbCssValueAngle: Copy> Copy for LxbCssPropertyFontStyle<LxbCssValueType, LxbCssValueAngle> {}
+impl<LxbCssValueType: Copy, LxbCssValueAngle: Copy> Clone for LxbCssPropertyFontStyle<LxbCssValueType, LxbCssValueAngle> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_hanging_punctuation_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyHangingPunctuation<LxbCssHangingPunctuationType> {
+    pub type_first: LxbCssHangingPunctuationType,
+    pub force_allow: LxbCssHangingPunctuationType,
+    pub last: LxbCssHangingPunctuationType,
+}
+impl<LxbCssHangingPunctuationType: Copy> Copy for LxbCssPropertyHangingPunctuation<LxbCssHangingPunctuationType> {}
+impl<LxbCssHangingPunctuationType: Copy> Clone for LxbCssPropertyHangingPunctuation<LxbCssHangingPunctuationType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_hyphens_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyHyphens<LxbCssHyphensType> {
+    pub type_0: LxbCssHyphensType,
+}
+impl<LxbCssHyphensType: Copy> Copy for LxbCssPropertyHyphens<LxbCssHyphensType> {}
+impl<LxbCssHyphensType: Copy> Clone for LxbCssPropertyHyphens<LxbCssHyphensType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_justify_content_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyJustifyContent<LxbCssJustifyContentType> {
+    pub type_0: LxbCssJustifyContentType,
+}
+impl<LxbCssJustifyContentType: Copy> Copy for LxbCssPropertyJustifyContent<LxbCssJustifyContentType> {}
+impl<LxbCssJustifyContentType: Copy> Clone for LxbCssPropertyJustifyContent<LxbCssJustifyContentType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_line_break_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyLineBreak<LxbCssLineBreakType> {
+    pub type_0: LxbCssLineBreakType,
+}
+impl<LxbCssLineBreakType: Copy> Copy for LxbCssPropertyLineBreak<LxbCssLineBreakType> {}
+impl<LxbCssLineBreakType: Copy> Clone for LxbCssPropertyLineBreak<LxbCssLineBreakType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_line_height_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyLineHeight<Un, LxbCssValueType> {
+    pub type_0: LxbCssValueType,
+    pub u: Un,
+}
+impl<Un: Copy, LxbCssValueType: Copy> Copy for LxbCssPropertyLineHeight<Un, LxbCssValueType> {}
+impl<Un: Copy, LxbCssValueType: Copy> Clone for LxbCssPropertyLineHeight<Un, LxbCssValueType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_margin_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyMargin<LxbCssPropertyMarginTop, LxbCssPropertyMarginRight, LxbCssPropertyMarginBottom, LxbCssPropertyMarginLeft> {
+    pub top: LxbCssPropertyMarginTop,
+    pub right: LxbCssPropertyMarginRight,
+    pub bottom: LxbCssPropertyMarginBottom,
+    pub left: LxbCssPropertyMarginLeft,
+}
+impl<LxbCssPropertyMarginTop: Copy, LxbCssPropertyMarginRight: Copy, LxbCssPropertyMarginBottom: Copy, LxbCssPropertyMarginLeft: Copy> Copy for LxbCssPropertyMargin<LxbCssPropertyMarginTop, LxbCssPropertyMarginRight, LxbCssPropertyMarginBottom, LxbCssPropertyMarginLeft> {}
+impl<LxbCssPropertyMarginTop: Copy, LxbCssPropertyMarginRight: Copy, LxbCssPropertyMarginBottom: Copy, LxbCssPropertyMarginLeft: Copy> Clone for LxbCssPropertyMargin<LxbCssPropertyMarginTop, LxbCssPropertyMarginRight, LxbCssPropertyMarginBottom, LxbCssPropertyMarginLeft> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_overflow_block_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyOverflowBlock<LxbCssOverflowBlockType> {
+    pub type_0: LxbCssOverflowBlockType,
+}
+impl<LxbCssOverflowBlockType: Copy> Copy for LxbCssPropertyOverflowBlock<LxbCssOverflowBlockType> {}
+impl<LxbCssOverflowBlockType: Copy> Clone for LxbCssPropertyOverflowBlock<LxbCssOverflowBlockType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_overflow_inline_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyOverflowInline<LxbCssOverflowInlineType> {
+    pub type_0: LxbCssOverflowInlineType,
+}
+impl<LxbCssOverflowInlineType: Copy> Copy for LxbCssPropertyOverflowInline<LxbCssOverflowInlineType> {}
+impl<LxbCssOverflowInlineType: Copy> Clone for LxbCssPropertyOverflowInline<LxbCssOverflowInlineType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_overflow_wrap_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyOverflowWrap<LxbCssOverflowWrapType> {
+    pub type_0: LxbCssOverflowWrapType,
+}
+impl<LxbCssOverflowWrapType: Copy> Copy for LxbCssPropertyOverflowWrap<LxbCssOverflowWrapType> {}
+impl<LxbCssOverflowWrapType: Copy> Clone for LxbCssPropertyOverflowWrap<LxbCssOverflowWrapType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_overflow_x_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyOverflowX<LxbCssOverflowXType> {
+    pub type_0: LxbCssOverflowXType,
+}
+impl<LxbCssOverflowXType: Copy> Copy for LxbCssPropertyOverflowX<LxbCssOverflowXType> {}
+impl<LxbCssOverflowXType: Copy> Clone for LxbCssPropertyOverflowX<LxbCssOverflowXType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_overflow_y_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyOverflowY<LxbCssOverflowYType> {
+    pub type_0: LxbCssOverflowYType,
+}
+impl<LxbCssOverflowYType: Copy> Copy for LxbCssPropertyOverflowY<LxbCssOverflowYType> {}
+impl<LxbCssOverflowYType: Copy> Clone for LxbCssPropertyOverflowY<LxbCssOverflowYType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_padding_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyPadding<LxbCssPropertyPaddingTop, LxbCssPropertyPaddingRight, LxbCssPropertyPaddingBottom, LxbCssPropertyPaddingLeft> {
+    pub top: LxbCssPropertyPaddingTop,
+    pub right: LxbCssPropertyPaddingRight,
+    pub bottom: LxbCssPropertyPaddingBottom,
+    pub left: LxbCssPropertyPaddingLeft,
+}
+impl<LxbCssPropertyPaddingTop: Copy, LxbCssPropertyPaddingRight: Copy, LxbCssPropertyPaddingBottom: Copy, LxbCssPropertyPaddingLeft: Copy> Copy for LxbCssPropertyPadding<LxbCssPropertyPaddingTop, LxbCssPropertyPaddingRight, LxbCssPropertyPaddingBottom, LxbCssPropertyPaddingLeft> {}
+impl<LxbCssPropertyPaddingTop: Copy, LxbCssPropertyPaddingRight: Copy, LxbCssPropertyPaddingBottom: Copy, LxbCssPropertyPaddingLeft: Copy> Clone for LxbCssPropertyPadding<LxbCssPropertyPaddingTop, LxbCssPropertyPaddingRight, LxbCssPropertyPaddingBottom, LxbCssPropertyPaddingLeft> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_position_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyPosition<LxbCssPositionType> {
+    pub type_0: LxbCssPositionType,
+}
+impl<LxbCssPositionType: Copy> Copy for LxbCssPropertyPosition<LxbCssPositionType> {}
+impl<LxbCssPositionType: Copy> Clone for LxbCssPropertyPosition<LxbCssPositionType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_tab_size_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyTabSize<Un, LxbCssValueType> {
+    pub type_0: LxbCssValueType,
+    pub u: Un,
+}
+impl<Un: Copy, LxbCssValueType: Copy> Copy for LxbCssPropertyTabSize<Un, LxbCssValueType> {}
+impl<Un: Copy, LxbCssValueType: Copy> Clone for LxbCssPropertyTabSize<Un, LxbCssValueType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_text_align_all_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyTextAlignAll<LxbCssTextAlignAllType> {
+    pub type_0: LxbCssTextAlignAllType,
+}
+impl<LxbCssTextAlignAllType: Copy> Copy for LxbCssPropertyTextAlignAll<LxbCssTextAlignAllType> {}
+impl<LxbCssTextAlignAllType: Copy> Clone for LxbCssPropertyTextAlignAll<LxbCssTextAlignAllType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_text_align_last_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyTextAlignLast<LxbCssTextAlignLastType> {
+    pub type_0: LxbCssTextAlignLastType,
+}
+impl<LxbCssTextAlignLastType: Copy> Copy for LxbCssPropertyTextAlignLast<LxbCssTextAlignLastType> {}
+impl<LxbCssTextAlignLastType: Copy> Clone for LxbCssPropertyTextAlignLast<LxbCssTextAlignLastType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_text_align_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyTextAlign<LxbCssTextAlignType> {
+    pub type_0: LxbCssTextAlignType,
+}
+impl<LxbCssTextAlignType: Copy> Copy for LxbCssPropertyTextAlign<LxbCssTextAlignType> {}
+impl<LxbCssTextAlignType: Copy> Clone for LxbCssPropertyTextAlign<LxbCssTextAlignType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_text_combine_upright_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyTextCombineUpright<LxbCssTextCombineUprightType, LxbCssValueInteger> {
+    pub type_0: LxbCssTextCombineUprightType,
+    pub digits: LxbCssValueInteger,
+}
+impl<LxbCssTextCombineUprightType: Copy, LxbCssValueInteger: Copy> Copy for LxbCssPropertyTextCombineUpright<LxbCssTextCombineUprightType, LxbCssValueInteger> {}
+impl<LxbCssTextCombineUprightType: Copy, LxbCssValueInteger: Copy> Clone for LxbCssPropertyTextCombineUpright<LxbCssTextCombineUprightType, LxbCssValueInteger> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_text_decoration_color_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyTextDecorationColor<Un, LxbCssValueType> {
+    pub type_0: LxbCssValueType,
+    pub u: Un,
+}
+impl<Un: Copy, LxbCssValueType: Copy> Copy for LxbCssPropertyTextDecorationColor<Un, LxbCssValueType> {}
+impl<Un: Copy, LxbCssValueType: Copy> Clone for LxbCssPropertyTextDecorationColor<Un, LxbCssValueType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_text_decoration_line_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyTextDecorationLine<LxbCssTextDecorationLineType> {
+    pub type_0: LxbCssTextDecorationLineType,
+    pub underline: LxbCssTextDecorationLineType,
+    pub overline: LxbCssTextDecorationLineType,
+    pub line_through: LxbCssTextDecorationLineType,
+    pub blink: LxbCssTextDecorationLineType,
+}
+impl<LxbCssTextDecorationLineType: Copy> Copy for LxbCssPropertyTextDecorationLine<LxbCssTextDecorationLineType> {}
+impl<LxbCssTextDecorationLineType: Copy> Clone for LxbCssPropertyTextDecorationLine<LxbCssTextDecorationLineType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_text_decoration_style_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyTextDecorationStyle<LxbCssTextDecorationStyleType> {
+    pub type_0: LxbCssTextDecorationStyleType,
+}
+impl<LxbCssTextDecorationStyleType: Copy> Copy for LxbCssPropertyTextDecorationStyle<LxbCssTextDecorationStyleType> {}
+impl<LxbCssTextDecorationStyleType: Copy> Clone for LxbCssPropertyTextDecorationStyle<LxbCssTextDecorationStyleType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_text_decoration_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyTextDecoration<LxbCssPropertyTextDecorationLine, LxbCssPropertyTextDecorationStyle, LxbCssPropertyTextDecorationColor> {
+    pub line: LxbCssPropertyTextDecorationLine,
+    pub style: LxbCssPropertyTextDecorationStyle,
+    pub color: LxbCssPropertyTextDecorationColor,
+}
+impl<LxbCssPropertyTextDecorationLine: Copy, LxbCssPropertyTextDecorationStyle: Copy, LxbCssPropertyTextDecorationColor: Copy> Copy for LxbCssPropertyTextDecoration<LxbCssPropertyTextDecorationLine, LxbCssPropertyTextDecorationStyle, LxbCssPropertyTextDecorationColor> {}
+impl<LxbCssPropertyTextDecorationLine: Copy, LxbCssPropertyTextDecorationStyle: Copy, LxbCssPropertyTextDecorationColor: Copy> Clone for LxbCssPropertyTextDecoration<LxbCssPropertyTextDecorationLine, LxbCssPropertyTextDecorationStyle, LxbCssPropertyTextDecorationColor> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_text_indent_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyTextIndent<LxbCssValueLengthPercentage, LxbCssTextIndentType> {
+    pub length: LxbCssValueLengthPercentage,
+    pub type_0: LxbCssTextIndentType,
+    pub hanging: LxbCssTextIndentType,
+    pub each_line: LxbCssTextIndentType,
+}
+impl<LxbCssValueLengthPercentage: Copy, LxbCssTextIndentType: Copy> Copy for LxbCssPropertyTextIndent<LxbCssValueLengthPercentage, LxbCssTextIndentType> {}
+impl<LxbCssValueLengthPercentage: Copy, LxbCssTextIndentType: Copy> Clone for LxbCssPropertyTextIndent<LxbCssValueLengthPercentage, LxbCssTextIndentType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_text_justify_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyTextJustify<LxbCssTextJustifyType> {
+    pub type_0: LxbCssTextJustifyType,
+}
+impl<LxbCssTextJustifyType: Copy> Copy for LxbCssPropertyTextJustify<LxbCssTextJustifyType> {}
+impl<LxbCssTextJustifyType: Copy> Clone for LxbCssPropertyTextJustify<LxbCssTextJustifyType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_text_orientation_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyTextOrientation<LxbCssTextOrientationType> {
+    pub type_0: LxbCssTextOrientationType,
+}
+impl<LxbCssTextOrientationType: Copy> Copy for LxbCssPropertyTextOrientation<LxbCssTextOrientationType> {}
+impl<LxbCssTextOrientationType: Copy> Clone for LxbCssPropertyTextOrientation<LxbCssTextOrientationType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_text_overflow_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyTextOverflow<LxbCssTextOverflowType> {
+    pub type_0: LxbCssTextOverflowType,
+}
+impl<LxbCssTextOverflowType: Copy> Copy for LxbCssPropertyTextOverflow<LxbCssTextOverflowType> {}
+impl<LxbCssTextOverflowType: Copy> Clone for LxbCssPropertyTextOverflow<LxbCssTextOverflowType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_text_transform_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyTextTransform<LxbCssTextTransformType> {
+    pub type_case: LxbCssTextTransformType,
+    pub full_width: LxbCssTextTransformType,
+    pub full_size_kana: LxbCssTextTransformType,
+}
+impl<LxbCssTextTransformType: Copy> Copy for LxbCssPropertyTextTransform<LxbCssTextTransformType> {}
+impl<LxbCssTextTransformType: Copy> Clone for LxbCssPropertyTextTransform<LxbCssTextTransformType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_unicode_bidi_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyUnicodeBidi<LxbCssUnicodeBidiType> {
+    pub type_0: LxbCssUnicodeBidiType,
+}
+impl<LxbCssUnicodeBidiType: Copy> Copy for LxbCssPropertyUnicodeBidi<LxbCssUnicodeBidiType> {}
+impl<LxbCssUnicodeBidiType: Copy> Clone for LxbCssPropertyUnicodeBidi<LxbCssUnicodeBidiType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_vertical_align_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyVerticalAlign<LxbCssVerticalAlignType, LxbCssPropertyAlignmentBaseline, LxbCssPropertyBaselineShift> {
+    pub type_0: LxbCssVerticalAlignType,
+    pub alignment: LxbCssPropertyAlignmentBaseline,
+    pub shift: LxbCssPropertyBaselineShift,
+}
+impl<LxbCssVerticalAlignType: Copy, LxbCssPropertyAlignmentBaseline: Copy, LxbCssPropertyBaselineShift: Copy> Copy for LxbCssPropertyVerticalAlign<LxbCssVerticalAlignType, LxbCssPropertyAlignmentBaseline, LxbCssPropertyBaselineShift> {}
+impl<LxbCssVerticalAlignType: Copy, LxbCssPropertyAlignmentBaseline: Copy, LxbCssPropertyBaselineShift: Copy> Clone for LxbCssPropertyVerticalAlign<LxbCssVerticalAlignType, LxbCssPropertyAlignmentBaseline, LxbCssPropertyBaselineShift> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_visibility_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyVisibility<LxbCssVisibilityType> {
+    pub type_0: LxbCssVisibilityType,
+}
+impl<LxbCssVisibilityType: Copy> Copy for LxbCssPropertyVisibility<LxbCssVisibilityType> {}
+impl<LxbCssVisibilityType: Copy> Clone for LxbCssPropertyVisibility<LxbCssVisibilityType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_white_space_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyWhiteSpace<LxbCssWhiteSpaceType> {
+    pub type_0: LxbCssWhiteSpaceType,
+}
+impl<LxbCssWhiteSpaceType: Copy> Copy for LxbCssPropertyWhiteSpace<LxbCssWhiteSpaceType> {}
+impl<LxbCssWhiteSpaceType: Copy> Clone for LxbCssPropertyWhiteSpace<LxbCssWhiteSpaceType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_word_break_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyWordBreak<LxbCssWordBreakType> {
+    pub type_0: LxbCssWordBreakType,
+}
+impl<LxbCssWordBreakType: Copy> Copy for LxbCssPropertyWordBreak<LxbCssWordBreakType> {}
+impl<LxbCssWordBreakType: Copy> Clone for LxbCssPropertyWordBreak<LxbCssWordBreakType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_word_wrap_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyWordWrap<LxbCssWordWrapType> {
+    pub type_0: LxbCssWordWrapType,
+}
+impl<LxbCssWordWrapType: Copy> Copy for LxbCssPropertyWordWrap<LxbCssWordWrapType> {}
+impl<LxbCssWordWrapType: Copy> Clone for LxbCssPropertyWordWrap<LxbCssWordWrapType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_wrap_flow_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyWrapFlow<LxbCssWrapFlowType> {
+    pub type_0: LxbCssWrapFlowType,
+}
+impl<LxbCssWrapFlowType: Copy> Copy for LxbCssPropertyWrapFlow<LxbCssWrapFlowType> {}
+impl<LxbCssWrapFlowType: Copy> Clone for LxbCssPropertyWrapFlow<LxbCssWrapFlowType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_wrap_through_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyWrapThrough<LxbCssWrapThroughType> {
+    pub type_0: LxbCssWrapThroughType,
+}
+impl<LxbCssWrapThroughType: Copy> Copy for LxbCssPropertyWrapThrough<LxbCssWrapThroughType> {}
+impl<LxbCssWrapThroughType: Copy> Clone for LxbCssPropertyWrapThrough<LxbCssWrapThroughType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_writing_mode_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyWritingMode<LxbCssWritingModeType> {
+    pub type_0: LxbCssWritingModeType,
+}
+impl<LxbCssWritingModeType: Copy> Copy for LxbCssPropertyWritingMode<LxbCssWritingModeType> {}
+impl<LxbCssWritingModeType: Copy> Clone for LxbCssPropertyWritingMode<LxbCssWritingModeType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_property_z_index_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssPropertyZIndex<LxbCssValueType, LxbCssValueInteger> {
+    pub type_0: LxbCssValueType,
+    pub integer: LxbCssValueInteger,
+}
+impl<LxbCssValueType: Copy, LxbCssValueInteger: Copy> Copy for LxbCssPropertyZIndex<LxbCssValueType, LxbCssValueInteger> {}
+impl<LxbCssValueType: Copy, LxbCssValueInteger: Copy> Clone for LxbCssPropertyZIndex<LxbCssValueType, LxbCssValueInteger> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_ns_prefix_data_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbNsPrefixData<LexborHashEntry, LxbNsPrefixId> {
+    pub entry: LexborHashEntry,
+    pub prefix_id: LxbNsPrefixId,
+    pub ref_count: usize,
+    pub read_only: bool,
+}
+impl<LexborHashEntry: Copy, LxbNsPrefixId: Copy> Copy for LxbNsPrefixData<LexborHashEntry, LxbNsPrefixId> {}
+impl<LexborHashEntry: Copy, LxbNsPrefixId: Copy> Clone for LxbNsPrefixData<LexborHashEntry, LxbNsPrefixId> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
