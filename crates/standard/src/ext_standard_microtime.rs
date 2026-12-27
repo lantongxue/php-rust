@@ -495,12 +495,7 @@ pub union C2RustUnnamed_23 {
     pub ru_majflt: ::core::ffi::c_long,
     pub __ru_majflt_word: __syscall_slong_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_24 {
-    pub ru_minflt: ::core::ffi::c_long,
-    pub __ru_minflt_word: __syscall_slong_t,
-}
+pub type C2RustUnnamed_24 = php_zend_layout::C2rustunnamed24V9<__syscall_slong_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_25 {

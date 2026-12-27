@@ -1101,13 +1101,7 @@ pub type C2RustUnnamed_21 = ::core::ffi::c_uint;
 pub const STREAM_XPORT_CRYPTO_OP_ENABLE: C2RustUnnamed_21 = 1;
 pub const STREAM_XPORT_CRYPTO_OP_SETUP: C2RustUnnamed_21 = 0;
 pub type C2RustUnnamed_22 = php_zend_layout::C2rustunnamed22V11;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_23 {
-    pub session: *mut php_stream,
-    pub activate: ::core::ffi::c_int,
-    pub method: php_stream_xport_crypt_method_t,
-}
+pub type C2RustUnnamed_23 = php_zend_layout::C2rustunnamed23V10<php_stream, php_stream_xport_crypt_method_t>;
 pub type php_stream_xport_crypto_param = _php_stream_xport_crypto_param;
 pub type hostent = php_zend_layout::Hostent;
 pub type php_socket_t = ::core::ffi::c_int;
@@ -1235,25 +1229,7 @@ pub struct GENERAL_NAME_st {
     pub type_0: ::core::ffi::c_int,
     pub d: C2RustUnnamed_25,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_25 {
-    pub ptr: *mut ::core::ffi::c_char,
-    pub otherName: *mut OTHERNAME,
-    pub rfc822Name: *mut ASN1_IA5STRING,
-    pub dNSName: *mut ASN1_IA5STRING,
-    pub x400Address: *mut ASN1_STRING,
-    pub directoryName: *mut X509_NAME,
-    pub ediPartyName: *mut EDIPARTYNAME,
-    pub uniformResourceIdentifier: *mut ASN1_IA5STRING,
-    pub iPAddress: *mut ASN1_OCTET_STRING,
-    pub registeredID: *mut ASN1_OBJECT,
-    pub ip: *mut ASN1_OCTET_STRING,
-    pub dirn: *mut X509_NAME,
-    pub ia5: *mut ASN1_IA5STRING,
-    pub rid: *mut ASN1_OBJECT,
-    pub other: *mut ASN1_TYPE,
-}
+pub type C2RustUnnamed_25 = php_zend_layout::C2rustunnamed25V7<OTHERNAME, ASN1_IA5STRING, ASN1_STRING, X509_NAME, EDIPARTYNAME, ASN1_OCTET_STRING, ASN1_OBJECT, ASN1_TYPE>;
 pub type EDIPARTYNAME = EDIPartyName_st;
 #[derive(Copy, Clone)]
 #[repr(C)]

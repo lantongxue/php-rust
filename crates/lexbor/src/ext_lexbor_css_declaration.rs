@@ -399,16 +399,7 @@ pub type C2RustUnnamed_0 = php_zend_layout::C2rustunnamed0V11<lxb_css_property__
 pub type lxb_css_property_text_decoration_t = php_lexbor_layout::LxbCssPropertyTextDecoration<lxb_css_property_text_decoration_line_t, lxb_css_property_text_decoration_style_t, lxb_css_property_text_decoration_color_t>;
 pub type lxb_css_value_color_t = lxb_css_property_text_decoration_color_t;
 pub type lxb_css_property_text_decoration_color_t = php_lexbor_layout::LxbCssPropertyTextDecorationColor<C2RustUnnamed_1, lxb_css_value_type_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_1 {
-    pub hex: lxb_css_value_color_hex_t,
-    pub rgb: lxb_css_value_color_rgba_t,
-    pub hsl: lxb_css_value_color_hsla_t,
-    pub hwb: lxb_css_value_color_hsla_t,
-    pub lab: lxb_css_value_color_lab_t,
-    pub lch: lxb_css_value_color_lch_t,
-}
+pub type C2RustUnnamed_1 = php_zend_layout::C2rustunnamed1V10<lxb_css_value_color_hex_t, lxb_css_value_color_rgba_t, lxb_css_value_color_hsla_t, lxb_css_value_color_lab_t, lxb_css_value_color_lch_t>;
 pub type lxb_css_value_color_lch_t = php_lexbor_layout::LxbCssValueColorLch<lxb_css_value_number_percentage_t, lxb_css_value_hue_t>;
 pub type lxb_css_value_number_percentage_t = php_lexbor_layout::LxbCssValueNumberPercentage<C2RustUnnamed_2, lxb_css_value_type_t>;
 pub type C2RustUnnamed_2 = php_zend_layout::C2rustunnamed2V7<lxb_css_value_number_t, lxb_css_value_percentage_t>;

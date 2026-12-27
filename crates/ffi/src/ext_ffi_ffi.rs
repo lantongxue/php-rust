@@ -1299,12 +1299,7 @@ pub const attr_stdcall: C2RustUnnamed_27 = 3;
 pub const attr_thiscall: C2RustUnnamed_27 = 2;
 pub const attr_fastcall: C2RustUnnamed_27 = 1;
 pub const attr_cdecl: C2RustUnnamed_27 = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_26 {
-    pub len: size_t,
-    pub name: *const ::core::ffi::c_char,
-}
+pub type C2RustUnnamed_26 = php_zend_layout::C2rustunnamed26V5;
 pub type C2RustUnnamed_27 = ::core::ffi::c_uint;
 pub const attr_warn_unused_result: C2RustUnnamed_27 = 18;
 pub const attr_noreturn: C2RustUnnamed_27 = 17;
@@ -1318,12 +1313,7 @@ pub const attr_unsupported_0: C2RustUnnamed_29 = 7;
 pub const attr_mode: C2RustUnnamed_29 = 2;
 pub const attr_aligned_0: C2RustUnnamed_29 = 1;
 pub const attr_regparam: C2RustUnnamed_29 = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_28 {
-    pub len: size_t,
-    pub name: *const ::core::ffi::c_char,
-}
+pub type C2RustUnnamed_28 = php_zend_layout::C2rustunnamed28V3;
 pub type C2RustUnnamed_29 = ::core::ffi::c_uint;
 pub const attr_deprecated_0: C2RustUnnamed_29 = 6;
 pub const attr_format: C2RustUnnamed_29 = 5;

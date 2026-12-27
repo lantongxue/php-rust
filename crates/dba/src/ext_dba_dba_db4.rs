@@ -3628,12 +3628,7 @@ pub struct __cq_fq {
     pub tqh_first: *mut __dbc,
     pub tqh_last: *mut *mut __dbc,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_27 {
-    pub tqe_next: *mut __db,
-    pub tqe_prev: *mut *mut __db,
-}
+pub type C2RustUnnamed_27 = php_zend_layout::C2rustunnamed27V3<__db>;
 pub type FNAME = __fname;
 #[derive(Copy, Clone)]
 #[repr(C)]

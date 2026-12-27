@@ -1092,18 +1092,8 @@ pub union C2RustUnnamed_37 {
     pub ru_msgrcv: ::core::ffi::c_long,
     pub __ru_msgrcv_word: __syscall_slong_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_38 {
-    pub ru_msgsnd: ::core::ffi::c_long,
-    pub __ru_msgsnd_word: __syscall_slong_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_39 {
-    pub ru_oublock: ::core::ffi::c_long,
-    pub __ru_oublock_word: __syscall_slong_t,
-}
+pub type C2RustUnnamed_38 = php_zend_layout::C2rustunnamed38<__syscall_slong_t>;
+pub type C2RustUnnamed_39 = php_zend_layout::C2rustunnamed39<__syscall_slong_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_40 {

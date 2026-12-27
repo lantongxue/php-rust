@@ -913,13 +913,7 @@ pub const DIT_ParentIterator: dual_it_type = 0;
 pub const DIT_RecursiveFilterIterator: dual_it_type = 0;
 pub const DIT_FilterIterator: dual_it_type = 0;
 pub const DIT_Default: dual_it_type = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_20 {
-    pub data: zval,
-    pub key: zval,
-    pub pos: zend_long,
-}
+pub type C2RustUnnamed_20 = php_zend_layout::C2rustunnamed20V18<zval>;
 pub type C2RustUnnamed_21 = php_zend_layout::C2rustunnamed21V16<zval, zend_class_entry, zend_object, zend_object_iterator>;
 pub const CIT_PUBLIC: C2RustUnnamed_23 = 65535;
 pub const CIT_CALL_TOSTRING: C2RustUnnamed_23 = 1;

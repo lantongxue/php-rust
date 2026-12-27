@@ -466,18 +466,8 @@ pub const ADDR_PARAM: phpdbg_param_type = 1;
 pub const EMPTY_PARAM: phpdbg_param_type = 0;
 pub type _phpdbg_param = php_zend_layout::PhpdbgParam<C2RustUnnamed_30, C2RustUnnamed_29, phpdbg_param_type>;
 pub type phpdbg_param_t = _phpdbg_param;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_29 {
-    pub class: *mut ::core::ffi::c_char,
-    pub name: *mut ::core::ffi::c_char,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_30 {
-    pub name: *mut ::core::ffi::c_char,
-    pub line: zend_ulong,
-}
+pub type C2RustUnnamed_29 = php_zend_layout::C2rustunnamed29V3;
+pub type C2RustUnnamed_30 = php_zend_layout::C2rustunnamed30V3;
 pub type phpdbg_frame_t = php_zend_layout::PhpdbgFrame<zend_execute_data, zend_generator>;
 pub type phpdbg_lexer_data = php_zend_layout::PhpdbgLexerData;
 pub type zend_phpdbg_globals = _zend_phpdbg_globals;

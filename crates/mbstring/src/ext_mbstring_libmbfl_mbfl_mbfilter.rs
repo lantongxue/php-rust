@@ -184,14 +184,7 @@ pub type _mbfl_string = php_zend_layout::MbflString<mbfl_encoding>;
 pub type mbfl_string = _mbfl_string;
 pub type _mbfl_memory_device = php_zend_layout::MbflMemoryDevice;
 pub type mbfl_memory_device = _mbfl_memory_device;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_0 {
-    pub encoder: mbfl_convert_filter,
-    pub decoder: mbfl_convert_filter,
-    pub p: *const ::core::ffi::c_uchar,
-    pub pos: size_t,
-}
+pub type C2RustUnnamed_0 = php_zend_layout::C2rustunnamed0V14<mbfl_convert_filter>;
 pub const MBFL_OUTPUTFILTER_ILLEGAL_MODE_NONE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[no_mangle]
 pub unsafe extern "C" fn mbfl_strcut(

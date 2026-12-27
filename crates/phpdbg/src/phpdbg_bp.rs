@@ -853,11 +853,7 @@ pub struct _phpdbg_breakcond_t {
     pub ops: *mut zend_op_array,
 }
 pub type phpdbg_breakcond_t = _phpdbg_breakcond_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_35 {
-    pub fd: ::core::ffi::c_int,
-}
+pub type C2RustUnnamed_35 = php_zend_layout::C2rustunnamed35V3;
 pub type zend_phpdbg_globals = _zend_phpdbg_globals;
 pub type _zend_phpdbg_globals = php_zend_layout::ZendPhpdbgGlobals<C2RustUnnamed_35, C2RustUnnamed_36, zend_string, zval, HashTable, zend_execute_data, zend_op_array, FILE, zend_object, phpdbg_frame_t, phpdbg_lexer_data, phpdbg_param_t, sigaction, pthread_t, phpdbg_btree, phpdbg_watch_element, zend_file_handle, zend_compile_position, zend_arena, phpdbg_oplog_list, phpdbg_oplog_entry, php_stream, phpdbg_color_t, php_stream_wrapper, phpdbg_signal_safe_mem, sigjmp_buf>;
 pub type C2RustUnnamed_36 = php_zend_layout::C2rustunnamed36V2;
