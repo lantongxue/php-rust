@@ -3,10 +3,7 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type event_base = php_zend_layout::EventBase;
 pub type bufferevent = php_zend_layout::Bufferevent;
 pub type evdns_base = php_zend_layout::EvdnsBase;
-#[repr(C)]
-pub struct evhttp_connection {
-    _private: [u8; 0],
-}
+pub type evhttp_connection = php_zend_layout::EvhttpConnection;
 pub type evhttp_request = php_zend_layout::EvhttpRequest;
 pub type ssl_st = php_zend_layout::SslSt;
 pub type ssl_ctx_st = php_zend_layout::SslCtxSt;
@@ -486,19 +483,7 @@ pub type _php_event_base_t = php_zend_layout::PhpEventBase<HashTable, event_base
 pub type php_event_base_t = _php_event_base_t;
 pub type _php_event_dns_base_t = php_zend_layout::PhpEventDnsBase<HashTable, evdns_base, zend_object>;
 pub type php_event_dns_base_t = _php_event_dns_base_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_event_http_conn_t {
-    pub conn: *mut evhttp_connection,
-    pub base: zval,
-    pub dns_base: zval,
-    pub self_0: zval,
-    pub data_closecb: zval,
-    pub cb_close: php_event_callback_t,
-    pub internal: zend_bool,
-    pub prop_handler: *mut HashTable,
-    pub zo: zend_object,
-}
+pub type _php_event_http_conn_t = php_zend_layout::PhpEventHttpConn<zval, HashTable, evhttp_connection, php_event_callback_t, zend_object>;
 pub type php_event_http_conn_t = _php_event_http_conn_t;
 pub type php_event_http_req_t = php_zend_layout::PhpEventHttpReq<zval, HashTable, evhttp_request, php_event_callback_t, zend_object>;
 pub type _php_event_ssl_context_t = php_zend_layout::PhpEventSslContext<HashTable, SSL_CTX, zend_object>;

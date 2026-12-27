@@ -3,10 +3,7 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type event = php_zend_layout::Event;
 pub type bufferevent = php_zend_layout::Bufferevent;
 pub type evbuffer = php_zend_layout::Evbuffer;
-#[repr(C)]
-pub struct evconnlistener {
-    _private: [u8; 0],
-}
+pub type evconnlistener = php_zend_layout::Evconnlistener;
 pub type ssl_ctx_st = php_zend_layout::SslCtxSt;
 extern "C" {
     fn memcpy(
@@ -401,18 +398,7 @@ pub type _php_event_bevent_t = php_zend_layout::PhpEventBevent<zval, HashTable, 
 pub type php_event_bevent_t = _php_event_bevent_t;
 pub type _php_event_buffer_t = php_zend_layout::PhpEventBuffer<HashTable, evbuffer, zend_object>;
 pub type php_event_buffer_t = _php_event_buffer_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_event_listener_t {
-    pub listener: *mut evconnlistener,
-    pub base_obj: *mut zend_object,
-    pub self_0: zval,
-    pub data: zval,
-    pub cb: php_event_callback_t,
-    pub cb_err: php_event_callback_t,
-    pub prop_handler: *mut HashTable,
-    pub zo: zend_object,
-}
+pub type _php_event_listener_t = php_zend_layout::PhpEventListener<zval, HashTable, evconnlistener, zend_object, php_event_callback_t>;
 pub type php_event_listener_t = _php_event_listener_t;
 pub type C2RustUnnamed_15 = ::core::ffi::c_uint;
 pub const PHP_EVENT_OPT_VERIFY_CLIENT_ONCE: C2RustUnnamed_15 = 17;

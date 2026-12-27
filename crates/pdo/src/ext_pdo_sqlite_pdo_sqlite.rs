@@ -1003,45 +1003,14 @@ pub const PDO_SQLITE_ATTR_BUSY_STATEMENT: C2RustUnnamed_18 = 1003;
 pub const PDO_SQLITE_ATTR_EXTENDED_RESULT_CODES: C2RustUnnamed_18 = 1002;
 pub const PDO_SQLITE_ATTR_READONLY_STATEMENT: C2RustUnnamed_18 = 1001;
 pub const PDO_SQLITE_ATTR_OPEN_FLAGS: C2RustUnnamed_18 = 1000;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct pdo_sqlite_db_handle {
-    pub db: *mut sqlite3,
-    pub einfo: pdo_sqlite_error_info,
-    pub funcs: *mut pdo_sqlite_func,
-    pub collations: *mut pdo_sqlite_collation,
-    pub authorizer_fcc: zend_fcall_info_cache,
-    pub transaction_mode: pdo_sqlite_transaction_mode,
-}
+pub type pdo_sqlite_db_handle = php_zend_layout::PdoSqliteDbHandle<sqlite3, pdo_sqlite_error_info, pdo_sqlite_func, pdo_sqlite_collation, zend_fcall_info_cache, pdo_sqlite_transaction_mode>;
 pub type pdo_sqlite_transaction_mode = ::core::ffi::c_uint;
 pub const PDO_SQLITE_TRANSACTION_MODE_EXCLUSIVE: pdo_sqlite_transaction_mode = 2;
 pub const PDO_SQLITE_TRANSACTION_MODE_IMMEDIATE: pdo_sqlite_transaction_mode = 1;
 pub const PDO_SQLITE_TRANSACTION_MODE_DEFERRED: pdo_sqlite_transaction_mode = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct pdo_sqlite_collation {
-    pub next: *mut pdo_sqlite_collation,
-    pub name: *mut zend_string,
-    pub callback: zend_fcall_info_cache,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct pdo_sqlite_func {
-    pub next: *mut pdo_sqlite_func,
-    pub argc: ::core::ffi::c_int,
-    pub funcname: *mut zend_string,
-    pub func: zend_fcall_info_cache,
-    pub step: zend_fcall_info_cache,
-    pub fini: zend_fcall_info_cache,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct pdo_sqlite_error_info {
-    pub file: *const ::core::ffi::c_char,
-    pub line: ::core::ffi::c_int,
-    pub errcode: ::core::ffi::c_uint,
-    pub errmsg: *mut ::core::ffi::c_char,
-}
+pub type pdo_sqlite_collation = php_zend_layout::PdoSqliteCollation<zend_string, zend_fcall_info_cache>;
+pub type pdo_sqlite_func = php_zend_layout::PdoSqliteFunc<zend_string, zend_fcall_info_cache>;
+pub type pdo_sqlite_error_info = php_zend_layout::PdoSqliteErrorInfo;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct php_stream_pdosqlite3_data {

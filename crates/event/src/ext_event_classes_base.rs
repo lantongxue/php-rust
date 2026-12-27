@@ -2,10 +2,7 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type event_base = php_zend_layout::EventBase;
 pub type event = php_zend_layout::Event;
-#[repr(C)]
-pub struct event_config {
-    _private: [u8; 0],
-}
+pub type event_config = php_zend_layout::EventConfig;
 extern "C" {
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -416,13 +413,7 @@ pub type php_event_base_t = _php_event_base_t;
 pub type _php_event_t = php_zend_layout::PhpEvent<zval, HashTable, zend_object, zend_resource, php_event_callback_t>;
 pub type php_event_t = _php_event_t;
 pub type php_event_event_t = php_event_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_event_config_t {
-    pub ptr: *mut event_config,
-    pub prop_handler: *mut HashTable,
-    pub zo: zend_object,
-}
+pub type _php_event_config_t = php_zend_layout::PhpEventConfig<HashTable, event_config, zend_object>;
 pub type php_event_config_t = _php_event_config_t;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

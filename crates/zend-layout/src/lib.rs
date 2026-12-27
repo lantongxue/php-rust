@@ -17253,3 +17253,231 @@ impl<Un: Copy> Clone for XdebugPathMapping<Un> {
         *self
     }
 }
+
+/// event_config (shared layout, round 83).
+#[repr(C)]
+pub struct EventConfig {
+    _private: [u8; 0],
+}
+impl Copy for EventConfig {}
+impl Clone for EventConfig {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_event_config_t (shared layout, round 83).
+#[repr(C)]
+pub struct PhpEventConfig<Hash, EventConfig, ZendObject> {
+    pub ptr: *mut EventConfig,
+    pub prop_handler: *mut Hash,
+    pub zo: ZendObject,
+}
+impl<Hash: Copy, EventConfig, ZendObject: Copy> Copy for PhpEventConfig<Hash, EventConfig, ZendObject> {}
+impl<Hash: Copy, EventConfig, ZendObject: Copy> Clone for PhpEventConfig<Hash, EventConfig, ZendObject> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// evconnlistener (shared layout, round 83).
+#[repr(C)]
+pub struct Evconnlistener {
+    _private: [u8; 0],
+}
+impl Copy for Evconnlistener {}
+impl Clone for Evconnlistener {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_event_listener_t (shared layout, round 83).
+#[repr(C)]
+pub struct PhpEventListener<Zv, Hash, Evconnlistener, ZendObject, PhpEventCallback> {
+    pub listener: *mut Evconnlistener,
+    pub base_obj: *mut ZendObject,
+    pub self_0: Zv,
+    pub data: Zv,
+    pub cb: PhpEventCallback,
+    pub cb_err: PhpEventCallback,
+    pub prop_handler: *mut Hash,
+    pub zo: ZendObject,
+}
+impl<Zv: Copy, Hash: Copy, Evconnlistener, ZendObject: Copy, PhpEventCallback: Copy> Copy for PhpEventListener<Zv, Hash, Evconnlistener, ZendObject, PhpEventCallback> {}
+impl<Zv: Copy, Hash: Copy, Evconnlistener, ZendObject: Copy, PhpEventCallback: Copy> Clone for PhpEventListener<Zv, Hash, Evconnlistener, ZendObject, PhpEventCallback> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// evhttp_connection (shared layout, round 83).
+#[repr(C)]
+pub struct EvhttpConnection {
+    _private: [u8; 0],
+}
+impl Copy for EvhttpConnection {}
+impl Clone for EvhttpConnection {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_event_http_conn_t (shared layout, round 83).
+#[repr(C)]
+pub struct PhpEventHttpConn<Zv, Hash, EvhttpConnection, PhpEventCallback, ZendObject> {
+    pub conn: *mut EvhttpConnection,
+    pub base: Zv,
+    pub dns_base: Zv,
+    pub self_0: Zv,
+    pub data_closecb: Zv,
+    pub cb_close: PhpEventCallback,
+    pub internal: bool,
+    pub prop_handler: *mut Hash,
+    pub zo: ZendObject,
+}
+impl<Zv: Copy, Hash: Copy, EvhttpConnection, PhpEventCallback: Copy, ZendObject: Copy> Copy for PhpEventHttpConn<Zv, Hash, EvhttpConnection, PhpEventCallback, ZendObject> {}
+impl<Zv: Copy, Hash: Copy, EvhttpConnection, PhpEventCallback: Copy, ZendObject: Copy> Clone for PhpEventHttpConn<Zv, Hash, EvhttpConnection, PhpEventCallback, ZendObject> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// pdo_pgsql_db_handle (shared layout, round 83).
+#[repr(C)]
+pub struct PdoPgsqlDbHandle<Hash, Pgconn, PdoPgsqlErrorInfo, Oid, ZendFcallInfoCache, PdoPgsqlStmt> {
+    pub server: *mut Pgconn,
+    pub attached_in_stmt_dtor__reserved: [u8; 4],
+    pub c2rust_padding: [u8; 4],
+    pub einfo: PdoPgsqlErrorInfo,
+    pub pgoid: Oid,
+    pub stmt_counter: core::ffi::c_uint,
+    pub emulate_prepares: bool,
+    pub disable_prepares: bool,
+    pub lob_streams: *mut Hash,
+    pub notice_callback: *mut ZendFcallInfoCache,
+    pub default_fetching_laziness: bool,
+    pub running_stmt: *mut PdoPgsqlStmt,
+}
+impl<Hash: Copy, Pgconn, PdoPgsqlErrorInfo: Copy, Oid: Copy, ZendFcallInfoCache, PdoPgsqlStmt> Copy for PdoPgsqlDbHandle<Hash, Pgconn, PdoPgsqlErrorInfo, Oid, ZendFcallInfoCache, PdoPgsqlStmt> {}
+impl<Hash: Copy, Pgconn, PdoPgsqlErrorInfo: Copy, Oid: Copy, ZendFcallInfoCache, PdoPgsqlStmt> Clone for PdoPgsqlDbHandle<Hash, Pgconn, PdoPgsqlErrorInfo, Oid, ZendFcallInfoCache, PdoPgsqlStmt> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// pdo_pgsql_stmt (shared layout, round 83).
+#[repr(C)]
+pub struct PdoPgsqlStmt<Str, PdoPgsqlDbHandle, Pgresult, PdoPgsqlColumn, Oid> {
+    pub H: *mut PdoPgsqlDbHandle,
+    pub result: *mut Pgresult,
+    pub cols: *mut PdoPgsqlColumn,
+    pub cursor_name: *mut core::ffi::c_char,
+    pub stmt_name: *mut core::ffi::c_char,
+    pub query: *mut Str,
+    pub param_values: *mut *mut core::ffi::c_char,
+    pub param_lengths: *mut core::ffi::c_int,
+    pub param_formats: *mut core::ffi::c_int,
+    pub param_types: *mut Oid,
+    pub current_row: core::ffi::c_int,
+    pub is_prepared: bool,
+    pub is_cursor_declared: bool,
+    pub is_unbuffered: bool,
+    pub is_running_unbuffered: bool,
+}
+impl<Str, PdoPgsqlDbHandle, Pgresult, PdoPgsqlColumn, Oid> Copy for PdoPgsqlStmt<Str, PdoPgsqlDbHandle, Pgresult, PdoPgsqlColumn, Oid> {}
+impl<Str, PdoPgsqlDbHandle, Pgresult, PdoPgsqlColumn, Oid> Clone for PdoPgsqlStmt<Str, PdoPgsqlDbHandle, Pgresult, PdoPgsqlColumn, Oid> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// pdo_pgsql_column (shared layout, round 83).
+#[repr(C)]
+pub struct PdoPgsqlColumn<Oid> {
+    pub pgsql_type: Oid,
+}
+impl<Oid: Copy> Copy for PdoPgsqlColumn<Oid> {}
+impl<Oid: Copy> Clone for PdoPgsqlColumn<Oid> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// pdo_pgsql_error_info (shared layout, round 83).
+#[repr(C)]
+pub struct PdoPgsqlErrorInfo {
+    pub file: *const core::ffi::c_char,
+    pub line: core::ffi::c_int,
+    pub errcode: core::ffi::c_uint,
+    pub errmsg: *mut core::ffi::c_char,
+}
+impl Copy for PdoPgsqlErrorInfo {}
+impl Clone for PdoPgsqlErrorInfo {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// pdo_sqlite_db_handle (shared layout, round 83).
+#[repr(C)]
+pub struct PdoSqliteDbHandle<Sqlite3, PdoSqliteErrorInfo, PdoSqliteFunc, PdoSqliteCollation, ZendFcallInfoCache, PdoSqliteTransactionMode> {
+    pub db: *mut Sqlite3,
+    pub einfo: PdoSqliteErrorInfo,
+    pub funcs: *mut PdoSqliteFunc,
+    pub collations: *mut PdoSqliteCollation,
+    pub authorizer_fcc: ZendFcallInfoCache,
+    pub transaction_mode: PdoSqliteTransactionMode,
+}
+impl<Sqlite3, PdoSqliteErrorInfo: Copy, PdoSqliteFunc, PdoSqliteCollation, ZendFcallInfoCache: Copy, PdoSqliteTransactionMode: Copy> Copy for PdoSqliteDbHandle<Sqlite3, PdoSqliteErrorInfo, PdoSqliteFunc, PdoSqliteCollation, ZendFcallInfoCache, PdoSqliteTransactionMode> {}
+impl<Sqlite3, PdoSqliteErrorInfo: Copy, PdoSqliteFunc, PdoSqliteCollation, ZendFcallInfoCache: Copy, PdoSqliteTransactionMode: Copy> Clone for PdoSqliteDbHandle<Sqlite3, PdoSqliteErrorInfo, PdoSqliteFunc, PdoSqliteCollation, ZendFcallInfoCache, PdoSqliteTransactionMode> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// pdo_sqlite_collation (shared layout, round 83).
+#[repr(C)]
+pub struct PdoSqliteCollation<Str, ZendFcallInfoCache> {
+    pub next: *mut Self,
+    pub name: *mut Str,
+    pub callback: ZendFcallInfoCache,
+}
+impl<Str, ZendFcallInfoCache: Copy> Copy for PdoSqliteCollation<Str, ZendFcallInfoCache> {}
+impl<Str, ZendFcallInfoCache: Copy> Clone for PdoSqliteCollation<Str, ZendFcallInfoCache> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// pdo_sqlite_func (shared layout, round 83).
+#[repr(C)]
+pub struct PdoSqliteFunc<Str, ZendFcallInfoCache> {
+    pub next: *mut Self,
+    pub argc: core::ffi::c_int,
+    pub funcname: *mut Str,
+    pub func: ZendFcallInfoCache,
+    pub step: ZendFcallInfoCache,
+    pub fini: ZendFcallInfoCache,
+}
+impl<Str, ZendFcallInfoCache: Copy> Copy for PdoSqliteFunc<Str, ZendFcallInfoCache> {}
+impl<Str, ZendFcallInfoCache: Copy> Clone for PdoSqliteFunc<Str, ZendFcallInfoCache> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// pdo_sqlite_error_info (shared layout, round 83).
+#[repr(C)]
+pub struct PdoSqliteErrorInfo {
+    pub file: *const core::ffi::c_char,
+    pub line: core::ffi::c_int,
+    pub errcode: core::ffi::c_uint,
+    pub errmsg: *mut core::ffi::c_char,
+}
+impl Copy for PdoSqliteErrorInfo {}
+impl Clone for PdoSqliteErrorInfo {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

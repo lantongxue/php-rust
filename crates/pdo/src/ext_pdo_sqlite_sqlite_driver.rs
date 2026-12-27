@@ -956,41 +956,10 @@ pub const PDO_SQLITE_TRANSACTION_MODE_DEFERRED: pdo_sqlite_transaction_mode = 0;
 pub type sqlite_int64 = ::core::ffi::c_longlong;
 pub type sqlite3_int64 = sqlite_int64;
 pub type sqlite3_destructor_type = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct pdo_sqlite_error_info {
-    pub file: *const ::core::ffi::c_char,
-    pub line: ::core::ffi::c_int,
-    pub errcode: ::core::ffi::c_uint,
-    pub errmsg: *mut ::core::ffi::c_char,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct pdo_sqlite_func {
-    pub next: *mut pdo_sqlite_func,
-    pub argc: ::core::ffi::c_int,
-    pub funcname: *mut zend_string,
-    pub func: zend_fcall_info_cache,
-    pub step: zend_fcall_info_cache,
-    pub fini: zend_fcall_info_cache,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct pdo_sqlite_collation {
-    pub next: *mut pdo_sqlite_collation,
-    pub name: *mut zend_string,
-    pub callback: zend_fcall_info_cache,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct pdo_sqlite_db_handle {
-    pub db: *mut sqlite3,
-    pub einfo: pdo_sqlite_error_info,
-    pub funcs: *mut pdo_sqlite_func,
-    pub collations: *mut pdo_sqlite_collation,
-    pub authorizer_fcc: zend_fcall_info_cache,
-    pub transaction_mode: pdo_sqlite_transaction_mode,
-}
+pub type pdo_sqlite_error_info = php_zend_layout::PdoSqliteErrorInfo;
+pub type pdo_sqlite_func = php_zend_layout::PdoSqliteFunc<zend_string, zend_fcall_info_cache>;
+pub type pdo_sqlite_collation = php_zend_layout::PdoSqliteCollation<zend_string, zend_fcall_info_cache>;
+pub type pdo_sqlite_db_handle = php_zend_layout::PdoSqliteDbHandle<sqlite3, pdo_sqlite_error_info, pdo_sqlite_func, pdo_sqlite_collation, zend_fcall_info_cache, pdo_sqlite_transaction_mode>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct pdo_sqlite_stmt {

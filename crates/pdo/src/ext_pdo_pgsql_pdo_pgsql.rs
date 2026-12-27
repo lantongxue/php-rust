@@ -1019,19 +1019,8 @@ pub struct pdo_pgsql_stmt {
     pub is_unbuffered: bool,
     pub is_running_unbuffered: bool,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct pdo_pgsql_column {
-    pub pgsql_type: Oid,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct pdo_pgsql_error_info {
-    pub file: *const ::core::ffi::c_char,
-    pub line: ::core::ffi::c_int,
-    pub errcode: ::core::ffi::c_uint,
-    pub errmsg: *mut ::core::ffi::c_char,
-}
+pub type pdo_pgsql_column = php_zend_layout::PdoPgsqlColumn<Oid>;
+pub type pdo_pgsql_error_info = php_zend_layout::PdoPgsqlErrorInfo;
 pub type C2RustUnnamed_19 = ::core::ffi::c_uint;
 pub type pdo_pgsql_specific_constants = ::core::ffi::c_uint;
 pub const IS_LONG: ::core::ffi::c_int = 4;

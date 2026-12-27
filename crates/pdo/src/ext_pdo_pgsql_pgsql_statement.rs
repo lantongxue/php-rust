@@ -986,14 +986,7 @@ pub const PQTRANS_IDLE: PGTransactionStatusType = 0;
 pub type PGconn = pg_conn;
 pub type PGresult = pg_result;
 pub type PGcancel = pg_cancel;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct pdo_pgsql_error_info {
-    pub file: *const ::core::ffi::c_char,
-    pub line: ::core::ffi::c_int,
-    pub errcode: ::core::ffi::c_uint,
-    pub errmsg: *mut ::core::ffi::c_char,
-}
+pub type pdo_pgsql_error_info = php_zend_layout::PdoPgsqlErrorInfo;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct pdo_pgsql_stmt {
@@ -1013,11 +1006,7 @@ pub struct pdo_pgsql_stmt {
     pub is_unbuffered: bool,
     pub is_running_unbuffered: bool,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct pdo_pgsql_column {
-    pub pgsql_type: Oid,
-}
+pub type pdo_pgsql_column = php_zend_layout::PdoPgsqlColumn<Oid>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct pdo_pgsql_db_handle {

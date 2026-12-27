@@ -1,9 +1,6 @@
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-#[repr(C)]
-pub struct event_config {
-    _private: [u8; 0],
-}
+pub type event_config = php_zend_layout::EventConfig;
 extern "C" {
     fn zend_parse_parameters(
         num_args: uint32_t,
@@ -341,13 +338,7 @@ pub type zend_object_clone_obj_t = Option<
 >;
 pub type zend_object_dtor_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
 pub type zend_object_free_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_event_config_t {
-    pub ptr: *mut event_config,
-    pub prop_handler: *mut HashTable,
-    pub zo: zend_object,
-}
+pub type _php_event_config_t = php_zend_layout::PhpEventConfig<HashTable, event_config, zend_object>;
 pub type php_event_config_t = _php_event_config_t;
 pub type php_event_timestamp_t = ::core::ffi::c_double;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

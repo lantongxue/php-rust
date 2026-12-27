@@ -5,21 +5,12 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type event_base = php_zend_layout::EventBase;
 pub type event = php_zend_layout::Event;
-#[repr(C)]
-pub struct event_config {
-    _private: [u8; 0],
-}
+pub type event_config = php_zend_layout::EventConfig;
 pub type bufferevent = php_zend_layout::Bufferevent;
 pub type evbuffer = php_zend_layout::Evbuffer;
 pub type evdns_base = php_zend_layout::EvdnsBase;
-#[repr(C)]
-pub struct evconnlistener {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct evhttp_connection {
-    _private: [u8; 0],
-}
+pub type evconnlistener = php_zend_layout::Evconnlistener;
+pub type evhttp_connection = php_zend_layout::EvhttpConnection;
 #[repr(C)]
 pub struct evhttp {
     _private: [u8; 0],
@@ -1427,32 +1418,9 @@ pub struct _php_event_http_cb_t {
     pub cb: php_event_callback_t,
 }
 pub type php_event_http_conn_t = _php_event_http_conn_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_event_http_conn_t {
-    pub conn: *mut evhttp_connection,
-    pub base: zval,
-    pub dns_base: zval,
-    pub self_0: zval,
-    pub data_closecb: zval,
-    pub cb_close: php_event_callback_t,
-    pub internal: zend_bool,
-    pub prop_handler: *mut HashTable,
-    pub zo: zend_object,
-}
+pub type _php_event_http_conn_t = php_zend_layout::PhpEventHttpConn<zval, HashTable, evhttp_connection, php_event_callback_t, zend_object>;
 pub type php_event_listener_t = _php_event_listener_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_event_listener_t {
-    pub listener: *mut evconnlistener,
-    pub base_obj: *mut zend_object,
-    pub self_0: zval,
-    pub data: zval,
-    pub cb: php_event_callback_t,
-    pub cb_err: php_event_callback_t,
-    pub prop_handler: *mut HashTable,
-    pub zo: zend_object,
-}
+pub type _php_event_listener_t = php_zend_layout::PhpEventListener<zval, HashTable, evconnlistener, zend_object, php_event_callback_t>;
 pub type php_event_dns_base_t = _php_event_dns_base_t;
 pub type _php_event_dns_base_t = php_zend_layout::PhpEventDnsBase<HashTable, evdns_base, zend_object>;
 pub type php_event_buffer_t = _php_event_buffer_t;
@@ -1460,13 +1428,7 @@ pub type _php_event_buffer_t = php_zend_layout::PhpEventBuffer<HashTable, evbuff
 pub type php_event_bevent_t = _php_event_bevent_t;
 pub type _php_event_bevent_t = php_zend_layout::PhpEventBevent<zval, HashTable, bufferevent, php_event_callback_t, zend_object>;
 pub type php_event_config_t = _php_event_config_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_event_config_t {
-    pub ptr: *mut event_config,
-    pub prop_handler: *mut HashTable,
-    pub zo: zend_object,
-}
+pub type _php_event_config_t = php_zend_layout::PhpEventConfig<HashTable, event_config, zend_object>;
 pub type php_event_base_t = _php_event_base_t;
 pub type _php_event_base_t = php_zend_layout::PhpEventBase<HashTable, event_base, zend_object>;
 pub type php_event_event_t = php_event_t;
