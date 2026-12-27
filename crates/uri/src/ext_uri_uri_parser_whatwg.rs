@@ -807,14 +807,7 @@ pub struct lxb_url_host_t {
     pub type_0: lxb_url_host_type_t,
     pub u: C2RustUnnamed_18,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_18 {
-    pub ipv6: [uint16_t; 8],
-    pub ipv4: uint32_t,
-    pub opaque: lexbor_str_t,
-    pub domain: lexbor_str_t,
-}
+pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V34<lexbor_str_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct lxb_url_path_t {

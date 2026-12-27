@@ -757,11 +757,7 @@ pub struct __gmp_randstate_struct {
     pub _mp_alg: gmp_randalg_t,
     pub _mp_algdata: C2RustUnnamed_16,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_16 {
-    pub _mp_lc: *mut ::core::ffi::c_void,
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V35;
 pub type gmp_randstate_t = [__gmp_randstate_struct; 1];
 pub type mpz_srcptr = *const __mpz_struct;
 pub type mpz_ptr = *mut __mpz_struct;

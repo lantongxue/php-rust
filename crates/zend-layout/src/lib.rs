@@ -20478,3 +20478,59 @@ impl<SyscallSlong: Copy> Clone for C2rustunnamed18V33<SyscallSlong> {
         *self
     }
 }
+
+/// C2RustUnnamed_18 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed18V34<LexborStr: Copy> {
+    pub ipv6: [u16; 8],
+    pub ipv4: u32,
+    pub opaque: LexborStr,
+    pub domain: LexborStr,
+}
+impl<LexborStr: Copy> Copy for C2rustunnamed18V34<LexborStr> {}
+impl<LexborStr: Copy> Clone for C2rustunnamed18V34<LexborStr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_3 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed3V21<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> {
+    pub utf_8: LxbEncodingCtxUtf8,
+    pub gb18030: LxbEncodingCtxGb18030,
+    pub lead: core::ffi::c_uint,
+    pub euc_jp: LxbEncodingCtxEucJp,
+    pub iso_2022_jp: LxbEncodingCtx2022Jp,
+}
+impl<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> Copy for C2rustunnamed3V21<LxbEncodingCtxUtf8, LxbEncodingCtxGb18030, LxbEncodingCtxEucJp, LxbEncodingCtx2022Jp> {}
+impl<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> Clone for C2rustunnamed3V21<LxbEncodingCtxUtf8, LxbEncodingCtxGb18030, LxbEncodingCtxEucJp, LxbEncodingCtx2022Jp> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed16V35 {
+    pub _mp_lc: *mut core::ffi::c_void,
+}
+impl Copy for C2rustunnamed16V35 {}
+impl Clone for C2rustunnamed16V35 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed17V34 {
+    pub f: core::ffi::c_float,
+    pub i: u32,
+}
+impl Copy for C2rustunnamed17V34 {}
+impl Clone for C2rustunnamed17V34 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

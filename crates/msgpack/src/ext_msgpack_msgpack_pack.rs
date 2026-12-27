@@ -508,12 +508,7 @@ pub union C2RustUnnamed_16 {
     pub f: ::core::ffi::c_double,
     pub i: uint64_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_17 {
-    pub f: ::core::ffi::c_float,
-    pub i: uint32_t,
-}
+pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V34;
 #[inline]
 unsafe extern "C" fn __bswap_16(mut __bsx: __uint16_t) -> __uint16_t {
     return (__bsx as ::core::ffi::c_int >> 8 as ::core::ffi::c_int
