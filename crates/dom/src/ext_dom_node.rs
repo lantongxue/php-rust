@@ -1194,13 +1194,7 @@ pub const PHP_LIBXML_NO_QUIRKS: php_libxml_quirks_mode = 0;
 pub type _php_libxml_ref_obj = php_xml_layout::PhpLibxmlRefObj<libxml_doc_props, php_libxml_private_data_header, php_libxml_document_handlers>;
 // Hand-written bitfield accessors (round 499): c2rust-bitfields derive dropped, layout mirrors C.
 pub type php_libxml_ref_obj = _php_libxml_ref_obj;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_libxml_node_ptr {
-    pub node: xmlNodePtr,
-    pub refcount: ::core::ffi::c_uint,
-    pub _private: *mut ::core::ffi::c_void,
-}
+pub type _php_libxml_node_ptr = php_zend_layout::PhpLibxmlNodePtr<xmlNodePtr>;
 pub type php_libxml_node_ptr = _php_libxml_node_ptr;
 #[derive(Copy, Clone)]
 #[repr(C)]

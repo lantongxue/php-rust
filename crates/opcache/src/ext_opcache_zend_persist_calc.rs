@@ -464,14 +464,7 @@ pub struct _zend_ast_fcc {
 pub type zend_ast_fcc = _zend_ast_fcc;
 pub type _zend_class_constant = php_zend_layout::ZendClassConstant<zval, zend_string, HashTable, zend_class_entry, zend_type>;
 pub type zend_class_constant = _zend_class_constant;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_script {
-    pub filename: *mut zend_string,
-    pub main_op_array: zend_op_array,
-    pub function_table: HashTable,
-    pub class_table: HashTable,
-}
+pub type _zend_script = php_zend_layout::ZendScript<zend_string, HashTable, zend_op_array>;
 pub type zend_script = _zend_script;
 #[derive(Copy, Clone)]
 #[repr(C)]

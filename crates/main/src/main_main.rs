@@ -1213,21 +1213,7 @@ pub type _zend_executor_globals = php_zend_layout::ZendExecutorGlobals<zval, zen
 pub type zend_call_stack = _zend_call_stack;
 pub type _zend_call_stack = php_zend_layout::ZendCallStack;
 pub type zend_fiber = _zend_fiber;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_fiber {
-    pub std: zend_object,
-    pub flags: uint8_t,
-    pub context: zend_fiber_context,
-    pub caller: *mut zend_fiber_context,
-    pub previous: *mut zend_fiber_context,
-    pub fci: zend_fcall_info,
-    pub fci_cache: zend_fcall_info_cache,
-    pub execute_data: *mut zend_execute_data,
-    pub stack_bottom: *mut zend_execute_data,
-    pub vm_stack: zend_vm_stack,
-    pub result: zval,
-}
+pub type _zend_fiber = php_zend_layout::ZendFiberFull<zval, zend_execute_data, zend_object, zend_fiber_context, zend_fcall_info, zend_fcall_info_cache, zend_vm_stack>;
 pub type zend_vm_stack = *mut _zend_vm_stack;
 pub type _zend_vm_stack = php_zend_layout::ZendVmStack<zval>;
 pub type zend_fiber_context = _zend_fiber_context;
@@ -1252,13 +1238,7 @@ pub type zend_fiber_stack = _zend_fiber_stack;
 pub type zend_fiber_clean = Option<unsafe extern "C" fn(*mut zend_fiber_context) -> ()>;
 pub type zend_fiber_coroutine = Option<unsafe extern "C" fn(*mut zend_fiber_transfer) -> ()>;
 pub type zend_fiber_transfer = _zend_fiber_transfer;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_fiber_transfer {
-    pub context: *mut zend_fiber_context,
-    pub value: zval,
-    pub flags: uint8_t,
-}
+pub type _zend_fiber_transfer = php_zend_layout::ZendFiberTransfer<zval, zend_fiber_context>;
 pub type zend_objects_store = _zend_objects_store;
 pub type _zend_objects_store = php_zend_layout::ZendObjectsStore<zend_object>;
 pub type zend_executor_globals = _zend_executor_globals;
@@ -1282,67 +1262,7 @@ pub type _php_core_globals = php_zend_layout::PhpCoreGlobals<zend_string, HashTa
 pub type arg_separators = _arg_separators;
 pub type _arg_separators = php_zend_layout::ArgSeparators<zend_string>;
 pub type sapi_module_struct = _sapi_module_struct;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _sapi_module_struct {
-    pub name: *mut ::core::ffi::c_char,
-    pub pretty_name: *mut ::core::ffi::c_char,
-    pub startup: Option<unsafe extern "C" fn(*mut _sapi_module_struct) -> ::core::ffi::c_int>,
-    pub shutdown: Option<unsafe extern "C" fn(*mut _sapi_module_struct) -> ::core::ffi::c_int>,
-    pub activate: Option<unsafe extern "C" fn() -> ::core::ffi::c_int>,
-    pub deactivate: Option<unsafe extern "C" fn() -> ::core::ffi::c_int>,
-    pub ub_write: Option<unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> size_t>,
-    pub flush: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
-    pub get_stat: Option<unsafe extern "C" fn() -> *mut zend_stat_t>,
-    pub getenv: Option<
-        unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> *mut ::core::ffi::c_char,
-    >,
-    pub sapi_error:
-        Option<unsafe extern "C" fn(::core::ffi::c_int, *const ::core::ffi::c_char, ...) -> ()>,
-    pub header_handler: Option<
-        unsafe extern "C" fn(
-            *mut sapi_header_struct,
-            sapi_header_op_enum,
-            *mut sapi_headers_struct,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub send_headers: Option<unsafe extern "C" fn(*mut sapi_headers_struct) -> ::core::ffi::c_int>,
-    pub send_header:
-        Option<unsafe extern "C" fn(*mut sapi_header_struct, *mut ::core::ffi::c_void) -> ()>,
-    pub read_post: Option<unsafe extern "C" fn(*mut ::core::ffi::c_char, size_t) -> size_t>,
-    pub read_cookies: Option<unsafe extern "C" fn() -> *mut ::core::ffi::c_char>,
-    pub register_server_variables: Option<unsafe extern "C" fn(*mut zval) -> ()>,
-    pub log_message:
-        Option<unsafe extern "C" fn(*const ::core::ffi::c_char, ::core::ffi::c_int) -> ()>,
-    pub get_request_time: Option<unsafe extern "C" fn(*mut ::core::ffi::c_double) -> zend_result>,
-    pub terminate_process: Option<unsafe extern "C" fn() -> ()>,
-    pub php_ini_path_override: *mut ::core::ffi::c_char,
-    pub default_post_reader: Option<unsafe extern "C" fn() -> ()>,
-    pub treat_data:
-        Option<unsafe extern "C" fn(::core::ffi::c_int, *mut ::core::ffi::c_char, *mut zval) -> ()>,
-    pub executable_location: *mut ::core::ffi::c_char,
-    pub php_ini_ignore: ::core::ffi::c_int,
-    pub php_ini_ignore_cwd: ::core::ffi::c_int,
-    pub get_fd: Option<unsafe extern "C" fn(*mut ::core::ffi::c_int) -> ::core::ffi::c_int>,
-    pub force_http_10: Option<unsafe extern "C" fn() -> ::core::ffi::c_int>,
-    pub get_target_uid: Option<unsafe extern "C" fn(*mut uid_t) -> ::core::ffi::c_int>,
-    pub get_target_gid: Option<unsafe extern "C" fn(*mut gid_t) -> ::core::ffi::c_int>,
-    pub input_filter: Option<
-        unsafe extern "C" fn(
-            ::core::ffi::c_int,
-            *const ::core::ffi::c_char,
-            *mut *mut ::core::ffi::c_char,
-            size_t,
-            *mut size_t,
-        ) -> ::core::ffi::c_uint,
-    >,
-    pub ini_defaults: Option<unsafe extern "C" fn(*mut HashTable) -> ()>,
-    pub phpinfo_as_text: ::core::ffi::c_int,
-    pub ini_entries: *const ::core::ffi::c_char,
-    pub additional_functions: *const zend_function_entry,
-    pub input_filter_init: Option<unsafe extern "C" fn() -> ::core::ffi::c_uint>,
-    pub pre_request_init: Option<unsafe extern "C" fn() -> ::core::ffi::c_int>,
-}
+pub type _sapi_module_struct = php_zend_layout::SapiModuleStruct<zval, HashTable, zend_stat_t, sapi_header_struct, sapi_header_op_enum, sapi_headers_struct, zend_result, uid_t, gid_t, zend_function_entry>;
 pub type sapi_header_struct = php_zend_layout::SapiHeader;
 pub type sapi_headers_struct = php_zend_layout::SapiHeaders<zend_llist>;
 pub type sapi_header_op_enum = ::core::ffi::c_uint;

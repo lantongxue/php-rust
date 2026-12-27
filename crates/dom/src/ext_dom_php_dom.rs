@@ -2099,13 +2099,7 @@ pub const XML_ATTRIBUTE_IDREF: xmlAttributeType = 3;
 pub const XML_ATTRIBUTE_ID: xmlAttributeType = 2;
 pub const XML_ATTRIBUTE_CDATA: xmlAttributeType = 1;
 pub type php_libxml_node_ptr = _php_libxml_node_ptr;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_libxml_node_ptr {
-    pub node: xmlNodePtr,
-    pub refcount: ::core::ffi::c_uint,
-    pub _private: *mut ::core::ffi::c_void,
-}
+pub type _php_libxml_node_ptr = php_zend_layout::PhpLibxmlNodePtr<xmlNodePtr>;
 pub type php_libxml_node_object = _php_libxml_node_object;
 #[derive(Copy, Clone)]
 #[repr(C)]

@@ -346,14 +346,7 @@ pub struct _zend_early_binding {
 }
 pub type accel_time_t = time_t;
 pub type zend_script = _zend_script;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_script {
-    pub filename: *mut zend_string,
-    pub main_op_array: zend_op_array,
-    pub function_table: HashTable,
-    pub class_table: HashTable,
-}
+pub type _zend_script = php_zend_layout::ZendScript<zend_string, HashTable, zend_op_array>;
 pub type zend_accel_directives = _zend_accel_directives;
 #[derive(Copy, Clone)]
 #[repr(C)]

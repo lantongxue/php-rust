@@ -150,31 +150,8 @@ pub const mbfl_no_encoding_base64: mbfl_no_encoding = 2;
 pub const mbfl_no_encoding_wchar: mbfl_no_encoding = 1;
 pub const mbfl_no_encoding_pass: mbfl_no_encoding = 0;
 pub const mbfl_no_encoding_invalid: mbfl_no_encoding = -1;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct mbfl_convert_vtbl {
-    pub from: mbfl_no_encoding,
-    pub to: mbfl_no_encoding,
-    pub filter_ctor: Option<unsafe extern "C" fn(*mut _mbfl_convert_filter) -> ()>,
-    pub filter_dtor: Option<unsafe extern "C" fn(*mut _mbfl_convert_filter) -> ()>,
-    pub filter_function: Option<
-        unsafe extern "C" fn(::core::ffi::c_int, *mut _mbfl_convert_filter) -> ::core::ffi::c_int,
-    >,
-    pub filter_flush: Option<unsafe extern "C" fn(*mut _mbfl_convert_filter) -> ::core::ffi::c_int>,
-    pub filter_copy:
-        Option<unsafe extern "C" fn(*mut _mbfl_convert_filter, *mut _mbfl_convert_filter) -> ()>,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct mb_convert_buf {
-    pub out: *mut ::core::ffi::c_uchar,
-    pub limit: *mut ::core::ffi::c_uchar,
-    pub state: uint32_t,
-    pub errors: uint32_t,
-    pub replacement_char: uint32_t,
-    pub error_mode: ::core::ffi::c_uint,
-    pub str_0: *mut zend_string,
-}
+pub type mbfl_convert_vtbl = php_zend_layout::MbflConvertVtbl<mbfl_no_encoding, _mbfl_convert_filter>;
+pub type mb_convert_buf = php_zend_layout::MbConvertBuf<zend_string>;
 pub type mb_to_wchar_fn = Option<
     unsafe extern "C" fn(
         *mut *mut ::core::ffi::c_uchar,
@@ -195,22 +172,7 @@ pub type mb_cut_fn = Option<
         *mut ::core::ffi::c_uchar,
     ) -> *mut zend_string,
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct mbfl_encoding {
-    pub no_encoding: mbfl_no_encoding,
-    pub name: *const ::core::ffi::c_char,
-    pub mime_name: *const ::core::ffi::c_char,
-    pub aliases: *mut *const ::core::ffi::c_char,
-    pub mblen_table: *const ::core::ffi::c_uchar,
-    pub flag: ::core::ffi::c_uint,
-    pub input_filter: *const mbfl_convert_vtbl,
-    pub output_filter: *const mbfl_convert_vtbl,
-    pub to_wchar: mb_to_wchar_fn,
-    pub from_wchar: mb_from_wchar_fn,
-    pub check: mb_check_fn,
-    pub cut: mb_cut_fn,
-}
+pub type mbfl_encoding = php_zend_layout::MbflEncoding<mbfl_no_encoding, mbfl_convert_vtbl, mb_to_wchar_fn, mb_from_wchar_fn, mb_check_fn, mb_cut_fn>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _mbfl_string {

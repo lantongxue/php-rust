@@ -467,67 +467,7 @@ pub type sapi_header_struct = php_zend_layout::SapiHeader;
 pub type sapi_headers_struct = php_zend_layout::SapiHeaders<zend_llist>;
 pub type _sapi_post_entry = php_zend_layout::SapiPostEntry;
 pub type sapi_post_entry = _sapi_post_entry;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _sapi_module_struct {
-    pub name: *mut ::core::ffi::c_char,
-    pub pretty_name: *mut ::core::ffi::c_char,
-    pub startup: Option<unsafe extern "C" fn(*mut _sapi_module_struct) -> ::core::ffi::c_int>,
-    pub shutdown: Option<unsafe extern "C" fn(*mut _sapi_module_struct) -> ::core::ffi::c_int>,
-    pub activate: Option<unsafe extern "C" fn() -> ::core::ffi::c_int>,
-    pub deactivate: Option<unsafe extern "C" fn() -> ::core::ffi::c_int>,
-    pub ub_write: Option<unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> size_t>,
-    pub flush: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
-    pub get_stat: Option<unsafe extern "C" fn() -> *mut zend_stat_t>,
-    pub getenv: Option<
-        unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> *mut ::core::ffi::c_char,
-    >,
-    pub sapi_error:
-        Option<unsafe extern "C" fn(::core::ffi::c_int, *const ::core::ffi::c_char, ...) -> ()>,
-    pub header_handler: Option<
-        unsafe extern "C" fn(
-            *mut sapi_header_struct,
-            sapi_header_op_enum,
-            *mut sapi_headers_struct,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub send_headers: Option<unsafe extern "C" fn(*mut sapi_headers_struct) -> ::core::ffi::c_int>,
-    pub send_header:
-        Option<unsafe extern "C" fn(*mut sapi_header_struct, *mut ::core::ffi::c_void) -> ()>,
-    pub read_post: Option<unsafe extern "C" fn(*mut ::core::ffi::c_char, size_t) -> size_t>,
-    pub read_cookies: Option<unsafe extern "C" fn() -> *mut ::core::ffi::c_char>,
-    pub register_server_variables: Option<unsafe extern "C" fn(*mut zval) -> ()>,
-    pub log_message:
-        Option<unsafe extern "C" fn(*const ::core::ffi::c_char, ::core::ffi::c_int) -> ()>,
-    pub get_request_time: Option<unsafe extern "C" fn(*mut ::core::ffi::c_double) -> zend_result>,
-    pub terminate_process: Option<unsafe extern "C" fn() -> ()>,
-    pub php_ini_path_override: *mut ::core::ffi::c_char,
-    pub default_post_reader: Option<unsafe extern "C" fn() -> ()>,
-    pub treat_data:
-        Option<unsafe extern "C" fn(::core::ffi::c_int, *mut ::core::ffi::c_char, *mut zval) -> ()>,
-    pub executable_location: *mut ::core::ffi::c_char,
-    pub php_ini_ignore: ::core::ffi::c_int,
-    pub php_ini_ignore_cwd: ::core::ffi::c_int,
-    pub get_fd: Option<unsafe extern "C" fn(*mut ::core::ffi::c_int) -> ::core::ffi::c_int>,
-    pub force_http_10: Option<unsafe extern "C" fn() -> ::core::ffi::c_int>,
-    pub get_target_uid: Option<unsafe extern "C" fn(*mut uid_t) -> ::core::ffi::c_int>,
-    pub get_target_gid: Option<unsafe extern "C" fn(*mut gid_t) -> ::core::ffi::c_int>,
-    pub input_filter: Option<
-        unsafe extern "C" fn(
-            ::core::ffi::c_int,
-            *const ::core::ffi::c_char,
-            *mut *mut ::core::ffi::c_char,
-            size_t,
-            *mut size_t,
-        ) -> ::core::ffi::c_uint,
-    >,
-    pub ini_defaults: Option<unsafe extern "C" fn(*mut HashTable) -> ()>,
-    pub phpinfo_as_text: ::core::ffi::c_int,
-    pub ini_entries: *const ::core::ffi::c_char,
-    pub additional_functions: *const zend_function_entry,
-    pub input_filter_init: Option<unsafe extern "C" fn() -> ::core::ffi::c_uint>,
-    pub pre_request_init: Option<unsafe extern "C" fn() -> ::core::ffi::c_int>,
-}
+pub type _sapi_module_struct = php_zend_layout::SapiModuleStruct<zval, HashTable, zend_stat_t, sapi_header_struct, sapi_header_op_enum, sapi_headers_struct, zend_result, uid_t, gid_t, zend_function_entry>;
 pub type sapi_header_op_enum = ::core::ffi::c_uint;
 pub const SAPI_HEADER_SET_STATUS: sapi_header_op_enum = 5;
 pub const SAPI_HEADER_DELETE_ALL: sapi_header_op_enum = 4;
@@ -659,22 +599,7 @@ pub struct _mbfl_convert_filter {
     pub num_illegalchar: size_t,
     pub opaque: *mut ::core::ffi::c_void,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct mbfl_encoding {
-    pub no_encoding: mbfl_no_encoding,
-    pub name: *const ::core::ffi::c_char,
-    pub mime_name: *const ::core::ffi::c_char,
-    pub aliases: *mut *const ::core::ffi::c_char,
-    pub mblen_table: *const ::core::ffi::c_uchar,
-    pub flag: ::core::ffi::c_uint,
-    pub input_filter: *const mbfl_convert_vtbl,
-    pub output_filter: *const mbfl_convert_vtbl,
-    pub to_wchar: mb_to_wchar_fn,
-    pub from_wchar: mb_from_wchar_fn,
-    pub check: mb_check_fn,
-    pub cut: mb_cut_fn,
-}
+pub type mbfl_encoding = php_zend_layout::MbflEncoding<mbfl_no_encoding, mbfl_convert_vtbl, mb_to_wchar_fn, mb_from_wchar_fn, mb_check_fn, mb_cut_fn>;
 pub type mb_cut_fn = Option<
     unsafe extern "C" fn(
         *mut ::core::ffi::c_uchar,
@@ -686,17 +611,7 @@ pub type mb_cut_fn = Option<
 pub type mb_check_fn = Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, size_t) -> bool>;
 pub type mb_from_wchar_fn =
     Option<unsafe extern "C" fn(*mut uint32_t, size_t, *mut mb_convert_buf, bool) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct mb_convert_buf {
-    pub out: *mut ::core::ffi::c_uchar,
-    pub limit: *mut ::core::ffi::c_uchar,
-    pub state: uint32_t,
-    pub errors: uint32_t,
-    pub replacement_char: uint32_t,
-    pub error_mode: ::core::ffi::c_uint,
-    pub str_0: *mut zend_string,
-}
+pub type mb_convert_buf = php_zend_layout::MbConvertBuf<zend_string>;
 pub type mb_to_wchar_fn = Option<
     unsafe extern "C" fn(
         *mut *mut ::core::ffi::c_uchar,
@@ -706,20 +621,7 @@ pub type mb_to_wchar_fn = Option<
         *mut ::core::ffi::c_uint,
     ) -> size_t,
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct mbfl_convert_vtbl {
-    pub from: mbfl_no_encoding,
-    pub to: mbfl_no_encoding,
-    pub filter_ctor: Option<unsafe extern "C" fn(*mut _mbfl_convert_filter) -> ()>,
-    pub filter_dtor: Option<unsafe extern "C" fn(*mut _mbfl_convert_filter) -> ()>,
-    pub filter_function: Option<
-        unsafe extern "C" fn(::core::ffi::c_int, *mut _mbfl_convert_filter) -> ::core::ffi::c_int,
-    >,
-    pub filter_flush: Option<unsafe extern "C" fn(*mut _mbfl_convert_filter) -> ::core::ffi::c_int>,
-    pub filter_copy:
-        Option<unsafe extern "C" fn(*mut _mbfl_convert_filter, *mut _mbfl_convert_filter) -> ()>,
-}
+pub type mbfl_convert_vtbl = php_zend_layout::MbflConvertVtbl<mbfl_no_encoding, _mbfl_convert_filter>;
 pub type flush_function_t =
     Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ::core::ffi::c_int>;
 pub type output_function_t = Option<

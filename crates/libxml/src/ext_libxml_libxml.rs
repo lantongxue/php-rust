@@ -1089,92 +1089,7 @@ pub type arg_separators = _arg_separators;
 pub type _arg_separators = php_zend_layout::ArgSeparators<zend_string>;
 pub type sapi_header_struct = php_zend_layout::SapiHeader;
 pub type sapi_headers_struct = php_zend_layout::SapiHeaders<zend_llist>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _sapi_module_struct {
-    pub name: *mut ::core::ffi::c_char,
-    pub pretty_name: *mut ::core::ffi::c_char,
-    pub startup: Option<
-        unsafe extern "C" fn(*mut _sapi_module_struct) -> ::core::ffi::c_int,
-    >,
-    pub shutdown: Option<
-        unsafe extern "C" fn(*mut _sapi_module_struct) -> ::core::ffi::c_int,
-    >,
-    pub activate: Option<unsafe extern "C" fn() -> ::core::ffi::c_int>,
-    pub deactivate: Option<unsafe extern "C" fn() -> ::core::ffi::c_int>,
-    pub ub_write: Option<
-        unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> size_t,
-    >,
-    pub flush: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
-    pub get_stat: Option<unsafe extern "C" fn() -> *mut zend_stat_t>,
-    pub getenv: Option<
-        unsafe extern "C" fn(
-            *const ::core::ffi::c_char,
-            size_t,
-        ) -> *mut ::core::ffi::c_char,
-    >,
-    pub sapi_error: Option<
-        unsafe extern "C" fn(::core::ffi::c_int, *const ::core::ffi::c_char, ...) -> (),
-    >,
-    pub header_handler: Option<
-        unsafe extern "C" fn(
-            *mut sapi_header_struct,
-            sapi_header_op_enum,
-            *mut sapi_headers_struct,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub send_headers: Option<
-        unsafe extern "C" fn(*mut sapi_headers_struct) -> ::core::ffi::c_int,
-    >,
-    pub send_header: Option<
-        unsafe extern "C" fn(*mut sapi_header_struct, *mut ::core::ffi::c_void) -> (),
-    >,
-    pub read_post: Option<
-        unsafe extern "C" fn(*mut ::core::ffi::c_char, size_t) -> size_t,
-    >,
-    pub read_cookies: Option<unsafe extern "C" fn() -> *mut ::core::ffi::c_char>,
-    pub register_server_variables: Option<unsafe extern "C" fn(*mut zval) -> ()>,
-    pub log_message: Option<
-        unsafe extern "C" fn(*const ::core::ffi::c_char, ::core::ffi::c_int) -> (),
-    >,
-    pub get_request_time: Option<
-        unsafe extern "C" fn(*mut ::core::ffi::c_double) -> zend_result,
-    >,
-    pub terminate_process: Option<unsafe extern "C" fn() -> ()>,
-    pub php_ini_path_override: *mut ::core::ffi::c_char,
-    pub default_post_reader: Option<unsafe extern "C" fn() -> ()>,
-    pub treat_data: Option<
-        unsafe extern "C" fn(
-            ::core::ffi::c_int,
-            *mut ::core::ffi::c_char,
-            *mut zval,
-        ) -> (),
-    >,
-    pub executable_location: *mut ::core::ffi::c_char,
-    pub php_ini_ignore: ::core::ffi::c_int,
-    pub php_ini_ignore_cwd: ::core::ffi::c_int,
-    pub get_fd: Option<
-        unsafe extern "C" fn(*mut ::core::ffi::c_int) -> ::core::ffi::c_int,
-    >,
-    pub force_http_10: Option<unsafe extern "C" fn() -> ::core::ffi::c_int>,
-    pub get_target_uid: Option<unsafe extern "C" fn(*mut uid_t) -> ::core::ffi::c_int>,
-    pub get_target_gid: Option<unsafe extern "C" fn(*mut gid_t) -> ::core::ffi::c_int>,
-    pub input_filter: Option<
-        unsafe extern "C" fn(
-            ::core::ffi::c_int,
-            *const ::core::ffi::c_char,
-            *mut *mut ::core::ffi::c_char,
-            size_t,
-            *mut size_t,
-        ) -> ::core::ffi::c_uint,
-    >,
-    pub ini_defaults: Option<unsafe extern "C" fn(*mut HashTable) -> ()>,
-    pub phpinfo_as_text: ::core::ffi::c_int,
-    pub ini_entries: *const ::core::ffi::c_char,
-    pub additional_functions: *const zend_function_entry,
-    pub input_filter_init: Option<unsafe extern "C" fn() -> ::core::ffi::c_uint>,
-    pub pre_request_init: Option<unsafe extern "C" fn() -> ::core::ffi::c_int>,
-}
+pub type _sapi_module_struct = php_zend_layout::SapiModuleStruct<zval, HashTable, zend_stat_t, sapi_header_struct, sapi_header_op_enum, sapi_headers_struct, zend_result, uid_t, gid_t, zend_function_entry>;
 pub type sapi_header_op_enum = ::core::ffi::c_uint;
 pub const SAPI_HEADER_SET_STATUS: sapi_header_op_enum = 5;
 pub const SAPI_HEADER_DELETE_ALL: sapi_header_op_enum = 4;
@@ -1187,25 +1102,7 @@ pub type zend_attribute_arg = php_zend_layout::ZendAttributeArg<zend_string, zva
 pub type _zend_attribute = php_zend_layout::ZendAttribute<zend_string, zend_attribute_arg>;
 pub type zend_attribute = _zend_attribute;
 pub type hostent = php_zend_layout::Hostent;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_file_globals {
-    pub pclose_ret: ::core::ffi::c_int,
-    pub def_chunk_size: size_t,
-    pub auto_detect_line_endings: bool,
-    pub default_socket_timeout: zend_long,
-    pub user_agent: *mut ::core::ffi::c_char,
-    pub from_address: *mut ::core::ffi::c_char,
-    pub user_stream_current_filename: *const ::core::ffi::c_char,
-    pub default_context: *mut php_stream_context,
-    pub stream_wrappers: *mut HashTable,
-    pub stream_filters: *mut HashTable,
-    pub wrapper_errors: *mut HashTable,
-    pub pclose_wait: ::core::ffi::c_int,
-    pub tmp_host_info: hostent,
-    pub tmp_host_buf: *mut ::core::ffi::c_char,
-    pub tmp_host_buf_len: size_t,
-}
+pub type php_file_globals = php_zend_layout::PhpFileGlobals<HashTable, php_stream_context, hostent>;
 pub type xmlChar = ::core::ffi::c_uchar;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -2750,13 +2647,7 @@ pub const PHP_LIBXML_NO_QUIRKS: php_libxml_quirks_mode = 0;
 pub type _php_libxml_ref_obj = php_xml_layout::PhpLibxmlRefObj<libxml_doc_props, php_libxml_private_data_header, php_libxml_document_handlers>;
 // Hand-written bitfield accessors (round 491): c2rust-bitfields derive dropped, layout mirrors C.
 pub type php_libxml_ref_obj = _php_libxml_ref_obj;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_libxml_node_ptr {
-    pub node: xmlNodePtr,
-    pub refcount: ::core::ffi::c_uint,
-    pub _private: *mut ::core::ffi::c_void,
-}
+pub type _php_libxml_node_ptr = php_zend_layout::PhpLibxmlNodePtr<xmlNodePtr>;
 pub type php_libxml_node_ptr = _php_libxml_node_ptr;
 #[derive(Copy, Clone)]
 #[repr(C)]
