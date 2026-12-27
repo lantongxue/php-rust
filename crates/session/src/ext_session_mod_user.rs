@@ -441,19 +441,7 @@ pub type _php_session_rfc1867_progress = php_zend_layout::PhpSessionRfc1867Progr
 pub type php_session_rfc1867_progress = _php_session_rfc1867_progress;
 pub type _php_ps_globals = php_zend_layout::PhpPsGlobals<C2RustUnnamed_15, zend_string, zval, ps_module, php_session_status, php_random_status_state_pcgoneseq128xslrr64, php_random_algo_with_state, ps_serializer_struct, php_session_rfc1867_progress>;
 pub type ps_serializer_struct = php_zend_layout::PsSerializerStruct<zend_string, zend_result>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_15 {
-    pub ps_open: zval,
-    pub ps_close: zval,
-    pub ps_read: zval,
-    pub ps_write: zval,
-    pub ps_destroy: zval,
-    pub ps_gc: zval,
-    pub ps_create_sid: zval,
-    pub ps_validate_sid: zval,
-    pub ps_update_timestamp: zval,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V16<zval>;
 pub type php_ps_globals = _php_ps_globals;
 pub type zend_ps_globals = php_ps_globals;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

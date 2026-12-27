@@ -941,24 +941,7 @@ pub union C2RustUnnamed_16 {
     pub dir: C2RustUnnamed_18,
     pub file: C2RustUnnamed_17,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_17 {
-    pub stream: *mut php_stream,
-    pub context: *mut php_stream_context,
-    pub zcontext: *mut zval,
-    pub open_mode: *mut zend_string,
-    pub current_zval: zval,
-    pub current_line: *mut zend_string,
-    pub max_line_len: size_t,
-    pub current_line_num: zend_long,
-    pub zresource: zval,
-    pub func_getCurr: *mut zend_function,
-    pub delimiter: ::core::ffi::c_char,
-    pub enclosure: ::core::ffi::c_char,
-    pub escape: ::core::ffi::c_int,
-    pub is_escape_default: bool,
-}
+pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V16<zend_string, zval, php_stream, php_stream_context, zend_function>;
 pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V13<zend_string, php_stream, zend_function, php_stream_dirent>;
 pub type SPL_FS_OBJ_TYPE = ::core::ffi::c_uint;
 pub const SPL_FS_FILE: SPL_FS_OBJ_TYPE = 2;

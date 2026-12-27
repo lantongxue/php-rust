@@ -13954,3 +13954,61 @@ impl<Db> Clone for C2rustunnamed26V4<Db> {
         *self
     }
 }
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed15V16<Zv> {
+    pub ps_open: Zv,
+    pub ps_close: Zv,
+    pub ps_read: Zv,
+    pub ps_write: Zv,
+    pub ps_destroy: Zv,
+    pub ps_gc: Zv,
+    pub ps_create_sid: Zv,
+    pub ps_validate_sid: Zv,
+    pub ps_update_timestamp: Zv,
+}
+impl<Zv: Copy> Copy for C2rustunnamed15V16<Zv> {}
+impl<Zv: Copy> Clone for C2rustunnamed15V16<Zv> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed16V16<LxbChar: Copy> {
+    pub long_str: *mut LxbChar,
+    pub short_str: [LxbChar; 17],
+}
+impl<LxbChar: Copy> Copy for C2rustunnamed16V16<LxbChar> {}
+impl<LxbChar: Copy> Clone for C2rustunnamed16V16<LxbChar> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed17V16<Str, Zv, PhpStream, PhpStreamContext, ZendFunction> {
+    pub stream: *mut PhpStream,
+    pub context: *mut PhpStreamContext,
+    pub zcontext: *mut Zv,
+    pub open_mode: *mut Str,
+    pub current_zval: Zv,
+    pub current_line: *mut Str,
+    pub max_line_len: usize,
+    pub current_line_num: i64,
+    pub zresource: Zv,
+    pub func_getCurr: *mut ZendFunction,
+    pub delimiter: core::ffi::c_char,
+    pub enclosure: core::ffi::c_char,
+    pub escape: core::ffi::c_int,
+    pub is_escape_default: bool,
+}
+impl<Str, Zv: Copy, PhpStream, PhpStreamContext, ZendFunction> Copy for C2rustunnamed17V16<Str, Zv, PhpStream, PhpStreamContext, ZendFunction> {}
+impl<Str, Zv: Copy, PhpStream, PhpStreamContext, ZendFunction> Clone for C2rustunnamed17V16<Str, Zv, PhpStream, PhpStreamContext, ZendFunction> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
