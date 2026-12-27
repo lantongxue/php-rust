@@ -479,12 +479,7 @@ pub struct evbuffer_ptr {
     pub pos: ssize_t,
     pub internal_: C2RustUnnamed_15,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_15 {
-    pub chain: *mut ::core::ffi::c_void,
-    pub pos_in_chain: size_t,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V28;
 pub type evbuffer_eol_style = ::core::ffi::c_uint;
 pub const EVBUFFER_EOL_NUL: evbuffer_eol_style = 4;
 pub const EVBUFFER_EOL_LF: evbuffer_eol_style = 3;

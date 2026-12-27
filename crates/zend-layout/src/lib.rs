@@ -19629,3 +19629,57 @@ impl<SyscallSlong: Copy> Clone for C2rustunnamed40<SyscallSlong> {
         *self
     }
 }
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed15V28 {
+    pub chain: *mut core::ffi::c_void,
+    pub pos_in_chain: usize,
+}
+impl Copy for C2rustunnamed15V28 {}
+impl Clone for C2rustunnamed15V28 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed16V28<Dbc> {
+    pub tqe_next: *mut Dbc,
+    pub tqe_prev: *mut *mut Dbc,
+}
+impl<Dbc> Copy for C2rustunnamed16V28<Dbc> {}
+impl<Dbc> Clone for C2rustunnamed16V28<Dbc> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed17V27 {
+    pub s: *const core::ffi::c_char,
+    pub s_len: usize,
+    pub offset: usize,
+    pub rm_len: usize,
+}
+impl Copy for C2rustunnamed17V27 {}
+impl Clone for C2rustunnamed17V27 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_18 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed18V26 {
+    pub i: u32,
+    pub f: core::ffi::c_float,
+}
+impl Copy for C2rustunnamed18V26 {}
+impl Clone for C2rustunnamed18V26 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

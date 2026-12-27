@@ -698,12 +698,7 @@ pub union C2RustUnnamed_17 {
     pub f: ::core::ffi::c_double,
 }
 pub const MSGPACK_CS_DOUBLE: C2RustUnnamed_19 = 11;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_18 {
-    pub i: uint32_t,
-    pub f: ::core::ffi::c_float,
-}
+pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V26;
 pub const MSGPACK_CS_FLOAT: C2RustUnnamed_19 = 10;
 pub const MSGPACK_SERIALIZE_TYPE_NONE: msgpack_serialize_type = 0;
 pub type msgpack_serialize_data_t = *mut HashTable;
