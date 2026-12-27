@@ -316,3 +316,177 @@ impl<DocType, Str, Avl, Mraw, Hash, Css> Clone for LxbDomDocument<DocType, Str, 
 
 impl<Entry: Copy> Copy for LxbDomAttrData<Entry> {}
 impl<Entry: Copy> Clone for LxbDomAttrData<Entry> { fn clone(&self) -> Self { *self } }
+
+/// Opaque lxb_html_tree_t as carried by most TUs.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct LxbHtmlTreeOpaque {
+    pub _unused: [u8; 0],
+}
+
+/// Opaque lxb_html_body_element_t as carried by most TUs.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct LxbHtmlBodyElementOpaque {
+    pub _unused: [u8; 0],
+}
+
+/// Opaque lxb_html_head_element_t as carried by most TUs.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct LxbHtmlHeadElementOpaque {
+    pub _unused: [u8; 0],
+}
+
+/// Opaque lxb_html_form_element_t as carried by most TUs.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct LxbHtmlFormElementOpaque {
+    pub _unused: [u8; 0],
+}
+
+/// lxb_html_document_parse_cb_t (lexbor/html/interfaces/document.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct LxbHtmlDocumentParseCb<Tree, Node> {
+    pub script: Option<unsafe extern "C" fn(*mut Tree, *mut Node) -> core::ffi::c_uint>,
+    pub style: Option<unsafe extern "C" fn(*mut Tree, *mut Node) -> core::ffi::c_uint>,
+}
+
+/// lxb_html_document_t (lexbor/html/interfaces/document.h).
+#[repr(C)]
+pub struct LxbHtmlDocument<DomDoc, Head, Body, ParseCb> {
+    pub dom_document: DomDoc,
+    pub iframe_srcdoc: *mut core::ffi::c_void,
+    pub head: *mut Head,
+    pub body: *mut Body,
+    pub parse_cb: *const ParseCb,
+    pub done: Option<unsafe extern "C" fn(*mut Self) -> core::ffi::c_uint>,
+    pub ready_state: core::ffi::c_uint,
+    pub opt: core::ffi::c_uint,
+}
+impl<DomDoc: Copy, Head, Body, ParseCb> Copy for LxbHtmlDocument<DomDoc, Head, Body, ParseCb> {}
+impl<DomDoc: Copy, Head, Body, ParseCb> Clone for LxbHtmlDocument<DomDoc, Head, Body, ParseCb> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_html_element_t (lexbor/html/interfaces/element.h).
+#[repr(C)]
+pub struct LxbHtmlElement<Element> {
+    pub element: Element,
+}
+impl<Element: Copy> Copy for LxbHtmlElement<Element> {}
+impl<Element: Copy> Clone for LxbHtmlElement<Element> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_html_token_attr_t (lexbor/html/token_attr.h).
+#[repr(C)]
+pub struct LxbHtmlTokenAttr<AttrData> {
+    pub name_begin: *const u8,
+    pub name_end: *const u8,
+    pub value_begin: *const u8,
+    pub value_end: *const u8,
+    pub name: *const AttrData,
+    pub value: *mut u8,
+    pub value_size: usize,
+    pub next: *mut Self,
+    pub prev: *mut Self,
+    pub type_0: core::ffi::c_int,
+}
+impl<AttrData> Copy for LxbHtmlTokenAttr<AttrData> {}
+impl<AttrData> Clone for LxbHtmlTokenAttr<AttrData> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_html_token_t (lexbor/html/token.h).
+#[repr(C)]
+pub struct LxbHtmlToken<TokenAttr> {
+    pub begin: *const u8,
+    pub end: *const u8,
+    pub line: usize,
+    pub column: usize,
+    pub text_start: *const u8,
+    pub text_end: *const u8,
+    pub attr_first: *mut TokenAttr,
+    pub attr_last: *mut TokenAttr,
+    pub base_element: *mut core::ffi::c_void,
+    pub null_count: usize,
+    pub tag_id: usize,
+    pub type_0: core::ffi::c_int,
+}
+impl<TokenAttr> Copy for LxbHtmlToken<TokenAttr> {}
+impl<TokenAttr> Clone for LxbHtmlToken<TokenAttr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_html_tokenizer_t (lexbor/html/tokenizer.h).
+#[repr(C)]
+pub struct LxbHtmlTokenizer<Token, Tree, Sbst> {
+    pub state: Option<unsafe extern "C" fn(*mut Self, *const u8, *const u8) -> *const u8>,
+    pub state_return: Option<unsafe extern "C" fn(*mut Self, *const u8, *const u8) -> *const u8>,
+    pub callback_token_done: Option<
+        unsafe extern "C" fn(*mut Self, *mut Token, *mut core::ffi::c_void) -> *mut Token,
+    >,
+    pub callback_token_ctx: *mut core::ffi::c_void,
+    pub tags: *mut LexborHash,
+    pub attrs: *mut LexborHash,
+    pub attrs_mraw: *mut LexborMraw,
+    pub mraw: *mut LexborMraw,
+    pub token: *mut Token,
+    pub dobj_token: *mut LexborDobject,
+    pub dobj_token_attr: *mut LexborDobject,
+    pub parse_errors: *mut LexborArrayObj,
+    pub tree: *mut Tree,
+    pub markup: *const u8,
+    pub temp: *const u8,
+    pub tmp_tag_id: usize,
+    pub start: *mut u8,
+    pub pos: *mut u8,
+    pub end: *const u8,
+    pub begin: *const u8,
+    pub last: *const u8,
+    pub current_line: usize,
+    pub current_column: usize,
+    pub entity: *const Sbst,
+    pub entity_match: *const Sbst,
+    pub entity_start: usize,
+    pub entity_end: usize,
+    pub entity_length: u32,
+    pub entity_number: u32,
+    pub is_attribute: bool,
+    pub opt: core::ffi::c_uint,
+    pub status: core::ffi::c_uint,
+    pub is_eof: bool,
+    pub utf8_buf: [u8; 4],
+    pub utf8_buf_len: core::ffi::c_uint,
+    pub base: *mut Self,
+    pub ref_count: usize,
+}
+impl<Token, Tree, Sbst> Copy for LxbHtmlTokenizer<Token, Tree, Sbst> {}
+impl<Token, Tree, Sbst> Clone for LxbHtmlTokenizer<Token, Tree, Sbst> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+const _: () = {
+    assert!(core::mem::size_of::<LxbHtmlDocumentParseCb<u8, u8>>() == 16);
+    assert!(
+        core::mem::size_of::<
+            LxbHtmlDocument<LxbDomDocument<u8, u8, u8, u8, u8, u8>, u8, u8, u8>,
+        >() == 288
+    );
+    assert!(core::mem::size_of::<LxbHtmlTokenAttr<u8>>() == 80);
+    assert!(core::mem::size_of::<LxbHtmlToken<u8>>() == 96);
+    assert!(core::mem::size_of::<LxbHtmlTokenizer<u8, u8, u8>>() == 264);
+    assert!(core::mem::offset_of!(LxbHtmlTokenizer<u8, u8, u8>, base) == 248);
+};

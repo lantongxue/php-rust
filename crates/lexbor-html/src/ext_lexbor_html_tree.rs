@@ -7,18 +7,9 @@
     unused_mut
 )]
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
-#[repr(C)]
-pub struct lxb_html_form_element {
-    pub _unused: [u8; 0],
-}
-#[repr(C)]
-pub struct lxb_html_body_element {
-    pub _unused: [u8; 0],
-}
-#[repr(C)]
-pub struct lxb_html_head_element {
-    pub _unused: [u8; 0],
-}
+pub type lxb_html_form_element = php_lexbor_layout::LxbHtmlFormElementOpaque;
+pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElementOpaque;
+pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElementOpaque;
 extern "C" {
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -655,47 +646,7 @@ pub struct lxb_ns_prefix_data_t {
     pub read_only: bool,
 }
 pub type lxb_dom_attr_data_t = php_lexbor_layout::LxbDomAttrData<lexbor_hash_entry_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_tokenizer {
-    pub state: lxb_html_tokenizer_state_f,
-    pub state_return: lxb_html_tokenizer_state_f,
-    pub callback_token_done: lxb_html_tokenizer_token_f,
-    pub callback_token_ctx: *mut ::core::ffi::c_void,
-    pub tags: *mut lexbor_hash_t,
-    pub attrs: *mut lexbor_hash_t,
-    pub attrs_mraw: *mut lexbor_mraw_t,
-    pub mraw: *mut lexbor_mraw_t,
-    pub token: *mut lxb_html_token_t,
-    pub dobj_token: *mut lexbor_dobject_t,
-    pub dobj_token_attr: *mut lexbor_dobject_t,
-    pub parse_errors: *mut lexbor_array_obj_t,
-    pub tree: *mut lxb_html_tree_t,
-    pub markup: *const lxb_char_t,
-    pub temp: *const lxb_char_t,
-    pub tmp_tag_id: lxb_tag_id_t,
-    pub start: *mut lxb_char_t,
-    pub pos: *mut lxb_char_t,
-    pub end: *const lxb_char_t,
-    pub begin: *const lxb_char_t,
-    pub last: *const lxb_char_t,
-    pub current_line: size_t,
-    pub current_column: size_t,
-    pub entity: *const lexbor_sbst_entry_static_t,
-    pub entity_match: *const lexbor_sbst_entry_static_t,
-    pub entity_start: uintptr_t,
-    pub entity_end: uintptr_t,
-    pub entity_length: uint32_t,
-    pub entity_number: uint32_t,
-    pub is_attribute: bool,
-    pub opt: lxb_html_tokenizer_opt_t,
-    pub status: lxb_status_t,
-    pub is_eof: bool,
-    pub utf8_buf: [lxb_char_t; 4],
-    pub utf8_buf_len: ::core::ffi::c_uint,
-    pub base: *mut lxb_html_tokenizer_t,
-    pub ref_count: size_t,
-}
+pub type lxb_html_tokenizer = php_lexbor_layout::LxbHtmlTokenizer<lxb_html_token_t, lxb_html_tree_t, lexbor_sbst_entry_static_t>;
 pub type lxb_html_tokenizer_t = lxb_html_tokenizer;
 pub type lxb_html_tokenizer_opt_t = ::core::ffi::c_uint;
 #[derive(Copy, Clone)]
@@ -743,38 +694,10 @@ pub type lxb_html_tree_append_attr_f = Option<
 pub type lxb_html_tree_insertion_mode_f = Option<
     unsafe extern "C" fn(*mut lxb_html_tree_t, *mut lxb_html_token_t) -> bool,
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_token_t {
-    pub begin: *const lxb_char_t,
-    pub end: *const lxb_char_t,
-    pub line: size_t,
-    pub column: size_t,
-    pub text_start: *const lxb_char_t,
-    pub text_end: *const lxb_char_t,
-    pub attr_first: *mut lxb_html_token_attr_t,
-    pub attr_last: *mut lxb_html_token_attr_t,
-    pub base_element: *mut ::core::ffi::c_void,
-    pub null_count: size_t,
-    pub tag_id: lxb_tag_id_t,
-    pub type_0: lxb_html_token_type_t,
-}
+pub type lxb_html_token_t = php_lexbor_layout::LxbHtmlToken<lxb_html_token_attr_t>;
 pub type lxb_html_token_type_t = ::core::ffi::c_int;
 pub type lxb_html_token_attr_t = lxb_html_token_attr;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_token_attr {
-    pub name_begin: *const lxb_char_t,
-    pub name_end: *const lxb_char_t,
-    pub value_begin: *const lxb_char_t,
-    pub value_end: *const lxb_char_t,
-    pub name: *const lxb_dom_attr_data_t,
-    pub value: *mut lxb_char_t,
-    pub value_size: size_t,
-    pub next: *mut lxb_html_token_attr_t,
-    pub prev: *mut lxb_html_token_attr_t,
-    pub type_0: lxb_html_token_attr_type_t,
-}
+pub type lxb_html_token_attr = php_lexbor_layout::LxbHtmlTokenAttr<lxb_dom_attr_data_t>;
 pub type lxb_html_token_attr_type_t = ::core::ffi::c_int;
 pub type lexbor_array_obj_t = php_lexbor_layout::LexborArrayObj;
 #[derive(Copy, Clone)]
@@ -785,18 +708,7 @@ pub struct lxb_html_tree_pending_table_t {
 }
 pub type lxb_html_form_element_t = lxb_html_form_element;
 pub type lxb_html_document_t = lxb_html_document;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_document {
-    pub dom_document: lxb_dom_document_t,
-    pub iframe_srcdoc: *mut ::core::ffi::c_void,
-    pub head: *mut lxb_html_head_element_t,
-    pub body: *mut lxb_html_body_element_t,
-    pub parse_cb: *const lxb_html_document_parse_cb_t,
-    pub done: lxb_html_document_done_cb_f,
-    pub ready_state: lxb_html_document_ready_state_t,
-    pub opt: lxb_html_document_opt_t,
-}
+pub type lxb_html_document = php_lexbor_layout::LxbHtmlDocument<lxb_dom_document_t, lxb_html_head_element_t, lxb_html_body_element_t, lxb_html_document_parse_cb_t>;
 pub type lxb_html_document_opt_t = ::core::ffi::c_uint;
 pub type lxb_html_document_ready_state_t = ::core::ffi::c_uint;
 pub const LXB_HTML_DOCUMENT_READY_STATE_COMPLETE: lxb_html_document_ready_state_t = 3;
@@ -806,12 +718,7 @@ pub const LXB_HTML_DOCUMENT_READY_STATE_UNDEF: lxb_html_document_ready_state_t =
 pub type lxb_html_document_done_cb_f = Option<
     unsafe extern "C" fn(*mut lxb_html_document_t) -> lxb_status_t,
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_document_parse_cb_t {
-    pub script: lxb_html_document_parse_cb_f,
-    pub style: lxb_html_document_parse_cb_f,
-}
+pub type lxb_html_document_parse_cb_t = php_lexbor_layout::LxbHtmlDocumentParseCb<lxb_html_tree_t, lxb_dom_node_t>;
 pub type lxb_html_document_parse_cb_f = Option<
     unsafe extern "C" fn(*mut lxb_html_tree_t, *mut lxb_dom_node_t) -> lxb_status_t,
 >;
@@ -839,11 +746,7 @@ pub const LXB_HTML_TOKEN_TYPE_FORCE_QUIRKS: lxb_html_token_type = 4;
 pub const LXB_HTML_TOKEN_TYPE_CLOSE_SELF: lxb_html_token_type = 2;
 pub const LXB_HTML_TOKEN_TYPE_CLOSE: lxb_html_token_type = 1;
 pub const LXB_HTML_TOKEN_TYPE_OPEN: lxb_html_token_type = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_element {
-    pub element: lxb_dom_element_t,
-}
+pub type lxb_html_element = php_lexbor_layout::LxbHtmlElement<lxb_dom_element_t>;
 pub type lxb_html_element_t = lxb_html_element;
 #[derive(Copy, Clone)]
 #[repr(C)]

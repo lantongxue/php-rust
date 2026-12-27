@@ -39,20 +39,7 @@ pub union C2RustUnnamed {
 }
 pub type lxb_dom_attr_id_t = uintptr_t;
 pub type lxb_dom_attr_data_t = php_lexbor_layout::LxbDomAttrData<lexbor_hash_entry_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_token_attr {
-    pub name_begin: *const lxb_char_t,
-    pub name_end: *const lxb_char_t,
-    pub value_begin: *const lxb_char_t,
-    pub value_end: *const lxb_char_t,
-    pub name: *const lxb_dom_attr_data_t,
-    pub value: *mut lxb_char_t,
-    pub value_size: size_t,
-    pub next: *mut lxb_html_token_attr_t,
-    pub prev: *mut lxb_html_token_attr_t,
-    pub type_0: lxb_html_token_attr_type_t,
-}
+pub type lxb_html_token_attr = php_lexbor_layout::LxbHtmlTokenAttr<lxb_dom_attr_data_t>;
 pub type lxb_html_token_attr_type_t = ::core::ffi::c_int;
 pub type lxb_html_token_attr_t = lxb_html_token_attr;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

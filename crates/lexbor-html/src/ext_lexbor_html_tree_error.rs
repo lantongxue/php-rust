@@ -27,39 +27,11 @@ pub union C2RustUnnamed {
 pub type lxb_tag_id_t = uintptr_t;
 pub type lxb_dom_attr_id_t = uintptr_t;
 pub type lxb_dom_attr_data_t = php_lexbor_layout::LxbDomAttrData<lexbor_hash_entry_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_token_attr {
-    pub name_begin: *const lxb_char_t,
-    pub name_end: *const lxb_char_t,
-    pub value_begin: *const lxb_char_t,
-    pub value_end: *const lxb_char_t,
-    pub name: *const lxb_dom_attr_data_t,
-    pub value: *mut lxb_char_t,
-    pub value_size: size_t,
-    pub next: *mut lxb_html_token_attr_t,
-    pub prev: *mut lxb_html_token_attr_t,
-    pub type_0: lxb_html_token_attr_type_t,
-}
+pub type lxb_html_token_attr = php_lexbor_layout::LxbHtmlTokenAttr<lxb_dom_attr_data_t>;
 pub type lxb_html_token_attr_type_t = ::core::ffi::c_int;
 pub type lxb_html_token_attr_t = lxb_html_token_attr;
 pub type lxb_html_token_type_t = ::core::ffi::c_int;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_token_t {
-    pub begin: *const lxb_char_t,
-    pub end: *const lxb_char_t,
-    pub line: size_t,
-    pub column: size_t,
-    pub text_start: *const lxb_char_t,
-    pub text_end: *const lxb_char_t,
-    pub attr_first: *mut lxb_html_token_attr_t,
-    pub attr_last: *mut lxb_html_token_attr_t,
-    pub base_element: *mut ::core::ffi::c_void,
-    pub null_count: size_t,
-    pub tag_id: lxb_tag_id_t,
-    pub type_0: lxb_html_token_type_t,
-}
+pub type lxb_html_token_t = php_lexbor_layout::LxbHtmlToken<lxb_html_token_attr_t>;
 pub type lxb_html_tree_error_id_t = ::core::ffi::c_uint;
 pub const LXB_HTML_RULES_ERROR_LAST_ENTRY: lxb_html_tree_error_id_t = 42;
 pub const LXB_HTML_RULES_ERROR_OPPAOPOPINSC: lxb_html_tree_error_id_t = 41;
