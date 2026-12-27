@@ -967,18 +967,7 @@ pub type xdebug_arg = php_zend_layout::XdebugArg;
 pub type zend_xdebug_globals = _zend_xdebug_globals;
 pub type _zend_xdebug_globals = php_zend_layout::ZendXdebugGlobals<C2RustUnnamed_22, C2RustUnnamed_21>;
 pub type C2RustUnnamed_21 = php_zend_layout::C2rustunnamed21V2<xdebug_base_settings_t, xdebug_coverage_settings_t, xdebug_debugger_settings_t, xdebug_develop_settings_t, xdebug_gc_stats_settings_t, xdebug_library_settings_t, xdebug_profiler_settings_t, xdebug_tracing_settings_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_22 {
-    pub base: xdebug_base_globals_t,
-    pub coverage: xdebug_coverage_globals_t,
-    pub debugger: xdebug_debugger_globals_t,
-    pub develop: xdebug_develop_globals_t,
-    pub gc_stats: xdebug_gc_stats_globals_t,
-    pub library: xdebug_library_globals_t,
-    pub profiler: xdebug_profiler_globals_t,
-    pub tracing: xdebug_tracing_globals_t,
-}
+pub type C2RustUnnamed_22 = php_zend_layout::C2rustunnamed22V3<xdebug_base_globals_t, xdebug_coverage_globals_t, xdebug_debugger_globals_t, xdebug_develop_globals_t, xdebug_gc_stats_globals_t, xdebug_library_globals_t, xdebug_profiler_globals_t, xdebug_tracing_globals_t>;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

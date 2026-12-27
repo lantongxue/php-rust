@@ -11112,3 +11112,89 @@ impl<Zv: Copy, ZendObject> Clone for C2rustunnamed17V3<Zv, ZendObject> {
         *self
     }
 }
+
+/// C2RustUnnamed_18 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed18V3<Un> {
+    pub si_addr: *mut core::ffi::c_void,
+    pub si_addr_lsb: core::ffi::c_short,
+    pub _bounds: Un,
+}
+impl<Un: Copy> Copy for C2rustunnamed18V3<Un> {}
+impl<Un: Copy> Clone for C2rustunnamed18V3<Un> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_19 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed19V3<Un: Copy, Uint32: Copy> {
+    pub _addr_bnd: Un,
+    pub _pkey: Uint32,
+}
+impl<Un: Copy, Uint32: Copy> Copy for C2rustunnamed19V3<Un, Uint32> {}
+impl<Un: Copy, Uint32: Copy> Clone for C2rustunnamed19V3<Un, Uint32> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_0 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed0V3 {
+    pub month: core::ffi::c_int,
+    pub week: core::ffi::c_int,
+    pub dow: core::ffi::c_int,
+}
+impl Copy for C2rustunnamed0V3 {}
+impl Clone for C2rustunnamed0V3 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_20 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed20V3<Generator> {
+    pub leaf: *mut Generator,
+    pub root: *mut Generator,
+}
+impl<Generator> Copy for C2rustunnamed20V3<Generator> {}
+impl<Generator> Clone for C2rustunnamed20V3<Generator> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_21 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed21V3<Hash: Copy, Generator> {
+    pub ht: *mut Hash,
+    pub single: *mut Generator,
+}
+impl<Hash: Copy, Generator> Copy for C2rustunnamed21V3<Hash, Generator> {}
+impl<Hash: Copy, Generator> Clone for C2rustunnamed21V3<Hash, Generator> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_22 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed22V3<XdebugBaseGlobals, XdebugCoverageGlobals, XdebugDebuggerGlobals, XdebugDevelopGlobals, XdebugGcStatsGlobals, XdebugLibraryGlobals, XdebugProfilerGlobals, XdebugTracingGlobals> {
+    pub base: XdebugBaseGlobals,
+    pub coverage: XdebugCoverageGlobals,
+    pub debugger: XdebugDebuggerGlobals,
+    pub develop: XdebugDevelopGlobals,
+    pub gc_stats: XdebugGcStatsGlobals,
+    pub library: XdebugLibraryGlobals,
+    pub profiler: XdebugProfilerGlobals,
+    pub tracing: XdebugTracingGlobals,
+}
+impl<XdebugBaseGlobals: Copy, XdebugCoverageGlobals: Copy, XdebugDebuggerGlobals: Copy, XdebugDevelopGlobals: Copy, XdebugGcStatsGlobals: Copy, XdebugLibraryGlobals: Copy, XdebugProfilerGlobals: Copy, XdebugTracingGlobals: Copy> Copy for C2rustunnamed22V3<XdebugBaseGlobals, XdebugCoverageGlobals, XdebugDebuggerGlobals, XdebugDevelopGlobals, XdebugGcStatsGlobals, XdebugLibraryGlobals, XdebugProfilerGlobals, XdebugTracingGlobals> {}
+impl<XdebugBaseGlobals: Copy, XdebugCoverageGlobals: Copy, XdebugDebuggerGlobals: Copy, XdebugDevelopGlobals: Copy, XdebugGcStatsGlobals: Copy, XdebugLibraryGlobals: Copy, XdebugProfilerGlobals: Copy, XdebugTracingGlobals: Copy> Clone for C2rustunnamed22V3<XdebugBaseGlobals, XdebugCoverageGlobals, XdebugDebuggerGlobals, XdebugDevelopGlobals, XdebugGcStatsGlobals, XdebugLibraryGlobals, XdebugProfilerGlobals, XdebugTracingGlobals> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

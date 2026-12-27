@@ -62,13 +62,7 @@ pub type _tlocinfo = php_zend_layout::Tlocinfo;
 pub type tlocinfo = _tlocinfo;
 pub type _timelib_posix_trans_info = php_zend_layout::TimelibPosixTransInfo<C2RustUnnamed>;
 pub type C2RustUnnamed = php_zend_layout::C2rustunnamedV2<C2RustUnnamed_0>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_0 {
-    pub month: ::core::ffi::c_int,
-    pub week: ::core::ffi::c_int,
-    pub dow: ::core::ffi::c_int,
-}
+pub type C2RustUnnamed_0 = php_zend_layout::C2rustunnamed0V3;
 pub type timelib_posix_trans_info = _timelib_posix_trans_info;
 pub type _timelib_posix_str = php_zend_layout::TimelibPosixStr<timelib_sll, timelib_posix_trans_info>;
 pub type timelib_posix_str = _timelib_posix_str;
