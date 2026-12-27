@@ -586,13 +586,7 @@ pub const cs_8859_15: entity_charset = 3;
 pub const cs_cp1252: entity_charset = 2;
 pub const cs_8859_1: entity_charset = 1;
 pub const cs_utf_8: entity_charset = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_16 {
-    pub codeset: *const ::core::ffi::c_char,
-    pub codeset_len: uint32_t,
-    pub charset: entity_charset,
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V48<entity_charset>;
 pub type sapi_globals_struct = _sapi_globals_struct;
 pub type _sapi_globals_struct = php_zend_layout::SapiGlobals<sapi_request_info, sapi_headers_struct, zend_stat_t, HashTable, zval, zend_fcall_info_cache, sapi_request_parse_body_context>;
 pub type sapi_request_parse_body_context = php_zend_layout::SapiRequestParseBodyContext<C2RustUnnamed_17>;
