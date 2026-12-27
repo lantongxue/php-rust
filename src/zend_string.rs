@@ -3,10 +3,7 @@ use ::core::arch::asm;
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct _zend_function_entry {
-    _private: [u8; 0],
-}
+pub type _zend_function_entry = php_zend_layout::ZendFunctionEntryV3;
 pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;

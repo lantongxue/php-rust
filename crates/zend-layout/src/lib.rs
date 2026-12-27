@@ -18329,3 +18329,97 @@ impl<SyscallSlong: Copy> Clone for C2rustunnamed36V4<SyscallSlong> {
         *self
     }
 }
+
+/// _pdo_dbh_t (shared layout, round 83).
+#[repr(C)]
+pub struct PdoDbhV2<Zv, Hash, PdoDbhMethods, PdoErrorType, PdoDriver, ZendClassEntry, PdoStmt, ZendObject> {
+    pub methods: *const PdoDbhMethods,
+    pub driver_data: *mut core::ffi::c_void,
+    pub username: *mut core::ffi::c_char,
+    pub password: *mut core::ffi::c_char,
+    pub is_persistent_auto_commit_is_closed_alloc_own_columns_in_txn_stringify: [u8; 1],
+    pub skip_param_evt: u8,
+    pub error_mode: u8,
+    pub oracle_nulls: u8,
+    pub native_case: u8,
+    pub desired_case: u8,
+    pub max_escaped_char_length: u8,
+    pub data_source: *const core::ffi::c_char,
+    pub data_source_len: usize,
+    pub error_code: PdoErrorType,
+    pub default_fetch_type: u16,
+    pub persistent_id: *const core::ffi::c_char,
+    pub persistent_id_len: usize,
+    pub refcount: u32,
+    pub cls_methods: [*mut Hash; 2],
+    pub driver: *mut PdoDriver,
+    pub def_stmt_ce: *mut ZendClassEntry,
+    pub def_stmt_ctor_args: Zv,
+    pub query_stmt: *mut PdoStmt,
+    pub query_stmt_obj: *mut ZendObject,
+}
+impl<Zv: Copy, Hash: Copy, PdoDbhMethods, PdoErrorType: Copy, PdoDriver, ZendClassEntry, PdoStmt, ZendObject> Copy for PdoDbhV2<Zv, Hash, PdoDbhMethods, PdoErrorType, PdoDriver, ZendClassEntry, PdoStmt, ZendObject> {}
+impl<Zv: Copy, Hash: Copy, PdoDbhMethods, PdoErrorType: Copy, PdoDriver, ZendClassEntry, PdoStmt, ZendObject> Clone for PdoDbhV2<Zv, Hash, PdoDbhMethods, PdoErrorType, PdoDriver, ZendClassEntry, PdoStmt, ZendObject> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _pdo_stmt_t (shared layout, round 83).
+#[repr(C)]
+pub struct PdoStmtV2<Un, Str, Hash, PdoStmtMethods, PdoErrorType, PdoColumnData, PdoFetchType, ZendObject, PdoDbh> {
+    pub methods: *const PdoStmtMethods,
+    pub driver_data: *mut core::ffi::c_void,
+    pub error_code: PdoErrorType,
+    pub executed_in_fetch_supports_placeholders_in_param_event_execute_incomplete_reserved: [u8; 2],
+    pub bound_params: *mut Hash,
+    pub bound_param_map: *mut Hash,
+    pub bound_columns: *mut Hash,
+    pub columns: *mut PdoColumnData,
+    pub column_count: i32,
+    pub default_fetch_type: PdoFetchType,
+    pub fetch: Un,
+    pub lazy_object_ref: *mut ZendObject,
+    pub dbh: *mut PdoDbh,
+    pub database_object_handle: *mut ZendObject,
+    pub row_count: i64,
+    pub query_string: *mut Str,
+    pub active_query_string: *mut Str,
+    pub named_rewrite_template: *const core::ffi::c_char,
+    pub std: ZendObject,
+}
+impl<Un: Copy, Str, Hash: Copy, PdoStmtMethods, PdoErrorType: Copy, PdoColumnData, PdoFetchType: Copy, ZendObject: Copy, PdoDbh> Copy for PdoStmtV2<Un, Str, Hash, PdoStmtMethods, PdoErrorType, PdoColumnData, PdoFetchType, ZendObject, PdoDbh> {}
+impl<Un: Copy, Str, Hash: Copy, PdoStmtMethods, PdoErrorType: Copy, PdoColumnData, PdoFetchType: Copy, ZendObject: Copy, PdoDbh> Clone for PdoStmtV2<Un, Str, Hash, PdoStmtMethods, PdoErrorType, PdoColumnData, PdoFetchType, ZendObject, PdoDbh> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// UriMemoryManagerStruct (shared layout, round 83).
+#[repr(C)]
+pub struct UrimemorymanagerstructV2<Urifuncmalloc, Urifunccalloc, Urifuncrealloc, Urifuncreallocarray, Urifuncfree> {
+    pub malloc: Urifuncmalloc,
+    pub calloc: Urifunccalloc,
+    pub realloc: Urifuncrealloc,
+    pub reallocarray: Urifuncreallocarray,
+    pub free: Urifuncfree,
+    pub userData: *mut core::ffi::c_void,
+}
+impl<Urifuncmalloc: Copy, Urifunccalloc: Copy, Urifuncrealloc: Copy, Urifuncreallocarray: Copy, Urifuncfree: Copy> Copy for UrimemorymanagerstructV2<Urifuncmalloc, Urifunccalloc, Urifuncrealloc, Urifuncreallocarray, Urifuncfree> {}
+impl<Urifuncmalloc: Copy, Urifunccalloc: Copy, Urifuncrealloc: Copy, Urifuncreallocarray: Copy, Urifuncfree: Copy> Clone for UrimemorymanagerstructV2<Urifuncmalloc, Urifunccalloc, Urifuncrealloc, Urifuncreallocarray, Urifuncfree> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_function_entry (shared layout, round 83).
+#[repr(C)]
+pub struct ZendFunctionEntryV3 {
+    _private: [u8; 0],
+}
+impl Copy for ZendFunctionEntryV3 {}
+impl Clone for ZendFunctionEntryV3 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

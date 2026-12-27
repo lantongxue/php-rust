@@ -21,10 +21,7 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct _zend_function_entry {
-    _private: [u8; 0],
-}
+pub type _zend_function_entry = php_zend_layout::ZendFunctionEntryV3;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
