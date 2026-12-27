@@ -505,18 +505,7 @@ pub const Z_EXPECTED_LONG_OR_NULL: _zend_expected_type = 1;
 pub const Z_EXPECTED_LONG: _zend_expected_type = 0;
 pub type zend_expected_type = _zend_expected_type;
 pub type php_uri_parser = php_zend_layout::PhpUriParser<C2RustUnnamed_15, zend_string, zval, php_uri_recomposition_mode>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_15 {
-    pub scheme: php_uri_property_handler,
-    pub username: php_uri_property_handler,
-    pub password: php_uri_property_handler,
-    pub host: php_uri_property_handler,
-    pub port: php_uri_property_handler,
-    pub path: php_uri_property_handler,
-    pub query: php_uri_property_handler,
-    pub fragment: php_uri_property_handler,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V9<php_uri_property_handler>;
 pub type php_uri_property_handler = php_zend_layout::PhpUriPropertyHandler<php_uri_property_handler_read, php_uri_property_handler_write>;
 pub type php_uri_property_handler_write =
     Option<unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut zval, *mut zval) -> zend_result>;

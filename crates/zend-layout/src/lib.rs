@@ -12316,3 +12316,50 @@ impl<DbTxn> Clone for C2rustunnamed22V8<DbTxn> {
         *self
     }
 }
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed15V9<PhpUriPropertyHandler> {
+    pub scheme: PhpUriPropertyHandler,
+    pub username: PhpUriPropertyHandler,
+    pub password: PhpUriPropertyHandler,
+    pub host: PhpUriPropertyHandler,
+    pub port: PhpUriPropertyHandler,
+    pub path: PhpUriPropertyHandler,
+    pub query: PhpUriPropertyHandler,
+    pub fragment: PhpUriPropertyHandler,
+}
+impl<PhpUriPropertyHandler: Copy> Copy for C2rustunnamed15V9<PhpUriPropertyHandler> {}
+impl<PhpUriPropertyHandler: Copy> Clone for C2rustunnamed15V9<PhpUriPropertyHandler> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed16V9 {
+    pub _call_addr: *mut core::ffi::c_void,
+    pub _syscall: core::ffi::c_int,
+    pub _arch: core::ffi::c_uint,
+}
+impl Copy for C2rustunnamed16V9 {}
+impl Clone for C2rustunnamed16V9 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed17V9<Str> {
+    pub lineno: core::ffi::c_int,
+    pub filename: *mut Str,
+    pub function: *mut Str,
+}
+impl<Str> Copy for C2rustunnamed17V9<Str> {}
+impl<Str> Clone for C2rustunnamed17V9<Str> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

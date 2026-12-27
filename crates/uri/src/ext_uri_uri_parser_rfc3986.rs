@@ -520,18 +520,7 @@ pub type zend_vm_stack = *mut _zend_vm_stack;
 pub type _zend_vm_stack = php_zend_layout::ZendVmStack<zval>;
 pub type zend_executor_globals = _zend_executor_globals;
 pub type php_uri_parser = php_zend_layout::PhpUriParser<C2RustUnnamed_15, zend_string, zval, php_uri_recomposition_mode>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_15 {
-    pub scheme: php_uri_property_handler,
-    pub username: php_uri_property_handler,
-    pub password: php_uri_property_handler,
-    pub host: php_uri_property_handler,
-    pub port: php_uri_property_handler,
-    pub path: php_uri_property_handler,
-    pub query: php_uri_property_handler,
-    pub fragment: php_uri_property_handler,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V9<php_uri_property_handler>;
 pub type php_uri_property_handler = php_zend_layout::PhpUriPropertyHandler<php_uri_property_handler_read, php_uri_property_handler_write>;
 pub type php_uri_property_handler_write =
     Option<unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut zval, *mut zval) -> zend_result>;
