@@ -20110,3 +20110,47 @@ impl<Sockaddr: Copy, SockaddrIn: Copy, SockaddrIn6: Copy> Clone for C2rustunname
         *self
     }
 }
+
+/// C2RustUnnamed_18 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed18V28<Hash> {
+    pub initialized: core::ffi::c_int,
+    pub ht: Hash,
+}
+impl<Hash: Copy> Copy for C2rustunnamed18V28<Hash> {}
+impl<Hash: Copy> Clone for C2rustunnamed18V28<Hash> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_19 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed19V28<ZendFunction, ZendClassEntry> {
+    pub parent_fn: ZendFunction,
+    pub child_fn: ZendFunction,
+    pub child_scope: *mut ZendClassEntry,
+    pub parent_scope: *mut ZendClassEntry,
+}
+impl<ZendFunction: Copy, ZendClassEntry> Copy for C2rustunnamed19V28<ZendFunction, ZendClassEntry> {}
+impl<ZendFunction: Copy, ZendClassEntry> Clone for C2rustunnamed19V28<ZendFunction, ZendClassEntry> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_3 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed3V18<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> {
+    pub utf_8: LxbEncodingCtxUtf8,
+    pub gb18030: LxbEncodingCtxGb18030,
+    pub lead: core::ffi::c_uint,
+    pub euc_jp: LxbEncodingCtxEucJp,
+    pub iso_2022_jp: LxbEncodingCtx2022Jp,
+}
+impl<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> Copy for C2rustunnamed3V18<LxbEncodingCtxUtf8, LxbEncodingCtxGb18030, LxbEncodingCtxEucJp, LxbEncodingCtx2022Jp> {}
+impl<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> Clone for C2rustunnamed3V18<LxbEncodingCtxUtf8, LxbEncodingCtxGb18030, LxbEncodingCtxEucJp, LxbEncodingCtx2022Jp> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

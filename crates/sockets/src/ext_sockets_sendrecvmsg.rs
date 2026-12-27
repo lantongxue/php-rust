@@ -605,12 +605,7 @@ pub type to_zval_read_field = unsafe extern "C" fn(
     *mut zval,
     *mut res_context,
 ) -> ();
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_18 {
-    pub initialized: ::core::ffi::c_int,
-    pub ht: HashTable,
-}
+pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V28<HashTable>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct anc_reg_key {

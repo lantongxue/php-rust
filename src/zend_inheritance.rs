@@ -893,14 +893,7 @@ pub struct C2RustUnnamed_18 {
     pub child_prop: *const zend_property_info,
     pub variance: prop_variance,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_19 {
-    pub parent_fn: zend_function,
-    pub child_fn: zend_function,
-    pub child_scope: *mut zend_class_entry,
-    pub parent_scope: *mut zend_class_entry,
-}
+pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V28<zend_function, zend_class_entry>;
 pub type C2RustUnnamed_20 = ::core::ffi::c_uint;
 pub const OBLIGATION_PROPERTY_HOOK: C2RustUnnamed_20 = 4;
 pub const OBLIGATION_CLASS_CONSTANT_COMPATIBILITY: C2RustUnnamed_20 = 3;
