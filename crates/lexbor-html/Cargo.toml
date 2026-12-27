@@ -15,3 +15,4 @@ path = "src/lib.rs"
 [dependencies]
 php-lexbor-layout = { path = "../lexbor-layout" } # pure-Rust line round 78
 php-zend-type-core = { path = "../zend-type-core" } # pure-Rust line round 60
+php-zend-layout = { path = "../zend-layout" } # pure-Rust line round 84

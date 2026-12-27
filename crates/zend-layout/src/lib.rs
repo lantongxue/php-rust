@@ -9657,3 +9657,42 @@ impl<Hash: Copy, SslCtx, ZendObject: Copy> Clone for PhpEventSslContext<Hash, Ss
         *self
     }
 }
+
+/// C2RustUnnamed (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed<LxbChar: Copy> {
+    pub long_str: *mut LxbChar,
+    pub short_str: [LxbChar; 17],
+}
+impl<LxbChar: Copy> Copy for C2rustunnamed<LxbChar> {}
+impl<LxbChar: Copy> Clone for C2rustunnamed<LxbChar> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_0 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed0<LxbChar: Copy> {
+    pub long_str: *mut LxbChar,
+    pub short_str: [LxbChar; 17],
+}
+impl<LxbChar: Copy> Copy for C2rustunnamed0<LxbChar> {}
+impl<LxbChar: Copy> Clone for C2rustunnamed0<LxbChar> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed15<File: Copy, ZendStream: Copy> {
+    pub fp: *mut File,
+    pub stream: ZendStream,
+}
+impl<File: Copy, ZendStream: Copy> Copy for C2rustunnamed15<File, ZendStream> {}
+impl<File: Copy, ZendStream: Copy> Clone for C2rustunnamed15<File, ZendStream> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

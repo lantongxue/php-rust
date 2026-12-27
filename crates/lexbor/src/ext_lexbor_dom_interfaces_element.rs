@@ -229,12 +229,7 @@ pub type lexbor_hash_copy_f = Option<
 >;
 pub type lexbor_hash_entry_t = lexbor_hash_entry;
 pub type lexbor_hash_entry = php_lexbor_layout::LexborHashEntry;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_0 {
-    pub long_str: *mut lxb_char_t,
-    pub short_str: [lxb_char_t; 17],
-}
+pub type C2RustUnnamed_0 = php_zend_layout::C2rustunnamed0<lxb_char_t>;
 pub type lexbor_hash_t = lexbor_hash;
 pub type lexbor_hash = php_lexbor_layout::LexborHash;
 pub type lexbor_hash_insert_t = lexbor_hash_insert;

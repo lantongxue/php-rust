@@ -65,12 +65,7 @@ pub type lexbor_hash_t = lexbor_hash;
 pub type lexbor_hash = php_lexbor_layout::LexborHash;
 pub type lexbor_hash_entry_t = lexbor_hash_entry;
 pub type lexbor_hash_entry = php_lexbor_layout::LexborHashEntry;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed {
-    pub long_str: *mut lxb_char_t,
-    pub short_str: [lxb_char_t; 17],
-}
+pub type C2RustUnnamed = php_zend_layout::C2rustunnamed<lxb_char_t>;
 pub type lexbor_mraw_t = php_lexbor_layout::LexborMraw;
 pub type lexbor_bst_t = lexbor_bst;
 pub type lexbor_bst = php_lexbor_layout::LexborBst;
