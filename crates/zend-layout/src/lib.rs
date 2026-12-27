@@ -18083,3 +18083,93 @@ impl<Generator> Clone for C2rustunnamed17V18<Generator> {
         *self
     }
 }
+
+/// C2RustUnnamed_18 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed18V18 {
+    pub ttisgmtcnt: u32,
+    pub ttisstdcnt: u32,
+    pub leapcnt: u32,
+    pub timecnt: u32,
+    pub typecnt: u32,
+    pub charcnt: u32,
+}
+impl Copy for C2rustunnamed18V18 {}
+impl Clone for C2rustunnamed18V18 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_19 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed19V18<ZendObject, DeferredUnserializeCall: Copy> {
+    pub wakeup: *mut ZendObject,
+    pub unserialize: DeferredUnserializeCall,
+}
+impl<ZendObject, DeferredUnserializeCall: Copy> Copy for C2rustunnamed19V18<ZendObject, DeferredUnserializeCall> {}
+impl<ZendObject, DeferredUnserializeCall: Copy> Clone for C2rustunnamed19V18<ZendObject, DeferredUnserializeCall> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_1 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed1V11<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> {
+    pub utf_8: LxbEncodingCtxUtf8,
+    pub gb18030: LxbEncodingCtxGb18030,
+    pub lead: core::ffi::c_uint,
+    pub euc_jp: LxbEncodingCtxEucJp,
+    pub iso_2022_jp: LxbEncodingCtx2022Jp,
+}
+impl<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> Copy for C2rustunnamed1V11<LxbEncodingCtxUtf8, LxbEncodingCtxGb18030, LxbEncodingCtxEucJp, LxbEncodingCtx2022Jp> {}
+impl<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> Clone for C2rustunnamed1V11<LxbEncodingCtxUtf8, LxbEncodingCtxGb18030, LxbEncodingCtxEucJp, LxbEncodingCtx2022Jp> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_20 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed20V19 {
+    pub default_entity: *const core::ffi::c_char,
+    pub size: core::ffi::c_uint,
+    pub default_entity_len: core::ffi::c_ushort,
+}
+impl Copy for C2rustunnamed20V19 {}
+impl Clone for C2rustunnamed20V19 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_27 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed27V4 {
+    pub __u6_addr8: [u8; 16],
+    pub __u6_addr16: [u16; 8],
+    pub __u6_addr32: [u32; 4],
+}
+impl Copy for C2rustunnamed27V4 {}
+impl Clone for C2rustunnamed27V4 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_33 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed33V4 {
+    pub active: bool,
+    pub type_0: core::ffi::c_int,
+    pub fd: core::ffi::c_int,
+    pub msg: *mut core::ffi::c_char,
+    pub msglen: core::ffi::c_int,
+}
+impl Copy for C2rustunnamed33V4 {}
+impl Clone for C2rustunnamed33V4 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

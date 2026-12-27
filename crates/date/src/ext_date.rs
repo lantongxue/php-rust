@@ -1174,16 +1174,7 @@ pub struct C2RustUnnamed_17 {
     pub typecnt: uint64_t,
     pub charcnt: uint64_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_18 {
-    pub ttisgmtcnt: uint32_t,
-    pub ttisstdcnt: uint32_t,
-    pub leapcnt: uint32_t,
-    pub timecnt: uint32_t,
-    pub typecnt: uint32_t,
-    pub charcnt: uint32_t,
-}
+pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V18;
 pub type timelib_tzinfo = _timelib_tzinfo;
 pub type _timelib_rel_time = php_zend_layout::TimelibRelTime<C2RustUnnamed_19, timelib_sll>;
 pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V13<timelib_sll>;

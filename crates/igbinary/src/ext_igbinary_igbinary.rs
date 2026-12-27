@@ -861,12 +861,7 @@ pub struct deferred_call {
     pub data: C2RustUnnamed_19,
     pub is_unserialize: zend_bool,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_19 {
-    pub wakeup: *mut zend_object,
-    pub unserialize: deferred_unserialize_call,
-}
+pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V18<zend_object, deferred_unserialize_call>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct deferred_unserialize_call {

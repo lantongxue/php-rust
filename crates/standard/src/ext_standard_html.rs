@@ -636,13 +636,7 @@ pub struct C2RustUnnamed_19 {
     pub second_cp: ::core::ffi::c_uint,
     pub entity_len: ::core::ffi::c_ushort,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_20 {
-    pub default_entity: *const ::core::ffi::c_char,
-    pub size: ::core::ffi::c_uint,
-    pub default_entity_len: ::core::ffi::c_ushort,
-}
+pub type C2RustUnnamed_20 = php_zend_layout::C2rustunnamed20V19;
 pub type C2RustUnnamed_21 = php_zend_layout::C2rustunnamed21V17;
 #[derive(Copy, Clone)]
 #[repr(C)]
