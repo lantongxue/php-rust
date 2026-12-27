@@ -464,12 +464,7 @@ pub struct evkeyval {
     pub key: *mut ::core::ffi::c_char,
     pub value: *mut ::core::ffi::c_char,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_15 {
-    pub tqe_next: *mut evkeyval,
-    pub tqe_prev: *mut *mut evkeyval,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V29<evkeyval>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct evkeyvalq {

@@ -956,13 +956,7 @@ pub union C2RustUnnamed_17 {
     pub days: ::core::ffi::c_int,
     pub mwd: C2RustUnnamed_18,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_18 {
-    pub month: ::core::ffi::c_int,
-    pub week: ::core::ffi::c_int,
-    pub dow: ::core::ffi::c_int,
-}
+pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V27;
 pub type tlocinfo = _tlocinfo;
 pub type _tlocinfo = php_zend_layout::Tlocinfo;
 pub type tlinfo = _tlinfo;

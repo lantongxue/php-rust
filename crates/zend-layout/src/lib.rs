@@ -19981,3 +19981,92 @@ impl<SyscallSlong: Copy> Clone for C2rustunnamed47<SyscallSlong> {
         *self
     }
 }
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed15V29<Evkeyval> {
+    pub tqe_next: *mut Evkeyval,
+    pub tqe_prev: *mut *mut Evkeyval,
+}
+impl<Evkeyval> Copy for C2rustunnamed15V29<Evkeyval> {}
+impl<Evkeyval> Clone for C2rustunnamed15V29<Evkeyval> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed16V29<Un: Copy, Hash: Copy, Xmlhashtable> {
+    pub ht: *mut Xmlhashtable,
+    pub array: *mut Hash,
+    pub c2rust_unnamed: Un,
+}
+impl<Un: Copy, Hash: Copy, Xmlhashtable> Copy for C2rustunnamed16V29<Un, Hash, Xmlhashtable> {}
+impl<Un: Copy, Hash: Copy, Xmlhashtable> Clone for C2rustunnamed16V29<Un, Hash, Xmlhashtable> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed17V28 {
+    pub response_code: i64,
+    pub header_len: usize,
+}
+impl Copy for C2rustunnamed17V28 {}
+impl Clone for C2rustunnamed17V28 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_18 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed18V27 {
+    pub month: core::ffi::c_int,
+    pub week: core::ffi::c_int,
+    pub dow: core::ffi::c_int,
+}
+impl Copy for C2rustunnamed18V27 {}
+impl Clone for C2rustunnamed18V27 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_19 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed19V27<XdebugBaseSettings, XdebugCoverageSettings, XdebugDebuggerSettings, XdebugDevelopSettings, XdebugGcStatsSettings, XdebugLibrarySettings, XdebugProfilerSettings, XdebugTracingSettings> {
+    pub base: XdebugBaseSettings,
+    pub coverage: XdebugCoverageSettings,
+    pub debugger: XdebugDebuggerSettings,
+    pub develop: XdebugDevelopSettings,
+    pub gc_stats: XdebugGcStatsSettings,
+    pub library: XdebugLibrarySettings,
+    pub profiler: XdebugProfilerSettings,
+    pub tracing: XdebugTracingSettings,
+}
+impl<XdebugBaseSettings: Copy, XdebugCoverageSettings: Copy, XdebugDebuggerSettings: Copy, XdebugDevelopSettings: Copy, XdebugGcStatsSettings: Copy, XdebugLibrarySettings: Copy, XdebugProfilerSettings: Copy, XdebugTracingSettings: Copy> Copy for C2rustunnamed19V27<XdebugBaseSettings, XdebugCoverageSettings, XdebugDebuggerSettings, XdebugDevelopSettings, XdebugGcStatsSettings, XdebugLibrarySettings, XdebugProfilerSettings, XdebugTracingSettings> {}
+impl<XdebugBaseSettings: Copy, XdebugCoverageSettings: Copy, XdebugDebuggerSettings: Copy, XdebugDevelopSettings: Copy, XdebugGcStatsSettings: Copy, XdebugLibrarySettings: Copy, XdebugProfilerSettings: Copy, XdebugTracingSettings: Copy> Clone for C2rustunnamed19V27<XdebugBaseSettings, XdebugCoverageSettings, XdebugDebuggerSettings, XdebugDevelopSettings, XdebugGcStatsSettings, XdebugLibrarySettings, XdebugProfilerSettings, XdebugTracingSettings> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_3 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed3V17<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> {
+    pub utf_8: LxbEncodingCtxUtf8,
+    pub gb18030: LxbEncodingCtxGb18030,
+    pub lead: core::ffi::c_uint,
+    pub euc_jp: LxbEncodingCtxEucJp,
+    pub iso_2022_jp: LxbEncodingCtx2022Jp,
+}
+impl<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> Copy for C2rustunnamed3V17<LxbEncodingCtxUtf8, LxbEncodingCtxGb18030, LxbEncodingCtxEucJp, LxbEncodingCtx2022Jp> {}
+impl<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> Clone for C2rustunnamed3V17<LxbEncodingCtxUtf8, LxbEncodingCtxGb18030, LxbEncodingCtxEucJp, LxbEncodingCtx2022Jp> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

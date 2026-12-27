@@ -863,13 +863,7 @@ pub struct php_dom_obj_map_handler {
 }
 pub type php_dom_obj_map_collection_iter = php_zend_layout::PhpDomObjMapCollectionIter<xmlNodePtr>;
 pub type dom_nnodemap_object = php_zend_layout::DomNnodemapObject<C2RustUnnamed_16, dom_object, php_libxml_cache_tag, xmlDictPtr, php_dom_obj_map_handler>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_16 {
-    pub ht: *mut xmlHashTable,
-    pub array: *mut HashTable,
-    pub c2rust_unnamed: C2RustUnnamed_17,
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V29<C2RustUnnamed_17, HashTable, xmlHashTable>;
 pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V22<zend_string, xmlChar>;
 #[derive(Copy, Clone)]
 #[repr(C)]

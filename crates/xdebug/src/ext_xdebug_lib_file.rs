@@ -456,18 +456,7 @@ pub type gzFile = *mut gzFile_s;
 pub type _xdebug_file = php_zend_layout::XdebugFile<C2RustUnnamed_18>;
 pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V2<FILE, gzFile>;
 pub type xdebug_file = _xdebug_file;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_19 {
-    pub base: xdebug_base_settings_t,
-    pub coverage: xdebug_coverage_settings_t,
-    pub debugger: xdebug_debugger_settings_t,
-    pub develop: xdebug_develop_settings_t,
-    pub gc_stats: xdebug_gc_stats_settings_t,
-    pub library: xdebug_library_settings_t,
-    pub profiler: xdebug_profiler_settings_t,
-    pub tracing: xdebug_tracing_settings_t,
-}
+pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V27<xdebug_base_settings_t, xdebug_coverage_settings_t, xdebug_debugger_settings_t, xdebug_develop_settings_t, xdebug_gc_stats_settings_t, xdebug_library_settings_t, xdebug_profiler_settings_t, xdebug_tracing_settings_t>;
 pub type xdebug_tracing_settings_t = _xdebug_tracing_settings_t;
 pub type _xdebug_tracing_settings_t = php_zend_layout::XdebugTracingSettings;
 pub type xdebug_profiler_settings_t = _xdebug_profiler_settings_t;
