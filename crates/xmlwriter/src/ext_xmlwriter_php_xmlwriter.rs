@@ -822,21 +822,7 @@ pub type xmlOutputWriteCallback = Option<
     ) -> ::core::ffi::c_int,
 >;
 pub type xmlURI = _xmlURI;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlURI {
-    pub scheme: *mut ::core::ffi::c_char,
-    pub opaque: *mut ::core::ffi::c_char,
-    pub authority: *mut ::core::ffi::c_char,
-    pub server: *mut ::core::ffi::c_char,
-    pub user: *mut ::core::ffi::c_char,
-    pub port: ::core::ffi::c_int,
-    pub path: *mut ::core::ffi::c_char,
-    pub query: *mut ::core::ffi::c_char,
-    pub fragment: *mut ::core::ffi::c_char,
-    pub cleanup: ::core::ffi::c_int,
-    pub query_raw: *mut ::core::ffi::c_char,
-}
+pub type _xmlURI = php_zend_layout::Xmluri;
 pub type xmlURIPtr = *mut xmlURI;
 pub type xmlFreeFunc = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
 pub const _ZEND_TYPE_NULLABLE_BIT: ::core::ffi::c_uint = 0x2 as ::core::ffi::c_uint;

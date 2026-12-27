@@ -474,21 +474,7 @@ pub type xmlNsPtr = *mut xmlNs;
 pub type xmlDtd = _xmlDtd;
 pub type xmlDtdPtr = *mut xmlDtd;
 pub type xmlFreeFunc = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlURI {
-    pub scheme: *mut ::core::ffi::c_char,
-    pub opaque: *mut ::core::ffi::c_char,
-    pub authority: *mut ::core::ffi::c_char,
-    pub server: *mut ::core::ffi::c_char,
-    pub user: *mut ::core::ffi::c_char,
-    pub port: ::core::ffi::c_int,
-    pub path: *mut ::core::ffi::c_char,
-    pub query: *mut ::core::ffi::c_char,
-    pub fragment: *mut ::core::ffi::c_char,
-    pub cleanup: ::core::ffi::c_int,
-    pub query_raw: *mut ::core::ffi::c_char,
-}
+pub type _xmlURI = php_zend_layout::Xmluri;
 pub type xmlURI = _xmlURI;
 pub type xmlURIPtr = *mut xmlURI;
 pub type _libxml_doc_props = php_xml_layout::LibxmlDocProps<HashTable>;

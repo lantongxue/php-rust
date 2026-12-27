@@ -653,12 +653,7 @@ pub union C2RustUnnamed_17 {
     pub leaf: *mut zend_generator,
     pub root: *mut zend_generator,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_18 {
-    pub ht: *mut HashTable,
-    pub single: *mut zend_generator,
-}
+pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V17<HashTable, zend_generator>;
 pub type xdebug_profiler_globals_t = _xdebug_profiler_globals_t;
 pub type _xdebug_profiler_globals_t = php_zend_layout::XdebugProfilerGlobals<xdebug_hash, xdebug_file>;
 pub type xdebug_file = _xdebug_file;

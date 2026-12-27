@@ -844,19 +844,8 @@ pub type libxml_doc_props = _libxml_doc_props;
 pub type _libxml_doc_props = php_xml_layout::LibxmlDocProps<HashTable>;
 pub type php_libxml_node_ptr = _php_libxml_node_ptr;
 pub type _php_libxml_node_ptr = php_zend_layout::PhpLibxmlNodePtr<xmlNodePtr>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_dom_xpath_callbacks {
-    pub php_ns: *mut php_dom_xpath_callback_ns,
-    pub namespaces: *mut HashTable,
-    pub node_list: *mut HashTable,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_dom_xpath_callback_ns {
-    pub functions: HashTable,
-    pub mode: php_dom_register_functions_mode,
-}
+pub type php_dom_xpath_callbacks = php_zend_layout::PhpDomXpathCallbacks<HashTable, php_dom_xpath_callback_ns>;
+pub type php_dom_xpath_callback_ns = php_zend_layout::PhpDomXpathCallbackNs<HashTable, php_dom_register_functions_mode>;
 pub type php_dom_register_functions_mode = ::core::ffi::c_uint;
 pub const PHP_DOM_REG_FUNC_MODE_SET: php_dom_register_functions_mode = 2;
 pub const PHP_DOM_REG_FUNC_MODE_ALL: php_dom_register_functions_mode = 1;

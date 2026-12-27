@@ -1181,21 +1181,7 @@ pub type xmlRelaxNGValidityErrorFunc = Option<
 pub type xmlRelaxNGParserCtxtPtr = *mut xmlRelaxNGParserCtxt;
 pub type xmlRelaxNGParserCtxt = _xmlRelaxNGParserCtxt;
 pub type xmlURI = _xmlURI;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlURI {
-    pub scheme: *mut ::core::ffi::c_char,
-    pub opaque: *mut ::core::ffi::c_char,
-    pub authority: *mut ::core::ffi::c_char,
-    pub server: *mut ::core::ffi::c_char,
-    pub user: *mut ::core::ffi::c_char,
-    pub port: ::core::ffi::c_int,
-    pub path: *mut ::core::ffi::c_char,
-    pub query: *mut ::core::ffi::c_char,
-    pub fragment: *mut ::core::ffi::c_char,
-    pub cleanup: ::core::ffi::c_int,
-    pub query_raw: *mut ::core::ffi::c_char,
-}
+pub type _xmlURI = php_zend_layout::Xmluri;
 pub type xmlURIPtr = *mut xmlURI;
 pub type xmlreader_read_char_t = Option<
     unsafe extern "C" fn(xmlTextReaderPtr) -> *mut ::core::ffi::c_uchar,

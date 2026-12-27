@@ -2271,21 +2271,7 @@ pub const HTML_PARSE_NOWARNING: C2RustUnnamed_17 = 64;
 pub const HTML_PARSE_NOERROR: C2RustUnnamed_17 = 32;
 pub const HTML_PARSE_NODEFDTD: C2RustUnnamed_17 = 4;
 pub const HTML_PARSE_RECOVER: C2RustUnnamed_17 = 1;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlURI {
-    pub scheme: *mut ::core::ffi::c_char,
-    pub opaque: *mut ::core::ffi::c_char,
-    pub authority: *mut ::core::ffi::c_char,
-    pub server: *mut ::core::ffi::c_char,
-    pub user: *mut ::core::ffi::c_char,
-    pub port: ::core::ffi::c_int,
-    pub path: *mut ::core::ffi::c_char,
-    pub query: *mut ::core::ffi::c_char,
-    pub fragment: *mut ::core::ffi::c_char,
-    pub cleanup: ::core::ffi::c_int,
-    pub query_raw: *mut ::core::ffi::c_char,
-}
+pub type _xmlURI = php_zend_layout::Xmluri;
 pub type xmlURI = _xmlURI;
 pub type xmlURIPtr = *mut xmlURI;
 pub type C2RustUnnamed_18 = ::core::ffi::c_uint;

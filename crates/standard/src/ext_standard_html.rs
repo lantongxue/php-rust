@@ -643,12 +643,7 @@ pub struct C2RustUnnamed_20 {
     pub size: ::core::ffi::c_uint,
     pub default_entity_len: ::core::ffi::c_ushort,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_21 {
-    pub entity: *const ::core::ffi::c_char,
-    pub entity_len: ::core::ffi::c_ushort,
-}
+pub type C2RustUnnamed_21 = php_zend_layout::C2rustunnamed21V17;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct entity_table_opt {

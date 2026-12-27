@@ -960,31 +960,7 @@ pub type ASN1_UTF8STRING = asn1_string_st;
 pub type ASN1_STRING = asn1_string_st;
 pub type ASN1_BOOLEAN = ::core::ffi::c_int;
 pub type asn1_type_st = php_zend_layout::Asn1TypeSt<C2RustUnnamed_15>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_15 {
-    pub ptr: *mut ::core::ffi::c_char,
-    pub boolean: ASN1_BOOLEAN,
-    pub asn1_string: *mut ASN1_STRING,
-    pub object: *mut ASN1_OBJECT,
-    pub integer: *mut ASN1_INTEGER,
-    pub enumerated: *mut ASN1_ENUMERATED,
-    pub bit_string: *mut ASN1_BIT_STRING,
-    pub octet_string: *mut ASN1_OCTET_STRING,
-    pub printablestring: *mut ASN1_PRINTABLESTRING,
-    pub t61string: *mut ASN1_T61STRING,
-    pub ia5string: *mut ASN1_IA5STRING,
-    pub generalstring: *mut ASN1_GENERALSTRING,
-    pub bmpstring: *mut ASN1_BMPSTRING,
-    pub universalstring: *mut ASN1_UNIVERSALSTRING,
-    pub utctime: *mut ASN1_UTCTIME,
-    pub generalizedtime: *mut ASN1_GENERALIZEDTIME,
-    pub visiblestring: *mut ASN1_VISIBLESTRING,
-    pub utf8string: *mut ASN1_UTF8STRING,
-    pub set: *mut ASN1_STRING,
-    pub sequence: *mut ASN1_STRING,
-    pub asn1_value: *mut ASN1_VALUE,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V17<ASN1_BOOLEAN, ASN1_STRING, ASN1_OBJECT, ASN1_INTEGER, ASN1_ENUMERATED, ASN1_BIT_STRING, ASN1_OCTET_STRING, ASN1_PRINTABLESTRING, ASN1_T61STRING, ASN1_IA5STRING, ASN1_GENERALSTRING, ASN1_BMPSTRING, ASN1_UNIVERSALSTRING, ASN1_UTCTIME, ASN1_GENERALIZEDTIME, ASN1_VISIBLESTRING, ASN1_UTF8STRING, ASN1_VALUE>;
 pub type ASN1_VALUE = ASN1_VALUE_st;
 pub type ASN1_OBJECT = asn1_object_st;
 pub type ASN1_TYPE = asn1_type_st;

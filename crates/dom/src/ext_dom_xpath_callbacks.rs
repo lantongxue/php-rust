@@ -755,19 +755,8 @@ pub type php_dom_xpath_callbacks_register_func_ctx = Option<
         *const zend_string,
     ) -> (),
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_dom_xpath_callback_ns {
-    pub functions: HashTable,
-    pub mode: php_dom_register_functions_mode,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_dom_xpath_callbacks {
-    pub php_ns: *mut php_dom_xpath_callback_ns,
-    pub namespaces: *mut HashTable,
-    pub node_list: *mut HashTable,
-}
+pub type php_dom_xpath_callback_ns = php_zend_layout::PhpDomXpathCallbackNs<HashTable, php_dom_register_functions_mode>;
+pub type php_dom_xpath_callbacks = php_zend_layout::PhpDomXpathCallbacks<HashTable, php_dom_xpath_callback_ns>;
 pub type php_dom_xpath_callback_name_validation = ::core::ffi::c_uint;
 pub const PHP_DOM_XPATH_CALLBACK_NAME_VALIDATE_NCNAME: php_dom_xpath_callback_name_validation = 1;
 pub const PHP_DOM_XPATH_CALLBACK_NAME_VALIDATE_NULLS: php_dom_xpath_callback_name_validation = 0;

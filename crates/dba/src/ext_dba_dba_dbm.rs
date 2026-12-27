@@ -471,12 +471,7 @@ pub type dba_handler = php_zend_layout::DbaHandler<zend_string, dba_info, zend_r
 pub struct dba_dbm_data {
     pub nextkey: datum,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct datum {
-    pub dptr: *mut ::core::ffi::c_char,
-    pub dsize: ::core::ffi::c_int,
-}
+pub type datum = php_zend_layout::Datum;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const GC_NOT_COLLECTABLE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)

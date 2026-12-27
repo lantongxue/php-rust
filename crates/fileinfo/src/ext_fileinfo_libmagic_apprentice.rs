@@ -671,20 +671,7 @@ pub struct cond_tbl_s {
     pub len: size_t,
     pub cond: ::core::ffi::c_int,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_19 {
-    pub name: *const ::core::ffi::c_char,
-    pub len: size_t,
-    pub fun: Option<
-        unsafe extern "C" fn(
-            *mut magic_set,
-            *mut magic_entry,
-            *const ::core::ffi::c_char,
-            size_t,
-        ) -> ::core::ffi::c_int,
-    >,
-}
+pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V17<magic_set, magic_entry>;
 pub type C2RustUnnamed_20 = php_zend_layout::C2rustunnamed20V13<magic>;
 static mut apprentice_len: size_t = 0;
 static mut apprentice_nm: size_t = 0;

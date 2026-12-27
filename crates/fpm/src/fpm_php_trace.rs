@@ -674,12 +674,7 @@ pub const FPM_REQUEST_INFO: fpm_request_stage_e = 3;
 pub const FPM_REQUEST_READING_HEADERS: fpm_request_stage_e = 2;
 pub const FPM_REQUEST_ACCEPTING: fpm_request_stage_e = 1;
 pub const FPM_REQUEST_CREATING: fpm_request_stage_e = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_16 {
-    pub lock: atomic_t,
-    pub dummy: [::core::ffi::c_char; 16],
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V17<atomic_t>;
 pub type atomic_t = ::core::ffi::c_ulong;
 pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V11<atomic_t>;
 pub type fpm_address_domain = ::core::ffi::c_uint;

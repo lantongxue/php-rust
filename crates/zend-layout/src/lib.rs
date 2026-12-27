@@ -16599,3 +16599,252 @@ impl Clone for Pcre2RealGeneralContext8 {
         *self
     }
 }
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed15V17<Asn1Boolean: Copy, Asn1String, Asn1Object, Asn1Integer, Asn1Enumerated, Asn1BitString, Asn1OctetString, Asn1Printablestring, Asn1T61string, Asn1Ia5string, Asn1Generalstring, Asn1Bmpstring, Asn1Universalstring, Asn1Utctime, Asn1Generalizedtime, Asn1Visiblestring, Asn1Utf8string, Asn1Value> {
+    pub ptr: *mut core::ffi::c_char,
+    pub boolean: Asn1Boolean,
+    pub asn1_string: *mut Asn1String,
+    pub object: *mut Asn1Object,
+    pub integer: *mut Asn1Integer,
+    pub enumerated: *mut Asn1Enumerated,
+    pub bit_string: *mut Asn1BitString,
+    pub octet_string: *mut Asn1OctetString,
+    pub printablestring: *mut Asn1Printablestring,
+    pub t61string: *mut Asn1T61string,
+    pub ia5string: *mut Asn1Ia5string,
+    pub generalstring: *mut Asn1Generalstring,
+    pub bmpstring: *mut Asn1Bmpstring,
+    pub universalstring: *mut Asn1Universalstring,
+    pub utctime: *mut Asn1Utctime,
+    pub generalizedtime: *mut Asn1Generalizedtime,
+    pub visiblestring: *mut Asn1Visiblestring,
+    pub utf8string: *mut Asn1Utf8string,
+    pub set: *mut Asn1String,
+    pub sequence: *mut Asn1String,
+    pub asn1_value: *mut Asn1Value,
+}
+impl<Asn1Boolean: Copy, Asn1String, Asn1Object, Asn1Integer, Asn1Enumerated, Asn1BitString, Asn1OctetString, Asn1Printablestring, Asn1T61string, Asn1Ia5string, Asn1Generalstring, Asn1Bmpstring, Asn1Universalstring, Asn1Utctime, Asn1Generalizedtime, Asn1Visiblestring, Asn1Utf8string, Asn1Value> Copy for C2rustunnamed15V17<Asn1Boolean, Asn1String, Asn1Object, Asn1Integer, Asn1Enumerated, Asn1BitString, Asn1OctetString, Asn1Printablestring, Asn1T61string, Asn1Ia5string, Asn1Generalstring, Asn1Bmpstring, Asn1Universalstring, Asn1Utctime, Asn1Generalizedtime, Asn1Visiblestring, Asn1Utf8string, Asn1Value> {}
+impl<Asn1Boolean: Copy, Asn1String, Asn1Object, Asn1Integer, Asn1Enumerated, Asn1BitString, Asn1OctetString, Asn1Printablestring, Asn1T61string, Asn1Ia5string, Asn1Generalstring, Asn1Bmpstring, Asn1Universalstring, Asn1Utctime, Asn1Generalizedtime, Asn1Visiblestring, Asn1Utf8string, Asn1Value> Clone for C2rustunnamed15V17<Asn1Boolean, Asn1String, Asn1Object, Asn1Integer, Asn1Enumerated, Asn1BitString, Asn1OctetString, Asn1Printablestring, Asn1T61string, Asn1Ia5string, Asn1Generalstring, Asn1Bmpstring, Asn1Universalstring, Asn1Utctime, Asn1Generalizedtime, Asn1Visiblestring, Asn1Utf8string, Asn1Value> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed16V17<Atomic: Copy> {
+    pub lock: Atomic,
+    pub dummy: [core::ffi::c_char; 16],
+}
+impl<Atomic: Copy> Copy for C2rustunnamed16V17<Atomic> {}
+impl<Atomic: Copy> Clone for C2rustunnamed16V17<Atomic> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed17V17<PhpUnserializeData> {
+    pub data: *mut PhpUnserializeData,
+    pub level: core::ffi::c_uint,
+}
+impl<PhpUnserializeData> Copy for C2rustunnamed17V17<PhpUnserializeData> {}
+impl<PhpUnserializeData> Clone for C2rustunnamed17V17<PhpUnserializeData> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_18 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed18V17<Hash: Copy, Generator> {
+    pub ht: *mut Hash,
+    pub single: *mut Generator,
+}
+impl<Hash: Copy, Generator> Copy for C2rustunnamed18V17<Hash, Generator> {}
+impl<Hash: Copy, Generator> Clone for C2rustunnamed18V17<Hash, Generator> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_19 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed19V17<MagicSet, MagicEntry> {
+    pub name: *const core::ffi::c_char,
+    pub len: usize,
+    pub fun: Option<
+        unsafe extern "C" fn(
+            *mut MagicSet,
+            *mut MagicEntry,
+            *const core::ffi::c_char,
+            usize,
+        ) -> core::ffi::c_int,
+    >,
+}
+impl<MagicSet, MagicEntry> Copy for C2rustunnamed19V17<MagicSet, MagicEntry> {}
+impl<MagicSet, MagicEntry> Clone for C2rustunnamed19V17<MagicSet, MagicEntry> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_20 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed20V17 {
+    pub ttisgmtcnt: u32,
+    pub ttisstdcnt: u32,
+    pub leapcnt: u32,
+    pub timecnt: u32,
+    pub typecnt: u32,
+    pub charcnt: u32,
+}
+impl Copy for C2rustunnamed20V17 {}
+impl Clone for C2rustunnamed20V17 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_21 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed21V17 {
+    pub entity: *const core::ffi::c_char,
+    pub entity_len: core::ffi::c_ushort,
+}
+impl Copy for C2rustunnamed21V17 {}
+impl Clone for C2rustunnamed21V17 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// yyalloc (shared layout, round 83).
+#[repr(C)]
+pub union Yyalloc<YyState: Copy, PhpJsonYystype: Copy> {
+    pub yyss_alloc: YyState,
+    pub yyvs_alloc: PhpJsonYystype,
+}
+impl<YyState: Copy, PhpJsonYystype: Copy> Copy for Yyalloc<YyState, PhpJsonYystype> {}
+impl<YyState: Copy, PhpJsonYystype: Copy> Clone for Yyalloc<YyState, PhpJsonYystype> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _Scanner (shared layout, round 83).
+#[repr(C)]
+pub struct Scanner<Uchar, TimelibErrorContainer, TimelibTime, TimelibTzdb> {
+    pub fd: core::ffi::c_int,
+    pub lim: *mut Uchar,
+    pub str_0: *mut Uchar,
+    pub ptr: *mut Uchar,
+    pub cur: *mut Uchar,
+    pub tok: *mut Uchar,
+    pub pos: *mut Uchar,
+    pub line: core::ffi::c_uint,
+    pub len: core::ffi::c_uint,
+    pub errors: *mut TimelibErrorContainer,
+    pub time: *mut TimelibTime,
+    pub tzdb: *const TimelibTzdb,
+    pub scan_cursor: *mut Uchar,
+    pub scan_yych: Uchar,
+    pub scan_yyaccept: core::ffi::c_uint,
+    pub scan_str: *mut core::ffi::c_char,
+    pub scan_ptr: *const core::ffi::c_char,
+}
+impl<Uchar: Copy, TimelibErrorContainer, TimelibTime, TimelibTzdb> Copy for Scanner<Uchar, TimelibErrorContainer, TimelibTime, TimelibTzdb> {}
+impl<Uchar: Copy, TimelibErrorContainer, TimelibTime, TimelibTzdb> Clone for Scanner<Uchar, TimelibErrorContainer, TimelibTime, TimelibTzdb> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// datum (shared layout, round 83).
+#[repr(C)]
+pub struct Datum {
+    pub dptr: *mut core::ffi::c_char,
+    pub dsize: core::ffi::c_int,
+}
+impl Copy for Datum {}
+impl Clone for Datum {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xmlURI (shared layout, round 83).
+#[repr(C)]
+pub struct Xmluri {
+    pub scheme: *mut core::ffi::c_char,
+    pub opaque: *mut core::ffi::c_char,
+    pub authority: *mut core::ffi::c_char,
+    pub server: *mut core::ffi::c_char,
+    pub user: *mut core::ffi::c_char,
+    pub port: core::ffi::c_int,
+    pub path: *mut core::ffi::c_char,
+    pub query: *mut core::ffi::c_char,
+    pub fragment: *mut core::ffi::c_char,
+    pub cleanup: core::ffi::c_int,
+    pub query_raw: *mut core::ffi::c_char,
+}
+impl Copy for Xmluri {}
+impl Clone for Xmluri {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// php_dom_xpath_callbacks (shared layout, round 83).
+#[repr(C)]
+pub struct PhpDomXpathCallbacks<Hash, PhpDomXpathCallbackNs> {
+    pub php_ns: *mut PhpDomXpathCallbackNs,
+    pub namespaces: *mut Hash,
+    pub node_list: *mut Hash,
+}
+impl<Hash: Copy, PhpDomXpathCallbackNs> Copy for PhpDomXpathCallbacks<Hash, PhpDomXpathCallbackNs> {}
+impl<Hash: Copy, PhpDomXpathCallbackNs> Clone for PhpDomXpathCallbacks<Hash, PhpDomXpathCallbackNs> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// php_dom_xpath_callback_ns (shared layout, round 83).
+#[repr(C)]
+pub struct PhpDomXpathCallbackNs<Hash, PhpDomRegisterFunctionsMode> {
+    pub functions: Hash,
+    pub mode: PhpDomRegisterFunctionsMode,
+}
+impl<Hash: Copy, PhpDomRegisterFunctionsMode: Copy> Copy for PhpDomXpathCallbackNs<Hash, PhpDomRegisterFunctionsMode> {}
+impl<Hash: Copy, PhpDomRegisterFunctionsMode: Copy> Clone for PhpDomXpathCallbackNs<Hash, PhpDomRegisterFunctionsMode> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _sdlType (shared layout, round 83).
+#[repr(C)]
+pub struct SdltypeV2<Hash, Sdltypekind, Sdlrestrictionsptr, Encodeptr, Sdlcontentmodelptr, Sdlform> {
+    pub kind: Sdltypekind,
+    pub nillable: core::ffi::c_char,
+    pub name: *mut core::ffi::c_char,
+    pub namens: *mut core::ffi::c_char,
+    pub elements: *mut Hash,
+    pub attributes: *mut Hash,
+    pub restrictions: Sdlrestrictionsptr,
+    pub encode: Encodeptr,
+    pub model: Sdlcontentmodelptr,
+    pub def: *mut core::ffi::c_char,
+    pub fixed: *mut core::ffi::c_char,
+    pub ref_0: *mut core::ffi::c_char,
+    pub form: Sdlform,
+}
+impl<Hash: Copy, Sdltypekind: Copy, Sdlrestrictionsptr: Copy, Encodeptr: Copy, Sdlcontentmodelptr: Copy, Sdlform: Copy> Copy for SdltypeV2<Hash, Sdltypekind, Sdlrestrictionsptr, Encodeptr, Sdlcontentmodelptr, Sdlform> {}
+impl<Hash: Copy, Sdltypekind: Copy, Sdlrestrictionsptr: Copy, Encodeptr: Copy, Sdlcontentmodelptr: Copy, Sdlform: Copy> Clone for SdltypeV2<Hash, Sdltypekind, Sdlrestrictionsptr, Encodeptr, Sdlcontentmodelptr, Sdlform> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

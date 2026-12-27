@@ -96,27 +96,7 @@ pub type timelib_tz_get_wrapper = Option<
     ) -> *mut timelib_tzinfo,
 >;
 pub type uchar = ::core::ffi::c_uchar;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _Scanner {
-    pub fd: ::core::ffi::c_int,
-    pub lim: *mut uchar,
-    pub str_0: *mut uchar,
-    pub ptr: *mut uchar,
-    pub cur: *mut uchar,
-    pub tok: *mut uchar,
-    pub pos: *mut uchar,
-    pub line: ::core::ffi::c_uint,
-    pub len: ::core::ffi::c_uint,
-    pub errors: *mut timelib_error_container,
-    pub time: *mut timelib_time,
-    pub tzdb: *const timelib_tzdb,
-    pub scan_cursor: *mut uchar,
-    pub scan_yych: uchar,
-    pub scan_yyaccept: ::core::ffi::c_uint,
-    pub scan_str: *mut ::core::ffi::c_char,
-    pub scan_ptr: *const ::core::ffi::c_char,
-}
+pub type _Scanner = php_zend_layout::Scanner<uchar, timelib_error_container, timelib_time, timelib_tzdb>;
 pub type Scanner = _Scanner;
 pub type _timelib_lookup_table = php_zend_layout::TimelibLookupTable;
 pub type timelib_lookup_table = _timelib_lookup_table;

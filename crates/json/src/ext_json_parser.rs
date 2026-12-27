@@ -500,12 +500,7 @@ pub type yy_state_fast_t = ::core::ffi::c_int;
 pub const PHP_JSON_YYEOF: php_json_yytokentype = 0;
 pub const PHP_JSON_YYUNDEF: php_json_yytokentype = 257;
 pub const PHP_JSON_YYerror: php_json_yytokentype = 256;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union yyalloc {
-    pub yyss_alloc: yy_state_t,
-    pub yyvs_alloc: PHP_JSON_YYSTYPE,
-}
+pub type yyalloc = php_zend_layout::Yyalloc<yy_state_t, PHP_JSON_YYSTYPE>;
 pub type php_json_yytokentype = ::core::ffi::c_int;
 pub const PHP_JSON_T_ERROR: php_json_yytokentype = 266;
 pub const PHP_JSON_T_EOI: php_json_yytokentype = 265;

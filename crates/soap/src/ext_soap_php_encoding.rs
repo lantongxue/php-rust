@@ -977,16 +977,7 @@ pub struct C2RustUnnamed_19 {
     pub typecnt: uint64_t,
     pub charcnt: uint64_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_20 {
-    pub ttisgmtcnt: uint32_t,
-    pub ttisstdcnt: uint32_t,
-    pub leapcnt: uint32_t,
-    pub timecnt: uint32_t,
-    pub typecnt: uint32_t,
-    pub charcnt: uint32_t,
-}
+pub type C2RustUnnamed_20 = php_zend_layout::C2rustunnamed20V17;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

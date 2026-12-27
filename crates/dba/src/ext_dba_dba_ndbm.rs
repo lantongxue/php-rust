@@ -462,12 +462,7 @@ pub struct DBM {
     pub _dbm_errno: gdbm_error,
 }
 pub type gdbm_error = ::core::ffi::c_int;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct datum {
-    pub dptr: *mut ::core::ffi::c_char,
-    pub dsize: ::core::ffi::c_int,
-}
+pub type datum = php_zend_layout::Datum;
 pub type GDBM_FILE = *mut gdbm_file_info;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
