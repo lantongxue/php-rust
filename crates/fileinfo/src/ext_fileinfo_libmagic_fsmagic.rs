@@ -43,12 +43,7 @@ pub type zend_stat_t = stat;
 pub type VALUETYPE = php_zend_layout::Valuetype;
 pub type magic = php_zend_layout::Magic<C2RustUnnamed, VALUETYPE>;
 pub type C2RustUnnamed = php_zend_layout::C2rustunnamedV3<C2RustUnnamed_0>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_0 {
-    pub _count: uint32_t,
-    pub _flags: uint32_t,
-}
+pub type C2RustUnnamed_0 = php_zend_layout::C2rustunnamed0V4;
 pub type mlist = php_zend_layout::Mlist<magic>;
 pub type level_info = php_zend_layout::LevelInfo;
 pub type cont = php_zend_layout::Cont<level_info>;
