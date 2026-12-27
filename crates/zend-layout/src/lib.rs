@@ -7158,3 +7158,216 @@ impl<ZendSsaRange, ZendClassEntry> ZendSsaVarInfo<ZendSsaRange, ZendClassEntry> 
         *b = (*b & !(1 << 3)) | ((value as u8) << 3);
     }
 }
+
+/// php_dom_libxml_ns_mapper (shared layout, round 81).
+#[repr(C)]
+pub struct PhpDomLibxmlNsMapper<Hash, Xmlnsptr> {
+    pub html_ns: Xmlnsptr,
+    pub prefixless_xmlns_ns: Xmlnsptr,
+    pub uri_to_prefix_map: Hash,
+}
+impl<Hash: Copy, Xmlnsptr: Copy> Copy for PhpDomLibxmlNsMapper<Hash, Xmlnsptr> {}
+impl<Hash: Copy, Xmlnsptr: Copy> Clone for PhpDomLibxmlNsMapper<Hash, Xmlnsptr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// php_uri_parser (shared layout, round 81).
+#[repr(C)]
+pub struct PhpUriParser<Un, Str, Zv, PhpUriRecompositionMode> {
+    pub name: *const core::ffi::c_char,
+    pub parse: Option<
+        unsafe extern "C" fn(
+            *const core::ffi::c_char,
+            usize,
+            *const core::ffi::c_void,
+            *mut Zv,
+            bool,
+        ) -> *mut core::ffi::c_void,
+    >,
+    pub clone: Option<
+        unsafe extern "C" fn(*mut core::ffi::c_void) -> *mut core::ffi::c_void,
+    >,
+    pub to_string: Option<
+        unsafe extern "C" fn(
+            *mut core::ffi::c_void,
+            PhpUriRecompositionMode,
+            bool,
+        ) -> *mut Str,
+    >,
+    pub destroy: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
+    pub property_handler: Un,
+}
+impl<Un: Copy, Str, Zv: Copy, PhpUriRecompositionMode> Copy for PhpUriParser<Un, Str, Zv, PhpUriRecompositionMode> {}
+impl<Un: Copy, Str, Zv: Copy, PhpUriRecompositionMode> Clone for PhpUriParser<Un, Str, Zv, PhpUriRecompositionMode> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// php_uri_property_handler (shared layout, round 81).
+#[repr(C)]
+pub struct PhpUriPropertyHandler<PhpUriPropertyHandlerRead, PhpUriPropertyHandlerWrite> {
+    pub read: PhpUriPropertyHandlerRead,
+    pub write: PhpUriPropertyHandlerWrite,
+}
+impl<PhpUriPropertyHandlerRead: Copy, PhpUriPropertyHandlerWrite: Copy> Copy for PhpUriPropertyHandler<PhpUriPropertyHandlerRead, PhpUriPropertyHandlerWrite> {}
+impl<PhpUriPropertyHandlerRead: Copy, PhpUriPropertyHandlerWrite: Copy> Clone for PhpUriPropertyHandler<PhpUriPropertyHandlerRead, PhpUriPropertyHandlerWrite> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// php_dom_ns_magic_token (shared layout, round 81).
+#[repr(C)]
+pub struct PhpDomNsMagicToken {
+    _private: [u8; 0],
+}
+impl Copy for PhpDomNsMagicToken {}
+impl Clone for PhpDomNsMagicToken {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// dom_nnodemap_object (shared layout, round 81).
+#[repr(C)]
+pub struct DomNnodemapObject<Un, DomObject, PhpLibxmlCacheTag, Xmldictptr, PhpDomObjMapHandler> {
+    pub baseobj: *mut DomObject,
+    pub cached_length: i64,
+    pub c2rust_unnamed: Un,
+    pub cache_tag: PhpLibxmlCacheTag,
+    pub cached_obj: *mut DomObject,
+    pub cached_obj_index: i64,
+    pub dict: Xmldictptr,
+    pub handler: *const PhpDomObjMapHandler,
+    pub release_local: bool,
+    pub release_ns: bool,
+    pub release_array: bool,
+}
+impl<Un: Copy, DomObject, PhpLibxmlCacheTag: Copy, Xmldictptr: Copy, PhpDomObjMapHandler> Copy for DomNnodemapObject<Un, DomObject, PhpLibxmlCacheTag, Xmldictptr, PhpDomObjMapHandler> {}
+impl<Un: Copy, DomObject, PhpLibxmlCacheTag: Copy, Xmldictptr: Copy, PhpDomObjMapHandler> Clone for DomNnodemapObject<Un, DomObject, PhpLibxmlCacheTag, Xmldictptr, PhpDomObjMapHandler> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// php_dom_obj_map_handler (shared layout, round 81).
+#[repr(C)]
+pub struct PhpDomObjMapHandler<Str, Zv, DomNnodemapObject, Xmlnodeptr, PhpDomObjMapCollectionIter> {
+    pub length: Option<unsafe extern "C" fn(*mut DomNnodemapObject) -> i64>,
+    pub get_item: Option<
+        unsafe extern "C" fn(*mut DomNnodemapObject, i64, *mut Zv) -> (),
+    >,
+    pub get_ns_named_item: Option<
+        unsafe extern "C" fn(
+            *mut DomNnodemapObject,
+            *const Str,
+            *const core::ffi::c_char,
+        ) -> Xmlnodeptr,
+    >,
+    pub has_ns_named_item: Option<
+        unsafe extern "C" fn(
+            *mut DomNnodemapObject,
+            *const Str,
+            *const core::ffi::c_char,
+        ) -> bool,
+    >,
+    pub collection_named_item_iter: Option<
+        unsafe extern "C" fn(
+            *mut DomNnodemapObject,
+            *mut PhpDomObjMapCollectionIter,
+        ) -> (),
+    >,
+    pub use_cache: bool,
+    pub nameless: bool,
+}
+impl<Str, Zv: Copy, DomNnodemapObject, Xmlnodeptr, PhpDomObjMapCollectionIter> Copy for PhpDomObjMapHandler<Str, Zv, DomNnodemapObject, Xmlnodeptr, PhpDomObjMapCollectionIter> {}
+impl<Str, Zv: Copy, DomNnodemapObject, Xmlnodeptr, PhpDomObjMapCollectionIter> Clone for PhpDomObjMapHandler<Str, Zv, DomNnodemapObject, Xmlnodeptr, PhpDomObjMapCollectionIter> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// php_dom_obj_map_collection_iter (shared layout, round 81).
+#[repr(C)]
+pub struct PhpDomObjMapCollectionIter<Xmlnodeptr> {
+    pub cur: i64,
+    pub next: i64,
+    pub candidate: Xmlnodeptr,
+    pub basep: Xmlnodeptr,
+}
+impl<Xmlnodeptr: Copy> Copy for PhpDomObjMapCollectionIter<Xmlnodeptr> {}
+impl<Xmlnodeptr: Copy> Clone for PhpDomObjMapCollectionIter<Xmlnodeptr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// php_dom_private_data (shared layout, round 81).
+#[repr(C)]
+pub struct PhpDomPrivateData<Hash, PhpLibxmlPrivateDataHeader, PhpDomLibxmlNsMapper> {
+    pub header: PhpLibxmlPrivateDataHeader,
+    pub ns_mapper: PhpDomLibxmlNsMapper,
+    pub template_fragments: *mut Hash,
+}
+impl<Hash: Copy, PhpLibxmlPrivateDataHeader: Copy, PhpDomLibxmlNsMapper: Copy> Copy for PhpDomPrivateData<Hash, PhpLibxmlPrivateDataHeader, PhpDomLibxmlNsMapper> {}
+impl<Hash: Copy, PhpLibxmlPrivateDataHeader: Copy, PhpDomLibxmlNsMapper: Copy> Clone for PhpDomPrivateData<Hash, PhpLibxmlPrivateDataHeader, PhpDomLibxmlNsMapper> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// xdebug_var_runtime_page (shared layout, round 81).
+#[repr(C)]
+pub struct XdebugVarRuntimePage {
+    pub page: core::ffi::c_int,
+    pub current_element_nr: core::ffi::c_int,
+    pub start_element_nr: core::ffi::c_int,
+    pub end_element_nr: core::ffi::c_int,
+}
+impl Copy for XdebugVarRuntimePage {}
+impl Clone for XdebugVarRuntimePage {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// xdebug_var_export_options (shared layout, round 81).
+#[repr(C)]
+pub struct XdebugVarExportOptions<XdebugVarRuntimePage> {
+    pub max_children: core::ffi::c_int,
+    pub max_data: core::ffi::c_int,
+    pub max_depth: core::ffi::c_int,
+    pub show_hidden: core::ffi::c_int,
+    pub extended_properties: core::ffi::c_int,
+    pub encode_as_extended_property: core::ffi::c_int,
+    pub show_location: core::ffi::c_int,
+    pub runtime: *mut XdebugVarRuntimePage,
+    pub no_decoration: core::ffi::c_int,
+}
+impl<XdebugVarRuntimePage> Copy for XdebugVarExportOptions<XdebugVarRuntimePage> {}
+impl<XdebugVarRuntimePage> Clone for XdebugVarExportOptions<XdebugVarRuntimePage> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _mbfl_language (shared layout, round 81).
+#[repr(C)]
+pub struct MbflLanguage<MbflNoLanguage, MbflNoEncoding> {
+    pub no_language: MbflNoLanguage,
+    pub name: *const core::ffi::c_char,
+    pub short_name: *const core::ffi::c_char,
+    pub aliases: *mut *const core::ffi::c_char,
+    pub mail_charset: MbflNoEncoding,
+    pub mail_header_encoding: MbflNoEncoding,
+    pub mail_body_encoding: MbflNoEncoding,
+}
+impl<MbflNoLanguage: Copy, MbflNoEncoding: Copy> Copy for MbflLanguage<MbflNoLanguage, MbflNoEncoding> {}
+impl<MbflNoLanguage: Copy, MbflNoEncoding: Copy> Clone for MbflLanguage<MbflNoLanguage, MbflNoEncoding> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

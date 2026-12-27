@@ -18,10 +18,7 @@ pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 pub struct _xmlXPathCompExpr {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct php_dom_ns_magic_token {
-    _private: [u8; 0],
-}
+pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
 extern "C" {
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -1133,20 +1130,8 @@ pub type _php_libxml_node_object = php_zend_layout::PhpLibxmlNodeObject<php_libx
 pub type php_libxml_node_object = _php_libxml_node_object;
 pub type _dom_object = php_zend_layout::DomObject<php_libxml_ref_obj, HashTable, zend_object>;
 pub type dom_object = _dom_object;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_dom_private_data {
-    pub header: php_libxml_private_data_header,
-    pub ns_mapper: php_dom_libxml_ns_mapper,
-    pub template_fragments: *mut HashTable,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_dom_libxml_ns_mapper {
-    pub html_ns: xmlNsPtr,
-    pub prefixless_xmlns_ns: xmlNsPtr,
-    pub uri_to_prefix_map: HashTable,
-}
+pub type php_dom_private_data = php_zend_layout::PhpDomPrivateData<HashTable, php_libxml_private_data_header, php_dom_libxml_ns_mapper>;
+pub type php_dom_libxml_ns_mapper = php_zend_layout::PhpDomLibxmlNsMapper<HashTable, xmlNsPtr>;
 pub type dom_exception_code = ::core::ffi::c_uint;
 pub const VALIDATION_ERR: dom_exception_code = 16;
 pub const INVALID_ACCESS_ERR: dom_exception_code = 15;
@@ -1165,21 +1150,7 @@ pub const HIERARCHY_REQUEST_ERR: dom_exception_code = 3;
 pub const DOMSTRING_SIZE_ERR: dom_exception_code = 2;
 pub const INDEX_SIZE_ERR: dom_exception_code = 1;
 pub const PHP_ERR: dom_exception_code = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct dom_nnodemap_object {
-    pub baseobj: *mut dom_object,
-    pub cached_length: zend_long,
-    pub c2rust_unnamed: C2RustUnnamed_15,
-    pub cache_tag: php_libxml_cache_tag,
-    pub cached_obj: *mut dom_object,
-    pub cached_obj_index: zend_long,
-    pub dict: xmlDictPtr,
-    pub handler: *const php_dom_obj_map_handler,
-    pub release_local: bool,
-    pub release_ns: bool,
-    pub release_array: bool,
-}
+pub type dom_nnodemap_object = php_zend_layout::DomNnodemapObject<C2RustUnnamed_15, dom_object, php_libxml_cache_tag, xmlDictPtr, php_dom_obj_map_handler>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct php_dom_obj_map_handler {
@@ -1210,14 +1181,7 @@ pub struct php_dom_obj_map_handler {
     pub use_cache: bool,
     pub nameless: bool,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_dom_obj_map_collection_iter {
-    pub cur: zend_long,
-    pub next: zend_long,
-    pub candidate: xmlNodePtr,
-    pub basep: xmlNodePtr,
-}
+pub type php_dom_obj_map_collection_iter = php_zend_layout::PhpDomObjMapCollectionIter<xmlNodePtr>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_15 {

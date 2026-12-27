@@ -720,20 +720,8 @@ pub type _php_libxml_ref_obj = php_xml_layout::PhpLibxmlRefObj<libxml_doc_props,
 pub type php_libxml_ref_obj = _php_libxml_ref_obj;
 pub type _dom_object = php_zend_layout::DomObject<php_libxml_ref_obj, HashTable, zend_object>;
 pub type dom_object = _dom_object;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_dom_private_data {
-    pub header: php_libxml_private_data_header,
-    pub ns_mapper: php_dom_libxml_ns_mapper,
-    pub template_fragments: *mut HashTable,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_dom_libxml_ns_mapper {
-    pub html_ns: xmlNsPtr,
-    pub prefixless_xmlns_ns: xmlNsPtr,
-    pub uri_to_prefix_map: HashTable,
-}
+pub type php_dom_private_data = php_zend_layout::PhpDomPrivateData<HashTable, php_libxml_private_data_header, php_dom_libxml_ns_mapper>;
+pub type php_dom_libxml_ns_mapper = php_zend_layout::PhpDomLibxmlNsMapper<HashTable, xmlNsPtr>;
 pub type dom_exception_code = ::core::ffi::c_uint;
 pub const VALIDATION_ERR: dom_exception_code = 16;
 pub const INVALID_ACCESS_ERR: dom_exception_code = 15;

@@ -496,32 +496,7 @@ pub const _ISdigit: C2RustUnnamed_15 = 2048;
 pub const _ISalpha: C2RustUnnamed_15 = 1024;
 pub const _ISlower: C2RustUnnamed_15 = 512;
 pub const _ISupper: C2RustUnnamed_15 = 256;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_uri_parser {
-    pub name: *const ::core::ffi::c_char,
-    pub parse: Option<
-        unsafe extern "C" fn(
-            *const ::core::ffi::c_char,
-            size_t,
-            *const ::core::ffi::c_void,
-            *mut zval,
-            bool,
-        ) -> *mut ::core::ffi::c_void,
-    >,
-    pub clone: Option<
-        unsafe extern "C" fn(*mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void,
-    >,
-    pub to_string: Option<
-        unsafe extern "C" fn(
-            *mut ::core::ffi::c_void,
-            php_uri_recomposition_mode,
-            bool,
-        ) -> *mut zend_string,
-    >,
-    pub destroy: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
-    pub property_handler: C2RustUnnamed_16,
-}
+pub type php_uri_parser = php_zend_layout::PhpUriParser<C2RustUnnamed_16, zend_string, zval, php_uri_recomposition_mode>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_16 {
@@ -534,12 +509,7 @@ pub struct C2RustUnnamed_16 {
     pub query: php_uri_property_handler,
     pub fragment: php_uri_property_handler,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_uri_property_handler {
-    pub read: php_uri_property_handler_read,
-    pub write: php_uri_property_handler_write,
-}
+pub type php_uri_property_handler = php_zend_layout::PhpUriPropertyHandler<php_uri_property_handler_read, php_uri_property_handler_write>;
 pub type php_uri_property_handler_write = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut zval, *mut zval) -> zend_result,
 >;

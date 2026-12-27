@@ -12,10 +12,7 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
-#[repr(C)]
-pub struct php_dom_ns_magic_token {
-    _private: [u8; 0],
-}
+pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
 extern "C" {
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
@@ -2215,29 +2212,8 @@ pub struct php_dom_obj_map_handler {
     pub use_cache: bool,
     pub nameless: bool,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_dom_obj_map_collection_iter {
-    pub cur: zend_long,
-    pub next: zend_long,
-    pub candidate: xmlNodePtr,
-    pub basep: xmlNodePtr,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct dom_nnodemap_object {
-    pub baseobj: *mut dom_object,
-    pub cached_length: zend_long,
-    pub c2rust_unnamed: C2RustUnnamed_15,
-    pub cache_tag: php_libxml_cache_tag,
-    pub cached_obj: *mut dom_object,
-    pub cached_obj_index: zend_long,
-    pub dict: xmlDictPtr,
-    pub handler: *const php_dom_obj_map_handler,
-    pub release_local: bool,
-    pub release_ns: bool,
-    pub release_array: bool,
-}
+pub type php_dom_obj_map_collection_iter = php_zend_layout::PhpDomObjMapCollectionIter<xmlNodePtr>;
+pub type dom_nnodemap_object = php_zend_layout::DomNnodemapObject<C2RustUnnamed_15, dom_object, php_libxml_cache_tag, xmlDictPtr, php_dom_obj_map_handler>;
 pub type xmlDictPtr = *mut xmlDict;
 pub type xmlDict = _xmlDict;
 #[derive(Copy, Clone)]
@@ -2263,20 +2239,8 @@ pub struct dom_object_namespace_node {
 }
 pub type xmlNsPtr = *mut xmlNs;
 pub type dom_doc_propsptr = *mut libxml_doc_props;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_dom_private_data {
-    pub header: php_libxml_private_data_header,
-    pub ns_mapper: php_dom_libxml_ns_mapper,
-    pub template_fragments: *mut HashTable,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_dom_libxml_ns_mapper {
-    pub html_ns: xmlNsPtr,
-    pub prefixless_xmlns_ns: xmlNsPtr,
-    pub uri_to_prefix_map: HashTable,
-}
+pub type php_dom_private_data = php_zend_layout::PhpDomPrivateData<HashTable, php_libxml_private_data_header, php_dom_libxml_ns_mapper>;
+pub type php_dom_libxml_ns_mapper = php_zend_layout::PhpDomLibxmlNsMapper<HashTable, xmlNsPtr>;
 pub type xmlAttrPtr = *mut xmlAttr;
 pub type xmlAttr = _xmlAttr;
 pub type xmlDtdPtr = *mut xmlDtd;

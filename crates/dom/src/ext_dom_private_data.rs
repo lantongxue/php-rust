@@ -447,20 +447,8 @@ pub type xmlDocPtr = *mut xmlDoc;
 pub type xmlDoc = _xmlDoc;
 pub type xmlNsPtr = *mut xmlNs;
 pub type php_libxml_private_data_header = php_xml_layout::PhpLibxmlPrivateDataHeader<xmlNodePtr>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_dom_private_data {
-    pub header: php_libxml_private_data_header,
-    pub ns_mapper: php_dom_libxml_ns_mapper,
-    pub template_fragments: *mut HashTable,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_dom_libxml_ns_mapper {
-    pub html_ns: xmlNsPtr,
-    pub prefixless_xmlns_ns: xmlNsPtr,
-    pub uri_to_prefix_map: HashTable,
-}
+pub type php_dom_private_data = php_zend_layout::PhpDomPrivateData<HashTable, php_libxml_private_data_header, php_dom_libxml_ns_mapper>;
+pub type php_dom_libxml_ns_mapper = php_zend_layout::PhpDomLibxmlNsMapper<HashTable, xmlNsPtr>;
 pub const SIZEOF_ZEND_LONG: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;

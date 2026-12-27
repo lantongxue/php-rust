@@ -1105,27 +1105,8 @@ pub struct xdebug_arg {
     pub c: ::core::ffi::c_int,
     pub args: *mut *mut ::core::ffi::c_char,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct xdebug_var_export_options {
-    pub max_children: ::core::ffi::c_int,
-    pub max_data: ::core::ffi::c_int,
-    pub max_depth: ::core::ffi::c_int,
-    pub show_hidden: ::core::ffi::c_int,
-    pub extended_properties: ::core::ffi::c_int,
-    pub encode_as_extended_property: ::core::ffi::c_int,
-    pub show_location: ::core::ffi::c_int,
-    pub runtime: *mut xdebug_var_runtime_page,
-    pub no_decoration: ::core::ffi::c_int,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct xdebug_var_runtime_page {
-    pub page: ::core::ffi::c_int,
-    pub current_element_nr: ::core::ffi::c_int,
-    pub start_element_nr: ::core::ffi::c_int,
-    pub end_element_nr: ::core::ffi::c_int,
-}
+pub type xdebug_var_export_options = php_zend_layout::XdebugVarExportOptions<xdebug_var_runtime_page>;
+pub type xdebug_var_runtime_page = php_zend_layout::XdebugVarRuntimePage;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct xdebug_breakpoint_entry {

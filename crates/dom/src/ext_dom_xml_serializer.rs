@@ -17,10 +17,7 @@ pub type _xmlDict = php_xml_layout::XmlDict;
 pub struct _xmlSaveCtxt {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct php_dom_ns_magic_token {
-    _private: [u8; 0],
-}
+pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
 extern "C" {
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
@@ -621,20 +618,8 @@ pub type xmlDoc = _xmlDoc;
 pub type xmlNsPtr = *mut xmlNs;
 pub type xmlSaveCtxt = _xmlSaveCtxt;
 pub type xmlSaveCtxtPtr = *mut xmlSaveCtxt;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_dom_private_data {
-    pub header: php_libxml_private_data_header,
-    pub ns_mapper: php_dom_libxml_ns_mapper,
-    pub template_fragments: *mut HashTable,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_dom_libxml_ns_mapper {
-    pub html_ns: xmlNsPtr,
-    pub prefixless_xmlns_ns: xmlNsPtr,
-    pub uri_to_prefix_map: HashTable,
-}
+pub type php_dom_private_data = php_zend_layout::PhpDomPrivateData<HashTable, php_libxml_private_data_header, php_dom_libxml_ns_mapper>;
+pub type php_dom_libxml_ns_mapper = php_zend_layout::PhpDomLibxmlNsMapper<HashTable, xmlNsPtr>;
 pub type php_libxml_private_data_header = php_xml_layout::PhpLibxmlPrivateDataHeader<xmlNodePtr>;
 #[derive(Copy, Clone)]
 #[repr(C)]

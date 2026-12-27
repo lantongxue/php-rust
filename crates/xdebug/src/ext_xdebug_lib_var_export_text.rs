@@ -418,27 +418,8 @@ pub type arg_separators = _arg_separators;
 pub type _arg_separators = php_zend_layout::ArgSeparators<zend_string>;
 pub type zend_bool = bool;
 pub type xdebug_str = php_zend_layout::XdebugStr;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct xdebug_var_runtime_page {
-    pub page: ::core::ffi::c_int,
-    pub current_element_nr: ::core::ffi::c_int,
-    pub start_element_nr: ::core::ffi::c_int,
-    pub end_element_nr: ::core::ffi::c_int,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct xdebug_var_export_options {
-    pub max_children: ::core::ffi::c_int,
-    pub max_data: ::core::ffi::c_int,
-    pub max_depth: ::core::ffi::c_int,
-    pub show_hidden: ::core::ffi::c_int,
-    pub extended_properties: ::core::ffi::c_int,
-    pub encode_as_extended_property: ::core::ffi::c_int,
-    pub show_location: ::core::ffi::c_int,
-    pub runtime: *mut xdebug_var_runtime_page,
-    pub no_decoration: ::core::ffi::c_int,
-}
+pub type xdebug_var_runtime_page = php_zend_layout::XdebugVarRuntimePage;
+pub type xdebug_var_export_options = php_zend_layout::XdebugVarExportOptions<xdebug_var_runtime_page>;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2;

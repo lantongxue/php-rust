@@ -23,10 +23,7 @@ pub struct _xsltCompMatch {
 pub struct _xsltSecurityPrefs {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct php_dom_ns_magic_token {
-    _private: [u8; 0],
-}
+pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
 extern "C" {
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(

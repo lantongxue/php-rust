@@ -13,10 +13,7 @@ pub struct _xmlAutomata {
 pub struct _xmlValidState {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct php_dom_ns_magic_token {
-    _private: [u8; 0],
-}
+pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
 #[repr(C)]
 pub struct lxb_dom_document_css {
     _private: [u8; 0],
@@ -596,20 +593,8 @@ pub type php_libxml_quirks_mode = ::core::ffi::c_uint;
 pub const PHP_LIBXML_LIMITED_QUIRKS: php_libxml_quirks_mode = 2;
 pub const PHP_LIBXML_QUIRKS: php_libxml_quirks_mode = 1;
 pub const PHP_LIBXML_NO_QUIRKS: php_libxml_quirks_mode = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_dom_private_data {
-    pub header: php_libxml_private_data_header,
-    pub ns_mapper: php_dom_libxml_ns_mapper,
-    pub template_fragments: *mut HashTable,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_dom_libxml_ns_mapper {
-    pub html_ns: xmlNsPtr,
-    pub prefixless_xmlns_ns: xmlNsPtr,
-    pub uri_to_prefix_map: HashTable,
-}
+pub type php_dom_private_data = php_zend_layout::PhpDomPrivateData<HashTable, php_libxml_private_data_header, php_dom_libxml_ns_mapper>;
+pub type php_dom_libxml_ns_mapper = php_zend_layout::PhpDomLibxmlNsMapper<HashTable, xmlNsPtr>;
 pub type lxb_char_t = ::core::ffi::c_uchar;
 pub type lxb_status_t = ::core::ffi::c_uint;
 pub type C2RustUnnamed_15 = ::core::ffi::c_uint;

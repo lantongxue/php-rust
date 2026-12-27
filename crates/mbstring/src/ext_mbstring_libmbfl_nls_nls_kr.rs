@@ -110,17 +110,7 @@ pub const mbfl_no_language_min: mbfl_no_language = 2;
 pub const mbfl_no_language_uni: mbfl_no_language = 1;
 pub const mbfl_no_language_neutral: mbfl_no_language = 0;
 pub const mbfl_no_language_invalid: mbfl_no_language = -1;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _mbfl_language {
-    pub no_language: mbfl_no_language,
-    pub name: *const ::core::ffi::c_char,
-    pub short_name: *const ::core::ffi::c_char,
-    pub aliases: *mut *const ::core::ffi::c_char,
-    pub mail_charset: mbfl_no_encoding,
-    pub mail_header_encoding: mbfl_no_encoding,
-    pub mail_body_encoding: mbfl_no_encoding,
-}
+pub type _mbfl_language = php_zend_layout::MbflLanguage<mbfl_no_language, mbfl_no_encoding>;
 pub type mbfl_language = _mbfl_language;
 #[no_mangle]
 pub static mut mbfl_language_korean: mbfl_language = _mbfl_language {

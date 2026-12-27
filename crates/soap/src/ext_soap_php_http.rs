@@ -773,32 +773,7 @@ pub const PSFS_FEED_ME: php_stream_filter_status_t = 1;
 pub const PSFS_ERR_FATAL: php_stream_filter_status_t = 0;
 pub type php_stream_ops = _php_stream_ops;
 pub type _php_stream_ops = php_zend_layout::PhpStreamOps<zval, zend_resource, zend_string, ssize_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_uri_parser {
-    pub name: *const ::core::ffi::c_char,
-    pub parse: Option<
-        unsafe extern "C" fn(
-            *const ::core::ffi::c_char,
-            size_t,
-            *const ::core::ffi::c_void,
-            *mut zval,
-            bool,
-        ) -> *mut ::core::ffi::c_void,
-    >,
-    pub clone: Option<
-        unsafe extern "C" fn(*mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void,
-    >,
-    pub to_string: Option<
-        unsafe extern "C" fn(
-            *mut ::core::ffi::c_void,
-            php_uri_recomposition_mode,
-            bool,
-        ) -> *mut zend_string,
-    >,
-    pub destroy: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
-    pub property_handler: C2RustUnnamed_15,
-}
+pub type php_uri_parser = php_zend_layout::PhpUriParser<C2RustUnnamed_15, zend_string, zval, php_uri_recomposition_mode>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_15 {
@@ -811,12 +786,7 @@ pub struct C2RustUnnamed_15 {
     pub query: php_uri_property_handler,
     pub fragment: php_uri_property_handler,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_uri_property_handler {
-    pub read: php_uri_property_handler_read,
-    pub write: php_uri_property_handler_write,
-}
+pub type php_uri_property_handler = php_zend_layout::PhpUriPropertyHandler<php_uri_property_handler_read, php_uri_property_handler_write>;
 pub type php_uri_property_handler_write = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut zval, *mut zval) -> zend_result,
 >;
