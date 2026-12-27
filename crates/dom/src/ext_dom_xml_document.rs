@@ -742,14 +742,7 @@ pub const PHP_LIBXML_NO_QUIRKS: php_libxml_quirks_mode = 0;
 pub type _php_libxml_ref_obj = php_xml_layout::PhpLibxmlRefObj<libxml_doc_props, php_libxml_private_data_header, php_libxml_document_handlers>;
 // Hand-written bitfield accessors (round 499): c2rust-bitfields derive dropped, layout mirrors C.
 pub type php_libxml_ref_obj = _php_libxml_ref_obj;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _dom_object {
-    pub ptr: *mut ::core::ffi::c_void,
-    pub document: *mut php_libxml_ref_obj,
-    pub prop_handler: *mut HashTable,
-    pub std: zend_object,
-}
+pub type _dom_object = php_zend_layout::DomObject<php_libxml_ref_obj, HashTable, zend_object>;
 pub type dom_object = _dom_object;
 #[derive(Copy, Clone)]
 #[repr(C)]

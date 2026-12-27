@@ -855,12 +855,7 @@ pub struct php_inc_updater_args {
     pub step: zend_long,
     pub rval: zend_long,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sapi_header_struct {
-    pub header: *mut ::core::ffi::c_char,
-    pub header_len: size_t,
-}
+pub type sapi_header_struct = php_zend_layout::SapiHeader;
 pub type sapi_headers_struct = php_zend_layout::SapiHeaders<zend_llist>;
 #[derive(Copy, Clone)]
 #[repr(C)]

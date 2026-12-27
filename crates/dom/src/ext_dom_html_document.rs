@@ -854,14 +854,7 @@ pub struct _php_libxml_node_ptr {
     pub _private: *mut ::core::ffi::c_void,
 }
 pub type php_libxml_node_ptr = _php_libxml_node_ptr;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _dom_object {
-    pub ptr: *mut ::core::ffi::c_void,
-    pub document: *mut php_libxml_ref_obj,
-    pub prop_handler: *mut HashTable,
-    pub std: zend_object,
-}
+pub type _dom_object = php_zend_layout::DomObject<php_libxml_ref_obj, HashTable, zend_object>;
 pub type dom_object = _dom_object;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1057,12 +1050,7 @@ pub type lxb_html_token_attr = php_lexbor_layout::LxbHtmlTokenAttr<lxb_dom_attr_
 pub type lxb_html_token_attr_type_t = ::core::ffi::c_int;
 pub type lxb_dom_attr_data_t = php_lexbor_layout::LxbDomAttrData<lexbor_hash_entry_t>;
 pub type lexbor_array_obj_t = php_lexbor_layout::LexborArrayObj;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_tree_pending_table_t {
-    pub text_list: *mut lexbor_array_obj_t,
-    pub have_non_ws: bool,
-}
+pub type lxb_html_tree_pending_table_t = php_lexbor_layout::LxbHtmlTreePendingTable;
 pub type lxb_html_form_element_t = lxb_html_form_element;
 pub type lxb_html_document_t = lxb_html_document;
 pub type lxb_html_document = php_lexbor_layout::LxbHtmlDocument<lxb_dom_document_t, lxb_html_head_element_t, lxb_html_body_element_t, lxb_html_document_parse_cb_t>;

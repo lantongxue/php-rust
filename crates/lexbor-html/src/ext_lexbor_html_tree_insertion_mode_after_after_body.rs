@@ -205,12 +205,7 @@ pub type lxb_html_token_attr = php_lexbor_layout::LxbHtmlTokenAttr<lxb_dom_attr_
 pub type lxb_html_token_attr_type_t = ::core::ffi::c_int;
 pub type lxb_dom_attr_data_t = php_lexbor_layout::LxbDomAttrData<lexbor_hash_entry_t>;
 pub type lexbor_array_obj_t = php_lexbor_layout::LexborArrayObj;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_tree_pending_table_t {
-    pub text_list: *mut lexbor_array_obj_t,
-    pub have_non_ws: bool,
-}
+pub type lxb_html_tree_pending_table_t = php_lexbor_layout::LxbHtmlTreePendingTable;
 pub type lxb_html_form_element_t = lxb_html_form_element;
 pub type lxb_html_document_t = lxb_html_document;
 pub type lxb_html_document = php_lexbor_layout::LxbHtmlDocument<lxb_dom_document_t, lxb_html_head_element_t, lxb_html_body_element_t, lxb_html_document_parse_cb_t>;

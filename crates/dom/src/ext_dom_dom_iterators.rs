@@ -497,14 +497,7 @@ pub struct _php_libxml_node_ptr {
     pub _private: *mut ::core::ffi::c_void,
 }
 pub type php_libxml_node_ptr = _php_libxml_node_ptr;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _dom_object {
-    pub ptr: *mut ::core::ffi::c_void,
-    pub document: *mut php_libxml_ref_obj,
-    pub prop_handler: *mut HashTable,
-    pub std: zend_object,
-}
+pub type _dom_object = php_zend_layout::DomObject<php_libxml_ref_obj, HashTable, zend_object>;
 pub type dom_object = _dom_object;
 #[derive(Copy, Clone)]
 #[repr(C)]
