@@ -12223,3 +12223,96 @@ impl Clone for C2rustunnamed17V8 {
         *self
     }
 }
+
+/// C2RustUnnamed_18 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed18V8<Zv, ZendObject> {
+    pub next_slot: core::ffi::c_int,
+    pub obj_ptr: [*mut ZendObject; 8],
+    pub stack_trace: [Zv; 8],
+}
+impl<Zv: Copy, ZendObject> Copy for C2rustunnamed18V8<Zv, ZendObject> {}
+impl<Zv: Copy, ZendObject> Clone for C2rustunnamed18V8<Zv, ZendObject> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_19 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed19V8<Timeval, Sockaddr, Socklen> {
+    pub name: *mut core::ffi::c_char,
+    pub namelen: usize,
+    pub timeout: *mut Timeval,
+    pub addr: *mut Sockaddr,
+    pub buf: *mut core::ffi::c_char,
+    pub buflen: usize,
+    pub addrlen: Socklen,
+    pub backlog: core::ffi::c_int,
+    pub flags: core::ffi::c_int,
+}
+impl<Timeval, Sockaddr, Socklen: Copy> Copy for C2rustunnamed19V8<Timeval, Sockaddr, Socklen> {}
+impl<Timeval, Sockaddr, Socklen: Copy> Clone for C2rustunnamed19V8<Timeval, Sockaddr, Socklen> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_0 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed0V8<Un1: Copy, Un2: Copy, Un3: Copy, Un4: Copy, Un5: Copy, Un6: Copy, Un7: Copy> {
+    pub _pad: [core::ffi::c_int; 28],
+    pub _kill: Un1,
+    pub _timer: Un2,
+    pub _rt: Un3,
+    pub _sigchld: Un4,
+    pub _sigfault: Un5,
+    pub _sigpoll: Un6,
+    pub _sigsys: Un7,
+}
+impl<Un1: Copy, Un2: Copy, Un3: Copy, Un4: Copy, Un5: Copy, Un6: Copy, Un7: Copy> Copy for C2rustunnamed0V8<Un1, Un2, Un3, Un4, Un5, Un6, Un7> {}
+impl<Un1: Copy, Un2: Copy, Un3: Copy, Un4: Copy, Un5: Copy, Un6: Copy, Un7: Copy> Clone for C2rustunnamed0V8<Un1, Un2, Un3, Un4, Un5, Un6, Un7> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_20 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed20V8<PhpSerializeData> {
+    pub data: *mut PhpSerializeData,
+    pub level: core::ffi::c_uint,
+}
+impl<PhpSerializeData> Copy for C2rustunnamed20V8<PhpSerializeData> {}
+impl<PhpSerializeData> Clone for C2rustunnamed20V8<PhpSerializeData> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_21 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed21V8<Zv, ZendObject> {
+    pub next_slot: core::ffi::c_int,
+    pub obj_ptr: [*mut ZendObject; 8],
+    pub stack_trace: [Zv; 8],
+}
+impl<Zv: Copy, ZendObject> Copy for C2rustunnamed21V8<Zv, ZendObject> {}
+impl<Zv: Copy, ZendObject> Clone for C2rustunnamed21V8<Zv, ZendObject> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_22 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed22V8<DbTxn> {
+    pub tqe_next: *mut DbTxn,
+    pub tqe_prev: *mut *mut DbTxn,
+}
+impl<DbTxn> Copy for C2rustunnamed22V8<DbTxn> {}
+impl<DbTxn> Clone for C2rustunnamed22V8<DbTxn> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

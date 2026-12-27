@@ -715,19 +715,7 @@ pub struct C2RustUnnamed_18 {
     pub returncode: ::core::ffi::c_int,
     pub error_code: ::core::ffi::c_int,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_19 {
-    pub name: *mut ::core::ffi::c_char,
-    pub namelen: size_t,
-    pub timeout: *mut timeval,
-    pub addr: *mut sockaddr,
-    pub buf: *mut ::core::ffi::c_char,
-    pub buflen: size_t,
-    pub addrlen: socklen_t,
-    pub backlog: ::core::ffi::c_int,
-    pub flags: ::core::ffi::c_int,
-}
+pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V8<timeval, sockaddr, socklen_t>;
 pub type C2RustUnnamed_20 = ::core::ffi::c_uint;
 pub const STREAM_XPORT_OP_SHUTDOWN: C2RustUnnamed_20 = 9;
 pub const STREAM_XPORT_OP_SEND: C2RustUnnamed_20 = 8;

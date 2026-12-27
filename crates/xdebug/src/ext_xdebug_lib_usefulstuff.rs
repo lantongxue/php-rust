@@ -529,13 +529,7 @@ pub type xdebug_debugger_globals_t = _xdebug_debugger_globals_t;
 pub type _xdebug_debugger_settings_t = php_zend_layout::XdebugDebuggerSettings;
 pub type xdebug_debugger_settings_t = _xdebug_debugger_settings_t;
 pub type _xdebug_develop_globals_t = php_zend_layout::XdebugDevelopGlobals<C2RustUnnamed_18, xdebug_hash, xdebug_llist>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_18 {
-    pub next_slot: ::core::ffi::c_int,
-    pub obj_ptr: [*mut zend_object; 8],
-    pub stack_trace: [zval; 8],
-}
+pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V8<zval, zend_object>;
 pub type xdebug_develop_globals_t = _xdebug_develop_globals_t;
 pub type _xdebug_develop_settings_t = php_zend_layout::XdebugDevelopSettings;
 pub type xdebug_develop_settings_t = _xdebug_develop_settings_t;

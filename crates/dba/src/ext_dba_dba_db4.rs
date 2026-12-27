@@ -3596,12 +3596,7 @@ pub struct C2RustUnnamed_21 {
     pub stqe_next: db_ssize_t,
     pub stqe_prev: db_ssize_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_22 {
-    pub tqe_next: *mut __db_txn,
-    pub tqe_prev: *mut *mut __db_txn,
-}
+pub type C2RustUnnamed_22 = php_zend_layout::C2rustunnamed22V8<__db_txn>;
 pub type DB_TXNMGR = __db_txnmgr;
 pub type DB_KEY_RANGE = __key_range;
 #[derive(Copy, Clone)]

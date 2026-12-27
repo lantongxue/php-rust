@@ -859,13 +859,7 @@ pub type xdebug_gc_stats_globals_t = _xdebug_gc_stats_globals_t;
 pub type _xdebug_gc_stats_globals_t = php_zend_layout::XdebugGcStatsGlobals<FILE>;
 pub type xdebug_develop_globals_t = _xdebug_develop_globals_t;
 pub type _xdebug_develop_globals_t = php_zend_layout::XdebugDevelopGlobals<C2RustUnnamed_21, xdebug_hash, xdebug_llist>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_21 {
-    pub next_slot: ::core::ffi::c_int,
-    pub obj_ptr: [*mut zend_object; 8],
-    pub stack_trace: [zval; 8],
-}
+pub type C2RustUnnamed_21 = php_zend_layout::C2rustunnamed21V8<zval, zend_object>;
 pub type zend_xdebug_globals = _zend_xdebug_globals;
 pub type _zend_xdebug_globals = php_zend_layout::ZendXdebugGlobals<C2RustUnnamed_17, C2RustUnnamed_22>;
 pub type C2RustUnnamed_22 = php_zend_layout::C2rustunnamed22V2<xdebug_base_settings_t, xdebug_coverage_settings_t, xdebug_debugger_settings_t, xdebug_develop_settings_t, xdebug_gc_stats_settings_t, xdebug_library_settings_t, xdebug_profiler_settings_t, xdebug_tracing_settings_t>;

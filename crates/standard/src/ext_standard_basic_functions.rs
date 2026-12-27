@@ -1952,12 +1952,7 @@ pub struct C2RustUnnamed_19 {
     pub data: *mut php_unserialize_data,
     pub level: ::core::ffi::c_uint,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_20 {
-    pub data: *mut php_serialize_data,
-    pub level: ::core::ffi::c_uint,
-}
+pub type C2RustUnnamed_20 = php_zend_layout::C2rustunnamed20V8<php_serialize_data>;
 pub type php_file_globals = php_zend_layout::PhpFileGlobals<HashTable, php_stream_context, hostent>;
 pub type hostent = php_zend_layout::Hostent;
 #[derive(Copy, Clone)]

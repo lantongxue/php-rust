@@ -1243,12 +1243,7 @@ pub struct C2RustUnnamed_19 {
     pub data: *mut php_unserialize_data,
     pub level: ::core::ffi::c_uint,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_20 {
-    pub data: *mut php_serialize_data,
-    pub level: ::core::ffi::c_uint,
-}
+pub type C2RustUnnamed_20 = php_zend_layout::C2rustunnamed20V8<php_serialize_data>;
 pub type sapi_header_line = php_zend_layout::SapiHeaderLine<C2RustUnnamed_21>;
 #[derive(Copy, Clone)]
 #[repr(C)]
