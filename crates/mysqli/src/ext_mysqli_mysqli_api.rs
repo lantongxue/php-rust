@@ -532,15 +532,7 @@ pub type zend_vm_stack = *mut _zend_vm_stack;
 pub type _zend_vm_stack = php_zend_layout::ZendVmStack<zval>;
 pub type zend_executor_globals = _zend_executor_globals;
 pub type zend_ptr_stack = _zend_ptr_stack;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ptr_stack {
-    pub top: ::core::ffi::c_int,
-    pub max: ::core::ffi::c_int,
-    pub elements: *mut *mut ::core::ffi::c_void,
-    pub top_element: *mut *mut ::core::ffi::c_void,
-    pub persistent: bool,
-}
+pub type _zend_ptr_stack = php_zend_layout::ZendPtrStack;
 pub type _php_stream = php_zend_layout::PhpStream<zval, zend_resource, zend_string, ssize_t>;
 pub type php_stream_wrapper = _php_stream_wrapper;
 pub type _php_stream_wrapper = php_zend_layout::PhpStreamWrapper<zval, zend_resource, zend_string, ssize_t>;

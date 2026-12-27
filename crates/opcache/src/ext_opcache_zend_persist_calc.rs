@@ -296,12 +296,7 @@ pub type _zend_ast = php_zend_layout::ZendAst;
 pub type zend_ast = _zend_ast;
 pub type zend_ast_attr = uint16_t;
 pub type zend_ast_kind = uint16_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_type_list {
-    pub num_types: uint32_t,
-    pub types: [zend_type; 1],
-}
+pub type zend_type_list = php_zend_layout::ZendTypeList<zend_type>;
 pub type _zend_ast_kind = ::core::ffi::c_uint;
 pub const ZEND_AST_PARAM: _zend_ast_kind = 1536;
 pub const ZEND_AST_PROP_ELEM: _zend_ast_kind = 1027;
@@ -436,13 +431,7 @@ pub struct _zend_ast_list {
     pub child: [*mut zend_ast; 1],
 }
 pub type zend_ast_list = _zend_ast_list;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ast_zval {
-    pub kind: zend_ast_kind,
-    pub attr: zend_ast_attr,
-    pub val: zval,
-}
+pub type _zend_ast_zval = php_zend_layout::ZendAstZval<zval, zend_ast_kind, zend_ast_attr>;
 pub type zend_ast_zval = _zend_ast_zval;
 #[derive(Copy, Clone)]
 #[repr(C)]

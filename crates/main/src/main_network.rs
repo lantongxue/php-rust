@@ -638,13 +638,7 @@ pub const SOCK_DGRAM: __socket_type = 2;
 pub const SOCK_STREAM: __socket_type = 1;
 pub type sa_family_t = ::core::ffi::c_ushort;
 pub type sockaddr = php_zend_layout::Sockaddr<sa_family_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sockaddr_storage {
-    pub ss_family: sa_family_t,
-    pub __ss_padding: [::core::ffi::c_char; 118],
-    pub __ss_align: ::core::ffi::c_ulong,
-}
+pub type sockaddr_storage = php_zend_layout::SockaddrStorage<sa_family_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union __SOCKADDR_ARG {
@@ -662,12 +656,7 @@ pub union __SOCKADDR_ARG {
     pub __sockaddr_un__: *mut sockaddr_un,
     pub __sockaddr_x25__: *mut sockaddr_x25,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sockaddr_un {
-    pub sun_family: sa_family_t,
-    pub sun_path: [::core::ffi::c_char; 108],
-}
+pub type sockaddr_un = php_zend_layout::SockaddrUn<sa_family_t>;
 pub type sockaddr_in6 = php_zend_layout::SockaddrIn6<sa_family_t, in_port_t, in6_addr>;
 pub type in6_addr = php_zend_layout::In6Addr<C2RustUnnamed_15>;
 #[derive(Copy, Clone)]

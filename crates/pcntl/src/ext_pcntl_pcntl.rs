@@ -4,10 +4,7 @@
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
-#[repr(C)]
-pub struct _zend_fiber_stack {
-    _private: [u8; 0],
-}
+pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 extern "C" {
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(

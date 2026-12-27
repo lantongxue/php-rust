@@ -56,16 +56,7 @@ pub type bc_num = *mut bc_struct;
 pub type __uint64_t = u64;
 pub type uint64_t = __uint64_t;
 pub type zend_ulong = uint64_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_bcmath_globals {
-    pub _zero_: bc_num,
-    pub _one_: bc_num,
-    pub _two_: bc_num,
-    pub bc_precision: ::core::ffi::c_int,
-    pub arena: *mut ::core::ffi::c_char,
-    pub arena_offset: size_t,
-}
+pub type _zend_bcmath_globals = php_zend_layout::ZendBcmathGlobals<bc_num>;
 pub type zend_bcmath_globals = _zend_bcmath_globals;
 #[inline(always)]
 unsafe extern "C" fn zend_safe_address(

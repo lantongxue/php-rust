@@ -45,46 +45,8 @@ pub struct buffer {
     pub ebuf: *mut ::core::ffi::c_void,
     pub elen: size_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union VALUETYPE {
-    pub b: uint8_t,
-    pub h: uint16_t,
-    pub l: uint32_t,
-    pub q: uint64_t,
-    pub hs: [uint8_t; 2],
-    pub hl: [uint8_t; 4],
-    pub hq: [uint8_t; 8],
-    pub s: [::core::ffi::c_char; 128],
-    pub us: [::core::ffi::c_uchar; 128],
-    pub guid: [uint64_t; 2],
-    pub f: ::core::ffi::c_float,
-    pub d: ::core::ffi::c_double,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct magic {
-    pub cont_level: uint16_t,
-    pub flag: uint8_t,
-    pub factor: uint8_t,
-    pub reln: uint8_t,
-    pub vallen: uint8_t,
-    pub type_0: uint8_t,
-    pub in_type: uint8_t,
-    pub in_op: uint8_t,
-    pub mask_op: uint8_t,
-    pub cond: uint8_t,
-    pub factor_op: uint8_t,
-    pub offset: int32_t,
-    pub in_offset: int32_t,
-    pub lineno: uint32_t,
-    pub _u: C2RustUnnamed,
-    pub value: VALUETYPE,
-    pub desc: [::core::ffi::c_char; 64],
-    pub mimetype: [::core::ffi::c_char; 80],
-    pub apple: [::core::ffi::c_char; 8],
-    pub ext: [::core::ffi::c_char; 120],
-}
+pub type VALUETYPE = php_zend_layout::Valuetype;
+pub type magic = php_zend_layout::Magic<C2RustUnnamed, VALUETYPE>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed {
@@ -97,15 +59,7 @@ pub struct C2RustUnnamed_0 {
     pub _count: uint32_t,
     pub _flags: uint32_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct mlist {
-    pub magic: *mut magic,
-    pub nmagic: size_t,
-    pub map: *mut ::core::ffi::c_void,
-    pub next: *mut mlist,
-    pub prev: *mut mlist,
-}
+pub type mlist = php_zend_layout::Mlist<magic>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct level_info {
@@ -120,34 +74,7 @@ pub struct cont {
     pub len: size_t,
     pub li: *mut level_info,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct magic_set {
-    pub mlist: [*mut mlist; 2],
-    pub c: cont,
-    pub o: out,
-    pub offset: uint32_t,
-    pub eoffset: uint32_t,
-    pub error: ::core::ffi::c_int,
-    pub flags: ::core::ffi::c_int,
-    pub event_flags: ::core::ffi::c_int,
-    pub file: *const ::core::ffi::c_char,
-    pub line: size_t,
-    pub mode: mode_t,
-    pub magwarn: uint16_t,
-    pub search: C2RustUnnamed_1,
-    pub ms_value: VALUETYPE,
-    pub indir_max: uint16_t,
-    pub name_max: uint16_t,
-    pub elf_shnum_max: uint16_t,
-    pub elf_phnum_max: uint16_t,
-    pub elf_notes_max: uint16_t,
-    pub regex_max: uint16_t,
-    pub magwarn_max: uint16_t,
-    pub bytes_max: size_t,
-    pub encoding_max: size_t,
-    pub elf_shsize_max: size_t,
-}
+pub type magic_set = php_zend_layout::MagicSet<C2RustUnnamed_1, cont, out, mode_t, VALUETYPE, mlist>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_1 {

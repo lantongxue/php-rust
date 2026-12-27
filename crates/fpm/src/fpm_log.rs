@@ -514,14 +514,7 @@ pub struct C2RustUnnamed_15 {
 }
 pub type _sapi_globals_struct = php_zend_layout::SapiGlobals<sapi_request_info, sapi_headers_struct, zend_stat_t, HashTable, zval, zend_fcall_info_cache, sapi_request_parse_body_context>;
 pub type sapi_globals_struct = _sapi_globals_struct;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct tms {
-    pub tms_utime: clock_t,
-    pub tms_stime: clock_t,
-    pub tms_cutime: clock_t,
-    pub tms_cstime: clock_t,
-}
+pub type tms = php_zend_layout::Tms<clock_t>;
 pub type key_value_s = php_zend_layout::KeyValueS;
 pub type fpm_worker_pool_config_s = php_zend_layout::FpmWorkerPoolConfigS<key_value_s>;
 #[derive(Copy, Clone)]
@@ -743,12 +736,7 @@ impl zlog_stream {
         self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger = bits.to_le_bytes();
     }
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zlog_stream_buffer {
-    pub data: *mut ::core::ffi::c_char,
-    pub size: size_t,
-}
+pub type zlog_stream_buffer = php_zend_layout::ZlogStreamBuffer;
 pub const ZLOG_ERROR: C2RustUnnamed_18 = 4;
 pub const ZLOG_NOTICE: C2RustUnnamed_18 = 2;
 pub const ZLOG_WARNING: C2RustUnnamed_18 = 3;

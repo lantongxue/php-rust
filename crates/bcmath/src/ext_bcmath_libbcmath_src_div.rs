@@ -38,16 +38,7 @@ pub type __uint32_t = u32;
 pub type __uint64_t = u64;
 pub type uint32_t = __uint32_t;
 pub type uint64_t = __uint64_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_bcmath_globals {
-    pub _zero_: bc_num,
-    pub _one_: bc_num,
-    pub _two_: bc_num,
-    pub bc_precision: ::core::ffi::c_int,
-    pub arena: *mut ::core::ffi::c_char,
-    pub arena_offset: size_t,
-}
+pub type _zend_bcmath_globals = php_zend_layout::ZendBcmathGlobals<bc_num>;
 pub type zend_bcmath_globals = _zend_bcmath_globals;
 pub type bcmath_compare_result = ::core::ffi::c_int;
 pub const BCMATH_RIGHT_GREATER: bcmath_compare_result = -1;

@@ -548,14 +548,7 @@ pub struct C2RustUnnamed_15 {
 }
 pub type _sapi_globals_struct = php_zend_layout::SapiGlobals<sapi_request_info, sapi_headers_struct, zend_stat_t, HashTable, zval, zend_fcall_info_cache, sapi_request_parse_body_context>;
 pub type sapi_globals_struct = _sapi_globals_struct;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct tms {
-    pub tms_utime: clock_t,
-    pub tms_stime: clock_t,
-    pub tms_cutime: clock_t,
-    pub tms_cstime: clock_t,
-}
+pub type tms = php_zend_layout::Tms<clock_t>;
 pub type fpm_request_stage_e = ::core::ffi::c_uint;
 pub const FPM_REQUEST_FINISHED: fpm_request_stage_e = 6;
 pub const FPM_REQUEST_END: fpm_request_stage_e = 5;

@@ -9,14 +9,8 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
-#[repr(C)]
-pub struct php_unserialize_data {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct php_serialize_data {
-    _private: [u8; 0],
-}
+pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
+pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 extern "C" {
     fn fclose(__stream: *mut FILE) -> ::core::ffi::c_int;
     fn fopen(
@@ -755,15 +749,7 @@ pub type _zend_vm_stack = php_zend_layout::ZendVmStack<zval>;
 pub type zend_executor_globals = _zend_executor_globals;
 pub type php_stream_statbuf = _php_stream_statbuf;
 pub type _php_stream_statbuf = php_zend_layout::PhpStreamStatbuf;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct dirent {
-    pub d_ino: __ino_t,
-    pub d_off: __off_t,
-    pub d_reclen: ::core::ffi::c_ushort,
-    pub d_type: ::core::ffi::c_uchar,
-    pub d_name: [::core::ffi::c_char; 256],
-}
+pub type dirent = php_zend_layout::Dirent<__ino_t, __off_t>;
 pub type zend_bool = bool;
 pub type apc_serialize_t = Option<
     unsafe extern "C" fn(

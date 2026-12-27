@@ -631,15 +631,7 @@ pub struct php_extension_lists {
     pub engine: zend_llist,
     pub functions: zend_llist,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct dirent {
-    pub d_ino: __ino_t,
-    pub d_off: __off_t,
-    pub d_reclen: ::core::ffi::c_ushort,
-    pub d_type: ::core::ffi::c_uchar,
-    pub d_name: [::core::ffi::c_char; 256],
-}
+pub type dirent = php_zend_layout::Dirent<__ino_t, __off_t>;
 pub const ZEND_PATHS_SEPARATOR: ::core::ffi::c_int = ':' as i32;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;

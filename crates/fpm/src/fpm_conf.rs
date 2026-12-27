@@ -628,15 +628,7 @@ pub const _ISdigit: C2RustUnnamed_15 = 2048;
 pub const _ISalpha: C2RustUnnamed_15 = 1024;
 pub const _ISlower: C2RustUnnamed_15 = 512;
 pub const _ISupper: C2RustUnnamed_15 = 256;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct dirent {
-    pub d_ino: __ino_t,
-    pub d_off: __off_t,
-    pub d_reclen: ::core::ffi::c_ushort,
-    pub d_type: ::core::ffi::c_uchar,
-    pub d_name: [::core::ffi::c_char; 256],
-}
+pub type dirent = php_zend_layout::Dirent<__ino_t, __off_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct php_glob_t {

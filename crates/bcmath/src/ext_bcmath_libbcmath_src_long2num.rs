@@ -20,16 +20,7 @@ pub type bc_num = *mut bc_struct;
 pub type __int64_t = i64;
 pub type int64_t = __int64_t;
 pub type zend_long = int64_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_bcmath_globals {
-    pub _zero_: bc_num,
-    pub _one_: bc_num,
-    pub _two_: bc_num,
-    pub bc_precision: ::core::ffi::c_int,
-    pub arena: *mut ::core::ffi::c_char,
-    pub arena_offset: size_t,
-}
+pub type _zend_bcmath_globals = php_zend_layout::ZendBcmathGlobals<bc_num>;
 pub type zend_bcmath_globals = _zend_bcmath_globals;
 pub const LONG_MIN_DIGITS: [::core::ffi::c_char; 20] = unsafe {
     ::core::mem::transmute::<

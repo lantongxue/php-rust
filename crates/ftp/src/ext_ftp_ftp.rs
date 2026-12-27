@@ -860,13 +860,7 @@ pub const SOCK_DGRAM: __socket_type = 2;
 pub const SOCK_STREAM: __socket_type = 1;
 pub type sa_family_t = ::core::ffi::c_ushort;
 pub type sockaddr = php_zend_layout::Sockaddr<sa_family_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sockaddr_storage {
-    pub ss_family: sa_family_t,
-    pub __ss_padding: [::core::ffi::c_char; 118],
-    pub __ss_align: ::core::ffi::c_ulong,
-}
+pub type sockaddr_storage = php_zend_layout::SockaddrStorage<sa_family_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union __SOCKADDR_ARG {

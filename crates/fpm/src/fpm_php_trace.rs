@@ -665,12 +665,7 @@ impl zlog_stream {
         self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger = bits.to_le_bytes();
     }
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zlog_stream_buffer {
-    pub data: *mut ::core::ffi::c_char,
-    pub size: size_t,
-}
+pub type zlog_stream_buffer = php_zend_layout::ZlogStreamBuffer;
 pub type fpm_event_s = php_zend_layout::FpmEventS<timeval>;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -724,14 +719,7 @@ pub struct fpm_scoreboard_proc_s {
     pub last_request_cpu_duration: timeval,
     pub memory: size_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct tms {
-    pub tms_utime: clock_t,
-    pub tms_stime: clock_t,
-    pub tms_cutime: clock_t,
-    pub tms_cstime: clock_t,
-}
+pub type tms = php_zend_layout::Tms<clock_t>;
 pub type fpm_request_stage_e = ::core::ffi::c_uint;
 pub const FPM_REQUEST_FINISHED: fpm_request_stage_e = 6;
 pub const FPM_REQUEST_END: fpm_request_stage_e = 5;

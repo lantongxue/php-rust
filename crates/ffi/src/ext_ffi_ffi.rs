@@ -5,10 +5,7 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
-#[repr(C)]
-pub struct _zend_fiber_stack {
-    _private: [u8; 0],
-}
+pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 // Round 535: c2rust emitted ::f128/::num_traits for C long
 // double; replaced by the local crate::f128 (x87 80-bit).
 extern "C" {
@@ -995,15 +992,7 @@ pub const Z_EXPECTED_BOOL: _zend_expected_type = 2;
 pub const Z_EXPECTED_LONG_OR_NULL: _zend_expected_type = 1;
 pub const Z_EXPECTED_LONG: _zend_expected_type = 0;
 pub type zend_expected_type = _zend_expected_type;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct dirent {
-    pub d_ino: __ino_t,
-    pub d_off: __off_t,
-    pub d_reclen: ::core::ffi::c_ushort,
-    pub d_type: ::core::ffi::c_uchar,
-    pub d_name: [::core::ffi::c_char; 256],
-}
+pub type dirent = php_zend_layout::Dirent<__ino_t, __off_t>;
 pub type zend_ffi_globals = _zend_ffi_globals;
 #[derive(Copy, Clone)]
 #[repr(C)]

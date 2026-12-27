@@ -16,16 +16,7 @@ pub const MINUS: sign = 1;
 pub const PLUS: sign = 0;
 pub type bc_struct = php_zend_layout::BcStruct<sign>;
 pub type bc_num = *mut bc_struct;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_bcmath_globals {
-    pub _zero_: bc_num,
-    pub _one_: bc_num,
-    pub _two_: bc_num,
-    pub bc_precision: ::core::ffi::c_int,
-    pub arena: *mut ::core::ffi::c_char,
-    pub arena_offset: size_t,
-}
+pub type _zend_bcmath_globals = php_zend_layout::ZendBcmathGlobals<bc_num>;
 pub type zend_bcmath_globals = _zend_bcmath_globals;
 #[no_mangle]
 pub unsafe extern "C" fn bc_floor_or_ceil(

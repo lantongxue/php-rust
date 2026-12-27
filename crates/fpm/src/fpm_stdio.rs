@@ -341,12 +341,7 @@ impl zlog_stream {
         self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger = bits.to_le_bytes();
     }
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zlog_stream_buffer {
-    pub data: *mut ::core::ffi::c_char,
-    pub size: size_t,
-}
+pub type zlog_stream_buffer = php_zend_layout::ZlogStreamBuffer;
 pub type fpm_address_domain = ::core::ffi::c_uint;
 pub const FPM_AF_INET: fpm_address_domain = 2;
 pub const FPM_AF_UNIX: fpm_address_domain = 1;

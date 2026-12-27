@@ -571,19 +571,8 @@ pub type _zend_fcall_info_cache = php_zend_layout::ZendFcallInfoCache<zend_funct
 pub type zend_fcall_info_cache = _zend_fcall_info_cache;
 pub type sa_family_t = ::core::ffi::c_ushort;
 pub type sockaddr = php_zend_layout::Sockaddr<sa_family_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sockaddr_storage {
-    pub ss_family: sa_family_t,
-    pub __ss_padding: [::core::ffi::c_char; 118],
-    pub __ss_align: ::core::ffi::c_ulong,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sockaddr_un {
-    pub sun_family: sa_family_t,
-    pub sun_path: [::core::ffi::c_char; 108],
-}
+pub type sockaddr_storage = php_zend_layout::SockaddrStorage<sa_family_t>;
+pub type sockaddr_un = php_zend_layout::SockaddrUn<sa_family_t>;
 pub type zend_bool = bool;
 pub type php_socket_t = ::core::ffi::c_int;
 pub type bufferevent_data_cb = Option<

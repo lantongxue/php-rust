@@ -746,16 +746,7 @@ pub const Z_EXPECTED_LONG_OR_NULL: _zend_expected_type = 1;
 pub const Z_EXPECTED_LONG: _zend_expected_type = 0;
 pub type zend_expected_type = _zend_expected_type;
 pub type zend_bcmath_globals = _zend_bcmath_globals;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_bcmath_globals {
-    pub _zero_: bc_num,
-    pub _one_: bc_num,
-    pub _two_: bc_num,
-    pub bc_precision: ::core::ffi::c_int,
-    pub arena: *mut ::core::ffi::c_char,
-    pub arena_offset: size_t,
-}
+pub type _zend_bcmath_globals = php_zend_layout::ZendBcmathGlobals<bc_num>;
 pub type bc_num = *mut bc_struct;
 pub type bc_struct = php_zend_layout::BcStruct<sign>;
 pub type sign = ::core::ffi::c_uint;

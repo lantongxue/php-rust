@@ -932,12 +932,7 @@ pub const PHP_URI_RECOMPOSITION_MODE_NORMALIZED_UNICODE: php_uri_recomposition_m
 pub const PHP_URI_RECOMPOSITION_MODE_NORMALIZED_ASCII: php_uri_recomposition_mode = 2;
 pub const PHP_URI_RECOMPOSITION_MODE_RAW_UNICODE: php_uri_recomposition_mode = 1;
 pub const PHP_URI_RECOMPOSITION_MODE_RAW_ASCII: php_uri_recomposition_mode = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_stream_dirent {
-    pub d_name: [::core::ffi::c_char; 4096],
-    pub d_type: ::core::ffi::c_uchar,
-}
+pub type _php_stream_dirent = php_zend_layout::PhpStreamDirent;
 pub type php_stream_dirent = _php_stream_dirent;
 pub type php_file_globals = php_zend_layout::PhpFileGlobals<HashTable, php_stream_context, hostent>;
 pub type hostent = php_zend_layout::Hostent;

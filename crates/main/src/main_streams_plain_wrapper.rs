@@ -689,12 +689,7 @@ pub const PSFS_FEED_ME: php_stream_filter_status_t = 1;
 pub const PSFS_ERR_FATAL: php_stream_filter_status_t = 0;
 pub type php_stream_ops = _php_stream_ops;
 pub type _php_stream_ops = php_zend_layout::PhpStreamOps<zval, zend_resource, zend_string, ssize_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_stream_dirent {
-    pub d_name: [::core::ffi::c_char; 4096],
-    pub d_type: ::core::ffi::c_uchar,
-}
+pub type _php_stream_dirent = php_zend_layout::PhpStreamDirent;
 pub type php_stream_dirent = _php_stream_dirent;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -733,15 +728,7 @@ pub struct utimbuf {
     pub modtime: __time_t,
 }
 pub type DIR = __dirstream;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct dirent {
-    pub d_ino: __ino_t,
-    pub d_off: __off_t,
-    pub d_reclen: ::core::ffi::c_ushort,
-    pub d_type: ::core::ffi::c_uchar,
-    pub d_name: [::core::ffi::c_char; 256],
-}
+pub type dirent = php_zend_layout::Dirent<__ino_t, __off_t>;
 pub type C2RustUnnamed_15 = ::core::ffi::c_uint;
 pub const PROT_READ: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const PROT_WRITE: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;

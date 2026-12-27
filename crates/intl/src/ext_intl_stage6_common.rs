@@ -51,10 +51,7 @@ pub struct UBreakIterator {
 pub struct UText {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct UConverter {
-    _private: [u8; 0],
-}
+pub type UConverter = php_zend_layout::Uconverter;
 
 macro_rules! icu {
     ($name:ident, $link:literal, ($($arg:ident : $ty:ty),*) -> $ret:ty) => {

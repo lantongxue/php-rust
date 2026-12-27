@@ -500,12 +500,7 @@ pub const DBA_CREAT: dba_mode_t = 4;
 pub const DBA_TRUNC: dba_mode_t = 3;
 pub const DBA_WRITER: dba_mode_t = 2;
 pub const DBA_READER: dba_mode_t = 1;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct dba_lock {
-    pub fp: *mut php_stream,
-    pub mode: ::core::ffi::c_int,
-}
+pub type dba_lock = php_zend_layout::DbaLock<php_stream>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct dba_info {
@@ -521,50 +516,7 @@ pub struct dba_info {
     pub hnd: *const dba_handler,
     pub lock: dba_lock,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct dba_handler {
-    pub name: *const ::core::ffi::c_char,
-    pub flags: ::core::ffi::c_int,
-    pub open: Option<
-        unsafe extern "C" fn(
-            *mut dba_info,
-            *mut *const ::core::ffi::c_char,
-        ) -> zend_result,
-    >,
-    pub close: Option<unsafe extern "C" fn(*mut dba_info) -> ()>,
-    pub fetch: Option<
-        unsafe extern "C" fn(
-            *mut dba_info,
-            *mut zend_string,
-            ::core::ffi::c_int,
-        ) -> *mut zend_string,
-    >,
-    pub update: Option<
-        unsafe extern "C" fn(
-            *mut dba_info,
-            *mut zend_string,
-            *mut zend_string,
-            ::core::ffi::c_int,
-        ) -> zend_result,
-    >,
-    pub exists: Option<
-        unsafe extern "C" fn(*mut dba_info, *mut zend_string) -> zend_result,
-    >,
-    pub delete: Option<
-        unsafe extern "C" fn(*mut dba_info, *mut zend_string) -> zend_result,
-    >,
-    pub firstkey: Option<unsafe extern "C" fn(*mut dba_info) -> *mut zend_string>,
-    pub nextkey: Option<unsafe extern "C" fn(*mut dba_info) -> *mut zend_string>,
-    pub optimize: Option<unsafe extern "C" fn(*mut dba_info) -> zend_result>,
-    pub sync: Option<unsafe extern "C" fn(*mut dba_info) -> zend_result>,
-    pub info: Option<
-        unsafe extern "C" fn(
-            *const dba_handler,
-            *mut dba_info,
-        ) -> *mut ::core::ffi::c_char,
-    >,
-}
+pub type dba_handler = php_zend_layout::DbaHandler<zend_string, dba_info, zend_result>;
 pub type DB = __db;
 #[derive(Copy, Clone)]
 #[repr(C)]

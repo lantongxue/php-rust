@@ -434,12 +434,7 @@ pub const PSFS_FEED_ME: php_stream_filter_status_t = 1;
 pub const PSFS_ERR_FATAL: php_stream_filter_status_t = 0;
 pub type php_stream_ops = _php_stream_ops;
 pub type _php_stream_ops = php_zend_layout::PhpStreamOps<zval, zend_resource, zend_string, ssize_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_stream_dirent {
-    pub d_name: [::core::ffi::c_char; 4096],
-    pub d_type: ::core::ffi::c_uchar,
-}
+pub type _php_stream_dirent = php_zend_layout::PhpStreamDirent;
 pub type php_stream_dirent = _php_stream_dirent;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -478,15 +473,7 @@ pub struct php_glob_t {
         unsafe extern "C" fn(*const ::core::ffi::c_char, *mut zend_stat_t) -> ::core::ffi::c_int,
     >,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct dirent {
-    pub d_ino: __ino_t,
-    pub d_off: __off_t,
-    pub d_reclen: ::core::ffi::c_ushort,
-    pub d_type: ::core::ffi::c_uchar,
-    pub d_name: [::core::ffi::c_char; 256],
-}
+pub type dirent = php_zend_layout::Dirent<__ino_t, __off_t>;
 pub const DT_UNKNOWN: C2RustUnnamed_15 = 0;
 pub type C2RustUnnamed_15 = ::core::ffi::c_uint;
 pub const DT_WHT: C2RustUnnamed_15 = 14;

@@ -923,13 +923,7 @@ pub const PSFS_ERR_FATAL: php_stream_filter_status_t = 0;
 pub type php_stream_ops = _php_stream_ops;
 pub type _php_stream_ops = php_zend_layout::PhpStreamOps<zval, zend_resource, zend_string, ssize_t>;
 pub type sa_family_t = ::core::ffi::c_ushort;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sockaddr_storage {
-    pub ss_family: sa_family_t,
-    pub __ss_padding: [::core::ffi::c_char; 118],
-    pub __ss_align: ::core::ffi::c_ulong,
-}
+pub type sockaddr_storage = php_zend_layout::SockaddrStorage<sa_family_t>;
 pub type SSL = ssl_st;
 pub type SSL_SESSION = ssl_session_st;
 pub type php_socket_t = ::core::ffi::c_int;

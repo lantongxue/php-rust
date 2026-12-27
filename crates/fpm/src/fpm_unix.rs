@@ -116,12 +116,7 @@ pub struct fd_set {
     pub fds_bits: [__fd_mask; 16],
 }
 pub type sa_family_t = ::core::ffi::c_ushort;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sockaddr_un {
-    pub sun_family: sa_family_t,
-    pub sun_path: [::core::ffi::c_char; 108],
-}
+pub type sockaddr_un = php_zend_layout::SockaddrUn<sa_family_t>;
 pub type uintmax_t = u64;
 pub type __rlimit_resource = ::core::ffi::c_uint;
 pub const __RLIM_NLIMITS: __rlimit_resource = 16;

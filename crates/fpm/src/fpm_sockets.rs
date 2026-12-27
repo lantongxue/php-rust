@@ -247,12 +247,7 @@ pub const SOCK_DGRAM: __socket_type = 2;
 pub const SOCK_STREAM: __socket_type = 1;
 pub type sa_family_t = ::core::ffi::c_ushort;
 pub type sockaddr = php_zend_layout::Sockaddr<sa_family_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sockaddr_un {
-    pub sun_family: sa_family_t,
-    pub sun_path: [::core::ffi::c_char; 108],
-}
+pub type sockaddr_un = php_zend_layout::SockaddrUn<sa_family_t>;
 pub type sockaddr_in6 = php_zend_layout::SockaddrIn6<sa_family_t, in_port_t, in6_addr>;
 pub type in6_addr = php_zend_layout::In6Addr<C2RustUnnamed>;
 #[derive(Copy, Clone)]
@@ -393,14 +388,7 @@ pub struct fpm_scoreboard_proc_s {
     pub last_request_cpu_duration: timeval,
     pub memory: size_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct tms {
-    pub tms_utime: clock_t,
-    pub tms_stime: clock_t,
-    pub tms_cutime: clock_t,
-    pub tms_cstime: clock_t,
-}
+pub type tms = php_zend_layout::Tms<clock_t>;
 pub type fpm_request_stage_e = ::core::ffi::c_uint;
 pub const FPM_REQUEST_FINISHED: fpm_request_stage_e = 6;
 pub const FPM_REQUEST_END: fpm_request_stage_e = 5;
