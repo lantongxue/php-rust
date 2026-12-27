@@ -1186,12 +1186,7 @@ pub struct C2RustUnnamed_18 {
 }
 pub type timelib_tzinfo = _timelib_tzinfo;
 pub type _timelib_rel_time = php_zend_layout::TimelibRelTime<C2RustUnnamed_19, timelib_sll>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_19 {
-    pub type_0: ::core::ffi::c_uint,
-    pub amount: timelib_sll,
-}
+pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V13<timelib_sll>;
 pub type timelib_rel_time = _timelib_rel_time;
 pub type _timelib_time_offset = php_zend_layout::TimelibTimeOffset<timelib_sll>;
 pub type timelib_time_offset = _timelib_time_offset;

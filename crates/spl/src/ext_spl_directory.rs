@@ -959,17 +959,7 @@ pub struct C2RustUnnamed_17 {
     pub escape: ::core::ffi::c_int,
     pub is_escape_default: bool,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_18 {
-    pub dirp: *mut php_stream,
-    pub sub_path: *mut zend_string,
-    pub index: ::core::ffi::c_int,
-    pub func_rewind: *mut zend_function,
-    pub func_next: *mut zend_function,
-    pub func_valid: *mut zend_function,
-    pub entry: php_stream_dirent,
-}
+pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V13<zend_string, php_stream, zend_function, php_stream_dirent>;
 pub type SPL_FS_OBJ_TYPE = ::core::ffi::c_uint;
 pub const SPL_FS_FILE: SPL_FS_OBJ_TYPE = 2;
 pub const SPL_FS_DIR: SPL_FS_OBJ_TYPE = 1;

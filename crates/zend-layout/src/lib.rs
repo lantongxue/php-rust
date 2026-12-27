@@ -13333,3 +13333,95 @@ impl<Str> Clone for C2rustunnamed17V13<Str> {
         *self
     }
 }
+
+/// C2RustUnnamed_18 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed18V13<Str, PhpStream, ZendFunction, PhpStreamDirent> {
+    pub dirp: *mut PhpStream,
+    pub sub_path: *mut Str,
+    pub index: core::ffi::c_int,
+    pub func_rewind: *mut ZendFunction,
+    pub func_next: *mut ZendFunction,
+    pub func_valid: *mut ZendFunction,
+    pub entry: PhpStreamDirent,
+}
+impl<Str, PhpStream, ZendFunction, PhpStreamDirent: Copy> Copy for C2rustunnamed18V13<Str, PhpStream, ZendFunction, PhpStreamDirent> {}
+impl<Str, PhpStream, ZendFunction, PhpStreamDirent: Copy> Clone for C2rustunnamed18V13<Str, PhpStream, ZendFunction, PhpStreamDirent> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_19 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed19V13<TimelibSll> {
+    pub type_0: core::ffi::c_uint,
+    pub amount: TimelibSll,
+}
+impl<TimelibSll: Copy> Copy for C2rustunnamed19V13<TimelibSll> {}
+impl<TimelibSll: Copy> Clone for C2rustunnamed19V13<TimelibSll> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamedV8<LxbCssSyntaxCbBase, LxbCssSyntaxCbListRules, LxbCssSyntaxCbAtRule, LxbCssSyntaxCbQualifiedRule, LxbCssSyntaxCbComponents, LxbCssSyntaxCbDeclarations, LxbCssSyntaxCbFunction, LxbCssSyntaxCbBlock, LxbCssSyntaxCbPipe> {
+    pub cb: *const LxbCssSyntaxCbBase,
+    pub list_rules: *const LxbCssSyntaxCbListRules,
+    pub at_rule: *const LxbCssSyntaxCbAtRule,
+    pub qualified_rule: *const LxbCssSyntaxCbQualifiedRule,
+    pub components: *const LxbCssSyntaxCbComponents,
+    pub declarations: *const LxbCssSyntaxCbDeclarations,
+    pub func: *const LxbCssSyntaxCbFunction,
+    pub block: *const LxbCssSyntaxCbBlock,
+    pub pipe: *const LxbCssSyntaxCbPipe,
+    pub user: *mut core::ffi::c_void,
+}
+impl<LxbCssSyntaxCbBase, LxbCssSyntaxCbListRules, LxbCssSyntaxCbAtRule, LxbCssSyntaxCbQualifiedRule, LxbCssSyntaxCbComponents, LxbCssSyntaxCbDeclarations, LxbCssSyntaxCbFunction, LxbCssSyntaxCbBlock, LxbCssSyntaxCbPipe> Copy for C2rustunnamedV8<LxbCssSyntaxCbBase, LxbCssSyntaxCbListRules, LxbCssSyntaxCbAtRule, LxbCssSyntaxCbQualifiedRule, LxbCssSyntaxCbComponents, LxbCssSyntaxCbDeclarations, LxbCssSyntaxCbFunction, LxbCssSyntaxCbBlock, LxbCssSyntaxCbPipe> {}
+impl<LxbCssSyntaxCbBase, LxbCssSyntaxCbListRules, LxbCssSyntaxCbAtRule, LxbCssSyntaxCbQualifiedRule, LxbCssSyntaxCbComponents, LxbCssSyntaxCbDeclarations, LxbCssSyntaxCbFunction, LxbCssSyntaxCbBlock, LxbCssSyntaxCbPipe> Clone for C2rustunnamedV8<LxbCssSyntaxCbBase, LxbCssSyntaxCbListRules, LxbCssSyntaxCbAtRule, LxbCssSyntaxCbQualifiedRule, LxbCssSyntaxCbComponents, LxbCssSyntaxCbDeclarations, LxbCssSyntaxCbFunction, LxbCssSyntaxCbBlock, LxbCssSyntaxCbPipe> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_20 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed20V13<Magic: Copy> {
+    pub m: Magic,
+    pub h: [u32; 4],
+}
+impl<Magic: Copy> Copy for C2rustunnamed20V13<Magic> {}
+impl<Magic: Copy> Clone for C2rustunnamed20V13<Magic> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_21 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed21V13<PhpStream, PhpStreamXportCryptMethod> {
+    pub session: *mut PhpStream,
+    pub activate: core::ffi::c_int,
+    pub method: PhpStreamXportCryptMethod,
+}
+impl<PhpStream, PhpStreamXportCryptMethod: Copy> Copy for C2rustunnamed21V13<PhpStream, PhpStreamXportCryptMethod> {}
+impl<PhpStream, PhpStreamXportCryptMethod: Copy> Clone for C2rustunnamed21V13<PhpStream, PhpStreamXportCryptMethod> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_22 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed22V13 {
+    pub lval: i64,
+    pub dval: core::ffi::c_double,
+}
+impl Copy for C2rustunnamed22V13 {}
+impl Clone for C2rustunnamed22V13 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

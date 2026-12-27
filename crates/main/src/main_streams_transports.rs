@@ -639,13 +639,7 @@ pub struct _php_stream_xport_crypto_param {
 pub type C2RustUnnamed_20 = ::core::ffi::c_uint;
 pub const STREAM_XPORT_CRYPTO_OP_ENABLE: C2RustUnnamed_20 = 1;
 pub const STREAM_XPORT_CRYPTO_OP_SETUP: C2RustUnnamed_20 = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_21 {
-    pub session: *mut php_stream,
-    pub activate: ::core::ffi::c_int,
-    pub method: php_stream_xport_crypt_method_t,
-}
+pub type C2RustUnnamed_21 = php_zend_layout::C2rustunnamed21V13<php_stream, php_stream_xport_crypt_method_t>;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
 #[inline(always)]
 unsafe extern "C" fn zval_get_type(mut pz: *const zval) -> uint8_t {

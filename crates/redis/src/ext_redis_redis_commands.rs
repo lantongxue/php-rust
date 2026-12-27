@@ -1159,12 +1159,7 @@ pub struct redisIncrExNumber {
     pub set: zend_bool,
     pub v: C2RustUnnamed_22,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_22 {
-    pub lval: zend_long,
-    pub dval: ::core::ffi::c_double,
-}
+pub type C2RustUnnamed_22 = php_zend_layout::C2rustunnamed22V13;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct redisHGetExOptions {

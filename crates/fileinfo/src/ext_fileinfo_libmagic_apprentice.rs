@@ -690,12 +690,7 @@ pub struct C2RustUnnamed_19 {
         ) -> ::core::ffi::c_int,
     >,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_20 {
-    pub m: magic,
-    pub h: [uint32_t; 4],
-}
+pub type C2RustUnnamed_20 = php_zend_layout::C2rustunnamed20V13<magic>;
 static mut apprentice_len: size_t = 0;
 static mut apprentice_nm: size_t = 0;
 static mut apprentice_m: size_t = 0;
