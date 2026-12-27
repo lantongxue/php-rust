@@ -249,35 +249,10 @@ pub union C2RustUnnamed_1 {
     pub euc_jp: lxb_encoding_ctx_euc_jp_t,
     pub iso_2022_jp: lxb_encoding_ctx_2022_jp_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_encoding_ctx_2022_jp_t {
-    pub lead: lxb_char_t,
-    pub prepand: lxb_char_t,
-    pub state: ::core::ffi::c_uint,
-    pub out_state: ::core::ffi::c_uint,
-    pub out_flag: bool,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_encoding_ctx_euc_jp_t {
-    pub lead: lxb_char_t,
-    pub is_jis0212: bool,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_encoding_ctx_gb18030_t {
-    pub first: lxb_char_t,
-    pub second: lxb_char_t,
-    pub third: lxb_char_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_encoding_ctx_utf_8_t {
-    pub need: ::core::ffi::c_uint,
-    pub lower: lxb_char_t,
-    pub upper: lxb_char_t,
-}
+pub type lxb_encoding_ctx_2022_jp_t = php_lexbor_layout::LxbEncodingCtx2022Jp<lxb_char_t>;
+pub type lxb_encoding_ctx_euc_jp_t = php_lexbor_layout::LxbEncodingCtxEucJp<lxb_char_t>;
+pub type lxb_encoding_ctx_gb18030_t = php_lexbor_layout::LxbEncodingCtxGb18030<lxb_char_t>;
+pub type lxb_encoding_ctx_utf_8_t = php_lexbor_layout::LxbEncodingCtxUtf8<lxb_char_t>;
 pub type lxb_encoding_encode_single_f = Option<
     unsafe extern "C" fn(
         *mut lxb_encoding_encode_t,

@@ -166,12 +166,7 @@ pub type lxb_html_body_element_t = lxb_html_body_element;
 pub type lxb_html_head_element_t = lxb_html_head_element;
 pub type lxb_html_element = php_lexbor_layout::LxbHtmlElement<lxb_dom_element_t>;
 pub type lxb_html_element_t = lxb_html_element;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_template_element {
-    pub element: lxb_html_element_t,
-    pub content: *mut lxb_dom_document_fragment_t,
-}
+pub type lxb_html_template_element = php_lexbor_layout::LxbHtmlTemplateElement<lxb_html_element_t, lxb_dom_document_fragment_t>;
 pub type lxb_html_template_element_t = lxb_html_template_element;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

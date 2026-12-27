@@ -98,14 +98,7 @@ pub const LXB_NS_MATH: C2RustUnnamed_0 = 3;
 pub const LXB_NS_HTML: C2RustUnnamed_0 = 2;
 pub const LXB_NS__ANY: C2RustUnnamed_0 = 1;
 pub const LXB_NS__UNDEF: C2RustUnnamed_0 = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_ns_data_t {
-    pub entry: lexbor_hash_entry_t,
-    pub ns_id: lxb_ns_id_t,
-    pub ref_count: size_t,
-    pub read_only: bool,
-}
+pub type lxb_ns_data_t = php_lexbor_layout::LxbNsData<lexbor_hash_entry_t, lxb_ns_id_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct lxb_ns_prefix_data_t {

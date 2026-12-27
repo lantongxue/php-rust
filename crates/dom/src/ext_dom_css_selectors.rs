@@ -837,12 +837,7 @@ pub type lxb_css_selectors_t = lxb_css_selectors;
 pub type lxb_css_selectors = php_lexbor_layout::LxbCssSelectors<lxb_css_selector_list_t, lxb_css_selector_t, lxb_css_selector_combinator_t, uintptr_t>;
 pub type lxb_css_syntax_tokenizer_t = lxb_css_syntax_tokenizer;
 pub type lxb_css_syntax_tokenizer = php_lexbor_layout::LxbCssSyntaxTokenizer<lexbor_dobject_t, lexbor_array_obj_t, lexbor_mraw_t, lxb_css_syntax_token_t, lxb_char_t, lxb_status_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_log_message_t {
-    pub text: lexbor_str_t,
-    pub type_0: lxb_css_log_type_t,
-}
+pub type lxb_css_log_message_t = php_lexbor_layout::LxbCssLogMessage<lexbor_str_t, lxb_css_log_type_t>;
 pub type lxb_css_log_type_t = ::core::ffi::c_uint;
 pub const LXB_CSS_LOG_SYNTAX_ERROR: lxb_css_log_type_t = 3;
 pub const LXB_CSS_LOG_ERROR: lxb_css_log_type_t = 2;

@@ -625,11 +625,7 @@ pub struct lxb_dom_character_data {
     pub data: lexbor_str_t,
 }
 pub type lxb_dom_character_data_t = lxb_dom_character_data;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_dom_text {
-    pub char_data: lxb_dom_character_data_t,
-}
+pub type lxb_dom_text = php_lexbor_layout::LxbDomText<lxb_dom_character_data_t>;
 pub type lxb_dom_text_t = lxb_dom_text;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -734,12 +730,7 @@ pub const LXB_HTML_TOKEN_TYPE_CLOSE: lxb_html_token_type = 1;
 pub const LXB_HTML_TOKEN_TYPE_OPEN: lxb_html_token_type = 0;
 pub type lxb_html_element = php_lexbor_layout::LxbHtmlElement<lxb_dom_element_t>;
 pub type lxb_html_element_t = lxb_html_element;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_template_element {
-    pub element: lxb_html_element_t,
-    pub content: *mut lxb_dom_document_fragment_t,
-}
+pub type lxb_html_template_element = php_lexbor_layout::LxbHtmlTemplateElement<lxb_html_element_t, lxb_dom_document_fragment_t>;
 pub type lxb_html_template_element_t = lxb_html_template_element;
 pub type lxb_html_tag_category_t = ::core::ffi::c_int;
 pub type lxb_html_tag_category = ::core::ffi::c_uint;

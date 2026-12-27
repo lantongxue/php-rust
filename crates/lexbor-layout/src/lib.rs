@@ -1215,3 +1215,388 @@ impl Clone for LexborShsEntry {
         *self
     }
 }
+
+/// lxb_encoding_ctx_2022_jp_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbEncodingCtx2022Jp<LxbChar> {
+    pub lead: LxbChar,
+    pub prepand: LxbChar,
+    pub state: core::ffi::c_uint,
+    pub out_state: core::ffi::c_uint,
+    pub out_flag: bool,
+}
+impl<LxbChar: Copy> Copy for LxbEncodingCtx2022Jp<LxbChar> {}
+impl<LxbChar: Copy> Clone for LxbEncodingCtx2022Jp<LxbChar> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_encoding_ctx_euc_jp_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbEncodingCtxEucJp<LxbChar> {
+    pub lead: LxbChar,
+    pub is_jis0212: bool,
+}
+impl<LxbChar: Copy> Copy for LxbEncodingCtxEucJp<LxbChar> {}
+impl<LxbChar: Copy> Clone for LxbEncodingCtxEucJp<LxbChar> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_encoding_ctx_gb18030_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbEncodingCtxGb18030<LxbChar> {
+    pub first: LxbChar,
+    pub second: LxbChar,
+    pub third: LxbChar,
+}
+impl<LxbChar: Copy> Copy for LxbEncodingCtxGb18030<LxbChar> {}
+impl<LxbChar: Copy> Clone for LxbEncodingCtxGb18030<LxbChar> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_encoding_ctx_utf_8_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbEncodingCtxUtf8<LxbChar> {
+    pub need: core::ffi::c_uint,
+    pub lower: LxbChar,
+    pub upper: LxbChar,
+}
+impl<LxbChar: Copy> Copy for LxbEncodingCtxUtf8<LxbChar> {}
+impl<LxbChar: Copy> Clone for LxbEncodingCtxUtf8<LxbChar> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_dom_text (shared layout, round 83).
+#[repr(C)]
+pub struct LxbDomText<LxbDomCharacterData> {
+    pub char_data: LxbDomCharacterData,
+}
+impl<LxbDomCharacterData: Copy> Copy for LxbDomText<LxbDomCharacterData> {}
+impl<LxbDomCharacterData: Copy> Clone for LxbDomText<LxbDomCharacterData> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_rule (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssRule<LxbCssRuleType, Next, LxbCssMemory> {
+    pub type_0: LxbCssRuleType,
+    pub next: *mut Next,
+    pub prev: *mut Next,
+    pub parent: *mut Next,
+    pub memory: *mut LxbCssMemory,
+    pub ref_count: usize,
+}
+impl<LxbCssRuleType: Copy, Next, LxbCssMemory> Copy for LxbCssRule<LxbCssRuleType, Next, LxbCssMemory> {}
+impl<LxbCssRuleType: Copy, Next, LxbCssMemory> Clone for LxbCssRule<LxbCssRuleType, Next, LxbCssMemory> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_log_message_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssLogMessage<LexborStr, LxbCssLogType> {
+    pub text: LexborStr,
+    pub type_0: LxbCssLogType,
+}
+impl<LexborStr: Copy, LxbCssLogType: Copy> Copy for LxbCssLogMessage<LexborStr, LxbCssLogType> {}
+impl<LexborStr: Copy, LxbCssLogType: Copy> Clone for LxbCssLogMessage<LexborStr, LxbCssLogType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_html_head_element (shared layout, round 83).
+#[repr(C)]
+pub struct LxbHtmlHeadElement {
+    _private: [u8; 0],
+}
+impl Copy for LxbHtmlHeadElement {}
+impl Clone for LxbHtmlHeadElement {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_html_form_element (shared layout, round 83).
+#[repr(C)]
+pub struct LxbHtmlFormElement {
+    _private: [u8; 0],
+}
+impl Copy for LxbHtmlFormElement {}
+impl Clone for LxbHtmlFormElement {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_rule_list (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssRuleList<LxbCssRule> {
+    pub rule: LxbCssRule,
+    pub first: *mut LxbCssRule,
+    pub last: *mut LxbCssRule,
+}
+impl<LxbCssRule: Copy> Copy for LxbCssRuleList<LxbCssRule> {}
+impl<LxbCssRule: Copy> Clone for LxbCssRuleList<LxbCssRule> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_value_color_lch_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssValueColorLch<LxbCssValueNumberPercentage, LxbCssValueHue> {
+    pub l: LxbCssValueNumberPercentage,
+    pub c: LxbCssValueNumberPercentage,
+    pub h: LxbCssValueHue,
+    pub a: LxbCssValueNumberPercentage,
+}
+impl<LxbCssValueNumberPercentage: Copy, LxbCssValueHue: Copy> Copy for LxbCssValueColorLch<LxbCssValueNumberPercentage, LxbCssValueHue> {}
+impl<LxbCssValueNumberPercentage: Copy, LxbCssValueHue: Copy> Clone for LxbCssValueColorLch<LxbCssValueNumberPercentage, LxbCssValueHue> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_value_number_percentage_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssValueNumberPercentage<Un, LxbCssValueType> {
+    pub type_0: LxbCssValueType,
+    pub u: Un,
+}
+impl<Un: Copy, LxbCssValueType: Copy> Copy for LxbCssValueNumberPercentage<Un, LxbCssValueType> {}
+impl<Un: Copy, LxbCssValueType: Copy> Clone for LxbCssValueNumberPercentage<Un, LxbCssValueType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_value_percentage_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssValuePercentage {
+    pub num: core::ffi::c_double,
+    pub is_float: bool,
+}
+impl Copy for LxbCssValuePercentage {}
+impl Clone for LxbCssValuePercentage {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_value_hue_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssValueHue<Un, LxbCssValueType> {
+    pub type_0: LxbCssValueType,
+    pub u: Un,
+}
+impl<Un: Copy, LxbCssValueType: Copy> Copy for LxbCssValueHue<Un, LxbCssValueType> {}
+impl<Un: Copy, LxbCssValueType: Copy> Clone for LxbCssValueHue<Un, LxbCssValueType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_value_angle_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssValueAngle<LxbCssUnitAngle> {
+    pub num: core::ffi::c_double,
+    pub is_float: bool,
+    pub unit: LxbCssUnitAngle,
+}
+impl<LxbCssUnitAngle: Copy> Copy for LxbCssValueAngle<LxbCssUnitAngle> {}
+impl<LxbCssUnitAngle: Copy> Clone for LxbCssValueAngle<LxbCssUnitAngle> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_value_color_lab_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssValueColorLab<LxbCssValueNumberPercentage> {
+    pub l: LxbCssValueNumberPercentage,
+    pub a: LxbCssValueNumberPercentage,
+    pub b: LxbCssValueNumberPercentage,
+    pub alpha: LxbCssValueNumberPercentage,
+}
+impl<LxbCssValueNumberPercentage: Copy> Copy for LxbCssValueColorLab<LxbCssValueNumberPercentage> {}
+impl<LxbCssValueNumberPercentage: Copy> Clone for LxbCssValueColorLab<LxbCssValueNumberPercentage> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_value_color_hsla_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssValueColorHsla<LxbCssValueHue, LxbCssValuePercentageType, LxbCssValueNumberPercentage> {
+    pub h: LxbCssValueHue,
+    pub s: LxbCssValuePercentageType,
+    pub l: LxbCssValuePercentageType,
+    pub a: LxbCssValueNumberPercentage,
+    pub old: bool,
+}
+impl<LxbCssValueHue: Copy, LxbCssValuePercentageType: Copy, LxbCssValueNumberPercentage: Copy> Copy for LxbCssValueColorHsla<LxbCssValueHue, LxbCssValuePercentageType, LxbCssValueNumberPercentage> {}
+impl<LxbCssValueHue: Copy, LxbCssValuePercentageType: Copy, LxbCssValueNumberPercentage: Copy> Clone for LxbCssValueColorHsla<LxbCssValueHue, LxbCssValuePercentageType, LxbCssValueNumberPercentage> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_value_percentage_type_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssValuePercentageType<LxbCssValueType, LxbCssValuePercentage> {
+    pub type_0: LxbCssValueType,
+    pub percentage: LxbCssValuePercentage,
+}
+impl<LxbCssValueType: Copy, LxbCssValuePercentage: Copy> Copy for LxbCssValuePercentageType<LxbCssValueType, LxbCssValuePercentage> {}
+impl<LxbCssValueType: Copy, LxbCssValuePercentage: Copy> Clone for LxbCssValuePercentageType<LxbCssValueType, LxbCssValuePercentage> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_value_color_rgba_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssValueColorRgba<LxbCssValueNumberPercentage> {
+    pub r: LxbCssValueNumberPercentage,
+    pub g: LxbCssValueNumberPercentage,
+    pub b: LxbCssValueNumberPercentage,
+    pub a: LxbCssValueNumberPercentage,
+    pub old: bool,
+}
+impl<LxbCssValueNumberPercentage: Copy> Copy for LxbCssValueColorRgba<LxbCssValueNumberPercentage> {}
+impl<LxbCssValueNumberPercentage: Copy> Clone for LxbCssValueColorRgba<LxbCssValueNumberPercentage> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_value_color_hex_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssValueColorHex<LxbCssValueColorHexRgba, LxbCssValueColorHexType> {
+    pub rgba: LxbCssValueColorHexRgba,
+    pub type_0: LxbCssValueColorHexType,
+}
+impl<LxbCssValueColorHexRgba: Copy, LxbCssValueColorHexType: Copy> Copy for LxbCssValueColorHex<LxbCssValueColorHexRgba, LxbCssValueColorHexType> {}
+impl<LxbCssValueColorHexRgba: Copy, LxbCssValueColorHexType: Copy> Clone for LxbCssValueColorHex<LxbCssValueColorHexRgba, LxbCssValueColorHexType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_value_color_hex_rgba_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssValueColorHexRgba {
+    pub r: u8,
+    pub g: u8,
+    pub b: u8,
+    pub a: u8,
+}
+impl Copy for LxbCssValueColorHexRgba {}
+impl Clone for LxbCssValueColorHexRgba {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_value_integer_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssValueInteger {
+    pub num: core::ffi::c_long,
+}
+impl Copy for LxbCssValueInteger {}
+impl Clone for LxbCssValueInteger {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_value_length_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssValueLength<LxbCssUnit> {
+    pub num: core::ffi::c_double,
+    pub is_float: bool,
+    pub unit: LxbCssUnit,
+}
+impl<LxbCssUnit: Copy> Copy for LxbCssValueLength<LxbCssUnit> {}
+impl<LxbCssUnit: Copy> Clone for LxbCssValueLength<LxbCssUnit> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_value_length_type_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssValueLengthType<LxbCssValueType, LxbCssValueLength> {
+    pub type_0: LxbCssValueType,
+    pub length: LxbCssValueLength,
+}
+impl<LxbCssValueType: Copy, LxbCssValueLength: Copy> Copy for LxbCssValueLengthType<LxbCssValueType, LxbCssValueLength> {}
+impl<LxbCssValueType: Copy, LxbCssValueLength: Copy> Clone for LxbCssValueLengthType<LxbCssValueType, LxbCssValueLength> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_ns_data_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbNsData<LexborHashEntry, LxbNsId> {
+    pub entry: LexborHashEntry,
+    pub ns_id: LxbNsId,
+    pub ref_count: usize,
+    pub read_only: bool,
+}
+impl<LexborHashEntry: Copy, LxbNsId: Copy> Copy for LxbNsData<LexborHashEntry, LxbNsId> {}
+impl<LexborHashEntry: Copy, LxbNsId: Copy> Clone for LxbNsData<LexborHashEntry, LxbNsId> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_dom_processing_instruction (shared layout, round 83).
+#[repr(C)]
+pub struct LxbDomProcessingInstruction<LxbDomCharacterData, LexborStr> {
+    pub char_data: LxbDomCharacterData,
+    pub target: LexborStr,
+}
+impl<LxbDomCharacterData: Copy, LexborStr: Copy> Copy for LxbDomProcessingInstruction<LxbDomCharacterData, LexborStr> {}
+impl<LxbDomCharacterData: Copy, LexborStr: Copy> Clone for LxbDomProcessingInstruction<LxbDomCharacterData, LexborStr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_html_body_element (shared layout, round 83).
+#[repr(C)]
+pub struct LxbHtmlBodyElement {
+    _private: [u8; 0],
+}
+impl Copy for LxbHtmlBodyElement {}
+impl Clone for LxbHtmlBodyElement {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_html_template_element (shared layout, round 83).
+#[repr(C)]
+pub struct LxbHtmlTemplateElement<LxbHtmlElement, LxbDomDocumentFragment> {
+    pub element: LxbHtmlElement,
+    pub content: *mut LxbDomDocumentFragment,
+}
+impl<LxbHtmlElement: Copy, LxbDomDocumentFragment> Copy for LxbHtmlTemplateElement<LxbHtmlElement, LxbDomDocumentFragment> {}
+impl<LxbHtmlElement: Copy, LxbDomDocumentFragment> Clone for LxbHtmlTemplateElement<LxbHtmlElement, LxbDomDocumentFragment> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

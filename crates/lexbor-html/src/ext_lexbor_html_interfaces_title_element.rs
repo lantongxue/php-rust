@@ -156,11 +156,7 @@ pub struct lxb_dom_character_data {
     pub data: lexbor_str_t,
 }
 pub type lxb_dom_character_data_t = lxb_dom_character_data;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_dom_text {
-    pub char_data: lxb_dom_character_data_t,
-}
+pub type lxb_dom_text = php_lexbor_layout::LxbDomText<lxb_dom_character_data_t>;
 pub type lxb_dom_text_t = lxb_dom_text;
 pub type lxb_html_document = php_lexbor_layout::LxbHtmlDocument<lxb_dom_document_t, lxb_html_head_element_t, lxb_html_body_element_t, lxb_html_document_parse_cb_t>;
 pub type lxb_html_document_opt_t = ::core::ffi::c_uint;

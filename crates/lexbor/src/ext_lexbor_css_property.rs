@@ -1037,20 +1037,8 @@ pub union C2RustUnnamed_1 {
     pub lab: lxb_css_value_color_lab_t,
     pub lch: lxb_css_value_color_lch_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_value_color_lch_t {
-    pub l: lxb_css_value_number_percentage_t,
-    pub c: lxb_css_value_number_percentage_t,
-    pub h: lxb_css_value_hue_t,
-    pub a: lxb_css_value_number_percentage_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_value_number_percentage_t {
-    pub type_0: lxb_css_value_type_t,
-    pub u: C2RustUnnamed_2,
-}
+pub type lxb_css_value_color_lch_t = php_lexbor_layout::LxbCssValueColorLch<lxb_css_value_number_percentage_t, lxb_css_value_hue_t>;
+pub type lxb_css_value_number_percentage_t = php_lexbor_layout::LxbCssValueNumberPercentage<C2RustUnnamed_2, lxb_css_value_type_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_2 {
@@ -1058,32 +1046,16 @@ pub union C2RustUnnamed_2 {
     pub percentage: lxb_css_value_percentage_t,
 }
 pub type lxb_css_value_number_t = lxb_css_value_percentage_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_value_percentage_t {
-    pub num: ::core::ffi::c_double,
-    pub is_float: bool,
-}
+pub type lxb_css_value_percentage_t = php_lexbor_layout::LxbCssValuePercentage;
 pub type lxb_css_value_type_t = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_value_hue_t {
-    pub type_0: lxb_css_value_type_t,
-    pub u: C2RustUnnamed_3,
-}
+pub type lxb_css_value_hue_t = php_lexbor_layout::LxbCssValueHue<C2RustUnnamed_3, lxb_css_value_type_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_3 {
     pub number: lxb_css_value_number_t,
     pub angle: lxb_css_value_angle_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_value_angle_t {
-    pub num: ::core::ffi::c_double,
-    pub is_float: bool,
-    pub unit: lxb_css_unit_angle_t,
-}
+pub type lxb_css_value_angle_t = php_lexbor_layout::LxbCssValueAngle<lxb_css_unit_angle_t>;
 pub type lxb_css_unit_angle_t = ::core::ffi::c_uint;
 pub const LXB_CSS_UNIT_ANGLE__LAST_ENTRY: lxb_css_unit_angle_t = 26;
 pub const LXB_CSS_UNIT_TURN: lxb_css_unit_angle_t = 25;
@@ -1091,57 +1063,17 @@ pub const LXB_CSS_UNIT_RAD: lxb_css_unit_angle_t = 24;
 pub const LXB_CSS_UNIT_GRAD: lxb_css_unit_angle_t = 23;
 pub const LXB_CSS_UNIT_DEG: lxb_css_unit_angle_t = 22;
 pub const LXB_CSS_UNIT_ANGLE__BEGIN: lxb_css_unit_angle_t = 22;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_value_color_lab_t {
-    pub l: lxb_css_value_number_percentage_t,
-    pub a: lxb_css_value_number_percentage_t,
-    pub b: lxb_css_value_number_percentage_t,
-    pub alpha: lxb_css_value_number_percentage_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_value_color_hsla_t {
-    pub h: lxb_css_value_hue_t,
-    pub s: lxb_css_value_percentage_type_t,
-    pub l: lxb_css_value_percentage_type_t,
-    pub a: lxb_css_value_number_percentage_t,
-    pub old: bool,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_value_percentage_type_t {
-    pub type_0: lxb_css_value_type_t,
-    pub percentage: lxb_css_value_percentage_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_value_color_rgba_t {
-    pub r: lxb_css_value_number_percentage_t,
-    pub g: lxb_css_value_number_percentage_t,
-    pub b: lxb_css_value_number_percentage_t,
-    pub a: lxb_css_value_number_percentage_t,
-    pub old: bool,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_value_color_hex_t {
-    pub rgba: lxb_css_value_color_hex_rgba_t,
-    pub type_0: lxb_css_value_color_hex_type_t,
-}
+pub type lxb_css_value_color_lab_t = php_lexbor_layout::LxbCssValueColorLab<lxb_css_value_number_percentage_t>;
+pub type lxb_css_value_color_hsla_t = php_lexbor_layout::LxbCssValueColorHsla<lxb_css_value_hue_t, lxb_css_value_percentage_type_t, lxb_css_value_number_percentage_t>;
+pub type lxb_css_value_percentage_type_t = php_lexbor_layout::LxbCssValuePercentageType<lxb_css_value_type_t, lxb_css_value_percentage_t>;
+pub type lxb_css_value_color_rgba_t = php_lexbor_layout::LxbCssValueColorRgba<lxb_css_value_number_percentage_t>;
+pub type lxb_css_value_color_hex_t = php_lexbor_layout::LxbCssValueColorHex<lxb_css_value_color_hex_rgba_t, lxb_css_value_color_hex_type_t>;
 pub type lxb_css_value_color_hex_type_t = ::core::ffi::c_uint;
 pub const LXB_CSS_PROPERTY_COLOR_HEX_TYPE_8: lxb_css_value_color_hex_type_t = 3;
 pub const LXB_CSS_PROPERTY_COLOR_HEX_TYPE_6: lxb_css_value_color_hex_type_t = 2;
 pub const LXB_CSS_PROPERTY_COLOR_HEX_TYPE_4: lxb_css_value_color_hex_type_t = 1;
 pub const LXB_CSS_PROPERTY_COLOR_HEX_TYPE_3: lxb_css_value_color_hex_type_t = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_value_color_hex_rgba_t {
-    pub r: uint8_t,
-    pub g: uint8_t,
-    pub b: uint8_t,
-    pub a: uint8_t,
-}
+pub type lxb_css_value_color_hex_rgba_t = php_lexbor_layout::LxbCssValueColorHexRgba;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct lxb_css_property_text_decoration_style_t {
@@ -1194,11 +1126,7 @@ pub struct lxb_css_property_text_combine_upright_t {
     pub type_0: lxb_css_text_combine_upright_type_t,
     pub digits: lxb_css_value_integer_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_value_integer_t {
-    pub num: ::core::ffi::c_long,
-}
+pub type lxb_css_value_integer_t = php_lexbor_layout::LxbCssValueInteger;
 pub type lxb_css_text_combine_upright_type_t = ::core::ffi::c_uint;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1245,13 +1173,7 @@ pub union C2RustUnnamed_4 {
     pub length: lxb_css_value_length_t,
     pub percentage: lxb_css_value_percentage_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_value_length_t {
-    pub num: ::core::ffi::c_double,
-    pub is_float: bool,
-    pub unit: lxb_css_unit_t,
-}
+pub type lxb_css_value_length_t = php_lexbor_layout::LxbCssValueLength<lxb_css_unit_t>;
 pub type lxb_css_unit_t = ::core::ffi::c_uint;
 pub const LXB_CSS_UNIT__LAST_ENTRY: lxb_css_unit_t = 34;
 pub const LXB_CSS_UNIT__UNDEF: lxb_css_unit_t = 0;
@@ -1383,12 +1305,7 @@ pub struct lxb_css_property_float_t {
     pub snap_type: lxb_css_float_type_t,
 }
 pub type lxb_css_float_type_t = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_value_length_type_t {
-    pub type_0: lxb_css_value_type_t,
-    pub length: lxb_css_value_length_t,
-}
+pub type lxb_css_value_length_type_t = php_lexbor_layout::LxbCssValueLengthType<lxb_css_value_type_t, lxb_css_value_length_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct lxb_css_property_float_reference_t {

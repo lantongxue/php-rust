@@ -875,11 +875,7 @@ pub struct lxb_dom_character_data {
     pub data: lexbor_str_t,
 }
 pub type lxb_dom_character_data_t = lxb_dom_character_data;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_dom_text {
-    pub char_data: lxb_dom_character_data_t,
-}
+pub type lxb_dom_text = php_lexbor_layout::LxbDomText<lxb_dom_character_data_t>;
 pub type lxb_dom_text_t = lxb_dom_text;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -887,12 +883,7 @@ pub struct lxb_dom_cdata_section {
     pub text: lxb_dom_text_t,
 }
 pub type lxb_dom_cdata_section_t = lxb_dom_cdata_section;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_dom_processing_instruction {
-    pub char_data: lxb_dom_character_data_t,
-    pub target: lexbor_str_t,
-}
+pub type lxb_dom_processing_instruction = php_lexbor_layout::LxbDomProcessingInstruction<lxb_dom_character_data_t, lexbor_str_t>;
 pub type lxb_dom_processing_instruction_t = lxb_dom_processing_instruction;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1308,12 +1299,7 @@ pub struct lxb_html_table_section_element {
     pub element: lxb_html_element_t,
 }
 pub type lxb_html_table_section_element_t = lxb_html_table_section_element;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_template_element {
-    pub element: lxb_html_element_t,
-    pub content: *mut lxb_dom_document_fragment_t,
-}
+pub type lxb_html_template_element = php_lexbor_layout::LxbHtmlTemplateElement<lxb_html_element_t, lxb_dom_document_fragment_t>;
 pub type lxb_html_template_element_t = lxb_html_template_element;
 #[derive(Copy, Clone)]
 #[repr(C)]

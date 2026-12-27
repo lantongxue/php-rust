@@ -9,18 +9,9 @@ pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
 pub struct lxb_dom_document_css {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct lxb_html_form_element {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct lxb_html_body_element {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct lxb_html_head_element {
-    _private: [u8; 0],
-}
+pub type lxb_html_form_element = php_lexbor_layout::LxbHtmlFormElement;
+pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElement;
+pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElement;
 extern "C" {
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
@@ -1001,11 +992,7 @@ pub struct lxb_dom_character_data {
     pub data: lexbor_str_t,
 }
 pub type lxb_dom_character_data_t = lxb_dom_character_data;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_dom_text {
-    pub char_data: lxb_dom_character_data_t,
-}
+pub type lxb_dom_text = php_lexbor_layout::LxbDomText<lxb_dom_character_data_t>;
 pub type lxb_dom_text_t = lxb_dom_text;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1106,12 +1093,7 @@ pub const LXB_HTML_TOKENIZER_ERROR_ABCLOFEMCO: lxb_html_tokenizer_error_id_t = 0
 pub type lxb_html_tokenizer_error_t = php_lexbor_layout::LxbHtmlTokenizerError<lxb_char_t, lxb_html_tokenizer_error_id_t>;
 pub type lxb_html_element = php_lexbor_layout::LxbHtmlElement<lxb_dom_element_t>;
 pub type lxb_html_element_t = lxb_html_element;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_template_element {
-    pub element: lxb_html_element_t,
-    pub content: *mut lxb_dom_document_fragment_t,
-}
+pub type lxb_html_template_element = php_lexbor_layout::LxbHtmlTemplateElement<lxb_html_element_t, lxb_dom_document_fragment_t>;
 pub type lxb_html_template_element_t = lxb_html_template_element;
 pub type lxb_html_tree_error_id_t = ::core::ffi::c_uint;
 pub const LXB_HTML_RULES_ERROR_LAST_ENTRY: lxb_html_tree_error_id_t = 42;

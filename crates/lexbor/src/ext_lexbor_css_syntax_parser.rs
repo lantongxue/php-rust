@@ -403,12 +403,7 @@ pub const LXB_CSS_LOG_SYNTAX_ERROR: lxb_css_log_type_t = 3;
 pub const LXB_CSS_LOG_ERROR: lxb_css_log_type_t = 2;
 pub const LXB_CSS_LOG_WARNING: lxb_css_log_type_t = 1;
 pub const LXB_CSS_LOG_INFO: lxb_css_log_type_t = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_log_message_t {
-    pub text: lexbor_str_t,
-    pub type_0: lxb_css_log_type_t,
-}
+pub type lxb_css_log_message_t = php_lexbor_layout::LxbCssLogMessage<lexbor_str_t, lxb_css_log_type_t>;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

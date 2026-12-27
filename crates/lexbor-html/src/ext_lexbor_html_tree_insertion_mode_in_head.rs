@@ -569,12 +569,7 @@ pub struct lxb_html_script_element {
     pub element: lxb_html_element_t,
 }
 pub type lxb_html_script_element_t = lxb_html_script_element;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_template_element {
-    pub element: lxb_html_element_t,
-    pub content: *mut lxb_dom_document_fragment_t,
-}
+pub type lxb_html_template_element = php_lexbor_layout::LxbHtmlTemplateElement<lxb_html_element_t, lxb_dom_document_fragment_t>;
 pub type lxb_html_template_element_t = lxb_html_template_element;
 pub type lxb_html_tree_error_id_t = ::core::ffi::c_uint;
 pub const LXB_HTML_RULES_ERROR_LAST_ENTRY: lxb_html_tree_error_id_t = 42;

@@ -418,13 +418,7 @@ pub const LXB_CSS_RULE_LIST: lxb_css_rule_type_t = 2;
 pub const LXB_CSS_RULE_STYLESHEET: lxb_css_rule_type_t = 1;
 pub const LXB_CSS_RULE_UNDEF: lxb_css_rule_type_t = 0;
 pub type lxb_css_stylesheet_t = lxb_css_stylesheet;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_rule_list {
-    pub rule: lxb_css_rule_t,
-    pub first: *mut lxb_css_rule_t,
-    pub last: *mut lxb_css_rule_t,
-}
+pub type lxb_css_rule_list = php_lexbor_layout::LxbCssRuleList<lxb_css_rule_t>;
 pub type lxb_css_rule_list_t = lxb_css_rule_list;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

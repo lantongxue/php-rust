@@ -530,14 +530,7 @@ pub struct lxb_dom_collection_t {
     pub array: lexbor_array_t,
     pub document: *mut lxb_dom_document_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_ns_data_t {
-    pub entry: lexbor_hash_entry_t,
-    pub ns_id: lxb_ns_id_t,
-    pub ref_count: size_t,
-    pub read_only: bool,
-}
+pub type lxb_ns_data_t = php_lexbor_layout::LxbNsData<lexbor_hash_entry_t, lxb_ns_id_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct lxb_ns_prefix_data_t {
