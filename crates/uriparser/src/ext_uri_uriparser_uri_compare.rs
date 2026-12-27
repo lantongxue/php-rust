@@ -12,97 +12,25 @@ extern "C" {
 pub type UriBool = ::core::ffi::c_int;
 pub type size_t = usize;
 pub type wchar_t = i32;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct UriIp4Struct {
-    pub data: [::core::ffi::c_uchar; 4],
-}
+pub type UriIp4Struct = php_zend_layout::Uriip4struct;
 pub type UriIp4 = UriIp4Struct;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct UriIp6Struct {
-    pub data: [::core::ffi::c_uchar; 16],
-}
+pub type UriIp6Struct = php_zend_layout::Uriip6struct;
 pub type UriIp6 = UriIp6Struct;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct UriTextRangeStructA {
-    pub first: *const ::core::ffi::c_char,
-    pub afterLast: *const ::core::ffi::c_char,
-}
+pub type UriTextRangeStructA = php_zend_layout::Uritextrangestructa;
 pub type UriTextRangeA = UriTextRangeStructA;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct UriPathSegmentStructA {
-    pub text: UriTextRangeA,
-    pub next: *mut UriPathSegmentStructA,
-    pub reserved: *mut ::core::ffi::c_void,
-}
+pub type UriPathSegmentStructA = php_zend_layout::Uripathsegmentstructa<UriTextRangeA>;
 pub type UriPathSegmentA = UriPathSegmentStructA;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct UriHostDataStructA {
-    pub ip4: *mut UriIp4,
-    pub ip6: *mut UriIp6,
-    pub ipFuture: UriTextRangeA,
-}
+pub type UriHostDataStructA = php_zend_layout::Urihostdatastructa<UriIp4, UriIp6, UriTextRangeA>;
 pub type UriHostDataA = UriHostDataStructA;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct UriUriStructA {
-    pub scheme: UriTextRangeA,
-    pub userInfo: UriTextRangeA,
-    pub hostText: UriTextRangeA,
-    pub hostData: UriHostDataA,
-    pub portText: UriTextRangeA,
-    pub pathHead: *mut UriPathSegmentA,
-    pub pathTail: *mut UriPathSegmentA,
-    pub query: UriTextRangeA,
-    pub fragment: UriTextRangeA,
-    pub absolutePath: UriBool,
-    pub owner: UriBool,
-    pub reserved: *mut ::core::ffi::c_void,
-}
+pub type UriUriStructA = php_zend_layout::Uriuristructa<UriTextRangeA, UriHostDataA, UriPathSegmentA, UriBool>;
 pub type UriUriA = UriUriStructA;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct UriTextRangeStructW {
-    pub first: *const wchar_t,
-    pub afterLast: *const wchar_t,
-}
+pub type UriTextRangeStructW = php_zend_layout::Uritextrangestructw<wchar_t>;
 pub type UriTextRangeW = UriTextRangeStructW;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct UriPathSegmentStructW {
-    pub text: UriTextRangeW,
-    pub next: *mut UriPathSegmentStructW,
-    pub reserved: *mut ::core::ffi::c_void,
-}
+pub type UriPathSegmentStructW = php_zend_layout::Uripathsegmentstructw<UriTextRangeW>;
 pub type UriPathSegmentW = UriPathSegmentStructW;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct UriHostDataStructW {
-    pub ip4: *mut UriIp4,
-    pub ip6: *mut UriIp6,
-    pub ipFuture: UriTextRangeW,
-}
+pub type UriHostDataStructW = php_zend_layout::Urihostdatastructw<UriIp4, UriIp6, UriTextRangeW>;
 pub type UriHostDataW = UriHostDataStructW;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct UriUriStructW {
-    pub scheme: UriTextRangeW,
-    pub userInfo: UriTextRangeW,
-    pub hostText: UriTextRangeW,
-    pub hostData: UriHostDataW,
-    pub portText: UriTextRangeW,
-    pub pathHead: *mut UriPathSegmentW,
-    pub pathTail: *mut UriPathSegmentW,
-    pub query: UriTextRangeW,
-    pub fragment: UriTextRangeW,
-    pub absolutePath: UriBool,
-    pub owner: UriBool,
-    pub reserved: *mut ::core::ffi::c_void,
-}
+pub type UriUriStructW = php_zend_layout::Uriuristructw<UriTextRangeW, UriHostDataW, UriPathSegmentW, UriBool>;
 pub type UriUriW = UriUriStructW;
 pub const URI_TRUE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const URI_FALSE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

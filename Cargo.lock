@@ -801,6 +801,7 @@ dependencies = [
 name = "php-c2rust-uriparser"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
