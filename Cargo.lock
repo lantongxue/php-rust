@@ -217,6 +217,7 @@ name = "php-c2rust-dom"
 version = "0.1.0"
 dependencies = [
  "php-lexbor-layout",
+ "php-xml-layout",
  "php-zend-layout",
  "php-zend-numeric-core",
  "php-zend-type-core",
@@ -476,6 +477,7 @@ dependencies = [
 name = "php-c2rust-libxml"
 version = "0.1.0"
 dependencies = [
+ "php-xml-layout",
  "php-zend-layout",
  "php-zend-type-core",
 ]
@@ -665,6 +667,7 @@ dependencies = [
 name = "php-c2rust-simplexml"
 version = "0.1.0"
 dependencies = [
+ "php-xml-layout",
  "php-zend-layout",
  "php-zend-type-core",
 ]
@@ -689,6 +692,7 @@ dependencies = [
 name = "php-c2rust-soap"
 version = "0.1.0"
 dependencies = [
+ "php-xml-layout",
  "php-zend-layout",
  "php-zend-numeric-core",
  "php-zend-type-core",
@@ -811,6 +815,7 @@ dependencies = [
 name = "php-c2rust-xml"
 version = "0.1.0"
 dependencies = [
+ "php-xml-layout",
  "php-zend-layout",
  "php-zend-type-core",
 ]
@@ -819,6 +824,7 @@ dependencies = [
 name = "php-c2rust-xmlreader"
 version = "0.1.0"
 dependencies = [
+ "php-xml-layout",
  "php-zend-layout",
  "php-zend-type-core",
 ]
@@ -827,6 +833,7 @@ dependencies = [
 name = "php-c2rust-xmlwriter"
 version = "0.1.0"
 dependencies = [
+ "php-xml-layout",
  "php-zend-layout",
  "php-zend-type-core",
 ]
@@ -835,6 +842,7 @@ dependencies = [
 name = "php-c2rust-xsl"
 version = "0.1.0"
 dependencies = [
+ "php-xml-layout",
  "php-zend-layout",
  "php-zend-type-core",
 ]
@@ -904,6 +912,10 @@ version = "0.1.0"
 
 [[package]]
 name = "php-uuencode"
+version = "0.1.0"
+
+[[package]]
+name = "php-xml-layout"
 version = "0.1.0"
 
 [[package]]

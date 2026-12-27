@@ -1,0 +1,12 @@
+[package]
+name = "php-xml-layout"
+version = "0.1.0"
+edition = "2021"
+description = "Shared repr(C) libxml layout types replacing per-TU copies (pure-Rust line round 79)"
+license = "PHP-3.01"
+
+[lib]
+name = "php_xml_layout"
+path = "src/lib.rs"
+
+[dependencies]

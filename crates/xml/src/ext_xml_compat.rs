@@ -6,10 +6,7 @@ pub struct _xmlBuf {
 pub struct UConverter {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct _xmlDict {
-    _private: [u8; 0],
-}
+pub type _xmlDict = php_xml_layout::XmlDict;
 #[repr(C)]
 pub struct _xmlHashTable {
     _private: [u8; 0],
@@ -252,44 +249,8 @@ pub const XML_INTERNAL_PARAMETER_ENTITY: xmlEntityType = 4;
 pub const XML_EXTERNAL_GENERAL_UNPARSED_ENTITY: xmlEntityType = 3;
 pub const XML_EXTERNAL_GENERAL_PARSED_ENTITY: xmlEntityType = 2;
 pub const XML_INTERNAL_GENERAL_ENTITY: xmlEntityType = 1;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlDoc {
-    pub _private: *mut ::core::ffi::c_void,
-    pub type_0: xmlElementType,
-    pub name: *mut ::core::ffi::c_char,
-    pub children: *mut _xmlNode,
-    pub last: *mut _xmlNode,
-    pub parent: *mut _xmlNode,
-    pub next: *mut _xmlNode,
-    pub prev: *mut _xmlNode,
-    pub doc: *mut _xmlDoc,
-    pub compression: ::core::ffi::c_int,
-    pub standalone: ::core::ffi::c_int,
-    pub intSubset: *mut _xmlDtd,
-    pub extSubset: *mut _xmlDtd,
-    pub oldNs: *mut _xmlNs,
-    pub version: *const xmlChar,
-    pub encoding: *const xmlChar,
-    pub ids: *mut ::core::ffi::c_void,
-    pub refs: *mut ::core::ffi::c_void,
-    pub URL: *const xmlChar,
-    pub charset: ::core::ffi::c_int,
-    pub dict: *mut _xmlDict,
-    pub psvi: *mut ::core::ffi::c_void,
-    pub parseFlags: ::core::ffi::c_int,
-    pub properties: ::core::ffi::c_int,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlNs {
-    pub next: *mut _xmlNs,
-    pub type_0: xmlNsType,
-    pub href: *const xmlChar,
-    pub prefix: *const xmlChar,
-    pub _private: *mut ::core::ffi::c_void,
-    pub context: *mut _xmlDoc,
-}
+pub type _xmlDoc = php_xml_layout::XmlDoc<_xmlDict>;
+pub type _xmlNs = php_xml_layout::XmlNs<_xmlDoc>;
 pub type xmlElementType = xmlNsType;
 pub type xmlNsType = ::core::ffi::c_uint;
 pub const XML_DOCB_DOCUMENT_NODE: xmlNsType = 21;
@@ -313,63 +274,10 @@ pub const XML_CDATA_SECTION_NODE: xmlNsType = 4;
 pub const XML_TEXT_NODE: xmlNsType = 3;
 pub const XML_ATTRIBUTE_NODE: xmlNsType = 2;
 pub const XML_ELEMENT_NODE: xmlNsType = 1;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlDtd {
-    pub _private: *mut ::core::ffi::c_void,
-    pub type_0: xmlElementType,
-    pub name: *const xmlChar,
-    pub children: *mut _xmlNode,
-    pub last: *mut _xmlNode,
-    pub parent: *mut _xmlDoc,
-    pub next: *mut _xmlNode,
-    pub prev: *mut _xmlNode,
-    pub doc: *mut _xmlDoc,
-    pub notations: *mut ::core::ffi::c_void,
-    pub elements: *mut ::core::ffi::c_void,
-    pub attributes: *mut ::core::ffi::c_void,
-    pub entities: *mut ::core::ffi::c_void,
-    pub ExternalID: *const xmlChar,
-    pub SystemID: *const xmlChar,
-    pub pentities: *mut ::core::ffi::c_void,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlNode {
-    pub _private: *mut ::core::ffi::c_void,
-    pub type_0: xmlElementType,
-    pub name: *const xmlChar,
-    pub children: *mut _xmlNode,
-    pub last: *mut _xmlNode,
-    pub parent: *mut _xmlNode,
-    pub next: *mut _xmlNode,
-    pub prev: *mut _xmlNode,
-    pub doc: *mut _xmlDoc,
-    pub ns: *mut xmlNs,
-    pub content: *mut xmlChar,
-    pub properties: *mut _xmlAttr,
-    pub nsDef: *mut xmlNs,
-    pub psvi: *mut ::core::ffi::c_void,
-    pub line: ::core::ffi::c_ushort,
-    pub extra: ::core::ffi::c_ushort,
-}
+pub type _xmlDtd = php_xml_layout::XmlDtd<_xmlNode, _xmlDoc>;
+pub type _xmlNode = php_xml_layout::XmlNode<_xmlDoc, _xmlAttr>;
 pub type xmlNs = _xmlNs;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlAttr {
-    pub _private: *mut ::core::ffi::c_void,
-    pub type_0: xmlElementType,
-    pub name: *const xmlChar,
-    pub children: *mut _xmlNode,
-    pub last: *mut _xmlNode,
-    pub parent: *mut _xmlNode,
-    pub next: *mut _xmlAttr,
-    pub prev: *mut _xmlAttr,
-    pub doc: *mut _xmlDoc,
-    pub ns: *mut xmlNs,
-    pub atype: xmlAttributeType,
-    pub psvi: *mut ::core::ffi::c_void,
-}
+pub type _xmlAttr = php_xml_layout::XmlAttr<_xmlDoc>;
 pub type xmlAttributeType = ::core::ffi::c_uint;
 pub const XML_ATTRIBUTE_NOTATION: xmlAttributeType = 10;
 pub const XML_ATTRIBUTE_ENUMERATION: xmlAttributeType = 9;

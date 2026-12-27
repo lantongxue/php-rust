@@ -1,9 +1,6 @@
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-#[repr(C)]
-pub struct _xmlDict {
-    _private: [u8; 0],
-}
+pub type _xmlDict = php_xml_layout::XmlDict;
 extern "C" {
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
@@ -563,44 +560,8 @@ pub const Z_EXPECTED_LONG_OR_NULL: _zend_expected_type = 1;
 pub const Z_EXPECTED_LONG: _zend_expected_type = 0;
 pub type zend_expected_type = _zend_expected_type;
 pub type xmlChar = ::core::ffi::c_uchar;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlDoc {
-    pub _private: *mut ::core::ffi::c_void,
-    pub type_0: xmlElementType,
-    pub name: *mut ::core::ffi::c_char,
-    pub children: *mut _xmlNode,
-    pub last: *mut _xmlNode,
-    pub parent: *mut _xmlNode,
-    pub next: *mut _xmlNode,
-    pub prev: *mut _xmlNode,
-    pub doc: *mut _xmlDoc,
-    pub compression: ::core::ffi::c_int,
-    pub standalone: ::core::ffi::c_int,
-    pub intSubset: *mut _xmlDtd,
-    pub extSubset: *mut _xmlDtd,
-    pub oldNs: *mut _xmlNs,
-    pub version: *const xmlChar,
-    pub encoding: *const xmlChar,
-    pub ids: *mut ::core::ffi::c_void,
-    pub refs: *mut ::core::ffi::c_void,
-    pub URL: *const xmlChar,
-    pub charset: ::core::ffi::c_int,
-    pub dict: *mut _xmlDict,
-    pub psvi: *mut ::core::ffi::c_void,
-    pub parseFlags: ::core::ffi::c_int,
-    pub properties: ::core::ffi::c_int,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlNs {
-    pub next: *mut _xmlNs,
-    pub type_0: xmlNsType,
-    pub href: *const xmlChar,
-    pub prefix: *const xmlChar,
-    pub _private: *mut ::core::ffi::c_void,
-    pub context: *mut _xmlDoc,
-}
+pub type _xmlDoc = php_xml_layout::XmlDoc<_xmlDict>;
+pub type _xmlNs = php_xml_layout::XmlNs<_xmlDoc>;
 pub type xmlElementType = xmlNsType;
 pub type xmlNsType = ::core::ffi::c_uint;
 pub const XML_DOCB_DOCUMENT_NODE: xmlNsType = 21;
@@ -624,63 +585,10 @@ pub const XML_CDATA_SECTION_NODE: xmlNsType = 4;
 pub const XML_TEXT_NODE: xmlNsType = 3;
 pub const XML_ATTRIBUTE_NODE: xmlNsType = 2;
 pub const XML_ELEMENT_NODE: xmlNsType = 1;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlDtd {
-    pub _private: *mut ::core::ffi::c_void,
-    pub type_0: xmlElementType,
-    pub name: *const xmlChar,
-    pub children: *mut _xmlNode,
-    pub last: *mut _xmlNode,
-    pub parent: *mut _xmlDoc,
-    pub next: *mut _xmlNode,
-    pub prev: *mut _xmlNode,
-    pub doc: *mut _xmlDoc,
-    pub notations: *mut ::core::ffi::c_void,
-    pub elements: *mut ::core::ffi::c_void,
-    pub attributes: *mut ::core::ffi::c_void,
-    pub entities: *mut ::core::ffi::c_void,
-    pub ExternalID: *const xmlChar,
-    pub SystemID: *const xmlChar,
-    pub pentities: *mut ::core::ffi::c_void,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlNode {
-    pub _private: *mut ::core::ffi::c_void,
-    pub type_0: xmlElementType,
-    pub name: *const xmlChar,
-    pub children: *mut _xmlNode,
-    pub last: *mut _xmlNode,
-    pub parent: *mut _xmlNode,
-    pub next: *mut _xmlNode,
-    pub prev: *mut _xmlNode,
-    pub doc: *mut _xmlDoc,
-    pub ns: *mut xmlNs,
-    pub content: *mut xmlChar,
-    pub properties: *mut _xmlAttr,
-    pub nsDef: *mut xmlNs,
-    pub psvi: *mut ::core::ffi::c_void,
-    pub line: ::core::ffi::c_ushort,
-    pub extra: ::core::ffi::c_ushort,
-}
+pub type _xmlDtd = php_xml_layout::XmlDtd<_xmlNode, _xmlDoc>;
+pub type _xmlNode = php_xml_layout::XmlNode<_xmlDoc, _xmlAttr>;
 pub type xmlNs = _xmlNs;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlAttr {
-    pub _private: *mut ::core::ffi::c_void,
-    pub type_0: xmlElementType,
-    pub name: *const xmlChar,
-    pub children: *mut _xmlNode,
-    pub last: *mut _xmlNode,
-    pub parent: *mut _xmlNode,
-    pub next: *mut _xmlAttr,
-    pub prev: *mut _xmlAttr,
-    pub doc: *mut _xmlDoc,
-    pub ns: *mut xmlNs,
-    pub atype: xmlAttributeType,
-    pub psvi: *mut ::core::ffi::c_void,
-}
+pub type _xmlAttr = php_xml_layout::XmlAttr<_xmlDoc>;
 pub type xmlAttributeType = ::core::ffi::c_uint;
 pub const XML_ATTRIBUTE_NOTATION: xmlAttributeType = 10;
 pub const XML_ATTRIBUTE_ENUMERATION: xmlAttributeType = 9;
@@ -700,68 +608,11 @@ pub type xmlDocPtr = *mut xmlDoc;
 pub type xmlDoc = _xmlDoc;
 pub type xmlNsPtr = *mut xmlNs;
 pub type xmlFreeFunc = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _libxml_doc_props {
-    pub classmap: *mut HashTable,
-    pub formatoutput: bool,
-    pub validateonparse: bool,
-    pub resolveexternals: bool,
-    pub preservewhitespace: bool,
-    pub substituteentities: bool,
-    pub stricterror: bool,
-    pub recover: bool,
-}
+pub type _libxml_doc_props = php_xml_layout::LibxmlDocProps<HashTable>;
 pub type libxml_doc_props = _libxml_doc_props;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_libxml_cache_tag {
-    pub modification_nr: size_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_libxml_private_data_header {
-    pub dtor: Option<unsafe extern "C" fn(*mut php_libxml_private_data_header) -> ()>,
-    pub ns_hook: Option<
-        unsafe extern "C" fn(*mut php_libxml_private_data_header, xmlNodePtr) -> (),
-    >,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_libxml_document_handlers {
-    pub dump_node_to_str: Option<
-        unsafe extern "C" fn(
-            xmlDocPtr,
-            xmlNodePtr,
-            bool,
-            *const ::core::ffi::c_char,
-        ) -> *mut zend_string,
-    >,
-    pub dump_doc_to_str: Option<
-        unsafe extern "C" fn(
-            xmlDocPtr,
-            ::core::ffi::c_int,
-            *const ::core::ffi::c_char,
-        ) -> *mut zend_string,
-    >,
-    pub dump_node_to_file: Option<
-        unsafe extern "C" fn(
-            *const ::core::ffi::c_char,
-            xmlDocPtr,
-            xmlNodePtr,
-            bool,
-            *const ::core::ffi::c_char,
-        ) -> zend_long,
-    >,
-    pub dump_doc_to_file: Option<
-        unsafe extern "C" fn(
-            *const ::core::ffi::c_char,
-            xmlDocPtr,
-            bool,
-            *const ::core::ffi::c_char,
-        ) -> zend_long,
-    >,
-}
+pub type php_libxml_cache_tag = php_xml_layout::PhpLibxmlCacheTag;
+pub type php_libxml_private_data_header = php_xml_layout::PhpLibxmlPrivateDataHeader<xmlNodePtr>;
+pub type php_libxml_document_handlers = php_xml_layout::PhpLibxmlDocumentHandlers<xmlDocPtr, xmlNodePtr, zend_string>;
 pub type _php_libxml_class_type = ::core::ffi::c_uint;
 pub const PHP_LIBXML_CLASS_MODERN: _php_libxml_class_type = 2;
 pub const PHP_LIBXML_CLASS_LEGACY: _php_libxml_class_type = 1;
@@ -771,39 +622,8 @@ pub type php_libxml_quirks_mode = ::core::ffi::c_uint;
 pub const PHP_LIBXML_LIMITED_QUIRKS: php_libxml_quirks_mode = 2;
 pub const PHP_LIBXML_QUIRKS: php_libxml_quirks_mode = 1;
 pub const PHP_LIBXML_NO_QUIRKS: php_libxml_quirks_mode = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_libxml_ref_obj {
-    pub ptr: *mut ::core::ffi::c_void,
-    pub doc_props: *mut libxml_doc_props,
-    pub cache_tag: php_libxml_cache_tag,
-    pub private_data: *mut php_libxml_private_data_header,
-    pub handlers: *const php_libxml_document_handlers,
-    pub refcount: ::core::ffi::c_uint,
-    pub class_type_quirks_mode: [u8; 2],
-    pub c2rust_padding: [u8; 2],
-}
+pub type _php_libxml_ref_obj = php_xml_layout::PhpLibxmlRefObj<libxml_doc_props, php_libxml_private_data_header, php_libxml_document_handlers>;
 // Hand-written bitfield accessors (round 499): c2rust-bitfields derive dropped, layout mirrors C.
-impl _php_libxml_ref_obj {
-    pub fn class_type(&self) -> php_libxml_class_type {
-        ((u16::from_le_bytes(self.class_type_quirks_mode) >> 0) & 255) as php_libxml_class_type
-    }
-    pub fn set_class_type(&mut self, value: php_libxml_class_type) {
-        let value = value as u16;
-        let mut bits = u16::from_le_bytes(self.class_type_quirks_mode);
-        bits = (bits & !(255 << 0)) | ((value & 255) << 0);
-        self.class_type_quirks_mode = bits.to_le_bytes();
-    }
-    pub fn quirks_mode(&self) -> php_libxml_quirks_mode {
-        ((u16::from_le_bytes(self.class_type_quirks_mode) >> 8) & 255) as php_libxml_quirks_mode
-    }
-    pub fn set_quirks_mode(&mut self, value: php_libxml_quirks_mode) {
-        let value = value as u16;
-        let mut bits = u16::from_le_bytes(self.class_type_quirks_mode);
-        bits = (bits & !(255 << 8)) | ((value & 255) << 8);
-        self.class_type_quirks_mode = bits.to_le_bytes();
-    }
-}
 pub type php_libxml_ref_obj = _php_libxml_ref_obj;
 #[derive(Copy, Clone)]
 #[repr(C)]
