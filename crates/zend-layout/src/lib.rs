@@ -21431,3 +21431,53 @@ impl Clone for C2rustunnamed17V48 {
         *self
     }
 }
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed16V50<Str> {
+    pub str_0: *mut Str,
+    pub lval: i64,
+}
+impl<Str> Copy for C2rustunnamed16V50<Str> {}
+impl<Str> Clone for C2rustunnamed16V50<Str> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed17V49 {
+    pub _malloc: Option<unsafe extern "C" fn(usize) -> *mut core::ffi::c_void>,
+    pub _free: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
+    pub _realloc: Option<
+        unsafe extern "C" fn(
+            *mut core::ffi::c_void,
+            usize,
+        ) -> *mut core::ffi::c_void,
+    >,
+    pub _gc: Option<unsafe extern "C" fn() -> usize>,
+    pub _shutdown: Option<unsafe extern "C" fn(bool, bool) -> ()>,
+}
+impl Copy for C2rustunnamed17V49 {}
+impl Clone for C2rustunnamed17V49 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_3 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed3V24<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> {
+    pub utf_8: LxbEncodingCtxUtf8,
+    pub gb18030: LxbEncodingCtxGb18030,
+    pub lead: core::ffi::c_uint,
+    pub euc_jp: LxbEncodingCtxEucJp,
+    pub iso_2022_jp: LxbEncodingCtx2022Jp,
+}
+impl<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> Copy for C2rustunnamed3V24<LxbEncodingCtxUtf8, LxbEncodingCtxGb18030, LxbEncodingCtxEucJp, LxbEncodingCtx2022Jp> {}
+impl<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> Clone for C2rustunnamed3V24<LxbEncodingCtxUtf8, LxbEncodingCtxGb18030, LxbEncodingCtxEucJp, LxbEncodingCtx2022Jp> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

@@ -901,12 +901,7 @@ pub type php_random_algo = _php_random_algo;
 pub type _php_random_algo_with_state = php_zend_layout::PhpRandomAlgoWithState<php_random_algo>;
 pub type php_random_algo_with_state = _php_random_algo_with_state;
 pub type lconv = php_zend_layout::Lconv;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_16 {
-    pub str_0: *mut zend_string,
-    pub lval: zend_long,
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V50<zend_string>;
 pub type sapi_header_struct = php_zend_layout::SapiHeader;
 pub type sapi_headers_struct = php_zend_layout::SapiHeaders<zend_llist>;
 pub type _sapi_module_struct = php_zend_layout::SapiModuleStruct<zval, HashTable, zend_stat_t, sapi_header_struct, sapi_header_op_enum, sapi_headers_struct, zend_result, uid_t, gid_t, zend_function_entry>;

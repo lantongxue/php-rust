@@ -535,20 +535,7 @@ pub struct C2RustUnnamed_16 {
     pub padding: uint8_t,
     pub check_freelists_on_shutdown: bool,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_17 {
-    pub _malloc: Option<unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void>,
-    pub _free: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
-    pub _realloc: Option<
-        unsafe extern "C" fn(
-            *mut ::core::ffi::c_void,
-            size_t,
-        ) -> *mut ::core::ffi::c_void,
-    >,
-    pub _gc: Option<unsafe extern "C" fn() -> size_t>,
-    pub _shutdown: Option<unsafe extern "C" fn(bool, bool) -> ()>,
-}
+pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V49;
 pub type zend_mm_chunk = _zend_mm_chunk;
 #[derive(Copy, Clone)]
 #[repr(C)]

@@ -14,3 +14,4 @@ path = "src/lib.rs"
 # (linker-resolved), like crates/ext.
 [dependencies]
 php-zend-type-core = { path = "../zend-type-core" } # pure-Rust line round 60
+php-zend-layout = { path = "../zend-layout" } # pure-Rust line round 105

@@ -240,15 +240,7 @@ pub struct lxb_encoding_decode_t {
     pub status: lxb_status_t,
     pub u: C2RustUnnamed_3,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_3 {
-    pub utf_8: lxb_encoding_ctx_utf_8_t,
-    pub gb18030: lxb_encoding_ctx_gb18030_t,
-    pub lead: ::core::ffi::c_uint,
-    pub euc_jp: lxb_encoding_ctx_euc_jp_t,
-    pub iso_2022_jp: lxb_encoding_ctx_2022_jp_t,
-}
+pub type C2RustUnnamed_3 = php_zend_layout::C2rustunnamed3V24<lxb_encoding_ctx_utf_8_t, lxb_encoding_ctx_gb18030_t, lxb_encoding_ctx_euc_jp_t, lxb_encoding_ctx_2022_jp_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct lxb_encoding_ctx_2022_jp_t {
