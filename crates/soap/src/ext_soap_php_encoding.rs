@@ -938,12 +938,7 @@ pub type _timelib_time = php_zend_layout::TimelibTime<timelib_sll, timelib_tzinf
 pub type timelib_sll = ::core::ffi::c_longlong;
 pub type timelib_rel_time = _timelib_rel_time;
 pub type _timelib_rel_time = php_zend_layout::TimelibRelTime<C2RustUnnamed_16, timelib_sll>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_16 {
-    pub type_0: ::core::ffi::c_uint,
-    pub amount: timelib_sll,
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V43<timelib_sll>;
 pub type timelib_tzinfo = _timelib_tzinfo;
 pub type _timelib_tzinfo = php_zend_layout::TimelibTzinfo<C2RustUnnamed_20, C2RustUnnamed_19, ttinfo, tlinfo, tlocinfo, timelib_posix_str>;
 pub type timelib_posix_str = _timelib_posix_str;

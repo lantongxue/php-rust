@@ -21193,3 +21193,45 @@ impl<Hash: Copy, Sdltypeptr: Copy> Clone for C2rustunnamed17V41<Hash, Sdltypeptr
         *self
     }
 }
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed15V43<Un1: Copy, Un2: Copy, Un3: Copy, Un4: Copy, ZendClassEntry> {
+    pub dependency_ce: *mut ZendClassEntry,
+    pub c2rust_unnamed: Un1,
+    pub c2rust_unnamed_0: Un2,
+    pub c2rust_unnamed_1: Un3,
+    pub c2rust_unnamed_2: Un4,
+}
+impl<Un1: Copy, Un2: Copy, Un3: Copy, Un4: Copy, ZendClassEntry> Copy for C2rustunnamed15V43<Un1, Un2, Un3, Un4, ZendClassEntry> {}
+impl<Un1: Copy, Un2: Copy, Un3: Copy, Un4: Copy, ZendClassEntry> Clone for C2rustunnamed15V43<Un1, Un2, Un3, Un4, ZendClassEntry> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed16V43<TimelibSll> {
+    pub type_0: core::ffi::c_uint,
+    pub amount: TimelibSll,
+}
+impl<TimelibSll: Copy> Copy for C2rustunnamed16V43<TimelibSll> {}
+impl<TimelibSll: Copy> Clone for C2rustunnamed16V43<TimelibSll> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed17V42<Caddr: Copy, Ifreq> {
+    pub ifcu_buf: Caddr,
+    pub ifcu_req: *mut Ifreq,
+}
+impl<Caddr: Copy, Ifreq> Copy for C2rustunnamed17V42<Caddr, Ifreq> {}
+impl<Caddr: Copy, Ifreq> Clone for C2rustunnamed17V42<Caddr, Ifreq> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

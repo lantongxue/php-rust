@@ -864,15 +864,7 @@ pub struct variance_obligation {
     pub type_0: C2RustUnnamed_20,
     pub c2rust_unnamed: C2RustUnnamed_15,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_15 {
-    pub dependency_ce: *mut zend_class_entry,
-    pub c2rust_unnamed: C2RustUnnamed_19,
-    pub c2rust_unnamed_0: C2RustUnnamed_18,
-    pub c2rust_unnamed_1: C2RustUnnamed_17,
-    pub c2rust_unnamed_2: C2RustUnnamed_16,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V43<C2RustUnnamed_19, C2RustUnnamed_18, C2RustUnnamed_17, C2RustUnnamed_16, zend_class_entry>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_16 {

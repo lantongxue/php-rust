@@ -417,12 +417,7 @@ pub struct ifconf {
     pub ifc_len: ::core::ffi::c_int,
     pub ifc_ifcu: C2RustUnnamed_17,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_17 {
-    pub ifcu_buf: __caddr_t,
-    pub ifcu_req: *mut ifreq,
-}
+pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V42<__caddr_t, ifreq>;
 pub type PHP_SOCKET = ::core::ffi::c_int;
 pub type php_socket = php_zend_layout::PhpSocket<zval, PHP_SOCKET, zend_object>;
 pub type _zend_sockets_globals = php_zend_layout::ZendSocketsGlobals;
