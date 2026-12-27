@@ -14012,3 +14012,86 @@ impl<Str, Zv: Copy, PhpStream, PhpStreamContext, ZendFunction> Clone for C2rustu
         *self
     }
 }
+
+/// C2RustUnnamed_18 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed18V16<Generator> {
+    pub leaf: *mut Generator,
+    pub root: *mut Generator,
+}
+impl<Generator> Copy for C2rustunnamed18V16<Generator> {}
+impl<Generator> Clone for C2rustunnamed18V16<Generator> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_19 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed19V16<ZendFfiType> {
+    pub type_0: *mut ZendFfiType,
+    pub length: i64,
+}
+impl<ZendFfiType> Copy for C2rustunnamed19V16<ZendFfiType> {}
+impl<ZendFfiType> Clone for C2rustunnamed19V16<ZendFfiType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamedV11<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> {
+    pub utf_8: LxbEncodingCtxUtf8,
+    pub gb18030: LxbEncodingCtxGb18030,
+    pub lead: core::ffi::c_uint,
+    pub euc_jp: LxbEncodingCtxEucJp,
+    pub iso_2022_jp: LxbEncodingCtx2022Jp,
+}
+impl<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> Copy for C2rustunnamedV11<LxbEncodingCtxUtf8, LxbEncodingCtxGb18030, LxbEncodingCtxEucJp, LxbEncodingCtx2022Jp> {}
+impl<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> Clone for C2rustunnamedV11<LxbEncodingCtxUtf8, LxbEncodingCtxGb18030, LxbEncodingCtxEucJp, LxbEncodingCtx2022Jp> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_20 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed20V16<Hash: Copy> {
+    pub radius: core::ffi::c_double,
+    pub dimensions: *mut Hash,
+}
+impl<Hash: Copy> Copy for C2rustunnamed20V16<Hash> {}
+impl<Hash: Copy> Clone for C2rustunnamed20V16<Hash> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_21 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed21V16<Zv, ZendClassEntry, ZendObject, ZendObjectIterator> {
+    pub zobject: Zv,
+    pub ce: *mut ZendClassEntry,
+    pub object: *mut ZendObject,
+    pub iterator: *mut ZendObjectIterator,
+}
+impl<Zv: Copy, ZendClassEntry, ZendObject, ZendObjectIterator> Copy for C2rustunnamed21V16<Zv, ZendClassEntry, ZendObject, ZendObjectIterator> {}
+impl<Zv: Copy, ZendClassEntry, ZendObject, ZendObjectIterator> Clone for C2rustunnamed21V16<Zv, ZendClassEntry, ZendObject, ZendObjectIterator> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_22 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed22V16<Generator> {
+    pub leaf: *mut Generator,
+    pub root: *mut Generator,
+}
+impl<Generator> Copy for C2rustunnamed22V16<Generator> {}
+impl<Generator> Clone for C2rustunnamed22V16<Generator> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

@@ -1094,12 +1094,7 @@ pub union C2RustUnnamed_19 {
     pub member: *mut zend_string,
     pub coordinates: *mut HashTable,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_20 {
-    pub radius: ::core::ffi::c_double,
-    pub dimensions: *mut HashTable,
-}
+pub type C2RustUnnamed_20 = php_zend_layout::C2rustunnamed20V16<HashTable>;
 pub type geosearchPosition = ::core::ffi::c_uint;
 pub const GEOSEARCH_POSITION_LONLAT: geosearchPosition = 2;
 pub const GEOSEARCH_POSITION_MEMBER: geosearchPosition = 1;

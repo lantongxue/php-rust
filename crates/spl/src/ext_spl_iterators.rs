@@ -920,14 +920,7 @@ pub struct C2RustUnnamed_20 {
     pub key: zval,
     pub pos: zend_long,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_21 {
-    pub zobject: zval,
-    pub ce: *mut zend_class_entry,
-    pub object: *mut zend_object,
-    pub iterator: *mut zend_object_iterator,
-}
+pub type C2RustUnnamed_21 = php_zend_layout::C2rustunnamed21V16<zval, zend_class_entry, zend_object, zend_object_iterator>;
 pub const CIT_PUBLIC: C2RustUnnamed_23 = 65535;
 pub const CIT_CALL_TOSTRING: C2RustUnnamed_23 = 1;
 pub const CIT_TOSTRING_USE_INNER: C2RustUnnamed_23 = 8;
