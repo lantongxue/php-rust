@@ -715,18 +715,7 @@ pub struct C2RustUnnamed_17 {
     pub data: *mut php_serialize_data,
     pub level: ::core::ffi::c_uint,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_url {
-    pub scheme: *mut zend_string,
-    pub user: *mut zend_string,
-    pub pass: *mut zend_string,
-    pub host: *mut zend_string,
-    pub port: ::core::ffi::c_ushort,
-    pub path: *mut zend_string,
-    pub query: *mut zend_string,
-    pub fragment: *mut zend_string,
-}
+pub type php_url = php_zend_layout::PhpUrl<zend_string>;
 pub const STATE_NEXT_ARG: C2RustUnnamed_20 = 2;
 pub const ATTR_ACTION: C2RustUnnamed_19 = 1;
 pub const TAG_FORM: C2RustUnnamed_18 = 1;

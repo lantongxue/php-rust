@@ -109,16 +109,7 @@ pub struct apc_sma_info_t {
 pub type apc_sma_expunge_f = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void, size_t) -> zend_bool,
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _apc_sma_t {
-    pub initialized: zend_bool,
-    pub expunge: apc_sma_expunge_f,
-    pub data: *mut *mut ::core::ffi::c_void,
-    pub size: size_t,
-    pub max_alloc_size: size_t,
-    pub shmaddr: *mut ::core::ffi::c_void,
-}
+pub type _apc_sma_t = php_zend_layout::ApcSma<apc_sma_expunge_f>;
 pub type apc_sma_t = _apc_sma_t;
 #[derive(Copy, Clone)]
 #[repr(C)]

@@ -84,29 +84,8 @@ pub type ssize_t = isize;
 pub type timeval = php_zend_layout::Timeval;
 pub type fpm_globals_s = php_zend_layout::FpmGlobalsS<pid_t>;
 pub type fpm_event_s = php_zend_layout::FpmEventS<timeval>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct fpm_event_queue_s {
-    pub prev: *mut fpm_event_queue_s,
-    pub next: *mut fpm_event_queue_s,
-    pub ev: *mut fpm_event_s,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct fpm_event_module_s {
-    pub name: *const ::core::ffi::c_char,
-    pub support_edge_trigger: ::core::ffi::c_int,
-    pub init: Option<unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int>,
-    pub clean: Option<unsafe extern "C" fn() -> ::core::ffi::c_int>,
-    pub wait: Option<
-        unsafe extern "C" fn(
-            *mut fpm_event_queue_s,
-            ::core::ffi::c_ulong,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub add: Option<unsafe extern "C" fn(*mut fpm_event_s) -> ::core::ffi::c_int>,
-    pub remove: Option<unsafe extern "C" fn(*mut fpm_event_s) -> ::core::ffi::c_int>,
-}
+pub type fpm_event_queue_s = php_zend_layout::FpmEventQueueS<fpm_event_s>;
+pub type fpm_event_module_s = php_zend_layout::FpmEventModuleS<fpm_event_queue_s, fpm_event_s>;
 pub const ZLOG_DEBUG: C2RustUnnamed_2 = 1;
 pub const ZLOG_NOTICE: C2RustUnnamed_2 = 2;
 pub const ZLOG_ERROR: C2RustUnnamed_2 = 4;

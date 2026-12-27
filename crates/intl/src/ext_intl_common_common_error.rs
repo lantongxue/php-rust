@@ -567,12 +567,7 @@ pub const U_SAFECLONE_ALLOCATED_WARNING: UErrorCode = -126;
 pub const U_USING_DEFAULT_WARNING: UErrorCode = -127;
 pub const U_ERROR_WARNING_START: UErrorCode = -128;
 pub const U_USING_FALLBACK_WARNING: UErrorCode = -128;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct intl_error {
-    pub custom_error_message: *mut zend_string,
-    pub code: UErrorCode,
-}
+pub type intl_error = php_zend_layout::IntlError<zend_string, UErrorCode>;
 pub const INT32_MIN: ::core::ffi::c_int = -(2147483647 as ::core::ffi::c_int)
     - 1 as ::core::ffi::c_int;
 pub const INT32_MAX: ::core::ffi::c_int = 2147483647 as ::core::ffi::c_int;

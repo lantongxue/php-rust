@@ -503,14 +503,7 @@ pub type apc_unserialize_t = Option<
         *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int,
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct apc_serializer_t {
-    pub name: *const ::core::ffi::c_char,
-    pub serialize: apc_serialize_t,
-    pub unserialize: apc_unserialize_t,
-    pub config: *mut ::core::ffi::c_void,
-}
+pub type apc_serializer_t = php_zend_layout::ApcSerializer<apc_serialize_t, apc_unserialize_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _zend_apcu_globals {
@@ -547,16 +540,7 @@ pub struct _apc_cache_t {
     pub defend: zend_bool,
 }
 pub type apc_sma_t = _apc_sma_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _apc_sma_t {
-    pub initialized: zend_bool,
-    pub expunge: apc_sma_expunge_f,
-    pub data: *mut *mut ::core::ffi::c_void,
-    pub size: size_t,
-    pub max_alloc_size: size_t,
-    pub shmaddr: *mut ::core::ffi::c_void,
-}
+pub type _apc_sma_t = php_zend_layout::ApcSma<apc_sma_expunge_f>;
 pub type apc_sma_expunge_f = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void, size_t) -> zend_bool,
 >;

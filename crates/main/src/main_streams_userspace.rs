@@ -616,12 +616,7 @@ pub const DT_UNKNOWN: C2RustUnnamed_15 = 0;
 pub type _php_core_globals = php_zend_layout::PhpCoreGlobals<zend_string, HashTable, zval>;
 pub type arg_separators = _arg_separators;
 pub type _arg_separators = php_zend_layout::ArgSeparators<zend_string>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct utimbuf {
-    pub actime: __time_t,
-    pub modtime: __time_t,
-}
+pub type utimbuf = php_zend_layout::Utimbuf<__time_t>;
 pub type C2RustUnnamed_15 = ::core::ffi::c_uint;
 pub const DT_WHT: C2RustUnnamed_15 = 14;
 pub const DT_SOCK: C2RustUnnamed_15 = 12;

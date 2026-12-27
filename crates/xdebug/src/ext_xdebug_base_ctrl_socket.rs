@@ -151,11 +151,7 @@ pub type ssize_t = __ssize_t;
 pub type int64_t = __int64_t;
 pub type timeval = php_zend_layout::Timeval;
 pub type __fd_mask = ::core::ffi::c_long;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct fd_set {
-    pub fds_bits: [__fd_mask; 16],
-}
+pub type fd_set = php_zend_layout::FdSet<__fd_mask>;
 pub type socklen_t = __socklen_t;
 pub type __socket_type = ::core::ffi::c_uint;
 pub const SOCK_NONBLOCK: __socket_type = 2048;

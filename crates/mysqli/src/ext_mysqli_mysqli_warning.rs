@@ -1753,13 +1753,7 @@ pub type mysqli_status = ::core::ffi::c_uint;
 pub const MYSQLI_STATUS_VALID: mysqli_status = 2;
 pub const MYSQLI_STATUS_INITIALIZED: mysqli_status = 1;
 pub const MYSQLI_STATUS_UNKNOWN: mysqli_status = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct MYSQLI_RESOURCE {
-    pub ptr: *mut ::core::ffi::c_void,
-    pub info: *mut ::core::ffi::c_void,
-    pub status: mysqli_status,
-}
+pub type MYSQLI_RESOURCE = php_zend_layout::MysqliResource<mysqli_status>;
 pub type _mysqli_object = php_zend_layout::MysqliObject<HashTable, zend_object>;
 pub type mysqli_object = _mysqli_object;
 #[derive(Copy, Clone)]

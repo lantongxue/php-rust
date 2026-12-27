@@ -1,9 +1,6 @@
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-#[repr(C)]
-pub struct bufferevent {
-    _private: [u8; 0],
-}
+pub type bufferevent = php_zend_layout::Bufferevent;
 #[repr(C)]
 pub struct evbuffer {
     _private: [u8; 0],

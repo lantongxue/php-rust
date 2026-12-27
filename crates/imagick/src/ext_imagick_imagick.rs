@@ -6,10 +6,7 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
-#[repr(C)]
-pub struct _PixelWand {
-    _private: [u8; 0],
-}
+pub type _PixelWand = php_zend_layout::Pixelwand;
 #[repr(C)]
 pub struct _PixelIterator {
     _private: [u8; 0],
@@ -18,10 +15,7 @@ pub struct _PixelIterator {
 pub struct _DrawingWand {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct _MagickWand {
-    _private: [u8; 0],
-}
+pub type _MagickWand = php_zend_layout::Magickwand;
 extern "C" {
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
@@ -2797,13 +2791,7 @@ pub const GaussianKernel: KernelInfoType = 2;
 pub const UnityKernel: KernelInfoType = 1;
 pub const UndefinedKernel: KernelInfoType = 0;
 pub type php_imagickpixel_object = _php_imagickpixel_object;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_imagickpixel_object {
-    pub pixel_wand: *mut PixelWand,
-    pub initialized_via_iterator: zend_bool,
-    pub zo: zend_object,
-}
+pub type _php_imagickpixel_object = php_zend_layout::PhpImagickpixelObject<PixelWand, zend_object>;
 pub type PixelWand = _PixelWand;
 pub type php_imagickpixeliterator_object = _php_imagickpixeliterator_object;
 #[derive(Copy, Clone)]
@@ -2823,14 +2811,7 @@ pub struct _php_imagickdraw_object {
 }
 pub type DrawingWand = _DrawingWand;
 pub type php_imagick_object = _php_imagick_object;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_imagick_object {
-    pub magick_wand: *mut MagickWand,
-    pub progress_monitor_name: *mut ::core::ffi::c_char,
-    pub next_out_of_bound: zend_bool,
-    pub zo: zend_object,
-}
+pub type _php_imagick_object = php_zend_layout::PhpImagickObject<MagickWand, zend_object>;
 pub type MagickWand = _MagickWand;
 pub const _ZEND_TYPE_NULLABLE_BIT: ::core::ffi::c_uint = 0x2 as ::core::ffi::c_uint;
 pub const IS_LONG: ::core::ffi::c_int = 4;

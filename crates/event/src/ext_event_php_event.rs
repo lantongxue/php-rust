@@ -12,10 +12,7 @@ pub struct event {
 pub struct event_config {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct bufferevent {
-    _private: [u8; 0],
-}
+pub type bufferevent = php_zend_layout::Bufferevent;
 #[repr(C)]
 pub struct evbuffer {
     _private: [u8; 0],
@@ -1419,15 +1416,7 @@ pub struct _php_event_prop_handler_t {
     pub get_ptr_ptr_func: php_event_prop_get_ptr_ptr_t,
 }
 pub type php_event_ssl_context_t = _php_event_ssl_context_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_event_ssl_context_t {
-    pub ctx: *mut SSL_CTX,
-    pub ht: *mut HashTable,
-    pub allow_self_signed: zend_bool,
-    pub prop_handler: *mut HashTable,
-    pub zo: zend_object,
-}
+pub type _php_event_ssl_context_t = php_zend_layout::PhpEventSslContext<HashTable, SSL_CTX, zend_object>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct php_event_http_req_t {

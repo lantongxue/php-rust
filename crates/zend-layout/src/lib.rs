@@ -9220,4 +9220,440 @@ impl Clone for ZendSharedSegment {
     }
 }
 
+/// utimbuf (shared layout, round 83).
+#[repr(C)]
+pub struct Utimbuf<Time> {
+    pub actime: Time,
+    pub modtime: Time,
+}
+impl<Time: Copy> Copy for Utimbuf<Time> {}
+impl<Time: Copy> Clone for Utimbuf<Time> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
 
+/// _timelib_error_message (shared layout, round 83).
+#[repr(C)]
+pub struct TimelibErrorMessage {
+    pub error_code: core::ffi::c_int,
+    pub position: core::ffi::c_int,
+    pub character: core::ffi::c_char,
+    pub message: *mut core::ffi::c_char,
+}
+impl Copy for TimelibErrorMessage {}
+impl Clone for TimelibErrorMessage {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _timelib_error_container (shared layout, round 83).
+#[repr(C)]
+pub struct TimelibErrorContainer<TimelibErrorMessage> {
+    pub error_messages: *mut TimelibErrorMessage,
+    pub warning_messages: *mut TimelibErrorMessage,
+    pub error_count: core::ffi::c_int,
+    pub warning_count: core::ffi::c_int,
+}
+impl<TimelibErrorMessage> Copy for TimelibErrorContainer<TimelibErrorMessage> {}
+impl<TimelibErrorMessage> Clone for TimelibErrorContainer<TimelibErrorMessage> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// intl_error (shared layout, round 83).
+#[repr(C)]
+pub struct IntlError<Str, Uerrorcode> {
+    pub custom_error_message: *mut Str,
+    pub code: Uerrorcode,
+}
+impl<Str, Uerrorcode: Copy> Copy for IntlError<Str, Uerrorcode> {}
+impl<Str, Uerrorcode: Copy> Clone for IntlError<Str, Uerrorcode> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// php_url (shared layout, round 83).
+#[repr(C)]
+pub struct PhpUrl<Str> {
+    pub scheme: *mut Str,
+    pub user: *mut Str,
+    pub pass: *mut Str,
+    pub host: *mut Str,
+    pub port: core::ffi::c_ushort,
+    pub path: *mut Str,
+    pub query: *mut Str,
+    pub fragment: *mut Str,
+}
+impl<Str> Copy for PhpUrl<Str> {}
+impl<Str> Clone for PhpUrl<Str> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// fd_set (shared layout, round 83).
+#[repr(C)]
+pub struct FdSet<FdMask> {
+    pub fds_bits: [FdMask; 16],
+}
+impl<FdMask: Copy> Copy for FdSet<FdMask> {}
+impl<FdMask: Copy> Clone for FdSet<FdMask> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// ipc_perm (shared layout, round 83).
+#[repr(C)]
+pub struct IpcPerm<Key, Uid, Gid, Mode, SyscallUlong> {
+    pub __key: Key,
+    pub uid: Uid,
+    pub gid: Gid,
+    pub cuid: Uid,
+    pub cgid: Gid,
+    pub mode: Mode,
+    pub __seq: core::ffi::c_ushort,
+    pub __pad2: core::ffi::c_ushort,
+    pub __glibc_reserved1: SyscallUlong,
+    pub __glibc_reserved2: SyscallUlong,
+}
+impl<Key: Copy, Uid: Copy, Gid: Copy, Mode: Copy, SyscallUlong: Copy> Copy for IpcPerm<Key, Uid, Gid, Mode, SyscallUlong> {}
+impl<Key: Copy, Uid: Copy, Gid: Copy, Mode: Copy, SyscallUlong: Copy> Clone for IpcPerm<Key, Uid, Gid, Mode, SyscallUlong> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _apc_sma_t (shared layout, round 83).
+#[repr(C)]
+pub struct ApcSma<ApcSmaExpungeF> {
+    pub initialized: bool,
+    pub expunge: ApcSmaExpungeF,
+    pub data: *mut *mut core::ffi::c_void,
+    pub size: usize,
+    pub max_alloc_size: usize,
+    pub shmaddr: *mut core::ffi::c_void,
+}
+impl<ApcSmaExpungeF: Copy> Copy for ApcSma<ApcSmaExpungeF> {}
+impl<ApcSmaExpungeF: Copy> Clone for ApcSma<ApcSmaExpungeF> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// apc_serializer_t (shared layout, round 83).
+#[repr(C)]
+pub struct ApcSerializer<ApcSerialize, ApcUnserialize> {
+    pub name: *const core::ffi::c_char,
+    pub serialize: ApcSerialize,
+    pub unserialize: ApcUnserialize,
+    pub config: *mut core::ffi::c_void,
+}
+impl<ApcSerialize: Copy, ApcUnserialize: Copy> Copy for ApcSerializer<ApcSerialize, ApcUnserialize> {}
+impl<ApcSerialize: Copy, ApcUnserialize: Copy> Clone for ApcSerializer<ApcSerialize, ApcUnserialize> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _pcre_cache_entry (shared layout, round 83).
+#[repr(C)]
+pub struct PcreCacheEntry {
+    _private: [u8; 0],
+}
+impl Copy for PcreCacheEntry {}
+impl Clone for PcreCacheEntry {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// fpm_event_queue_s (shared layout, round 83).
+#[repr(C)]
+pub struct FpmEventQueueS<FpmEventS> {
+    pub prev: *mut Self,
+    pub next: *mut Self,
+    pub ev: *mut FpmEventS,
+}
+impl<FpmEventS> Copy for FpmEventQueueS<FpmEventS> {}
+impl<FpmEventS> Clone for FpmEventQueueS<FpmEventS> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// fpm_event_module_s (shared layout, round 83).
+#[repr(C)]
+pub struct FpmEventModuleS<FpmEventQueueS, FpmEventS> {
+    pub name: *const core::ffi::c_char,
+    pub support_edge_trigger: core::ffi::c_int,
+    pub init: Option<unsafe extern "C" fn(core::ffi::c_int) -> core::ffi::c_int>,
+    pub clean: Option<unsafe extern "C" fn() -> core::ffi::c_int>,
+    pub wait: Option<
+        unsafe extern "C" fn(
+            *mut FpmEventQueueS,
+            core::ffi::c_ulong,
+        ) -> core::ffi::c_int,
+    >,
+    pub add: Option<unsafe extern "C" fn(*mut FpmEventS) -> core::ffi::c_int>,
+    pub remove: Option<unsafe extern "C" fn(*mut FpmEventS) -> core::ffi::c_int>,
+}
+impl<FpmEventQueueS, FpmEventS> Copy for FpmEventModuleS<FpmEventQueueS, FpmEventS> {}
+impl<FpmEventQueueS, FpmEventS> Clone for FpmEventModuleS<FpmEventQueueS, FpmEventS> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _PixelWand (shared layout, round 83).
+#[repr(C)]
+pub struct Pixelwand {
+    _private: [u8; 0],
+}
+impl Copy for Pixelwand {}
+impl Clone for Pixelwand {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_imagickpixel_object (shared layout, round 83).
+#[repr(C)]
+pub struct PhpImagickpixelObject<Pixelwand, ZendObject> {
+    pub pixel_wand: *mut Pixelwand,
+    pub initialized_via_iterator: bool,
+    pub zo: ZendObject,
+}
+impl<Pixelwand, ZendObject: Copy> Copy for PhpImagickpixelObject<Pixelwand, ZendObject> {}
+impl<Pixelwand, ZendObject: Copy> Clone for PhpImagickpixelObject<Pixelwand, ZendObject> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _MagickWand (shared layout, round 83).
+#[repr(C)]
+pub struct Magickwand {
+    _private: [u8; 0],
+}
+impl Copy for Magickwand {}
+impl Clone for Magickwand {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_imagick_object (shared layout, round 83).
+#[repr(C)]
+pub struct PhpImagickObject<Magickwand, ZendObject> {
+    pub magick_wand: *mut Magickwand,
+    pub progress_monitor_name: *mut core::ffi::c_char,
+    pub next_out_of_bound: bool,
+    pub zo: ZendObject,
+}
+impl<Magickwand, ZendObject: Copy> Copy for PhpImagickObject<Magickwand, ZendObject> {}
+impl<Magickwand, ZendObject: Copy> Clone for PhpImagickObject<Magickwand, ZendObject> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_output_buffer (shared layout, round 83).
+#[repr(C)]
+pub struct PhpOutputBuffer {
+    pub data: *mut core::ffi::c_char,
+    pub size: usize,
+    pub used: usize,
+    pub free__reserved: [u8; 4],
+    pub c2rust_padding: [u8; 4],
+}
+impl Copy for PhpOutputBuffer {}
+impl Clone for PhpOutputBuffer {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_output_context (shared layout, round 83).
+#[repr(C)]
+pub struct PhpOutputContext<PhpOutputBuffer> {
+    pub op: core::ffi::c_int,
+    pub in_0: PhpOutputBuffer,
+    pub out: PhpOutputBuffer,
+}
+impl<PhpOutputBuffer: Copy> Copy for PhpOutputContext<PhpOutputBuffer> {}
+impl<PhpOutputBuffer: Copy> Clone for PhpOutputContext<PhpOutputBuffer> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_output_handler (shared layout, round 83).
+#[repr(C)]
+pub struct PhpOutputHandler<Un, Str, PhpOutputBuffer> {
+    pub name: *mut Str,
+    pub flags: core::ffi::c_int,
+    pub level: core::ffi::c_int,
+    pub size: usize,
+    pub buffer: PhpOutputBuffer,
+    pub opaq: *mut core::ffi::c_void,
+    pub dtor: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
+    pub func: Un,
+}
+impl<Un: Copy, Str, PhpOutputBuffer: Copy> Copy for PhpOutputHandler<Un, Str, PhpOutputBuffer> {}
+impl<Un: Copy, Str, PhpOutputBuffer: Copy> Clone for PhpOutputHandler<Un, Str, PhpOutputBuffer> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_output_handler_user_func_t (shared layout, round 83).
+#[repr(C)]
+pub struct PhpOutputHandlerUserFunc<Zv, ZendFcallInfo, ZendFcallInfoCache> {
+    pub fci: ZendFcallInfo,
+    pub fcc: ZendFcallInfoCache,
+    pub zoh: Zv,
+}
+impl<Zv: Copy, ZendFcallInfo: Copy, ZendFcallInfoCache: Copy> Copy for PhpOutputHandlerUserFunc<Zv, ZendFcallInfo, ZendFcallInfoCache> {}
+impl<Zv: Copy, ZendFcallInfo: Copy, ZendFcallInfoCache: Copy> Clone for PhpOutputHandlerUserFunc<Zv, ZendFcallInfo, ZendFcallInfoCache> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_random_status_state_pcgoneseq128xslrr64 (shared layout, round 83).
+#[repr(C)]
+pub struct PhpRandomStatusStatePcgoneseq128xslrr64<PhpRandomUint128> {
+    pub state: PhpRandomUint128,
+}
+impl<PhpRandomUint128: Copy> Copy for PhpRandomStatusStatePcgoneseq128xslrr64<PhpRandomUint128> {}
+impl<PhpRandomUint128: Copy> Clone for PhpRandomStatusStatePcgoneseq128xslrr64<PhpRandomUint128> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// MYSQLI_RESOURCE (shared layout, round 83).
+#[repr(C)]
+pub struct MysqliResource<MysqliStatus> {
+    pub ptr: *mut core::ffi::c_void,
+    pub info: *mut core::ffi::c_void,
+    pub status: MysqliStatus,
+}
+impl<MysqliStatus: Copy> Copy for MysqliResource<MysqliStatus> {}
+impl<MysqliStatus: Copy> Clone for MysqliResource<MysqliStatus> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_string_table (shared layout, round 83).
+#[repr(C)]
+pub struct ZendStringTable<Str> {
+    pub nTableMask: u32,
+    pub nNumOfElements: u32,
+    pub start: *mut Str,
+    pub top: *mut Str,
+    pub end: *mut Str,
+    pub saved_top: *mut Str,
+}
+impl<Str> Copy for ZendStringTable<Str> {}
+impl<Str> Clone for ZendStringTable<Str> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_accel_shared_globals (shared layout, round 83).
+#[repr(C)]
+pub struct ZendAccelSharedGlobals<ZendAccelHash, Time, ZendAccelRestartReason, ZendPersistentScript, ZendStringTable> {
+    pub hits: u64,
+    pub misses: u64,
+    pub blacklist_misses: u64,
+    pub oom_restarts: u64,
+    pub hash_restarts: u64,
+    pub manual_restarts: u64,
+    pub hash: ZendAccelHash,
+    pub map_ptr_last: usize,
+    pub map_ptr_static_last: usize,
+    pub start_time: Time,
+    pub last_restart_time: Time,
+    pub force_restart_time: Time,
+    pub accelerator_enabled: bool,
+    pub restart_pending: bool,
+    pub restart_reason: ZendAccelRestartReason,
+    pub cache_status_before_restart: bool,
+    pub restart_in_progress: bool,
+    pub jit_counters_stopped: bool,
+    pub preload_script: *mut ZendPersistentScript,
+    pub saved_scripts: *mut *mut ZendPersistentScript,
+    pub uninitialized_bucket: [u32; 2],
+    pub jit_dirty_func_infos: *mut core::ffi::c_void,
+    pub jit_traces: *mut core::ffi::c_void,
+    pub jit_exit_groups: *mut *const core::ffi::c_void,
+    pub interned_strings: ZendStringTable,
+}
+impl<ZendAccelHash: Copy, Time: Copy, ZendAccelRestartReason: Copy, ZendPersistentScript, ZendStringTable: Copy> Copy for ZendAccelSharedGlobals<ZendAccelHash, Time, ZendAccelRestartReason, ZendPersistentScript, ZendStringTable> {}
+impl<ZendAccelHash: Copy, Time: Copy, ZendAccelRestartReason: Copy, ZendPersistentScript, ZendStringTable: Copy> Clone for ZendAccelSharedGlobals<ZendAccelHash, Time, ZendAccelRestartReason, ZendPersistentScript, ZendStringTable> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xdebug_hash_key (shared layout, round 83).
+#[repr(C)]
+pub struct XdebugHashKey<Un> {
+    pub value: Un,
+    pub type_0: core::ffi::c_int,
+}
+impl<Un: Copy> Copy for XdebugHashKey<Un> {}
+impl<Un: Copy> Clone for XdebugHashKey<Un> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xdebug_hash_element (shared layout, round 83).
+#[repr(C)]
+pub struct XdebugHashElement<XdebugHashKey> {
+    pub ptr: *mut core::ffi::c_void,
+    pub key: XdebugHashKey,
+}
+impl<XdebugHashKey: Copy> Copy for XdebugHashElement<XdebugHashKey> {}
+impl<XdebugHashKey: Copy> Clone for XdebugHashElement<XdebugHashKey> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// bufferevent (shared layout, round 83).
+#[repr(C)]
+pub struct Bufferevent {
+    _private: [u8; 0],
+}
+impl Copy for Bufferevent {}
+impl Clone for Bufferevent {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_event_ssl_context_t (shared layout, round 83).
+#[repr(C)]
+pub struct PhpEventSslContext<Hash, SslCtx, ZendObject> {
+    pub ctx: *mut SslCtx,
+    pub ht: *mut Hash,
+    pub allow_self_signed: bool,
+    pub prop_handler: *mut Hash,
+    pub zo: ZendObject,
+}
+impl<Hash: Copy, SslCtx, ZendObject: Copy> Copy for PhpEventSslContext<Hash, SslCtx, ZendObject> {}
+impl<Hash: Copy, SslCtx, ZendObject: Copy> Clone for PhpEventSslContext<Hash, SslCtx, ZendObject> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

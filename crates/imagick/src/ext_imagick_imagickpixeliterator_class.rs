@@ -3,14 +3,8 @@
 // for the pointer-only uses in this translation).
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-#[repr(C)]
-pub struct _MagickWand {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct _PixelWand {
-    _private: [u8; 0],
-}
+pub type _MagickWand = php_zend_layout::Magickwand;
+pub type _PixelWand = php_zend_layout::Pixelwand;
 #[repr(C)]
 pub struct _PixelIterator {
     _private: [u8; 0],
@@ -380,14 +374,7 @@ pub const MagickTrue: MagickBooleanType = 1;
 pub const MagickFalse: MagickBooleanType = 0;
 pub type PixelWand = _PixelWand;
 pub type PixelIterator = _PixelIterator;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_imagick_object {
-    pub magick_wand: *mut MagickWand,
-    pub progress_monitor_name: *mut ::core::ffi::c_char,
-    pub next_out_of_bound: zend_bool,
-    pub zo: zend_object,
-}
+pub type _php_imagick_object = php_zend_layout::PhpImagickObject<MagickWand, zend_object>;
 pub type php_imagick_object = _php_imagick_object;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -397,13 +384,7 @@ pub struct _php_imagickpixeliterator_object {
     pub zo: zend_object,
 }
 pub type php_imagickpixeliterator_object = _php_imagickpixeliterator_object;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_imagickpixel_object {
-    pub pixel_wand: *mut PixelWand,
-    pub initialized_via_iterator: zend_bool,
-    pub zo: zend_object,
-}
+pub type _php_imagickpixel_object = php_zend_layout::PhpImagickpixelObject<PixelWand, zend_object>;
 pub type php_imagickpixel_object = _php_imagickpixel_object;
 pub type _php_imagick_class_type_t = ::core::ffi::c_uint;
 pub const IMAGICKKERNEL_CLASS: _php_imagick_class_type_t = 4;

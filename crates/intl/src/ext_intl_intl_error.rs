@@ -565,12 +565,7 @@ pub struct UParseError {
     pub preContext: [UChar; 16],
     pub postContext: [UChar; 16],
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct intl_error {
-    pub custom_error_message: *mut zend_string,
-    pub code: UErrorCode,
-}
+pub type intl_error = php_zend_layout::IntlError<zend_string, UErrorCode>;
 pub type zend_intl_globals = _zend_intl_globals;
 #[derive(Copy, Clone)]
 #[repr(C)]

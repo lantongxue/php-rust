@@ -662,18 +662,7 @@ pub struct _phar_entry_data {
     pub internal_file: *mut phar_entry_info,
 }
 pub type phar_entry_data = _phar_entry_data;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_url {
-    pub scheme: *mut zend_string,
-    pub user: *mut zend_string,
-    pub pass: *mut zend_string,
-    pub host: *mut zend_string,
-    pub port: ::core::ffi::c_ushort,
-    pub path: *mut zend_string,
-    pub query: *mut zend_string,
-    pub fragment: *mut zend_string,
-}
+pub type php_url = php_zend_layout::PhpUrl<zend_string>;
 pub const EOF: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 pub const SEEK_SET: ::core::ffi::c_int = 0;
 pub const SEEK_CUR: ::core::ffi::c_int = 1;

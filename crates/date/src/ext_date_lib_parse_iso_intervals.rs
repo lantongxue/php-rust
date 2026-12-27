@@ -124,23 +124,9 @@ pub struct C2RustUnnamed_3 {
 pub type timelib_rel_time = _timelib_rel_time;
 pub type _timelib_time = php_zend_layout::TimelibTime<timelib_sll, timelib_tzinfo, timelib_rel_time>;
 pub type timelib_time = _timelib_time;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _timelib_error_message {
-    pub error_code: ::core::ffi::c_int,
-    pub position: ::core::ffi::c_int,
-    pub character: ::core::ffi::c_char,
-    pub message: *mut ::core::ffi::c_char,
-}
+pub type _timelib_error_message = php_zend_layout::TimelibErrorMessage;
 pub type timelib_error_message = _timelib_error_message;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _timelib_error_container {
-    pub error_messages: *mut timelib_error_message,
-    pub warning_messages: *mut timelib_error_message,
-    pub error_count: ::core::ffi::c_int,
-    pub warning_count: ::core::ffi::c_int,
-}
+pub type _timelib_error_container = php_zend_layout::TimelibErrorContainer<timelib_error_message>;
 pub type timelib_error_container = _timelib_error_container;
 pub type Scanner = _Scanner;
 #[derive(Copy, Clone)]

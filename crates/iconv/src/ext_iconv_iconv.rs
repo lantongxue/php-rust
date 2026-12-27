@@ -836,13 +836,7 @@ impl _php_output_buffer {
     }
 }
 pub type php_output_buffer = _php_output_buffer;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_output_context {
-    pub op: ::core::ffi::c_int,
-    pub in_0: php_output_buffer,
-    pub out: php_output_buffer,
-}
+pub type _php_output_context = php_zend_layout::PhpOutputContext<php_output_buffer>;
 pub type php_output_context = _php_output_context;
 pub type php_output_handler_context_func_t = Option<
     unsafe extern "C" fn(
@@ -853,18 +847,7 @@ pub type php_output_handler_context_func_t = Option<
 pub type php_output_handler_conflict_check_t = Option<
     unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> zend_result,
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_output_handler {
-    pub name: *mut zend_string,
-    pub flags: ::core::ffi::c_int,
-    pub level: ::core::ffi::c_int,
-    pub size: size_t,
-    pub buffer: php_output_buffer,
-    pub opaq: *mut ::core::ffi::c_void,
-    pub dtor: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
-    pub func: C2RustUnnamed_15,
-}
+pub type _php_output_handler = php_zend_layout::PhpOutputHandler<C2RustUnnamed_15, zend_string, php_output_buffer>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_15 {
@@ -872,13 +855,7 @@ pub union C2RustUnnamed_15 {
     pub internal: php_output_handler_context_func_t,
 }
 pub type php_output_handler_user_func_t = _php_output_handler_user_func_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_output_handler_user_func_t {
-    pub fci: zend_fcall_info,
-    pub fcc: zend_fcall_info_cache,
-    pub zoh: zval,
-}
+pub type _php_output_handler_user_func_t = php_zend_layout::PhpOutputHandlerUserFunc<zval, zend_fcall_info, zend_fcall_info_cache>;
 pub type php_output_handler_alias_ctor_t = Option<
     unsafe extern "C" fn(
         *const ::core::ffi::c_char,

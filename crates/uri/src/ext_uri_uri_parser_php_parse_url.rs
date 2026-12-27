@@ -367,18 +367,7 @@ pub const PHP_URI_RECOMPOSITION_MODE_NORMALIZED_UNICODE: php_uri_recomposition_m
 pub const PHP_URI_RECOMPOSITION_MODE_NORMALIZED_ASCII: php_uri_recomposition_mode = 2;
 pub const PHP_URI_RECOMPOSITION_MODE_RAW_UNICODE: php_uri_recomposition_mode = 1;
 pub const PHP_URI_RECOMPOSITION_MODE_RAW_ASCII: php_uri_recomposition_mode = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_url {
-    pub scheme: *mut zend_string,
-    pub user: *mut zend_string,
-    pub pass: *mut zend_string,
-    pub host: *mut zend_string,
-    pub port: ::core::ffi::c_ushort,
-    pub path: *mut zend_string,
-    pub query: *mut zend_string,
-    pub fragment: *mut zend_string,
-}
+pub type php_url = php_zend_layout::PhpUrl<zend_string>;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;

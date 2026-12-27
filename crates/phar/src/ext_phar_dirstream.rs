@@ -644,18 +644,7 @@ pub type zend_phar_globals = _zend_phar_globals;
 pub type phar_entry_info = _phar_entry_info;
 pub type _phar_entry_info = php_zend_layout::PharEntryInfo<zend_string, phar_metadata_tracker, phar_fp_type, php_stream, phar_archive_data>;
 // Hand-written bitfield accessors (round 509): c2rust-bitfields derive dropped, layout mirrors C.
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_url {
-    pub scheme: *mut zend_string,
-    pub user: *mut zend_string,
-    pub pass: *mut zend_string,
-    pub host: *mut zend_string,
-    pub port: ::core::ffi::c_ushort,
-    pub path: *mut zend_string,
-    pub query: *mut zend_string,
-    pub fragment: *mut zend_string,
-}
+pub type php_url = php_zend_layout::PhpUrl<zend_string>;
 pub const EOF: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 pub const SEEK_SET: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const SEEK_END: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

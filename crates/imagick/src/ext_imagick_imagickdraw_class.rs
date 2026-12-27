@@ -6,10 +6,7 @@ pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-#[repr(C)]
-pub struct _MagickWand {
-    _private: [u8; 0],
-}
+pub type _MagickWand = php_zend_layout::Magickwand;
 #[repr(C)]
 pub struct _BlobInfo {
     _private: [u8; 0],
@@ -22,10 +19,7 @@ pub struct SemaphoreInfo {
 pub struct _Ascii85Info {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct _PixelWand {
-    _private: [u8; 0],
-}
+pub type _PixelWand = php_zend_layout::Pixelwand;
 #[repr(C)]
 pub struct _DrawingWand {
     _private: [u8; 0],
@@ -1702,14 +1696,7 @@ pub struct _DrawInfo {
 pub type DrawInfo = _DrawInfo;
 pub type PixelWand = _PixelWand;
 pub type DrawingWand = _DrawingWand;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_imagick_object {
-    pub magick_wand: *mut MagickWand,
-    pub progress_monitor_name: *mut ::core::ffi::c_char,
-    pub next_out_of_bound: zend_bool,
-    pub zo: zend_object,
-}
+pub type _php_imagick_object = php_zend_layout::PhpImagickObject<MagickWand, zend_object>;
 pub type php_imagick_object = _php_imagick_object;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1718,13 +1705,7 @@ pub struct _php_imagickdraw_object {
     pub zo: zend_object,
 }
 pub type php_imagickdraw_object = _php_imagickdraw_object;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_imagickpixel_object {
-    pub pixel_wand: *mut PixelWand,
-    pub initialized_via_iterator: zend_bool,
-    pub zo: zend_object,
-}
+pub type _php_imagickpixel_object = php_zend_layout::PhpImagickpixelObject<PixelWand, zend_object>;
 pub type php_imagickpixel_object = _php_imagickpixel_object;
 pub type _php_imagick_class_type_t = ::core::ffi::c_uint;
 pub const IMAGICKKERNEL_CLASS: _php_imagick_class_type_t = 4;

@@ -9,10 +9,7 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
-#[repr(C)]
-pub struct _MagickWand {
-    _private: [u8; 0],
-}
+pub type _MagickWand = php_zend_layout::Magickwand;
 extern "C" {
     fn memset(
         __s: *mut ::core::ffi::c_void,
@@ -536,14 +533,7 @@ pub const HeadPath: PathType = 3;
 pub const RootPath: PathType = 2;
 pub const MagickPath: PathType = 1;
 pub const UndefinedPath: PathType = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_imagick_object {
-    pub magick_wand: *mut MagickWand,
-    pub progress_monitor_name: *mut ::core::ffi::c_char,
-    pub next_out_of_bound: zend_bool,
-    pub zo: zend_object,
-}
+pub type _php_imagick_object = php_zend_layout::PhpImagickObject<MagickWand, zend_object>;
 pub type php_imagick_object = _php_imagick_object;
 pub type _php_imagick_rw_result_t = ::core::ffi::c_uint;
 pub const IMAGICK_RW_PATH_IS_DIR: _php_imagick_rw_result_t = 7;

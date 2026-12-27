@@ -62,20 +62,7 @@ pub struct shmid_ds {
     pub __glibc_reserved6: __syscall_ulong_t,
 }
 pub type shmatt_t = __syscall_ulong_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct ipc_perm {
-    pub __key: __key_t,
-    pub uid: __uid_t,
-    pub gid: __gid_t,
-    pub cuid: __uid_t,
-    pub cgid: __gid_t,
-    pub mode: __mode_t,
-    pub __seq: ::core::ffi::c_ushort,
-    pub __pad2: ::core::ffi::c_ushort,
-    pub __glibc_reserved1: __syscall_ulong_t,
-    pub __glibc_reserved2: __syscall_ulong_t,
-}
+pub type ipc_perm = php_zend_layout::IpcPerm<__key_t, __uid_t, __gid_t, __mode_t, __syscall_ulong_t>;
 pub const ALLOC_FAILURE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ALLOC_SUCCESS: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const SHM_R: ::core::ffi::c_int = 0o400 as ::core::ffi::c_int;

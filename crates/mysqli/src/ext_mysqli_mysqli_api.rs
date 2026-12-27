@@ -1941,13 +1941,7 @@ pub struct MY_MYSQL {
     pub persistent: bool,
     pub async_result_fetch_type: ::core::ffi::c_int,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct MYSQLI_RESOURCE {
-    pub ptr: *mut ::core::ffi::c_void,
-    pub info: *mut ::core::ffi::c_void,
-    pub status: mysqli_status,
-}
+pub type MYSQLI_RESOURCE = php_zend_layout::MysqliResource<mysqli_status>;
 pub type _mysqli_object = php_zend_layout::MysqliObject<HashTable, zend_object>;
 pub type mysqli_object = _mysqli_object;
 #[derive(Copy, Clone)]

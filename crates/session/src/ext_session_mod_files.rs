@@ -158,12 +158,7 @@ pub type _zend_refcounted_h = php_zend_layout::ZendRefcountedH;
 pub type C2RustUnnamed = php_zend_layout::GcHeaderU;
 pub type stat = php_zend_layout::Stat;
 pub type zend_stat_t = stat;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct utimbuf {
-    pub actime: __time_t,
-    pub modtime: __time_t,
-}
+pub type utimbuf = php_zend_layout::Utimbuf<__time_t>;
 pub type dirent = php_zend_layout::Dirent<__ino_t, __off_t>;
 pub type DIR = __dirstream;
 pub type ps_module_struct = php_zend_layout::PsModuleStruct<zend_string, zend_result>;

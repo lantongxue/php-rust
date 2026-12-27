@@ -13,10 +13,7 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type pcre2_real_match_context_8 = php_zend_layout::Pcre2RealMatchContext8;
 pub type pcre2_real_code_8 = php_zend_layout::Pcre2RealCode8;
 pub type pcre2_real_match_data_8 = php_zend_layout::Pcre2RealMatchData8;
-#[repr(C)]
-pub struct _pcre_cache_entry {
-    _private: [u8; 0],
-}
+pub type _pcre_cache_entry = php_zend_layout::PcreCacheEntry;
 #[repr(C)]
 pub struct pg_result {
     _private: [u8; 0],

@@ -180,12 +180,7 @@ pub const FAILURE: ZEND_RESULT_CODE = -1;
 pub const SUCCESS: ZEND_RESULT_CODE = 0;
 pub type zend_result = ZEND_RESULT_CODE;
 pub type zend_stat_t = stat;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct utimbuf {
-    pub actime: __time_t,
-    pub modtime: __time_t,
-}
+pub type utimbuf = php_zend_layout::Utimbuf<__time_t>;
 pub type DIR = __dirstream;
 pub type _cwd_state = php_zend_layout::CwdState;
 pub type cwd_state = _cwd_state;

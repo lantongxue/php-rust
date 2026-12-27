@@ -138,12 +138,7 @@ pub type xdebug_hash_apply_sorter_t = Option<
 >;
 pub type _xdebug_hash = php_zend_layout::XdebugHash<xdebug_llist>;
 pub type xdebug_hash = _xdebug_hash;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_hash_key {
-    pub value: C2RustUnnamed,
-    pub type_0: ::core::ffi::c_int,
-}
+pub type _xdebug_hash_key = php_zend_layout::XdebugHashKey<C2RustUnnamed>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed {
@@ -157,12 +152,7 @@ pub struct C2RustUnnamed_0 {
     pub len: ::core::ffi::c_uint,
 }
 pub type xdebug_hash_key = _xdebug_hash_key;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_hash_element {
-    pub ptr: *mut ::core::ffi::c_void,
-    pub key: xdebug_hash_key,
-}
+pub type _xdebug_hash_element = php_zend_layout::XdebugHashElement<xdebug_hash_key>;
 pub type xdebug_hash_element = _xdebug_hash_element;
 pub type xdebug_str = php_zend_layout::XdebugStr;
 pub type xdebug_vector_dtor = Option<

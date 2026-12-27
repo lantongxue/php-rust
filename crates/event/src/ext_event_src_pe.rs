@@ -4,10 +4,7 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub struct event {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct bufferevent {
-    _private: [u8; 0],
-}
+pub type bufferevent = php_zend_layout::Bufferevent;
 #[repr(C)]
 pub struct evbuffer {
     _private: [u8; 0],
@@ -473,15 +470,7 @@ pub const PHP_EVENT_OPT_CA_FILE: C2RustUnnamed_15 = 4;
 pub const PHP_EVENT_OPT_PASSPHRASE: C2RustUnnamed_15 = 3;
 pub const PHP_EVENT_OPT_LOCAL_PK: C2RustUnnamed_15 = 2;
 pub const PHP_EVENT_OPT_LOCAL_CERT: C2RustUnnamed_15 = 1;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_event_ssl_context_t {
-    pub ctx: *mut SSL_CTX,
-    pub ht: *mut HashTable,
-    pub allow_self_signed: zend_bool,
-    pub prop_handler: *mut HashTable,
-    pub zo: zend_object,
-}
+pub type _php_event_ssl_context_t = php_zend_layout::PhpEventSslContext<HashTable, SSL_CTX, zend_object>;
 pub type php_event_ssl_context_t = _php_event_ssl_context_t;
 pub type php_event_prop_read_t = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut zval) -> *mut zval,

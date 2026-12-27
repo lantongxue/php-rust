@@ -375,14 +375,7 @@ pub type apc_unserialize_t = Option<
         *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int,
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct apc_serializer_t {
-    pub name: *const ::core::ffi::c_char,
-    pub serialize: apc_serialize_t,
-    pub unserialize: apc_unserialize_t,
-    pub config: *mut ::core::ffi::c_void,
-}
+pub type apc_serializer_t = php_zend_layout::ApcSerializer<apc_serialize_t, apc_unserialize_t>;
 pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 #[inline(always)]

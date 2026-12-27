@@ -824,18 +824,7 @@ pub struct redis_pool_member_ {
     pub weight: ::core::ffi::c_int,
     pub next: *mut redis_pool_member_,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_url {
-    pub scheme: *mut zend_string,
-    pub user: *mut zend_string,
-    pub pass: *mut zend_string,
-    pub host: *mut zend_string,
-    pub port: ::core::ffi::c_ushort,
-    pub path: *mut zend_string,
-    pub query: *mut zend_string,
-    pub fragment: *mut zend_string,
-}
+pub type php_url = php_zend_layout::PhpUrl<zend_string>;
 pub type sapi_module_struct = _sapi_module_struct;
 pub type _sapi_module_struct = php_zend_layout::SapiModuleStruct<zval, HashTable, zend_stat_t, sapi_header_struct, sapi_header_op_enum, sapi_headers_struct, zend_result, uid_t, gid_t, zend_function_entry>;
 pub type sapi_header_struct = php_zend_layout::SapiHeader;

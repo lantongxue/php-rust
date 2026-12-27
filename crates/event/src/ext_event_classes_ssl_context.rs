@@ -498,15 +498,7 @@ pub const PHP_EVENT_TLS_CLIENT_METHOD: C2RustUnnamed_16 = 4;
 pub const PHP_EVENT_SSLv23_CLIENT_METHOD: C2RustUnnamed_16 = 3;
 pub const PHP_EVENT_SSLv3_CLIENT_METHOD: C2RustUnnamed_16 = 2;
 pub const PHP_EVENT_SSLv2_CLIENT_METHOD: C2RustUnnamed_16 = 1;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_event_ssl_context_t {
-    pub ctx: *mut SSL_CTX,
-    pub ht: *mut HashTable,
-    pub allow_self_signed: zend_bool,
-    pub prop_handler: *mut HashTable,
-    pub zo: zend_object,
-}
+pub type _php_event_ssl_context_t = php_zend_layout::PhpEventSslContext<HashTable, SSL_CTX, zend_object>;
 pub type php_event_ssl_context_t = _php_event_ssl_context_t;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_TRUE: ::core::ffi::c_int = 3;

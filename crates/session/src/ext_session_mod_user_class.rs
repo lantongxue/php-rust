@@ -370,11 +370,7 @@ pub type zend_vm_stack = *mut _zend_vm_stack;
 pub type _zend_vm_stack = php_zend_layout::ZendVmStack<zval>;
 pub type zend_executor_globals = _zend_executor_globals;
 pub type php_random_uint128_t = __uint128_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_random_status_state_pcgoneseq128xslrr64 {
-    pub state: php_random_uint128_t,
-}
+pub type _php_random_status_state_pcgoneseq128xslrr64 = php_zend_layout::PhpRandomStatusStatePcgoneseq128xslrr64<php_random_uint128_t>;
 pub type php_random_status_state_pcgoneseq128xslrr64 = _php_random_status_state_pcgoneseq128xslrr64;
 pub type _php_random_result = php_zend_layout::PhpRandomResult;
 pub type php_random_result = _php_random_result;

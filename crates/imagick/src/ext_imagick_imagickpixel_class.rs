@@ -3,10 +3,7 @@
 // for the pointer-only uses in this translation).
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-#[repr(C)]
-pub struct _PixelWand {
-    _private: [u8; 0],
-}
+pub type _PixelWand = php_zend_layout::Pixelwand;
 extern "C" {
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -468,13 +465,7 @@ pub const MagickTrue: MagickBooleanType = 1;
 pub const MagickFalse: MagickBooleanType = 0;
 pub type IndexPacket = Quantum;
 pub type PixelWand = _PixelWand;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_imagickpixel_object {
-    pub pixel_wand: *mut PixelWand,
-    pub initialized_via_iterator: zend_bool,
-    pub zo: zend_object,
-}
+pub type _php_imagickpixel_object = php_zend_layout::PhpImagickpixelObject<PixelWand, zend_object>;
 pub type php_imagickpixel_object = _php_imagickpixel_object;
 pub type _php_imagick_color_t = ::core::ffi::c_uint;
 pub const PHP_IMAGICK_COLOR_MAX: _php_imagick_color_t = 21;

@@ -721,12 +721,7 @@ pub const PHP_STREAM_MAP_MODE_READONLY: php_stream_mmap_access_t = 0;
 pub const PHP_STREAM_MMAP_MAP_RANGE: C2RustUnnamed_15 = 1;
 pub const PHP_STREAM_MMAP_SUPPORTED: C2RustUnnamed_15 = 0;
 pub type php_socket_t = ::core::ffi::c_int;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct utimbuf {
-    pub actime: __time_t,
-    pub modtime: __time_t,
-}
+pub type utimbuf = php_zend_layout::Utimbuf<__time_t>;
 pub type DIR = __dirstream;
 pub type dirent = php_zend_layout::Dirent<__ino_t, __off_t>;
 pub type C2RustUnnamed_15 = ::core::ffi::c_uint;

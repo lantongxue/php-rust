@@ -110,11 +110,7 @@ pub type id_t = __id_t;
 pub type ssize_t = isize;
 pub type timeval = php_zend_layout::Timeval;
 pub type __fd_mask = ::core::ffi::c_long;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct fd_set {
-    pub fds_bits: [__fd_mask; 16],
-}
+pub type fd_set = php_zend_layout::FdSet<__fd_mask>;
 pub type sa_family_t = ::core::ffi::c_ushort;
 pub type sockaddr_un = php_zend_layout::SockaddrUn<sa_family_t>;
 pub type uintmax_t = u64;

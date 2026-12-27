@@ -781,46 +781,9 @@ pub type _zend_accel_directives = php_zend_layout::ZendAccelDirectives;
 pub type zend_accel_directives = _zend_accel_directives;
 pub type _zend_accel_globals = php_zend_layout::ZendAccelGlobals<zend_string, HashTable, zend_accel_directives, time_t, zend_persistent_script, zend_op>;
 pub type zend_accel_globals = _zend_accel_globals;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_string_table {
-    pub nTableMask: uint32_t,
-    pub nNumOfElements: uint32_t,
-    pub start: *mut zend_string,
-    pub top: *mut zend_string,
-    pub end: *mut zend_string,
-    pub saved_top: *mut zend_string,
-}
+pub type _zend_string_table = php_zend_layout::ZendStringTable<zend_string>;
 pub type zend_string_table = _zend_string_table;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_accel_shared_globals {
-    pub hits: zend_ulong,
-    pub misses: zend_ulong,
-    pub blacklist_misses: zend_ulong,
-    pub oom_restarts: zend_ulong,
-    pub hash_restarts: zend_ulong,
-    pub manual_restarts: zend_ulong,
-    pub hash: zend_accel_hash,
-    pub map_ptr_last: size_t,
-    pub map_ptr_static_last: size_t,
-    pub start_time: time_t,
-    pub last_restart_time: time_t,
-    pub force_restart_time: time_t,
-    pub accelerator_enabled: bool,
-    pub restart_pending: bool,
-    pub restart_reason: zend_accel_restart_reason,
-    pub cache_status_before_restart: bool,
-    pub restart_in_progress: bool,
-    pub jit_counters_stopped: bool,
-    pub preload_script: *mut zend_persistent_script,
-    pub saved_scripts: *mut *mut zend_persistent_script,
-    pub uninitialized_bucket: [uint32_t; 2],
-    pub jit_dirty_func_infos: *mut ::core::ffi::c_void,
-    pub jit_traces: *mut ::core::ffi::c_void,
-    pub jit_exit_groups: *mut *const ::core::ffi::c_void,
-    pub interned_strings: zend_string_table,
-}
+pub type _zend_accel_shared_globals = php_zend_layout::ZendAccelSharedGlobals<zend_accel_hash, time_t, zend_accel_restart_reason, zend_persistent_script, zend_string_table>;
 pub type zend_accel_shared_globals = _zend_accel_shared_globals;
 pub type zend_file_cache_metainfo = _zend_file_cache_metainfo;
 #[derive(Copy, Clone)]
