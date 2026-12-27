@@ -463,12 +463,7 @@ pub struct _zend_lazy_object_info {
     pub lazy_properties_count: ::core::ffi::c_int,
 }
 pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V44<C2RustUnnamed_16, zend_object>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_16 {
-    pub fcc: zend_fcall_info_cache,
-    pub zv: zval,
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V54<zval, zend_fcall_info_cache>;
 pub type zend_executor_globals = _zend_executor_globals;
 pub type _zend_executor_globals = php_zend_layout::ZendExecutorGlobals<zval, zend_array, HashTable, _zend_execute_data, zend_class_entry, zend_object, zend_op, _zend_module_entry, zend_ini_entry, zend_string, zend_error_info, zend_fiber_context, zend_fiber, zend_function, zend_strtod_bigint>;
 pub type zend_strtod_state = _zend_strtod_state;

@@ -21598,3 +21598,16 @@ impl<SockaddrIn6> Clone for C2rustunnamed3V27<SockaddrIn6> {
         *self
     }
 }
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed16V54<Zv, ZendFcallInfoCache> {
+    pub fcc: ZendFcallInfoCache,
+    pub zv: Zv,
+}
+impl<Zv: Copy, ZendFcallInfoCache: Copy> Copy for C2rustunnamed16V54<Zv, ZendFcallInfoCache> {}
+impl<Zv: Copy, ZendFcallInfoCache: Copy> Clone for C2rustunnamed16V54<Zv, ZendFcallInfoCache> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
