@@ -748,12 +748,7 @@ pub struct C2RustUnnamed_17 {
     pub data: *mut php_unserialize_data,
     pub level: ::core::ffi::c_uint,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_18 {
-    pub data: *mut php_serialize_data,
-    pub level: ::core::ffi::c_uint,
-}
+pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V15<php_serialize_data>;
 pub type php_basic_globals = _php_basic_globals;
 pub type php_file_globals = php_zend_layout::PhpFileGlobals<HashTable, php_stream_context, hostent>;
 pub type php_stream_http_response_header_info = _php_stream_http_response_header_info;

@@ -13731,3 +13731,90 @@ impl<ZendFcallInfoCache: Copy> Clone for C2rustunnamed17V15<ZendFcallInfoCache> 
         *self
     }
 }
+
+/// C2RustUnnamed_18 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed18V15<PhpSerializeData> {
+    pub data: *mut PhpSerializeData,
+    pub level: core::ffi::c_uint,
+}
+impl<PhpSerializeData> Copy for C2rustunnamed18V15<PhpSerializeData> {}
+impl<PhpSerializeData> Clone for C2rustunnamed18V15<PhpSerializeData> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_19 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed19V15 {
+    pub val: [core::ffi::c_char; 29],
+    pub align: core::ffi::c_double,
+}
+impl Copy for C2rustunnamed19V15 {}
+impl Clone for C2rustunnamed19V15 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamedV10<Un: Copy, Int16: Copy, CdfTimestamp: Copy> {
+    pub _pi_u16: u16,
+    pub _pi_s16: Int16,
+    pub _pi_u32: u32,
+    pub _pi_s32: i32,
+    pub _pi_u64: u64,
+    pub _pi_s64: i64,
+    pub _pi_tp: CdfTimestamp,
+    pub _pi_f: core::ffi::c_float,
+    pub _pi_d: core::ffi::c_double,
+    pub _pi_str: Un,
+}
+impl<Un: Copy, Int16: Copy, CdfTimestamp: Copy> Copy for C2rustunnamedV10<Un, Int16, CdfTimestamp> {}
+impl<Un: Copy, Int16: Copy, CdfTimestamp: Copy> Clone for C2rustunnamedV10<Un, Int16, CdfTimestamp> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_20 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed20V15 {
+    pub i: u32,
+    pub f: core::ffi::c_float,
+}
+impl Copy for C2rustunnamed20V15 {}
+impl Clone for C2rustunnamed20V15 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_21 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed21V15<Zv, Rediseqtype> {
+    pub type_0: Rediseqtype,
+    pub zval: *mut Zv,
+}
+impl<Zv: Copy, Rediseqtype: Copy> Copy for C2rustunnamed21V15<Zv, Rediseqtype> {}
+impl<Zv: Copy, Rediseqtype: Copy> Clone for C2rustunnamed21V15<Zv, Rediseqtype> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_22 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed22V15<Zv, ZendObject> {
+    pub next_slot: core::ffi::c_int,
+    pub obj_ptr: [*mut ZendObject; 8],
+    pub stack_trace: [Zv; 8],
+}
+impl<Zv: Copy, ZendObject> Copy for C2rustunnamed22V15<Zv, ZendObject> {}
+impl<Zv: Copy, ZendObject> Clone for C2rustunnamed22V15<Zv, ZendObject> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

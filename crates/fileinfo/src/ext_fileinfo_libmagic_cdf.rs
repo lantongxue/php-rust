@@ -209,20 +209,7 @@ pub struct cdf_property_info_t {
     pub pi_type: uint32_t,
     pub pi_val: C2RustUnnamed,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed {
-    pub _pi_u16: uint16_t,
-    pub _pi_s16: int16_t,
-    pub _pi_u32: uint32_t,
-    pub _pi_s32: int32_t,
-    pub _pi_u64: uint64_t,
-    pub _pi_s64: int64_t,
-    pub _pi_tp: cdf_timestamp_t,
-    pub _pi_f: ::core::ffi::c_float,
-    pub _pi_d: ::core::ffi::c_double,
-    pub _pi_str: C2RustUnnamed_0,
-}
+pub type C2RustUnnamed = php_zend_layout::C2rustunnamedV10<C2RustUnnamed_0, int16_t, cdf_timestamp_t>;
 pub type C2RustUnnamed_0 = php_zend_layout::C2rustunnamed0V10;
 #[derive(Copy, Clone)]
 #[repr(C)]

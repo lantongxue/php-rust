@@ -1126,12 +1126,7 @@ pub struct redisSetOptions {
     pub expiry: redisExpiryOptions,
     pub eq: C2RustUnnamed_21,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_21 {
-    pub type_0: redisEqType,
-    pub zval: *mut zval,
-}
+pub type C2RustUnnamed_21 = php_zend_layout::C2rustunnamed21V15<zval, redisEqType>;
 pub type redisEqType = ::core::ffi::c_uint;
 pub const REDIS_IFDNE: redisEqType = 4;
 pub const REDIS_IFDEQ: redisEqType = 3;

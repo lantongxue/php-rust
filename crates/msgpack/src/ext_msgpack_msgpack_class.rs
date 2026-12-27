@@ -635,12 +635,7 @@ pub union C2RustUnnamed_19 {
     pub i: uint64_t,
     pub f: ::core::ffi::c_double,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_20 {
-    pub i: uint32_t,
-    pub f: ::core::ffi::c_float,
-}
+pub type C2RustUnnamed_20 = php_zend_layout::C2rustunnamed20V15;
 pub type msgpack_unpack_t = msgpack_unpack_context;
 #[derive(Copy, Clone)]
 #[repr(C)]
