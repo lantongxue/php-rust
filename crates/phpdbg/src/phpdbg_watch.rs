@@ -1034,11 +1034,7 @@ pub struct phpdbg_btree_position {
     pub cur: zend_ulong,
     pub end: zend_ulong,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_33 {
-    pub fd: ::core::ffi::c_int,
-}
+pub type C2RustUnnamed_33 = php_zend_layout::C2rustunnamed33V6;
 pub type zend_phpdbg_globals = _zend_phpdbg_globals;
 pub type _zend_phpdbg_globals = php_zend_layout::ZendPhpdbgGlobals<C2RustUnnamed_33, C2RustUnnamed_34, zend_string, zval, HashTable, zend_execute_data, zend_op_array, FILE, zend_object, phpdbg_frame_t, phpdbg_lexer_data, phpdbg_param_t, sigaction, pthread_t, phpdbg_btree, phpdbg_watch_element, zend_file_handle, zend_compile_position, zend_arena, phpdbg_oplog_list, phpdbg_oplog_entry, php_stream, phpdbg_color_t, php_stream_wrapper, phpdbg_signal_safe_mem, sigjmp_buf>;
 pub type C2RustUnnamed_34 = php_zend_layout::C2rustunnamed34V2;
@@ -1116,31 +1112,10 @@ pub union C2RustUnnamed_39 {
     pub ptid: __u32,
 }
 pub type C2RustUnnamed_40 = php_zend_layout::C2rustunnamed40V2<C2RustUnnamed_38, C2RustUnnamed_44, C2RustUnnamed_43, C2RustUnnamed_42, C2RustUnnamed_41>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_41 {
-    pub reserved1: __u64,
-    pub reserved2: __u64,
-    pub reserved3: __u64,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_42 {
-    pub start: __u64,
-    pub end: __u64,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_43 {
-    pub from: __u64,
-    pub to: __u64,
-    pub len: __u64,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_44 {
-    pub ufd: __u32,
-}
+pub type C2RustUnnamed_41 = php_zend_layout::C2rustunnamed41V2<__u64>;
+pub type C2RustUnnamed_42 = php_zend_layout::C2rustunnamed42V2<__u64>;
+pub type C2RustUnnamed_43 = php_zend_layout::C2rustunnamed43V2<__u64>;
+pub type C2RustUnnamed_44 = php_zend_layout::C2rustunnamed44V2<__u32>;
 #[derive(Copy, Clone)]
 #[repr(C, packed)]
 pub struct uffd_msg {

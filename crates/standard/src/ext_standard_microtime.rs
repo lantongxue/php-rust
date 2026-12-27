@@ -473,12 +473,7 @@ pub type C2RustUnnamed_23 = php_zend_layout::C2rustunnamed23V12<__syscall_slong_
 pub type C2RustUnnamed_24 = php_zend_layout::C2rustunnamed24V9<__syscall_slong_t>;
 pub type C2RustUnnamed_25 = php_zend_layout::C2rustunnamed25V10<__syscall_slong_t>;
 pub type C2RustUnnamed_26 = php_zend_layout::C2rustunnamed26V7<__syscall_slong_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_27 {
-    pub ru_ixrss: ::core::ffi::c_long,
-    pub __ru_ixrss_word: __syscall_slong_t,
-}
+pub type C2RustUnnamed_27 = php_zend_layout::C2rustunnamed27V8<__syscall_slong_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_28 {

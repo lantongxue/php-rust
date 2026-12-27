@@ -23,11 +23,7 @@ pub type MYSQLND_CHARSET = st_mysqlnd_charset;
 pub type MYSQLND_STATS = st_mysqlnd_stats;
 pub type st_mysqlnd_stats = php_zend_layout::StMysqlndStats;
 pub type st_mysqlnd_plugin_header = php_zend_layout::StMysqlndPluginHeader<C2RustUnnamed_0, C2RustUnnamed>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed {
-    pub plugin_shutdown: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> enum_func_status>,
-}
+pub type C2RustUnnamed = php_zend_layout::C2rustunnamedV12<enum_func_status>;
 pub type C2RustUnnamed_0 = php_zend_layout::C2rustunnamed0V15<MYSQLND_STATS, MYSQLND_STRING>;
 pub const check_null_id: mysqlnd_encoding_valid = 0;
 pub const mysqlnd_mbcharlen_null_id: mysqlnd_encoding_charlen = 0;

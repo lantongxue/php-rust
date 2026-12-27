@@ -1091,12 +1091,7 @@ pub type php_output_handler_context_func_t = Option<
     ) -> zend_result,
 >;
 pub type _php_output_handler = php_zend_layout::PhpOutputHandler<C2RustUnnamed_30, zend_string, php_output_buffer>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_30 {
-    pub user: *mut php_output_handler_user_func_t,
-    pub internal: php_output_handler_context_func_t,
-}
+pub type C2RustUnnamed_30 = php_zend_layout::C2rustunnamed30V5<php_output_handler_user_func_t, php_output_handler_context_func_t>;
 pub type php_output_handler_user_func_t = _php_output_handler_user_func_t;
 pub type _php_output_handler_user_func_t = php_zend_layout::PhpOutputHandlerUserFunc<zval, zend_fcall_info, zend_fcall_info_cache>;
 pub type php_output_handler = _php_output_handler;
@@ -1303,11 +1298,7 @@ pub type _phpdbg_oplog_list = php_zend_layout::PhpdbgOplogList<phpdbg_oplog_entr
 pub type phpdbg_oplog_list = _phpdbg_oplog_list;
 pub type _zend_phpdbg_globals = php_zend_layout::ZendPhpdbgGlobals<C2RustUnnamed_39, C2RustUnnamed_38, zend_string, zval, HashTable, zend_execute_data, zend_op_array, FILE, zend_object, phpdbg_frame_t, phpdbg_lexer_data, phpdbg_param_t, sigaction, pthread_t, phpdbg_btree, phpdbg_watch_element, zend_file_handle, zend_compile_position, zend_arena, phpdbg_oplog_list, phpdbg_oplog_entry, php_stream, phpdbg_color_t, php_stream_wrapper, phpdbg_signal_safe_mem, sigjmp_buf>;
 pub type C2RustUnnamed_38 = php_zend_layout::C2rustunnamed38V2;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_39 {
-    pub fd: ::core::ffi::c_int,
-}
+pub type C2RustUnnamed_39 = php_zend_layout::C2rustunnamed39V2;
 pub type zend_phpdbg_globals = _zend_phpdbg_globals;
 pub type phpdbg_file_source = php_zend_layout::PhpdbgFileSource<zend_op_array>;
 #[derive(Copy, Clone)]

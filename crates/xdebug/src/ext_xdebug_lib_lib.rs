@@ -668,12 +668,7 @@ pub type xdebug_remote_handler = _xdebug_remote_handler;
 pub type _xdebug_remote_handler = php_zend_layout::XdebugRemoteHandler<zend_string, zval, xdebug_brk_info, function_stack_entry, xdebug_con>;
 pub type xdebug_coverage_globals_t = _xdebug_coverage_globals_t;
 pub type _xdebug_coverage_globals_t = php_zend_layout::XdebugCoverageGlobals<C2RustUnnamed_21, zend_string, xdebug_hash, xdebug_coverage_file, xdebug_path_info>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_21 {
-    pub size: ::core::ffi::c_uint,
-    pub last_branch_nr: *mut ::core::ffi::c_int,
-}
+pub type C2RustUnnamed_21 = php_zend_layout::C2rustunnamed21V19;
 pub type xdebug_coverage_file = php_zend_layout::XdebugCoverageFile<zend_string, xdebug_hash>;
 pub type zend_xdebug_globals = _zend_xdebug_globals;
 pub type _zend_xdebug_globals = php_zend_layout::ZendXdebugGlobals<C2RustUnnamed_16, C2RustUnnamed_22>;

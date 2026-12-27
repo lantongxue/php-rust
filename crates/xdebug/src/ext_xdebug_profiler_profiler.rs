@@ -676,12 +676,7 @@ pub struct _xdebug_call_entry {
     pub mem_used: ::core::ffi::c_long,
 }
 pub type sapi_header_line = php_zend_layout::SapiHeaderLine<C2RustUnnamed_23>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_23 {
-    pub response_code: zend_long,
-    pub header_len: size_t,
-}
+pub type C2RustUnnamed_23 = php_zend_layout::C2rustunnamed23V14;
 pub type sapi_header_op_enum = ::core::ffi::c_uint;
 pub const SAPI_HEADER_SET_STATUS: sapi_header_op_enum = 5;
 pub const SAPI_HEADER_DELETE_ALL: sapi_header_op_enum = 4;
