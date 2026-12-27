@@ -5,10 +5,7 @@ pub type _xmlAutomataState = php_xml_layout::Xmlautomatastate;
 pub type _xmlAutomata = php_xml_layout::Xmlautomata;
 pub type _xmlValidState = php_xml_layout::Xmlvalidstate;
 pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
-#[repr(C)]
-pub struct lxb_dom_document_css {
-    _private: [u8; 0],
-}
+pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCss;
 pub type lxb_html_form_element = php_lexbor_layout::LxbHtmlFormElement;
 pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElement;
 pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElement;

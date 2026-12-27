@@ -5,12 +5,7 @@ pub type __int16_t = i16;
 pub type __uint64_t = u64;
 pub type int16_t = __int16_t;
 pub type uint64_t = __uint64_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_diyfp_t {
-    pub significand: uint64_t,
-    pub exp: ::core::ffi::c_int,
-}
+pub type lexbor_diyfp_t = php_lexbor_layout::LexborDiyfp;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct lexbor_diyfp_cpe_t {

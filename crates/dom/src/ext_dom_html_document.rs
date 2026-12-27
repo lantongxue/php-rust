@@ -12,10 +12,7 @@ pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
 pub struct lxb_dom_element {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct lxb_dom_document_css {
-    _private: [u8; 0],
-}
+pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCss;
 #[repr(C)]
 pub struct lxb_dom_document_type {
     _private: [u8; 0],

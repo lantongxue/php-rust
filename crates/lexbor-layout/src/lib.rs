@@ -3019,3 +3019,77 @@ impl Clone for LxbHtmlElementV2 {
         *self
     }
 }
+
+/// lexbor_diyfp_t (shared layout, round 83).
+#[repr(C)]
+pub struct LexborDiyfp {
+    pub significand: u64,
+    pub exp: core::ffi::c_int,
+}
+impl Copy for LexborDiyfp {}
+impl Clone for LexborDiyfp {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_dom_document_css (shared layout, round 83).
+#[repr(C)]
+pub struct LxbDomDocumentCss {
+    _private: [u8; 0],
+}
+impl Copy for LxbDomDocumentCss {}
+impl Clone for LxbDomDocumentCss {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_dom_document_type (shared layout, round 83).
+#[repr(C)]
+pub struct LxbDomDocumentTypeV2<LxbDomNode, LxbDomAttrId, LexborStr> {
+    pub node: LxbDomNode,
+    pub name: LxbDomAttrId,
+    pub public_id: LexborStr,
+    pub system_id: LexborStr,
+}
+impl<LxbDomNode: Copy, LxbDomAttrId: Copy, LexborStr: Copy> Copy for LxbDomDocumentTypeV2<LxbDomNode, LxbDomAttrId, LexborStr> {}
+impl<LxbDomNode: Copy, LxbDomAttrId: Copy, LexborStr: Copy> Clone for LxbDomDocumentTypeV2<LxbDomNode, LxbDomAttrId, LexborStr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_encoding_data (shared layout, round 83).
+#[repr(C)]
+pub struct LxbEncodingDataV2<LxbEncoding, LxbEncodingEncodeF, LxbEncodingDecodeF, LxbEncodingEncodeSingleF, LxbEncodingDecodeSingleF, LxbChar> {
+    pub encoding: LxbEncoding,
+    pub encode: LxbEncodingEncodeF,
+    pub decode: LxbEncodingDecodeF,
+    pub encode_single: LxbEncodingEncodeSingleF,
+    pub decode_single: LxbEncodingDecodeSingleF,
+    pub name: *mut LxbChar,
+}
+impl<LxbEncoding: Copy, LxbEncodingEncodeF: Copy, LxbEncodingDecodeF: Copy, LxbEncodingEncodeSingleF: Copy, LxbEncodingDecodeSingleF: Copy, LxbChar> Copy for LxbEncodingDataV2<LxbEncoding, LxbEncodingEncodeF, LxbEncodingDecodeF, LxbEncodingEncodeSingleF, LxbEncodingDecodeSingleF, LxbChar> {}
+impl<LxbEncoding: Copy, LxbEncodingEncodeF: Copy, LxbEncodingDecodeF: Copy, LxbEncodingEncodeSingleF: Copy, LxbEncodingDecodeSingleF: Copy, LxbChar> Clone for LxbEncodingDataV2<LxbEncoding, LxbEncodingEncodeF, LxbEncodingDecodeF, LxbEncodingEncodeSingleF, LxbEncodingDecodeSingleF, LxbChar> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_rule (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssRuleV2<LxbCssRuleType, LxbCssRule, LxbCssMemory> {
+    pub type_0: LxbCssRuleType,
+    pub next: *mut LxbCssRule,
+    pub prev: *mut LxbCssRule,
+    pub parent: *mut LxbCssRule,
+    pub memory: *mut LxbCssMemory,
+    pub ref_count: usize,
+}
+impl<LxbCssRuleType: Copy, LxbCssRule, LxbCssMemory> Copy for LxbCssRuleV2<LxbCssRuleType, LxbCssRule, LxbCssMemory> {}
+impl<LxbCssRuleType: Copy, LxbCssRule, LxbCssMemory> Clone for LxbCssRuleV2<LxbCssRuleType, LxbCssRule, LxbCssMemory> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

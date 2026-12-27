@@ -25,12 +25,7 @@ pub type __uint64_t = u64;
 pub type uint32_t = __uint32_t;
 pub type uint64_t = __uint64_t;
 pub type lxb_char_t = ::core::ffi::c_uchar;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_diyfp_t {
-    pub significand: uint64_t,
-    pub exp: ::core::ffi::c_int,
-}
+pub type lexbor_diyfp_t = php_lexbor_layout::LexborDiyfp;
 pub type C2RustUnnamed = php_zend_layout::C2rustunnamedV7;
 pub const LEXBOR_DBL_SIGNIFICAND_SIZE: ::core::ffi::c_int = 52 as ::core::ffi::c_int;
 pub const LEXBOR_DBL_EXPONENT_BIAS: ::core::ffi::c_int = 0x3ff as ::core::ffi::c_int
