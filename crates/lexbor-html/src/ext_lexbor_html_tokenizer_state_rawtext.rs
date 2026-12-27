@@ -185,14 +185,7 @@ pub struct lxb_html_token_attr {
     pub type_0: lxb_html_token_attr_type_t,
 }
 pub type lxb_html_token_attr_type_t = ::core::ffi::c_int;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_dom_attr_data_t {
-    pub entry: lexbor_hash_entry_t,
-    pub attr_id: lxb_dom_attr_id_t,
-    pub ref_count: size_t,
-    pub read_only: bool,
-}
+pub type lxb_dom_attr_data_t = php_lexbor_layout::LxbDomAttrData<lexbor_hash_entry_t>;
 pub type lxb_dom_attr_id_t = uintptr_t;
 pub type lexbor_hash_entry_t = lexbor_hash_entry;
 pub type lexbor_hash_entry = php_lexbor_layout::LexborHashEntry;
