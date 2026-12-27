@@ -175,14 +175,7 @@ pub type lexbor_hash_t = lexbor_hash;
 pub type lexbor_hash = php_lexbor_layout::LexborHash;
 pub type lexbor_hash_insert_t = lexbor_hash_insert;
 pub type lexbor_str_t = php_lexbor_layout::LexborStr;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_shs_entry_t {
-    pub key: *mut ::core::ffi::c_char,
-    pub value: *mut ::core::ffi::c_void,
-    pub key_len: size_t,
-    pub next: size_t,
-}
+pub type lexbor_shs_entry_t = php_lexbor_layout::LexborShsEntry;
 pub type lxb_ns_id_t = uintptr_t;
 pub type lxb_ns_prefix_id_t = uintptr_t;
 pub type C2RustUnnamed_1 = ::core::ffi::c_uint;

@@ -536,14 +536,7 @@ pub struct lxb_css_selectors_pseudo_data_t {
     pub length: size_t,
     pub id: ::core::ffi::c_uint,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_shs_entry_t {
-    pub key: *mut ::core::ffi::c_char,
-    pub value: *mut ::core::ffi::c_void,
-    pub key_len: size_t,
-    pub next: size_t,
-}
+pub type lexbor_shs_entry_t = php_lexbor_layout::LexborShsEntry;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

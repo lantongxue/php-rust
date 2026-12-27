@@ -644,14 +644,7 @@ pub const LXB_CSS_VALUE_UNSET: C2RustUnnamed_6 = 3;
 pub const LXB_CSS_VALUE_INHERIT: C2RustUnnamed_6 = 2;
 pub const LXB_CSS_VALUE_INITIAL: C2RustUnnamed_6 = 1;
 pub const LXB_CSS_VALUE__UNDEF: C2RustUnnamed_6 = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_shs_entry_t {
-    pub key: *mut ::core::ffi::c_char,
-    pub value: *mut ::core::ffi::c_void,
-    pub key_len: size_t,
-    pub next: size_t,
-}
+pub type lexbor_shs_entry_t = php_lexbor_layout::LexborShsEntry;
 pub const LXB_CSS_COLOR_OKLCH: C2RustUnnamed_7 = 227;
 pub const LXB_CSS_COLOR_LCH: C2RustUnnamed_7 = 225;
 pub const LXB_CSS_COLOR_OKLAB: C2RustUnnamed_7 = 226;

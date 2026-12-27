@@ -1,10 +1,7 @@
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
-#[repr(C)]
-pub struct _xmlHashTable {
-    _private: [u8; 0],
-}
+pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 extern "C" {
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -382,31 +379,7 @@ pub type zend_object_free_obj_t = Option<unsafe extern "C" fn(*mut zend_object) 
 pub type xmlChar = ::core::ffi::c_uchar;
 pub type xmlEntityPtr = *mut xmlEntity;
 pub type xmlEntity = _xmlEntity;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlEntity {
-    pub _private: *mut ::core::ffi::c_void,
-    pub type_0: xmlElementType,
-    pub name: *const xmlChar,
-    pub children: *mut _xmlNode,
-    pub last: *mut _xmlNode,
-    pub parent: *mut _xmlDtd,
-    pub next: *mut _xmlNode,
-    pub prev: *mut _xmlNode,
-    pub doc: *mut _xmlDoc,
-    pub orig: *mut xmlChar,
-    pub content: *mut xmlChar,
-    pub length: ::core::ffi::c_int,
-    pub etype: xmlEntityType,
-    pub ExternalID: *const xmlChar,
-    pub SystemID: *const xmlChar,
-    pub nexte: *mut _xmlEntity,
-    pub URI: *const xmlChar,
-    pub owner: ::core::ffi::c_int,
-    pub checked: ::core::ffi::c_int,
-    pub flags: ::core::ffi::c_int,
-    pub expandedSize: ::core::ffi::c_ulong,
-}
+pub type _xmlEntity = php_xml_layout::Xmlentity<xmlElementType, xmlChar, _xmlNode, _xmlDtd, _xmlDoc, xmlEntityType>;
 pub type xmlEntityType = ::core::ffi::c_uint;
 pub const XML_INTERNAL_PREDEFINED_ENTITY: xmlEntityType = 6;
 pub const XML_EXTERNAL_PARAMETER_ENTITY: xmlEntityType = 5;

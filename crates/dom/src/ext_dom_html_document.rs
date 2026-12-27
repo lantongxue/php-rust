@@ -1128,12 +1128,7 @@ pub const LXB_HTML_TOKENIZER_ERROR_ABOFDIINNUCHRE: lxb_html_tokenizer_error_id_t
 pub const LXB_HTML_TOKENIZER_ERROR_ABDOSYID: lxb_html_tokenizer_error_id_t = 2;
 pub const LXB_HTML_TOKENIZER_ERROR_ABDOPUID: lxb_html_tokenizer_error_id_t = 1;
 pub const LXB_HTML_TOKENIZER_ERROR_ABCLOFEMCO: lxb_html_tokenizer_error_id_t = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_tokenizer_error_t {
-    pub pos: *const lxb_char_t,
-    pub id: lxb_html_tokenizer_error_id_t,
-}
+pub type lxb_html_tokenizer_error_t = php_lexbor_layout::LxbHtmlTokenizerError<lxb_char_t, lxb_html_tokenizer_error_id_t>;
 pub type lxb_html_tree_error_id_t = ::core::ffi::c_uint;
 pub const LXB_HTML_RULES_ERROR_LAST_ENTRY: lxb_html_tree_error_id_t = 42;
 pub const LXB_HTML_RULES_ERROR_OPPAOPOPINSC: lxb_html_tree_error_id_t = 41;
@@ -1279,22 +1274,7 @@ pub type lxb_encoding_decode_single_f = Option<
         *const lxb_char_t,
     ) -> lxb_codepoint_t,
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_encoding_decode_t {
-    pub encoding_data: *const lxb_encoding_data_t,
-    pub buffer_out: *mut lxb_codepoint_t,
-    pub buffer_length: size_t,
-    pub buffer_used: size_t,
-    pub replace_to: *const lxb_codepoint_t,
-    pub replace_len: size_t,
-    pub codepoint: lxb_codepoint_t,
-    pub second_codepoint: lxb_codepoint_t,
-    pub prepend: bool,
-    pub have_error: bool,
-    pub status: lxb_status_t,
-    pub u: C2RustUnnamed_18,
-}
+pub type lxb_encoding_decode_t = php_lexbor_layout::LxbEncodingDecode<C2RustUnnamed_18, lxb_encoding_data_t, lxb_codepoint_t, lxb_status_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_18 {
@@ -1341,17 +1321,7 @@ pub type lxb_encoding_encode_single_f = Option<
         lxb_codepoint_t,
     ) -> int8_t,
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_encoding_encode_t {
-    pub encoding_data: *const lxb_encoding_data_t,
-    pub buffer_out: *mut lxb_char_t,
-    pub buffer_length: size_t,
-    pub buffer_used: size_t,
-    pub replace_to: *const lxb_char_t,
-    pub replace_len: size_t,
-    pub state: ::core::ffi::c_uint,
-}
+pub type lxb_encoding_encode_t = php_lexbor_layout::LxbEncodingEncode<lxb_encoding_data_t, lxb_char_t>;
 pub type lxb_encoding_decode_f = Option<
     unsafe extern "C" fn(
         *mut lxb_encoding_decode_t,

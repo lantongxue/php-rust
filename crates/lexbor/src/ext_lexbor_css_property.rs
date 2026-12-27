@@ -2711,14 +2711,7 @@ pub type lxb_css_property_min_width_t = lxb_css_value_length_percentage_t;
 pub type lxb_css_property_min_height_t = lxb_css_value_length_percentage_t;
 pub type lxb_css_property_max_width_t = lxb_css_value_length_percentage_t;
 pub type lxb_css_property_max_height_t = lxb_css_value_length_percentage_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_shs_entry_t {
-    pub key: *mut ::core::ffi::c_char,
-    pub value: *mut ::core::ffi::c_void,
-    pub key_len: size_t,
-    pub next: size_t,
-}
+pub type lexbor_shs_entry_t = php_lexbor_layout::LexborShsEntry;
 static mut str_ws: lexbor_str_t = lexbor_str_t {
     data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
     length: 0,

@@ -1,10 +1,7 @@
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
-#[repr(C)]
-pub struct _xmlHashTable {
-    _private: [u8; 0],
-}
+pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 #[repr(C)]
 pub struct php_dom_ns_magic_token {
     _private: [u8; 0],

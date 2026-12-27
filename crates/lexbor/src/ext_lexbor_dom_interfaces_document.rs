@@ -498,14 +498,7 @@ pub struct lxb_ns_data_t {
     pub ref_count: size_t,
     pub read_only: bool,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_tag_data_t {
-    pub entry: lexbor_hash_entry_t,
-    pub tag_id: lxb_tag_id_t,
-    pub ref_count: size_t,
-    pub read_only: bool,
-}
+pub type lxb_tag_data_t = php_lexbor_layout::LxbTagData<lexbor_hash_entry_t, lxb_tag_id_t>;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

@@ -4,10 +4,7 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type _xmlDict = php_xml_layout::XmlDict;
-#[repr(C)]
-pub struct _xmlHashTable {
-    _private: [u8; 0],
-}
+pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 #[repr(C)]
 pub struct _xmlXPathCompExpr {
     _private: [u8; 0],
@@ -594,23 +591,7 @@ pub const XML_ATTRIBUTE_IDREF: xmlAttributeType = 3;
 pub const XML_ATTRIBUTE_ID: xmlAttributeType = 2;
 pub const XML_ATTRIBUTE_CDATA: xmlAttributeType = 1;
 pub type xmlError = _xmlError;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlError {
-    pub domain: ::core::ffi::c_int,
-    pub code: ::core::ffi::c_int,
-    pub message: *mut ::core::ffi::c_char,
-    pub level: xmlErrorLevel,
-    pub file: *mut ::core::ffi::c_char,
-    pub line: ::core::ffi::c_int,
-    pub str1: *mut ::core::ffi::c_char,
-    pub str2: *mut ::core::ffi::c_char,
-    pub str3: *mut ::core::ffi::c_char,
-    pub int1: ::core::ffi::c_int,
-    pub int2: ::core::ffi::c_int,
-    pub ctxt: *mut ::core::ffi::c_void,
-    pub node: *mut ::core::ffi::c_void,
-}
+pub type _xmlError = php_xml_layout::Xmlerror<xmlErrorLevel>;
 pub type xmlErrorLevel = ::core::ffi::c_uint;
 pub const XML_ERR_FATAL: xmlErrorLevel = 3;
 pub const XML_ERR_ERROR: xmlErrorLevel = 2;

@@ -664,14 +664,7 @@ pub const LXB_CSS_AT_RULE_MEDIA: C2RustUnnamed_2 = 3;
 pub const LXB_CSS_AT_RULE_FONT_FACE: C2RustUnnamed_2 = 2;
 pub const LXB_CSS_AT_RULE__CUSTOM: C2RustUnnamed_2 = 1;
 pub const LXB_CSS_AT_RULE__UNDEF: C2RustUnnamed_2 = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_shs_entry_t {
-    pub key: *mut ::core::ffi::c_char,
-    pub value: *mut ::core::ffi::c_void,
-    pub key_len: size_t,
-    pub next: size_t,
-}
+pub type lexbor_shs_entry_t = php_lexbor_layout::LexborShsEntry;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

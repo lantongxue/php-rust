@@ -606,14 +606,7 @@ pub struct lxb_ns_data_t {
     pub ref_count: size_t,
     pub read_only: bool,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_tag_data_t {
-    pub entry: lexbor_hash_entry_t,
-    pub tag_id: lxb_tag_id_t,
-    pub ref_count: size_t,
-    pub read_only: bool,
-}
+pub type lxb_tag_data_t = php_lexbor_layout::LxbTagData<lexbor_hash_entry_t, lxb_tag_id_t>;
 pub type lxb_dom_attr_data_t = php_lexbor_layout::LxbDomAttrData<lexbor_hash_entry_t>;
 pub const LXB_DOM_ATTR__LAST_ENTRY: C2RustUnnamed_3 = 37;
 pub const LXB_DOM_ATTR__UNDEF: C2RustUnnamed_3 = 0;

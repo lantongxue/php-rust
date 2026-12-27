@@ -774,17 +774,7 @@ pub type zend_executor_globals = _zend_executor_globals;
 pub type xmlChar = ::core::ffi::c_uchar;
 pub type xmlCharEncodingHandlerPtr = *mut xmlCharEncodingHandler;
 pub type xmlCharEncodingHandler = _xmlCharEncodingHandler;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlCharEncodingHandler {
-    pub name: *mut ::core::ffi::c_char,
-    pub input: xmlCharEncodingInputFunc,
-    pub output: xmlCharEncodingOutputFunc,
-    pub iconv_in: iconv_t,
-    pub iconv_out: iconv_t,
-    pub uconv_in: *mut uconv_t,
-    pub uconv_out: *mut uconv_t,
-}
+pub type _xmlCharEncodingHandler = php_xml_layout::Xmlcharencodinghandler<xmlCharEncodingInputFunc, xmlCharEncodingOutputFunc, iconv_t, uconv_t>;
 pub type uconv_t = _uconv_t;
 #[derive(Copy, Clone)]
 #[repr(C)]

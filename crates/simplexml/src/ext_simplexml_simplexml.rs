@@ -8,10 +8,7 @@ pub type _xmlDict = php_xml_layout::XmlDict;
 pub struct _xmlXPathCompExpr {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct _xmlHashTable {
-    _private: [u8; 0],
-}
+pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 extern "C" {
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
@@ -863,23 +860,7 @@ pub struct _xmlXPathContext {
 pub type xmlDictPtr = *mut xmlDict;
 pub type xmlDict = _xmlDict;
 pub type xmlError = _xmlError;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlError {
-    pub domain: ::core::ffi::c_int,
-    pub code: ::core::ffi::c_int,
-    pub message: *mut ::core::ffi::c_char,
-    pub level: xmlErrorLevel,
-    pub file: *mut ::core::ffi::c_char,
-    pub line: ::core::ffi::c_int,
-    pub str1: *mut ::core::ffi::c_char,
-    pub str2: *mut ::core::ffi::c_char,
-    pub str3: *mut ::core::ffi::c_char,
-    pub int1: ::core::ffi::c_int,
-    pub int2: ::core::ffi::c_int,
-    pub ctxt: *mut ::core::ffi::c_void,
-    pub node: *mut ::core::ffi::c_void,
-}
+pub type _xmlError = php_xml_layout::Xmlerror<xmlErrorLevel>;
 pub type xmlErrorLevel = ::core::ffi::c_uint;
 pub const XML_ERR_FATAL: xmlErrorLevel = 3;
 pub const XML_ERR_ERROR: xmlErrorLevel = 2;

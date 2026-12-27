@@ -91,14 +91,7 @@ pub union C2RustUnnamed {
 pub type lexbor_hash_t = lexbor_hash;
 pub type lexbor_hash = php_lexbor_layout::LexborHash;
 pub type lexbor_hash_insert_t = lexbor_hash_insert;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_shs_entry_t {
-    pub key: *mut ::core::ffi::c_char,
-    pub value: *mut ::core::ffi::c_void,
-    pub key_len: size_t,
-    pub next: size_t,
-}
+pub type lexbor_shs_entry_t = php_lexbor_layout::LexborShsEntry;
 pub type lxb_tag_id_t = uintptr_t;
 pub type C2RustUnnamed_0 = ::core::ffi::c_uint;
 pub const LXB_TAG__LAST_ENTRY: C2RustUnnamed_0 = 198;
@@ -300,14 +293,7 @@ pub const LXB_TAG__DOCUMENT: C2RustUnnamed_0 = 3;
 pub const LXB_TAG__TEXT: C2RustUnnamed_0 = 2;
 pub const LXB_TAG__END_OF_FILE: C2RustUnnamed_0 = 1;
 pub const LXB_TAG__UNDEF: C2RustUnnamed_0 = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_tag_data_t {
-    pub entry: lexbor_hash_entry_t,
-    pub tag_id: lxb_tag_id_t,
-    pub ref_count: size_t,
-    pub read_only: bool,
-}
+pub type lxb_tag_data_t = php_lexbor_layout::LxbTagData<lexbor_hash_entry_t, lxb_tag_id_t>;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

@@ -11,10 +11,7 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type _xmlDict = php_xml_layout::XmlDict;
-#[repr(C)]
-pub struct _xmlHashTable {
-    _private: [u8; 0],
-}
+pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 #[repr(C)]
 pub struct php_dom_ns_magic_token {
     _private: [u8; 0],

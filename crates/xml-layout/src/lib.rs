@@ -279,3 +279,101 @@ impl<Props, Header, Handlers> PhpLibxmlRefObj<Props, Header, Handlers> {
         self.class_type_quirks_mode = bits.to_le_bytes();
     }
 }
+
+/// _xmlHashTable (shared layout, round 81).
+#[repr(C)]
+pub struct Xmlhashtable {
+    _private: [u8; 0],
+}
+impl Copy for Xmlhashtable {}
+impl Clone for Xmlhashtable {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xmlCharEncodingHandler (shared layout, round 81).
+#[repr(C)]
+pub struct Xmlcharencodinghandler<Xmlcharencodinginputfunc, Xmlcharencodingoutputfunc, Iconv, Uconv> {
+    pub name: *mut core::ffi::c_char,
+    pub input: Xmlcharencodinginputfunc,
+    pub output: Xmlcharencodingoutputfunc,
+    pub iconv_in: Iconv,
+    pub iconv_out: Iconv,
+    pub uconv_in: *mut Uconv,
+    pub uconv_out: *mut Uconv,
+}
+impl<Xmlcharencodinginputfunc: Copy, Xmlcharencodingoutputfunc: Copy, Iconv: Copy, Uconv> Copy for Xmlcharencodinghandler<Xmlcharencodinginputfunc, Xmlcharencodingoutputfunc, Iconv, Uconv> {}
+impl<Xmlcharencodinginputfunc: Copy, Xmlcharencodingoutputfunc: Copy, Iconv: Copy, Uconv> Clone for Xmlcharencodinghandler<Xmlcharencodinginputfunc, Xmlcharencodingoutputfunc, Iconv, Uconv> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xmlError (shared layout, round 81).
+#[repr(C)]
+pub struct Xmlerror<Xmlerrorlevel> {
+    pub domain: core::ffi::c_int,
+    pub code: core::ffi::c_int,
+    pub message: *mut core::ffi::c_char,
+    pub level: Xmlerrorlevel,
+    pub file: *mut core::ffi::c_char,
+    pub line: core::ffi::c_int,
+    pub str1: *mut core::ffi::c_char,
+    pub str2: *mut core::ffi::c_char,
+    pub str3: *mut core::ffi::c_char,
+    pub int1: core::ffi::c_int,
+    pub int2: core::ffi::c_int,
+    pub ctxt: *mut core::ffi::c_void,
+    pub node: *mut core::ffi::c_void,
+}
+impl<Xmlerrorlevel: Copy> Copy for Xmlerror<Xmlerrorlevel> {}
+impl<Xmlerrorlevel: Copy> Clone for Xmlerror<Xmlerrorlevel> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xmlBuf (shared layout, round 81).
+#[repr(C)]
+pub struct Xmlbuf {
+    _private: [u8; 0],
+}
+impl Copy for Xmlbuf {}
+impl Clone for Xmlbuf {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xmlEntity (shared layout, round 81).
+#[repr(C)]
+pub struct Xmlentity<Xmlelementtype, Xmlchar, Xmlnode, Xmldtd, Xmldoc, Xmlentitytype> {
+    pub _private: *mut core::ffi::c_void,
+    pub type_0: Xmlelementtype,
+    pub name: *const Xmlchar,
+    pub children: *mut Xmlnode,
+    pub last: *mut Xmlnode,
+    pub parent: *mut Xmldtd,
+    pub next: *mut Xmlnode,
+    pub prev: *mut Xmlnode,
+    pub doc: *mut Xmldoc,
+    pub orig: *mut Xmlchar,
+    pub content: *mut Xmlchar,
+    pub length: core::ffi::c_int,
+    pub etype: Xmlentitytype,
+    pub ExternalID: *const Xmlchar,
+    pub SystemID: *const Xmlchar,
+    pub nexte: *mut Self,
+    pub URI: *const Xmlchar,
+    pub owner: core::ffi::c_int,
+    pub checked: core::ffi::c_int,
+    pub flags: core::ffi::c_int,
+    pub expandedSize: core::ffi::c_ulong,
+}
+impl<Xmlelementtype: Copy, Xmlchar, Xmlnode, Xmldtd, Xmldoc, Xmlentitytype: Copy> Copy for Xmlentity<Xmlelementtype, Xmlchar, Xmlnode, Xmldtd, Xmldoc, Xmlentitytype> {}
+impl<Xmlelementtype: Copy, Xmlchar, Xmlnode, Xmldtd, Xmldoc, Xmlentitytype: Copy> Clone for Xmlentity<Xmlelementtype, Xmlchar, Xmlnode, Xmldtd, Xmldoc, Xmlentitytype> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

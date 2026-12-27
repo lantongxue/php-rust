@@ -586,14 +586,7 @@ pub const LXB_DOM_ATTR_ALT: C2RustUnnamed_3 = 2;
 pub const LXB_DOM_ATTR_ACTIVE: C2RustUnnamed_3 = 1;
 pub const LXB_DOM_ATTR__UNDEF: C2RustUnnamed_3 = 0;
 pub type lxb_dom_attr_data_t = php_lexbor_layout::LxbDomAttrData<lexbor_hash_entry_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_tag_data_t {
-    pub entry: lexbor_hash_entry_t,
-    pub tag_id: lxb_tag_id_t,
-    pub ref_count: size_t,
-    pub read_only: bool,
-}
+pub type lxb_tag_data_t = php_lexbor_layout::LxbTagData<lexbor_hash_entry_t, lxb_tag_id_t>;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

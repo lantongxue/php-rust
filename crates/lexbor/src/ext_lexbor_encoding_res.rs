@@ -1002,22 +1002,7 @@ pub type lxb_encoding_decode_single_f = Option<
         *const lxb_char_t,
     ) -> lxb_codepoint_t,
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_encoding_decode_t {
-    pub encoding_data: *const lxb_encoding_data_t,
-    pub buffer_out: *mut lxb_codepoint_t,
-    pub buffer_length: size_t,
-    pub buffer_used: size_t,
-    pub replace_to: *const lxb_codepoint_t,
-    pub replace_len: size_t,
-    pub codepoint: lxb_codepoint_t,
-    pub second_codepoint: lxb_codepoint_t,
-    pub prepend: bool,
-    pub have_error: bool,
-    pub status: lxb_status_t,
-    pub u: C2RustUnnamed,
-}
+pub type lxb_encoding_decode_t = php_lexbor_layout::LxbEncodingDecode<C2RustUnnamed, lxb_encoding_data_t, lxb_codepoint_t, lxb_status_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed {
@@ -1036,17 +1021,7 @@ pub type lxb_encoding_encode_single_f = Option<
         lxb_codepoint_t,
     ) -> int8_t,
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_encoding_encode_t {
-    pub encoding_data: *const lxb_encoding_data_t,
-    pub buffer_out: *mut lxb_char_t,
-    pub buffer_length: size_t,
-    pub buffer_used: size_t,
-    pub replace_to: *const lxb_char_t,
-    pub replace_len: size_t,
-    pub state: ::core::ffi::c_uint,
-}
+pub type lxb_encoding_encode_t = php_lexbor_layout::LxbEncodingEncode<lxb_encoding_data_t, lxb_char_t>;
 pub type lxb_encoding_decode_f = Option<
     unsafe extern "C" fn(
         *mut lxb_encoding_decode_t,
@@ -1061,14 +1036,7 @@ pub type lxb_encoding_encode_f = Option<
         *const lxb_codepoint_t,
     ) -> lxb_status_t,
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_shs_entry_t {
-    pub key: *mut ::core::ffi::c_char,
-    pub value: *mut ::core::ffi::c_void,
-    pub key_len: size_t,
-    pub next: size_t,
-}
+pub type lexbor_shs_entry_t = php_lexbor_layout::LexborShsEntry;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

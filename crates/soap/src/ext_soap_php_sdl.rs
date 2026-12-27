@@ -731,17 +731,7 @@ pub type php_file_globals = php_zend_layout::PhpFileGlobals<HashTable, php_strea
 pub type xmlChar = ::core::ffi::c_uchar;
 pub type xmlCharEncodingHandlerPtr = *mut xmlCharEncodingHandler;
 pub type xmlCharEncodingHandler = _xmlCharEncodingHandler;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlCharEncodingHandler {
-    pub name: *mut ::core::ffi::c_char,
-    pub input: xmlCharEncodingInputFunc,
-    pub output: xmlCharEncodingOutputFunc,
-    pub iconv_in: iconv_t,
-    pub iconv_out: iconv_t,
-    pub uconv_in: *mut uconv_t,
-    pub uconv_out: *mut uconv_t,
-}
+pub type _xmlCharEncodingHandler = php_xml_layout::Xmlcharencodinghandler<xmlCharEncodingInputFunc, xmlCharEncodingOutputFunc, iconv_t, uconv_t>;
 pub type uconv_t = _uconv_t;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -811,23 +801,7 @@ pub const XML_ATTRIBUTE_IDREF: xmlAttributeType = 3;
 pub const XML_ATTRIBUTE_ID: xmlAttributeType = 2;
 pub const XML_ATTRIBUTE_CDATA: xmlAttributeType = 1;
 pub type xmlError = _xmlError;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlError {
-    pub domain: ::core::ffi::c_int,
-    pub code: ::core::ffi::c_int,
-    pub message: *mut ::core::ffi::c_char,
-    pub level: xmlErrorLevel,
-    pub file: *mut ::core::ffi::c_char,
-    pub line: ::core::ffi::c_int,
-    pub str1: *mut ::core::ffi::c_char,
-    pub str2: *mut ::core::ffi::c_char,
-    pub str3: *mut ::core::ffi::c_char,
-    pub int1: ::core::ffi::c_int,
-    pub int2: ::core::ffi::c_int,
-    pub ctxt: *mut ::core::ffi::c_void,
-    pub node: *mut ::core::ffi::c_void,
-}
+pub type _xmlError = php_xml_layout::Xmlerror<xmlErrorLevel>;
 pub type xmlErrorLevel = ::core::ffi::c_uint;
 pub const XML_ERR_FATAL: xmlErrorLevel = 3;
 pub const XML_ERR_ERROR: xmlErrorLevel = 2;

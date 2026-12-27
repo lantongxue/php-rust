@@ -3,19 +3,13 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
-#[repr(C)]
-pub struct _xmlBuf {
-    _private: [u8; 0],
-}
+pub type _xmlBuf = php_xml_layout::Xmlbuf;
 #[repr(C)]
 pub struct UConverter {
     _private: [u8; 0],
 }
 pub type _xmlDict = php_xml_layout::XmlDict;
-#[repr(C)]
-pub struct _xmlHashTable {
-    _private: [u8; 0],
-}
+pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 #[repr(C)]
 pub struct _xmlStartTag {
     _private: [u8; 0],
@@ -933,17 +927,7 @@ pub type xmlBufPtr = *mut xmlBuf;
 pub type xmlBuf = _xmlBuf;
 pub type xmlCharEncodingHandlerPtr = *mut xmlCharEncodingHandler;
 pub type xmlCharEncodingHandler = _xmlCharEncodingHandler;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlCharEncodingHandler {
-    pub name: *mut ::core::ffi::c_char,
-    pub input: xmlCharEncodingInputFunc,
-    pub output: xmlCharEncodingOutputFunc,
-    pub iconv_in: iconv_t,
-    pub iconv_out: iconv_t,
-    pub uconv_in: *mut uconv_t,
-    pub uconv_out: *mut uconv_t,
-}
+pub type _xmlCharEncodingHandler = php_xml_layout::Xmlcharencodinghandler<xmlCharEncodingInputFunc, xmlCharEncodingOutputFunc, iconv_t, uconv_t>;
 pub type uconv_t = _uconv_t;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1031,31 +1015,7 @@ pub struct _xmlParserInput {
 }
 pub type xmlEntityPtr = *mut xmlEntity;
 pub type xmlEntity = _xmlEntity;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlEntity {
-    pub _private: *mut ::core::ffi::c_void,
-    pub type_0: xmlElementType,
-    pub name: *const xmlChar,
-    pub children: *mut _xmlNode,
-    pub last: *mut _xmlNode,
-    pub parent: *mut _xmlDtd,
-    pub next: *mut _xmlNode,
-    pub prev: *mut _xmlNode,
-    pub doc: *mut _xmlDoc,
-    pub orig: *mut xmlChar,
-    pub content: *mut xmlChar,
-    pub length: ::core::ffi::c_int,
-    pub etype: xmlEntityType,
-    pub ExternalID: *const xmlChar,
-    pub SystemID: *const xmlChar,
-    pub nexte: *mut _xmlEntity,
-    pub URI: *const xmlChar,
-    pub owner: ::core::ffi::c_int,
-    pub checked: ::core::ffi::c_int,
-    pub flags: ::core::ffi::c_int,
-    pub expandedSize: ::core::ffi::c_ulong,
-}
+pub type _xmlEntity = php_xml_layout::Xmlentity<xmlElementType, xmlChar, _xmlNode, _xmlDtd, _xmlDoc, xmlEntityType>;
 pub type xmlEntityType = ::core::ffi::c_uint;
 pub const XML_INTERNAL_PREDEFINED_ENTITY: xmlEntityType = 6;
 pub const XML_EXTERNAL_PARAMETER_ENTITY: xmlEntityType = 5;
@@ -1217,23 +1177,7 @@ pub const XML_PARSE_SAX: xmlParserMode = 2;
 pub const XML_PARSE_DOM: xmlParserMode = 1;
 pub const XML_PARSE_UNKNOWN: xmlParserMode = 0;
 pub type xmlError = _xmlError;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlError {
-    pub domain: ::core::ffi::c_int,
-    pub code: ::core::ffi::c_int,
-    pub message: *mut ::core::ffi::c_char,
-    pub level: xmlErrorLevel,
-    pub file: *mut ::core::ffi::c_char,
-    pub line: ::core::ffi::c_int,
-    pub str1: *mut ::core::ffi::c_char,
-    pub str2: *mut ::core::ffi::c_char,
-    pub str3: *mut ::core::ffi::c_char,
-    pub int1: ::core::ffi::c_int,
-    pub int2: ::core::ffi::c_int,
-    pub ctxt: *mut ::core::ffi::c_void,
-    pub node: *mut ::core::ffi::c_void,
-}
+pub type _xmlError = php_xml_layout::Xmlerror<xmlErrorLevel>;
 pub type xmlErrorLevel = ::core::ffi::c_uint;
 pub const XML_ERR_FATAL: xmlErrorLevel = 3;
 pub const XML_ERR_ERROR: xmlErrorLevel = 2;

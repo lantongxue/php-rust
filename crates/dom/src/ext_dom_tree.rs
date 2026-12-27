@@ -1,10 +1,7 @@
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
-#[repr(C)]
-pub struct _xmlHashTable {
-    _private: [u8; 0],
-}
+pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 extern "C" {
     fn zend_zval_type_name(arg: *const zval) -> *const ::core::ffi::c_char;
     fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;

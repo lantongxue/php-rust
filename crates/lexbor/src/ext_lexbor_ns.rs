@@ -35,14 +35,7 @@ pub type uint32_t = __uint32_t;
 pub type uintptr_t = usize;
 pub type lxb_char_t = ::core::ffi::c_uchar;
 pub type lxb_status_t = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_shs_entry_t {
-    pub key: *mut ::core::ffi::c_char,
-    pub value: *mut ::core::ffi::c_void,
-    pub key_len: size_t,
-    pub next: size_t,
-}
+pub type lexbor_shs_entry_t = php_lexbor_layout::LexborShsEntry;
 pub type lexbor_mem_chunk = php_lexbor_layout::LexborMemChunk;
 pub type lexbor_mem_chunk_t = lexbor_mem_chunk;
 pub type lexbor_mem = php_lexbor_layout::LexborMem;

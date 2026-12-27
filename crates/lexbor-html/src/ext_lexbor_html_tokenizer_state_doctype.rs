@@ -456,12 +456,7 @@ pub const LXB_HTML_TOKENIZER_ERROR_ABOFDIINNUCHRE: lxb_html_tokenizer_error_id_t
 pub const LXB_HTML_TOKENIZER_ERROR_ABDOSYID: lxb_html_tokenizer_error_id_t = 2;
 pub const LXB_HTML_TOKENIZER_ERROR_ABDOPUID: lxb_html_tokenizer_error_id_t = 1;
 pub const LXB_HTML_TOKENIZER_ERROR_ABCLOFEMCO: lxb_html_tokenizer_error_id_t = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_tokenizer_error_t {
-    pub pos: *const lxb_char_t,
-    pub id: lxb_html_tokenizer_error_id_t,
-}
+pub type lxb_html_tokenizer_error_t = php_lexbor_layout::LxbHtmlTokenizerError<lxb_char_t, lxb_html_tokenizer_error_id_t>;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

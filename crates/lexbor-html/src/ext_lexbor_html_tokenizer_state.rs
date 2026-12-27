@@ -379,14 +379,7 @@ pub const LXB_TAG__DOCUMENT: C2RustUnnamed_2 = 3;
 pub const LXB_TAG__TEXT: C2RustUnnamed_2 = 2;
 pub const LXB_TAG__END_OF_FILE: C2RustUnnamed_2 = 1;
 pub const LXB_TAG__UNDEF: C2RustUnnamed_2 = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_tag_data_t {
-    pub entry: lexbor_hash_entry_t,
-    pub tag_id: lxb_tag_id_t,
-    pub ref_count: size_t,
-    pub read_only: bool,
-}
+pub type lxb_tag_data_t = php_lexbor_layout::LxbTagData<lexbor_hash_entry_t, lxb_tag_id_t>;
 pub type lxb_html_token_type = ::core::ffi::c_uint;
 pub const LXB_HTML_TOKEN_TYPE_DONE: lxb_html_token_type = 8;
 pub const LXB_HTML_TOKEN_TYPE_FORCE_QUIRKS: lxb_html_token_type = 4;
@@ -448,12 +441,7 @@ pub const LXB_HTML_TOKENIZER_ERROR_ABOFDIINNUCHRE: lxb_html_tokenizer_error_id_t
 pub const LXB_HTML_TOKENIZER_ERROR_ABDOSYID: lxb_html_tokenizer_error_id_t = 2;
 pub const LXB_HTML_TOKENIZER_ERROR_ABDOPUID: lxb_html_tokenizer_error_id_t = 1;
 pub const LXB_HTML_TOKENIZER_ERROR_ABCLOFEMCO: lxb_html_tokenizer_error_id_t = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_tokenizer_error_t {
-    pub pos: *const lxb_char_t,
-    pub id: lxb_html_tokenizer_error_id_t,
-}
+pub type lxb_html_tokenizer_error_t = php_lexbor_layout::LxbHtmlTokenizerError<lxb_char_t, lxb_html_tokenizer_error_id_t>;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

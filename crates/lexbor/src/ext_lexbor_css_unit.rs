@@ -80,14 +80,7 @@ pub const LXB_CSS_UNIT_DURATION__LAST_ENTRY: C2RustUnnamed_5 = 34;
 pub const LXB_CSS_UNIT_S: C2RustUnnamed_5 = 33;
 pub const LXB_CSS_UNIT_MS: C2RustUnnamed_5 = 32;
 pub const LXB_CSS_UNIT_DURATION__BEGIN: C2RustUnnamed_5 = 32;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_shs_entry_t {
-    pub key: *mut ::core::ffi::c_char,
-    pub value: *mut ::core::ffi::c_void,
-    pub key_len: size_t,
-    pub next: size_t,
-}
+pub type lexbor_shs_entry_t = php_lexbor_layout::LexborShsEntry;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

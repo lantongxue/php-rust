@@ -1061,3 +1061,157 @@ impl<LxbCssSelectorList, LxbCssSelector, LxbCssSelectorCombinator: Copy, Uintptr
         *self
     }
 }
+
+/// lxb_dom_comment (shared layout, round 81).
+#[repr(C)]
+pub struct LxbDomComment {
+    pub _unused: [u8; 0],
+}
+impl Copy for LxbDomComment {}
+impl Clone for LxbDomComment {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_dom_character_data (shared layout, round 81).
+#[repr(C)]
+pub struct LxbDomCharacterData<LxbDomNode, LexborStr> {
+    pub node: LxbDomNode,
+    pub data: LexborStr,
+}
+impl<LxbDomNode: Copy, LexborStr: Copy> Copy for LxbDomCharacterData<LxbDomNode, LexborStr> {}
+impl<LxbDomNode: Copy, LexborStr: Copy> Clone for LxbDomCharacterData<LxbDomNode, LexborStr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_dom_document_fragment (shared layout, round 81).
+#[repr(C)]
+pub struct LxbDomDocumentFragment<LxbDomNode, LxbDomElement> {
+    pub node: LxbDomNode,
+    pub host: *mut LxbDomElement,
+}
+impl<LxbDomNode: Copy, LxbDomElement> Copy for LxbDomDocumentFragment<LxbDomNode, LxbDomElement> {}
+impl<LxbDomNode: Copy, LxbDomElement> Clone for LxbDomDocumentFragment<LxbDomNode, LxbDomElement> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_dom_document_type (shared layout, round 81).
+#[repr(C)]
+pub struct LxbDomDocumentType<LxbDomNode, LxbDomAttrId, LexborStr> {
+    pub node: LxbDomNode,
+    pub name: LxbDomAttrId,
+    pub public_id: LexborStr,
+    pub system_id: LexborStr,
+}
+impl<LxbDomNode: Copy, LxbDomAttrId: Copy, LexborStr: Copy> Copy for LxbDomDocumentType<LxbDomNode, LxbDomAttrId, LexborStr> {}
+impl<LxbDomNode: Copy, LxbDomAttrId: Copy, LexborStr: Copy> Clone for LxbDomDocumentType<LxbDomNode, LxbDomAttrId, LexborStr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_html_tokenizer_error_t (shared layout, round 81).
+#[repr(C)]
+pub struct LxbHtmlTokenizerError<LxbChar, LxbHtmlTokenizerErrorId> {
+    pub pos: *const LxbChar,
+    pub id: LxbHtmlTokenizerErrorId,
+}
+impl<LxbChar, LxbHtmlTokenizerErrorId: Copy> Copy for LxbHtmlTokenizerError<LxbChar, LxbHtmlTokenizerErrorId> {}
+impl<LxbChar, LxbHtmlTokenizerErrorId: Copy> Clone for LxbHtmlTokenizerError<LxbChar, LxbHtmlTokenizerErrorId> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_tag_data_t (shared layout, round 81).
+#[repr(C)]
+pub struct LxbTagData<LexborHashEntry, LxbTagId> {
+    pub entry: LexborHashEntry,
+    pub tag_id: LxbTagId,
+    pub ref_count: usize,
+    pub read_only: bool,
+}
+impl<LexborHashEntry: Copy, LxbTagId: Copy> Copy for LxbTagData<LexborHashEntry, LxbTagId> {}
+impl<LexborHashEntry: Copy, LxbTagId: Copy> Clone for LxbTagData<LexborHashEntry, LxbTagId> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_encoding_encode_t (shared layout, round 81).
+#[repr(C)]
+pub struct LxbEncodingEncode<LxbEncodingData, LxbChar> {
+    pub encoding_data: *const LxbEncodingData,
+    pub buffer_out: *mut LxbChar,
+    pub buffer_length: usize,
+    pub buffer_used: usize,
+    pub replace_to: *const LxbChar,
+    pub replace_len: usize,
+    pub state: core::ffi::c_uint,
+}
+impl<LxbEncodingData, LxbChar> Copy for LxbEncodingEncode<LxbEncodingData, LxbChar> {}
+impl<LxbEncodingData, LxbChar> Clone for LxbEncodingEncode<LxbEncodingData, LxbChar> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_encoding_data (shared layout, round 81).
+#[repr(C)]
+pub struct LxbEncodingData<LxbEncoding, LxbEncodingEncodeF, LxbEncodingDecodeF, LxbEncodingEncodeSingleF, LxbEncodingDecodeSingleF, LxbChar> {
+    pub encoding: LxbEncoding,
+    pub encode: LxbEncodingEncodeF,
+    pub decode: LxbEncodingDecodeF,
+    pub encode_single: LxbEncodingEncodeSingleF,
+    pub decode_single: LxbEncodingDecodeSingleF,
+    pub name: *mut LxbChar,
+}
+impl<LxbEncoding: Copy, LxbEncodingEncodeF: Copy, LxbEncodingDecodeF: Copy, LxbEncodingEncodeSingleF: Copy, LxbEncodingDecodeSingleF: Copy, LxbChar> Copy for LxbEncodingData<LxbEncoding, LxbEncodingEncodeF, LxbEncodingDecodeF, LxbEncodingEncodeSingleF, LxbEncodingDecodeSingleF, LxbChar> {}
+impl<LxbEncoding: Copy, LxbEncodingEncodeF: Copy, LxbEncodingDecodeF: Copy, LxbEncodingEncodeSingleF: Copy, LxbEncodingDecodeSingleF: Copy, LxbChar> Clone for LxbEncodingData<LxbEncoding, LxbEncodingEncodeF, LxbEncodingDecodeF, LxbEncodingEncodeSingleF, LxbEncodingDecodeSingleF, LxbChar> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_encoding_decode_t (shared layout, round 81).
+#[repr(C)]
+pub struct LxbEncodingDecode<Un, LxbEncodingData, LxbCodepoint, LxbStatus> {
+    pub encoding_data: *const LxbEncodingData,
+    pub buffer_out: *mut LxbCodepoint,
+    pub buffer_length: usize,
+    pub buffer_used: usize,
+    pub replace_to: *const LxbCodepoint,
+    pub replace_len: usize,
+    pub codepoint: LxbCodepoint,
+    pub second_codepoint: LxbCodepoint,
+    pub prepend: bool,
+    pub have_error: bool,
+    pub status: LxbStatus,
+    pub u: Un,
+}
+impl<Un: Copy, LxbEncodingData, LxbCodepoint: Copy, LxbStatus: Copy> Copy for LxbEncodingDecode<Un, LxbEncodingData, LxbCodepoint, LxbStatus> {}
+impl<Un: Copy, LxbEncodingData, LxbCodepoint: Copy, LxbStatus: Copy> Clone for LxbEncodingDecode<Un, LxbEncodingData, LxbCodepoint, LxbStatus> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lexbor_shs_entry_t (shared layout, round 81).
+#[repr(C)]
+pub struct LexborShsEntry {
+    pub key: *mut core::ffi::c_char,
+    pub value: *mut core::ffi::c_void,
+    pub key_len: usize,
+    pub next: usize,
+}
+impl Copy for LexborShsEntry {}
+impl Clone for LexborShsEntry {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
