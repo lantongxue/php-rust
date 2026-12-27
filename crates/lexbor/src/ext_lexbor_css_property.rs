@@ -1079,13 +1079,7 @@ pub type lxb_css_value_integer_type_t = lxb_css_property_z_index_t;
 pub type lxb_css_property_z_index_t = php_lexbor_layout::LxbCssPropertyZIndex<lxb_css_value_type_t, lxb_css_value_integer_t>;
 pub type lxb_css_value_number_length_percentage_t = lxb_css_property_line_height_t;
 pub type lxb_css_property_line_height_t = php_lexbor_layout::LxbCssPropertyLineHeight<C2RustUnnamed_4, lxb_css_value_type_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_4 {
-    pub number: lxb_css_value_number_t,
-    pub length: lxb_css_value_length_t,
-    pub percentage: lxb_css_value_percentage_t,
-}
+pub type C2RustUnnamed_4 = php_zend_layout::C2rustunnamed4V4<lxb_css_value_number_t, lxb_css_value_length_t, lxb_css_value_percentage_t>;
 pub type lxb_css_value_length_t = php_lexbor_layout::LxbCssValueLength<lxb_css_unit_t>;
 pub type lxb_css_unit_t = ::core::ffi::c_uint;
 pub const LXB_CSS_UNIT__LAST_ENTRY: lxb_css_unit_t = 34;

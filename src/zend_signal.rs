@@ -49,12 +49,7 @@ pub type sigval = php_zend_layout::Sigval;
 pub type siginfo_t = php_zend_layout::Siginfo<C2RustUnnamed>;
 pub type C2RustUnnamed = php_zend_layout::C2rustunnamedV5<C2RustUnnamed_8, C2RustUnnamed_7, C2RustUnnamed_6, C2RustUnnamed_5, C2RustUnnamed_2, C2RustUnnamed_1, C2RustUnnamed_0>;
 pub type C2RustUnnamed_0 = php_zend_layout::C2rustunnamed0V7;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_1 {
-    pub si_band: ::core::ffi::c_long,
-    pub si_fd: ::core::ffi::c_int,
-}
+pub type C2RustUnnamed_1 = php_zend_layout::C2rustunnamed1V6;
 pub type C2RustUnnamed_2 = php_zend_layout::C2rustunnamed2V3<C2RustUnnamed_3>;
 pub type C2RustUnnamed_3 = php_zend_layout::C2rustunnamed3V2<C2RustUnnamed_4, __uint32_t>;
 pub type C2RustUnnamed_4 = php_zend_layout::C2rustunnamed4;

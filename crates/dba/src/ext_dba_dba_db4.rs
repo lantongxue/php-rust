@@ -3627,11 +3627,7 @@ pub struct C2RustUnnamed_23 {
     pub tqe_next: *mut __db,
     pub tqe_prev: *mut *mut __db,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_24 {
-    pub lh_first: *mut __db_foreign_info,
-}
+pub type C2RustUnnamed_24 = php_zend_layout::C2rustunnamed24V5<__db_foreign_info>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_25 {

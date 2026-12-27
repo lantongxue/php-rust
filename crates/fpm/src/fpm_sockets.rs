@@ -223,13 +223,7 @@ pub type sockaddr = php_zend_layout::Sockaddr<sa_family_t>;
 pub type sockaddr_un = php_zend_layout::SockaddrUn<sa_family_t>;
 pub type sockaddr_in6 = php_zend_layout::SockaddrIn6<sa_family_t, in_port_t, in6_addr>;
 pub type in6_addr = php_zend_layout::In6Addr<C2RustUnnamed>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed {
-    pub __u6_addr8: [uint8_t; 16],
-    pub __u6_addr16: [uint16_t; 8],
-    pub __u6_addr32: [uint32_t; 4],
-}
+pub type C2RustUnnamed = php_zend_layout::C2rustunnamedV6;
 pub type in_port_t = uint16_t;
 pub type sockaddr_in = php_zend_layout::SockaddrIn<sa_family_t, in_port_t, in_addr>;
 pub type in_addr = php_zend_layout::InAddr<in_addr_t>;
