@@ -853,11 +853,7 @@ pub const LOCK_DEL_EVAL: lockDelCmd = 0;
 pub const LOCK_DEL_DELIFEQ: lockDelCmd = 2;
 pub const LOCK_DEL_DELEX: lockDelCmd = 1;
 pub type lockDelCmd = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_17 {
-    pub pos: ::core::ffi::c_uint,
-}
+pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V38;
 pub type redisCluster = php_zend_layout::Rediscluster<zend_string, zval, HashTable, RedisSock, redisClusterNode, clusterFoldItem, REDIS_REPLY_TYPE, CLUSTER_REDIR_TYPE, zend_object>;
 pub type CLUSTER_REDIR_TYPE = ::core::ffi::c_uint;
 pub const REDIR_ASK: CLUSTER_REDIR_TYPE = 2;

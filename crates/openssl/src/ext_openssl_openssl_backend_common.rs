@@ -1242,25 +1242,7 @@ pub struct GENERAL_NAME_st {
     pub type_0: ::core::ffi::c_int,
     pub d: C2RustUnnamed_16,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_16 {
-    pub ptr: *mut ::core::ffi::c_char,
-    pub otherName: *mut OTHERNAME,
-    pub rfc822Name: *mut ASN1_IA5STRING,
-    pub dNSName: *mut ASN1_IA5STRING,
-    pub x400Address: *mut ASN1_STRING,
-    pub directoryName: *mut X509_NAME,
-    pub ediPartyName: *mut EDIPARTYNAME,
-    pub uniformResourceIdentifier: *mut ASN1_IA5STRING,
-    pub iPAddress: *mut ASN1_OCTET_STRING,
-    pub registeredID: *mut ASN1_OBJECT,
-    pub ip: *mut ASN1_OCTET_STRING,
-    pub dirn: *mut X509_NAME,
-    pub ia5: *mut ASN1_IA5STRING,
-    pub rid: *mut ASN1_OBJECT,
-    pub other: *mut ASN1_TYPE,
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V39<OTHERNAME, ASN1_IA5STRING, ASN1_STRING, X509_NAME, EDIPARTYNAME, ASN1_OCTET_STRING, ASN1_OBJECT, ASN1_TYPE>;
 pub type GENERAL_NAME = GENERAL_NAME_st;
 pub type sk_GENERAL_NAME_freefunc = Option<
     unsafe extern "C" fn(*mut GENERAL_NAME) -> (),

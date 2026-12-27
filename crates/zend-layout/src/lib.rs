@@ -21004,3 +21004,54 @@ impl<U32: Copy> Clone for C2rustunnamed39V3<U32> {
         *self
     }
 }
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed15V39<SyscallSlong: Copy> {
+    pub ru_nivcsw: core::ffi::c_long,
+    pub __ru_nivcsw_word: SyscallSlong,
+}
+impl<SyscallSlong: Copy> Copy for C2rustunnamed15V39<SyscallSlong> {}
+impl<SyscallSlong: Copy> Clone for C2rustunnamed15V39<SyscallSlong> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed16V39<Othername, Asn1Ia5string, Asn1String, X509Name, Edipartyname, Asn1OctetString, Asn1Object, Asn1Type> {
+    pub ptr: *mut core::ffi::c_char,
+    pub otherName: *mut Othername,
+    pub rfc822Name: *mut Asn1Ia5string,
+    pub dNSName: *mut Asn1Ia5string,
+    pub x400Address: *mut Asn1String,
+    pub directoryName: *mut X509Name,
+    pub ediPartyName: *mut Edipartyname,
+    pub uniformResourceIdentifier: *mut Asn1Ia5string,
+    pub iPAddress: *mut Asn1OctetString,
+    pub registeredID: *mut Asn1Object,
+    pub ip: *mut Asn1OctetString,
+    pub dirn: *mut X509Name,
+    pub ia5: *mut Asn1Ia5string,
+    pub rid: *mut Asn1Object,
+    pub other: *mut Asn1Type,
+}
+impl<Othername, Asn1Ia5string, Asn1String, X509Name, Edipartyname, Asn1OctetString, Asn1Object, Asn1Type> Copy for C2rustunnamed16V39<Othername, Asn1Ia5string, Asn1String, X509Name, Edipartyname, Asn1OctetString, Asn1Object, Asn1Type> {}
+impl<Othername, Asn1Ia5string, Asn1String, X509Name, Edipartyname, Asn1OctetString, Asn1Object, Asn1Type> Clone for C2rustunnamed16V39<Othername, Asn1Ia5string, Asn1String, X509Name, Edipartyname, Asn1OctetString, Asn1Object, Asn1Type> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed17V38 {
+    pub pos: core::ffi::c_uint,
+}
+impl Copy for C2rustunnamed17V38 {}
+impl Clone for C2rustunnamed17V38 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
