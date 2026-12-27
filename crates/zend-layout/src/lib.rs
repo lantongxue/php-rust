@@ -21055,3 +21055,61 @@ impl Clone for C2rustunnamed17V38 {
         *self
     }
 }
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed15V40 {
+    pub size: core::ffi::c_uint,
+    pub last_branch_nr: *mut core::ffi::c_int,
+}
+impl Copy for C2rustunnamed15V40 {}
+impl Clone for C2rustunnamed15V40 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed16V40<Str, Zv, PhpStream, PhpStreamContext, ZendFunction> {
+    pub stream: *mut PhpStream,
+    pub context: *mut PhpStreamContext,
+    pub zcontext: *mut Zv,
+    pub open_mode: *mut Str,
+    pub current_zval: Zv,
+    pub current_line: *mut Str,
+    pub max_line_len: usize,
+    pub current_line_num: i64,
+    pub zresource: Zv,
+    pub func_getCurr: *mut ZendFunction,
+    pub delimiter: core::ffi::c_char,
+    pub enclosure: core::ffi::c_char,
+    pub escape: core::ffi::c_int,
+    pub is_escape_default: bool,
+}
+impl<Str, Zv: Copy, PhpStream, PhpStreamContext, ZendFunction> Copy for C2rustunnamed16V40<Str, Zv, PhpStream, PhpStreamContext, ZendFunction> {}
+impl<Str, Zv: Copy, PhpStream, PhpStreamContext, ZendFunction> Clone for C2rustunnamed16V40<Str, Zv, PhpStream, PhpStreamContext, ZendFunction> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed17V39<Zv> {
+    pub ps_open: Zv,
+    pub ps_close: Zv,
+    pub ps_read: Zv,
+    pub ps_write: Zv,
+    pub ps_destroy: Zv,
+    pub ps_gc: Zv,
+    pub ps_create_sid: Zv,
+    pub ps_validate_sid: Zv,
+    pub ps_update_timestamp: Zv,
+}
+impl<Zv: Copy> Copy for C2rustunnamed17V39<Zv> {}
+impl<Zv: Copy> Clone for C2rustunnamed17V39<Zv> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

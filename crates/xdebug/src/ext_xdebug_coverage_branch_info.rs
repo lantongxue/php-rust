@@ -451,12 +451,7 @@ pub struct xdebug_coverage_function {
 pub type xdebug_coverage_file = php_zend_layout::XdebugCoverageFile<zend_string, xdebug_hash>;
 pub type xdebug_coverage_globals_t = _xdebug_coverage_globals_t;
 pub type _xdebug_coverage_globals_t = php_zend_layout::XdebugCoverageGlobals<C2RustUnnamed_15, zend_string, xdebug_hash, xdebug_coverage_file, xdebug_path_info>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_15 {
-    pub size: ::core::ffi::c_uint,
-    pub last_branch_nr: *mut ::core::ffi::c_int,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V40;
 pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V26<xdebug_base_globals_t, xdebug_coverage_globals_t, xdebug_debugger_globals_t, xdebug_develop_globals_t, xdebug_gc_stats_globals_t, xdebug_library_globals_t, xdebug_profiler_globals_t, xdebug_tracing_globals_t>;
 pub type xdebug_tracing_globals_t = _xdebug_tracing_globals_t;
 pub type _xdebug_tracing_globals_t = php_zend_layout::XdebugTracingGlobals<xdebug_trace_handler_t>;
