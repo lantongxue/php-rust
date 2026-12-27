@@ -434,25 +434,8 @@ pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15<FILE, zend_stream>;
 pub type zend_file_handle = _zend_file_handle;
 pub type zend_stat_t = stat;
 pub type siginfo_t = php_zend_layout::Siginfo<C2RustUnnamed_16>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_16 {
-    pub _pad: [::core::ffi::c_int; 28],
-    pub _kill: C2RustUnnamed_25,
-    pub _timer: C2RustUnnamed_24,
-    pub _rt: C2RustUnnamed_23,
-    pub _sigchld: C2RustUnnamed_22,
-    pub _sigfault: C2RustUnnamed_19,
-    pub _sigpoll: C2RustUnnamed_18,
-    pub _sigsys: C2RustUnnamed_17,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_17 {
-    pub _call_addr: *mut ::core::ffi::c_void,
-    pub _syscall: ::core::ffi::c_int,
-    pub _arch: ::core::ffi::c_uint,
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V4<C2RustUnnamed_25, C2RustUnnamed_24, C2RustUnnamed_23, C2RustUnnamed_22, C2RustUnnamed_19, C2RustUnnamed_18, C2RustUnnamed_17>;
+pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V4;
 pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18;
 pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V2<C2RustUnnamed_20>;
 pub type C2RustUnnamed_20 = php_zend_layout::C2rustunnamed20V2<C2RustUnnamed_21, __uint32_t>;

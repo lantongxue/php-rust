@@ -813,14 +813,7 @@ impl _pdo_stmt_t {
     }
 }
 pub type pdo_dbh_t = _pdo_dbh_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_15 {
-    pub column: ::core::ffi::c_int,
-    pub cls: C2RustUnnamed_17,
-    pub func: C2RustUnnamed_16,
-    pub into: *mut zend_object,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V4<C2RustUnnamed_17, C2RustUnnamed_16, zend_object>;
 pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V3<zend_fcall_info_cache>;
 pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V2<HashTable, zend_class_entry>;
 pub type pdo_fetch_type = ::core::ffi::c_uint;
