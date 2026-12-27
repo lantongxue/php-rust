@@ -484,12 +484,7 @@ pub type _dom_object = php_zend_layout::DomObject<php_libxml_ref_obj, HashTable,
 pub type dom_object = _dom_object;
 pub type php_dom_private_data = php_zend_layout::PhpDomPrivateData<HashTable, php_libxml_private_data_header, php_dom_libxml_ns_mapper>;
 pub type php_dom_libxml_ns_mapper = php_zend_layout::PhpDomLibxmlNsMapper<HashTable, xmlNsPtr>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_15 {
-    pub val: [::core::ffi::c_char; 30],
-    pub align: ::core::ffi::c_double,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V27;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_16 {

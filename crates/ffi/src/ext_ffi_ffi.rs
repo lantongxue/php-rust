@@ -1057,12 +1057,7 @@ pub const FFI_EFI64: ffi_abi = 3;
 pub const FFI_WIN64: ffi_abi = 3;
 pub const FFI_UNIX64: ffi_abi = 2;
 pub const FFI_FIRST_ABI: ffi_abi = 1;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_17 {
-    pub tag_name: *mut zend_string,
-    pub fields: HashTable,
-}
+pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V26<zend_string, HashTable>;
 pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V22<zend_ffi_type>;
 pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V16<zend_ffi_type>;
 pub type C2RustUnnamed_20 = php_zend_layout::C2rustunnamed20V12<zend_string, zend_ffi_type_kind>;
