@@ -160,13 +160,7 @@ pub struct lxb_css_value_number_length_t {
     pub u: C2RustUnnamed_5,
 }
 pub type C2RustUnnamed_5 = php_zend_layout::C2rustunnamed5V5<lxb_css_value_number_t, lxb_css_value_length_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_data_t {
-    pub name: *mut lxb_char_t,
-    pub length: size_t,
-    pub unique: uintptr_t,
-}
+pub type lxb_css_data_t = php_lexbor_layout::LxbCssData<lxb_char_t, uintptr_t>;
 pub type C2RustUnnamed_6 = ::core::ffi::c_uint;
 pub const LXB_CSS_VALUE__LAST_ENTRY: C2RustUnnamed_6 = 373;
 pub const LXB_CSS_VALUE_SIDEWAYS_LR: C2RustUnnamed_6 = 372;

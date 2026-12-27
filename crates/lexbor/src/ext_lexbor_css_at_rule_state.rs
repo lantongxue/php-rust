@@ -384,46 +384,13 @@ pub const LXB_CSS_RULE_STYLESHEET: lxb_css_rule_type_t = 1;
 pub const LXB_CSS_RULE_UNDEF: lxb_css_rule_type_t = 0;
 pub type lxb_css_rule_list = php_lexbor_layout::LxbCssRuleList<lxb_css_rule_t>;
 pub type lxb_css_rule_list_t = lxb_css_rule_list;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_rule_at {
-    pub rule: lxb_css_rule_t,
-    pub type_0: uintptr_t,
-    pub u: C2RustUnnamed_1,
-    pub name_begin: size_t,
-    pub prelude_begin: size_t,
-    pub prelude_end: size_t,
-}
+pub type lxb_css_rule_at = php_lexbor_layout::LxbCssRuleAt<C2RustUnnamed_1, lxb_css_rule_t, uintptr_t>;
 pub type C2RustUnnamed_1 = php_zend_layout::C2rustunnamed1V9<lxb_css_at_rule__undef_t, lxb_css_at_rule__custom_t, lxb_css_at_rule_font_face_t, lxb_css_at_rule_media_t, lxb_css_at_rule_namespace_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_at_rule_namespace_t {
-    pub reserved: uintptr_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_at_rule_media_t {
-    pub block: *mut lxb_css_rule_list_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_at_rule_font_face_t {
-    pub block: *mut lxb_css_rule_list_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_at_rule__custom_t {
-    pub name: lexbor_str_t,
-    pub prelude: lexbor_str_t,
-    pub block: *mut lxb_css_rule_list_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_at_rule__undef_t {
-    pub type_0: lxb_css_at_rule_type_t,
-    pub prelude: lexbor_str_t,
-    pub block: *mut lxb_css_rule_list_t,
-}
+pub type lxb_css_at_rule_namespace_t = php_lexbor_layout::LxbCssAtRuleNamespace<uintptr_t>;
+pub type lxb_css_at_rule_media_t = php_lexbor_layout::LxbCssAtRuleMedia<lxb_css_rule_list_t>;
+pub type lxb_css_at_rule_font_face_t = php_lexbor_layout::LxbCssAtRuleFontFace<lxb_css_rule_list_t>;
+pub type lxb_css_at_rule__custom_t = php_lexbor_layout::LxbCssAtRuleCustom<lexbor_str_t, lxb_css_rule_list_t>;
+pub type lxb_css_at_rule__undef_t = php_lexbor_layout::LxbCssAtRuleUndef<lxb_css_at_rule_type_t, lexbor_str_t, lxb_css_rule_list_t>;
 pub type lxb_css_at_rule_type_t = uintptr_t;
 pub type lxb_css_rule_at_t = lxb_css_rule_at;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

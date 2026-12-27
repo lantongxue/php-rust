@@ -139,12 +139,7 @@ pub struct lxb_unicode_normalizer {
     pub quick_type: lxb_unicode_quick_type_t,
     pub flush_cp: size_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_unicode_buffer_t {
-    pub cp: lxb_codepoint_t,
-    pub ccc: uint8_t,
-}
+pub type lxb_unicode_buffer_t = php_lexbor_layout::LxbUnicodeBuffer<lxb_codepoint_t>;
 pub type lxb_unicode_co_handler_f = Option<
     unsafe extern "C" fn(
         *mut lxb_unicode_buffer_t,

@@ -408,12 +408,7 @@ pub const LXB_CSS_LOG_ERROR: lxb_css_log_type_t = 2;
 pub const LXB_CSS_LOG_WARNING: lxb_css_log_type_t = 1;
 pub const LXB_CSS_LOG_INFO: lxb_css_log_type_t = 0;
 pub type lxb_css_log_message_t = php_lexbor_layout::LxbCssLogMessage<lexbor_str_t, lxb_css_log_type_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_syntax_anb_t {
-    pub a: ::core::ffi::c_long,
-    pub b: ::core::ffi::c_long,
-}
+pub type lxb_css_syntax_anb_t = php_lexbor_layout::LxbCssSyntaxAnb;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct lxb_css_selector_anb_of_t {

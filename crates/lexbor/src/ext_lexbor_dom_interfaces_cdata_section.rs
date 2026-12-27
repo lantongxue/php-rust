@@ -135,11 +135,7 @@ pub type lexbor_str_t = php_lexbor_layout::LexborStr;
 pub type lxb_dom_character_data_t = lxb_dom_character_data;
 pub type lxb_dom_text = php_lexbor_layout::LxbDomText<lxb_dom_character_data_t>;
 pub type lxb_dom_text_t = lxb_dom_text;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_dom_cdata_section {
-    pub text: lxb_dom_text_t,
-}
+pub type lxb_dom_cdata_section = php_lexbor_layout::LxbDomCdataSection<lxb_dom_text_t>;
 pub type lxb_dom_cdata_section_t = lxb_dom_cdata_section;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

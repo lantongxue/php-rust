@@ -764,22 +764,11 @@ pub const LXB_HTML_RULES_ERROR_UNCHTO: lxb_html_tree_error_id_t = 3;
 pub const LXB_HTML_RULES_ERROR_NUCH: lxb_html_tree_error_id_t = 2;
 pub const LXB_HTML_RULES_ERROR_UNCLTO: lxb_html_tree_error_id_t = 1;
 pub const LXB_HTML_RULES_ERROR_UNTO: lxb_html_tree_error_id_t = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_tree_error_t {
-    pub id: lxb_html_tree_error_id_t,
-    pub line: size_t,
-    pub column: size_t,
-    pub length: size_t,
-}
+pub type lxb_html_tree_error_t = php_lexbor_layout::LxbHtmlTreeError<lxb_html_tree_error_id_t>;
 pub type lxb_html_tree_insertion_position_t = ::core::ffi::c_uint;
 pub const LXB_HTML_TREE_INSERTION_POSITION_BEFORE: lxb_html_tree_insertion_position_t = 1;
 pub const LXB_HTML_TREE_INSERTION_POSITION_CHILD: lxb_html_tree_insertion_position_t = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_tree_template_insertion_t {
-    pub mode: lxb_html_tree_insertion_mode_f,
-}
+pub type lxb_html_tree_template_insertion_t = php_lexbor_layout::LxbHtmlTreeTemplateInsertion<lxb_html_tree_insertion_mode_f>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct lxb_html_tree_res_attr_adjust_t {

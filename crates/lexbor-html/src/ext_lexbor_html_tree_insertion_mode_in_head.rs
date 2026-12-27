@@ -605,11 +605,7 @@ pub const LXB_HTML_RULES_ERROR_UNTO: lxb_html_tree_error_id_t = 0;
 pub type lxb_html_tree_insertion_position_t = ::core::ffi::c_uint;
 pub const LXB_HTML_TREE_INSERTION_POSITION_BEFORE: lxb_html_tree_insertion_position_t = 1;
 pub const LXB_HTML_TREE_INSERTION_POSITION_CHILD: lxb_html_tree_insertion_position_t = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_tree_template_insertion_t {
-    pub mode: lxb_html_tree_insertion_mode_f,
-}
+pub type lxb_html_tree_template_insertion_t = php_lexbor_layout::LxbHtmlTreeTemplateInsertion<lxb_html_tree_insertion_mode_f>;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

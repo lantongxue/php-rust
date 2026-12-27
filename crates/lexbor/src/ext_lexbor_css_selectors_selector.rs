@@ -474,12 +474,7 @@ pub const LXB_CSS_SELECTOR_TYPE_ANY: lxb_css_selector_type_t = 1;
 pub const LXB_CSS_SELECTOR_TYPE__UNDEF: lxb_css_selector_type_t = 0;
 pub type lxb_css_syntax_tokenizer_t = lxb_css_syntax_tokenizer;
 pub type lxb_css_syntax_tokenizer = php_lexbor_layout::LxbCssSyntaxTokenizer<lexbor_dobject_t, lexbor_array_obj_t, lexbor_mraw_t, lxb_css_syntax_token_t, lxb_char_t, lxb_status_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_syntax_anb_t {
-    pub a: ::core::ffi::c_long,
-    pub b: ::core::ffi::c_long,
-}
+pub type lxb_css_syntax_anb_t = php_lexbor_layout::LxbCssSyntaxAnb;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct lxb_css_selector_anb_of_t {

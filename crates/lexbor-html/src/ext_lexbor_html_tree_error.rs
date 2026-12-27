@@ -71,14 +71,7 @@ pub const LXB_HTML_RULES_ERROR_UNCHTO: lxb_html_tree_error_id_t = 3;
 pub const LXB_HTML_RULES_ERROR_NUCH: lxb_html_tree_error_id_t = 2;
 pub const LXB_HTML_RULES_ERROR_UNCLTO: lxb_html_tree_error_id_t = 1;
 pub const LXB_HTML_RULES_ERROR_UNTO: lxb_html_tree_error_id_t = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_tree_error_t {
-    pub id: lxb_html_tree_error_id_t,
-    pub line: size_t,
-    pub column: size_t,
-    pub length: size_t,
-}
+pub type lxb_html_tree_error_t = php_lexbor_layout::LxbHtmlTreeError<lxb_html_tree_error_id_t>;
 static mut unknown: lexbor_str_t = lexbor_str_t {
     data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
     length: 0,

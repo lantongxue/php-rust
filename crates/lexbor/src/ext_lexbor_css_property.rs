@@ -1203,25 +1203,8 @@ pub type lxb_css_display_type_t = ::core::ffi::c_uint;
 pub type lxb_css_property__custom_t = php_lexbor_layout::LxbCssPropertyCustom<lexbor_str_t>;
 pub type lxb_css_property__undef_t = php_lexbor_layout::LxbCssPropertyUndef<lxb_css_property_type_t, lexbor_str_t>;
 pub type lxb_css_property_type_t = uintptr_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_entry_data_t {
-    pub name: *mut lxb_char_t,
-    pub length: size_t,
-    pub unique: uintptr_t,
-    pub state: lxb_css_parser_state_f,
-    pub create: lxb_css_style_create_f,
-    pub destroy: lxb_css_style_destroy_f,
-    pub serialize: lxb_css_style_serialize_f,
-    pub initial: *mut ::core::ffi::c_void,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_data_t {
-    pub name: *mut lxb_char_t,
-    pub length: size_t,
-    pub unique: uintptr_t,
-}
+pub type lxb_css_entry_data_t = php_lexbor_layout::LxbCssEntryData<lxb_char_t, uintptr_t, lxb_css_parser_state_f, lxb_css_style_create_f, lxb_css_style_destroy_f, lxb_css_style_serialize_f>;
+pub type lxb_css_data_t = php_lexbor_layout::LxbCssData<lxb_char_t, uintptr_t>;
 pub type C2RustUnnamed_8 = ::core::ffi::c_uint;
 pub const LXB_CSS_VALUE__LAST_ENTRY: C2RustUnnamed_8 = 373;
 pub const LXB_CSS_VALUE_SIDEWAYS_LR: C2RustUnnamed_8 = 372;

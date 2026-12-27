@@ -509,12 +509,7 @@ pub const LXB_CSS_SELECTOR_TYPE_ID: lxb_css_selector_type_t = 3;
 pub const LXB_CSS_SELECTOR_TYPE_ELEMENT: lxb_css_selector_type_t = 2;
 pub const LXB_CSS_SELECTOR_TYPE_ANY: lxb_css_selector_type_t = 1;
 pub const LXB_CSS_SELECTOR_TYPE__UNDEF: lxb_css_selector_type_t = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_syntax_anb_t {
-    pub a: ::core::ffi::c_long,
-    pub b: ::core::ffi::c_long,
-}
+pub type lxb_css_syntax_anb_t = php_lexbor_layout::LxbCssSyntaxAnb;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct lxb_css_selector_anb_of_t {

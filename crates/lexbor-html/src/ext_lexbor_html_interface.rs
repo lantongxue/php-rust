@@ -862,11 +862,7 @@ pub type lxb_dom_character_data = php_lexbor_layout::LxbDomCharacterDataV2<lxb_d
 pub type lxb_dom_character_data_t = lxb_dom_character_data;
 pub type lxb_dom_text = php_lexbor_layout::LxbDomText<lxb_dom_character_data_t>;
 pub type lxb_dom_text_t = lxb_dom_text;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_dom_cdata_section {
-    pub text: lxb_dom_text_t,
-}
+pub type lxb_dom_cdata_section = php_lexbor_layout::LxbDomCdataSection<lxb_dom_text_t>;
 pub type lxb_dom_cdata_section_t = lxb_dom_cdata_section;
 pub type lxb_dom_processing_instruction = php_lexbor_layout::LxbDomProcessingInstruction<lxb_dom_character_data_t, lexbor_str_t>;
 pub type lxb_dom_processing_instruction_t = lxb_dom_processing_instruction;
@@ -929,11 +925,7 @@ pub struct lxb_html_audio_element {
     pub media_element: lxb_html_media_element_t,
 }
 pub type lxb_html_media_element_t = lxb_html_media_element;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_media_element {
-    pub element: lxb_html_element_t,
-}
+pub type lxb_html_media_element = php_lexbor_layout::LxbHtmlMediaElement<lxb_html_element_t>;
 pub type lxb_html_audio_element_t = lxb_html_audio_element;
 #[derive(Copy, Clone)]
 #[repr(C)]

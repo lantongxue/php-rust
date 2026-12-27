@@ -29,13 +29,7 @@ pub const LXB_CSS_UNIT_ANGLE__BEGIN: C2RustUnnamed = 22;
 pub type C2RustUnnamed_0 = ::core::ffi::c_uint;
 pub const LXB_CSS_UNIT__LAST_ENTRY: C2RustUnnamed_0 = 34;
 pub const LXB_CSS_UNIT__UNDEF: C2RustUnnamed_0 = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_data_t {
-    pub name: *mut lxb_char_t,
-    pub length: size_t,
-    pub unique: uintptr_t,
-}
+pub type lxb_css_data_t = php_lexbor_layout::LxbCssData<lxb_char_t, uintptr_t>;
 pub type C2RustUnnamed_1 = ::core::ffi::c_uint;
 pub const LXB_CSS_UNIT_ABSOLUTE__LAST_ENTRY: C2RustUnnamed_1 = 8;
 pub const LXB_CSS_UNIT_PX: C2RustUnnamed_1 = 7;

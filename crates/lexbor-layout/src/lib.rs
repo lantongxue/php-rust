@@ -2476,3 +2476,296 @@ impl Clone for LxbDomCommentV2 {
     }
 }
 
+/// lxb_html_media_element (shared layout, round 83).
+#[repr(C)]
+pub struct LxbHtmlMediaElement<LxbHtmlElement> {
+    pub element: LxbHtmlElement,
+}
+impl<LxbHtmlElement: Copy> Copy for LxbHtmlMediaElement<LxbHtmlElement> {}
+impl<LxbHtmlElement: Copy> Clone for LxbHtmlMediaElement<LxbHtmlElement> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_html_parser_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbHtmlParser<LxbHtmlTokenizer, LxbHtmlTree, LxbDomNode, LxbHtmlParserState, LxbStatus> {
+    pub tkz: *mut LxbHtmlTokenizer,
+    pub tree: *mut LxbHtmlTree,
+    pub original_tree: *mut LxbHtmlTree,
+    pub root: *mut LxbDomNode,
+    pub form: *mut LxbDomNode,
+    pub state: LxbHtmlParserState,
+    pub status: LxbStatus,
+    pub ref_count: usize,
+}
+impl<LxbHtmlTokenizer, LxbHtmlTree, LxbDomNode, LxbHtmlParserState: Copy, LxbStatus: Copy> Copy for LxbHtmlParser<LxbHtmlTokenizer, LxbHtmlTree, LxbDomNode, LxbHtmlParserState, LxbStatus> {}
+impl<LxbHtmlTokenizer, LxbHtmlTree, LxbDomNode, LxbHtmlParserState: Copy, LxbStatus: Copy> Clone for LxbHtmlParser<LxbHtmlTokenizer, LxbHtmlTree, LxbDomNode, LxbHtmlParserState, LxbStatus> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_html_tree_template_insertion_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbHtmlTreeTemplateInsertion<LxbHtmlTreeInsertionModeF> {
+    pub mode: LxbHtmlTreeInsertionModeF,
+}
+impl<LxbHtmlTreeInsertionModeF: Copy> Copy for LxbHtmlTreeTemplateInsertion<LxbHtmlTreeInsertionModeF> {}
+impl<LxbHtmlTreeInsertionModeF: Copy> Clone for LxbHtmlTreeTemplateInsertion<LxbHtmlTreeInsertionModeF> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_html_tree_error_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbHtmlTreeError<LxbHtmlTreeErrorId> {
+    pub id: LxbHtmlTreeErrorId,
+    pub line: usize,
+    pub column: usize,
+    pub length: usize,
+}
+impl<LxbHtmlTreeErrorId: Copy> Copy for LxbHtmlTreeError<LxbHtmlTreeErrorId> {}
+impl<LxbHtmlTreeErrorId: Copy> Clone for LxbHtmlTreeError<LxbHtmlTreeErrorId> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_dom_cdata_section (shared layout, round 83).
+#[repr(C)]
+pub struct LxbDomCdataSection<LxbDomText> {
+    pub text: LxbDomText,
+}
+impl<LxbDomText: Copy> Copy for LxbDomCdataSection<LxbDomText> {}
+impl<LxbDomText: Copy> Clone for LxbDomCdataSection<LxbDomText> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_unicode_normalizer (shared layout, round 83).
+#[repr(C)]
+pub struct LxbUnicodeNormalizer<LxbUnicodeDeHandlerF, LxbUnicodeCoHandlerF, LxbUnicodeBuffer, LxbChar, LxbUnicodeQuickType> {
+    pub decomposition: LxbUnicodeDeHandlerF,
+    pub composition: LxbUnicodeCoHandlerF,
+    pub starter: *mut LxbUnicodeBuffer,
+    pub buf: *mut LxbUnicodeBuffer,
+    pub end: *const LxbUnicodeBuffer,
+    pub p: *mut LxbUnicodeBuffer,
+    pub ican: *mut LxbUnicodeBuffer,
+    pub tmp: [LxbChar; 4],
+    pub tmp_lenght: u8,
+    pub quick_ccc: u8,
+    pub quick_type: LxbUnicodeQuickType,
+    pub flush_cp: usize,
+}
+impl<LxbUnicodeDeHandlerF: Copy, LxbUnicodeCoHandlerF: Copy, LxbUnicodeBuffer, LxbChar: Copy, LxbUnicodeQuickType: Copy> Copy for LxbUnicodeNormalizer<LxbUnicodeDeHandlerF, LxbUnicodeCoHandlerF, LxbUnicodeBuffer, LxbChar, LxbUnicodeQuickType> {}
+impl<LxbUnicodeDeHandlerF: Copy, LxbUnicodeCoHandlerF: Copy, LxbUnicodeBuffer, LxbChar: Copy, LxbUnicodeQuickType: Copy> Clone for LxbUnicodeNormalizer<LxbUnicodeDeHandlerF, LxbUnicodeCoHandlerF, LxbUnicodeBuffer, LxbChar, LxbUnicodeQuickType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_unicode_buffer_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbUnicodeBuffer<LxbCodepoint> {
+    pub cp: LxbCodepoint,
+    pub ccc: u8,
+}
+impl<LxbCodepoint: Copy> Copy for LxbUnicodeBuffer<LxbCodepoint> {}
+impl<LxbCodepoint: Copy> Clone for LxbUnicodeBuffer<LxbCodepoint> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_data_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssData<LxbChar, Uintptr> {
+    pub name: *mut LxbChar,
+    pub length: usize,
+    pub unique: Uintptr,
+}
+impl<LxbChar, Uintptr: Copy> Copy for LxbCssData<LxbChar, Uintptr> {}
+impl<LxbChar, Uintptr: Copy> Clone for LxbCssData<LxbChar, Uintptr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lexbor_hash_search (shared layout, round 83).
+#[repr(C)]
+pub struct LexborHashSearch<LexborHashIdF, LexborHashCmpF> {
+    pub hash: LexborHashIdF,
+    pub cmp: LexborHashCmpF,
+}
+impl<LexborHashIdF: Copy, LexborHashCmpF: Copy> Copy for LexborHashSearch<LexborHashIdF, LexborHashCmpF> {}
+impl<LexborHashIdF: Copy, LexborHashCmpF: Copy> Clone for LexborHashSearch<LexborHashIdF, LexborHashCmpF> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_syntax_anb_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssSyntaxAnb {
+    pub a: core::ffi::c_long,
+    pub b: core::ffi::c_long,
+}
+impl Copy for LxbCssSyntaxAnb {}
+impl Clone for LxbCssSyntaxAnb {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_rule_declaration_list (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssRuleDeclarationList<LxbCssRule> {
+    pub rule: LxbCssRule,
+    pub first: *mut LxbCssRule,
+    pub last: *mut LxbCssRule,
+    pub count: usize,
+}
+impl<LxbCssRule: Copy> Copy for LxbCssRuleDeclarationList<LxbCssRule> {}
+impl<LxbCssRule: Copy> Clone for LxbCssRuleDeclarationList<LxbCssRule> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_entry_data_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssEntryData<LxbChar, Uintptr, LxbCssParserStateF, LxbCssStyleCreateF, LxbCssStyleDestroyF, LxbCssStyleSerializeF> {
+    pub name: *mut LxbChar,
+    pub length: usize,
+    pub unique: Uintptr,
+    pub state: LxbCssParserStateF,
+    pub create: LxbCssStyleCreateF,
+    pub destroy: LxbCssStyleDestroyF,
+    pub serialize: LxbCssStyleSerializeF,
+    pub initial: *mut core::ffi::c_void,
+}
+impl<LxbChar, Uintptr: Copy, LxbCssParserStateF: Copy, LxbCssStyleCreateF: Copy, LxbCssStyleDestroyF: Copy, LxbCssStyleSerializeF: Copy> Copy for LxbCssEntryData<LxbChar, Uintptr, LxbCssParserStateF, LxbCssStyleCreateF, LxbCssStyleDestroyF, LxbCssStyleSerializeF> {}
+impl<LxbChar, Uintptr: Copy, LxbCssParserStateF: Copy, LxbCssStyleCreateF: Copy, LxbCssStyleDestroyF: Copy, LxbCssStyleSerializeF: Copy> Clone for LxbCssEntryData<LxbChar, Uintptr, LxbCssParserStateF, LxbCssStyleCreateF, LxbCssStyleDestroyF, LxbCssStyleSerializeF> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_rule_declaration (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssRuleDeclaration<Un, LxbCssRule, Uintptr, LxbCssRuleDeclarationOffset> {
+    pub rule: LxbCssRule,
+    pub type_0: Uintptr,
+    pub u: Un,
+    pub offset: LxbCssRuleDeclarationOffset,
+    pub important: bool,
+}
+impl<Un: Copy, LxbCssRule: Copy, Uintptr: Copy, LxbCssRuleDeclarationOffset: Copy> Copy for LxbCssRuleDeclaration<Un, LxbCssRule, Uintptr, LxbCssRuleDeclarationOffset> {}
+impl<Un: Copy, LxbCssRule: Copy, Uintptr: Copy, LxbCssRuleDeclarationOffset: Copy> Clone for LxbCssRuleDeclaration<Un, LxbCssRule, Uintptr, LxbCssRuleDeclarationOffset> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_rule_declaration_offset_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssRuleDeclarationOffset {
+    pub name_begin: usize,
+    pub name_end: usize,
+    pub value_begin: usize,
+    pub value_end: usize,
+    pub important_begin: usize,
+    pub important_end: usize,
+}
+impl Copy for LxbCssRuleDeclarationOffset {}
+impl Clone for LxbCssRuleDeclarationOffset {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_rule_at (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssRuleAt<Un, LxbCssRule, Uintptr> {
+    pub rule: LxbCssRule,
+    pub type_0: Uintptr,
+    pub u: Un,
+    pub name_begin: usize,
+    pub prelude_begin: usize,
+    pub prelude_end: usize,
+}
+impl<Un: Copy, LxbCssRule: Copy, Uintptr: Copy> Copy for LxbCssRuleAt<Un, LxbCssRule, Uintptr> {}
+impl<Un: Copy, LxbCssRule: Copy, Uintptr: Copy> Clone for LxbCssRuleAt<Un, LxbCssRule, Uintptr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_at_rule_namespace_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssAtRuleNamespace<Uintptr> {
+    pub reserved: Uintptr,
+}
+impl<Uintptr: Copy> Copy for LxbCssAtRuleNamespace<Uintptr> {}
+impl<Uintptr: Copy> Clone for LxbCssAtRuleNamespace<Uintptr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_at_rule_media_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssAtRuleMedia<LxbCssRuleList> {
+    pub block: *mut LxbCssRuleList,
+}
+impl<LxbCssRuleList> Copy for LxbCssAtRuleMedia<LxbCssRuleList> {}
+impl<LxbCssRuleList> Clone for LxbCssAtRuleMedia<LxbCssRuleList> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_at_rule_font_face_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssAtRuleFontFace<LxbCssRuleList> {
+    pub block: *mut LxbCssRuleList,
+}
+impl<LxbCssRuleList> Copy for LxbCssAtRuleFontFace<LxbCssRuleList> {}
+impl<LxbCssRuleList> Clone for LxbCssAtRuleFontFace<LxbCssRuleList> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_at_rule__custom_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssAtRuleCustom<LexborStr, LxbCssRuleList> {
+    pub name: LexborStr,
+    pub prelude: LexborStr,
+    pub block: *mut LxbCssRuleList,
+}
+impl<LexborStr: Copy, LxbCssRuleList> Copy for LxbCssAtRuleCustom<LexborStr, LxbCssRuleList> {}
+impl<LexborStr: Copy, LxbCssRuleList> Clone for LxbCssAtRuleCustom<LexborStr, LxbCssRuleList> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_at_rule__undef_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssAtRuleUndef<LxbCssAtRuleType, LexborStr, LxbCssRuleList> {
+    pub type_0: LxbCssAtRuleType,
+    pub prelude: LexborStr,
+    pub block: *mut LxbCssRuleList,
+}
+impl<LxbCssAtRuleType: Copy, LexborStr: Copy, LxbCssRuleList> Copy for LxbCssAtRuleUndef<LxbCssAtRuleType, LexborStr, LxbCssRuleList> {}
+impl<LxbCssAtRuleType: Copy, LexborStr: Copy, LxbCssRuleList> Clone for LxbCssAtRuleUndef<LxbCssAtRuleType, LexborStr, LxbCssRuleList> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

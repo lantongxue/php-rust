@@ -47,12 +47,7 @@ pub type lexbor_bst_entry_t = lexbor_bst_entry;
 pub type lexbor_bst = php_lexbor_layout::LexborBst;
 pub type lexbor_bst_t = lexbor_bst;
 pub type lexbor_mraw_t = php_lexbor_layout::LexborMraw;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_hash_search {
-    pub hash: lexbor_hash_id_f,
-    pub cmp: lexbor_hash_cmp_f,
-}
+pub type lexbor_hash_search = php_lexbor_layout::LexborHashSearch<lexbor_hash_id_f, lexbor_hash_cmp_f>;
 pub type lexbor_hash_cmp_f = Option<
     unsafe extern "C" fn(*const lxb_char_t, *const lxb_char_t, size_t) -> bool,
 >;

@@ -1149,32 +1149,14 @@ pub const LXB_HTML_RULES_ERROR_UNCHTO: lxb_html_tree_error_id_t = 3;
 pub const LXB_HTML_RULES_ERROR_NUCH: lxb_html_tree_error_id_t = 2;
 pub const LXB_HTML_RULES_ERROR_UNCLTO: lxb_html_tree_error_id_t = 1;
 pub const LXB_HTML_RULES_ERROR_UNTO: lxb_html_tree_error_id_t = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_tree_error_t {
-    pub id: lxb_html_tree_error_id_t,
-    pub line: size_t,
-    pub column: size_t,
-    pub length: size_t,
-}
+pub type lxb_html_tree_error_t = php_lexbor_layout::LxbHtmlTreeError<lxb_html_tree_error_id_t>;
 pub type lxb_html_parser_state_t = ::core::ffi::c_uint;
 pub const LXB_HTML_PARSER_STATE_ERROR: lxb_html_parser_state_t = 4;
 pub const LXB_HTML_PARSER_STATE_FRAGMENT_PROCESS: lxb_html_parser_state_t = 3;
 pub const LXB_HTML_PARSER_STATE_END: lxb_html_parser_state_t = 2;
 pub const LXB_HTML_PARSER_STATE_PROCESS: lxb_html_parser_state_t = 1;
 pub const LXB_HTML_PARSER_STATE_BEGIN: lxb_html_parser_state_t = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_parser_t {
-    pub tkz: *mut lxb_html_tokenizer_t,
-    pub tree: *mut lxb_html_tree_t,
-    pub original_tree: *mut lxb_html_tree_t,
-    pub root: *mut lxb_dom_node_t,
-    pub form: *mut lxb_dom_node_t,
-    pub state: lxb_html_parser_state_t,
-    pub status: lxb_status_t,
-    pub ref_count: size_t,
-}
+pub type lxb_html_parser_t = php_lexbor_layout::LxbHtmlParser<lxb_html_tokenizer_t, lxb_html_tree_t, lxb_dom_node_t, lxb_html_parser_state_t, lxb_status_t>;
 pub type lexbor_libxml2_bridge_status = ::core::ffi::c_uint;
 pub const LEXBOR_LIBXML2_BRIDGE_STATUS_OOM: lexbor_libxml2_bridge_status = 4;
 pub const LEXBOR_LIBXML2_BRIDGE_STATUS_OVERFLOW: lexbor_libxml2_bridge_status = 3;

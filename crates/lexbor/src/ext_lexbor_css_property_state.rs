@@ -402,25 +402,8 @@ pub const LXB_CSS_RULE_AT_RULE: lxb_css_rule_type_t = 3;
 pub const LXB_CSS_RULE_LIST: lxb_css_rule_type_t = 2;
 pub const LXB_CSS_RULE_STYLESHEET: lxb_css_rule_type_t = 1;
 pub const LXB_CSS_RULE_UNDEF: lxb_css_rule_type_t = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_rule_declaration {
-    pub rule: lxb_css_rule_t,
-    pub type_0: uintptr_t,
-    pub u: C2RustUnnamed_1,
-    pub offset: lxb_css_rule_declaration_offset_t,
-    pub important: bool,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_rule_declaration_offset_t {
-    pub name_begin: size_t,
-    pub name_end: size_t,
-    pub value_begin: size_t,
-    pub value_end: size_t,
-    pub important_begin: size_t,
-    pub important_end: size_t,
-}
+pub type lxb_css_rule_declaration = php_lexbor_layout::LxbCssRuleDeclaration<C2RustUnnamed_1, lxb_css_rule_t, uintptr_t, lxb_css_rule_declaration_offset_t>;
+pub type lxb_css_rule_declaration_offset_t = php_lexbor_layout::LxbCssRuleDeclarationOffset;
 pub type C2RustUnnamed_1 = php_zend_layout::C2rustunnamed1V7<lxb_css_property__undef_t, lxb_css_property__custom_t, lxb_css_property_display_t, lxb_css_property_order_t, lxb_css_property_visibility_t, lxb_css_property_width_t, lxb_css_property_height_t, lxb_css_property_box_sizing_t, lxb_css_property_margin_t, lxb_css_property_margin_top_t, lxb_css_property_margin_right_t, lxb_css_property_margin_bottom_t, lxb_css_property_margin_left_t, lxb_css_property_padding_t, lxb_css_property_padding_top_t, lxb_css_property_padding_right_t, lxb_css_property_padding_bottom_t, lxb_css_property_padding_left_t, lxb_css_property_border_t, lxb_css_property_border_top_t, lxb_css_property_border_right_t, lxb_css_property_border_bottom_t, lxb_css_property_border_left_t, lxb_css_property_border_top_color_t, lxb_css_property_border_right_color_t, lxb_css_property_border_bottom_color_t, lxb_css_property_border_left_color_t, lxb_css_property_background_color_t, lxb_css_property_color_t, lxb_css_property_opacity_t, lxb_css_property_position_t, lxb_css_property_top_t, lxb_css_property_right_t, lxb_css_property_bottom_t, lxb_css_property_left_t, lxb_css_property_inset_block_start_t, lxb_css_property_inset_inline_start_t, lxb_css_property_inset_block_end_t, lxb_css_property_inset_inline_end_t, lxb_css_property_text_transform_t, lxb_css_property_text_align_t, lxb_css_property_text_align_all_t, lxb_css_property_text_align_last_t, lxb_css_property_text_justify_t, lxb_css_property_text_indent_t, lxb_css_property_white_space_t, lxb_css_property_tab_size_t, lxb_css_property_word_break_t, lxb_css_property_line_break_t, lxb_css_property_hyphens_t, lxb_css_property_overflow_wrap_t, lxb_css_property_word_wrap_t, lxb_css_property_word_spacing_t, lxb_css_property_letter_spacing_t, lxb_css_property_hanging_punctuation_t, lxb_css_property_font_family_t, lxb_css_property_font_weight_t, lxb_css_property_font_stretch_t, lxb_css_property_font_style_t, lxb_css_property_font_size_t, lxb_css_property_float_reference_t, lxb_css_property_float_t, lxb_css_property_clear_t, lxb_css_property_float_defer_t, lxb_css_property_float_offset_t, lxb_css_property_wrap_flow_t, lxb_css_property_wrap_through_t, lxb_css_property_flex_direction_t, lxb_css_property_flex_wrap_t, lxb_css_property_flex_flow_t, lxb_css_property_flex_t, lxb_css_property_flex_grow_t, lxb_css_property_flex_shrink_t, lxb_css_property_flex_basis_t, lxb_css_property_justify_content_t, lxb_css_property_align_items_t, lxb_css_property_align_self_t, lxb_css_property_align_content_t, lxb_css_property_dominant_baseline_t, lxb_css_property_vertical_align_t, lxb_css_property_baseline_source_t, lxb_css_property_alignment_baseline_t, lxb_css_property_baseline_shift_t, lxb_css_property_line_height_t, lxb_css_property_z_index_t, lxb_css_property_direction_t, lxb_css_property_unicode_bidi_t, lxb_css_property_writing_mode_t, lxb_css_property_text_orientation_t, lxb_css_property_text_combine_upright_t, lxb_css_property_overflow_x_t, lxb_css_property_overflow_y_t, lxb_css_property_overflow_block_t, lxb_css_property_overflow_inline_t, lxb_css_property_text_overflow_t, lxb_css_property_text_decoration_line_t, lxb_css_property_text_decoration_style_t, lxb_css_property_text_decoration_color_t, lxb_css_property_text_decoration_t>;
 pub type lxb_css_property_text_decoration_t = php_lexbor_layout::LxbCssPropertyTextDecoration<lxb_css_property_text_decoration_line_t, lxb_css_property_text_decoration_style_t, lxb_css_property_text_decoration_color_t>;
 pub type lxb_css_value_color_t = lxb_css_property_text_decoration_color_t;
@@ -617,13 +600,7 @@ pub type lxb_css_property__custom_t = php_lexbor_layout::LxbCssPropertyCustom<le
 pub type lxb_css_property__undef_t = php_lexbor_layout::LxbCssPropertyUndef<lxb_css_property_type_t, lexbor_str_t>;
 pub type lxb_css_property_type_t = uintptr_t;
 pub type lxb_css_rule_declaration_t = lxb_css_rule_declaration;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_data_t {
-    pub name: *mut lxb_char_t,
-    pub length: size_t,
-    pub unique: uintptr_t,
-}
+pub type lxb_css_data_t = php_lexbor_layout::LxbCssData<lxb_char_t, uintptr_t>;
 pub type C2RustUnnamed_9 = ::core::ffi::c_uint;
 pub const LXB_CSS_VALUE__LAST_ENTRY: C2RustUnnamed_9 = 373;
 pub const LXB_CSS_VALUE_SIDEWAYS_LR: C2RustUnnamed_9 = 372;

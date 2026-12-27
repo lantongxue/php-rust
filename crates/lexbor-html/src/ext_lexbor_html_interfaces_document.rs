@@ -541,18 +541,7 @@ pub type lxb_dom_node_simple_walker_f = Option<
         *mut ::core::ffi::c_void,
     ) -> lexbor_action_t,
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_parser_t {
-    pub tkz: *mut lxb_html_tokenizer_t,
-    pub tree: *mut lxb_html_tree_t,
-    pub original_tree: *mut lxb_html_tree_t,
-    pub root: *mut lxb_dom_node_t,
-    pub form: *mut lxb_dom_node_t,
-    pub state: lxb_html_parser_state_t,
-    pub status: lxb_status_t,
-    pub ref_count: size_t,
-}
+pub type lxb_html_parser_t = php_lexbor_layout::LxbHtmlParser<lxb_html_tokenizer_t, lxb_html_tree_t, lxb_dom_node_t, lxb_html_parser_state_t, lxb_status_t>;
 pub type lxb_html_parser_state_t = ::core::ffi::c_uint;
 pub const LXB_HTML_PARSER_STATE_ERROR: lxb_html_parser_state_t = 4;
 pub const LXB_HTML_PARSER_STATE_FRAGMENT_PROCESS: lxb_html_parser_state_t = 3;

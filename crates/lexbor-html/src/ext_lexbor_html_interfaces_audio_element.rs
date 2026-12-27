@@ -142,11 +142,7 @@ pub struct lxb_html_audio_element {
     pub media_element: lxb_html_media_element_t,
 }
 pub type lxb_html_media_element_t = lxb_html_media_element;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_media_element {
-    pub element: lxb_html_element_t,
-}
+pub type lxb_html_media_element = php_lexbor_layout::LxbHtmlMediaElement<lxb_html_element_t>;
 pub type lxb_html_element_t = lxb_html_element;
 pub type lxb_html_element = php_lexbor_layout::LxbHtmlElement<lxb_dom_element_t>;
 pub type lxb_html_audio_element_t = lxb_html_audio_element;
