@@ -2109,14 +2109,7 @@ pub struct _zend_pdo_mysql_globals {
     pub default_socket: *mut ::core::ffi::c_char,
 }
 pub type zend_pdo_mysql_globals = _zend_pdo_mysql_globals;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct pdo_mysql_error_info {
-    pub file: *const ::core::ffi::c_char,
-    pub line: ::core::ffi::c_int,
-    pub errcode: ::core::ffi::c_uint,
-    pub errmsg: *mut ::core::ffi::c_char,
-}
+pub type pdo_mysql_error_info = php_zend_layout::PdoMysqlErrorInfo;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct pdo_mysql_db_handle {

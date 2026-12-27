@@ -1117,12 +1117,7 @@ pub type php_pollfd = pollfd;
 pub type _php_netstream_data_t = php_zend_layout::PhpNetstreamData<php_socket_t, timeval>;
 pub type php_netstream_data_t = _php_netstream_data_t;
 pub type php_file_globals = php_zend_layout::PhpFileGlobals<HashTable, php_stream_context, hostent>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_uri_internal {
-    pub parser: *const php_uri_parser,
-    pub uri: *mut ::core::ffi::c_void,
-}
+pub type php_uri_internal = php_zend_layout::PhpUriInternal<php_uri_parser>;
 pub type OPENSSL_STACK = stack_st;
 pub type OPENSSL_sk_freefunc = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),

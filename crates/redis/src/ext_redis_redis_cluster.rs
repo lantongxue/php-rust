@@ -2016,31 +2016,13 @@ pub struct clusterMultiCmd {
     pub argc: ::core::ffi::c_int,
     pub cmd: *mut RedisCmd,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct clusterReply {
-    pub type_0: REDIS_REPLY_TYPE,
-    pub integer: ::core::ffi::c_longlong,
-    pub len: ::core::ffi::c_longlong,
-    pub str_0: *mut ::core::ffi::c_char,
-    pub elements: ::core::ffi::c_longlong,
-    pub element: *mut *mut clusterReply,
-}
+pub type clusterReply = php_zend_layout::Clusterreply<REDIS_REPLY_TYPE>;
 pub type redis_cmd_cb = unsafe extern "C" fn(
     *mut zend_execute_data,
     *mut zval,
     *mut RedisSock,
 ) -> *mut RedisCmd;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct redisBlessArgs {
-    pub op: *mut zend_string,
-    pub key: *mut zval,
-    pub directive: *mut zend_string,
-    pub count: zend_long,
-    pub node: *mut zval,
-    pub scan: zend_bool,
-}
+pub type redisBlessArgs = php_zend_layout::Redisblessargs<zend_string, zval>;
 pub type redis_kw_cmd_cb = unsafe extern "C" fn(
     *mut zend_execute_data,
     *mut zval,

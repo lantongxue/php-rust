@@ -1100,16 +1100,7 @@ pub union C2RustUnnamed_30 {
 pub type php_output_handler_user_func_t = _php_output_handler_user_func_t;
 pub type _php_output_handler_user_func_t = php_zend_layout::PhpOutputHandlerUserFunc<zval, zend_fcall_info, zend_fcall_info_cache>;
 pub type php_output_handler = _php_output_handler;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_output_globals {
-    pub handlers: zend_stack,
-    pub active: *mut php_output_handler,
-    pub running: *mut php_output_handler,
-    pub output_start_filename: *mut zend_string,
-    pub output_start_lineno: ::core::ffi::c_int,
-    pub flags: ::core::ffi::c_int,
-}
+pub type _zend_output_globals = php_zend_layout::ZendOutputGlobals<zend_string, zend_stack, php_output_handler>;
 pub type zend_output_globals = _zend_output_globals;
 pub type _php_stream = php_zend_layout::PhpStream<zval, zend_resource, zend_string, ssize_t>;
 // Hand-written bitfield accessors (round 549, after round 514): c2rust-bitfields derive dropped, layout mirrors C.
@@ -1340,15 +1331,7 @@ pub union C2RustUnnamed_37 {
     pub ht: HashTable,
 }
 pub type phpdbg_watch_element = _phpdbg_watch_element;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _phpdbg_breakbase_t {
-    pub id: ::core::ffi::c_int,
-    pub type_0: uint8_t,
-    pub hits: zend_ulong,
-    pub disabled: bool,
-    pub name: *const ::core::ffi::c_char,
-}
+pub type _phpdbg_breakbase_t = php_zend_layout::PhpdbgBreakbase;
 pub type phpdbg_breakbase_t = _phpdbg_breakbase_t;
 pub type _phpdbg_oplog_entry = php_zend_layout::PhpdbgOplogEntry<zend_string, zend_class_entry, zend_op>;
 pub type phpdbg_oplog_entry = _phpdbg_oplog_entry;
@@ -1370,15 +1353,7 @@ pub struct C2RustUnnamed_39 {
     pub fd: ::core::ffi::c_int,
 }
 pub type zend_phpdbg_globals = _zend_phpdbg_globals;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct phpdbg_file_source {
-    pub buf: *mut ::core::ffi::c_char,
-    pub len: size_t,
-    pub op_array: zend_op_array,
-    pub lines: uint32_t,
-    pub line: [uint32_t; 1],
-}
+pub type phpdbg_file_source = php_zend_layout::PhpdbgFileSource<zend_op_array>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct phpdbg_init_state {

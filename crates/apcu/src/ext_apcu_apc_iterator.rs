@@ -10,10 +10,7 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub struct apc_stack_t {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct pcre2_real_general_context_8 {
-    _private: [u8; 0],
-}
+pub type pcre2_real_general_context_8 = php_zend_layout::Pcre2RealGeneralContext8;
 pub type pcre2_real_match_context_8 = php_zend_layout::Pcre2RealMatchContext8;
 pub type pcre2_real_code_8 = php_zend_layout::Pcre2RealCode8;
 pub type pcre2_real_match_data_8 = php_zend_layout::Pcre2RealMatchData8;
@@ -676,22 +673,7 @@ pub struct _apc_iterator_item_t {
     pub value: zval,
 }
 pub type apc_iterator_item_t = _apc_iterator_item_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct apc_cache_entry_t {
-    pub next: uintptr_t,
-    pub prev: uintptr_t,
-    pub ttl: zend_long,
-    pub ref_count: zend_long,
-    pub nhits: zend_long,
-    pub ctime: time_t,
-    pub mtime: time_t,
-    pub dtime: time_t,
-    pub atime: time_t,
-    pub mem_size: zend_long,
-    pub val: zval,
-    pub key: zend_string,
-}
+pub type apc_cache_entry_t = php_zend_layout::ApcCacheEntry<zend_string, zval, uintptr_t, time_t>;
 pub type apc_cache_t = _apc_cache_t;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

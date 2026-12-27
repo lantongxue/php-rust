@@ -2774,23 +2774,7 @@ pub const ErodeMorphology: MorphologyMethod = 3;
 pub const CorrelateMorphology: MorphologyMethod = 2;
 pub const ConvolveMorphology: MorphologyMethod = 1;
 pub const UndefinedMorphology: MorphologyMethod = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct KernelInfo {
-    pub type_0: KernelInfoType,
-    pub width: size_t,
-    pub height: size_t,
-    pub x: ssize_t,
-    pub y: ssize_t,
-    pub values: *mut ::core::ffi::c_double,
-    pub minimum: ::core::ffi::c_double,
-    pub maximum: ::core::ffi::c_double,
-    pub negative_range: ::core::ffi::c_double,
-    pub positive_range: ::core::ffi::c_double,
-    pub angle: ::core::ffi::c_double,
-    pub next: *mut KernelInfo,
-    pub signature: size_t,
-}
+pub type KernelInfo = php_zend_layout::Kernelinfo<KernelInfoType>;
 pub type ImageLayerMethod = ::core::ffi::c_uint;
 pub const TrimBoundsLayer: ImageLayerMethod = 16;
 pub const MosaicLayer: ImageLayerMethod = 15;
@@ -2962,25 +2946,9 @@ pub const UndefinedStatistic: StatisticType = 0;
 pub type PixelWand = _PixelWand;
 pub type DrawingWand = _DrawingWand;
 pub type PixelIterator = _PixelIterator;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_imagick_callback {
-    pub thread_ctx: *mut *mut *mut ::core::ffi::c_void,
-    pub user_callback: zval,
-    pub previous_callback: *mut _php_imagick_callback,
-}
+pub type _php_imagick_callback = php_zend_layout::PhpImagickCallback<zval>;
 pub type php_imagick_callback = _php_imagick_callback;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_imagick_globals {
-    pub locale_fix: zend_bool,
-    pub progress_monitor: zend_bool,
-    pub skip_version_check: zend_bool,
-    pub set_single_thread: zend_bool,
-    pub allow_zero_dimension_images: zend_bool,
-    pub shutdown_sleep_count: zend_long,
-    pub progress_callback: *mut php_imagick_callback,
-}
+pub type _zend_imagick_globals = php_zend_layout::ZendImagickGlobals<php_imagick_callback>;
 pub type zend_imagick_globals = _zend_imagick_globals;
 pub type _php_imagick_object = php_zend_layout::PhpImagickObject<MagickWand, zend_object>;
 pub type php_imagick_object = _php_imagick_object;
@@ -2988,12 +2956,7 @@ pub type _php_imagickdraw_object = php_zend_layout::PhpImagickdrawObject<Drawing
 pub type php_imagickdraw_object = _php_imagickdraw_object;
 pub type _php_imagickpixel_object = php_zend_layout::PhpImagickpixelObject<PixelWand, zend_object>;
 pub type php_imagickpixel_object = _php_imagickpixel_object;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_imagickkernel_object {
-    pub kernel_info: *mut KernelInfo,
-    pub zo: zend_object,
-}
+pub type _php_imagickkernel_object = php_zend_layout::PhpImagickkernelObject<KernelInfo, zend_object>;
 pub type php_imagickkernel_object = _php_imagickkernel_object;
 pub type _php_imagick_class_type_t = ::core::ffi::c_uint;
 pub const IMAGICKKERNEL_CLASS: _php_imagick_class_type_t = 4;

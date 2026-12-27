@@ -664,15 +664,7 @@ pub type _zend_phpdbg_globals = php_zend_layout::ZendPhpdbgGlobals<C2RustUnnamed
 pub type C2RustUnnamed_35 = php_zend_layout::C2rustunnamed35;
 pub type C2RustUnnamed_36 = php_zend_layout::C2rustunnamed36;
 pub type zend_phpdbg_globals = _zend_phpdbg_globals;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct phpdbg_file_source {
-    pub buf: *mut ::core::ffi::c_char,
-    pub len: size_t,
-    pub op_array: zend_op_array,
-    pub lines: uint32_t,
-    pub line: [uint32_t; 1],
-}
+pub type phpdbg_file_source = php_zend_layout::PhpdbgFileSource<zend_op_array>;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;

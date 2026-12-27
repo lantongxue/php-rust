@@ -2010,14 +2010,7 @@ pub type func_mysqlnd_object_factory__clone_connection_object =
     Option<unsafe extern "C" fn(*mut MYSQLND) -> *mut MYSQLND>;
 pub type func_mysqlnd_object_factory__get_connection =
     Option<unsafe extern "C" fn(*mut st_mysqlnd_object_factory_methods, bool) -> *mut MYSQLND>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct pdo_mysql_error_info {
-    pub file: *const ::core::ffi::c_char,
-    pub line: ::core::ffi::c_int,
-    pub errcode: ::core::ffi::c_uint,
-    pub errmsg: *mut ::core::ffi::c_char,
-}
+pub type pdo_mysql_error_info = php_zend_layout::PdoMysqlErrorInfo;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct pdo_mysql_db_handle {

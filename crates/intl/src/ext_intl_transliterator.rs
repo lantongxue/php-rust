@@ -13,10 +13,7 @@ use crate::ext_intl_stage3_common::*;
 pub struct UTransliterator {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct UEnumeration {
-    _private: [u8; 0],
-}
+pub type UEnumeration = php_zend_layout::Uenumeration;
 
 const TRANSLITERATOR_FORWARD: i64 = 0; // UTRANS_FORWARD
 const TRANSLITERATOR_REVERSE: i64 = 1; // UTRANS_REVERSE

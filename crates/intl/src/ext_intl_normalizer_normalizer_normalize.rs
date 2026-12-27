@@ -26,10 +26,7 @@ pub struct zval {
     pub u1: u32,
     pub u2: u32,
 }
-#[repr(C)]
-pub struct intl_error {
-    _private: [u8; 0],
-}
+pub type intl_error = php_zend_layout::IntlErrorV2;
 #[repr(C)]
 pub struct UNormalizer2 {
     _private: [u8; 0],

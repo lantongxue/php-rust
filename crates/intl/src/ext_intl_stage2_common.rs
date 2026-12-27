@@ -41,10 +41,7 @@ pub struct zend_array {
 pub struct zend_reference {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct intl_error {
-    _private: [u8; 0],
-}
+pub type intl_error = php_zend_layout::IntlErrorV2;
 
 pub type UErrorCode = i32;
 pub const U_ZERO_ERROR: UErrorCode = 0;

@@ -1387,12 +1387,7 @@ pub const SAPI_HEADER_DELETE_PREFIX: sapi_header_op_enum = 3;
 pub const SAPI_HEADER_DELETE: sapi_header_op_enum = 2;
 pub const SAPI_HEADER_ADD: sapi_header_op_enum = 1;
 pub const SAPI_HEADER_REPLACE: sapi_header_op_enum = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_uri_internal {
-    pub parser: *const php_uri_parser,
-    pub uri: *mut ::core::ffi::c_void,
-}
+pub type php_uri_internal = php_zend_layout::PhpUriInternal<php_uri_parser>;
 pub type php_uri = php_zend_layout::PhpUri<zend_string>;
 #[derive(Copy, Clone)]
 #[repr(C)]

@@ -1208,19 +1208,8 @@ pub const REDIS_GEOSEARCH_WITHHASH: C2RustUnnamed_17 = 4;
 pub const REDIS_GEOSEARCH_WITHDIST: C2RustUnnamed_17 = 2;
 pub const REDIS_GEOSEARCH_WITHCOORD: C2RustUnnamed_17 = 1;
 pub type SuccessCallback = Option<unsafe extern "C" fn(*mut RedisSock) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct subscribeCallback {
-    pub fci: zend_fcall_info,
-    pub fci_cache: zend_fcall_info_cache,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct subscribeContext {
-    pub kw: *const ::core::ffi::c_char,
-    pub argc: ::core::ffi::c_int,
-    pub cb: subscribeCallback,
-}
+pub type subscribeCallback = php_zend_layout::Subscribecallback<zend_fcall_info, zend_fcall_info_cache>;
+pub type subscribeContext = php_zend_layout::Subscribecontext<subscribeCallback>;
 #[inline]
 unsafe extern "C" fn atoi(mut __nptr: *const ::core::ffi::c_char) -> ::core::ffi::c_int {
     return strtol(

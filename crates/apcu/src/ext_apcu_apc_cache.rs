@@ -683,22 +683,7 @@ pub type _apc_cache_t = php_zend_layout::ApcCache<apc_cache_header_t, uintptr_t,
 pub type apc_cache_header_t = _apc_cache_header_t;
 pub type _apc_cache_header_t = php_zend_layout::ApcCacheHeader<apc_lock_t, time_t, apc_cache_slam_key_t, uintptr_t>;
 pub type apc_cache_slam_key_t = php_zend_layout::ApcCacheSlamKey<time_t, pid_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct apc_cache_entry_t {
-    pub next: uintptr_t,
-    pub prev: uintptr_t,
-    pub ttl: zend_long,
-    pub ref_count: zend_long,
-    pub nhits: zend_long,
-    pub ctime: time_t,
-    pub mtime: time_t,
-    pub dtime: time_t,
-    pub atime: time_t,
-    pub mem_size: zend_long,
-    pub val: zval,
-    pub key: zend_string,
-}
+pub type apc_cache_entry_t = php_zend_layout::ApcCacheEntry<zend_string, zval, uintptr_t, time_t>;
 pub type apc_cache_t = _apc_cache_t;
 pub type apc_cache_updater_t = Option<
     unsafe extern "C" fn(

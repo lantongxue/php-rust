@@ -2239,14 +2239,7 @@ impl pdo_mysql_db_handle {
         self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile = bits.to_le_bytes();
     }
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct pdo_mysql_error_info {
-    pub file: *const ::core::ffi::c_char,
-    pub line: ::core::ffi::c_int,
-    pub errcode: ::core::ffi::c_uint,
-    pub errmsg: *mut ::core::ffi::c_char,
-}
+pub type pdo_mysql_error_info = php_zend_layout::PdoMysqlErrorInfo;
 pub type MYSQLND_REVERSE_API = st_mysqlnd_reverse_api;
 pub type st_mysqlnd_reverse_api = php_zend_layout::StMysqlndReverseApi<zval, zend_module_entry, MYSQLND>;
 pub type C2RustUnnamed_21 = ::core::ffi::c_uint;

@@ -8,14 +8,8 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type UConverter = php_zend_layout::Uconverter;
 pub type _xmlDict = php_xml_layout::XmlDict;
-#[repr(C)]
-pub struct _tlinfo {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct _ttinfo {
-    _private: [u8; 0],
-}
+pub type _tlinfo = php_zend_layout::TlinfoV2;
+pub type _ttinfo = php_zend_layout::TtinfoV2;
 extern "C" {
     fn strftime(
         __s: *mut ::core::ffi::c_char,

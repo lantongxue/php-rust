@@ -11152,10 +11152,7 @@ pub struct _zend_regexp_list {
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct pcre2_real_general_context_8 {
-    _private: [u8; 0],
-}
+pub type pcre2_real_general_context_8 = php_zend_layout::Pcre2RealGeneralContext8;
 
 
 // ---------------------------------------------------------------------------

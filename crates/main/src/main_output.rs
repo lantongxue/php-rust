@@ -627,16 +627,7 @@ pub type php_output_handler_alias_ctor_t = Option<
     ) -> *mut _php_output_handler,
 >;
 pub type php_output_handler = _php_output_handler;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_output_globals {
-    pub handlers: zend_stack,
-    pub active: *mut php_output_handler,
-    pub running: *mut php_output_handler,
-    pub output_start_filename: *mut zend_string,
-    pub output_start_lineno: ::core::ffi::c_int,
-    pub flags: ::core::ffi::c_int,
-}
+pub type _zend_output_globals = php_zend_layout::ZendOutputGlobals<zend_string, zend_stack, php_output_handler>;
 pub type zend_output_globals = _zend_output_globals;
 pub type sapi_globals_struct = _sapi_globals_struct;
 pub type _sapi_globals_struct = php_zend_layout::SapiGlobals<sapi_request_info, sapi_headers_struct, zend_stat_t, HashTable, zval, zend_fcall_info_cache, sapi_request_parse_body_context>;

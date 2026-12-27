@@ -994,29 +994,9 @@ pub type cluster_cb = Option<
     ) -> (),
 >;
 pub type redisCluster = php_zend_layout::Rediscluster<zend_string, zval, HashTable, RedisSock, redisClusterNode, clusterFoldItem, REDIS_REPLY_TYPE, CLUSTER_REDIR_TYPE, zend_object>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct subscribeCallback {
-    pub fci: zend_fcall_info,
-    pub fci_cache: zend_fcall_info_cache,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct subscribeContext {
-    pub kw: *const ::core::ffi::c_char,
-    pub argc: ::core::ffi::c_int,
-    pub cb: subscribeCallback,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct redisBlessArgs {
-    pub op: *mut zend_string,
-    pub key: *mut zval,
-    pub directive: *mut zend_string,
-    pub count: zend_long,
-    pub node: *mut zval,
-    pub scan: zend_bool,
-}
+pub type subscribeCallback = php_zend_layout::Subscribecallback<zend_fcall_info, zend_fcall_info_cache>;
+pub type subscribeContext = php_zend_layout::Subscribecontext<subscribeCallback>;
+pub type redisBlessArgs = php_zend_layout::Redisblessargs<zend_string, zval>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct redisZcmdOptions {

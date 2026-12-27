@@ -1999,13 +1999,7 @@ pub type ps_field_fetch_func = Option<
         *mut *const zend_uchar,
     ) -> (),
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_perm_bind {
-    pub func: ps_field_fetch_func,
-    pub pack_len: ::core::ffi::c_int,
-    pub php_type: ::core::ffi::c_uint,
-}
+pub type st_mysqlnd_perm_bind = php_zend_layout::StMysqlndPermBind<ps_field_fetch_func>;
 pub type MYSQLND_PACKET_EOF = st_mysqlnd_packet_eof;
 pub type MYSQLND_PACKET_OK = st_mysqlnd_packet_ok;
 pub type st_mysqlnd_allocator_methods = php_zend_layout::StMysqlndAllocatorMethods;

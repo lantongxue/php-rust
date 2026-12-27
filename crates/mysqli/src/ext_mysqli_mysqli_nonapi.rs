@@ -884,13 +884,7 @@ pub type func_mysqlnd_error_info__set_client_error = Option<
 pub type MYSQLND_ERROR_INFO = st_mysqlnd_error_info;
 pub type func_mysqlnd_error_info__reset =
     Option<unsafe extern "C" fn(*mut MYSQLND_ERROR_INFO) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_error_list_element {
-    pub error: *mut ::core::ffi::c_char,
-    pub sqlstate: [::core::ffi::c_char; 6],
-    pub error_no: ::core::ffi::c_uint,
-}
+pub type st_mysqlnd_error_list_element = php_zend_layout::StMysqlndErrorListElement;
 pub type MYSQLND_ERROR_LIST_ELEMENT = st_mysqlnd_error_list_element;
 pub type func_mysqlnd_local_infile__init = Option<
     unsafe extern "C" fn(
@@ -1960,11 +1954,7 @@ pub struct st_mysqli_warning {
     pub next: *mut MYSQLI_WARNING,
 }
 pub type MYSQLI_WARNING = st_mysqli_warning;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct mysqli_plist_entry {
-    pub free_links: zend_ptr_stack,
-}
+pub type mysqli_plist_entry = php_zend_layout::MysqliPlistEntry<zend_ptr_stack>;
 pub type _zend_mysqli_globals = php_zend_layout::ZendMysqliGlobals;
 pub type zend_mysqli_globals = _zend_mysqli_globals;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

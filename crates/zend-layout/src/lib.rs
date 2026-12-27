@@ -16165,3 +16165,437 @@ impl<SplForeignDtor: Copy, SplForeignClone: Copy> Clone for SplOtherHandler<SplF
         *self
     }
 }
+
+/// _ttinfo (shared layout, round 83).
+#[repr(C)]
+pub struct TtinfoV2 {
+    _private: [u8; 0],
+}
+impl Copy for TtinfoV2 {}
+impl Clone for TtinfoV2 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _tlinfo (shared layout, round 83).
+#[repr(C)]
+pub struct TlinfoV2 {
+    _private: [u8; 0],
+}
+impl Copy for TlinfoV2 {}
+impl Clone for TlinfoV2 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _timelib_tz_lookup_table (shared layout, round 83).
+#[repr(C)]
+pub struct TimelibTzLookupTable {
+    pub name: *const core::ffi::c_char,
+    pub type_0: core::ffi::c_int,
+    pub gmtoffset: core::ffi::c_float,
+    pub full_tz_name: *const core::ffi::c_char,
+}
+impl Copy for TimelibTzLookupTable {}
+impl Clone for TimelibTzLookupTable {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _timelib_lookup_table (shared layout, round 83).
+#[repr(C)]
+pub struct TimelibLookupTable {
+    pub name: *const core::ffi::c_char,
+    pub type_0: core::ffi::c_int,
+    pub value: core::ffi::c_int,
+}
+impl Copy for TimelibLookupTable {}
+impl Clone for TimelibLookupTable {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _timelib_relunit (shared layout, round 83).
+#[repr(C)]
+pub struct TimelibRelunit {
+    pub name: *const core::ffi::c_char,
+    pub unit: core::ffi::c_int,
+    pub multiplier: core::ffi::c_int,
+}
+impl Copy for TimelibRelunit {}
+impl Clone for TimelibRelunit {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// intl_error (shared layout, round 83).
+#[repr(C)]
+pub struct IntlErrorV2 {
+    _private: [u8; 0],
+}
+impl Copy for IntlErrorV2 {}
+impl Clone for IntlErrorV2 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// UEnumeration (shared layout, round 83).
+#[repr(C)]
+pub struct Uenumeration {
+    _private: [u8; 0],
+}
+impl Copy for Uenumeration {}
+impl Clone for Uenumeration {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// KernelInfo (shared layout, round 83).
+#[repr(C)]
+pub struct Kernelinfo<Kernelinfotype> {
+    pub type_0: Kernelinfotype,
+    pub width: usize,
+    pub height: usize,
+    pub x: isize,
+    pub y: isize,
+    pub values: *mut core::ffi::c_double,
+    pub minimum: core::ffi::c_double,
+    pub maximum: core::ffi::c_double,
+    pub negative_range: core::ffi::c_double,
+    pub positive_range: core::ffi::c_double,
+    pub angle: core::ffi::c_double,
+    pub next: *mut Self,
+    pub signature: usize,
+}
+impl<Kernelinfotype: Copy> Copy for Kernelinfo<Kernelinfotype> {}
+impl<Kernelinfotype: Copy> Clone for Kernelinfo<Kernelinfotype> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_imagickkernel_object (shared layout, round 83).
+#[repr(C)]
+pub struct PhpImagickkernelObject<Kernelinfo, ZendObject> {
+    pub kernel_info: *mut Kernelinfo,
+    pub zo: ZendObject,
+}
+impl<Kernelinfo, ZendObject: Copy> Copy for PhpImagickkernelObject<Kernelinfo, ZendObject> {}
+impl<Kernelinfo, ZendObject: Copy> Clone for PhpImagickkernelObject<Kernelinfo, ZendObject> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_imagick_callback (shared layout, round 83).
+#[repr(C)]
+pub struct PhpImagickCallback<Zv> {
+    pub thread_ctx: *mut *mut *mut core::ffi::c_void,
+    pub user_callback: Zv,
+    pub previous_callback: *mut Self,
+}
+impl<Zv: Copy> Copy for PhpImagickCallback<Zv> {}
+impl<Zv: Copy> Clone for PhpImagickCallback<Zv> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_imagick_globals (shared layout, round 83).
+#[repr(C)]
+pub struct ZendImagickGlobals<PhpImagickCallback> {
+    pub locale_fix: bool,
+    pub progress_monitor: bool,
+    pub skip_version_check: bool,
+    pub set_single_thread: bool,
+    pub allow_zero_dimension_images: bool,
+    pub shutdown_sleep_count: i64,
+    pub progress_callback: *mut PhpImagickCallback,
+}
+impl<PhpImagickCallback> Copy for ZendImagickGlobals<PhpImagickCallback> {}
+impl<PhpImagickCallback> Clone for ZendImagickGlobals<PhpImagickCallback> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _phpdbg_breakbase_t (shared layout, round 83).
+#[repr(C)]
+pub struct PhpdbgBreakbase {
+    pub id: core::ffi::c_int,
+    pub type_0: u8,
+    pub hits: u64,
+    pub disabled: bool,
+    pub name: *const core::ffi::c_char,
+}
+impl Copy for PhpdbgBreakbase {}
+impl Clone for PhpdbgBreakbase {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// phpdbg_file_source (shared layout, round 83).
+#[repr(C)]
+pub struct PhpdbgFileSource<OpArray> {
+    pub buf: *mut core::ffi::c_char,
+    pub len: usize,
+    pub op_array: OpArray,
+    pub lines: u32,
+    pub line: [u32; 1],
+}
+impl<OpArray: Copy> Copy for PhpdbgFileSource<OpArray> {}
+impl<OpArray: Copy> Clone for PhpdbgFileSource<OpArray> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_output_globals (shared layout, round 83).
+#[repr(C)]
+pub struct ZendOutputGlobals<Str, ZendStack, PhpOutputHandler> {
+    pub handlers: ZendStack,
+    pub active: *mut PhpOutputHandler,
+    pub running: *mut PhpOutputHandler,
+    pub output_start_filename: *mut Str,
+    pub output_start_lineno: core::ffi::c_int,
+    pub flags: core::ffi::c_int,
+}
+impl<Str, ZendStack: Copy, PhpOutputHandler> Copy for ZendOutputGlobals<Str, ZendStack, PhpOutputHandler> {}
+impl<Str, ZendStack: Copy, PhpOutputHandler> Clone for ZendOutputGlobals<Str, ZendStack, PhpOutputHandler> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// php_uri_internal (shared layout, round 83).
+#[repr(C)]
+pub struct PhpUriInternal<PhpUriParser> {
+    pub parser: *const PhpUriParser,
+    pub uri: *mut core::ffi::c_void,
+}
+impl<PhpUriParser> Copy for PhpUriInternal<PhpUriParser> {}
+impl<PhpUriParser> Clone for PhpUriInternal<PhpUriParser> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// mysqli_plist_entry (shared layout, round 83).
+#[repr(C)]
+pub struct MysqliPlistEntry<ZendPtrStack> {
+    pub free_links: ZendPtrStack,
+}
+impl<ZendPtrStack: Copy> Copy for MysqliPlistEntry<ZendPtrStack> {}
+impl<ZendPtrStack: Copy> Clone for MysqliPlistEntry<ZendPtrStack> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqli_warning (shared layout, round 83).
+#[repr(C)]
+pub struct StMysqliWarning<Zv, MysqliWarning> {
+    pub reason: Zv,
+    pub sqlstate: Zv,
+    pub errorno: core::ffi::c_int,
+    pub next: *mut MysqliWarning,
+}
+impl<Zv: Copy, MysqliWarning> Copy for StMysqliWarning<Zv, MysqliWarning> {}
+impl<Zv: Copy, MysqliWarning> Clone for StMysqliWarning<Zv, MysqliWarning> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_error_list_element (shared layout, round 83).
+#[repr(C)]
+pub struct StMysqlndErrorListElement {
+    pub error: *mut core::ffi::c_char,
+    pub sqlstate: [core::ffi::c_char; 6],
+    pub error_no: core::ffi::c_uint,
+}
+impl Copy for StMysqlndErrorListElement {}
+impl Clone for StMysqlndErrorListElement {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_perm_bind (shared layout, round 83).
+#[repr(C)]
+pub struct StMysqlndPermBind<PsFieldFetchFunc> {
+    pub func: PsFieldFetchFunc,
+    pub pack_len: core::ffi::c_int,
+    pub php_type: core::ffi::c_uint,
+}
+impl<PsFieldFetchFunc: Copy> Copy for StMysqlndPermBind<PsFieldFetchFunc> {}
+impl<PsFieldFetchFunc: Copy> Clone for StMysqlndPermBind<PsFieldFetchFunc> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// tds_dblib_dbprocess (shared layout, round 83).
+#[repr(C)]
+pub struct TdsDblibDbprocess {
+    _private: [u8; 0],
+}
+impl Copy for TdsDblibDbprocess {}
+impl Clone for TdsDblibDbprocess {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// pdo_dblib_err (shared layout, round 83).
+#[repr(C)]
+pub struct PdoDblibErr {
+    pub severity: core::ffi::c_int,
+    pub oserr: core::ffi::c_int,
+    pub dberr: core::ffi::c_int,
+    pub oserrstr: *mut core::ffi::c_char,
+    pub dberrstr: *mut core::ffi::c_char,
+    pub sqlstate: *mut core::ffi::c_char,
+    pub lastmsg: *mut core::ffi::c_char,
+}
+impl Copy for PdoDblibErr {}
+impl Clone for PdoDblibErr {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// pdo_mysql_error_info (shared layout, round 83).
+#[repr(C)]
+pub struct PdoMysqlErrorInfo {
+    pub file: *const core::ffi::c_char,
+    pub line: core::ffi::c_int,
+    pub errcode: core::ffi::c_uint,
+    pub errmsg: *mut core::ffi::c_char,
+}
+impl Copy for PdoMysqlErrorInfo {}
+impl Clone for PdoMysqlErrorInfo {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// pdo_mysql_db_handle (shared layout, round 83).
+#[repr(C)]
+pub struct PdoMysqlDbHandle<Mysqlnd, PdoMysqlErrorInfo> {
+    pub server: *mut Mysqlnd,
+                            pub assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile:
+        [u8; 1],
+        pub c2rust_padding: [u8; 7],
+    pub einfo: PdoMysqlErrorInfo,
+}
+impl<Mysqlnd, PdoMysqlErrorInfo: Copy> Copy for PdoMysqlDbHandle<Mysqlnd, PdoMysqlErrorInfo> {}
+impl<Mysqlnd, PdoMysqlErrorInfo: Copy> Clone for PdoMysqlDbHandle<Mysqlnd, PdoMysqlErrorInfo> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// subscribeCallback (shared layout, round 83).
+#[repr(C)]
+pub struct Subscribecallback<ZendFcallInfo, ZendFcallInfoCache> {
+    pub fci: ZendFcallInfo,
+    pub fci_cache: ZendFcallInfoCache,
+}
+impl<ZendFcallInfo: Copy, ZendFcallInfoCache: Copy> Copy for Subscribecallback<ZendFcallInfo, ZendFcallInfoCache> {}
+impl<ZendFcallInfo: Copy, ZendFcallInfoCache: Copy> Clone for Subscribecallback<ZendFcallInfo, ZendFcallInfoCache> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// subscribeContext (shared layout, round 83).
+#[repr(C)]
+pub struct Subscribecontext<Subscribecallback> {
+    pub kw: *const core::ffi::c_char,
+    pub argc: core::ffi::c_int,
+    pub cb: Subscribecallback,
+}
+impl<Subscribecallback: Copy> Copy for Subscribecontext<Subscribecallback> {}
+impl<Subscribecallback: Copy> Clone for Subscribecontext<Subscribecallback> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// redisBlessArgs (shared layout, round 83).
+#[repr(C)]
+pub struct Redisblessargs<Str, Zv> {
+    pub op: *mut Str,
+    pub key: *mut Zv,
+    pub directive: *mut Str,
+    pub count: i64,
+    pub node: *mut Zv,
+    pub scan: bool,
+}
+impl<Str, Zv: Copy> Copy for Redisblessargs<Str, Zv> {}
+impl<Str, Zv: Copy> Clone for Redisblessargs<Str, Zv> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// clusterReply (shared layout, round 83).
+#[repr(C)]
+pub struct Clusterreply<RedisReplyType> {
+    pub type_0: RedisReplyType,
+    pub integer: core::ffi::c_longlong,
+    pub len: core::ffi::c_longlong,
+    pub str_0: *mut core::ffi::c_char,
+    pub elements: core::ffi::c_longlong,
+    pub element: *mut *mut Self,
+}
+impl<RedisReplyType: Copy> Copy for Clusterreply<RedisReplyType> {}
+impl<RedisReplyType: Copy> Clone for Clusterreply<RedisReplyType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// apc_cache_entry_t (shared layout, round 83).
+#[repr(C)]
+pub struct ApcCacheEntry<Str, Zv, Uintptr, Time> {
+    pub next: Uintptr,
+    pub prev: Uintptr,
+    pub ttl: i64,
+    pub ref_count: i64,
+    pub nhits: i64,
+    pub ctime: Time,
+    pub mtime: Time,
+    pub dtime: Time,
+    pub atime: Time,
+    pub mem_size: i64,
+    pub val: Zv,
+    pub key: Str,
+}
+impl<Str: Copy, Zv: Copy, Uintptr: Copy, Time: Copy> Copy for ApcCacheEntry<Str, Zv, Uintptr, Time> {}
+impl<Str: Copy, Zv: Copy, Uintptr: Copy, Time: Copy> Clone for ApcCacheEntry<Str, Zv, Uintptr, Time> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// pcre2_real_general_context_8 (shared layout, round 83).
+#[repr(C)]
+pub struct Pcre2RealGeneralContext8 {
+    _private: [u8; 0],
+}
+impl Copy for Pcre2RealGeneralContext8 {}
+impl Clone for Pcre2RealGeneralContext8 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

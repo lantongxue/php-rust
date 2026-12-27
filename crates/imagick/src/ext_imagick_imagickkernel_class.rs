@@ -477,29 +477,8 @@ pub const DoGKernel: KernelInfoType = 3;
 pub const GaussianKernel: KernelInfoType = 2;
 pub const UnityKernel: KernelInfoType = 1;
 pub const UndefinedKernel: KernelInfoType = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct KernelInfo {
-    pub type_0: KernelInfoType,
-    pub width: size_t,
-    pub height: size_t,
-    pub x: ssize_t,
-    pub y: ssize_t,
-    pub values: *mut ::core::ffi::c_double,
-    pub minimum: ::core::ffi::c_double,
-    pub maximum: ::core::ffi::c_double,
-    pub negative_range: ::core::ffi::c_double,
-    pub positive_range: ::core::ffi::c_double,
-    pub angle: ::core::ffi::c_double,
-    pub next: *mut KernelInfo,
-    pub signature: size_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_imagickkernel_object {
-    pub kernel_info: *mut KernelInfo,
-    pub zo: zend_object,
-}
+pub type KernelInfo = php_zend_layout::Kernelinfo<KernelInfoType>;
+pub type _php_imagickkernel_object = php_zend_layout::PhpImagickkernelObject<KernelInfo, zend_object>;
 pub type php_imagickkernel_object = _php_imagickkernel_object;
 pub type _php_imagick_class_type_t = ::core::ffi::c_uint;
 pub const IMAGICKKERNEL_CLASS: _php_imagick_class_type_t = 4;

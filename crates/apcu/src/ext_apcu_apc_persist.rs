@@ -420,22 +420,7 @@ pub type apc_sma_t = _apc_sma_t;
 pub type apc_sma_malloc_init_f = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct apc_cache_entry_t {
-    pub next: uintptr_t,
-    pub prev: uintptr_t,
-    pub ttl: zend_long,
-    pub ref_count: zend_long,
-    pub nhits: zend_long,
-    pub ctime: time_t,
-    pub mtime: time_t,
-    pub dtime: time_t,
-    pub atime: time_t,
-    pub mem_size: zend_long,
-    pub val: zval,
-    pub key: zend_string,
-}
+pub type apc_cache_entry_t = php_zend_layout::ApcCacheEntry<zend_string, zval, uintptr_t, time_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _apc_persist_context_t {

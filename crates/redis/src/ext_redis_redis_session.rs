@@ -885,16 +885,7 @@ pub type redisCachedCluster = php_zend_layout::Rediscachedcluster<zend_string, r
 pub type redisCachedMaster = php_zend_layout::Rediscachedmaster<redisCachedHost, redisSlotRange>;
 pub type redisCachedHost = php_zend_layout::Rediscachedhost<zend_string>;
 pub type redisSlotRange = php_zend_layout::Redisslotrange;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct clusterReply {
-    pub type_0: REDIS_REPLY_TYPE,
-    pub integer: ::core::ffi::c_longlong,
-    pub len: ::core::ffi::c_longlong,
-    pub str_0: *mut ::core::ffi::c_char,
-    pub elements: ::core::ffi::c_longlong,
-    pub element: *mut *mut clusterReply,
-}
+pub type clusterReply = php_zend_layout::Clusterreply<REDIS_REPLY_TYPE>;
 pub const SIZE_MAX: usize = usize::MAX;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;

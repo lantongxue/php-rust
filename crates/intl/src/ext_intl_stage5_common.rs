@@ -52,10 +52,7 @@ pub struct UCalendar {
 pub struct UDateFormat {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct UEnumeration {
-    _private: [u8; 0],
-}
+pub type UEnumeration = php_zend_layout::Uenumeration;
 
 extern "C" {
     #[link_name = "ucal_open_74"]

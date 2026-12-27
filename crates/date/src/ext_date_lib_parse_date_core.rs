@@ -151,14 +151,7 @@ pub type _timelib_error_message = php_zend_layout::TimelibErrorMessage;
 pub type timelib_error_message = _timelib_error_message;
 pub type _timelib_error_container = php_zend_layout::TimelibErrorContainer<timelib_error_message>;
 pub type timelib_error_container = _timelib_error_container;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _timelib_tz_lookup_table {
-    pub name: *const ::core::ffi::c_char,
-    pub type_0: ::core::ffi::c_int,
-    pub gmtoffset: ::core::ffi::c_float,
-    pub full_tz_name: *const ::core::ffi::c_char,
-}
+pub type _timelib_tz_lookup_table = php_zend_layout::TimelibTzLookupTable;
 pub type timelib_tz_lookup_table = _timelib_tz_lookup_table;
 pub type _timelib_tzdb_index_entry = php_zend_layout::TimelibTzdbIndexEntry;
 pub type timelib_tzdb_index_entry = _timelib_tzdb_index_entry;
@@ -254,21 +247,9 @@ pub type uchar = ::core::ffi::c_uchar;
 pub const _ISspace: C2RustUnnamed_4 = 8192;
 pub const _ISdigit: C2RustUnnamed_4 = 2048;
 pub type timelib_lookup_table = _timelib_lookup_table;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _timelib_lookup_table {
-    pub name: *const ::core::ffi::c_char,
-    pub type_0: ::core::ffi::c_int,
-    pub value: ::core::ffi::c_int,
-}
+pub type _timelib_lookup_table = php_zend_layout::TimelibLookupTable;
 pub type timelib_relunit = _timelib_relunit;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _timelib_relunit {
-    pub name: *const ::core::ffi::c_char,
-    pub unit: ::core::ffi::c_int,
-    pub multiplier: ::core::ffi::c_int,
-}
+pub type _timelib_relunit = php_zend_layout::TimelibRelunit;
 pub type C2RustUnnamed_4 = ::core::ffi::c_uint;
 pub const _ISalnum: C2RustUnnamed_4 = 8;
 pub const _ISpunct: C2RustUnnamed_4 = 4;

@@ -744,12 +744,7 @@ pub const PHP_URI_PROPERTY_NAME_HOST: php_uri_property_name = 3;
 pub const PHP_URI_PROPERTY_NAME_PASSWORD: php_uri_property_name = 2;
 pub const PHP_URI_PROPERTY_NAME_USERNAME: php_uri_property_name = 1;
 pub const PHP_URI_PROPERTY_NAME_SCHEME: php_uri_property_name = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_uri_internal {
-    pub parser: *const php_uri_parser,
-    pub uri: *mut ::core::ffi::c_void,
-}
+pub type php_uri_internal = php_zend_layout::PhpUriInternal<php_uri_parser>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct php_uri_object {

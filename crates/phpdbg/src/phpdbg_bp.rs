@@ -764,15 +764,7 @@ pub type _phpdbg_watch_element = php_zend_layout::PhpdbgWatchElement<C2RustUnnam
 pub type C2RustUnnamed_34 = php_zend_layout::C2rustunnamed34<zval, HashTable, zend_refcounted>;
 pub type phpdbg_watch_element = _phpdbg_watch_element;
 pub type phpdbg_opline_ptr_t = *mut _zend_op;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _phpdbg_breakbase_t {
-    pub id: ::core::ffi::c_int,
-    pub type_0: uint8_t,
-    pub hits: zend_ulong,
-    pub disabled: bool,
-    pub name: *const ::core::ffi::c_char,
-}
+pub type _phpdbg_breakbase_t = php_zend_layout::PhpdbgBreakbase;
 pub type phpdbg_breakbase_t = _phpdbg_breakbase_t;
 #[derive(Copy, Clone)]
 #[repr(C)]

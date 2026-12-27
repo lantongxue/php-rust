@@ -3,10 +3,7 @@
 // for the pointer-only uses in this translation).
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-#[repr(C)]
-pub struct tds_dblib_dbprocess {
-    _private: [u8; 0],
-}
+pub type tds_dblib_dbprocess = php_zend_layout::TdsDblibDbprocess;
 extern "C" {
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memset(
@@ -794,17 +791,7 @@ pub struct _zend_dblib_globals {
     pub err: pdo_dblib_err,
     pub sqlstate: [::core::ffi::c_char; 6],
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct pdo_dblib_err {
-    pub severity: ::core::ffi::c_int,
-    pub oserr: ::core::ffi::c_int,
-    pub dberr: ::core::ffi::c_int,
-    pub oserrstr: *mut ::core::ffi::c_char,
-    pub dberrstr: *mut ::core::ffi::c_char,
-    pub sqlstate: *mut ::core::ffi::c_char,
-    pub lastmsg: *mut ::core::ffi::c_char,
-}
+pub type pdo_dblib_err = php_zend_layout::PdoDblibErr;
 pub type MHANDLEFUNC = Option<
     unsafe extern "C" fn(
         *mut DBPROCESS,

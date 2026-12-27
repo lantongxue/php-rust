@@ -2282,11 +2282,7 @@ pub struct _mysqli_prop_handler {
 pub type MY_STMT = php_zend_layout::MyStmt<MYSQLND_STMT, BIND_BUFFER>;
 pub type BIND_BUFFER = php_zend_layout::BindBuffer<zval, VAR_BUFFER>;
 pub type VAR_BUFFER = php_zend_layout::VarBuffer;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct mysqli_plist_entry {
-    pub free_links: zend_ptr_stack,
-}
+pub type mysqli_plist_entry = php_zend_layout::MysqliPlistEntry<zend_ptr_stack>;
 pub type MYSQLI_WARNING = st_mysqli_warning;
 #[derive(Copy, Clone)]
 #[repr(C)]

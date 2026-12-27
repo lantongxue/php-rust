@@ -1074,29 +1074,9 @@ pub struct clusterMultiCmd {
     pub argc: ::core::ffi::c_int,
     pub cmd: *mut RedisCmd,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct clusterReply {
-    pub type_0: REDIS_REPLY_TYPE,
-    pub integer: ::core::ffi::c_longlong,
-    pub len: ::core::ffi::c_longlong,
-    pub str_0: *mut ::core::ffi::c_char,
-    pub elements: ::core::ffi::c_longlong,
-    pub element: *mut *mut clusterReply,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct subscribeCallback {
-    pub fci: zend_fcall_info,
-    pub fci_cache: zend_fcall_info_cache,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct subscribeContext {
-    pub kw: *const ::core::ffi::c_char,
-    pub argc: ::core::ffi::c_int,
-    pub cb: subscribeCallback,
-}
+pub type clusterReply = php_zend_layout::Clusterreply<REDIS_REPLY_TYPE>;
+pub type subscribeCallback = php_zend_layout::Subscribecallback<zend_fcall_info, zend_fcall_info_cache>;
+pub type subscribeContext = php_zend_layout::Subscribecontext<subscribeCallback>;
 pub const RAND_MAX: ::core::ffi::c_int = 2147483647 as ::core::ffi::c_int;
 #[inline]
 unsafe extern "C" fn atoi(mut __nptr: *const ::core::ffi::c_char) -> ::core::ffi::c_int {

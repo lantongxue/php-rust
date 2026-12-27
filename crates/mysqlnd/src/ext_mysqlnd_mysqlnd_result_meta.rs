@@ -1713,13 +1713,7 @@ pub type ps_field_fetch_func = Option<
         *mut *const zend_uchar,
     ) -> (),
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_perm_bind {
-    pub func: ps_field_fetch_func,
-    pub pack_len: ::core::ffi::c_int,
-    pub php_type: ::core::ffi::c_uint,
-}
+pub type st_mysqlnd_perm_bind = php_zend_layout::StMysqlndPermBind<ps_field_fetch_func>;
 pub type MYSQLND_PACKET_RES_FIELD = st_mysqlnd_packet_res_field;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

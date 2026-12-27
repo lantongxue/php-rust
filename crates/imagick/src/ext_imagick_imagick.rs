@@ -2685,25 +2685,9 @@ pub type zend_module_dep = _zend_module_dep;
 pub type zend_function_entry = _zend_function_entry;
 pub type zend_bool = bool;
 pub type php_imagick_callback = _php_imagick_callback;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_imagick_callback {
-    pub thread_ctx: *mut *mut *mut ::core::ffi::c_void,
-    pub user_callback: zval,
-    pub previous_callback: *mut _php_imagick_callback,
-}
+pub type _php_imagick_callback = php_zend_layout::PhpImagickCallback<zval>;
 pub type zend_imagick_globals = _zend_imagick_globals;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_imagick_globals {
-    pub locale_fix: zend_bool,
-    pub progress_monitor: zend_bool,
-    pub skip_version_check: zend_bool,
-    pub set_single_thread: zend_bool,
-    pub allow_zero_dimension_images: zend_bool,
-    pub shutdown_sleep_count: zend_long,
-    pub progress_callback: *mut php_imagick_callback,
-}
+pub type _zend_imagick_globals = php_zend_layout::ZendImagickGlobals<php_imagick_callback>;
 pub type MagickBooleanType = ::core::ffi::c_uint;
 pub const MagickTrue: MagickBooleanType = 1;
 pub const MagickFalse: MagickBooleanType = 0;
@@ -2722,29 +2706,8 @@ pub const DiskResource: ResourceType = 2;
 pub const AreaResource: ResourceType = 1;
 pub const UndefinedResource: ResourceType = 0;
 pub type php_imagickkernel_object = _php_imagickkernel_object;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_imagickkernel_object {
-    pub kernel_info: *mut KernelInfo,
-    pub zo: zend_object,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct KernelInfo {
-    pub type_0: KernelInfoType,
-    pub width: size_t,
-    pub height: size_t,
-    pub x: ssize_t,
-    pub y: ssize_t,
-    pub values: *mut ::core::ffi::c_double,
-    pub minimum: ::core::ffi::c_double,
-    pub maximum: ::core::ffi::c_double,
-    pub negative_range: ::core::ffi::c_double,
-    pub positive_range: ::core::ffi::c_double,
-    pub angle: ::core::ffi::c_double,
-    pub next: *mut KernelInfo,
-    pub signature: size_t,
-}
+pub type _php_imagickkernel_object = php_zend_layout::PhpImagickkernelObject<KernelInfo, zend_object>;
+pub type KernelInfo = php_zend_layout::Kernelinfo<KernelInfoType>;
 pub type KernelInfoType = ::core::ffi::c_uint;
 pub const BinomialKernel: KernelInfoType = 37;
 pub const UserDefinedKernel: KernelInfoType = 36;

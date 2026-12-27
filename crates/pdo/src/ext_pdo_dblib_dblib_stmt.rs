@@ -7,10 +7,7 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub struct tds_dblib_loginrec {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct tds_dblib_dbprocess {
-    _private: [u8; 0],
-}
+pub type tds_dblib_dbprocess = php_zend_layout::TdsDblibDbprocess;
 extern "C" {
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -840,17 +837,7 @@ pub struct tds_sybase_dbdaterec {
 pub type DBDATEREC = tds_sybase_dbdaterec;
 pub type LPBYTE = *mut ::core::ffi::c_uchar;
 pub type DBFLT4 = ::core::ffi::c_float;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct pdo_dblib_err {
-    pub severity: ::core::ffi::c_int,
-    pub oserr: ::core::ffi::c_int,
-    pub dberr: ::core::ffi::c_int,
-    pub oserrstr: *mut ::core::ffi::c_char,
-    pub dberrstr: *mut ::core::ffi::c_char,
-    pub sqlstate: *mut ::core::ffi::c_char,
-    pub lastmsg: *mut ::core::ffi::c_char,
-}
+pub type pdo_dblib_err = php_zend_layout::PdoDblibErr;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct pdo_dblib_db_handle {

@@ -2198,16 +2198,7 @@ pub type redis_cmd_cb = unsafe extern "C" fn(
     *mut RedisSock,
 ) -> *mut RedisCmd;
 pub type SuccessCallback = Option<unsafe extern "C" fn(*mut RedisSock) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct redisBlessArgs {
-    pub op: *mut zend_string,
-    pub key: *mut zval,
-    pub directive: *mut zend_string,
-    pub count: zend_long,
-    pub node: *mut zval,
-    pub scan: zend_bool,
-}
+pub type redisBlessArgs = php_zend_layout::Redisblessargs<zend_string, zval>;
 #[inline]
 unsafe extern "C" fn atoi(mut __nptr: *const ::core::ffi::c_char) -> ::core::ffi::c_int {
     return strtol(

@@ -1215,25 +1215,9 @@ pub const UndefinedStatistic: C2RustUnnamed_55 = 0;
 pub type PixelWand = _PixelWand;
 pub type DrawingWand = _DrawingWand;
 pub type PixelIterator = _PixelIterator;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_imagick_callback {
-    pub thread_ctx: *mut *mut *mut ::core::ffi::c_void,
-    pub user_callback: zval,
-    pub previous_callback: *mut _php_imagick_callback,
-}
+pub type _php_imagick_callback = php_zend_layout::PhpImagickCallback<zval>;
 pub type php_imagick_callback = _php_imagick_callback;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_imagick_globals {
-    pub locale_fix: zend_bool,
-    pub progress_monitor: zend_bool,
-    pub skip_version_check: zend_bool,
-    pub set_single_thread: zend_bool,
-    pub allow_zero_dimension_images: zend_bool,
-    pub shutdown_sleep_count: zend_long,
-    pub progress_callback: *mut php_imagick_callback,
-}
+pub type _zend_imagick_globals = php_zend_layout::ZendImagickGlobals<php_imagick_callback>;
 pub type zend_imagick_globals = _zend_imagick_globals;
 pub type _php_imagick_object = php_zend_layout::PhpImagickObject<MagickWand, zend_object>;
 pub type php_imagick_object = _php_imagick_object;

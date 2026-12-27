@@ -1751,13 +1751,7 @@ pub type ps_field_fetch_func = Option<
         *mut *const zend_uchar,
     ) -> (),
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_perm_bind {
-    pub func: ps_field_fetch_func,
-    pub pack_len: ::core::ffi::c_int,
-    pub php_type: ::core::ffi::c_uint,
-}
+pub type st_mysqlnd_perm_bind = php_zend_layout::StMysqlndPermBind<ps_field_fetch_func>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct st_mysqlnd_time {

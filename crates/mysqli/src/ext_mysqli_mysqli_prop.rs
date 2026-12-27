@@ -706,13 +706,7 @@ pub type func_mysqlnd_error_info__set_client_error = Option<
 pub type MYSQLND_ERROR_INFO = st_mysqlnd_error_info;
 pub type func_mysqlnd_error_info__reset =
     Option<unsafe extern "C" fn(*mut MYSQLND_ERROR_INFO) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_error_list_element {
-    pub error: *mut ::core::ffi::c_char,
-    pub sqlstate: [::core::ffi::c_char; 6],
-    pub error_no: ::core::ffi::c_uint,
-}
+pub type st_mysqlnd_error_list_element = php_zend_layout::StMysqlndErrorListElement;
 pub type MYSQLND_ERROR_LIST_ELEMENT = st_mysqlnd_error_list_element;
 pub type func_mysqlnd_local_infile__init = Option<
     unsafe extern "C" fn(

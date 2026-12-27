@@ -7,10 +7,7 @@
 
 use crate::ext_intl_stage2_common::*;
 
-#[repr(C)]
-pub struct UEnumeration {
-    _private: [u8; 0],
-}
+pub type UEnumeration = php_zend_layout::Uenumeration;
 
 const LOC_LANG_TAG: &[u8] = b"language\0";
 const LOC_SCRIPT_TAG: &[u8] = b"script\0";
