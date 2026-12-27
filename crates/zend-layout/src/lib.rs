@@ -19132,3 +19132,45 @@ impl<PhpOutputHandlerUserFunc, PhpOutputHandlerContextFunc: Copy> Clone for C2ru
         *self
     }
 }
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed15V25<Dbc> {
+    pub tqe_next: *mut Dbc,
+    pub tqe_prev: *mut *mut Dbc,
+}
+impl<Dbc> Copy for C2rustunnamed15V25<Dbc> {}
+impl<Dbc> Clone for C2rustunnamed15V25<Dbc> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed16V25 {
+    pub response_code: i64,
+    pub header_len: usize,
+}
+impl Copy for C2rustunnamed16V25 {}
+impl Clone for C2rustunnamed16V25 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed17V24<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> {
+    pub utf_8: LxbEncodingCtxUtf8,
+    pub gb18030: LxbEncodingCtxGb18030,
+    pub lead: core::ffi::c_uint,
+    pub euc_jp: LxbEncodingCtxEucJp,
+    pub iso_2022_jp: LxbEncodingCtx2022Jp,
+}
+impl<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> Copy for C2rustunnamed17V24<LxbEncodingCtxUtf8, LxbEncodingCtxGb18030, LxbEncodingCtxEucJp, LxbEncodingCtx2022Jp> {}
+impl<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> Clone for C2rustunnamed17V24<LxbEncodingCtxUtf8, LxbEncodingCtxGb18030, LxbEncodingCtxEucJp, LxbEncodingCtx2022Jp> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

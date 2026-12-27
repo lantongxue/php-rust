@@ -1604,12 +1604,7 @@ pub struct __db_ilock {
     pub type_0: u_int32_t,
 }
 pub type DB_LOCKER = __db_locker;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_15 {
-    pub tqe_next: *mut DBC,
-    pub tqe_prev: *mut *mut DBC,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V25<DBC>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_16 {

@@ -544,12 +544,7 @@ pub type sapi_request_parse_body_context = php_zend_layout::SapiRequestParseBody
 pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V5;
 pub type sapi_headers_struct = php_zend_layout::SapiHeaders<zend_llist>;
 pub type sapi_header_line = php_zend_layout::SapiHeaderLine<C2RustUnnamed_16>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_16 {
-    pub response_code: zend_long,
-    pub header_len: size_t,
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V25;
 pub type sapi_header_op_enum = ::core::ffi::c_uint;
 pub const SAPI_HEADER_SET_STATUS: sapi_header_op_enum = 5;
 pub const SAPI_HEADER_DELETE_ALL: sapi_header_op_enum = 4;
