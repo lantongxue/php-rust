@@ -520,12 +520,7 @@ pub struct C2RustUnnamed_17 {
     pub _syscall: ::core::ffi::c_int,
     pub _arch: ::core::ffi::c_uint,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_18 {
-    pub si_band: ::core::ffi::c_long,
-    pub si_fd: ::core::ffi::c_int,
-}
+pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_19 {
@@ -539,21 +534,8 @@ pub union C2RustUnnamed_20 {
     pub _addr_bnd: C2RustUnnamed_21,
     pub _pkey: __uint32_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_21 {
-    pub _lower: *mut ::core::ffi::c_void,
-    pub _upper: *mut ::core::ffi::c_void,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_22 {
-    pub si_pid: __pid_t,
-    pub si_uid: __uid_t,
-    pub si_status: ::core::ffi::c_int,
-    pub si_utime: __clock_t,
-    pub si_stime: __clock_t,
-}
+pub type C2RustUnnamed_21 = php_zend_layout::C2rustunnamed21;
+pub type C2RustUnnamed_22 = php_zend_layout::C2rustunnamed22<__pid_t, __uid_t, __clock_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_23 {

@@ -1200,12 +1200,7 @@ pub type st_mysqlnd_plugin_header = php_zend_layout::StMysqlndPluginHeader<C2Rus
 pub struct C2RustUnnamed_16 {
     pub plugin_shutdown: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> enum_func_status>,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_17 {
-    pub values: *mut MYSQLND_STATS,
-    pub names: *const MYSQLND_STRING,
-}
+pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17<MYSQLND_STATS, MYSQLND_STRING>;
 pub type func_mysqlnd_conn_data__connect_handshake = Option<
     unsafe extern "C" fn(
         *mut MYSQLND_CONN_DATA,

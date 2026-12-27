@@ -9696,3 +9696,97 @@ impl<File: Copy, ZendStream: Copy> Clone for C2rustunnamed15<File, ZendStream> {
         *self
     }
 }
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed16 {
+    pub size: core::ffi::c_uint,
+    pub last_branch_nr: *mut core::ffi::c_int,
+}
+impl Copy for C2rustunnamed16 {}
+impl Clone for C2rustunnamed16 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed17<MysqlndStats, MysqlndString> {
+    pub values: *mut MysqlndStats,
+    pub names: *const MysqlndString,
+}
+impl<MysqlndStats, MysqlndString> Copy for C2rustunnamed17<MysqlndStats, MysqlndString> {}
+impl<MysqlndStats, MysqlndString> Clone for C2rustunnamed17<MysqlndStats, MysqlndString> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_18 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed18 {
+    pub si_band: core::ffi::c_long,
+    pub si_fd: core::ffi::c_int,
+}
+impl Copy for C2rustunnamed18 {}
+impl Clone for C2rustunnamed18 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_19 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed19<Generator> {
+    pub leaf: *mut Generator,
+    pub root: *mut Generator,
+}
+impl<Generator> Copy for C2rustunnamed19<Generator> {}
+impl<Generator> Clone for C2rustunnamed19<Generator> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_20 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed20<Hash, Generator> {
+    pub ht: *mut Hash,
+    pub single: *mut Generator,
+}
+impl<Hash: Copy, Generator> Copy for C2rustunnamed20<Hash, Generator> {}
+impl<Hash: Copy, Generator> Clone for C2rustunnamed20<Hash, Generator> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_21 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed21 {
+    pub _lower: *mut core::ffi::c_void,
+    pub _upper: *mut core::ffi::c_void,
+}
+impl Copy for C2rustunnamed21 {}
+impl Clone for C2rustunnamed21 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_22 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed22<Pid, Uid, Clock> {
+    pub si_pid: Pid,
+    pub si_uid: Uid,
+    pub si_status: core::ffi::c_int,
+    pub si_utime: Clock,
+    pub si_stime: Clock,
+}
+impl<Pid: Copy, Uid: Copy, Clock: Copy> Copy for C2rustunnamed22<Pid, Uid, Clock> {}
+impl<Pid: Copy, Uid: Copy, Clock: Copy> Clone for C2rustunnamed22<Pid, Uid, Clock> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
