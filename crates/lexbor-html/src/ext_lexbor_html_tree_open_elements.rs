@@ -7,10 +7,7 @@
     unused_mut
 )]
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
-#[repr(C)]
-pub struct lxb_dom_element {
-    pub _unused: [u8; 0],
-}
+pub type lxb_dom_element = php_lexbor_layout::LxbDomElementV2;
 pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
 pub type lxb_html_form_element = php_lexbor_layout::LxbHtmlFormElementOpaque;
 pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElementOpaque;

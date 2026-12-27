@@ -978,19 +978,9 @@ pub const LXB_NS_MATH: C2RustUnnamed_18 = 3;
 pub const LXB_NS_HTML: C2RustUnnamed_18 = 2;
 pub const LXB_NS__ANY: C2RustUnnamed_18 = 1;
 pub const LXB_NS__UNDEF: C2RustUnnamed_18 = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_dom_document_fragment {
-    pub node: lxb_dom_node_t,
-    pub host: *mut lxb_dom_element_t,
-}
+pub type lxb_dom_document_fragment = php_lexbor_layout::LxbDomDocumentFragmentV2<lxb_dom_node_t, lxb_dom_element_t>;
 pub type lxb_dom_document_fragment_t = lxb_dom_document_fragment;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_dom_character_data {
-    pub node: lxb_dom_node_t,
-    pub data: lexbor_str_t,
-}
+pub type lxb_dom_character_data = php_lexbor_layout::LxbDomCharacterDataV2<lxb_dom_node_t, lexbor_str_t>;
 pub type lxb_dom_character_data_t = lxb_dom_character_data;
 pub type lxb_dom_text = php_lexbor_layout::LxbDomText<lxb_dom_character_data_t>;
 pub type lxb_dom_text_t = lxb_dom_text;

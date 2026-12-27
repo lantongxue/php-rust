@@ -8,10 +8,7 @@
 )]
 pub type lxb_html_tree = php_lexbor_layout::LxbHtmlTreeOpaque;
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
-#[repr(C)]
-pub struct lxb_dom_element {
-    pub _unused: [u8; 0],
-}
+pub type lxb_dom_element = php_lexbor_layout::LxbDomElementV2;
 extern "C" {
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,

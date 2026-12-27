@@ -2420,3 +2420,59 @@ impl<LexborHashEntry: Copy, LxbNsPrefixId: Copy> Clone for LxbNsPrefixData<Lexbo
         *self
     }
 }
+
+/// lxb_dom_element (shared layout, round 83).
+#[repr(C)]
+pub struct LxbDomElementV2 {
+    pub _unused: [u8; 0],
+}
+impl Copy for LxbDomElementV2 {}
+impl Clone for LxbDomElementV2 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+
+
+
+
+
+/// lxb_dom_character_data (shared layout, round 83).
+#[repr(C)]
+pub struct LxbDomCharacterDataV2<LxbDomNode, LexborStr> {
+    pub node: LxbDomNode,
+    pub data: LexborStr,
+}
+impl<LxbDomNode: Copy, LexborStr: Copy> Copy for LxbDomCharacterDataV2<LxbDomNode, LexborStr> {}
+impl<LxbDomNode: Copy, LexborStr: Copy> Clone for LxbDomCharacterDataV2<LxbDomNode, LexborStr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_dom_document_fragment (shared layout, round 83).
+#[repr(C)]
+pub struct LxbDomDocumentFragmentV2<LxbDomNode, LxbDomElement> {
+    pub node: LxbDomNode,
+    pub host: *mut LxbDomElement,
+}
+impl<LxbDomNode: Copy, LxbDomElement> Copy for LxbDomDocumentFragmentV2<LxbDomNode, LxbDomElement> {}
+impl<LxbDomNode: Copy, LxbDomElement> Clone for LxbDomDocumentFragmentV2<LxbDomNode, LxbDomElement> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_dom_comment (shared layout, round 83).
+#[repr(C)]
+pub struct LxbDomCommentV2 {
+    pub _unused: [u8; 0],
+}
+impl Copy for LxbDomCommentV2 {}
+impl Clone for LxbDomCommentV2 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+

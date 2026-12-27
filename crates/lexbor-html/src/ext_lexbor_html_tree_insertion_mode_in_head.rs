@@ -11,10 +11,7 @@ pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
 pub type lxb_html_form_element = php_lexbor_layout::LxbHtmlFormElementOpaque;
 pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElementOpaque;
 pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElementOpaque;
-#[repr(C)]
-pub struct lxb_dom_comment {
-    pub _unused: [u8; 0],
-}
+pub type lxb_dom_comment = php_lexbor_layout::LxbDomCommentV2;
 extern "C" {
     fn lexbor_array_push(
         array: *mut lexbor_array_t,
@@ -542,12 +539,7 @@ pub const LXB_TAG__DOCUMENT: C2RustUnnamed_3 = 3;
 pub const LXB_TAG__TEXT: C2RustUnnamed_3 = 2;
 pub const LXB_TAG__END_OF_FILE: C2RustUnnamed_3 = 1;
 pub const LXB_TAG__UNDEF: C2RustUnnamed_3 = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_dom_document_fragment {
-    pub node: lxb_dom_node_t,
-    pub host: *mut lxb_dom_element_t,
-}
+pub type lxb_dom_document_fragment = php_lexbor_layout::LxbDomDocumentFragmentV2<lxb_dom_node_t, lxb_dom_element_t>;
 pub type lxb_dom_document_fragment_t = lxb_dom_document_fragment;
 pub type lxb_dom_comment_t = lxb_dom_comment;
 pub type lxb_html_token_type = ::core::ffi::c_uint;

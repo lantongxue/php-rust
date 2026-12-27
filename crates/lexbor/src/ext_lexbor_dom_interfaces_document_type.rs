@@ -7,10 +7,7 @@
     unused_mut
 )]
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
-#[repr(C)]
-pub struct lxb_dom_element {
-    pub _unused: [u8; 0],
-}
+pub type lxb_dom_element = php_lexbor_layout::LxbDomElementV2;
 extern "C" {
     fn lexbor_mraw_alloc(
         mraw: *mut lexbor_mraw_t,

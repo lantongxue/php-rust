@@ -6,19 +6,13 @@
     unused_assignments,
     unused_mut
 )]
-#[repr(C)]
-pub struct lxb_dom_element {
-    pub _unused: [u8; 0],
-}
+pub type lxb_dom_element = php_lexbor_layout::LxbDomElementV2;
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
 pub type lxb_html_form_element = php_lexbor_layout::LxbHtmlFormElementOpaque;
 pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElementOpaque;
 pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElementOpaque;
-#[repr(C)]
-pub struct lxb_dom_comment {
-    pub _unused: [u8; 0],
-}
+pub type lxb_dom_comment = php_lexbor_layout::LxbDomCommentV2;
 #[repr(C)]
 pub struct lxb_html_element {
     pub _unused: [u8; 0],

@@ -7,10 +7,7 @@
     unused_mut
 )]
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
-#[repr(C)]
-pub struct lxb_dom_element {
-    pub _unused: [u8; 0],
-}
+pub type lxb_dom_element = php_lexbor_layout::LxbDomElementV2;
 pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
 extern "C" {
     fn lexbor_mraw_calloc(
@@ -145,12 +142,7 @@ pub type lxb_dom_document_cmode_t = ::core::ffi::c_uint;
 pub const LXB_DOM_DOCUMENT_CMODE_LIMITED_QUIRKS: lxb_dom_document_cmode_t = 2;
 pub const LXB_DOM_DOCUMENT_CMODE_QUIRKS: lxb_dom_document_cmode_t = 1;
 pub const LXB_DOM_DOCUMENT_CMODE_NO_QUIRKS: lxb_dom_document_cmode_t = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_dom_character_data {
-    pub node: lxb_dom_node_t,
-    pub data: lexbor_str_t,
-}
+pub type lxb_dom_character_data = php_lexbor_layout::LxbDomCharacterDataV2<lxb_dom_node_t, lexbor_str_t>;
 pub type lexbor_str_t = php_lexbor_layout::LexborStr;
 pub type lxb_dom_character_data_t = lxb_dom_character_data;
 pub type lxb_dom_processing_instruction = php_lexbor_layout::LxbDomProcessingInstruction<lxb_dom_character_data_t, lexbor_str_t>;

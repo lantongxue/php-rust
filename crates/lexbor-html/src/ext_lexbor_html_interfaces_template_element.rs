@@ -134,12 +134,7 @@ pub type lxb_dom_document_cmode_t = ::core::ffi::c_uint;
 pub const LXB_DOM_DOCUMENT_CMODE_LIMITED_QUIRKS: lxb_dom_document_cmode_t = 2;
 pub const LXB_DOM_DOCUMENT_CMODE_QUIRKS: lxb_dom_document_cmode_t = 1;
 pub const LXB_DOM_DOCUMENT_CMODE_NO_QUIRKS: lxb_dom_document_cmode_t = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_dom_document_fragment {
-    pub node: lxb_dom_node_t,
-    pub host: *mut lxb_dom_element_t,
-}
+pub type lxb_dom_document_fragment = php_lexbor_layout::LxbDomDocumentFragmentV2<lxb_dom_node_t, lxb_dom_element_t>;
 pub type lxb_dom_document_fragment_t = lxb_dom_document_fragment;
 pub type lxb_html_tree_t = lxb_html_tree;
 pub type lxb_html_document = php_lexbor_layout::LxbHtmlDocument<lxb_dom_document_t, lxb_html_head_element_t, lxb_html_body_element_t, lxb_html_document_parse_cb_t>;
