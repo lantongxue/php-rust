@@ -667,32 +667,7 @@ impl zlog_stream {
 }
 pub type zlog_stream_buffer = php_zend_layout::ZlogStreamBuffer;
 pub type fpm_event_s = php_zend_layout::FpmEventS<timeval>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct fpm_worker_pool_s {
-    pub next: *mut fpm_worker_pool_s,
-    pub shared: *mut fpm_worker_pool_s,
-    pub config: *mut fpm_worker_pool_config_s,
-    pub user: *mut ::core::ffi::c_char,
-    pub home: *mut ::core::ffi::c_char,
-    pub listen_address_domain: fpm_address_domain,
-    pub listening_socket: ::core::ffi::c_int,
-    pub set_uid: uid_t,
-    pub set_gid: gid_t,
-    pub set_user: *mut ::core::ffi::c_char,
-    pub socket_uid: uid_t,
-    pub socket_gid: gid_t,
-    pub socket_mode: ::core::ffi::c_int,
-    pub children: *mut fpm_child_s,
-    pub running_children: ::core::ffi::c_int,
-    pub idle_spawn_rate: ::core::ffi::c_int,
-    pub warn_max_children: ::core::ffi::c_int,
-    pub scoreboard: *mut fpm_scoreboard_s,
-    pub log_fd: ::core::ffi::c_int,
-    pub limit_extensions: *mut *mut ::core::ffi::c_char,
-    pub ondemand_event: *mut fpm_event_s,
-    pub socket_event_set: ::core::ffi::c_int,
-}
+pub type fpm_worker_pool_s = php_zend_layout::FpmWorkerPoolSV2<fpm_worker_pool_config_s, fpm_address_domain, uid_t, gid_t, fpm_child_s, fpm_scoreboard_s, fpm_event_s>;
 pub type fpm_scoreboard_s = php_zend_layout::FpmScoreboardS<C2RustUnnamed_17, atomic_t, time_t, fpm_scoreboard_proc_s>;
 pub type fpm_scoreboard_proc_s = php_zend_layout::FpmScoreboardProcS<C2RustUnnamed_16, time_t, pid_t, fpm_request_stage_e, timeval, tms>;
 pub type tms = php_zend_layout::Tms<clock_t>;

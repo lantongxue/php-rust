@@ -10754,3 +10754,67 @@ impl<Pid: Copy, Uid: Copy> Clone for C2rustunnamed26V2<Pid, Uid> {
         *self
     }
 }
+
+/// _zend_ini_parser_param (shared layout, round 83).
+#[repr(C)]
+pub struct ZendIniParserParamV2 {
+    _private: [u8; 0],
+}
+impl Copy for ZendIniParserParamV2 {}
+impl Clone for ZendIniParserParamV2 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+
+
+
+/// fpm_worker_pool_s (shared layout, round 83).
+#[repr(C)]
+pub struct FpmWorkerPoolSV2<FpmWorkerPoolConfigS, FpmAddressDomain, Uid, Gid, FpmChildS, FpmScoreboardS, FpmEventS> {
+    pub next: *mut Self,
+    pub shared: *mut Self,
+    pub config: *mut FpmWorkerPoolConfigS,
+    pub user: *mut core::ffi::c_char,
+    pub home: *mut core::ffi::c_char,
+    pub listen_address_domain: FpmAddressDomain,
+    pub listening_socket: core::ffi::c_int,
+    pub set_uid: Uid,
+    pub set_gid: Gid,
+    pub set_user: *mut core::ffi::c_char,
+    pub socket_uid: Uid,
+    pub socket_gid: Gid,
+    pub socket_mode: core::ffi::c_int,
+    pub children: *mut FpmChildS,
+    pub running_children: core::ffi::c_int,
+    pub idle_spawn_rate: core::ffi::c_int,
+    pub warn_max_children: core::ffi::c_int,
+    pub scoreboard: *mut FpmScoreboardS,
+    pub log_fd: core::ffi::c_int,
+    pub limit_extensions: *mut *mut core::ffi::c_char,
+    pub ondemand_event: *mut FpmEventS,
+    pub socket_event_set: core::ffi::c_int,
+}
+impl<FpmWorkerPoolConfigS, FpmAddressDomain: Copy, Uid: Copy, Gid: Copy, FpmChildS, FpmScoreboardS, FpmEventS> Copy for FpmWorkerPoolSV2<FpmWorkerPoolConfigS, FpmAddressDomain, Uid, Gid, FpmChildS, FpmScoreboardS, FpmEventS> {}
+impl<FpmWorkerPoolConfigS, FpmAddressDomain: Copy, Uid: Copy, Gid: Copy, FpmChildS, FpmScoreboardS, FpmEventS> Clone for FpmWorkerPoolSV2<FpmWorkerPoolConfigS, FpmAddressDomain, Uid, Gid, FpmChildS, FpmScoreboardS, FpmEventS> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+
+
+
+
+/// _zend_vm_stack (shared layout, round 83).
+#[repr(C)]
+pub struct ZendVmStackV2 {
+    _private: [u8; 0],
+}
+impl Copy for ZendVmStackV2 {}
+impl Clone for ZendVmStackV2 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

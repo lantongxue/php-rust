@@ -11,10 +11,7 @@ pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
-#[repr(C)]
-pub struct _zend_ini_parser_param {
-    _private: [u8; 0],
-}
+pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParamV2;
 extern "C" {
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(

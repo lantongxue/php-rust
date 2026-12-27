@@ -48,10 +48,7 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct _zend_ini_parser_param {
-    _private: [u8; 0],
-}
+pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParamV2;
 
 // __m128i_u is the unaligned 128-bit vector type from emmintrin.h
 // (typedef __m128i __m128i_u); c2rust skipped the typedef as an

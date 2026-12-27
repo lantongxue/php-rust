@@ -8,10 +8,7 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
-#[repr(C)]
-pub struct _zend_vm_stack {
-    _private: [u8; 0],
-}
+pub type _zend_vm_stack = php_zend_layout::ZendVmStackV2;
 #[cfg(target_arch = "x86")]
 pub use ::core::arch::x86::{__m128i, _mm_cmpeq_epi8, _mm_setzero_si128, _mm_storeu_si128};
 #[cfg(target_arch = "x86_64")]
