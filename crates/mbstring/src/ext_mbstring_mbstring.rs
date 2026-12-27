@@ -1350,12 +1350,7 @@ pub const MB_RTRIM: mb_trim_mode = 2;
 pub const MB_LTRIM: mb_trim_mode = 1;
 pub type php_case_mode = ::core::ffi::c_uint;
 pub const PHP_UNICODE_CASE_MODE_MAX: php_case_mode = 8;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_17 {
-    pub begin: ::core::ffi::c_int,
-    pub end: ::core::ffi::c_int,
-}
+pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V32;
 pub type pcre2_match_data_8 = pcre2_real_match_data_8;
 pub type pcre2_match_context_8 = pcre2_real_match_context_8;
 pub type php_mb_encoding_handler_info_t = _php_mb_encoding_handler_info_t;

@@ -20344,3 +20344,42 @@ impl<InAddr: Copy> Clone for C2rustunnamed18V31<InAddr> {
         *self
     }
 }
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed15V33<Un: Copy> {
+    pub _mask: u64,
+    pub _s: Un,
+}
+impl<Un: Copy> Copy for C2rustunnamed15V33<Un> {}
+impl<Un: Copy> Clone for C2rustunnamed15V33<Un> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed16V33 {
+    pub str_0: *const core::ffi::c_char,
+    pub len: usize,
+}
+impl Copy for C2rustunnamed16V33 {}
+impl Clone for C2rustunnamed16V33 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed17V32 {
+    pub begin: core::ffi::c_int,
+    pub end: core::ffi::c_int,
+}
+impl Copy for C2rustunnamed17V32 {}
+impl Clone for C2rustunnamed17V32 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

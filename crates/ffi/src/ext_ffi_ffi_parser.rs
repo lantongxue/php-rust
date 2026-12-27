@@ -532,12 +532,7 @@ pub struct _zend_ffi_val {
     pub c2rust_unnamed: C2RustUnnamed_15,
 }
 pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V32<C2RustUnnamed_16, zend_ffi_double>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_16 {
-    pub str_0: *const ::core::ffi::c_char,
-    pub len: size_t,
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V33;
 pub type zend_ffi_val = _zend_ffi_val;
 pub const ZEND_FFI_DCL_VOID: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 0 as ::core::ffi::c_int;
