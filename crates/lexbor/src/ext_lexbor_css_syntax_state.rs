@@ -139,12 +139,7 @@ pub type lxb_css_syntax_token_dimension = php_lexbor_layout::LxbCssSyntaxTokenDi
 pub type lxb_css_syntax_token_comment_t = lxb_css_syntax_token_string_t;
 pub type lexbor_array_obj_t = php_lexbor_layout::LexborArrayObj;
 pub type lxb_css_syntax_tokenizer_t = lxb_css_syntax_tokenizer;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_syntax_tokenizer_error_t {
-    pub pos: *const lxb_char_t,
-    pub id: lxb_css_syntax_tokenizer_error_id_t,
-}
+pub type lxb_css_syntax_tokenizer_error_t = php_lexbor_layout::LxbCssSyntaxTokenizerError<lxb_char_t, lxb_css_syntax_tokenizer_error_id_t>;
 pub type lxb_css_syntax_tokenizer_error_id_t = ::core::ffi::c_uint;
 pub const LXB_CSS_SYNTAX_TOKENIZER_ERROR_BACOPO: lxb_css_syntax_tokenizer_error_id_t = 9;
 pub const LXB_CSS_SYNTAX_TOKENIZER_ERROR_BACH: lxb_css_syntax_tokenizer_error_id_t = 8;

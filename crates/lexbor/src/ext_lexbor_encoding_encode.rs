@@ -141,12 +141,7 @@ pub type lxb_encoding_encode_f = Option<
         *const lxb_codepoint_t,
     ) -> lxb_status_t,
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_encoding_range_index_t {
-    pub index: ::core::ffi::c_uint,
-    pub codepoint: lxb_codepoint_t,
-}
+pub type lxb_encoding_range_index_t = php_lexbor_layout::LxbEncodingRangeIndex<lxb_codepoint_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct lexbor_shs_hash_t {

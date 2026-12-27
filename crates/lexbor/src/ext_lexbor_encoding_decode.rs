@@ -162,12 +162,7 @@ pub struct lxb_encoding_single_index_t {
     pub size: ::core::ffi::c_uint,
     pub codepoint: lxb_codepoint_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_encoding_range_index_t {
-    pub index: ::core::ffi::c_uint,
-    pub codepoint: lxb_codepoint_t,
-}
+pub type lxb_encoding_range_index_t = php_lexbor_layout::LxbEncodingRangeIndex<lxb_codepoint_t>;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

@@ -504,25 +504,8 @@ pub const LXB_CSS_SELECTOR_PSEUDO_ELEMENT__UNDEF: C2RustUnnamed_2 = 0;
 pub type C2RustUnnamed_3 = ::core::ffi::c_uint;
 pub const LXB_CSS_SELECTOR_PSEUDO_ELEMENT_FUNCTION__LAST_ENTRY: C2RustUnnamed_3 = 1;
 pub const LXB_CSS_SELECTOR_PSEUDO_ELEMENT_FUNCTION__UNDEF: C2RustUnnamed_3 = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_selectors_pseudo_data_func_t {
-    pub name: *mut lxb_char_t,
-    pub length: size_t,
-    pub id: ::core::ffi::c_uint,
-    pub empty: bool,
-    pub combinator: lxb_css_selector_combinator_t,
-    pub cb: lxb_css_syntax_cb_function_t,
-    pub forgiving: bool,
-    pub comma: bool,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_selectors_pseudo_data_t {
-    pub name: *mut lxb_char_t,
-    pub length: size_t,
-    pub id: ::core::ffi::c_uint,
-}
+pub type lxb_css_selectors_pseudo_data_func_t = php_lexbor_layout::LxbCssSelectorsPseudoDataFunc<lxb_char_t, lxb_css_selector_combinator_t, lxb_css_syntax_cb_function_t>;
+pub type lxb_css_selectors_pseudo_data_t = php_lexbor_layout::LxbCssSelectorsPseudoData<lxb_char_t>;
 pub type lexbor_shs_entry_t = php_lexbor_layout::LexborShsEntry;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

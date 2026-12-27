@@ -550,11 +550,7 @@ pub const LXB_HTML_TOKEN_TYPE_CLOSE: lxb_html_token_type = 1;
 pub const LXB_HTML_TOKEN_TYPE_OPEN: lxb_html_token_type = 0;
 pub type lxb_html_element = php_lexbor_layout::LxbHtmlElement<lxb_dom_element_t>;
 pub type lxb_html_element_t = lxb_html_element;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_script_element {
-    pub element: lxb_html_element_t,
-}
+pub type lxb_html_script_element = php_lexbor_layout::LxbHtmlScriptElement<lxb_html_element_t>;
 pub type lxb_html_script_element_t = lxb_html_script_element;
 pub type lxb_html_template_element = php_lexbor_layout::LxbHtmlTemplateElement<lxb_html_element_t, lxb_dom_document_fragment_t>;
 pub type lxb_html_template_element_t = lxb_html_template_element;

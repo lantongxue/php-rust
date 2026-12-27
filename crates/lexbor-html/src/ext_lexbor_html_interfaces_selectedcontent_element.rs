@@ -199,11 +199,7 @@ pub type lxb_html_head_element_t = lxb_html_head_element;
 pub type lxb_html_element = php_lexbor_layout::LxbHtmlElement<lxb_dom_element_t>;
 pub type lxb_html_element_t = lxb_html_element;
 pub type lxb_html_option_element_t = lxb_html_option_element;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_selectedcontent_element {
-    pub element: lxb_html_element_t,
-}
+pub type lxb_html_selectedcontent_element = php_lexbor_layout::LxbHtmlSelectedcontentElement<lxb_html_element_t>;
 pub type lxb_html_selectedcontent_element_t = lxb_html_selectedcontent_element;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

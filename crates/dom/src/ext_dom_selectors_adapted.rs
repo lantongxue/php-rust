@@ -510,12 +510,7 @@ pub const LXB_CSS_SELECTOR_TYPE_ELEMENT: lxb_css_selector_type_t = 2;
 pub const LXB_CSS_SELECTOR_TYPE_ANY: lxb_css_selector_type_t = 1;
 pub const LXB_CSS_SELECTOR_TYPE__UNDEF: lxb_css_selector_type_t = 0;
 pub type lxb_css_syntax_anb_t = php_lexbor_layout::LxbCssSyntaxAnb;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_selector_anb_of_t {
-    pub anb: lxb_css_syntax_anb_t,
-    pub of: *mut lxb_css_selector_list_t,
-}
+pub type lxb_css_selector_anb_of_t = php_lexbor_layout::LxbCssSelectorAnbOf<lxb_css_syntax_anb_t, lxb_css_selector_list_t>;
 pub type C2RustUnnamed_16 = ::core::ffi::c_uint;
 pub const LXB_CSS_SELECTOR_PSEUDO_CLASS__LAST_ENTRY: C2RustUnnamed_16 = 42;
 pub const LXB_CSS_SELECTOR_PSEUDO_CLASS_WARNING: C2RustUnnamed_16 = 41;

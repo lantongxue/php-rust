@@ -612,11 +612,7 @@ pub type lxb_dom_character_data = php_lexbor_layout::LxbDomCharacterDataV2<lxb_d
 pub type lxb_dom_character_data_t = lxb_dom_character_data;
 pub type lxb_dom_text = php_lexbor_layout::LxbDomText<lxb_dom_character_data_t>;
 pub type lxb_dom_text_t = lxb_dom_text;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_dom_comment {
-    pub char_data: lxb_dom_character_data_t,
-}
+pub type lxb_dom_comment = php_lexbor_layout::LxbDomCommentV3<lxb_dom_character_data_t>;
 pub type lxb_dom_comment_t = lxb_dom_comment;
 pub type lxb_ns_prefix_data_t = php_lexbor_layout::LxbNsPrefixData<lexbor_hash_entry_t, lxb_ns_prefix_id_t>;
 pub type lxb_dom_attr_data_t = php_lexbor_layout::LxbDomAttrData<lexbor_hash_entry_t>;

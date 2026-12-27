@@ -455,11 +455,7 @@ pub type lxb_dom_cdata_section = php_lexbor_layout::LxbDomCdataSection<lxb_dom_t
 pub type lxb_dom_cdata_section_t = lxb_dom_cdata_section;
 pub type lxb_dom_processing_instruction = php_lexbor_layout::LxbDomProcessingInstruction<lxb_dom_character_data_t, lexbor_str_t>;
 pub type lxb_dom_processing_instruction_t = lxb_dom_processing_instruction;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_dom_comment {
-    pub char_data: lxb_dom_character_data_t,
-}
+pub type lxb_dom_comment = php_lexbor_layout::LxbDomCommentV3<lxb_dom_character_data_t>;
 pub type lxb_dom_comment_t = lxb_dom_comment;
 pub type lxb_dom_attr_data_t = php_lexbor_layout::LxbDomAttrData<lexbor_hash_entry_t>;
 pub type lxb_ns_data_t = php_lexbor_layout::LxbNsData<lexbor_hash_entry_t, lxb_ns_id_t>;

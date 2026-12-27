@@ -365,11 +365,7 @@ pub type lxb_html_body_element_t = lxb_html_body_element;
 pub type lxb_html_head_element_t = lxb_html_head_element;
 pub type lxb_html_element = php_lexbor_layout::LxbHtmlElement<lxb_dom_element_t>;
 pub type lxb_html_element_t = lxb_html_element;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_select_element {
-    pub element: lxb_html_element_t,
-}
+pub type lxb_html_select_element = php_lexbor_layout::LxbHtmlSelectElement<lxb_html_element_t>;
 pub type lxb_html_select_element_t = lxb_html_select_element;
 pub type lxb_html_selectedcontent_element_t = lxb_html_selectedcontent_element;
 pub type lxb_dom_node_simple_walker_f = Option<

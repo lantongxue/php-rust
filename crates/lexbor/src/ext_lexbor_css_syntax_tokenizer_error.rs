@@ -25,12 +25,7 @@ pub const LXB_CSS_SYNTAX_TOKENIZER_ERROR_EOINUR: lxb_css_syntax_tokenizer_error_
 pub const LXB_CSS_SYNTAX_TOKENIZER_ERROR_EOINST: lxb_css_syntax_tokenizer_error_id_t = 2;
 pub const LXB_CSS_SYNTAX_TOKENIZER_ERROR_EOINCO: lxb_css_syntax_tokenizer_error_id_t = 1;
 pub const LXB_CSS_SYNTAX_TOKENIZER_ERROR_UNEOF: lxb_css_syntax_tokenizer_error_id_t = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_syntax_tokenizer_error_t {
-    pub pos: *const lxb_char_t,
-    pub id: lxb_css_syntax_tokenizer_error_id_t,
-}
+pub type lxb_css_syntax_tokenizer_error_t = php_lexbor_layout::LxbCssSyntaxTokenizerError<lxb_char_t, lxb_css_syntax_tokenizer_error_id_t>;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

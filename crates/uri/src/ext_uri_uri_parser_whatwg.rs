@@ -710,18 +710,8 @@ pub type lexbor_bst_t = lexbor_bst;
 pub type lexbor_mraw_t = php_lexbor_layout::LexborMraw;
 pub type lexbor_str_t = php_lexbor_layout::LexborStr;
 pub type lexbor_array_obj_t = php_lexbor_layout::LexborArrayObj;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_plog_entry_t {
-    pub data: *const lxb_char_t,
-    pub context: *mut ::core::ffi::c_void,
-    pub id: ::core::ffi::c_uint,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_plog_t {
-    pub list: lexbor_array_obj_t,
-}
+pub type lexbor_plog_entry_t = php_lexbor_layout::LexborPlogEntry<lxb_char_t>;
+pub type lexbor_plog_t = php_lexbor_layout::LexborPlog<lexbor_array_obj_t>;
 pub type lxb_unicode_quick_type_t = uint8_t;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -756,11 +746,7 @@ pub type lxb_unicode_de_handler_f = Option<
     ) -> *mut lxb_unicode_buffer_t,
 >;
 pub type lxb_unicode_normalizer_t = lxb_unicode_normalizer;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_unicode_idna_t {
-    pub normalizer: lxb_unicode_normalizer_t,
-}
+pub type lxb_unicode_idna_t = php_lexbor_layout::LxbUnicodeIdna<lxb_unicode_normalizer_t>;
 pub type C2RustUnnamed_17 = ::core::ffi::c_uint;
 pub const LXB_URL_ERROR_TYPE__LAST_ENTRY: C2RustUnnamed_17 = 29;
 pub const LXB_URL_ERROR_TYPE_FILE_INVALID_WINDOWS_DRIVE_LETTER_HOST: C2RustUnnamed_17 = 28;

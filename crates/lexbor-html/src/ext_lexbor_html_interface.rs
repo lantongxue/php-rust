@@ -866,11 +866,7 @@ pub type lxb_dom_cdata_section = php_lexbor_layout::LxbDomCdataSection<lxb_dom_t
 pub type lxb_dom_cdata_section_t = lxb_dom_cdata_section;
 pub type lxb_dom_processing_instruction = php_lexbor_layout::LxbDomProcessingInstruction<lxb_dom_character_data_t, lexbor_str_t>;
 pub type lxb_dom_processing_instruction_t = lxb_dom_processing_instruction;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_dom_comment {
-    pub char_data: lxb_dom_character_data_t,
-}
+pub type lxb_dom_comment = php_lexbor_layout::LxbDomCommentV3<lxb_dom_character_data_t>;
 pub type lxb_dom_comment_t = lxb_dom_comment;
 pub type lxb_dom_interface_constructor_f = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void,
@@ -902,11 +898,7 @@ pub struct lxb_html_body_element {
 pub type lxb_html_element_t = lxb_html_element;
 pub type lxb_html_element = php_lexbor_layout::LxbHtmlElement<lxb_dom_element_t>;
 pub type lxb_html_head_element_t = lxb_html_head_element;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_head_element {
-    pub element: lxb_html_element_t,
-}
+pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElementV2<lxb_html_element_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct lxb_html_anchor_element {
@@ -1011,11 +1003,7 @@ pub struct lxb_html_font_element {
     pub element: lxb_html_element_t,
 }
 pub type lxb_html_font_element_t = lxb_html_font_element;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_form_element {
-    pub element: lxb_html_element_t,
-}
+pub type lxb_html_form_element = php_lexbor_layout::LxbHtmlFormElementV2<lxb_html_element_t>;
 pub type lxb_html_form_element_t = lxb_html_form_element;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1041,11 +1029,7 @@ pub struct lxb_html_heading_element {
     pub element: lxb_html_element_t,
 }
 pub type lxb_html_heading_element_t = lxb_html_heading_element;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_html_element {
-    pub element: lxb_html_element_t,
-}
+pub type lxb_html_html_element = php_lexbor_layout::LxbHtmlHtmlElement<lxb_html_element_t>;
 pub type lxb_html_html_element_t = lxb_html_html_element;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1143,11 +1127,7 @@ pub struct lxb_html_opt_group_element {
     pub element: lxb_html_element_t,
 }
 pub type lxb_html_opt_group_element_t = lxb_html_opt_group_element;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_option_element {
-    pub element: lxb_html_element_t,
-}
+pub type lxb_html_option_element = php_lexbor_layout::LxbHtmlOptionElement<lxb_html_element_t>;
 pub type lxb_html_option_element_t = lxb_html_option_element;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1191,23 +1171,11 @@ pub struct lxb_html_quote_element {
     pub element: lxb_html_element_t,
 }
 pub type lxb_html_quote_element_t = lxb_html_quote_element;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_script_element {
-    pub element: lxb_html_element_t,
-}
+pub type lxb_html_script_element = php_lexbor_layout::LxbHtmlScriptElement<lxb_html_element_t>;
 pub type lxb_html_script_element_t = lxb_html_script_element;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_select_element {
-    pub element: lxb_html_element_t,
-}
+pub type lxb_html_select_element = php_lexbor_layout::LxbHtmlSelectElement<lxb_html_element_t>;
 pub type lxb_html_select_element_t = lxb_html_select_element;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_selectedcontent_element {
-    pub element: lxb_html_element_t,
-}
+pub type lxb_html_selectedcontent_element = php_lexbor_layout::LxbHtmlSelectedcontentElement<lxb_html_element_t>;
 pub type lxb_html_selectedcontent_element_t = lxb_html_selectedcontent_element;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1290,12 +1258,7 @@ pub struct lxb_html_time_element {
     pub element: lxb_html_element_t,
 }
 pub type lxb_html_time_element_t = lxb_html_time_element;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_title_element {
-    pub element: lxb_html_element_t,
-    pub strict_text: *mut lexbor_str_t,
-}
+pub type lxb_html_title_element = php_lexbor_layout::LxbHtmlTitleElement<lxb_html_element_t, lexbor_str_t>;
 pub type lxb_html_title_element_t = lxb_html_title_element;
 #[derive(Copy, Clone)]
 #[repr(C)]

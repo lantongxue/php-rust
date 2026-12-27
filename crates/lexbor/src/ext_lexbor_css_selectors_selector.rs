@@ -475,12 +475,7 @@ pub const LXB_CSS_SELECTOR_TYPE__UNDEF: lxb_css_selector_type_t = 0;
 pub type lxb_css_syntax_tokenizer_t = lxb_css_syntax_tokenizer;
 pub type lxb_css_syntax_tokenizer = php_lexbor_layout::LxbCssSyntaxTokenizer<lexbor_dobject_t, lexbor_array_obj_t, lexbor_mraw_t, lxb_css_syntax_token_t, lxb_char_t, lxb_status_t>;
 pub type lxb_css_syntax_anb_t = php_lexbor_layout::LxbCssSyntaxAnb;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_selector_anb_of_t {
-    pub anb: lxb_css_syntax_anb_t,
-    pub of: *mut lxb_css_selector_list_t,
-}
+pub type lxb_css_selector_anb_of_t = php_lexbor_layout::LxbCssSelectorAnbOf<lxb_css_syntax_anb_t, lxb_css_selector_list_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct lxb_css_selector_contains_t {
@@ -510,13 +505,7 @@ pub type lxb_css_selector_serialize_f = Option<
         *mut ::core::ffi::c_void,
     ) -> lxb_status_t,
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_selectors_pseudo_data_t {
-    pub name: *mut lxb_char_t,
-    pub length: size_t,
-    pub id: ::core::ffi::c_uint,
-}
+pub type lxb_css_selectors_pseudo_data_t = php_lexbor_layout::LxbCssSelectorsPseudoData<lxb_char_t>;
 pub const LXB_CSS_SELECTOR_PSEUDO_ELEMENT_TARGET_TEXT: C2RustUnnamed_3 = 12;
 pub const LXB_CSS_SELECTOR_PSEUDO_ELEMENT_SPELLING_ERROR: C2RustUnnamed_3 = 11;
 pub const LXB_CSS_SELECTOR_PSEUDO_ELEMENT_SELECTION: C2RustUnnamed_3 = 10;
@@ -573,18 +562,7 @@ pub const LXB_CSS_SELECTOR_PSEUDO_CLASS_ANY_LINK: C2RustUnnamed_1 = 2;
 pub const LXB_CSS_SELECTOR_PSEUDO_CLASS_ACTIVE: C2RustUnnamed_1 = 1;
 pub const LXB_CSS_SELECTOR_PSEUDO_CLASS__UNDEF: C2RustUnnamed_1 = 0;
 pub const LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION_LEXBOR_CONTAINS: C2RustUnnamed_2 = 6;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_selectors_pseudo_data_func_t {
-    pub name: *mut lxb_char_t,
-    pub length: size_t,
-    pub id: ::core::ffi::c_uint,
-    pub empty: bool,
-    pub combinator: lxb_css_selector_combinator_t,
-    pub cb: lxb_css_syntax_cb_function_t,
-    pub forgiving: bool,
-    pub comma: bool,
-}
+pub type lxb_css_selectors_pseudo_data_func_t = php_lexbor_layout::LxbCssSelectorsPseudoDataFunc<lxb_char_t, lxb_css_selector_combinator_t, lxb_css_syntax_cb_function_t>;
 pub const LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION__UNDEF: C2RustUnnamed_2 = 0;
 pub type C2RustUnnamed_1 = ::core::ffi::c_uint;
 pub const LXB_CSS_SELECTOR_PSEUDO_CLASS__LAST_ENTRY: C2RustUnnamed_1 = 42;

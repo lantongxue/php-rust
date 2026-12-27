@@ -528,12 +528,7 @@ pub type lxb_html_tokenizer_state_f = Option<
 >;
 pub type lxb_html_element = php_lexbor_layout::LxbHtmlElement<lxb_dom_element_t>;
 pub type lxb_html_element_t = lxb_html_element;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_title_element {
-    pub element: lxb_html_element_t,
-    pub strict_text: *mut lexbor_str_t,
-}
+pub type lxb_html_title_element = php_lexbor_layout::LxbHtmlTitleElement<lxb_html_element_t, lexbor_str_t>;
 pub type lxb_html_title_element_t = lxb_html_title_element;
 pub type lxb_dom_node_simple_walker_f = Option<
     unsafe extern "C" fn(

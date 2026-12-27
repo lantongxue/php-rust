@@ -41,18 +41,8 @@ pub const LXB_STATUS_ERROR_MEMORY_ALLOCATION: C2RustUnnamed = 2;
 pub const LXB_STATUS_ERROR: C2RustUnnamed = 1;
 pub const LXB_STATUS_OK: C2RustUnnamed = 0;
 pub type lexbor_array_obj_t = php_lexbor_layout::LexborArrayObj;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_plog_entry_t {
-    pub data: *const lxb_char_t,
-    pub context: *mut ::core::ffi::c_void,
-    pub id: ::core::ffi::c_uint,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_plog_t {
-    pub list: lexbor_array_obj_t,
-}
+pub type lexbor_plog_entry_t = php_lexbor_layout::LexborPlogEntry<lxb_char_t>;
+pub type lexbor_plog_t = php_lexbor_layout::LexborPlog<lexbor_array_obj_t>;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

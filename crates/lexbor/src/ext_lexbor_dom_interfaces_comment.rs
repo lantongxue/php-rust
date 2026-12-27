@@ -135,11 +135,7 @@ pub const LXB_DOM_DOCUMENT_CMODE_NO_QUIRKS: lxb_dom_document_cmode_t = 0;
 pub type lxb_dom_character_data = php_lexbor_layout::LxbDomCharacterDataV2<lxb_dom_node_t, lexbor_str_t>;
 pub type lexbor_str_t = php_lexbor_layout::LexborStr;
 pub type lxb_dom_character_data_t = lxb_dom_character_data;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_dom_comment {
-    pub char_data: lxb_dom_character_data_t,
-}
+pub type lxb_dom_comment = php_lexbor_layout::LxbDomCommentV3<lxb_dom_character_data_t>;
 pub type lxb_dom_comment_t = lxb_dom_comment;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

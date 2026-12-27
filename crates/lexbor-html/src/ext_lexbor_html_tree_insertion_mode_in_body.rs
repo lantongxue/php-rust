@@ -400,11 +400,7 @@ pub type lxb_html_document_parse_cb_f = Option<
 >;
 pub type lxb_html_body_element_t = lxb_html_body_element;
 pub type lxb_html_head_element_t = lxb_html_head_element;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_head_element {
-    pub element: lxb_html_element_t,
-}
+pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElementV2<lxb_html_element_t>;
 pub type lxb_html_element_t = lxb_html_element;
 pub type lxb_html_element = php_lexbor_layout::LxbHtmlElement<lxb_dom_element_t>;
 pub type lxb_html_tokenizer_token_f = Option<
@@ -680,11 +676,7 @@ pub const LXB_HTML_TOKEN_TYPE_FORCE_QUIRKS: lxb_html_token_type = 4;
 pub const LXB_HTML_TOKEN_TYPE_CLOSE_SELF: lxb_html_token_type = 2;
 pub const LXB_HTML_TOKEN_TYPE_CLOSE: lxb_html_token_type = 1;
 pub const LXB_HTML_TOKEN_TYPE_OPEN: lxb_html_token_type = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_option_element {
-    pub element: lxb_html_element_t,
-}
+pub type lxb_html_option_element = php_lexbor_layout::LxbHtmlOptionElement<lxb_html_element_t>;
 pub type lxb_html_option_element_t = lxb_html_option_element;
 pub type lxb_html_tag_category_t = ::core::ffi::c_int;
 pub type lxb_html_tag_category = ::core::ffi::c_uint;

@@ -584,18 +584,7 @@ pub type lxb_css_at_rule__custom_t = php_lexbor_layout::LxbCssAtRuleCustom<lexbo
 pub type lxb_css_at_rule__undef_t = php_lexbor_layout::LxbCssAtRuleUndef<lxb_css_at_rule_type_t, lexbor_str_t, lxb_css_rule_list_t>;
 pub type lxb_css_at_rule_type_t = uintptr_t;
 pub type lxb_css_rule_at_t = lxb_css_rule_at;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_entry_at_rule_data_t {
-    pub name: *mut lxb_char_t,
-    pub length: size_t,
-    pub unique: uintptr_t,
-    pub cbs: *const ::core::ffi::c_void,
-    pub create: lxb_css_style_create_f,
-    pub destroy: lxb_css_style_destroy_f,
-    pub serialize: lxb_css_style_serialize_f,
-    pub initial: *mut ::core::ffi::c_void,
-}
+pub type lxb_css_entry_at_rule_data_t = php_lexbor_layout::LxbCssEntryAtRuleData<lxb_char_t, uintptr_t, lxb_css_style_create_f, lxb_css_style_destroy_f, lxb_css_style_serialize_f>;
 pub type C2RustUnnamed_2 = ::core::ffi::c_uint;
 pub const LXB_CSS_AT_RULE__LAST_ENTRY: C2RustUnnamed_2 = 5;
 pub const LXB_CSS_AT_RULE_NAMESPACE: C2RustUnnamed_2 = 4;

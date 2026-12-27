@@ -257,11 +257,7 @@ pub type lxb_dom_attr_data_t = php_lexbor_layout::LxbDomAttrData<lexbor_hash_ent
 pub type lexbor_array_obj_t = php_lexbor_layout::LexborArrayObj;
 pub type lxb_html_tree_pending_table_t = php_lexbor_layout::LxbHtmlTreePendingTable;
 pub type lxb_html_form_element_t = lxb_html_form_element;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_form_element {
-    pub element: lxb_html_element_t,
-}
+pub type lxb_html_form_element = php_lexbor_layout::LxbHtmlFormElementV2<lxb_html_element_t>;
 pub type lxb_html_element_t = lxb_html_element;
 pub type lxb_html_element = php_lexbor_layout::LxbHtmlElement<lxb_dom_element_t>;
 pub type lxb_html_document_t = lxb_html_document;
@@ -509,11 +505,7 @@ pub type C2RustUnnamed_3 = ::core::ffi::c_uint;
 pub const LXB_HTML_TOKENIZER_OPT_ATTR_KEEP_DUPLICATE: C2RustUnnamed_3 = 16;
 pub const LXB_HTML_TOKENIZER_OPT_VALIDATE_INPUT: C2RustUnnamed_3 = 8;
 pub const LXB_HTML_TOKENIZER_OPT_UNDEF: C2RustUnnamed_3 = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_html_element {
-    pub element: lxb_html_element_t,
-}
+pub type lxb_html_html_element = php_lexbor_layout::LxbHtmlHtmlElement<lxb_html_element_t>;
 pub type lxb_html_html_element_t = lxb_html_html_element;
 pub type lxb_html_parser_state_t = ::core::ffi::c_uint;
 pub const LXB_HTML_PARSER_STATE_ERROR: lxb_html_parser_state_t = 4;

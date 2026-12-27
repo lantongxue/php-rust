@@ -316,12 +316,7 @@ pub type lxb_css_syntax_tokenizer_state_f = Option<
 >;
 pub type lxb_css_syntax_tokenizer_opt = ::core::ffi::c_uint;
 pub const LXB_CSS_SYNTAX_TOKENIZER_OPT_UNDEF: lxb_css_syntax_tokenizer_opt = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_syntax_tokenizer_error_t {
-    pub pos: *const lxb_char_t,
-    pub id: lxb_css_syntax_tokenizer_error_id_t,
-}
+pub type lxb_css_syntax_tokenizer_error_t = php_lexbor_layout::LxbCssSyntaxTokenizerError<lxb_char_t, lxb_css_syntax_tokenizer_error_id_t>;
 pub type lxb_css_syntax_tokenizer_error_id_t = ::core::ffi::c_uint;
 pub const LXB_CSS_SYNTAX_TOKENIZER_ERROR_BACOPO: lxb_css_syntax_tokenizer_error_id_t = 9;
 pub const LXB_CSS_SYNTAX_TOKENIZER_ERROR_BACH: lxb_css_syntax_tokenizer_error_id_t = 8;

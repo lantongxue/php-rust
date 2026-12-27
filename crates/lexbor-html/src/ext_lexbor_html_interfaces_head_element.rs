@@ -135,11 +135,7 @@ pub type lxb_html_document_parse_cb_f = Option<
 >;
 pub type lxb_html_body_element_t = lxb_html_body_element;
 pub type lxb_html_head_element_t = lxb_html_head_element;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_head_element {
-    pub element: lxb_html_element_t,
-}
+pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElementV2<lxb_html_element_t>;
 pub type lxb_html_element_t = lxb_html_element;
 pub type lxb_html_element = php_lexbor_layout::LxbHtmlElement<lxb_dom_element_t>;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

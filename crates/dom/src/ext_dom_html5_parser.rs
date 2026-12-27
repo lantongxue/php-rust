@@ -979,11 +979,7 @@ pub type lxb_dom_character_data = php_lexbor_layout::LxbDomCharacterDataV2<lxb_d
 pub type lxb_dom_character_data_t = lxb_dom_character_data;
 pub type lxb_dom_text = php_lexbor_layout::LxbDomText<lxb_dom_character_data_t>;
 pub type lxb_dom_text_t = lxb_dom_text;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_dom_comment {
-    pub char_data: lxb_dom_character_data_t,
-}
+pub type lxb_dom_comment = php_lexbor_layout::LxbDomCommentV3<lxb_dom_character_data_t>;
 pub type lxb_dom_comment_t = lxb_dom_comment;
 pub type C2RustUnnamed_19 = ::core::ffi::c_uint;
 pub const LXB_DOM_ATTR__LAST_ENTRY: C2RustUnnamed_19 = 37;

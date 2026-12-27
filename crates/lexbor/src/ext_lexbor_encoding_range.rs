@@ -1,12 +1,7 @@
 pub type __uint32_t = u32;
 pub type uint32_t = __uint32_t;
 pub type lxb_codepoint_t = uint32_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_encoding_range_index_t {
-    pub index: ::core::ffi::c_uint,
-    pub codepoint: lxb_codepoint_t,
-}
+pub type lxb_encoding_range_index_t = php_lexbor_layout::LxbEncodingRangeIndex<lxb_codepoint_t>;
 #[no_mangle]
 pub static mut lxb_encoding_range_index_gb18030: [lxb_encoding_range_index_t; 207] = [
     lxb_encoding_range_index_t {

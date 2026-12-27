@@ -12,10 +12,7 @@ pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
 pub type lxb_html_form_element = php_lexbor_layout::LxbHtmlFormElementOpaque;
 pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElementOpaque;
 pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElementOpaque;
-#[repr(C)]
-pub struct lxb_html_element {
-    pub _unused: [u8; 0],
-}
+pub type lxb_html_element = php_lexbor_layout::LxbHtmlElementV2;
 extern "C" {
     fn lexbor_array_push(
         array: *mut lexbor_array_t,

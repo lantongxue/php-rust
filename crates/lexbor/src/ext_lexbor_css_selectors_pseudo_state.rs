@@ -409,12 +409,7 @@ pub const LXB_CSS_LOG_WARNING: lxb_css_log_type_t = 1;
 pub const LXB_CSS_LOG_INFO: lxb_css_log_type_t = 0;
 pub type lxb_css_log_message_t = php_lexbor_layout::LxbCssLogMessage<lexbor_str_t, lxb_css_log_type_t>;
 pub type lxb_css_syntax_anb_t = php_lexbor_layout::LxbCssSyntaxAnb;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_selector_anb_of_t {
-    pub anb: lxb_css_syntax_anb_t,
-    pub of: *mut lxb_css_selector_list_t,
-}
+pub type lxb_css_selector_anb_of_t = php_lexbor_layout::LxbCssSelectorAnbOf<lxb_css_syntax_anb_t, lxb_css_selector_list_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct lxb_css_selector_contains_t {

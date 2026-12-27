@@ -2769,3 +2769,253 @@ impl<LxbCssAtRuleType: Copy, LexborStr: Copy, LxbCssRuleList> Clone for LxbCssAt
         *self
     }
 }
+
+/// lxb_html_form_element (shared layout, round 83).
+#[repr(C)]
+pub struct LxbHtmlFormElementV2<LxbHtmlElement> {
+    pub element: LxbHtmlElement,
+}
+impl<LxbHtmlElement: Copy> Copy for LxbHtmlFormElementV2<LxbHtmlElement> {}
+impl<LxbHtmlElement: Copy> Clone for LxbHtmlFormElementV2<LxbHtmlElement> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_html_head_element (shared layout, round 83).
+#[repr(C)]
+pub struct LxbHtmlHeadElementV2<LxbHtmlElement> {
+    pub element: LxbHtmlElement,
+}
+impl<LxbHtmlElement: Copy> Copy for LxbHtmlHeadElementV2<LxbHtmlElement> {}
+impl<LxbHtmlElement: Copy> Clone for LxbHtmlHeadElementV2<LxbHtmlElement> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_html_html_element (shared layout, round 83).
+#[repr(C)]
+pub struct LxbHtmlHtmlElement<LxbHtmlElement> {
+    pub element: LxbHtmlElement,
+}
+impl<LxbHtmlElement: Copy> Copy for LxbHtmlHtmlElement<LxbHtmlElement> {}
+impl<LxbHtmlElement: Copy> Clone for LxbHtmlHtmlElement<LxbHtmlElement> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_html_script_element (shared layout, round 83).
+#[repr(C)]
+pub struct LxbHtmlScriptElement<LxbHtmlElement> {
+    pub element: LxbHtmlElement,
+}
+impl<LxbHtmlElement: Copy> Copy for LxbHtmlScriptElement<LxbHtmlElement> {}
+impl<LxbHtmlElement: Copy> Clone for LxbHtmlScriptElement<LxbHtmlElement> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_html_title_element (shared layout, round 83).
+#[repr(C)]
+pub struct LxbHtmlTitleElement<LxbHtmlElement, LexborStr> {
+    pub element: LxbHtmlElement,
+    pub strict_text: *mut LexborStr,
+}
+impl<LxbHtmlElement: Copy, LexborStr> Copy for LxbHtmlTitleElement<LxbHtmlElement, LexborStr> {}
+impl<LxbHtmlElement: Copy, LexborStr> Clone for LxbHtmlTitleElement<LxbHtmlElement, LexborStr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_html_select_element (shared layout, round 83).
+#[repr(C)]
+pub struct LxbHtmlSelectElement<LxbHtmlElement> {
+    pub element: LxbHtmlElement,
+}
+impl<LxbHtmlElement: Copy> Copy for LxbHtmlSelectElement<LxbHtmlElement> {}
+impl<LxbHtmlElement: Copy> Clone for LxbHtmlSelectElement<LxbHtmlElement> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_syntax_tokenizer_error_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssSyntaxTokenizerError<LxbChar, LxbCssSyntaxTokenizerErrorId> {
+    pub pos: *const LxbChar,
+    pub id: LxbCssSyntaxTokenizerErrorId,
+}
+impl<LxbChar, LxbCssSyntaxTokenizerErrorId: Copy> Copy for LxbCssSyntaxTokenizerError<LxbChar, LxbCssSyntaxTokenizerErrorId> {}
+impl<LxbChar, LxbCssSyntaxTokenizerErrorId: Copy> Clone for LxbCssSyntaxTokenizerError<LxbChar, LxbCssSyntaxTokenizerErrorId> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_encoding_range_index_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbEncodingRangeIndex<LxbCodepoint> {
+    pub index: core::ffi::c_uint,
+    pub codepoint: LxbCodepoint,
+}
+impl<LxbCodepoint: Copy> Copy for LxbEncodingRangeIndex<LxbCodepoint> {}
+impl<LxbCodepoint: Copy> Clone for LxbEncodingRangeIndex<LxbCodepoint> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_selectors_pseudo_data_func_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssSelectorsPseudoDataFunc<LxbChar, LxbCssSelectorCombinator, LxbCssSyntaxCbFunction> {
+    pub name: *mut LxbChar,
+    pub length: usize,
+    pub id: core::ffi::c_uint,
+    pub empty: bool,
+    pub combinator: LxbCssSelectorCombinator,
+    pub cb: LxbCssSyntaxCbFunction,
+    pub forgiving: bool,
+    pub comma: bool,
+}
+impl<LxbChar, LxbCssSelectorCombinator: Copy, LxbCssSyntaxCbFunction: Copy> Copy for LxbCssSelectorsPseudoDataFunc<LxbChar, LxbCssSelectorCombinator, LxbCssSyntaxCbFunction> {}
+impl<LxbChar, LxbCssSelectorCombinator: Copy, LxbCssSyntaxCbFunction: Copy> Clone for LxbCssSelectorsPseudoDataFunc<LxbChar, LxbCssSelectorCombinator, LxbCssSyntaxCbFunction> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_selectors_pseudo_data_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssSelectorsPseudoData<LxbChar> {
+    pub name: *mut LxbChar,
+    pub length: usize,
+    pub id: core::ffi::c_uint,
+}
+impl<LxbChar> Copy for LxbCssSelectorsPseudoData<LxbChar> {}
+impl<LxbChar> Clone for LxbCssSelectorsPseudoData<LxbChar> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_entry_at_rule_data_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssEntryAtRuleData<LxbChar, Uintptr, LxbCssStyleCreateF, LxbCssStyleDestroyF, LxbCssStyleSerializeF> {
+    pub name: *mut LxbChar,
+    pub length: usize,
+    pub unique: Uintptr,
+    pub cbs: *const core::ffi::c_void,
+    pub create: LxbCssStyleCreateF,
+    pub destroy: LxbCssStyleDestroyF,
+    pub serialize: LxbCssStyleSerializeF,
+    pub initial: *mut core::ffi::c_void,
+}
+impl<LxbChar, Uintptr: Copy, LxbCssStyleCreateF: Copy, LxbCssStyleDestroyF: Copy, LxbCssStyleSerializeF: Copy> Copy for LxbCssEntryAtRuleData<LxbChar, Uintptr, LxbCssStyleCreateF, LxbCssStyleDestroyF, LxbCssStyleSerializeF> {}
+impl<LxbChar, Uintptr: Copy, LxbCssStyleCreateF: Copy, LxbCssStyleDestroyF: Copy, LxbCssStyleSerializeF: Copy> Clone for LxbCssEntryAtRuleData<LxbChar, Uintptr, LxbCssStyleCreateF, LxbCssStyleDestroyF, LxbCssStyleSerializeF> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_selector_anb_of_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbCssSelectorAnbOf<LxbCssSyntaxAnb, LxbCssSelectorList> {
+    pub anb: LxbCssSyntaxAnb,
+    pub of: *mut LxbCssSelectorList,
+}
+impl<LxbCssSyntaxAnb: Copy, LxbCssSelectorList> Copy for LxbCssSelectorAnbOf<LxbCssSyntaxAnb, LxbCssSelectorList> {}
+impl<LxbCssSyntaxAnb: Copy, LxbCssSelectorList> Clone for LxbCssSelectorAnbOf<LxbCssSyntaxAnb, LxbCssSelectorList> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_unicode_idna_t (shared layout, round 83).
+#[repr(C)]
+pub struct LxbUnicodeIdna<LxbUnicodeNormalizer> {
+    pub normalizer: LxbUnicodeNormalizer,
+}
+impl<LxbUnicodeNormalizer: Copy> Copy for LxbUnicodeIdna<LxbUnicodeNormalizer> {}
+impl<LxbUnicodeNormalizer: Copy> Clone for LxbUnicodeIdna<LxbUnicodeNormalizer> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lexbor_plog_entry_t (shared layout, round 83).
+#[repr(C)]
+pub struct LexborPlogEntry<LxbChar> {
+    pub data: *const LxbChar,
+    pub context: *mut core::ffi::c_void,
+    pub id: core::ffi::c_uint,
+}
+impl<LxbChar> Copy for LexborPlogEntry<LxbChar> {}
+impl<LxbChar> Clone for LexborPlogEntry<LxbChar> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lexbor_plog_t (shared layout, round 83).
+#[repr(C)]
+pub struct LexborPlog<LexborArrayObj> {
+    pub list: LexborArrayObj,
+}
+impl<LexborArrayObj: Copy> Copy for LexborPlog<LexborArrayObj> {}
+impl<LexborArrayObj: Copy> Clone for LexborPlog<LexborArrayObj> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_html_option_element (shared layout, round 83).
+#[repr(C)]
+pub struct LxbHtmlOptionElement<LxbHtmlElement> {
+    pub element: LxbHtmlElement,
+}
+impl<LxbHtmlElement: Copy> Copy for LxbHtmlOptionElement<LxbHtmlElement> {}
+impl<LxbHtmlElement: Copy> Clone for LxbHtmlOptionElement<LxbHtmlElement> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_html_selectedcontent_element (shared layout, round 83).
+#[repr(C)]
+pub struct LxbHtmlSelectedcontentElement<LxbHtmlElement> {
+    pub element: LxbHtmlElement,
+}
+impl<LxbHtmlElement: Copy> Copy for LxbHtmlSelectedcontentElement<LxbHtmlElement> {}
+impl<LxbHtmlElement: Copy> Clone for LxbHtmlSelectedcontentElement<LxbHtmlElement> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_dom_comment (shared layout, round 83).
+#[repr(C)]
+pub struct LxbDomCommentV3<LxbDomCharacterData> {
+    pub char_data: LxbDomCharacterData,
+}
+impl<LxbDomCharacterData: Copy> Copy for LxbDomCommentV3<LxbDomCharacterData> {}
+impl<LxbDomCharacterData: Copy> Clone for LxbDomCommentV3<LxbDomCharacterData> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_html_element (shared layout, round 83).
+#[repr(C)]
+pub struct LxbHtmlElementV2 {
+    pub _unused: [u8; 0],
+}
+impl Copy for LxbHtmlElementV2 {}
+impl Clone for LxbHtmlElementV2 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
