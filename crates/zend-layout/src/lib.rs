@@ -20534,3 +20534,64 @@ impl Clone for C2rustunnamed17V34 {
         *self
     }
 }
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed15V36<Str, Zv, SxeIter> {
+    pub name: *mut Str,
+    pub nsprefix: *mut Str,
+    pub isprefix: core::ffi::c_int,
+    pub type_0: SxeIter,
+    pub data: Zv,
+}
+impl<Str, Zv: Copy, SxeIter: Copy> Copy for C2rustunnamed15V36<Str, Zv, SxeIter> {}
+impl<Str, Zv: Copy, SxeIter: Copy> Clone for C2rustunnamed15V36<Str, Zv, SxeIter> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed16V36<Str, PhpStream, Sockaddr, Socklen> {
+    pub client: *mut PhpStream,
+    pub addr: *mut Sockaddr,
+    pub addrlen: Socklen,
+    pub textaddr: *mut Str,
+    pub error_text: *mut Str,
+    pub returncode: core::ffi::c_int,
+    pub error_code: core::ffi::c_int,
+}
+impl<Str, PhpStream, Sockaddr, Socklen: Copy> Copy for C2rustunnamed16V36<Str, PhpStream, Sockaddr, Socklen> {}
+impl<Str, PhpStream, Sockaddr, Socklen: Copy> Clone for C2rustunnamed16V36<Str, PhpStream, Sockaddr, Socklen> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed17V35<MysqlndDebug> {
+    pub trace_instance_init:
+        Option<unsafe extern "C" fn(*mut *const core::ffi::c_char) -> *mut MysqlndDebug>,
+}
+impl<MysqlndDebug> Copy for C2rustunnamed17V35<MysqlndDebug> {}
+impl<MysqlndDebug> Clone for C2rustunnamed17V35<MysqlndDebug> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_18 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed18V35<Str> {
+    pub lineno: core::ffi::c_int,
+    pub filename: *mut Str,
+    pub function: *mut Str,
+}
+impl<Str> Copy for C2rustunnamed18V35<Str> {}
+impl<Str> Clone for C2rustunnamed18V35<Str> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

@@ -792,15 +792,7 @@ pub struct php_sxe_object {
     pub fptr_count: *mut zend_function,
     pub zo: zend_object,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_15 {
-    pub name: *mut zend_string,
-    pub nsprefix: *mut zend_string,
-    pub isprefix: ::core::ffi::c_int,
-    pub type_0: SXE_ITER,
-    pub data: zval,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V36<zend_string, zval, SXE_ITER>;
 pub type SXE_ITER = ::core::ffi::c_uint;
 pub const SXE_ITER_ATTRLIST: SXE_ITER = 3;
 pub const SXE_ITER_CHILD: SXE_ITER = 2;

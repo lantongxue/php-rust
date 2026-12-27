@@ -508,12 +508,7 @@ pub struct st_mysqlnd_plugin_trace_log {
     pub plugin_header: st_mysqlnd_plugin_header,
     pub methods: C2RustUnnamed_17,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_17 {
-    pub trace_instance_init:
-        Option<unsafe extern "C" fn(*mut *const ::core::ffi::c_char) -> *mut MYSQLND_DEBUG>,
-}
+pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V35<MYSQLND_DEBUG>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct st_mysqlnd_dbg_function_profile {

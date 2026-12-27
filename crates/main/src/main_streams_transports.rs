@@ -517,17 +517,7 @@ pub type php_stream_transport_factory_func = unsafe extern "C" fn(
     *mut php_stream_context,
 ) -> *mut php_stream;
 pub type php_stream_transport_factory = Option<php_stream_transport_factory_func>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_16 {
-    pub client: *mut php_stream,
-    pub addr: *mut sockaddr,
-    pub addrlen: socklen_t,
-    pub textaddr: *mut zend_string,
-    pub error_text: *mut zend_string,
-    pub returncode: ::core::ffi::c_int,
-    pub error_code: ::core::ffi::c_int,
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V36<zend_string, php_stream, sockaddr, socklen_t>;
 pub type php_stream_xport_param = _php_stream_xport_param;
 #[derive(Copy, Clone)]
 #[repr(C)]
