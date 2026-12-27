@@ -1037,12 +1037,7 @@ pub type C2RustUnnamed_27 = php_zend_layout::C2rustunnamed27<zend_generator>;
 pub type zend_generator = _zend_generator;
 pub type _zend_generator = php_zend_layout::ZendGenerator<zend_object, zend_execute_data, zval, zend_function, HashTable>;
 pub type zend_generator_node = _zend_generator_node;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_28 {
-    pub ht: *mut HashTable,
-    pub single: *mut zend_generator,
-}
+pub type C2RustUnnamed_28 = php_zend_layout::C2rustunnamed28V2<HashTable, zend_generator>;
 pub type C2RustUnnamed_29 = ::core::ffi::c_uint;
 pub const _ISalnum: C2RustUnnamed_29 = 8;
 pub const _ISpunct: C2RustUnnamed_29 = 4;

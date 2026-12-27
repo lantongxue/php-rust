@@ -82,19 +82,8 @@ pub struct C2RustUnnamed_1 {
     pub _syscall: ::core::ffi::c_int,
     pub _arch: ::core::ffi::c_uint,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_2 {
-    pub si_band: ::core::ffi::c_long,
-    pub si_fd: ::core::ffi::c_int,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_3 {
-    pub si_addr: *mut ::core::ffi::c_void,
-    pub si_addr_lsb: ::core::ffi::c_short,
-    pub _bounds: C2RustUnnamed_4,
-}
+pub type C2RustUnnamed_2 = php_zend_layout::C2rustunnamed2V5;
+pub type C2RustUnnamed_3 = php_zend_layout::C2rustunnamed3V4<C2RustUnnamed_4>;
 pub type C2RustUnnamed_4 = php_zend_layout::C2rustunnamed4V3<C2RustUnnamed_5, __uint32_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]

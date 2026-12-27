@@ -674,18 +674,8 @@ pub type apc_serializer_t = php_zend_layout::ApcSerializer<apc_serialize_t, apc_
 pub type php_basic_globals = _php_basic_globals;
 pub type _php_basic_globals = php_zend_layout::PhpBasicGlobals<C2RustUnnamed_26, C2RustUnnamed_25, zend_string, zval, HashTable, zend_fcall_info, zend_fcall_info_cache, zend_llist, time_t, php_stream_statbuf, url_adapt_state_ex_t>;
 pub type url_adapt_state_ex_t = php_zend_layout::UrlAdaptStateEx<HashTable, smart_str>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_25 {
-    pub data: *mut php_unserialize_data,
-    pub level: ::core::ffi::c_uint,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_26 {
-    pub data: *mut php_serialize_data,
-    pub level: ::core::ffi::c_uint,
-}
+pub type C2RustUnnamed_25 = php_zend_layout::C2rustunnamed25V4<php_unserialize_data>;
+pub type C2RustUnnamed_26 = php_zend_layout::C2rustunnamed26V3<php_serialize_data>;
 pub type php_serialize_data_t = *mut php_serialize_data;
 pub type php_unserialize_data_t = *mut php_unserialize_data;
 pub type apc_sma_expunge_f = Option<

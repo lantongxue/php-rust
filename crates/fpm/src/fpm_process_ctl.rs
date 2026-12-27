@@ -140,12 +140,7 @@ pub const FPM_REQUEST_ACCEPTING: fpm_request_stage_e = 1;
 pub const FPM_REQUEST_CREATING: fpm_request_stage_e = 0;
 pub type C2RustUnnamed_0 = php_zend_layout::C2rustunnamed0V5<atomic_t>;
 pub type atomic_t = ::core::ffi::c_ulong;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_1 {
-    pub lock: atomic_t,
-    pub dummy: [::core::ffi::c_char; 16],
-}
+pub type C2RustUnnamed_1 = php_zend_layout::C2rustunnamed1V5<atomic_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct fpm_child_s {

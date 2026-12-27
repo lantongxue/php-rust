@@ -47,18 +47,7 @@ pub type zend_result = ZEND_RESULT_CODE;
 pub type __sigval_t = sigval;
 pub type sigval = php_zend_layout::Sigval;
 pub type siginfo_t = php_zend_layout::Siginfo<C2RustUnnamed>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed {
-    pub _pad: [::core::ffi::c_int; 28],
-    pub _kill: C2RustUnnamed_8,
-    pub _timer: C2RustUnnamed_7,
-    pub _rt: C2RustUnnamed_6,
-    pub _sigchld: C2RustUnnamed_5,
-    pub _sigfault: C2RustUnnamed_2,
-    pub _sigpoll: C2RustUnnamed_1,
-    pub _sigsys: C2RustUnnamed_0,
-}
+pub type C2RustUnnamed = php_zend_layout::C2rustunnamedV5<C2RustUnnamed_8, C2RustUnnamed_7, C2RustUnnamed_6, C2RustUnnamed_5, C2RustUnnamed_2, C2RustUnnamed_1, C2RustUnnamed_0>;
 pub type C2RustUnnamed_0 = php_zend_layout::C2rustunnamed0V7;
 #[derive(Copy, Clone)]
 #[repr(C)]
