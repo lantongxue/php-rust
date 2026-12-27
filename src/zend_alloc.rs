@@ -524,12 +524,7 @@ pub struct _zend_mm_heap {
     pub rand_state: zend_random_bytes_insecure_state,
 }
 pub type zend_random_bytes_insecure_state = php_zend_layout::ZendRandomBytesInsecureState<zend_max_align_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_15 {
-    pub tracked_allocs: *mut HashTable,
-    pub debug: C2RustUnnamed_16,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V41<C2RustUnnamed_16, HashTable>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_16 {

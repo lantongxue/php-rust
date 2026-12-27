@@ -950,12 +950,7 @@ pub type timelib_posix_str = _timelib_posix_str;
 pub type _timelib_posix_str = php_zend_layout::TimelibPosixStr<timelib_sll, timelib_posix_trans_info>;
 pub type timelib_posix_trans_info = _timelib_posix_trans_info;
 pub type _timelib_posix_trans_info = php_zend_layout::TimelibPosixTransInfo<C2RustUnnamed_17>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_17 {
-    pub days: ::core::ffi::c_int,
-    pub mwd: C2RustUnnamed_18,
-}
+pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V40<C2RustUnnamed_18>;
 pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V27;
 pub type tlocinfo = _tlocinfo;
 pub type _tlocinfo = php_zend_layout::Tlocinfo;

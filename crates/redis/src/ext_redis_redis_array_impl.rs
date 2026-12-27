@@ -799,12 +799,7 @@ pub const SAPI_HEADER_DELETE_PREFIX: sapi_header_op_enum = 3;
 pub const SAPI_HEADER_DELETE: sapi_header_op_enum = 2;
 pub const SAPI_HEADER_ADD: sapi_header_op_enum = 1;
 pub const SAPI_HEADER_REPLACE: sapi_header_op_enum = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_16 {
-    pub align: ::core::ffi::c_double,
-    pub buf: [::core::ffi::c_uchar; 256],
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V41;
 #[inline]
 unsafe extern "C" fn atoi(mut __nptr: *const ::core::ffi::c_char) -> ::core::ffi::c_int {
     return strtol(

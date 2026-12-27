@@ -21113,3 +21113,42 @@ impl<Zv: Copy> Clone for C2rustunnamed17V39<Zv> {
         *self
     }
 }
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed15V41<Un: Copy, Hash: Copy> {
+    pub tracked_allocs: *mut Hash,
+    pub debug: Un,
+}
+impl<Un: Copy, Hash: Copy> Copy for C2rustunnamed15V41<Un, Hash> {}
+impl<Un: Copy, Hash: Copy> Clone for C2rustunnamed15V41<Un, Hash> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed16V41 {
+    pub align: core::ffi::c_double,
+    pub buf: [core::ffi::c_uchar; 256],
+}
+impl Copy for C2rustunnamed16V41 {}
+impl Clone for C2rustunnamed16V41 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed17V40<Un: Copy> {
+    pub days: core::ffi::c_int,
+    pub mwd: Un,
+}
+impl<Un: Copy> Copy for C2rustunnamed17V40<Un> {}
+impl<Un: Copy> Clone for C2rustunnamed17V40<Un> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
