@@ -3900,3 +3900,41 @@ layout 别名 + PhpStream ssize_t 守卫 + tree 锚点
 守卫）；mysqlnd packet 族（2 变体）/phpdbg 族/
 fpm 族/_zend_object_handlers 锚点评估。
 standard offset 下一片 400。
+
+### 第 81 轮（2026-12-27）
+5 批、无合并（主线整轮仍 R629，无 R630+ 可合），
+远端 head 27ea9259，零落后、领先 867。
+b1 mysqlnd packet/allocator/header/methods 18 型
+别名（57451886）；20 型已有 layout 定义参数与
+新 gen 不一致且成环，恢复锚点。packet opaque
+变体 _private 字段 gen 误作泛型参数已修。
+b2 phpdbg/fpm/timelib 445 处（906e743c）；
+fpm_worker_pool_s/fpm_child_s/_phpdbg_watch_collision
+环锚点；自引用 _t 后缀、union Copy bound、
+Hash 嵌入 bound 修复。
+b3 xml/lexbor 剩余族（04fb90f2）；css/dom 多型
+环锚点（selector/encoding_data/document 子类等）。
+b4 ssa/misc 47 型 690 处（分 3 段至 4f5a6a21）；
+dba_info/_zend_extension/zlog_stream 锚点；
+ssa var/var_info bitfield impl 移入 layout；
+magic/mlist 字段同名类型手工参数化。
+b5 dom/pdo/xdebug 杂族 241 处（27ea9259）；
+pdo/function_entry 已有 layout 型与
+php_dom_obj_map_handler 环锚点。
+验证：zend-type-core 单测 239、zend-layout 15、
+lexbor-layout 2、xml-layout 1；各批 oracle 冒烟
+逐字节一致；standard offset400 39 过/1 跳、
+440 40 过、480 39 过/1 跳、520 40 过、
+560 39 过/1 跳，双边一致 Rust 独有失败 0；
+php -m Rust 79 行差仅 oracle 缺 PECL。
+构建 71–222 秒、等锁 0；sccache 不开。
+VPS 剩 17G、target 1.9G。
+度量（grep -raIo 出现次数）：unsafe 91,277→90,815、
+extern "C" 88,255→87,793、*mut 423,056→420,058
+（下降为副本删除）；forbid crate 15 个，
+crate 总数 93。尚未真正纯 Rust，不假装已纯。
+下一步：批次边界合并 R630+（已到期；新文件补
+layout 别名 + PhpStream ssize_t 守卫 + tree 锚点
+守卫）；剩余 >=10 副本族续清 / _zend_object_handlers
+锚点评估（519 锚点，须 ZendObject 签名改造）。
+standard offset 下一片 600。
