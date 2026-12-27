@@ -7380,3 +7380,346 @@ impl<A, B, C, D, E, F> PhpHashOps<A, B, C, D, E, F> {
         self.is_crypto[0] = (self.is_crypto[0] & !1) | (v as u8 & 1);
     }
 }
+
+/// level_info (shared layout, round 81).
+#[repr(C)]
+pub struct LevelInfo {
+    pub off: i32,
+    pub got_match: core::ffi::c_int,
+    pub last_match: core::ffi::c_int,
+    pub last_cond: core::ffi::c_int,
+}
+impl Copy for LevelInfo {}
+impl Clone for LevelInfo {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// cont (shared layout, round 81).
+#[repr(C)]
+pub struct Cont<LevelInfo> {
+    pub len: usize,
+    pub li: *mut LevelInfo,
+}
+impl<LevelInfo> Copy for Cont<LevelInfo> {}
+impl<LevelInfo> Clone for Cont<LevelInfo> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// out (shared layout, round 81).
+#[repr(C)]
+pub struct Out {
+    pub buf: *mut core::ffi::c_char,
+    pub blen: usize,
+    pub pbuf: *mut core::ffi::c_char,
+}
+impl Copy for Out {}
+impl Clone for Out {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_packet_row (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndPacketRowFull<MysqlndPacketHeader, MysqlndRowBuffer, MysqlndMemoryPool, MysqlndField, MysqlndErrorInfo> {
+    pub header: MysqlndPacketHeader,
+    pub field_count: u32,
+    pub eof: bool,
+    pub warning_count: u16,
+    pub server_status: u16,
+    pub row_buffer: MysqlndRowBuffer,
+    pub result_set_memory_pool: *mut MysqlndMemoryPool,
+    pub binary_protocol: bool,
+    pub fields_metadata: *mut MysqlndField,
+    pub error_info: MysqlndErrorInfo,
+}
+impl<MysqlndPacketHeader: Copy, MysqlndRowBuffer: Copy, MysqlndMemoryPool, MysqlndField, MysqlndErrorInfo: Copy> Copy for StMysqlndPacketRowFull<MysqlndPacketHeader, MysqlndRowBuffer, MysqlndMemoryPool, MysqlndField, MysqlndErrorInfo> {}
+impl<MysqlndPacketHeader: Copy, MysqlndRowBuffer: Copy, MysqlndMemoryPool, MysqlndField, MysqlndErrorInfo: Copy> Clone for StMysqlndPacketRowFull<MysqlndPacketHeader, MysqlndRowBuffer, MysqlndMemoryPool, MysqlndField, MysqlndErrorInfo> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_packet_cached_sha2_result (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndPacketCachedSha2ResultFull<MysqlndPacketHeader> {
+    pub header: MysqlndPacketHeader,
+    pub response_code: u8,
+    pub result: u8,
+    pub request: u8,
+    pub password: *mut u8,
+    pub password_len: usize,
+    pub new_auth_protocol: *mut core::ffi::c_char,
+    pub new_auth_protocol_len: usize,
+    pub new_auth_protocol_data: *mut u8,
+    pub new_auth_protocol_data_len: usize,
+    pub error: [core::ffi::c_char; 513],
+    pub sqlstate: [core::ffi::c_char; 6],
+    pub error_no: core::ffi::c_uint,
+}
+impl<MysqlndPacketHeader: Copy> Copy for StMysqlndPacketCachedSha2ResultFull<MysqlndPacketHeader> {}
+impl<MysqlndPacketHeader: Copy> Clone for StMysqlndPacketCachedSha2ResultFull<MysqlndPacketHeader> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_packet_sha256_pk_request_response (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndPacketSha256PkRequestResponseFull<MysqlndPacketHeader> {
+    pub header: MysqlndPacketHeader,
+    pub public_key: *mut u8,
+    pub public_key_len: usize,
+}
+impl<MysqlndPacketHeader: Copy> Copy for StMysqlndPacketSha256PkRequestResponseFull<MysqlndPacketHeader> {}
+impl<MysqlndPacketHeader: Copy> Clone for StMysqlndPacketSha256PkRequestResponseFull<MysqlndPacketHeader> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_packet_sha256_pk_request (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndPacketSha256PkRequestFull<MysqlndPacketHeader> {
+    pub header: MysqlndPacketHeader,
+}
+impl<MysqlndPacketHeader: Copy> Copy for StMysqlndPacketSha256PkRequestFull<MysqlndPacketHeader> {}
+impl<MysqlndPacketHeader: Copy> Clone for StMysqlndPacketSha256PkRequestFull<MysqlndPacketHeader> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_packet_chg_user_resp (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndPacketChgUserRespFull<MysqlndPacketHeader, MysqlndErrorInfo> {
+    pub header: MysqlndPacketHeader,
+    pub response_code: u32,
+    pub server_capabilities: u16,
+    pub error_info: MysqlndErrorInfo,
+    pub server_asked_323_auth: bool,
+    pub new_auth_protocol: *mut core::ffi::c_char,
+    pub new_auth_protocol_len: usize,
+    pub new_auth_protocol_data: *mut u8,
+    pub new_auth_protocol_data_len: usize,
+}
+impl<MysqlndPacketHeader: Copy, MysqlndErrorInfo: Copy> Copy for StMysqlndPacketChgUserRespFull<MysqlndPacketHeader, MysqlndErrorInfo> {}
+impl<MysqlndPacketHeader: Copy, MysqlndErrorInfo: Copy> Clone for StMysqlndPacketChgUserRespFull<MysqlndPacketHeader, MysqlndErrorInfo> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_packet_prepare_response (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndPacketPrepareResponseFull<MysqlndPacketHeader, MysqlndErrorInfo> {
+    pub header: MysqlndPacketHeader,
+    pub error_code: core::ffi::c_uchar,
+    pub stmt_id: u64,
+    pub field_count: core::ffi::c_uint,
+    pub param_count: core::ffi::c_uint,
+    pub warning_count: core::ffi::c_uint,
+    pub error_info: MysqlndErrorInfo,
+}
+impl<MysqlndPacketHeader: Copy, MysqlndErrorInfo: Copy> Copy for StMysqlndPacketPrepareResponseFull<MysqlndPacketHeader, MysqlndErrorInfo> {}
+impl<MysqlndPacketHeader: Copy, MysqlndErrorInfo: Copy> Clone for StMysqlndPacketPrepareResponseFull<MysqlndPacketHeader, MysqlndErrorInfo> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_packet_stats (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndPacketStatsFull<MysqlndPacketHeader, MysqlndString> {
+    pub header: MysqlndPacketHeader,
+    pub message: MysqlndString,
+}
+impl<MysqlndPacketHeader: Copy, MysqlndString: Copy> Copy for StMysqlndPacketStatsFull<MysqlndPacketHeader, MysqlndString> {}
+impl<MysqlndPacketHeader: Copy, MysqlndString: Copy> Clone for StMysqlndPacketStatsFull<MysqlndPacketHeader, MysqlndString> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_packet_res_field (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndPacketResFieldFull<MysqlndPacketHeader, MysqlndMemoryPool, MysqlndField, MysqlndErrorInfo> {
+    pub header: MysqlndPacketHeader,
+    pub memory_pool: *mut MysqlndMemoryPool,
+    pub metadata: *mut MysqlndField,
+    pub skip_parsing: bool,
+    pub error_info: MysqlndErrorInfo,
+}
+impl<MysqlndPacketHeader: Copy, MysqlndMemoryPool, MysqlndField, MysqlndErrorInfo: Copy> Copy for StMysqlndPacketResFieldFull<MysqlndPacketHeader, MysqlndMemoryPool, MysqlndField, MysqlndErrorInfo> {}
+impl<MysqlndPacketHeader: Copy, MysqlndMemoryPool, MysqlndField, MysqlndErrorInfo: Copy> Clone for StMysqlndPacketResFieldFull<MysqlndPacketHeader, MysqlndMemoryPool, MysqlndField, MysqlndErrorInfo> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_packet_rset_header (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndPacketRsetHeaderFull<MysqlndPacketHeader, MysqlndString, MysqlndErrorInfo> {
+    pub header: MysqlndPacketHeader,
+    pub field_count: u64,
+    pub warning_count: u16,
+    pub server_status: u16,
+    pub affected_rows: u64,
+    pub last_insert_id: u64,
+    pub info_or_local_file: MysqlndString,
+    pub error_info: MysqlndErrorInfo,
+}
+impl<MysqlndPacketHeader: Copy, MysqlndString: Copy, MysqlndErrorInfo: Copy> Copy for StMysqlndPacketRsetHeaderFull<MysqlndPacketHeader, MysqlndString, MysqlndErrorInfo> {}
+impl<MysqlndPacketHeader: Copy, MysqlndString: Copy, MysqlndErrorInfo: Copy> Clone for StMysqlndPacketRsetHeaderFull<MysqlndPacketHeader, MysqlndString, MysqlndErrorInfo> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_packet_eof (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndPacketEofFull<MysqlndPacketHeader> {
+    pub header: MysqlndPacketHeader,
+    pub field_count: u8,
+    pub warning_count: u16,
+    pub server_status: u16,
+    pub error: [core::ffi::c_char; 513],
+    pub sqlstate: [core::ffi::c_char; 6],
+    pub error_no: core::ffi::c_uint,
+}
+impl<MysqlndPacketHeader: Copy> Copy for StMysqlndPacketEofFull<MysqlndPacketHeader> {}
+impl<MysqlndPacketHeader: Copy> Clone for StMysqlndPacketEofFull<MysqlndPacketHeader> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_packet_command (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndPacketCommandFull<MysqlndPacketHeader, PhpMysqlndServerCommand, MysqlndCstring> {
+    pub header: MysqlndPacketHeader,
+    pub command: PhpMysqlndServerCommand,
+    pub argument: MysqlndCstring,
+}
+impl<MysqlndPacketHeader: Copy, PhpMysqlndServerCommand: Copy, MysqlndCstring: Copy> Copy for StMysqlndPacketCommandFull<MysqlndPacketHeader, PhpMysqlndServerCommand, MysqlndCstring> {}
+impl<MysqlndPacketHeader: Copy, PhpMysqlndServerCommand: Copy, MysqlndCstring: Copy> Clone for StMysqlndPacketCommandFull<MysqlndPacketHeader, PhpMysqlndServerCommand, MysqlndCstring> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_packet_ok (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndPacketOkFull<MysqlndPacketHeader> {
+    pub header: MysqlndPacketHeader,
+    pub field_count: u8,
+    pub affected_rows: u64,
+    pub last_insert_id: u64,
+    pub server_status: u16,
+    pub warning_count: u16,
+    pub message: *mut core::ffi::c_char,
+    pub message_len: usize,
+    pub error: [core::ffi::c_char; 513],
+    pub sqlstate: [core::ffi::c_char; 6],
+    pub error_no: core::ffi::c_uint,
+}
+impl<MysqlndPacketHeader: Copy> Copy for StMysqlndPacketOkFull<MysqlndPacketHeader> {}
+impl<MysqlndPacketHeader: Copy> Clone for StMysqlndPacketOkFull<MysqlndPacketHeader> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_packet_change_auth_response (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndPacketChangeAuthResponseFull<MysqlndPacketHeader> {
+    pub header: MysqlndPacketHeader,
+    pub auth_data: *const u8,
+    pub auth_data_len: usize,
+}
+impl<MysqlndPacketHeader: Copy> Copy for StMysqlndPacketChangeAuthResponseFull<MysqlndPacketHeader> {}
+impl<MysqlndPacketHeader: Copy> Clone for StMysqlndPacketChangeAuthResponseFull<MysqlndPacketHeader> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_packet_auth_response (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndPacketAuthResponseFull<MysqlndPacketHeader> {
+    pub header: MysqlndPacketHeader,
+    pub response_code: u8,
+    pub affected_rows: u64,
+    pub last_insert_id: u64,
+    pub server_status: u16,
+    pub warning_count: u16,
+    pub message: *mut core::ffi::c_char,
+    pub message_len: usize,
+    pub error: [core::ffi::c_char; 513],
+    pub sqlstate: [core::ffi::c_char; 6],
+    pub error_no: core::ffi::c_uint,
+    pub new_auth_protocol: *mut core::ffi::c_char,
+    pub new_auth_protocol_len: usize,
+    pub new_auth_protocol_data: *mut u8,
+    pub new_auth_protocol_data_len: usize,
+}
+impl<MysqlndPacketHeader: Copy> Copy for StMysqlndPacketAuthResponseFull<MysqlndPacketHeader> {}
+impl<MysqlndPacketHeader: Copy> Clone for StMysqlndPacketAuthResponseFull<MysqlndPacketHeader> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_packet_auth (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndPacketAuthFull<Hash, MysqlndPacketHeader> {
+    pub header: MysqlndPacketHeader,
+    pub user: *const core::ffi::c_char,
+    pub auth_data: *const u8,
+    pub auth_data_len: usize,
+    pub db: *const core::ffi::c_char,
+    pub auth_plugin_name: *const core::ffi::c_char,
+    pub client_flags: u32,
+    pub max_packet_size: u32,
+    pub charset_no: u8,
+    pub send_auth_data: bool,
+    pub is_change_user_packet: bool,
+    pub silent: bool,
+    pub connect_attr: *mut Hash,
+    pub db_len: usize,
+}
+impl<Hash: Copy, MysqlndPacketHeader: Copy> Copy for StMysqlndPacketAuthFull<Hash, MysqlndPacketHeader> {}
+impl<Hash: Copy, MysqlndPacketHeader: Copy> Clone for StMysqlndPacketAuthFull<Hash, MysqlndPacketHeader> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_packet_greet (shared layout, round 80).
+#[repr(C)]
+pub struct StMysqlndPacketGreetFull<MysqlndPacketHeader, MysqlndString> {
+    pub header: MysqlndPacketHeader,
+    pub protocol_version: u8,
+    pub server_version: *mut core::ffi::c_char,
+    pub thread_id: u32,
+    pub intern_auth_plugin_data: [core::ffi::c_char; 20],
+    pub authentication_plugin_data: MysqlndString,
+    pub server_capabilities: u32,
+    pub charset_no: u8,
+    pub server_status: u16,
+    pub pre41: bool,
+    pub error: [core::ffi::c_char; 513],
+    pub sqlstate: [core::ffi::c_char; 6],
+    pub error_no: core::ffi::c_uint,
+    pub auth_protocol: *mut core::ffi::c_char,
+}
+impl<MysqlndPacketHeader: Copy, MysqlndString: Copy> Copy for StMysqlndPacketGreetFull<MysqlndPacketHeader, MysqlndString> {}
+impl<MysqlndPacketHeader: Copy, MysqlndString: Copy> Clone for StMysqlndPacketGreetFull<MysqlndPacketHeader, MysqlndString> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

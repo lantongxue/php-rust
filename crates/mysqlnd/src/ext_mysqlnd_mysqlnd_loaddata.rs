@@ -1354,20 +1354,7 @@ pub struct st_mysqlnd_unbuffered_result {
     pub eof_reached: bool,
     pub stmt: *mut MYSQLND_STMT_DATA,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_packet_row {
-    pub header: MYSQLND_PACKET_HEADER,
-    pub field_count: uint32_t,
-    pub eof: bool,
-    pub warning_count: uint16_t,
-    pub server_status: uint16_t,
-    pub row_buffer: MYSQLND_ROW_BUFFER,
-    pub result_set_memory_pool: *mut MYSQLND_MEMORY_POOL,
-    pub binary_protocol: bool,
-    pub fields_metadata: *mut MYSQLND_FIELD,
-    pub error_info: MYSQLND_ERROR_INFO,
-}
+pub type st_mysqlnd_packet_row = php_zend_layout::StMysqlndPacketRowFull<MYSQLND_PACKET_HEADER, MYSQLND_ROW_BUFFER, MYSQLND_MEMORY_POOL, MYSQLND_FIELD, MYSQLND_ERROR_INFO>;
 pub type MYSQLND_PACKET_HEADER = st_mysqlnd_packet_header;
 pub type st_mysqlnd_packet_header = php_zend_layout::StMysqlndPacketHeader<mysqlnd_packet_methods>;
 pub type mysqlnd_packet_methods = st_mysqlnd_packet_methods;
@@ -1708,211 +1695,51 @@ pub type func_mysqlnd_connection_state__get =
     Option<unsafe extern "C" fn(*const MYSQLND_CONNECTION_STATE) -> mysqlnd_connection_state>;
 pub type func_mysqlnd_protocol_payload_decoder_factory__init_cached_sha2_result_packet =
     Option<unsafe extern "C" fn(*mut st_mysqlnd_packet_cached_sha2_result) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_packet_cached_sha2_result {
-    pub header: MYSQLND_PACKET_HEADER,
-    pub response_code: uint8_t,
-    pub result: uint8_t,
-    pub request: uint8_t,
-    pub password: *mut zend_uchar,
-    pub password_len: size_t,
-    pub new_auth_protocol: *mut ::core::ffi::c_char,
-    pub new_auth_protocol_len: size_t,
-    pub new_auth_protocol_data: *mut zend_uchar,
-    pub new_auth_protocol_data_len: size_t,
-    pub error: [::core::ffi::c_char; 513],
-    pub sqlstate: [::core::ffi::c_char; 6],
-    pub error_no: ::core::ffi::c_uint,
-}
+pub type st_mysqlnd_packet_cached_sha2_result = php_zend_layout::StMysqlndPacketCachedSha2ResultFull<MYSQLND_PACKET_HEADER>;
 pub type func_mysqlnd_protocol_payload_decoder_factory__init_sha256_pk_request_response_packet =
     Option<unsafe extern "C" fn(*mut st_mysqlnd_packet_sha256_pk_request_response) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_packet_sha256_pk_request_response {
-    pub header: MYSQLND_PACKET_HEADER,
-    pub public_key: *mut zend_uchar,
-    pub public_key_len: size_t,
-}
+pub type st_mysqlnd_packet_sha256_pk_request_response = php_zend_layout::StMysqlndPacketSha256PkRequestResponseFull<MYSQLND_PACKET_HEADER>;
 pub type func_mysqlnd_protocol_payload_decoder_factory__init_sha256_pk_request_packet =
     Option<unsafe extern "C" fn(*mut st_mysqlnd_packet_sha256_pk_request) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_packet_sha256_pk_request {
-    pub header: MYSQLND_PACKET_HEADER,
-}
+pub type st_mysqlnd_packet_sha256_pk_request = php_zend_layout::StMysqlndPacketSha256PkRequestFull<MYSQLND_PACKET_HEADER>;
 pub type func_mysqlnd_protocol_payload_decoder_factory__init_change_user_response_packet =
     Option<unsafe extern "C" fn(*mut st_mysqlnd_packet_chg_user_resp) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_packet_chg_user_resp {
-    pub header: MYSQLND_PACKET_HEADER,
-    pub response_code: uint32_t,
-    pub server_capabilities: uint16_t,
-    pub error_info: MYSQLND_ERROR_INFO,
-    pub server_asked_323_auth: bool,
-    pub new_auth_protocol: *mut ::core::ffi::c_char,
-    pub new_auth_protocol_len: size_t,
-    pub new_auth_protocol_data: *mut zend_uchar,
-    pub new_auth_protocol_data_len: size_t,
-}
+pub type st_mysqlnd_packet_chg_user_resp = php_zend_layout::StMysqlndPacketChgUserRespFull<MYSQLND_PACKET_HEADER, MYSQLND_ERROR_INFO>;
 pub type func_mysqlnd_protocol_payload_decoder_factory__init_prepare_response_packet =
     Option<unsafe extern "C" fn(*mut st_mysqlnd_packet_prepare_response) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_packet_prepare_response {
-    pub header: MYSQLND_PACKET_HEADER,
-    pub error_code: ::core::ffi::c_uchar,
-    pub stmt_id: zend_ulong,
-    pub field_count: ::core::ffi::c_uint,
-    pub param_count: ::core::ffi::c_uint,
-    pub warning_count: ::core::ffi::c_uint,
-    pub error_info: MYSQLND_ERROR_INFO,
-}
+pub type st_mysqlnd_packet_prepare_response = php_zend_layout::StMysqlndPacketPrepareResponseFull<MYSQLND_PACKET_HEADER, MYSQLND_ERROR_INFO>;
 pub type func_mysqlnd_protocol_payload_decoder_factory__init_stats_packet =
     Option<unsafe extern "C" fn(*mut st_mysqlnd_packet_stats) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_packet_stats {
-    pub header: MYSQLND_PACKET_HEADER,
-    pub message: MYSQLND_STRING,
-}
+pub type st_mysqlnd_packet_stats = php_zend_layout::StMysqlndPacketStatsFull<MYSQLND_PACKET_HEADER, MYSQLND_STRING>;
 pub type func_mysqlnd_protocol_payload_decoder_factory__init_row_packet =
     Option<unsafe extern "C" fn(*mut st_mysqlnd_packet_row) -> ()>;
 pub type func_mysqlnd_protocol_payload_decoder_factory__init_result_field_packet =
     Option<unsafe extern "C" fn(*mut st_mysqlnd_packet_res_field) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_packet_res_field {
-    pub header: MYSQLND_PACKET_HEADER,
-    pub memory_pool: *mut MYSQLND_MEMORY_POOL,
-    pub metadata: *mut MYSQLND_FIELD,
-    pub skip_parsing: bool,
-    pub error_info: MYSQLND_ERROR_INFO,
-}
+pub type st_mysqlnd_packet_res_field = php_zend_layout::StMysqlndPacketResFieldFull<MYSQLND_PACKET_HEADER, MYSQLND_MEMORY_POOL, MYSQLND_FIELD, MYSQLND_ERROR_INFO>;
 pub type func_mysqlnd_protocol_payload_decoder_factory__init_rset_header_packet =
     Option<unsafe extern "C" fn(*mut st_mysqlnd_packet_rset_header) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_packet_rset_header {
-    pub header: MYSQLND_PACKET_HEADER,
-    pub field_count: zend_ulong,
-    pub warning_count: uint16_t,
-    pub server_status: uint16_t,
-    pub affected_rows: uint64_t,
-    pub last_insert_id: uint64_t,
-    pub info_or_local_file: MYSQLND_STRING,
-    pub error_info: MYSQLND_ERROR_INFO,
-}
+pub type st_mysqlnd_packet_rset_header = php_zend_layout::StMysqlndPacketRsetHeaderFull<MYSQLND_PACKET_HEADER, MYSQLND_STRING, MYSQLND_ERROR_INFO>;
 pub type func_mysqlnd_protocol_payload_decoder_factory__init_eof_packet =
     Option<unsafe extern "C" fn(*mut st_mysqlnd_packet_eof) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_packet_eof {
-    pub header: MYSQLND_PACKET_HEADER,
-    pub field_count: uint8_t,
-    pub warning_count: uint16_t,
-    pub server_status: uint16_t,
-    pub error: [::core::ffi::c_char; 513],
-    pub sqlstate: [::core::ffi::c_char; 6],
-    pub error_no: ::core::ffi::c_uint,
-}
+pub type st_mysqlnd_packet_eof = php_zend_layout::StMysqlndPacketEofFull<MYSQLND_PACKET_HEADER>;
 pub type func_mysqlnd_protocol_payload_decoder_factory__init_command_packet =
     Option<unsafe extern "C" fn(*mut st_mysqlnd_packet_command) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_packet_command {
-    pub header: MYSQLND_PACKET_HEADER,
-    pub command: php_mysqlnd_server_command,
-    pub argument: MYSQLND_CSTRING,
-}
+pub type st_mysqlnd_packet_command = php_zend_layout::StMysqlndPacketCommandFull<MYSQLND_PACKET_HEADER, php_mysqlnd_server_command, MYSQLND_CSTRING>;
 pub type func_mysqlnd_protocol_payload_decoder_factory__init_ok_packet =
     Option<unsafe extern "C" fn(*mut st_mysqlnd_packet_ok) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_packet_ok {
-    pub header: MYSQLND_PACKET_HEADER,
-    pub field_count: uint8_t,
-    pub affected_rows: uint64_t,
-    pub last_insert_id: uint64_t,
-    pub server_status: uint16_t,
-    pub warning_count: uint16_t,
-    pub message: *mut ::core::ffi::c_char,
-    pub message_len: size_t,
-    pub error: [::core::ffi::c_char; 513],
-    pub sqlstate: [::core::ffi::c_char; 6],
-    pub error_no: ::core::ffi::c_uint,
-}
+pub type st_mysqlnd_packet_ok = php_zend_layout::StMysqlndPacketOkFull<MYSQLND_PACKET_HEADER>;
 pub type func_mysqlnd_protocol_payload_decoder_factory__init_change_auth_response_packet =
     Option<unsafe extern "C" fn(*mut st_mysqlnd_packet_change_auth_response) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_packet_change_auth_response {
-    pub header: MYSQLND_PACKET_HEADER,
-    pub auth_data: *const zend_uchar,
-    pub auth_data_len: size_t,
-}
+pub type st_mysqlnd_packet_change_auth_response = php_zend_layout::StMysqlndPacketChangeAuthResponseFull<MYSQLND_PACKET_HEADER>;
 pub type func_mysqlnd_protocol_payload_decoder_factory__init_auth_response_packet =
     Option<unsafe extern "C" fn(*mut st_mysqlnd_packet_auth_response) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_packet_auth_response {
-    pub header: MYSQLND_PACKET_HEADER,
-    pub response_code: uint8_t,
-    pub affected_rows: uint64_t,
-    pub last_insert_id: uint64_t,
-    pub server_status: uint16_t,
-    pub warning_count: uint16_t,
-    pub message: *mut ::core::ffi::c_char,
-    pub message_len: size_t,
-    pub error: [::core::ffi::c_char; 513],
-    pub sqlstate: [::core::ffi::c_char; 6],
-    pub error_no: ::core::ffi::c_uint,
-    pub new_auth_protocol: *mut ::core::ffi::c_char,
-    pub new_auth_protocol_len: size_t,
-    pub new_auth_protocol_data: *mut zend_uchar,
-    pub new_auth_protocol_data_len: size_t,
-}
+pub type st_mysqlnd_packet_auth_response = php_zend_layout::StMysqlndPacketAuthResponseFull<MYSQLND_PACKET_HEADER>;
 pub type func_mysqlnd_protocol_payload_decoder_factory__init_auth_packet =
     Option<unsafe extern "C" fn(*mut st_mysqlnd_packet_auth) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_packet_auth {
-    pub header: MYSQLND_PACKET_HEADER,
-    pub user: *const ::core::ffi::c_char,
-    pub auth_data: *const zend_uchar,
-    pub auth_data_len: size_t,
-    pub db: *const ::core::ffi::c_char,
-    pub auth_plugin_name: *const ::core::ffi::c_char,
-    pub client_flags: uint32_t,
-    pub max_packet_size: uint32_t,
-    pub charset_no: uint8_t,
-    pub send_auth_data: bool,
-    pub is_change_user_packet: bool,
-    pub silent: bool,
-    pub connect_attr: *mut HashTable,
-    pub db_len: size_t,
-}
+pub type st_mysqlnd_packet_auth = php_zend_layout::StMysqlndPacketAuthFull<HashTable, MYSQLND_PACKET_HEADER>;
 pub type func_mysqlnd_protocol_payload_decoder_factory__init_greet_packet =
     Option<unsafe extern "C" fn(*mut st_mysqlnd_packet_greet) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_packet_greet {
-    pub header: MYSQLND_PACKET_HEADER,
-    pub protocol_version: uint8_t,
-    pub server_version: *mut ::core::ffi::c_char,
-    pub thread_id: uint32_t,
-    pub intern_auth_plugin_data: [::core::ffi::c_char; 20],
-    pub authentication_plugin_data: MYSQLND_STRING,
-    pub server_capabilities: uint32_t,
-    pub charset_no: uint8_t,
-    pub server_status: uint16_t,
-    pub pre41: bool,
-    pub error: [::core::ffi::c_char; 513],
-    pub sqlstate: [::core::ffi::c_char; 6],
-    pub error_no: ::core::ffi::c_uint,
-    pub auth_protocol: *mut ::core::ffi::c_char,
-}
+pub type st_mysqlnd_packet_greet = php_zend_layout::StMysqlndPacketGreetFull<MYSQLND_PACKET_HEADER, MYSQLND_STRING>;
 pub type func_mysqlnd_object_factory__get_vio = Option<
     unsafe extern "C" fn(bool, *mut MYSQLND_STATS, *mut MYSQLND_ERROR_INFO) -> *mut MYSQLND_VIO,
 >;
