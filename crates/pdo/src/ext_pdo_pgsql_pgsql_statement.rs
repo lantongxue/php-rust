@@ -856,21 +856,7 @@ pub const PDO_FETCH_LAZY: pdo_fetch_type = 1;
 pub const PDO_FETCH_USE_DEFAULT: pdo_fetch_type = 0;
 pub type pdo_column_data = php_zend_layout::PdoColumnData<zend_string>;
 pub type pdo_error_type = [::core::ffi::c_char; 6];
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct pdo_stmt_methods {
-    pub dtor: pdo_stmt_dtor_func,
-    pub executer: pdo_stmt_execute_func,
-    pub fetcher: pdo_stmt_fetch_func,
-    pub describer: pdo_stmt_describe_col_func,
-    pub get_col: pdo_stmt_get_col_data_func,
-    pub param_hook: pdo_stmt_param_hook_func,
-    pub set_attribute: pdo_stmt_set_attr_func,
-    pub get_attribute: pdo_stmt_get_attr_func,
-    pub get_column_meta: pdo_stmt_get_column_meta_func,
-    pub next_rowset: pdo_stmt_next_rowset_func,
-    pub cursor_closer: pdo_stmt_cursor_closer_func,
-}
+pub type pdo_stmt_methods = php_zend_layout::PdoStmtMethods<pdo_stmt_dtor_func, pdo_stmt_execute_func, pdo_stmt_fetch_func, pdo_stmt_describe_col_func, pdo_stmt_get_col_data_func, pdo_stmt_param_hook_func, pdo_stmt_set_attr_func, pdo_stmt_get_attr_func, pdo_stmt_get_column_meta_func, pdo_stmt_next_rowset_func, pdo_stmt_cursor_closer_func>;
 pub type pdo_stmt_cursor_closer_func = Option<
     unsafe extern "C" fn(*mut pdo_stmt_t) -> ::core::ffi::c_int,
 >;
@@ -944,27 +930,7 @@ pub type pdo_stmt_dtor_func = Option<
     unsafe extern "C" fn(*mut pdo_stmt_t) -> ::core::ffi::c_int,
 >;
 pub type pdo_driver_t = php_zend_layout::PdoDriver<zval, pdo_dbh_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct pdo_dbh_methods {
-    pub closer: pdo_dbh_close_func,
-    pub preparer: pdo_dbh_prepare_func,
-    pub doer: pdo_dbh_do_func,
-    pub quoter: pdo_dbh_quote_func,
-    pub begin: pdo_dbh_txn_func,
-    pub commit: pdo_dbh_txn_func,
-    pub rollback: pdo_dbh_txn_func,
-    pub set_attribute: pdo_dbh_set_attr_func,
-    pub last_id: pdo_dbh_last_id_func,
-    pub fetch_err: pdo_dbh_fetch_error_func,
-    pub get_attribute: pdo_dbh_get_attr_func,
-    pub check_liveness: pdo_dbh_check_liveness_func,
-    pub get_driver_methods: pdo_dbh_get_driver_methods_func,
-    pub persistent_shutdown: pdo_dbh_request_shutdown,
-    pub in_transaction: pdo_dbh_txn_func,
-    pub get_gc: pdo_dbh_get_gc_func,
-    pub scanner: pdo_dbh_sql_scanner,
-}
+pub type pdo_dbh_methods = php_zend_layout::PdoDbhMethods<pdo_dbh_close_func, pdo_dbh_prepare_func, pdo_dbh_do_func, pdo_dbh_quote_func, pdo_dbh_txn_func, pdo_dbh_set_attr_func, pdo_dbh_last_id_func, pdo_dbh_fetch_error_func, pdo_dbh_get_attr_func, pdo_dbh_check_liveness_func, pdo_dbh_get_driver_methods_func, pdo_dbh_request_shutdown, pdo_dbh_get_gc_func, pdo_dbh_sql_scanner>;
 pub type pdo_dbh_sql_scanner = Option<
     unsafe extern "C" fn(*mut pdo_scanner_t) -> ::core::ffi::c_int,
 >;

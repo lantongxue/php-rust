@@ -7372,4 +7372,11 @@ impl<MbflNoLanguage: Copy, MbflNoEncoding: Copy> Clone for MbflLanguage<MbflNoLa
     }
 }
 
-
+impl<A, B, C, D, E, F> PhpHashOps<A, B, C, D, E, F> {
+    pub fn is_crypto(&self) -> core::ffi::c_uint {
+        (self.is_crypto[0] & 1) as core::ffi::c_uint
+    }
+    pub fn set_is_crypto(&mut self, v: core::ffi::c_uint) {
+        self.is_crypto[0] = (self.is_crypto[0] & !1) | (v as u8 & 1);
+    }
+}

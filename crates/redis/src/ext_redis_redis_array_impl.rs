@@ -616,36 +616,8 @@ pub struct _php_hashcontext_object {
     pub std: zend_object,
 }
 pub type php_hash_ops = _php_hash_ops;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_hash_ops {
-    pub algo: *const ::core::ffi::c_char,
-    pub hash_init: php_hash_init_func_t,
-    pub hash_update: php_hash_update_func_t,
-    pub hash_final: php_hash_final_func_t,
-    pub hash_copy: php_hash_copy_func_t,
-    pub hash_serialize: php_hash_serialize_func_t,
-    pub hash_unserialize: php_hash_unserialize_func_t,
-    pub serialize_spec: *const ::core::ffi::c_char,
-    pub digest_size: size_t,
-    pub block_size: size_t,
-    pub context_size: size_t,
-    pub is_crypto: [u8; 1],
-    pub c2rust_padding: [u8; 7],
-    pub context_align: size_t,
-}
+pub type _php_hash_ops = php_zend_layout::PhpHashOps<php_hash_init_func_t, php_hash_update_func_t, php_hash_final_func_t, php_hash_copy_func_t, php_hash_serialize_func_t, php_hash_unserialize_func_t>;
 // Hand-written bitfield accessors (round 525, after round 514): c2rust-bitfields derive dropped, layout mirrors C.
-impl _php_hash_ops {
-    pub fn is_crypto(&self) -> u32 {
-        ((u8::from_le_bytes(self.is_crypto) >> 0) & 1) as u32
-    }
-    pub fn set_is_crypto(&mut self, value: u32) {
-        let value = value as u8;
-        let mut bits = u8::from_le_bytes(self.is_crypto);
-        bits = (bits & !(1 << 0)) | ((value & 1) << 0);
-        self.is_crypto = bits.to_le_bytes();
-    }
-}
 pub type php_hash_unserialize_func_t = Option<
     unsafe extern "C" fn(
         *mut php_hashcontext_object,
