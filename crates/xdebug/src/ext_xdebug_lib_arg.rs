@@ -25,12 +25,7 @@ extern "C" {
 }
 pub type size_t = usize;
 pub type xdebug_str = php_zend_layout::XdebugStr;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct xdebug_arg {
-    pub c: ::core::ffi::c_int,
-    pub args: *mut *mut ::core::ffi::c_char,
-}
+pub type xdebug_arg = php_zend_layout::XdebugArg;
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_arg_ctor() -> *mut xdebug_arg {
     let mut tmp: *mut xdebug_arg = malloc(::core::mem::size_of::<xdebug_arg>() as size_t)

@@ -591,17 +591,7 @@ pub type pcre2_match_context_8 = pcre2_real_match_context_8;
 pub type pcre2_code_8 = pcre2_real_code_8;
 pub type pcre2_match_data_8 = pcre2_real_match_data_8;
 pub type pcre_cache_entry = _pcre_cache_entry;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct buffer {
-    pub fd: ::core::ffi::c_int,
-    pub st: zend_stat_t,
-    pub fbuf: *const ::core::ffi::c_void,
-    pub flen: size_t,
-    pub eoff: zend_off_t,
-    pub ebuf: *mut ::core::ffi::c_void,
-    pub elen: size_t,
-}
+pub type buffer = php_zend_layout::Buffer<zend_stat_t, zend_off_t>;
 pub type VALUETYPE = php_zend_layout::Valuetype;
 pub type magic = php_zend_layout::Magic<C2RustUnnamed_16, VALUETYPE>;
 #[derive(Copy, Clone)]

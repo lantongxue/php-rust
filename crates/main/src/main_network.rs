@@ -688,13 +688,7 @@ pub union __CONST_SOCKADDR_ARG {
     pub __sockaddr_x25__: *const sockaddr_x25,
 }
 pub type nfds_t = ::core::ffi::c_ulong;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct pollfd {
-    pub fd: ::core::ffi::c_int,
-    pub events: ::core::ffi::c_short,
-    pub revents: ::core::ffi::c_short,
-}
+pub type pollfd = php_zend_layout::Pollfd;
 pub type C2RustUnnamed_16 = ::core::ffi::c_uint;
 pub const IPPROTO_MAX: C2RustUnnamed_16 = 263;
 pub const IPPROTO_MPTCP: C2RustUnnamed_16 = 262;

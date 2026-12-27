@@ -522,12 +522,7 @@ pub struct _xdebug_trace_html_context {
     pub trace_file: *mut xdebug_file,
 }
 pub type xdebug_trace_html_context = _xdebug_trace_html_context;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct xdebug_arg {
-    pub c: ::core::ffi::c_int,
-    pub args: *mut *mut ::core::ffi::c_char,
-}
+pub type xdebug_arg = php_zend_layout::XdebugArg;
 pub const XFUNC_EVAL: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
 pub const NANOS_IN_SEC: ::core::ffi::c_int = 1000000000 as ::core::ffi::c_int;
 #[no_mangle]

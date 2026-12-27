@@ -858,13 +858,7 @@ pub type _php_stream_ops = php_zend_layout::PhpStreamOps<zval, zend_resource, ze
 pub type hostent = php_zend_layout::Hostent;
 pub type php_socket_t = ::core::ffi::c_int;
 pub type nfds_t = ::core::ffi::c_ulong;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct pollfd {
-    pub fd: ::core::ffi::c_int,
-    pub events: ::core::ffi::c_short,
-    pub revents: ::core::ffi::c_short,
-}
+pub type pollfd = php_zend_layout::Pollfd;
 pub type php_pollfd = pollfd;
 #[derive(Copy, Clone)]
 #[repr(C)]

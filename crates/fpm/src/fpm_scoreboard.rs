@@ -291,31 +291,7 @@ pub struct fpm_worker_pool_s {
 }
 pub type fpm_event_s = php_zend_layout::FpmEventS<timeval>;
 pub type fpm_scoreboard_s = php_zend_layout::FpmScoreboardS<C2RustUnnamed_1, atomic_t, time_t, fpm_scoreboard_proc_s>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct fpm_scoreboard_proc_s {
-    pub c2rust_unnamed: C2RustUnnamed_0,
-    pub used: ::core::ffi::c_int,
-    pub start_epoch: time_t,
-    pub pid: pid_t,
-    pub requests: ::core::ffi::c_ulong,
-    pub request_stage: fpm_request_stage_e,
-    pub accepted: timeval,
-    pub duration: timeval,
-    pub accepted_epoch: time_t,
-    pub tv: timeval,
-    pub request_uri: [::core::ffi::c_char; 512],
-    pub query_string: [::core::ffi::c_char; 2048],
-    pub request_method: [::core::ffi::c_char; 16],
-    pub content_length: size_t,
-    pub script_filename: [::core::ffi::c_char; 512],
-    pub auth_user: [::core::ffi::c_char; 32],
-    pub cpu_accepted: tms,
-    pub cpu_duration: timeval,
-    pub last_request_cpu: tms,
-    pub last_request_cpu_duration: timeval,
-    pub memory: size_t,
-}
+pub type fpm_scoreboard_proc_s = php_zend_layout::FpmScoreboardProcS<C2RustUnnamed_0, time_t, pid_t, fpm_request_stage_e, timeval, tms>;
 pub type tms = php_zend_layout::Tms<clock_t>;
 pub type fpm_request_stage_e = ::core::ffi::c_uint;
 pub const FPM_REQUEST_FINISHED: fpm_request_stage_e = 6;

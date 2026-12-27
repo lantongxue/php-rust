@@ -737,13 +737,7 @@ pub const IPPROTO_ICMP: C2RustUnnamed_28 = 1;
 pub const IPPROTO_IP: C2RustUnnamed_28 = 0;
 pub type hostent = php_zend_layout::Hostent;
 pub type nfds_t = ::core::ffi::c_ulong;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct pollfd {
-    pub fd: ::core::ffi::c_int,
-    pub events: ::core::ffi::c_short,
-    pub revents: ::core::ffi::c_short,
-}
+pub type pollfd = php_zend_layout::Pollfd;
 pub type _fcgi_role = ::core::ffi::c_uint;
 pub const FCGI_FILTER: _fcgi_role = 3;
 pub const FCGI_AUTHORIZER: _fcgi_role = 2;

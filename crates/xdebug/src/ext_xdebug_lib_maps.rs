@@ -602,12 +602,7 @@ pub type xdebug_debugger_settings_t = _xdebug_debugger_settings_t;
 pub type _xdebug_debugger_settings_t = php_zend_layout::XdebugDebuggerSettings;
 pub type xdebug_coverage_settings_t = _xdebug_coverage_settings_t;
 pub type _xdebug_coverage_settings_t = php_zend_layout::XdebugCoverageSettings;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct xdebug_arg {
-    pub c: ::core::ffi::c_int,
-    pub args: *mut *mut ::core::ffi::c_char,
-}
+pub type xdebug_arg = php_zend_layout::XdebugArg;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct php_glob_t {

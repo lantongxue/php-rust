@@ -8579,3 +8579,308 @@ impl<A, B, C, D, E> PharEntryInfo<A, B, C, D, E> {
         self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent = bits.to_le_bytes();
     }
 }
+
+/// RedisHello (shared layout, round 83).
+#[repr(C)]
+pub struct Redishello<Str> {
+    pub server: *mut Str,
+    pub version: *mut Str,
+}
+impl<Str> Copy for Redishello<Str> {}
+impl<Str> Clone for Redishello<Str> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// RedisSock (shared layout, round 83).
+#[repr(C)]
+pub struct Redissock<Str, Hash, Redissocktype, PhpStream, Redisbackoff, RedisSockStatus, RedisSerializer, Redishello, FoldItem, SmartString> {
+    pub type_0: Redissocktype,
+    pub stream: *mut PhpStream,
+    pub host: *mut Str,
+    pub port: core::ffi::c_int,
+    pub user: *mut Str,
+    pub pass: *mut Str,
+    pub context: *mut Hash,
+    pub timeout: core::ffi::c_double,
+    pub read_timeout: core::ffi::c_double,
+    pub retry_interval: core::ffi::c_long,
+    pub max_retries: core::ffi::c_int,
+    pub backoff: Redisbackoff,
+    pub status: RedisSockStatus,
+    pub persistent: bool,
+    pub watching: bool,
+    pub persistent_id: *mut Str,
+    pub subs: [*mut Hash; 3],
+    pub serializer: RedisSerializer,
+    pub pack_ignore_numbers: bool,
+    pub compression: core::ffi::c_int,
+    pub compression_level: core::ffi::c_int,
+    pub dbNumber: core::ffi::c_long,
+    pub prefix: *mut Str,
+    pub hello: Redishello,
+    pub mode: core::ffi::c_short,
+    pub reply_callback: *mut FoldItem,
+    pub reply_callback_count: usize,
+    pub reply_callback_capacity: usize,
+    pub pipeline_cmd: SmartString,
+    pub err: *mut Str,
+    pub scan: core::ffi::c_int,
+    pub readonly: bool,
+    pub reply_literal: bool,
+    pub null_mbulk_as_null: bool,
+    pub tcp_keepalive: bool,
+    pub txBytes: usize,
+    pub rxBytes: usize,
+    pub flags: u8,
+}
+impl<Str, Hash: Copy, Redissocktype: Copy, PhpStream, Redisbackoff: Copy, RedisSockStatus: Copy, RedisSerializer: Copy, Redishello: Copy, FoldItem, SmartString: Copy> Copy for Redissock<Str, Hash, Redissocktype, PhpStream, Redisbackoff, RedisSockStatus, RedisSerializer, Redishello, FoldItem, SmartString> {}
+impl<Str, Hash: Copy, Redissocktype: Copy, PhpStream, Redisbackoff: Copy, RedisSockStatus: Copy, RedisSerializer: Copy, Redishello: Copy, FoldItem, SmartString: Copy> Clone for Redissock<Str, Hash, Redissocktype, PhpStream, Redisbackoff, RedisSockStatus, RedisSerializer, Redishello, FoldItem, SmartString> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// fold_item (shared layout, round 83).
+#[repr(C)]
+pub struct FoldItem<Failableresultcallback, Rediscmdctx> {
+    pub fun: Failableresultcallback,
+    pub ctx: Rediscmdctx,
+    pub flags: u8,
+}
+impl<Failableresultcallback: Copy, Rediscmdctx: Copy> Copy for FoldItem<Failableresultcallback, Rediscmdctx> {}
+impl<Failableresultcallback: Copy, Rediscmdctx: Copy> Clone for FoldItem<Failableresultcallback, Rediscmdctx> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// RedisCmdCtx (shared layout, round 83).
+#[repr(C)]
+pub struct Rediscmdctx<Un, Rediscmdctxdtor> {
+    pub c2rust_unnamed: Un,
+    pub dtor: Option<Rediscmdctxdtor>,
+}
+impl<Un: Copy, Rediscmdctxdtor: Copy> Copy for Rediscmdctx<Un, Rediscmdctxdtor> {}
+impl<Un: Copy, Rediscmdctxdtor: Copy> Clone for Rediscmdctx<Un, Rediscmdctxdtor> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// pollfd (shared layout, round 83).
+#[repr(C)]
+pub struct Pollfd {
+    pub fd: core::ffi::c_int,
+    pub events: core::ffi::c_short,
+    pub revents: core::ffi::c_short,
+}
+impl Copy for Pollfd {}
+impl Clone for Pollfd {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// fpm_scoreboard_proc_s (shared layout, round 83).
+#[repr(C)]
+pub struct FpmScoreboardProcS<Un, Time, Pid, FpmRequestStageE, Timeval, Tms> {
+    pub c2rust_unnamed: Un,
+    pub used: core::ffi::c_int,
+    pub start_epoch: Time,
+    pub pid: Pid,
+    pub requests: core::ffi::c_ulong,
+    pub request_stage: FpmRequestStageE,
+    pub accepted: Timeval,
+    pub duration: Timeval,
+    pub accepted_epoch: Time,
+    pub tv: Timeval,
+    pub request_uri: [core::ffi::c_char; 512],
+    pub query_string: [core::ffi::c_char; 2048],
+    pub request_method: [core::ffi::c_char; 16],
+    pub content_length: usize,
+    pub script_filename: [core::ffi::c_char; 512],
+    pub auth_user: [core::ffi::c_char; 32],
+    pub cpu_accepted: Tms,
+    pub cpu_duration: Timeval,
+    pub last_request_cpu: Tms,
+    pub last_request_cpu_duration: Timeval,
+    pub memory: usize,
+}
+impl<Un: Copy, Time: Copy, Pid: Copy, FpmRequestStageE: Copy, Timeval: Copy, Tms: Copy> Copy for FpmScoreboardProcS<Un, Time, Pid, FpmRequestStageE, Timeval, Tms> {}
+impl<Un: Copy, Time: Copy, Pid: Copy, FpmRequestStageE: Copy, Timeval: Copy, Tms: Copy> Clone for FpmScoreboardProcS<Un, Time, Pid, FpmRequestStageE, Timeval, Tms> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// buffer (shared layout, round 83).
+#[repr(C)]
+pub struct Buffer<ZendStat, ZendOff> {
+    pub fd: core::ffi::c_int,
+    pub st: ZendStat,
+    pub fbuf: *const core::ffi::c_void,
+    pub flen: usize,
+    pub eoff: ZendOff,
+    pub ebuf: *mut core::ffi::c_void,
+    pub elen: usize,
+}
+impl<ZendStat: Copy, ZendOff: Copy> Copy for Buffer<ZendStat, ZendOff> {}
+impl<ZendStat: Copy, ZendOff: Copy> Clone for Buffer<ZendStat, ZendOff> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_accel_globals (shared layout, round 83).
+#[repr(C)]
+pub struct ZendAccelGlobals<Str, Hash, ZendAccelDirectives, Time, ZendPersistentScript, ZendOp> {
+    pub counted: bool,
+    pub enabled: bool,
+    pub locked: bool,
+    pub accelerator_enabled: bool,
+    pub pcre_reseted: bool,
+    pub accel_directives: ZendAccelDirectives,
+    pub cwd: *mut Str,
+    pub include_path: *mut Str,
+    pub include_path_key: [core::ffi::c_char; 32],
+    pub cwd_key: [core::ffi::c_char; 32],
+    pub include_path_key_len: core::ffi::c_int,
+    pub include_path_check: bool,
+    pub cwd_key_len: core::ffi::c_int,
+    pub cwd_check: bool,
+    pub auto_globals_mask: core::ffi::c_int,
+    pub request_time: Time,
+    pub last_restart_time: Time,
+    pub xlat_table: Hash,
+    pub root_hash: u64,
+    pub preloaded_internal_run_time_cache: *mut core::ffi::c_void,
+    pub preloaded_internal_run_time_cache_size: usize,
+    pub preloading: bool,
+    pub mem: *mut core::ffi::c_void,
+    pub current_persistent_script: *mut ZendPersistentScript,
+    pub cache_opline: *const ZendOp,
+    pub cache_persistent_script: *mut ZendPersistentScript,
+    pub key: *mut Str,
+    pub pending_ce_cache: *mut Hash,
+}
+impl<Str, Hash: Copy, ZendAccelDirectives: Copy, Time: Copy, ZendPersistentScript, ZendOp> Copy for ZendAccelGlobals<Str, Hash, ZendAccelDirectives, Time, ZendPersistentScript, ZendOp> {}
+impl<Str, Hash: Copy, ZendAccelDirectives: Copy, Time: Copy, ZendPersistentScript, ZendOp> Clone for ZendAccelGlobals<Str, Hash, ZendAccelDirectives, Time, ZendPersistentScript, ZendOp> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_persistent_script (shared layout, round 83).
+#[repr(C)]
+pub struct ZendPersistentScript<ZendScript, AccelTime, ZendErrorInfo, ZendEarlyBinding, ZendPersistentScriptDynamicMembers> {
+    pub script: ZendScript,
+    pub compiler_halt_offset: i64,
+    pub ping_auto_globals_mask: core::ffi::c_int,
+    pub timestamp: AccelTime,
+    pub corrupted: bool,
+    pub is_phar: bool,
+    pub empty: bool,
+    pub num_warnings: u32,
+    pub num_early_bindings: u32,
+    pub warnings: *mut *mut ZendErrorInfo,
+    pub early_bindings: *mut ZendEarlyBinding,
+    pub mem: *mut core::ffi::c_void,
+    pub size: usize,
+    pub dynamic_members: ZendPersistentScriptDynamicMembers,
+}
+impl<ZendScript: Copy, AccelTime: Copy, ZendErrorInfo, ZendEarlyBinding, ZendPersistentScriptDynamicMembers: Copy> Copy for ZendPersistentScript<ZendScript, AccelTime, ZendErrorInfo, ZendEarlyBinding, ZendPersistentScriptDynamicMembers> {}
+impl<ZendScript: Copy, AccelTime: Copy, ZendErrorInfo, ZendEarlyBinding, ZendPersistentScriptDynamicMembers: Copy> Clone for ZendPersistentScript<ZendScript, AccelTime, ZendErrorInfo, ZendEarlyBinding, ZendPersistentScriptDynamicMembers> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// zend_persistent_script_dynamic_members (shared layout, round 83).
+#[repr(C)]
+pub struct ZendPersistentScriptDynamicMembers<Time> {
+    pub last_used: Time,
+    pub hits: u64,
+    pub memory_consumption: core::ffi::c_uint,
+    pub revalidate: Time,
+}
+impl<Time: Copy> Copy for ZendPersistentScriptDynamicMembers<Time> {}
+impl<Time: Copy> Clone for ZendPersistentScriptDynamicMembers<Time> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_early_binding (shared layout, round 83).
+#[repr(C)]
+pub struct ZendEarlyBinding<Str> {
+    pub lcname: *mut Str,
+    pub rtd_key: *mut Str,
+    pub lc_parent_name: *mut Str,
+    pub cache_slot: u32,
+}
+impl<Str> Copy for ZendEarlyBinding<Str> {}
+impl<Str> Clone for ZendEarlyBinding<Str> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_accel_directives (shared layout, round 83).
+#[repr(C)]
+pub struct ZendAccelDirectives {
+    pub memory_consumption: i64,
+    pub max_accelerated_files: i64,
+    pub max_wasted_percentage: core::ffi::c_double,
+    pub user_blacklist_filename: *mut core::ffi::c_char,
+    pub force_restart_timeout: i64,
+    pub use_cwd: bool,
+    pub ignore_dups: bool,
+    pub validate_timestamps: bool,
+    pub revalidate_path: bool,
+    pub save_comments: bool,
+    pub record_warnings: bool,
+    pub protect_memory: bool,
+    pub file_override_enabled: bool,
+    pub enable_cli: bool,
+    pub validate_permission: bool,
+    pub validate_root: bool,
+    pub revalidate_freq: u64,
+    pub file_update_protection: u64,
+    pub error_log: *mut core::ffi::c_char,
+    pub memory_model: *mut core::ffi::c_char,
+    pub log_verbosity_level: i64,
+    pub optimization_level: i64,
+    pub opt_debug_level: i64,
+    pub max_file_size: i64,
+    pub interned_strings_buffer: i64,
+    pub restrict_api: *mut core::ffi::c_char,
+    pub lockfile_path: *mut core::ffi::c_char,
+    pub file_cache: *mut core::ffi::c_char,
+    pub file_cache_read_only: bool,
+    pub file_cache_only: bool,
+    pub file_cache_consistency_checks: bool,
+    pub huge_code_pages: bool,
+    pub preload: *mut core::ffi::c_char,
+    pub preload_user: *mut core::ffi::c_char,
+}
+impl Copy for ZendAccelDirectives {}
+impl Clone for ZendAccelDirectives {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// xdebug_arg (shared layout, round 83).
+#[repr(C)]
+pub struct XdebugArg {
+    pub c: core::ffi::c_int,
+    pub args: *mut *mut core::ffi::c_char,
+}
+impl Copy for XdebugArg {}
+impl Clone for XdebugArg {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

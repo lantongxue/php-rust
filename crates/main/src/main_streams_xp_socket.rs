@@ -824,13 +824,7 @@ pub type php_file_globals = php_zend_layout::PhpFileGlobals<HashTable, php_strea
 pub type hostent = php_zend_layout::Hostent;
 pub type php_sockaddr_storage = sockaddr_storage;
 pub type php_pollfd = pollfd;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct pollfd {
-    pub fd: ::core::ffi::c_int,
-    pub events: ::core::ffi::c_short,
-    pub revents: ::core::ffi::c_short,
-}
+pub type pollfd = php_zend_layout::Pollfd;
 pub type nfds_t = ::core::ffi::c_ulong;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;

@@ -476,113 +476,14 @@ pub const ACCEL_RESTART_USER: _zend_accel_restart_reason = 2;
 pub const ACCEL_RESTART_HASH: _zend_accel_restart_reason = 1;
 pub const ACCEL_RESTART_OOM: _zend_accel_restart_reason = 0;
 pub type zend_accel_restart_reason = _zend_accel_restart_reason;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_early_binding {
-    pub lcname: *mut zend_string,
-    pub rtd_key: *mut zend_string,
-    pub lc_parent_name: *mut zend_string,
-    pub cache_slot: uint32_t,
-}
+pub type _zend_early_binding = php_zend_layout::ZendEarlyBinding<zend_string>;
 pub type zend_early_binding = _zend_early_binding;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_persistent_script {
-    pub script: zend_script,
-    pub compiler_halt_offset: zend_long,
-    pub ping_auto_globals_mask: ::core::ffi::c_int,
-    pub timestamp: accel_time_t,
-    pub corrupted: bool,
-    pub is_phar: bool,
-    pub empty: bool,
-    pub num_warnings: uint32_t,
-    pub num_early_bindings: uint32_t,
-    pub warnings: *mut *mut zend_error_info,
-    pub early_bindings: *mut zend_early_binding,
-    pub mem: *mut ::core::ffi::c_void,
-    pub size: size_t,
-    pub dynamic_members: zend_persistent_script_dynamic_members,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_persistent_script_dynamic_members {
-    pub last_used: time_t,
-    pub hits: zend_ulong,
-    pub memory_consumption: ::core::ffi::c_uint,
-    pub revalidate: time_t,
-}
+pub type _zend_persistent_script = php_zend_layout::ZendPersistentScript<zend_script, accel_time_t, zend_error_info, zend_early_binding, zend_persistent_script_dynamic_members>;
+pub type zend_persistent_script_dynamic_members = php_zend_layout::ZendPersistentScriptDynamicMembers<time_t>;
 pub type zend_persistent_script = _zend_persistent_script;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_accel_directives {
-    pub memory_consumption: zend_long,
-    pub max_accelerated_files: zend_long,
-    pub max_wasted_percentage: ::core::ffi::c_double,
-    pub user_blacklist_filename: *mut ::core::ffi::c_char,
-    pub force_restart_timeout: zend_long,
-    pub use_cwd: bool,
-    pub ignore_dups: bool,
-    pub validate_timestamps: bool,
-    pub revalidate_path: bool,
-    pub save_comments: bool,
-    pub record_warnings: bool,
-    pub protect_memory: bool,
-    pub file_override_enabled: bool,
-    pub enable_cli: bool,
-    pub validate_permission: bool,
-    pub validate_root: bool,
-    pub revalidate_freq: zend_ulong,
-    pub file_update_protection: zend_ulong,
-    pub error_log: *mut ::core::ffi::c_char,
-    pub memory_model: *mut ::core::ffi::c_char,
-    pub log_verbosity_level: zend_long,
-    pub optimization_level: zend_long,
-    pub opt_debug_level: zend_long,
-    pub max_file_size: zend_long,
-    pub interned_strings_buffer: zend_long,
-    pub restrict_api: *mut ::core::ffi::c_char,
-    pub lockfile_path: *mut ::core::ffi::c_char,
-    pub file_cache: *mut ::core::ffi::c_char,
-    pub file_cache_read_only: bool,
-    pub file_cache_only: bool,
-    pub file_cache_consistency_checks: bool,
-    pub huge_code_pages: bool,
-    pub preload: *mut ::core::ffi::c_char,
-    pub preload_user: *mut ::core::ffi::c_char,
-}
+pub type _zend_accel_directives = php_zend_layout::ZendAccelDirectives;
 pub type zend_accel_directives = _zend_accel_directives;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_accel_globals {
-    pub counted: bool,
-    pub enabled: bool,
-    pub locked: bool,
-    pub accelerator_enabled: bool,
-    pub pcre_reseted: bool,
-    pub accel_directives: zend_accel_directives,
-    pub cwd: *mut zend_string,
-    pub include_path: *mut zend_string,
-    pub include_path_key: [::core::ffi::c_char; 32],
-    pub cwd_key: [::core::ffi::c_char; 32],
-    pub include_path_key_len: ::core::ffi::c_int,
-    pub include_path_check: bool,
-    pub cwd_key_len: ::core::ffi::c_int,
-    pub cwd_check: bool,
-    pub auto_globals_mask: ::core::ffi::c_int,
-    pub request_time: time_t,
-    pub last_restart_time: time_t,
-    pub xlat_table: HashTable,
-    pub root_hash: zend_ulong,
-    pub preloaded_internal_run_time_cache: *mut ::core::ffi::c_void,
-    pub preloaded_internal_run_time_cache_size: size_t,
-    pub preloading: bool,
-    pub mem: *mut ::core::ffi::c_void,
-    pub current_persistent_script: *mut zend_persistent_script,
-    pub cache_opline: *const zend_op,
-    pub cache_persistent_script: *mut zend_persistent_script,
-    pub key: *mut zend_string,
-    pub pending_ce_cache: *mut HashTable,
-}
+pub type _zend_accel_globals = php_zend_layout::ZendAccelGlobals<zend_string, HashTable, zend_accel_directives, time_t, zend_persistent_script, zend_op>;
 pub type zend_accel_globals = _zend_accel_globals;
 #[derive(Copy, Clone)]
 #[repr(C)]

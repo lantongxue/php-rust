@@ -172,17 +172,7 @@ pub const _ISdigit: C2RustUnnamed = 2048;
 pub const _ISalpha: C2RustUnnamed = 1024;
 pub const _ISlower: C2RustUnnamed = 512;
 pub const _ISupper: C2RustUnnamed = 256;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct buffer {
-    pub fd: ::core::ffi::c_int,
-    pub st: zend_stat_t,
-    pub fbuf: *const ::core::ffi::c_void,
-    pub flen: size_t,
-    pub eoff: zend_off_t,
-    pub ebuf: *mut ::core::ffi::c_void,
-    pub elen: size_t,
-}
+pub type buffer = php_zend_layout::Buffer<zend_stat_t, zend_off_t>;
 pub type VALUETYPE = php_zend_layout::Valuetype;
 pub type magic = php_zend_layout::Magic<C2RustUnnamed_0, VALUETYPE>;
 #[derive(Copy, Clone)]

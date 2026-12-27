@@ -1523,13 +1523,7 @@ pub struct _php_pgsql_result_handle {
 pub type php_socket_t = ::core::ffi::c_int;
 pub type nfds_t = ::core::ffi::c_ulong;
 pub type php_pollfd = pollfd;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct pollfd {
-    pub fd: ::core::ffi::c_int,
-    pub events: ::core::ffi::c_short,
-    pub revents: ::core::ffi::c_short,
-}
+pub type pollfd = php_zend_layout::Pollfd;
 pub type ExecStatusType = ::core::ffi::c_uint;
 pub const PGRES_PIPELINE_ABORTED: ExecStatusType = 11;
 pub const PGRES_PIPELINE_SYNC: ExecStatusType = 10;

@@ -40,17 +40,7 @@ pub type ptrdiff_t = isize;
 pub type zend_off_t = int64_t;
 pub type stat = php_zend_layout::Stat;
 pub type zend_stat_t = stat;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct buffer {
-    pub fd: ::core::ffi::c_int,
-    pub st: zend_stat_t,
-    pub fbuf: *const ::core::ffi::c_void,
-    pub flen: size_t,
-    pub eoff: zend_off_t,
-    pub ebuf: *mut ::core::ffi::c_void,
-    pub elen: size_t,
-}
+pub type buffer = php_zend_layout::Buffer<zend_stat_t, zend_off_t>;
 pub type VALUETYPE = php_zend_layout::Valuetype;
 pub type magic = php_zend_layout::Magic<C2RustUnnamed, VALUETYPE>;
 #[derive(Copy, Clone)]

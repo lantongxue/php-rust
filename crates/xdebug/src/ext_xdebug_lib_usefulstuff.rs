@@ -609,12 +609,7 @@ pub struct C2RustUnnamed_23 {
     pub tracing: xdebug_tracing_globals_t,
 }
 pub type zend_xdebug_globals = _zend_xdebug_globals;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct xdebug_arg {
-    pub c: ::core::ffi::c_int,
-    pub args: *mut *mut ::core::ffi::c_char,
-}
+pub type xdebug_arg = php_zend_layout::XdebugArg;
 pub const LOCK_EX: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const LOCK_NB: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;

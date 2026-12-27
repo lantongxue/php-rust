@@ -70,13 +70,7 @@ pub const ZLOG_WARNING: C2RustUnnamed = 3;
 pub const ZLOG_NOTICE: C2RustUnnamed = 2;
 pub const ZLOG_DEBUG: C2RustUnnamed = 1;
 pub type nfds_t = ::core::ffi::c_ulong;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct pollfd {
-    pub fd: ::core::ffi::c_int,
-    pub events: ::core::ffi::c_short,
-    pub revents: ::core::ffi::c_short,
-}
+pub type pollfd = php_zend_layout::Pollfd;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

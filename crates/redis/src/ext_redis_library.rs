@@ -1067,12 +1067,7 @@ pub const REDIS_SERIALIZER_MSGPACK: redis_serializer = 3;
 pub const REDIS_SERIALIZER_IGBINARY: redis_serializer = 2;
 pub const REDIS_SERIALIZER_PHP: redis_serializer = 1;
 pub const REDIS_SERIALIZER_NONE: redis_serializer = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct RedisHello {
-    pub server: *mut zend_string,
-    pub version: *mut zend_string,
-}
+pub type RedisHello = php_zend_layout::Redishello<zend_string>;
 pub type RedisSockType = ::core::ffi::c_uint;
 pub const REDIS_SOCK_SESSION: RedisSockType = 4;
 pub const REDIS_SOCK_SENTINEL: RedisSockType = 3;
@@ -1121,19 +1116,8 @@ pub struct RedisSock {
     pub rxBytes: size_t,
     pub flags: uint8_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct fold_item {
-    pub fun: FailableResultCallback,
-    pub ctx: RedisCmdCtx,
-    pub flags: uint8_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct RedisCmdCtx {
-    pub c2rust_unnamed: C2RustUnnamed_15,
-    pub dtor: Option<RedisCmdCtxDtor>,
-}
+pub type fold_item = php_zend_layout::FoldItem<FailableResultCallback, RedisCmdCtx>;
+pub type RedisCmdCtx = php_zend_layout::Rediscmdctx<C2RustUnnamed_15, RedisCmdCtxDtor>;
 pub type RedisCmdCtxDtor = unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ();
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1219,13 +1203,7 @@ pub const IPPROTO_ICMP: C2RustUnnamed_16 = 1;
 pub const IPPROTO_IP: C2RustUnnamed_16 = 0;
 pub type php_socket_t = ::core::ffi::c_int;
 pub type nfds_t = ::core::ffi::c_ulong;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct pollfd {
-    pub fd: ::core::ffi::c_int,
-    pub events: ::core::ffi::c_short,
-    pub revents: ::core::ffi::c_short,
-}
+pub type pollfd = php_zend_layout::Pollfd;
 pub type php_pollfd = pollfd;
 pub type _php_netstream_data_t = php_zend_layout::PhpNetstreamData<php_socket_t, timeval>;
 pub type php_netstream_data_t = _php_netstream_data_t;

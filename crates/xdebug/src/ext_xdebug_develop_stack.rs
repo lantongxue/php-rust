@@ -978,12 +978,7 @@ pub union C2RustUnnamed_26 {
     pub response_code: zend_long,
     pub header_len: size_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct xdebug_arg {
-    pub c: ::core::ffi::c_int,
-    pub args: *mut *mut ::core::ffi::c_char,
-}
+pub type xdebug_arg = php_zend_layout::XdebugArg;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_TRUE: ::core::ffi::c_int = 3;
 pub const IS_LONG: ::core::ffi::c_int = 4;

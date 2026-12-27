@@ -550,17 +550,7 @@ pub const PSFS_ERR_FATAL: php_stream_filter_status_t = 0;
 pub type php_stream_ops = _php_stream_ops;
 pub type _php_stream_ops = php_zend_layout::PhpStreamOps<zval, zend_resource, zend_string, ssize_t>;
 pub type pcre_cache_entry = _pcre_cache_entry;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct buffer {
-    pub fd: ::core::ffi::c_int,
-    pub st: zend_stat_t,
-    pub fbuf: *const ::core::ffi::c_void,
-    pub flen: size_t,
-    pub eoff: zend_off_t,
-    pub ebuf: *mut ::core::ffi::c_void,
-    pub elen: size_t,
-}
+pub type buffer = php_zend_layout::Buffer<zend_stat_t, zend_off_t>;
 pub type VALUETYPE = php_zend_layout::Valuetype;
 pub type magic = php_zend_layout::Magic<C2RustUnnamed_16, VALUETYPE>;
 #[derive(Copy, Clone)]

@@ -1099,12 +1099,7 @@ pub struct xdebug_error_entry {
     pub code: ::core::ffi::c_int,
     pub message: *const ::core::ffi::c_char,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct xdebug_arg {
-    pub c: ::core::ffi::c_int,
-    pub args: *mut *mut ::core::ffi::c_char,
-}
+pub type xdebug_arg = php_zend_layout::XdebugArg;
 pub type xdebug_var_export_options = php_zend_layout::XdebugVarExportOptions<xdebug_var_runtime_page>;
 pub type xdebug_var_runtime_page = php_zend_layout::XdebugVarRuntimePage;
 #[derive(Copy, Clone)]

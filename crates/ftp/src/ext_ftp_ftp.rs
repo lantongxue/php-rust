@@ -911,13 +911,7 @@ pub type SSL_METHOD = ssl_method_st;
 pub type SSL_SESSION = ssl_session_st;
 pub type php_socket_t = ::core::ffi::c_int;
 pub type nfds_t = ::core::ffi::c_ulong;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct pollfd {
-    pub fd: ::core::ffi::c_int,
-    pub events: ::core::ffi::c_short,
-    pub revents: ::core::ffi::c_short,
-}
+pub type pollfd = php_zend_layout::Pollfd;
 pub type php_pollfd = pollfd;
 pub type php_sockaddr_storage = sockaddr_storage;
 pub type ftptype = ::core::ffi::c_uint;

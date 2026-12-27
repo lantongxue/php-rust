@@ -995,12 +995,7 @@ pub type _xdebug_tracing_globals_t = php_zend_layout::XdebugTracingGlobals<xdebu
 pub type xdebug_tracing_globals_t = _xdebug_tracing_globals_t;
 pub type _xdebug_tracing_settings_t = php_zend_layout::XdebugTracingSettings;
 pub type xdebug_tracing_settings_t = _xdebug_tracing_settings_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct xdebug_arg {
-    pub c: ::core::ffi::c_int,
-    pub args: *mut *mut ::core::ffi::c_char,
-}
+pub type xdebug_arg = php_zend_layout::XdebugArg;
 pub type zend_xdebug_globals = _zend_xdebug_globals;
 pub type _zend_xdebug_globals = php_zend_layout::ZendXdebugGlobals<C2RustUnnamed_22, C2RustUnnamed_21>;
 #[derive(Copy, Clone)]

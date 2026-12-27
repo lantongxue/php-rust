@@ -888,20 +888,9 @@ pub struct addrinfo {
     pub ai_canonname: *mut ::core::ffi::c_char,
     pub ai_next: *mut addrinfo,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct pollfd {
-    pub fd: ::core::ffi::c_int,
-    pub events: ::core::ffi::c_short,
-    pub revents: ::core::ffi::c_short,
-}
+pub type pollfd = php_zend_layout::Pollfd;
 pub type nfds_t = ::core::ffi::c_ulong;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct xdebug_arg {
-    pub c: ::core::ffi::c_int,
-    pub args: *mut *mut ::core::ffi::c_char,
-}
+pub type xdebug_arg = php_zend_layout::XdebugArg;
 pub type zend_extension = _zend_extension;
 #[derive(Copy, Clone)]
 #[repr(C)]

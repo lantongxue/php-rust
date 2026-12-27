@@ -754,12 +754,7 @@ pub struct C2RustUnnamed_23 {
     pub value: zend_long,
 }
 pub type sapi_headers_struct = php_zend_layout::SapiHeaders<zend_llist>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct xdebug_arg {
-    pub c: ::core::ffi::c_int,
-    pub args: *mut *mut ::core::ffi::c_char,
-}
+pub type xdebug_arg = php_zend_layout::XdebugArg;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 #[inline(always)]
