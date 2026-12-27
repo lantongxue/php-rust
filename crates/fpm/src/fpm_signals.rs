@@ -113,61 +113,15 @@ pub struct C2RustUnnamed_2 {
     pub si_addr_lsb: ::core::ffi::c_short,
     pub _bounds: C2RustUnnamed_3,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_3 {
-    pub _addr_bnd: C2RustUnnamed_4,
-    pub _pkey: __uint32_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_4 {
-    pub _lower: *mut ::core::ffi::c_void,
-    pub _upper: *mut ::core::ffi::c_void,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_5 {
-    pub si_pid: __pid_t,
-    pub si_uid: __uid_t,
-    pub si_status: ::core::ffi::c_int,
-    pub si_utime: __clock_t,
-    pub si_stime: __clock_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_6 {
-    pub si_pid: __pid_t,
-    pub si_uid: __uid_t,
-    pub si_sigval: __sigval_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_7 {
-    pub si_tid: ::core::ffi::c_int,
-    pub si_overrun: ::core::ffi::c_int,
-    pub si_sigval: __sigval_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_8 {
-    pub si_pid: __pid_t,
-    pub si_uid: __uid_t,
-}
+pub type C2RustUnnamed_3 = php_zend_layout::C2rustunnamed3V2<C2RustUnnamed_4, __uint32_t>;
+pub type C2RustUnnamed_4 = php_zend_layout::C2rustunnamed4;
+pub type C2RustUnnamed_5 = php_zend_layout::C2rustunnamed5<__pid_t, __uid_t, __clock_t>;
+pub type C2RustUnnamed_6 = php_zend_layout::C2rustunnamed6<__pid_t, __uid_t, __sigval_t>;
+pub type C2RustUnnamed_7 = php_zend_layout::C2rustunnamed7<__sigval_t>;
+pub type C2RustUnnamed_8 = php_zend_layout::C2rustunnamed8<__pid_t, __uid_t>;
 pub type __sighandler_t = Option<unsafe extern "C" fn(::core::ffi::c_int) -> ()>;
 pub type sigaction = php_zend_layout::Sigaction<C2RustUnnamed_9, __sigset_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_9 {
-    pub sa_handler: __sighandler_t,
-    pub sa_sigaction: Option<
-        unsafe extern "C" fn(
-            ::core::ffi::c_int,
-            *mut siginfo_t,
-            *mut ::core::ffi::c_void,
-        ) -> (),
-    >,
-}
+pub type C2RustUnnamed_9 = php_zend_layout::C2rustunnamed9<__sighandler_t, siginfo_t>;
 pub type fpm_globals_s = php_zend_layout::FpmGlobalsS<pid_t>;
 pub const ZLOG_ERROR: C2RustUnnamed_10 = 4;
 pub const ZLOG_DEBUG: C2RustUnnamed_10 = 1;

@@ -724,21 +724,11 @@ pub const P_WRITELN: C2RustUnnamed_27 = 3;
 pub const P_NOTICE: C2RustUnnamed_27 = 2;
 pub const P_ERROR: C2RustUnnamed_27 = 1;
 pub type _zend_generator_node = php_zend_layout::ZendGeneratorNode<HashTable, zend_generator>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_28 {
-    pub leaf: *mut zend_generator,
-    pub root: *mut zend_generator,
-}
+pub type C2RustUnnamed_28 = php_zend_layout::C2rustunnamed28<zend_generator>;
 pub type zend_generator = _zend_generator;
 pub type _zend_generator = php_zend_layout::ZendGenerator<zend_object, zend_execute_data, zval, zend_function, HashTable>;
 pub type zend_generator_node = _zend_generator_node;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_29 {
-    pub ht: *mut HashTable,
-    pub single: *mut zend_generator,
-}
+pub type C2RustUnnamed_29 = php_zend_layout::C2rustunnamed29<HashTable, zend_generator>;
 pub type phpdbg_param_type = ::core::ffi::c_uint;
 pub const RUN_PARAM: phpdbg_param_type = 15;
 pub const ORIG_PARAM: phpdbg_param_type = 14;
@@ -758,18 +748,8 @@ pub const ADDR_PARAM: phpdbg_param_type = 1;
 pub const EMPTY_PARAM: phpdbg_param_type = 0;
 pub type _phpdbg_param = php_zend_layout::PhpdbgParam<C2RustUnnamed_31, C2RustUnnamed_30, phpdbg_param_type>;
 pub type phpdbg_param_t = _phpdbg_param;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_30 {
-    pub class: *mut ::core::ffi::c_char,
-    pub name: *mut ::core::ffi::c_char,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_31 {
-    pub name: *mut ::core::ffi::c_char,
-    pub line: zend_ulong,
-}
+pub type C2RustUnnamed_30 = php_zend_layout::C2rustunnamed30;
+pub type C2RustUnnamed_31 = php_zend_layout::C2rustunnamed31;
 pub type phpdbg_frame_t = php_zend_layout::PhpdbgFrame<zend_execute_data, zend_generator>;
 pub type phpdbg_lexer_data = php_zend_layout::PhpdbgLexerData;
 pub type _phpdbg_color_t = php_zend_layout::PhpdbgColor;
@@ -794,32 +774,11 @@ pub struct _phpdbg_watch_collision {
 }
 pub type phpdbg_watchpoint_t = _phpdbg_watchpoint_t;
 pub type _phpdbg_watchpoint_t = php_zend_layout::PhpdbgWatchpoint<C2RustUnnamed_33, C2RustUnnamed_32, HashTable, phpdbg_watchtype, zend_refcounted, phpdbg_watch_collision>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_32 {
-    pub zv: zval,
-    pub bucket: Bucket,
-    pub ref_0: zend_refcounted,
-    pub ht: HashTable,
-    pub str_0: *mut zend_string,
-}
+pub type C2RustUnnamed_32 = php_zend_layout::C2rustunnamed32<zend_string, zval, HashTable, Bucket, zend_refcounted>;
 pub type phpdbg_watch_collision = _phpdbg_watch_collision;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_33 {
-    pub zv: *mut zval,
-    pub ref_0: *mut zend_refcounted,
-    pub bucket: *mut Bucket,
-    pub ptr: *mut ::core::ffi::c_void,
-}
+pub type C2RustUnnamed_33 = php_zend_layout::C2rustunnamed33<zval, zend_refcounted, Bucket>;
 pub type _phpdbg_watch_element = php_zend_layout::PhpdbgWatchElement<C2RustUnnamed_34, zend_string, HashTable, phpdbg_watchpoint_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_34 {
-    pub zv: zval,
-    pub ref_0: zend_refcounted,
-    pub ht: HashTable,
-}
+pub type C2RustUnnamed_34 = php_zend_layout::C2rustunnamed34<zval, HashTable, zend_refcounted>;
 pub type phpdbg_watch_element = _phpdbg_watch_element;
 pub type phpdbg_opline_ptr_t = *mut _zend_op;
 #[derive(Copy, Clone)]

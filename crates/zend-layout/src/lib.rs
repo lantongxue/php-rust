@@ -10818,3 +10818,258 @@ impl Clone for ZendVmStackV2 {
         *self
     }
 }
+
+/// C2RustUnnamed_27 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed27<Generator> {
+    pub leaf: *mut Generator,
+    pub root: *mut Generator,
+}
+impl<Generator> Copy for C2rustunnamed27<Generator> {}
+impl<Generator> Clone for C2rustunnamed27<Generator> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_28 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed28<Generator> {
+    pub leaf: *mut Generator,
+    pub root: *mut Generator,
+}
+impl<Generator> Copy for C2rustunnamed28<Generator> {}
+impl<Generator> Clone for C2rustunnamed28<Generator> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_29 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed29<Hash: Copy, Generator> {
+    pub ht: *mut Hash,
+    pub single: *mut Generator,
+}
+impl<Hash: Copy, Generator> Copy for C2rustunnamed29<Hash, Generator> {}
+impl<Hash: Copy, Generator> Clone for C2rustunnamed29<Hash, Generator> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_30 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed30 {
+    pub class: *mut core::ffi::c_char,
+    pub name: *mut core::ffi::c_char,
+}
+impl Copy for C2rustunnamed30 {}
+impl Clone for C2rustunnamed30 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_31 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed31 {
+    pub name: *mut core::ffi::c_char,
+    pub line: u64,
+}
+impl Copy for C2rustunnamed31 {}
+impl Clone for C2rustunnamed31 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_32 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed32<Str, Zv: Copy, Hash: Copy, Bucket: Copy, ZendRefcounted: Copy> {
+    pub zv: Zv,
+    pub bucket: Bucket,
+    pub ref_0: ZendRefcounted,
+    pub ht: Hash,
+    pub str_0: *mut Str,
+}
+impl<Str, Zv: Copy, Hash: Copy, Bucket: Copy, ZendRefcounted: Copy> Copy for C2rustunnamed32<Str, Zv, Hash, Bucket, ZendRefcounted> {}
+impl<Str, Zv: Copy, Hash: Copy, Bucket: Copy, ZendRefcounted: Copy> Clone for C2rustunnamed32<Str, Zv, Hash, Bucket, ZendRefcounted> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_33 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed33<Zv: Copy, ZendRefcounted, Bucket> {
+    pub zv: *mut Zv,
+    pub ref_0: *mut ZendRefcounted,
+    pub bucket: *mut Bucket,
+    pub ptr: *mut core::ffi::c_void,
+}
+impl<Zv: Copy, ZendRefcounted, Bucket> Copy for C2rustunnamed33<Zv, ZendRefcounted, Bucket> {}
+impl<Zv: Copy, ZendRefcounted, Bucket> Clone for C2rustunnamed33<Zv, ZendRefcounted, Bucket> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_34 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed34<Zv: Copy, Hash: Copy, ZendRefcounted: Copy> {
+    pub zv: Zv,
+    pub ref_0: ZendRefcounted,
+    pub ht: Hash,
+}
+impl<Zv: Copy, Hash: Copy, ZendRefcounted: Copy> Copy for C2rustunnamed34<Zv, Hash, ZendRefcounted> {}
+impl<Zv: Copy, Hash: Copy, ZendRefcounted: Copy> Clone for C2rustunnamed34<Zv, Hash, ZendRefcounted> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_35 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed35 {
+    pub active: bool,
+    pub type_0: core::ffi::c_int,
+    pub fd: core::ffi::c_int,
+    pub msg: *mut core::ffi::c_char,
+    pub msglen: core::ffi::c_int,
+}
+impl Copy for C2rustunnamed35 {}
+impl Clone for C2rustunnamed35 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_36 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed36 {
+    pub fd: core::ffi::c_int,
+}
+impl Copy for C2rustunnamed36 {}
+impl Clone for C2rustunnamed36 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_37 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed37<Zv: Copy, ZendRefcounted, Bucket> {
+    pub zv: *mut Zv,
+    pub ref_0: *mut ZendRefcounted,
+    pub bucket: *mut Bucket,
+    pub ptr: *mut core::ffi::c_void,
+}
+impl<Zv: Copy, ZendRefcounted, Bucket> Copy for C2rustunnamed37<Zv, ZendRefcounted, Bucket> {}
+impl<Zv: Copy, ZendRefcounted, Bucket> Clone for C2rustunnamed37<Zv, ZendRefcounted, Bucket> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_3 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed3V2<Un: Copy, Uint32: Copy> {
+    pub _addr_bnd: Un,
+    pub _pkey: Uint32,
+}
+impl<Un: Copy, Uint32: Copy> Copy for C2rustunnamed3V2<Un, Uint32> {}
+impl<Un: Copy, Uint32: Copy> Clone for C2rustunnamed3V2<Un, Uint32> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_4 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed4 {
+    pub _lower: *mut core::ffi::c_void,
+    pub _upper: *mut core::ffi::c_void,
+}
+impl Copy for C2rustunnamed4 {}
+impl Clone for C2rustunnamed4 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_5 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed5<Pid, Uid, Clock> {
+    pub si_pid: Pid,
+    pub si_uid: Uid,
+    pub si_status: core::ffi::c_int,
+    pub si_utime: Clock,
+    pub si_stime: Clock,
+}
+impl<Pid: Copy, Uid: Copy, Clock: Copy> Copy for C2rustunnamed5<Pid, Uid, Clock> {}
+impl<Pid: Copy, Uid: Copy, Clock: Copy> Clone for C2rustunnamed5<Pid, Uid, Clock> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_6 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed6<Pid, Uid, Sigval> {
+    pub si_pid: Pid,
+    pub si_uid: Uid,
+    pub si_sigval: Sigval,
+}
+impl<Pid: Copy, Uid: Copy, Sigval: Copy> Copy for C2rustunnamed6<Pid, Uid, Sigval> {}
+impl<Pid: Copy, Uid: Copy, Sigval: Copy> Clone for C2rustunnamed6<Pid, Uid, Sigval> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_7 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed7<Sigval> {
+    pub si_tid: core::ffi::c_int,
+    pub si_overrun: core::ffi::c_int,
+    pub si_sigval: Sigval,
+}
+impl<Sigval: Copy> Copy for C2rustunnamed7<Sigval> {}
+impl<Sigval: Copy> Clone for C2rustunnamed7<Sigval> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_8 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed8<Pid, Uid> {
+    pub si_pid: Pid,
+    pub si_uid: Uid,
+}
+impl<Pid: Copy, Uid: Copy> Copy for C2rustunnamed8<Pid, Uid> {}
+impl<Pid: Copy, Uid: Copy> Clone for C2rustunnamed8<Pid, Uid> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_9 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed9<Sighandler: Copy, Siginfo> {
+    pub sa_handler: Sighandler,
+    pub sa_sigaction: Option<
+        unsafe extern "C" fn(
+            core::ffi::c_int,
+            *mut Siginfo,
+            *mut core::ffi::c_void,
+        ) -> (),
+    >,
+}
+impl<Sighandler: Copy, Siginfo> Copy for C2rustunnamed9<Sighandler, Siginfo> {}
+impl<Sighandler: Copy, Siginfo> Clone for C2rustunnamed9<Sighandler, Siginfo> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

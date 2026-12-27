@@ -459,12 +459,7 @@ pub type php_stream_ops = _php_stream_ops;
 pub type _php_stream_ops = php_zend_layout::PhpStreamOps<zval, zend_resource, zend_string, ssize_t>;
 pub type phpdbg_signal_safe_mem = php_zend_layout::PhpdbgSignalSafeMem<zend_mm_heap>;
 pub type _zend_generator_node = php_zend_layout::ZendGeneratorNode<HashTable, zend_generator>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_27 {
-    pub leaf: *mut zend_generator,
-    pub root: *mut zend_generator,
-}
+pub type C2RustUnnamed_27 = php_zend_layout::C2rustunnamed27<zend_generator>;
 pub type zend_generator = _zend_generator;
 pub type _zend_generator = php_zend_layout::ZendGenerator<zend_object, zend_execute_data, zval, zend_function, HashTable>;
 pub type zend_generator_node = _zend_generator_node;

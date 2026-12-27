@@ -1050,12 +1050,7 @@ pub const ZEND_COMPILE_POSITION_AT_OPEN_TAG: _zend_compile_position = 1;
 pub const ZEND_COMPILE_POSITION_AT_SHEBANG: _zend_compile_position = 0;
 pub type zend_compile_position = _zend_compile_position;
 pub type _zend_generator_node = php_zend_layout::ZendGeneratorNode<HashTable, zend_generator>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_27 {
-    pub leaf: *mut zend_generator,
-    pub root: *mut zend_generator,
-}
+pub type C2RustUnnamed_27 = php_zend_layout::C2rustunnamed27<zend_generator>;
 pub type zend_generator = _zend_generator;
 pub type _zend_generator = php_zend_layout::ZendGenerator<zend_object, zend_execute_data, zval, zend_function, HashTable>;
 pub type zend_generator_node = _zend_generator_node;

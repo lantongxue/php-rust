@@ -1177,14 +1177,7 @@ pub const WATCH_ON_STR: phpdbg_watchtype = 3;
 pub const WATCH_ON_REFCOUNTED: phpdbg_watchtype = 2;
 pub const WATCH_ON_HASHTABLE: phpdbg_watchtype = 1;
 pub const WATCH_ON_ZVAL: phpdbg_watchtype = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_37 {
-    pub zv: *mut zval,
-    pub ref_0: *mut zend_refcounted,
-    pub bucket: *mut Bucket,
-    pub ptr: *mut ::core::ffi::c_void,
-}
+pub type C2RustUnnamed_37 = php_zend_layout::C2rustunnamed37<zval, zend_refcounted, Bucket>;
 pub type phpdbg_watch_add_result = ::core::ffi::c_uint;
 pub const PHPDBG_WATCH_ADD_DUPLICATE: phpdbg_watch_add_result = 2;
 pub const PHPDBG_WATCH_ADD_FAILED: phpdbg_watch_add_result = 1;
