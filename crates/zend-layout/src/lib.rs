@@ -12586,3 +12586,48 @@ impl<Pid: Copy, Uid: Copy, Sigval: Copy> Clone for C2rustunnamed7V3<Pid, Uid, Si
         *self
     }
 }
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed15V10<PhpUnserializeData> {
+    pub data: *mut PhpUnserializeData,
+    pub level: core::ffi::c_uint,
+}
+impl<PhpUnserializeData> Copy for C2rustunnamed15V10<PhpUnserializeData> {}
+impl<PhpUnserializeData> Clone for C2rustunnamed15V10<PhpUnserializeData> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed16V10<PhpUriPropertyHandler> {
+    pub scheme: PhpUriPropertyHandler,
+    pub username: PhpUriPropertyHandler,
+    pub password: PhpUriPropertyHandler,
+    pub host: PhpUriPropertyHandler,
+    pub port: PhpUriPropertyHandler,
+    pub path: PhpUriPropertyHandler,
+    pub query: PhpUriPropertyHandler,
+    pub fragment: PhpUriPropertyHandler,
+}
+impl<PhpUriPropertyHandler: Copy> Copy for C2rustunnamed16V10<PhpUriPropertyHandler> {}
+impl<PhpUriPropertyHandler: Copy> Clone for C2rustunnamed16V10<PhpUriPropertyHandler> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed17V10 {
+    pub _count: u32,
+    pub _flags: u32,
+}
+impl Copy for C2rustunnamed17V10 {}
+impl Clone for C2rustunnamed17V10 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

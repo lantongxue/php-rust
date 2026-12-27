@@ -752,12 +752,7 @@ pub struct group {
 pub type php_basic_globals = _php_basic_globals;
 pub type _php_basic_globals = php_zend_layout::PhpBasicGlobals<C2RustUnnamed_16, C2RustUnnamed_15, zend_string, zval, HashTable, zend_fcall_info, zend_fcall_info_cache, zend_llist, time_t, php_stream_statbuf, url_adapt_state_ex_t>;
 pub type url_adapt_state_ex_t = php_zend_layout::UrlAdaptStateEx<HashTable, smart_str>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_15 {
-    pub data: *mut php_unserialize_data,
-    pub level: ::core::ffi::c_uint,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V10<php_unserialize_data>;
 pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V8<php_serialize_data>;
 pub const INT64_MAX: i64 = i64::MAX;
 pub const ZEND_LONG_MAX: zend_long = INT64_MAX;
