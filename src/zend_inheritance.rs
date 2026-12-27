@@ -34,10 +34,7 @@ pub struct _zend_ini_parser_param {
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct _zend_fiber_stack {
-    _private: [u8; 0],
-}
+pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 
 extern "C" {
     fn realloc(__ptr: *mut ::core::ffi::c_void, __size: size_t) -> *mut ::core::ffi::c_void;
@@ -549,12 +546,7 @@ pub type _zend_ast = php_zend_layout::ZendAst;
 pub type zend_ast = _zend_ast;
 pub type zend_ast_attr = uint16_t;
 pub type zend_ast_kind = uint16_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_type_list {
-    pub num_types: uint32_t,
-    pub types: [zend_type; 1],
-}
+pub type zend_type_list = php_zend_layout::ZendTypeList<zend_type>;
 pub type HashPosition = uint32_t;
 pub type _HashTableIterator = php_zend_layout::HashTableIterator<HashTable>;
 pub type HashTableIterator = _HashTableIterator;
@@ -790,13 +782,7 @@ pub const ZEND_AST_ZNODE: _zend_ast_kind = 67;
 pub const ZEND_AST_OP_ARRAY: _zend_ast_kind = 66;
 pub const ZEND_AST_CONSTANT: _zend_ast_kind = 65;
 pub const ZEND_AST_ZVAL: _zend_ast_kind = 64;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ast_zval {
-    pub kind: zend_ast_kind,
-    pub attr: zend_ast_attr,
-    pub val: zval,
-}
+pub type _zend_ast_zval = php_zend_layout::ZendAstZval<zval, zend_ast_kind, zend_ast_attr>;
 pub type zend_ast_zval = _zend_ast_zval;
 pub type smart_str = php_zend_layout::SmartStr<zend_string>;
 pub type zend_error_handling_t = ::core::ffi::c_uint;

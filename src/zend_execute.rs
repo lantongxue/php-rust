@@ -36,10 +36,7 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct _zend_fiber_stack {
-    _private: [u8; 0],
-}
+pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 
 extern "C" {
     fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
@@ -898,12 +895,7 @@ pub type zend_ast = _zend_ast;
 pub type zend_ast_attr = uint16_t;
 pub type zend_ast_kind = uint16_t;
 pub type copy_ctor_func_t = Option<unsafe extern "C" fn(*mut zval) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_type_list {
-    pub num_types: uint32_t,
-    pub types: [zend_type; 1],
-}
+pub type zend_type_list = php_zend_layout::ZendTypeList<zend_type>;
 pub type HashPosition = uint32_t;
 pub type _HashTableIterator = php_zend_layout::HashTableIterator<HashTable>;
 pub type HashTableIterator = _HashTableIterator;

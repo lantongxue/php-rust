@@ -19,15 +19,7 @@ pub type __va_list_tag = php_zend_layout::VaListTag;
 pub type size_t = usize;
 pub type __gnuc_va_list = __builtin_va_list;
 pub type va_list = __gnuc_va_list;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ptr_stack {
-    pub top: ::core::ffi::c_int,
-    pub max: ::core::ffi::c_int,
-    pub elements: *mut *mut ::core::ffi::c_void,
-    pub top_element: *mut *mut ::core::ffi::c_void,
-    pub persistent: bool,
-}
+pub type _zend_ptr_stack = php_zend_layout::ZendPtrStack;
 pub type zend_ptr_stack = _zend_ptr_stack;
 pub const PTR_STACK_BLOCK_SIZE: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
 #[no_mangle]

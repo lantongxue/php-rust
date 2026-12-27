@@ -651,13 +651,7 @@ pub struct _zend_ast_list {
     pub child: [*mut zend_ast; 1],
 }
 pub type zend_ast_list = _zend_ast_list;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ast_zval {
-    pub kind: zend_ast_kind,
-    pub attr: zend_ast_attr,
-    pub val: zval,
-}
+pub type _zend_ast_zval = php_zend_layout::ZendAstZval<zval, zend_ast_kind, zend_ast_attr>;
 pub type zend_ast_zval = _zend_ast_zval;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -759,15 +753,7 @@ pub type zend_encoding_filter = Option<
     ) -> size_t,
 >;
 pub type zend_ptr_stack = _zend_ptr_stack;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ptr_stack {
-    pub top: ::core::ffi::c_int,
-    pub max: ::core::ffi::c_int,
-    pub elements: *mut *mut ::core::ffi::c_void,
-    pub top_element: *mut *mut ::core::ffi::c_void,
-    pub persistent: bool,
-}
+pub type _zend_ptr_stack = php_zend_layout::ZendPtrStack;
 pub type zend_php_scanner_globals = _zend_php_scanner_globals;
 pub type yy_state_t = yytype_int16;
 pub type yytype_int16 = ::core::ffi::c_short;

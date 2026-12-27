@@ -332,15 +332,7 @@ pub type zend_arena = _zend_arena;
 pub type _zend_arena = php_zend_layout::ZendArena;
 pub type _zend_script = php_zend_layout::ZendScript<zend_string, HashTable, zend_op_array>;
 pub type zend_script = _zend_script;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_optimizer_ctx {
-    pub arena: *mut zend_arena,
-    pub script: *mut zend_script,
-    pub constants: *mut HashTable,
-    pub optimization_level: zend_long,
-    pub debug_level: zend_long,
-}
+pub type _zend_optimizer_ctx = php_zend_layout::ZendOptimizerCtx<HashTable, zend_arena, zend_script>;
 pub type zend_optimizer_ctx = _zend_optimizer_ctx;
 pub const ZEND_NOP: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZEND_JMP: ::core::ffi::c_int = 42 as ::core::ffi::c_int;

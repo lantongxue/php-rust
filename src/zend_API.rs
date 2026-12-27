@@ -16,10 +16,7 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct _zend_fiber_stack {
-    _private: [u8; 0],
-}
+pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
@@ -734,12 +731,7 @@ pub type sort_func_t = Option<
         swap_func_t,
     ) -> (),
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_type_list {
-    pub num_types: uint32_t,
-    pub types: [zend_type; 1],
-}
+pub type zend_type_list = php_zend_layout::ZendTypeList<zend_type>;
 pub type HashPosition = uint32_t;
 pub type _HashTableIterator = php_zend_layout::HashTableIterator<HashTable>;
 pub type HashTableIterator = _HashTableIterator;

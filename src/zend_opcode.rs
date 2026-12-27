@@ -450,12 +450,7 @@ pub type compare_func_t = Option<
 >;
 pub type swap_func_t =
     Option<unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_void) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_type_list {
-    pub num_types: uint32_t,
-    pub types: [zend_type; 1],
-}
+pub type zend_type_list = php_zend_layout::ZendTypeList<zend_type>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct zend_property_info_list {

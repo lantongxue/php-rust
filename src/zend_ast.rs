@@ -657,13 +657,7 @@ pub struct _zend_ast_list {
     pub child: [*mut zend_ast; 1],
 }
 pub type zend_ast_list = _zend_ast_list;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ast_zval {
-    pub kind: zend_ast_kind,
-    pub attr: zend_ast_attr,
-    pub val: zval,
-}
+pub type _zend_ast_zval = php_zend_layout::ZendAstZval<zval, zend_ast_kind, zend_ast_attr>;
 pub type zend_ast_zval = _zend_ast_zval;
 #[derive(Copy, Clone)]
 #[repr(C)]

@@ -49,10 +49,7 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct _zend_fiber_stack {
-    _private: [u8; 0],
-}
+pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 
 extern "C" {
     fn free(__ptr: *mut ::core::ffi::c_void);
@@ -816,12 +813,7 @@ pub type _zend_ast = php_zend_layout::ZendAst;
 pub type zend_ast = _zend_ast;
 pub type zend_ast_attr = uint16_t;
 pub type zend_ast_kind = uint16_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_type_list {
-    pub num_types: uint32_t,
-    pub types: [zend_type; 1],
-}
+pub type zend_type_list = php_zend_layout::ZendTypeList<zend_type>;
 pub type HashPosition = uint32_t;
 pub type _HashTableIterator = php_zend_layout::HashTableIterator<HashTable>;
 pub type HashTableIterator = _HashTableIterator;
@@ -959,13 +951,7 @@ pub struct _zend_ast_list {
     pub child: [*mut zend_ast; 1],
 }
 pub type zend_ast_list = _zend_ast_list;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ast_zval {
-    pub kind: zend_ast_kind,
-    pub attr: zend_ast_attr,
-    pub val: zval,
-}
+pub type _zend_ast_zval = php_zend_layout::ZendAstZval<zval, zend_ast_kind, zend_ast_attr>;
 pub type zend_ast_zval = _zend_ast_zval;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1282,15 +1268,7 @@ pub type zend_encoding_filter = Option<
     ) -> size_t,
 >;
 pub type zend_ptr_stack = _zend_ptr_stack;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ptr_stack {
-    pub top: ::core::ffi::c_int,
-    pub max: ::core::ffi::c_int,
-    pub elements: *mut *mut ::core::ffi::c_void,
-    pub top_element: *mut *mut ::core::ffi::c_void,
-    pub persistent: bool,
-}
+pub type _zend_ptr_stack = php_zend_layout::ZendPtrStack;
 pub type zend_file_handle = _zend_file_handle;
 pub type _zend_file_handle = php_zend_layout::ZendFileHandle<C2RustUnnamed_16, zend_string>;
 #[derive(Copy, Clone)]

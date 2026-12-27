@@ -407,34 +407,9 @@ pub const EH_THROW: zend_error_handling_t = 1;
 pub const EH_NORMAL: zend_error_handling_t = 0;
 pub type zend_vm_stack = *mut _zend_vm_stack;
 pub type zend_executor_globals = _zend_executor_globals;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_basic_block {
-    pub successors: *mut ::core::ffi::c_int,
-    pub flags: uint32_t,
-    pub start: uint32_t,
-    pub len: uint32_t,
-    pub successors_count: ::core::ffi::c_int,
-    pub predecessors_count: ::core::ffi::c_int,
-    pub predecessor_offset: ::core::ffi::c_int,
-    pub idom: ::core::ffi::c_int,
-    pub loop_header: ::core::ffi::c_int,
-    pub level: ::core::ffi::c_int,
-    pub children: ::core::ffi::c_int,
-    pub next_child: ::core::ffi::c_int,
-    pub successors_storage: [::core::ffi::c_int; 2],
-}
+pub type _zend_basic_block = php_zend_layout::ZendBasicBlock;
 pub type zend_basic_block = _zend_basic_block;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_cfg {
-    pub blocks_count: ::core::ffi::c_int,
-    pub edges_count: ::core::ffi::c_int,
-    pub blocks: *mut zend_basic_block,
-    pub predecessors: *mut ::core::ffi::c_int,
-    pub map: *mut uint32_t,
-    pub flags: uint32_t,
-}
+pub type _zend_cfg = php_zend_layout::ZendCfg<zend_basic_block>;
 pub type zend_cfg = _zend_cfg;
 pub type zend_worklist_stack = _zend_worklist_stack;
 #[derive(Copy, Clone)]

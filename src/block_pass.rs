@@ -532,44 +532,11 @@ pub type _zend_vm_stack = php_zend_layout::ZendVmStack<zval>;
 pub type zend_executor_globals = _zend_executor_globals;
 pub type _zend_script = php_zend_layout::ZendScript<zend_string, HashTable, zend_op_array>;
 pub type zend_script = _zend_script;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_basic_block {
-    pub successors: *mut ::core::ffi::c_int,
-    pub flags: uint32_t,
-    pub start: uint32_t,
-    pub len: uint32_t,
-    pub successors_count: ::core::ffi::c_int,
-    pub predecessors_count: ::core::ffi::c_int,
-    pub predecessor_offset: ::core::ffi::c_int,
-    pub idom: ::core::ffi::c_int,
-    pub loop_header: ::core::ffi::c_int,
-    pub level: ::core::ffi::c_int,
-    pub children: ::core::ffi::c_int,
-    pub next_child: ::core::ffi::c_int,
-    pub successors_storage: [::core::ffi::c_int; 2],
-}
+pub type _zend_basic_block = php_zend_layout::ZendBasicBlock;
 pub type zend_basic_block = _zend_basic_block;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_cfg {
-    pub blocks_count: ::core::ffi::c_int,
-    pub edges_count: ::core::ffi::c_int,
-    pub blocks: *mut zend_basic_block,
-    pub predecessors: *mut ::core::ffi::c_int,
-    pub map: *mut uint32_t,
-    pub flags: uint32_t,
-}
+pub type _zend_cfg = php_zend_layout::ZendCfg<zend_basic_block>;
 pub type zend_cfg = _zend_cfg;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_optimizer_ctx {
-    pub arena: *mut zend_arena,
-    pub script: *mut zend_script,
-    pub constants: *mut HashTable,
-    pub optimization_level: zend_long,
-    pub debug_level: zend_long,
-}
+pub type _zend_optimizer_ctx = php_zend_layout::ZendOptimizerCtx<HashTable, zend_arena, zend_script>;
 pub type zend_optimizer_ctx = _zend_optimizer_ctx;
 pub type zend_constant = _zend_constant;
 pub type _zend_constant = php_zend_layout::ZendConstant<zval, zend_string, HashTable>;

@@ -527,13 +527,7 @@ pub const ZEND_AST_ZNODE: _zend_ast_kind = 67;
 pub const ZEND_AST_OP_ARRAY: _zend_ast_kind = 66;
 pub const ZEND_AST_CONSTANT: _zend_ast_kind = 65;
 pub const ZEND_AST_ZVAL: _zend_ast_kind = 64;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ast_zval {
-    pub kind: zend_ast_kind,
-    pub attr: zend_ast_attr,
-    pub val: zval,
-}
+pub type _zend_ast_zval = php_zend_layout::ZendAstZval<zval, zend_ast_kind, zend_ast_attr>;
 pub type zend_ast_zval = _zend_ast_zval;
 pub type zend_error_handling_t = ::core::ffi::c_uint;
 pub const EH_THROW: zend_error_handling_t = 1;
@@ -565,15 +559,7 @@ pub type _zend_vm_stack = php_zend_layout::ZendVmStack<zval>;
 pub type zend_executor_globals = _zend_executor_globals;
 pub type _zend_script = php_zend_layout::ZendScript<zend_string, HashTable, zend_op_array>;
 pub type zend_script = _zend_script;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_optimizer_ctx {
-    pub arena: *mut zend_arena,
-    pub script: *mut zend_script,
-    pub constants: *mut HashTable,
-    pub optimization_level: zend_long,
-    pub debug_level: zend_long,
-}
+pub type _zend_optimizer_ctx = php_zend_layout::ZendOptimizerCtx<HashTable, zend_arena, zend_script>;
 pub type zend_optimizer_ctx = _zend_optimizer_ctx;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

@@ -472,53 +472,16 @@ pub type zend_object_clone_obj_t =
     Option<unsafe extern "C" fn(*mut zend_object) -> *mut zend_object>;
 pub type zend_object_dtor_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
 pub type zend_object_free_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_type_list {
-    pub num_types: uint32_t,
-    pub types: [zend_type; 1],
-}
+pub type zend_type_list = php_zend_layout::ZendTypeList<zend_type>;
 pub type zend_arena = _zend_arena;
 pub type _zend_arena = php_zend_layout::ZendArena;
 pub type _zend_script = php_zend_layout::ZendScript<zend_string, HashTable, zend_op_array>;
 pub type zend_script = _zend_script;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_basic_block {
-    pub successors: *mut ::core::ffi::c_int,
-    pub flags: uint32_t,
-    pub start: uint32_t,
-    pub len: uint32_t,
-    pub successors_count: ::core::ffi::c_int,
-    pub predecessors_count: ::core::ffi::c_int,
-    pub predecessor_offset: ::core::ffi::c_int,
-    pub idom: ::core::ffi::c_int,
-    pub loop_header: ::core::ffi::c_int,
-    pub level: ::core::ffi::c_int,
-    pub children: ::core::ffi::c_int,
-    pub next_child: ::core::ffi::c_int,
-    pub successors_storage: [::core::ffi::c_int; 2],
-}
+pub type _zend_basic_block = php_zend_layout::ZendBasicBlock;
 pub type zend_basic_block = _zend_basic_block;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_cfg {
-    pub blocks_count: ::core::ffi::c_int,
-    pub edges_count: ::core::ffi::c_int,
-    pub blocks: *mut zend_basic_block,
-    pub predecessors: *mut ::core::ffi::c_int,
-    pub map: *mut uint32_t,
-    pub flags: uint32_t,
-}
+pub type _zend_cfg = php_zend_layout::ZendCfg<zend_basic_block>;
 pub type zend_cfg = _zend_cfg;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ssa_range {
-    pub min: zend_long,
-    pub max: zend_long,
-    pub underflow: bool,
-    pub overflow: bool,
-}
+pub type _zend_ssa_range = php_zend_layout::ZendSsaRange;
 pub type zend_ssa_range = _zend_ssa_range;
 pub type _zend_ssa_negative_lat = ::core::ffi::c_uint;
 pub const NEG_UNKNOWN: _zend_ssa_negative_lat = 5;
@@ -528,122 +491,29 @@ pub const NEG_INVARIANT: _zend_ssa_negative_lat = 2;
 pub const NEG_INIT: _zend_ssa_negative_lat = 1;
 pub const NEG_NONE: _zend_ssa_negative_lat = 0;
 pub type zend_ssa_negative_lat = _zend_ssa_negative_lat;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ssa_range_constraint {
-    pub range: zend_ssa_range,
-    pub min_var: ::core::ffi::c_int,
-    pub max_var: ::core::ffi::c_int,
-    pub min_ssa_var: ::core::ffi::c_int,
-    pub max_ssa_var: ::core::ffi::c_int,
-    pub negative: zend_ssa_negative_lat,
-}
+pub type _zend_ssa_range_constraint = php_zend_layout::ZendSsaRangeConstraint<zend_ssa_range, zend_ssa_negative_lat>;
 pub type zend_ssa_range_constraint = _zend_ssa_range_constraint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ssa_type_constraint {
-    pub type_mask: uint32_t,
-    pub ce: *mut zend_class_entry,
-}
+pub type _zend_ssa_type_constraint = php_zend_layout::ZendSsaTypeConstraint<zend_class_entry>;
 pub type zend_ssa_type_constraint = _zend_ssa_type_constraint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union _zend_ssa_pi_constraint {
-    pub range: zend_ssa_range_constraint,
-    pub type_0: zend_ssa_type_constraint,
-}
+pub type _zend_ssa_pi_constraint = php_zend_layout::ZendSsaPiConstraint<zend_ssa_range_constraint, zend_ssa_type_constraint>;
 pub type zend_ssa_pi_constraint = _zend_ssa_pi_constraint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ssa_phi {
-    pub next: *mut zend_ssa_phi,
-    pub pi: ::core::ffi::c_int,
-    pub constraint: zend_ssa_pi_constraint,
-    pub var: ::core::ffi::c_int,
-    pub ssa_var: ::core::ffi::c_int,
-    pub block: ::core::ffi::c_int,
-    pub has_range_constraint: bool,
-    pub use_chains: *mut *mut zend_ssa_phi,
-    pub sym_use_chain: *mut zend_ssa_phi,
-    pub sources: *mut ::core::ffi::c_int,
-}
+pub type _zend_ssa_phi = php_zend_layout::ZendSsaPhi<zend_ssa_pi_constraint>;
 pub type zend_ssa_phi = _zend_ssa_phi;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ssa_block {
-    pub phis: *mut zend_ssa_phi,
-}
+pub type _zend_ssa_block = php_zend_layout::ZendSsaBlock<zend_ssa_phi>;
 pub type zend_ssa_block = _zend_ssa_block;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ssa_op {
-    pub op1_use: ::core::ffi::c_int,
-    pub op2_use: ::core::ffi::c_int,
-    pub result_use: ::core::ffi::c_int,
-    pub op1_def: ::core::ffi::c_int,
-    pub op2_def: ::core::ffi::c_int,
-    pub result_def: ::core::ffi::c_int,
-    pub op1_use_chain: ::core::ffi::c_int,
-    pub op2_use_chain: ::core::ffi::c_int,
-    pub res_use_chain: ::core::ffi::c_int,
-}
+pub type _zend_ssa_op = php_zend_layout::ZendSsaOp;
 pub type zend_ssa_op = _zend_ssa_op;
 pub type _zend_ssa_alias_kind = ::core::ffi::c_uint;
 pub const HTTP_RESPONSE_HEADER_ALIAS: _zend_ssa_alias_kind = 2;
 pub const SYMTABLE_ALIAS: _zend_ssa_alias_kind = 1;
 pub const NO_ALIAS: _zend_ssa_alias_kind = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ssa_var {
-    pub var: ::core::ffi::c_int,
-    pub scc: ::core::ffi::c_int,
-    pub definition: ::core::ffi::c_int,
-    pub use_chain: ::core::ffi::c_int,
-    pub definition_phi: *mut zend_ssa_phi,
-    pub phi_use_chain: *mut zend_ssa_phi,
-    pub sym_use_chain: *mut zend_ssa_phi,
-    pub no_val_scc_entry_alias_escape_state: [u8; 1],
-    pub c2rust_padding: [u8; 7],
-}
+pub type _zend_ssa_var = php_zend_layout::ZendSsaVar<zend_ssa_phi>;
 
-// Hand-written bitfield accessor (round 10): alias is bits 2..=3
-// of the storage byte; see zend_ssa.h.
-impl _zend_ssa_var {
-    pub fn alias(&self) -> u32 {
-        ((self.no_val_scc_entry_alias_escape_state[0] >> 2) & 0b11) as u32
-    }
-}
 pub type zend_ssa_var = _zend_ssa_var;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ssa_var_info {
-    pub type_0: uint32_t,
-    pub has_range_is_instanceof_recursive_use_as_double_delayed_fetch_this_avoid_refcounting_guarded_reference_indirect_reference:
-        [u8; 1],
-    pub c2rust_padding: [u8; 3],
-    pub range: zend_ssa_range,
-    pub ce: *mut zend_class_entry,
-}
+pub type _zend_ssa_var_info = php_zend_layout::ZendSsaVarInfo<zend_ssa_range, zend_class_entry>;
 
-// Hand-written bitfield accessor (round 10): use_as_double is bit 3
-// of the storage byte; see zend_ssa.h.
-impl _zend_ssa_var_info {
-    pub fn use_as_double(&self) -> bool {
-        (self.has_range_is_instanceof_recursive_use_as_double_delayed_fetch_this_avoid_refcounting_guarded_reference_indirect_reference[0] >> 3) & 1 != 0
-    }
-}
 pub type zend_ssa_var_info = _zend_ssa_var_info;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ssa {
-    pub cfg: zend_cfg,
-    pub vars_count: ::core::ffi::c_int,
-    pub sccs: ::core::ffi::c_int,
-    pub blocks: *mut zend_ssa_block,
-    pub ops: *mut zend_ssa_op,
-    pub vars: *mut zend_ssa_var,
-    pub var_info: *mut zend_ssa_var_info,
-}
+pub type _zend_ssa = php_zend_layout::ZendSsa<zend_cfg, zend_ssa_block, zend_ssa_op, zend_ssa_var, zend_ssa_var_info>;
 pub type zend_ssa = _zend_ssa;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -681,15 +551,7 @@ pub struct _zend_send_arg_info {
     pub opline: *mut zend_op,
 }
 pub type zend_func_info = _zend_func_info;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_optimizer_ctx {
-    pub arena: *mut zend_arena,
-    pub script: *mut zend_script,
-    pub constants: *mut HashTable,
-    pub optimization_level: zend_long,
-    pub debug_level: zend_long,
-}
+pub type _zend_optimizer_ctx = php_zend_layout::ZendOptimizerCtx<HashTable, zend_arena, zend_script>;
 pub type zend_optimizer_ctx = _zend_optimizer_ctx;
 pub const _ZEND_TYPE_NAME_BIT: ::core::ffi::c_uint =
     (1 as ::core::ffi::c_uint) << 24 as ::core::ffi::c_int;

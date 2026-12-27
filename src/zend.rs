@@ -41,10 +41,7 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct _zend_fiber_stack {
-    _private: [u8; 0],
-}
+pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 
 extern "C" {
     fn strtol(
@@ -1373,15 +1370,7 @@ pub type zend_encoding_filter = Option<
     ) -> size_t,
 >;
 pub type zend_ptr_stack = _zend_ptr_stack;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ptr_stack {
-    pub top: ::core::ffi::c_int,
-    pub max: ::core::ffi::c_int,
-    pub elements: *mut *mut ::core::ffi::c_void,
-    pub top_element: *mut *mut ::core::ffi::c_void,
-    pub persistent: bool,
-}
+pub type _zend_ptr_stack = php_zend_layout::ZendPtrStack;
 pub type zend_ini_scanner_globals = _zend_ini_scanner_globals;
 #[derive(Copy, Clone)]
 #[repr(C)]
