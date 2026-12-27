@@ -2330,3 +2330,243 @@ mod tests_r78b5 {
         assert_eq!(core::mem::size_of::<ZendGeneratorNode<u8, u8>>(), 32);
     }
 }
+
+/// sapi_headers_struct (main/SAPI.h).
+#[repr(C)]
+pub struct SapiHeaders<Llist> {
+    pub headers: Llist,
+    pub http_response_code: core::ffi::c_int,
+    pub send_default_content_type: core::ffi::c_uchar,
+    pub mimetype: *mut core::ffi::c_char,
+    pub http_status_line: *mut core::ffi::c_char,
+}
+impl<Llist: Copy> Copy for SapiHeaders<Llist> {}
+impl<Llist: Copy> Clone for SapiHeaders<Llist> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// sapi_post_entry (main/SAPI.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct SapiPostEntry {
+    pub content_type: *mut core::ffi::c_char,
+    pub content_type_len: u32,
+    pub post_reader: Option<unsafe extern "C" fn()>,
+    pub post_handler: Option<unsafe extern "C" fn(*mut core::ffi::c_char, *mut core::ffi::c_void)>,
+}
+
+/// sapi_request_info (main/SAPI.h).
+#[repr(C)]
+pub struct SapiRequestInfo<Stream, PostEntry> {
+    pub request_method: *const core::ffi::c_char,
+    pub query_string: *mut core::ffi::c_char,
+    pub cookie_data: *mut core::ffi::c_char,
+    pub content_length: i64,
+    pub path_translated: *mut core::ffi::c_char,
+    pub request_uri: *mut core::ffi::c_char,
+    pub request_body: *mut Stream,
+    pub content_type: *const core::ffi::c_char,
+    pub headers_only: bool,
+    pub no_headers: bool,
+    pub headers_read: bool,
+    pub post_entry: *mut PostEntry,
+    pub content_type_dup: *mut core::ffi::c_char,
+    pub auth_user: *mut core::ffi::c_char,
+    pub auth_password: *mut core::ffi::c_char,
+    pub auth_digest: *mut core::ffi::c_char,
+    pub argv0: *mut core::ffi::c_char,
+    pub current_user: *mut core::ffi::c_char,
+    pub current_user_length: core::ffi::c_int,
+    pub argc: core::ffi::c_int,
+    pub argv: *mut *mut core::ffi::c_char,
+    pub proto_num: core::ffi::c_int,
+}
+impl<Stream, PostEntry> Copy for SapiRequestInfo<Stream, PostEntry> {}
+impl<Stream, PostEntry> Clone for SapiRequestInfo<Stream, PostEntry> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// sapi_request_parse_body_context (main/SAPI.h).
+#[repr(C)]
+pub struct SapiRequestParseBodyContext<OptionCache> {
+    pub throw_exceptions: bool,
+    pub options_cache: [OptionCache; 5],
+}
+impl<OptionCache: Copy> Copy for SapiRequestParseBodyContext<OptionCache> {}
+impl<OptionCache: Copy> Clone for SapiRequestParseBodyContext<OptionCache> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// sapi_globals_struct (main/SAPI.h).
+#[repr(C)]
+pub struct SapiGlobals<RequestInfo, Headers, StatT, HashTable, Zval, FciCache, ParseBodyContext> {
+    pub server_context: *mut core::ffi::c_void,
+    pub request_info: RequestInfo,
+    pub sapi_headers: Headers,
+    pub read_post_bytes: i64,
+    pub post_read: core::ffi::c_uchar,
+    pub headers_sent: core::ffi::c_uchar,
+    pub global_stat: StatT,
+    pub default_mimetype: *mut core::ffi::c_char,
+    pub default_charset: *mut core::ffi::c_char,
+    pub rfc1867_uploaded_files: *mut HashTable,
+    pub post_max_size: i64,
+    pub options: core::ffi::c_int,
+    pub sapi_started: bool,
+    pub global_request_time: core::ffi::c_double,
+    pub known_post_content_types: HashTable,
+    pub callback_func: Zval,
+    pub fci_cache: FciCache,
+    pub request_parse_body_context: ParseBodyContext,
+}
+impl<RequestInfo: Copy, Headers: Copy, StatT: Copy, HashTable: Copy, Zval: Copy, FciCache: Copy, ParseBodyContext: Copy>
+    Copy for SapiGlobals<RequestInfo, Headers, StatT, HashTable, Zval, FciCache, ParseBodyContext>
+{
+}
+impl<RequestInfo: Copy, Headers: Copy, StatT: Copy, HashTable: Copy, Zval: Copy, FciCache: Copy, ParseBodyContext: Copy>
+    Clone for SapiGlobals<RequestInfo, Headers, StatT, HashTable, Zval, FciCache, ParseBodyContext>
+{
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_class_constant (Zend/zend_types.h).
+#[repr(C)]
+pub struct ZendClassConstant<Zval, Str, HashTable, Ce, Type> {
+    pub value: Zval,
+    pub doc_comment: *mut Str,
+    pub attributes: *mut HashTable,
+    pub ce: *mut Ce,
+    pub type_0: Type,
+}
+impl<Zval: Copy, Str, HashTable, Ce, Type: Copy> Copy
+    for ZendClassConstant<Zval, Str, HashTable, Ce, Type>
+{
+}
+impl<Zval: Copy, Str, HashTable, Ce, Type: Copy> Clone
+    for ZendClassConstant<Zval, Str, HashTable, Ce, Type>
+{
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_stream (Zend/zend_stream.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct ZendStream {
+    pub handle: *mut core::ffi::c_void,
+    pub isatty: core::ffi::c_int,
+    pub reader: Option<
+        unsafe extern "C" fn(*mut core::ffi::c_void, *mut core::ffi::c_char, usize) -> isize,
+    >,
+    pub fsizer: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> usize>,
+    pub closer: Option<unsafe extern "C" fn(*mut core::ffi::c_void)>,
+}
+
+/// _zend_file_handle (Zend/zend_types.h).
+#[repr(C)]
+pub struct ZendFileHandle<Handle, Str> {
+    pub handle: Handle,
+    pub filename: *mut Str,
+    pub opened_path: *mut Str,
+    pub type_0: u8,
+    pub primary_script: bool,
+    pub in_list: bool,
+    pub buf: *mut core::ffi::c_char,
+    pub len: usize,
+}
+impl<Handle: Copy, Str> Copy for ZendFileHandle<Handle, Str> {}
+impl<Handle: Copy, Str> Clone for ZendFileHandle<Handle, Str> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// xdebug_str (xdebug src/lib/str.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct XdebugStr {
+    pub l: usize,
+    pub a: usize,
+    pub d: *mut core::ffi::c_char,
+    pub rc: usize,
+    pub is_static: bool,
+}
+
+/// _xdebug_llist_element (xdebug src/lib/llist.h).
+#[repr(C)]
+pub struct XdebugLlistElement {
+    pub ptr: *mut core::ffi::c_void,
+    pub prev: *mut Self,
+    pub next: *mut Self,
+}
+impl Copy for XdebugLlistElement {}
+impl Clone for XdebugLlistElement {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xdebug_llist (xdebug src/lib/llist.h).
+#[repr(C)]
+pub struct XdebugLlist<Element> {
+    pub head: *mut Element,
+    pub tail: *mut Element,
+    pub dtor: Option<unsafe extern "C" fn(*mut core::ffi::c_void, *mut core::ffi::c_void)>,
+    pub size: usize,
+}
+impl<Element> Copy for XdebugLlist<Element> {}
+impl<Element> Clone for XdebugLlist<Element> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xdebug_hash (xdebug src/lib/hash.h).
+#[repr(C)]
+pub struct XdebugHash<Llist> {
+    pub table: *mut *mut Llist,
+    pub dtor: Option<unsafe extern "C" fn(*mut core::ffi::c_void)>,
+    pub sorter: Option<
+        unsafe extern "C" fn(*const core::ffi::c_void, *const core::ffi::c_void) -> core::ffi::c_int,
+    >,
+    pub slots: core::ffi::c_int,
+    pub size: usize,
+}
+impl<Llist> Copy for XdebugHash<Llist> {}
+impl<Llist> Clone for XdebugHash<Llist> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// __va_list_tag (System V AMD64 va_list).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct VaListTag {
+    pub gp_offset: core::ffi::c_uint,
+    pub fp_offset: core::ffi::c_uint,
+    pub overflow_arg_area: *mut core::ffi::c_void,
+    pub reg_save_area: *mut core::ffi::c_void,
+}
+
+const _: () = {
+    assert!(core::mem::size_of::<SapiHeaders<ZendLlist>>() == 80);
+    assert!(core::mem::size_of::<SapiPostEntry>() == 32);
+    assert!(core::mem::size_of::<SapiRequestInfo<u8, u8>>() == 152);
+    assert!(core::mem::offset_of!(SapiRequestInfo<u8, u8>, post_entry) == 72);
+    assert!(core::mem::size_of::<ZendStream>() == 40);
+    assert!(core::mem::size_of::<XdebugStr>() == 40);
+    assert!(core::mem::size_of::<XdebugLlistElement>() == 24);
+    assert!(core::mem::size_of::<XdebugLlist<u8>>() == 32);
+    assert!(core::mem::size_of::<XdebugHash<u8>>() == 40);
+    assert!(core::mem::size_of::<VaListTag>() == 24);
+};

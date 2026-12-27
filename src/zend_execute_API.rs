@@ -340,14 +340,7 @@ extern "C" {
     ) -> ::core::ffi::c_int;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct __va_list_tag {
-    pub gp_offset: ::core::ffi::c_uint,
-    pub fp_offset: ::core::ffi::c_uint,
-    pub overflow_arg_area: *mut ::core::ffi::c_void,
-    pub reg_save_area: *mut ::core::ffi::c_void,
-}
+pub type __va_list_tag = php_zend_layout::VaListTag;
 pub type size_t = usize;
 pub type __gnuc_va_list = __builtin_va_list;
 pub type __uint8_t = u8;
@@ -814,15 +807,7 @@ pub type _zend_brk_cont_element = php_zend_layout::ZendBrkContElement;
 pub type zend_brk_cont_element = _zend_brk_cont_element;
 pub type _zend_oparray_context = php_zend_layout::ZendOparrayContext<zend_op_array, HashTable, zend_string>;
 pub type zend_oparray_context = _zend_oparray_context;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_class_constant {
-    pub value: zval,
-    pub doc_comment: *mut zend_string,
-    pub attributes: *mut HashTable,
-    pub ce: *mut zend_class_entry,
-    pub type_0: zend_type,
-}
+pub type _zend_class_constant = php_zend_layout::ZendClassConstant<zval, zend_string, HashTable, zend_class_entry, zend_type>;
 pub type zend_class_constant = _zend_class_constant;
 pub type __jmp_buf = [::core::ffi::c_long; 8];
 pub type __jmp_buf_tag = php_zend_layout::JmpBufTag;

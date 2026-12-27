@@ -965,15 +965,7 @@ pub struct sapi_header_struct {
     pub header: *mut ::core::ffi::c_char,
     pub header_len: size_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sapi_headers_struct {
-    pub headers: zend_llist,
-    pub http_response_code: ::core::ffi::c_int,
-    pub send_default_content_type: ::core::ffi::c_uchar,
-    pub mimetype: *mut ::core::ffi::c_char,
-    pub http_status_line: *mut ::core::ffi::c_char,
-}
+pub type sapi_headers_struct = php_zend_layout::SapiHeaders<zend_llist>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _sapi_module_struct {

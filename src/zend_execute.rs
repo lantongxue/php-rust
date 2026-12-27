@@ -1030,28 +1030,9 @@ pub type zend_stream_reader_t = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_char, size_t) -> ssize_t,
 >;
 pub type zend_stream_closer_t = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_stream {
-    pub handle: *mut ::core::ffi::c_void,
-    pub isatty: ::core::ffi::c_int,
-    pub reader: zend_stream_reader_t,
-    pub fsizer: zend_stream_fsizer_t,
-    pub closer: zend_stream_closer_t,
-}
+pub type _zend_stream = php_zend_layout::ZendStream;
 pub type zend_stream = _zend_stream;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_file_handle {
-    pub handle: C2RustUnnamed_15,
-    pub filename: *mut zend_string,
-    pub opened_path: *mut zend_string,
-    pub type_0: uint8_t,
-    pub primary_script: bool,
-    pub in_list: bool,
-    pub buf: *mut ::core::ffi::c_char,
-    pub len: size_t,
-}
+pub type _zend_file_handle = php_zend_layout::ZendFileHandle<C2RustUnnamed_15, zend_string>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_15 {
@@ -1099,15 +1080,7 @@ pub type _zend_brk_cont_element = php_zend_layout::ZendBrkContElement;
 pub type zend_brk_cont_element = _zend_brk_cont_element;
 pub type _zend_oparray_context = php_zend_layout::ZendOparrayContext<zend_op_array, HashTable, zend_string>;
 pub type zend_oparray_context = _zend_oparray_context;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_class_constant {
-    pub value: zval,
-    pub doc_comment: *mut zend_string,
-    pub attributes: *mut HashTable,
-    pub ce: *mut zend_class_entry,
-    pub type_0: zend_type,
-}
+pub type _zend_class_constant = php_zend_layout::ZendClassConstant<zval, zend_string, HashTable, zend_class_entry, zend_type>;
 pub type zend_class_constant = _zend_class_constant;
 pub type __jmp_buf = [::core::ffi::c_long; 8];
 pub type __jmp_buf_tag = php_zend_layout::JmpBufTag;

@@ -473,15 +473,7 @@ pub const ZEND_OOM_STATE_NONE: _zend_oom_state = 0;
 pub type zend_oom_state = _zend_oom_state;
 pub type _zend_oom_info = php_zend_layout::ZendOomInfo<zend_string>;
 pub type zend_oom_info = _zend_oom_info;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_class_constant {
-    pub value: zval,
-    pub doc_comment: *mut zend_string,
-    pub attributes: *mut HashTable,
-    pub ce: *mut zend_class_entry,
-    pub type_0: zend_type,
-}
+pub type _zend_class_constant = php_zend_layout::ZendClassConstant<zval, zend_string, HashTable, zend_class_entry, zend_type>;
 pub type zend_class_constant = _zend_class_constant;
 pub type __jmp_buf = [::core::ffi::c_long; 8];
 pub type __jmp_buf_tag = php_zend_layout::JmpBufTag;

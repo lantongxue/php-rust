@@ -24,15 +24,7 @@ extern "C" {
     fn xdebug_str_new() -> *mut xdebug_str;
 }
 pub type size_t = usize;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct xdebug_str {
-    pub l: size_t,
-    pub a: size_t,
-    pub d: *mut ::core::ffi::c_char,
-    pub rc: size_t,
-    pub is_static: bool,
-}
+pub type xdebug_str = php_zend_layout::XdebugStr;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct xdebug_arg {

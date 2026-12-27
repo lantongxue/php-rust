@@ -41,22 +41,9 @@ pub type __compar_fn_t = Option<
 pub type xdebug_llist_dtor = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_void) -> (),
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_llist_element {
-    pub ptr: *mut ::core::ffi::c_void,
-    pub prev: *mut _xdebug_llist_element,
-    pub next: *mut _xdebug_llist_element,
-}
+pub type _xdebug_llist_element = php_zend_layout::XdebugLlistElement;
 pub type xdebug_llist_element = _xdebug_llist_element;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_llist {
-    pub head: *mut xdebug_llist_element,
-    pub tail: *mut xdebug_llist_element,
-    pub dtor: xdebug_llist_dtor,
-    pub size: size_t,
-}
+pub type _xdebug_llist = php_zend_layout::XdebugLlist<xdebug_llist_element>;
 pub type xdebug_llist = _xdebug_llist;
 pub type xdebug_hash_dtor_t = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
@@ -67,15 +54,7 @@ pub type xdebug_hash_apply_sorter_t = Option<
         *const ::core::ffi::c_void,
     ) -> ::core::ffi::c_int,
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_hash {
-    pub table: *mut *mut xdebug_llist,
-    pub dtor: xdebug_hash_dtor_t,
-    pub sorter: xdebug_hash_apply_sorter_t,
-    pub slots: ::core::ffi::c_int,
-    pub size: size_t,
-}
+pub type _xdebug_hash = php_zend_layout::XdebugHash<xdebug_llist>;
 pub type xdebug_hash = _xdebug_hash;
 #[derive(Copy, Clone)]
 #[repr(C)]

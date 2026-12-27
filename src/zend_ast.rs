@@ -240,14 +240,7 @@ extern "C" {
     static mut zend_known_strings: *mut *mut zend_string;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct __va_list_tag {
-    pub gp_offset: ::core::ffi::c_uint,
-    pub fp_offset: ::core::ffi::c_uint,
-    pub overflow_arg_area: *mut ::core::ffi::c_void,
-    pub reg_save_area: *mut ::core::ffi::c_void,
-}
+pub type __va_list_tag = php_zend_layout::VaListTag;
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

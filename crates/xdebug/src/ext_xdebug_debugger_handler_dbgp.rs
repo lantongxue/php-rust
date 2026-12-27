@@ -401,14 +401,7 @@ extern "C" {
         length: ::core::ffi::c_int,
     ) -> *mut ::core::ffi::c_char;
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct __va_list_tag {
-    pub gp_offset: ::core::ffi::c_uint,
-    pub fp_offset: ::core::ffi::c_uint,
-    pub overflow_arg_area: *mut ::core::ffi::c_void,
-    pub reg_save_area: *mut ::core::ffi::c_void,
-}
+pub type __va_list_tag = php_zend_layout::VaListTag;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;
 pub type __uint32_t = u32;
@@ -832,22 +825,9 @@ pub type zend_bool = bool;
 pub type xdebug_llist_dtor = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_void) -> (),
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_llist_element {
-    pub ptr: *mut ::core::ffi::c_void,
-    pub prev: *mut _xdebug_llist_element,
-    pub next: *mut _xdebug_llist_element,
-}
+pub type _xdebug_llist_element = php_zend_layout::XdebugLlistElement;
 pub type xdebug_llist_element = _xdebug_llist_element;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_llist {
-    pub head: *mut xdebug_llist_element,
-    pub tail: *mut xdebug_llist_element,
-    pub dtor: xdebug_llist_dtor,
-    pub size: size_t,
-}
+pub type _xdebug_llist = php_zend_layout::XdebugLlist<xdebug_llist_element>;
 pub type xdebug_llist = _xdebug_llist;
 pub type xdebug_hash_dtor_t = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
@@ -858,15 +838,7 @@ pub type xdebug_hash_apply_sorter_t = Option<
         *const ::core::ffi::c_void,
     ) -> ::core::ffi::c_int,
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_hash {
-    pub table: *mut *mut xdebug_llist,
-    pub dtor: xdebug_hash_dtor_t,
-    pub sorter: xdebug_hash_apply_sorter_t,
-    pub slots: ::core::ffi::c_int,
-    pub size: size_t,
-}
+pub type _xdebug_hash = php_zend_layout::XdebugHash<xdebug_llist>;
 pub type xdebug_hash = _xdebug_hash;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -964,15 +936,7 @@ pub struct _xdebug_set {
     pub setinfo: *mut ::core::ffi::c_uchar,
 }
 pub type xdebug_set = _xdebug_set;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct xdebug_str {
-    pub l: size_t,
-    pub a: size_t,
-    pub d: *mut ::core::ffi::c_char,
-    pub rc: size_t,
-    pub is_static: bool,
-}
+pub type xdebug_str = php_zend_layout::XdebugStr;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _xdebug_path {

@@ -30,14 +30,7 @@ extern "C" {
     ) -> ::core::ffi::c_int;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct __va_list_tag {
-    pub gp_offset: ::core::ffi::c_uint,
-    pub fp_offset: ::core::ffi::c_uint,
-    pub overflow_arg_area: *mut ::core::ffi::c_void,
-    pub reg_save_area: *mut ::core::ffi::c_void,
-}
+pub type __va_list_tag = php_zend_layout::VaListTag;
 pub type va_list = __builtin_va_list;
 pub type size_t = usize;
 pub type __uint32_t = u32;
@@ -50,15 +43,7 @@ pub type _zend_string = php_zend_layout::ZendString;
 pub type zend_refcounted_h = _zend_refcounted_h;
 pub type _zend_refcounted_h = php_zend_layout::ZendRefcountedH;
 pub type C2RustUnnamed = php_zend_layout::GcHeaderU;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct xdebug_str {
-    pub l: size_t,
-    pub a: size_t,
-    pub d: *mut ::core::ffi::c_char,
-    pub rc: size_t,
-    pub is_static: bool,
-}
+pub type xdebug_str = php_zend_layout::XdebugStr;
 pub const XDEBUG_STR_PREALLOC: ::core::ffi::c_int = 1024 as ::core::ffi::c_int;
 #[inline]
 unsafe extern "C" fn realloc_if_needed(

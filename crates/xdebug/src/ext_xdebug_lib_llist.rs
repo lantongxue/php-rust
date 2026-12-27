@@ -6,22 +6,9 @@ pub type size_t = usize;
 pub type xdebug_llist_dtor = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_void) -> (),
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_llist_element {
-    pub ptr: *mut ::core::ffi::c_void,
-    pub prev: *mut _xdebug_llist_element,
-    pub next: *mut _xdebug_llist_element,
-}
+pub type _xdebug_llist_element = php_zend_layout::XdebugLlistElement;
 pub type xdebug_llist_element = _xdebug_llist_element;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_llist {
-    pub head: *mut xdebug_llist_element,
-    pub tail: *mut xdebug_llist_element,
-    pub dtor: xdebug_llist_dtor,
-    pub size: size_t,
-}
+pub type _xdebug_llist = php_zend_layout::XdebugLlist<xdebug_llist_element>;
 pub type xdebug_llist = _xdebug_llist;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

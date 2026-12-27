@@ -373,15 +373,7 @@ pub type _php_core_globals = php_zend_layout::PhpCoreGlobals<zend_string, HashTa
 pub type arg_separators = _arg_separators;
 pub type _arg_separators = php_zend_layout::ArgSeparators<zend_string>;
 pub type zend_bool = bool;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct xdebug_str {
-    pub l: size_t,
-    pub a: size_t,
-    pub d: *mut ::core::ffi::c_char,
-    pub rc: size_t,
-    pub is_static: bool,
-}
+pub type xdebug_str = php_zend_layout::XdebugStr;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct xdebug_var_runtime_page {
