@@ -551,11 +551,7 @@ pub struct ucred {
     pub uid: uid_t,
     pub gid: gid_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct in6_addr {
-    pub __in6_u: C2RustUnnamed_16,
-}
+pub type in6_addr = php_zend_layout::In6Addr<C2RustUnnamed_16>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_16 {

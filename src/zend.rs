@@ -1094,13 +1094,7 @@ pub union C2RustUnnamed_16 {
 }
 pub type zend_file_handle = _zend_file_handle;
 pub type smart_str = php_zend_layout::SmartStr<zend_string>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct smart_string {
-    pub c: *mut ::core::ffi::c_char,
-    pub len: size_t,
-    pub a: size_t,
-}
+pub type smart_string = php_zend_layout::SmartString;
 pub type siginfo_t = php_zend_layout::Siginfo<C2RustUnnamed_17>;
 #[derive(Copy, Clone)]
 #[repr(C)]

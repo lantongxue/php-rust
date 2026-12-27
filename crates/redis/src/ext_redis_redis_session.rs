@@ -624,13 +624,7 @@ pub type _zend_llist = php_zend_layout::ZendLlist;
 pub type zend_llist = _zend_llist;
 pub type stat = php_zend_layout::Stat;
 pub type zend_stat_t = stat;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct smart_string {
-    pub c: *mut ::core::ffi::c_char,
-    pub len: size_t,
-    pub a: size_t,
-}
+pub type smart_string = php_zend_layout::SmartString;
 pub type zend_function_entry = _zend_function_entry;
 pub type C2RustUnnamed_15 = ::core::ffi::c_uint;
 pub const _ISalnum: C2RustUnnamed_15 = 8;

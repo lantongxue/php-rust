@@ -456,13 +456,7 @@ pub type zend_string_init_interned_func_t = Option<
 >;
 pub type stat = php_zend_layout::Stat;
 pub type zend_stat_t = stat;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct smart_string {
-    pub c: *mut ::core::ffi::c_char,
-    pub len: size_t,
-    pub a: size_t,
-}
+pub type smart_string = php_zend_layout::SmartString;
 pub type zend_function_entry = _zend_function_entry;
 pub type _zend_expected_type = ::core::ffi::c_uint;
 pub const Z_EXPECTED_LAST: _zend_expected_type = 34;

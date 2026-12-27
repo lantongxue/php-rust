@@ -613,58 +613,18 @@ pub type UriFuncCalloc = Option<
 pub type UriFuncMalloc =
     Option<unsafe extern "C" fn(*mut UriMemoryManagerStruct, size_t) -> *mut ::core::ffi::c_void>;
 pub type UriUriA = UriUriStructA;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct UriUriStructA {
-    pub scheme: UriTextRangeA,
-    pub userInfo: UriTextRangeA,
-    pub hostText: UriTextRangeA,
-    pub hostData: UriHostDataA,
-    pub portText: UriTextRangeA,
-    pub pathHead: *mut UriPathSegmentA,
-    pub pathTail: *mut UriPathSegmentA,
-    pub query: UriTextRangeA,
-    pub fragment: UriTextRangeA,
-    pub absolutePath: UriBool,
-    pub owner: UriBool,
-    pub reserved: *mut ::core::ffi::c_void,
-}
+pub type UriUriStructA = php_zend_layout::Uriuristructa<UriTextRangeA, UriHostDataA, UriPathSegmentA, UriBool>;
 pub type UriBool = ::core::ffi::c_int;
 pub type UriTextRangeA = UriTextRangeStructA;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct UriTextRangeStructA {
-    pub first: *const ::core::ffi::c_char,
-    pub afterLast: *const ::core::ffi::c_char,
-}
+pub type UriTextRangeStructA = php_zend_layout::Uritextrangestructa;
 pub type UriPathSegmentA = UriPathSegmentStructA;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct UriPathSegmentStructA {
-    pub text: UriTextRangeA,
-    pub next: *mut UriPathSegmentStructA,
-    pub reserved: *mut ::core::ffi::c_void,
-}
+pub type UriPathSegmentStructA = php_zend_layout::Uripathsegmentstructa<UriTextRangeA>;
 pub type UriHostDataA = UriHostDataStructA;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct UriHostDataStructA {
-    pub ip4: *mut UriIp4,
-    pub ip6: *mut UriIp6,
-    pub ipFuture: UriTextRangeA,
-}
+pub type UriHostDataStructA = php_zend_layout::Urihostdatastructa<UriIp4, UriIp6, UriTextRangeA>;
 pub type UriIp6 = UriIp6Struct;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct UriIp6Struct {
-    pub data: [::core::ffi::c_uchar; 16],
-}
+pub type UriIp6Struct = php_zend_layout::Uriip6struct;
 pub type UriIp4 = UriIp4Struct;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct UriIp4Struct {
-    pub data: [::core::ffi::c_uchar; 4],
-}
+pub type UriIp4Struct = php_zend_layout::Uriip4struct;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct php_uri_parser_rfc3986_uris {

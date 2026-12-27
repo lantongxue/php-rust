@@ -920,13 +920,7 @@ pub type zend_get_gc_buffer = php_zend_layout::ZendGetGcBuffer<zval>;
 pub type stat = php_zend_layout::Stat;
 pub type zend_stat_t = stat;
 pub type smart_str = php_zend_layout::SmartStr<zend_string>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct smart_string {
-    pub c: *mut ::core::ffi::c_char,
-    pub len: size_t,
-    pub a: size_t,
-}
+pub type smart_string = php_zend_layout::SmartString;
 pub type zend_error_handling_t = ::core::ffi::c_uint;
 pub const EH_THROW: zend_error_handling_t = 1;
 pub const EH_NORMAL: zend_error_handling_t = 0;

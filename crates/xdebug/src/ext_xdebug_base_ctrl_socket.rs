@@ -195,12 +195,7 @@ pub const SOCK_RAW: __socket_type = 3;
 pub const SOCK_DGRAM: __socket_type = 2;
 pub const SOCK_STREAM: __socket_type = 1;
 pub type sa_family_t = ::core::ffi::c_ushort;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sockaddr {
-    pub sa_family: sa_family_t,
-    pub sa_data: [::core::ffi::c_char; 14],
-}
+pub type sockaddr = php_zend_layout::Sockaddr<sa_family_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union __SOCKADDR_ARG {
@@ -224,21 +219,9 @@ pub struct sockaddr_un {
     pub sun_family: sa_family_t,
     pub sun_path: [::core::ffi::c_char; 108],
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sockaddr_in6 {
-    pub sin6_family: sa_family_t,
-    pub sin6_port: in_port_t,
-    pub sin6_flowinfo: uint32_t,
-    pub sin6_addr: in6_addr,
-    pub sin6_scope_id: uint32_t,
-}
+pub type sockaddr_in6 = php_zend_layout::SockaddrIn6<sa_family_t, in_port_t, in6_addr>;
 pub type uint32_t = __uint32_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct in6_addr {
-    pub __in6_u: C2RustUnnamed,
-}
+pub type in6_addr = php_zend_layout::In6Addr<C2RustUnnamed>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed {
@@ -249,19 +232,8 @@ pub union C2RustUnnamed {
 pub type uint16_t = __uint16_t;
 pub type uint8_t = __uint8_t;
 pub type in_port_t = uint16_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sockaddr_in {
-    pub sin_family: sa_family_t,
-    pub sin_port: in_port_t,
-    pub sin_addr: in_addr,
-    pub sin_zero: [::core::ffi::c_uchar; 8],
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct in_addr {
-    pub s_addr: in_addr_t,
-}
+pub type sockaddr_in = php_zend_layout::SockaddrIn<sa_family_t, in_port_t, in_addr>;
+pub type in_addr = php_zend_layout::InAddr<in_addr_t>;
 pub type in_addr_t = uint32_t;
 #[derive(Copy, Clone)]
 #[repr(C)]

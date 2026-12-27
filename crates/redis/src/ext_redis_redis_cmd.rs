@@ -389,13 +389,7 @@ pub type zend_object_free_obj_t = Option<unsafe extern "C" fn(*mut zend_object) 
 pub type stat = php_zend_layout::Stat;
 pub type zend_stat_t = stat;
 pub type smart_str = php_zend_layout::SmartStr<zend_string>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct smart_string {
-    pub c: *mut ::core::ffi::c_char,
-    pub len: size_t,
-    pub a: size_t,
-}
+pub type smart_string = php_zend_layout::SmartString;
 pub type _php_stream = php_zend_layout::PhpStream<zval, zend_resource, zend_string, ssize_t>;
 // Hand-written bitfield accessors (round 525, after round 514): c2rust-bitfields derive dropped, layout mirrors C.
 pub type php_stream_wrapper = _php_stream_wrapper;

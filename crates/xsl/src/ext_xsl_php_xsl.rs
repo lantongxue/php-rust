@@ -889,13 +889,7 @@ pub struct xsl_object {
     pub std: zend_object,
 }
 pub type php_libxml_node_object = _php_libxml_node_object;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_libxml_node_object {
-    pub node: *mut php_libxml_node_ptr,
-    pub document: *mut php_libxml_ref_obj,
-    pub std: zend_object,
-}
+pub type _php_libxml_node_object = php_zend_layout::PhpLibxmlNodeObject<php_libxml_node_ptr, php_libxml_ref_obj, zend_object>;
 pub type php_libxml_ref_obj = _php_libxml_ref_obj;
 pub type _php_libxml_ref_obj = php_xml_layout::PhpLibxmlRefObj<libxml_doc_props, php_libxml_private_data_header, php_libxml_document_handlers>;
 // Hand-written bitfield accessors (round 532, after round 514): c2rust-bitfields derive dropped, layout mirrors C.

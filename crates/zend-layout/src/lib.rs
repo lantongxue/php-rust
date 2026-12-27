@@ -3467,6 +3467,11 @@ const _: () = {
 #[cfg(test)]
 mod xdebug_layout_tests {
     #[test]
+    fn b5_layout_sizes() {
+        assert_eq!(core::mem::size_of::<super::Tm>(), 56);
+        assert_eq!(core::mem::size_of::<super::SmartString>(), 24);
+    }
+    #[test]
     fn b3_layout_sizes() {
         assert_eq!(core::mem::size_of::<super::PdoScanner>(), 32);
         assert_eq!(core::mem::size_of::<super::BcStruct<i32>>(), 32);
@@ -4823,6 +4828,583 @@ pub struct BcStruct<Sign> {
 }
 impl<Sign: Copy> Copy for BcStruct<Sign> {}
 impl<Sign: Copy> Clone for BcStruct<Sign> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+/// sigaction (shared layout, round 80).
+#[repr(C)]
+pub struct Sigaction<Un, Sigset> {
+    pub __sigaction_handler: Un,
+    pub sa_mask: Sigset,
+    pub sa_flags: core::ffi::c_int,
+    pub sa_restorer: Option<unsafe extern "C" fn() -> ()>,
+}
+impl<Un: Copy, Sigset: Copy> Copy for Sigaction<Un, Sigset> {}
+impl<Un: Copy, Sigset: Copy> Clone for Sigaction<Un, Sigset> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// tm (shared layout, round 80).
+#[repr(C)]
+pub struct Tm {
+    pub tm_sec: core::ffi::c_int,
+    pub tm_min: core::ffi::c_int,
+    pub tm_hour: core::ffi::c_int,
+    pub tm_mday: core::ffi::c_int,
+    pub tm_mon: core::ffi::c_int,
+    pub tm_year: core::ffi::c_int,
+    pub tm_wday: core::ffi::c_int,
+    pub tm_yday: core::ffi::c_int,
+    pub tm_isdst: core::ffi::c_int,
+    pub tm_gmtoff: core::ffi::c_long,
+    pub tm_zone: *const core::ffi::c_char,
+}
+impl Copy for Tm {}
+impl Clone for Tm {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _pdo_dbh_t (shared layout, round 80).
+#[repr(C)]
+pub struct PdoDbh<Zv, Hash, PdoDbhMethods, PdoErrorType, PdoDriver, ZendClassEntry, PdoStmt, ZendObject> {
+    pub methods: *const PdoDbhMethods,
+    pub driver_data: *mut core::ffi::c_void,
+    pub username: *mut core::ffi::c_char,
+    pub password: *mut core::ffi::c_char,
+    pub is_persistent_auto_commit_is_closed_alloc_own_columns_in_txn_stringify: [u8; 1],
+    pub skip_param_evt: u8,
+    pub error_mode: u8,
+    pub oracle_nulls: u8,
+    pub native_case: u8,
+    pub desired_case: u8,
+    pub max_escaped_char_length: u8,
+    pub data_source: *const core::ffi::c_char,
+    pub data_source_len: usize,
+    pub error_code: PdoErrorType,
+    pub default_fetch_type: u16,
+    pub persistent_id: *const core::ffi::c_char,
+    pub persistent_id_len: usize,
+    pub refcount: u32,
+    pub cls_methods: [*mut Hash; 2],
+    pub driver: *mut PdoDriver,
+    pub def_stmt_ce: *mut ZendClassEntry,
+    pub def_stmt_ctor_args: Zv,
+    pub query_stmt: *mut PdoStmt,
+    pub query_stmt_obj: *mut ZendObject,
+}
+impl<Zv: Copy, Hash, PdoDbhMethods, PdoErrorType: Copy, PdoDriver, ZendClassEntry, PdoStmt, ZendObject> Copy for PdoDbh<Zv, Hash, PdoDbhMethods, PdoErrorType, PdoDriver, ZendClassEntry, PdoStmt, ZendObject> {}
+impl<Zv: Copy, Hash, PdoDbhMethods, PdoErrorType: Copy, PdoDriver, ZendClassEntry, PdoStmt, ZendObject> Clone for PdoDbh<Zv, Hash, PdoDbhMethods, PdoErrorType, PdoDriver, ZendClassEntry, PdoStmt, ZendObject> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _pdo_stmt_t (shared layout, round 80).
+#[repr(C)]
+pub struct PdoStmt<Un, Str, Hash, PdoStmtMethods, PdoErrorType, PdoColumnData, PdoFetchType, ZendObject, PdoDbh> {
+    pub methods: *const PdoStmtMethods,
+    pub driver_data: *mut core::ffi::c_void,
+    pub error_code: PdoErrorType,
+    pub executed_in_fetch_supports_placeholders_in_param_event_execute_incomplete_reserved: [u8; 2],
+    pub bound_params: *mut Hash,
+    pub bound_param_map: *mut Hash,
+    pub bound_columns: *mut Hash,
+    pub columns: *mut PdoColumnData,
+    pub column_count: i32,
+    pub default_fetch_type: PdoFetchType,
+    pub fetch: Un,
+    pub lazy_object_ref: *mut ZendObject,
+    pub dbh: *mut PdoDbh,
+    pub database_object_handle: *mut ZendObject,
+    pub row_count: i64,
+    pub query_string: *mut Str,
+    pub active_query_string: *mut Str,
+    pub named_rewrite_template: *const core::ffi::c_char,
+    pub std: ZendObject,
+}
+impl<Un: Copy, Str, Hash, PdoStmtMethods, PdoErrorType: Copy, PdoColumnData, PdoFetchType: Copy, ZendObject: Copy, PdoDbh> Copy for PdoStmt<Un, Str, Hash, PdoStmtMethods, PdoErrorType, PdoColumnData, PdoFetchType, ZendObject, PdoDbh> {}
+impl<Un: Copy, Str, Hash, PdoStmtMethods, PdoErrorType: Copy, PdoColumnData, PdoFetchType: Copy, ZendObject: Copy, PdoDbh> Clone for PdoStmt<Un, Str, Hash, PdoStmtMethods, PdoErrorType, PdoColumnData, PdoFetchType, ZendObject, PdoDbh> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// pdo_column_data (shared layout, round 80).
+#[repr(C)]
+pub struct PdoColumnData<Str> {
+    pub name: *mut Str,
+    pub maxlen: usize,
+    pub precision: u64,
+}
+impl<Str> Copy for PdoColumnData<Str> {}
+impl<Str> Clone for PdoColumnData<Str> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// pdo_stmt_methods (shared layout, round 80).
+#[repr(C)]
+pub struct PdoStmtMethods<PdoStmtDtorFunc, PdoStmtExecuteFunc, PdoStmtFetchFunc, PdoStmtDescribeColFunc, PdoStmtGetColDataFunc, PdoStmtParamHookFunc, PdoStmtSetAttrFunc, PdoStmtGetAttrFunc, PdoStmtGetColumnMetaFunc, PdoStmtNextRowsetFunc, PdoStmtCursorCloserFunc> {
+    pub dtor: PdoStmtDtorFunc,
+    pub executer: PdoStmtExecuteFunc,
+    pub fetcher: PdoStmtFetchFunc,
+    pub describer: PdoStmtDescribeColFunc,
+    pub get_col: PdoStmtGetColDataFunc,
+    pub param_hook: PdoStmtParamHookFunc,
+    pub set_attribute: PdoStmtSetAttrFunc,
+    pub get_attribute: PdoStmtGetAttrFunc,
+    pub get_column_meta: PdoStmtGetColumnMetaFunc,
+    pub next_rowset: PdoStmtNextRowsetFunc,
+    pub cursor_closer: PdoStmtCursorCloserFunc,
+}
+impl<PdoStmtDtorFunc: Copy, PdoStmtExecuteFunc: Copy, PdoStmtFetchFunc: Copy, PdoStmtDescribeColFunc: Copy, PdoStmtGetColDataFunc: Copy, PdoStmtParamHookFunc: Copy, PdoStmtSetAttrFunc: Copy, PdoStmtGetAttrFunc: Copy, PdoStmtGetColumnMetaFunc: Copy, PdoStmtNextRowsetFunc: Copy, PdoStmtCursorCloserFunc: Copy> Copy for PdoStmtMethods<PdoStmtDtorFunc, PdoStmtExecuteFunc, PdoStmtFetchFunc, PdoStmtDescribeColFunc, PdoStmtGetColDataFunc, PdoStmtParamHookFunc, PdoStmtSetAttrFunc, PdoStmtGetAttrFunc, PdoStmtGetColumnMetaFunc, PdoStmtNextRowsetFunc, PdoStmtCursorCloserFunc> {}
+impl<PdoStmtDtorFunc: Copy, PdoStmtExecuteFunc: Copy, PdoStmtFetchFunc: Copy, PdoStmtDescribeColFunc: Copy, PdoStmtGetColDataFunc: Copy, PdoStmtParamHookFunc: Copy, PdoStmtSetAttrFunc: Copy, PdoStmtGetAttrFunc: Copy, PdoStmtGetColumnMetaFunc: Copy, PdoStmtNextRowsetFunc: Copy, PdoStmtCursorCloserFunc: Copy> Clone for PdoStmtMethods<PdoStmtDtorFunc, PdoStmtExecuteFunc, PdoStmtFetchFunc, PdoStmtDescribeColFunc, PdoStmtGetColDataFunc, PdoStmtParamHookFunc, PdoStmtSetAttrFunc, PdoStmtGetAttrFunc, PdoStmtGetColumnMetaFunc, PdoStmtNextRowsetFunc, PdoStmtCursorCloserFunc> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// pdo_bound_param_data (shared layout, round 80).
+#[repr(C)]
+pub struct PdoBoundParamData<Str, Zv, PdoStmt, PdoParamType> {
+    pub parameter: Zv,
+    pub driver_params: Zv,
+    pub paramno: i64,
+    pub name: *mut Str,
+    pub max_value_len: i64,
+    pub driver_data: *mut core::ffi::c_void,
+    pub stmt: *mut PdoStmt,
+    pub param_type: PdoParamType,
+    pub is_param: core::ffi::c_int,
+}
+impl<Str, Zv: Copy, PdoStmt, PdoParamType: Copy> Copy for PdoBoundParamData<Str, Zv, PdoStmt, PdoParamType> {}
+impl<Str, Zv: Copy, PdoStmt, PdoParamType: Copy> Clone for PdoBoundParamData<Str, Zv, PdoStmt, PdoParamType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// pdo_driver_t (shared layout, round 80).
+#[repr(C)]
+pub struct PdoDriver<Zv, PdoDbh> {
+    pub driver_name: *const core::ffi::c_char,
+    pub driver_name_len: usize,
+    pub api_version: u64,
+    pub db_handle_factory: Option<
+        unsafe extern "C" fn(*mut PdoDbh, *mut Zv) -> core::ffi::c_int,
+    >,
+}
+impl<Zv: Copy, PdoDbh> Copy for PdoDriver<Zv, PdoDbh> {}
+impl<Zv: Copy, PdoDbh> Clone for PdoDriver<Zv, PdoDbh> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// pdo_dbh_methods (shared layout, round 80).
+#[repr(C)]
+pub struct PdoDbhMethods<PdoDbhCloseFunc, PdoDbhPrepareFunc, PdoDbhDoFunc, PdoDbhQuoteFunc, PdoDbhTxnFunc, PdoDbhSetAttrFunc, PdoDbhLastIdFunc, PdoDbhFetchErrorFunc, PdoDbhGetAttrFunc, PdoDbhCheckLivenessFunc, PdoDbhGetDriverMethodsFunc, PdoDbhRequestShutdown, PdoDbhGetGcFunc, PdoDbhSqlScanner> {
+    pub closer: PdoDbhCloseFunc,
+    pub preparer: PdoDbhPrepareFunc,
+    pub doer: PdoDbhDoFunc,
+    pub quoter: PdoDbhQuoteFunc,
+    pub begin: PdoDbhTxnFunc,
+    pub commit: PdoDbhTxnFunc,
+    pub rollback: PdoDbhTxnFunc,
+    pub set_attribute: PdoDbhSetAttrFunc,
+    pub last_id: PdoDbhLastIdFunc,
+    pub fetch_err: PdoDbhFetchErrorFunc,
+    pub get_attribute: PdoDbhGetAttrFunc,
+    pub check_liveness: PdoDbhCheckLivenessFunc,
+    pub get_driver_methods: PdoDbhGetDriverMethodsFunc,
+    pub persistent_shutdown: PdoDbhRequestShutdown,
+    pub in_transaction: PdoDbhTxnFunc,
+    pub get_gc: PdoDbhGetGcFunc,
+    pub scanner: PdoDbhSqlScanner,
+}
+impl<PdoDbhCloseFunc: Copy, PdoDbhPrepareFunc: Copy, PdoDbhDoFunc: Copy, PdoDbhQuoteFunc: Copy, PdoDbhTxnFunc: Copy, PdoDbhSetAttrFunc: Copy, PdoDbhLastIdFunc: Copy, PdoDbhFetchErrorFunc: Copy, PdoDbhGetAttrFunc: Copy, PdoDbhCheckLivenessFunc: Copy, PdoDbhGetDriverMethodsFunc: Copy, PdoDbhRequestShutdown: Copy, PdoDbhGetGcFunc: Copy, PdoDbhSqlScanner: Copy> Copy for PdoDbhMethods<PdoDbhCloseFunc, PdoDbhPrepareFunc, PdoDbhDoFunc, PdoDbhQuoteFunc, PdoDbhTxnFunc, PdoDbhSetAttrFunc, PdoDbhLastIdFunc, PdoDbhFetchErrorFunc, PdoDbhGetAttrFunc, PdoDbhCheckLivenessFunc, PdoDbhGetDriverMethodsFunc, PdoDbhRequestShutdown, PdoDbhGetGcFunc, PdoDbhSqlScanner> {}
+impl<PdoDbhCloseFunc: Copy, PdoDbhPrepareFunc: Copy, PdoDbhDoFunc: Copy, PdoDbhQuoteFunc: Copy, PdoDbhTxnFunc: Copy, PdoDbhSetAttrFunc: Copy, PdoDbhLastIdFunc: Copy, PdoDbhFetchErrorFunc: Copy, PdoDbhGetAttrFunc: Copy, PdoDbhCheckLivenessFunc: Copy, PdoDbhGetDriverMethodsFunc: Copy, PdoDbhRequestShutdown: Copy, PdoDbhGetGcFunc: Copy, PdoDbhSqlScanner: Copy> Clone for PdoDbhMethods<PdoDbhCloseFunc, PdoDbhPrepareFunc, PdoDbhDoFunc, PdoDbhQuoteFunc, PdoDbhTxnFunc, PdoDbhSetAttrFunc, PdoDbhLastIdFunc, PdoDbhFetchErrorFunc, PdoDbhGetAttrFunc, PdoDbhCheckLivenessFunc, PdoDbhGetDriverMethodsFunc, PdoDbhRequestShutdown, PdoDbhGetGcFunc, PdoDbhSqlScanner> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_libxml_node_object (shared layout, round 80).
+#[repr(C)]
+pub struct PhpLibxmlNodeObject<PhpLibxmlNodePtr, PhpLibxmlRefObj, ZendObject> {
+    pub node: *mut PhpLibxmlNodePtr,
+    pub document: *mut PhpLibxmlRefObj,
+    pub std: ZendObject,
+}
+impl<PhpLibxmlNodePtr, PhpLibxmlRefObj, ZendObject: Copy> Copy for PhpLibxmlNodeObject<PhpLibxmlNodePtr, PhpLibxmlRefObj, ZendObject> {}
+impl<PhpLibxmlNodePtr, PhpLibxmlRefObj, ZendObject: Copy> Clone for PhpLibxmlNodeObject<PhpLibxmlNodePtr, PhpLibxmlRefObj, ZendObject> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// UriMemoryManagerStruct (shared layout, round 80).
+#[repr(C)]
+pub struct Urimemorymanagerstruct<Urifuncmalloc, Urifunccalloc, Urifuncrealloc, Urifuncreallocarray, Urifuncfree> {
+    pub malloc: Urifuncmalloc,
+    pub calloc: Urifunccalloc,
+    pub realloc: Urifuncrealloc,
+    pub reallocarray: Urifuncreallocarray,
+    pub free: Urifuncfree,
+    pub userData: *mut core::ffi::c_void,
+}
+impl<Urifuncmalloc: Copy, Urifunccalloc: Copy, Urifuncrealloc: Copy, Urifuncreallocarray: Copy, Urifuncfree: Copy> Copy for Urimemorymanagerstruct<Urifuncmalloc, Urifunccalloc, Urifuncrealloc, Urifuncreallocarray, Urifuncfree> {}
+impl<Urifuncmalloc: Copy, Urifunccalloc: Copy, Urifuncrealloc: Copy, Urifuncreallocarray: Copy, Urifuncfree: Copy> Clone for Urimemorymanagerstruct<Urifuncmalloc, Urifunccalloc, Urifuncrealloc, Urifuncreallocarray, Urifuncfree> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// UriUriStructA (shared layout, round 80).
+#[repr(C)]
+pub struct Uriuristructa<Uritextrangea, Urihostdataa, Uripathsegmenta, Uribool> {
+    pub scheme: Uritextrangea,
+    pub userInfo: Uritextrangea,
+    pub hostText: Uritextrangea,
+    pub hostData: Urihostdataa,
+    pub portText: Uritextrangea,
+    pub pathHead: *mut Uripathsegmenta,
+    pub pathTail: *mut Uripathsegmenta,
+    pub query: Uritextrangea,
+    pub fragment: Uritextrangea,
+    pub absolutePath: Uribool,
+    pub owner: Uribool,
+    pub reserved: *mut core::ffi::c_void,
+}
+impl<Uritextrangea: Copy, Urihostdataa: Copy, Uripathsegmenta, Uribool: Copy> Copy for Uriuristructa<Uritextrangea, Urihostdataa, Uripathsegmenta, Uribool> {}
+impl<Uritextrangea: Copy, Urihostdataa: Copy, Uripathsegmenta, Uribool: Copy> Clone for Uriuristructa<Uritextrangea, Urihostdataa, Uripathsegmenta, Uribool> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// UriTextRangeStructA (shared layout, round 80).
+#[repr(C)]
+pub struct Uritextrangestructa {
+    pub first: *const core::ffi::c_char,
+    pub afterLast: *const core::ffi::c_char,
+}
+impl Copy for Uritextrangestructa {}
+impl Clone for Uritextrangestructa {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// UriPathSegmentStructA (shared layout, round 80).
+#[repr(C)]
+pub struct Uripathsegmentstructa<Uritextrangea> {
+    pub text: Uritextrangea,
+    pub next: *mut Self,
+    pub reserved: *mut core::ffi::c_void,
+}
+impl<Uritextrangea: Copy> Copy for Uripathsegmentstructa<Uritextrangea> {}
+impl<Uritextrangea: Copy> Clone for Uripathsegmentstructa<Uritextrangea> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// UriHostDataStructA (shared layout, round 80).
+#[repr(C)]
+pub struct Urihostdatastructa<Uriip4, Uriip6, Uritextrangea> {
+    pub ip4: *mut Uriip4,
+    pub ip6: *mut Uriip6,
+    pub ipFuture: Uritextrangea,
+}
+impl<Uriip4, Uriip6, Uritextrangea: Copy> Copy for Urihostdatastructa<Uriip4, Uriip6, Uritextrangea> {}
+impl<Uriip4, Uriip6, Uritextrangea: Copy> Clone for Urihostdatastructa<Uriip4, Uriip6, Uritextrangea> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// UriIp6Struct (shared layout, round 80).
+#[repr(C)]
+pub struct Uriip6struct {
+    pub data: [core::ffi::c_uchar; 16],
+}
+impl Copy for Uriip6struct {}
+impl Clone for Uriip6struct {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// UriIp4Struct (shared layout, round 80).
+#[repr(C)]
+pub struct Uriip4struct {
+    pub data: [core::ffi::c_uchar; 4],
+}
+impl Copy for Uriip4struct {}
+impl Clone for Uriip4struct {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// sockaddr (shared layout, round 80).
+#[repr(C)]
+pub struct Sockaddr<SaFamily> {
+    pub sa_family: SaFamily,
+    pub sa_data: [core::ffi::c_char; 14],
+}
+impl<SaFamily: Copy> Copy for Sockaddr<SaFamily> {}
+impl<SaFamily: Copy> Clone for Sockaddr<SaFamily> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// UriTextRangeStructW (shared layout, round 80).
+#[repr(C)]
+pub struct Uritextrangestructw<Wchar> {
+    pub first: *const Wchar,
+    pub afterLast: *const Wchar,
+}
+impl<Wchar> Copy for Uritextrangestructw<Wchar> {}
+impl<Wchar> Clone for Uritextrangestructw<Wchar> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// UriPathSegmentStructW (shared layout, round 80).
+#[repr(C)]
+pub struct Uripathsegmentstructw<Uritextrangew> {
+    pub text: Uritextrangew,
+    pub next: *mut Self,
+    pub reserved: *mut core::ffi::c_void,
+}
+impl<Uritextrangew: Copy> Copy for Uripathsegmentstructw<Uritextrangew> {}
+impl<Uritextrangew: Copy> Clone for Uripathsegmentstructw<Uritextrangew> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// UriHostDataStructW (shared layout, round 80).
+#[repr(C)]
+pub struct Urihostdatastructw<Uriip4, Uriip6, Uritextrangew> {
+    pub ip4: *mut Uriip4,
+    pub ip6: *mut Uriip6,
+    pub ipFuture: Uritextrangew,
+}
+impl<Uriip4, Uriip6, Uritextrangew: Copy> Copy for Urihostdatastructw<Uriip4, Uriip6, Uritextrangew> {}
+impl<Uriip4, Uriip6, Uritextrangew: Copy> Clone for Urihostdatastructw<Uriip4, Uriip6, Uritextrangew> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// UriUriStructW (shared layout, round 80).
+#[repr(C)]
+pub struct Uriuristructw<Uritextrangew, Urihostdataw, Uripathsegmentw, Uribool> {
+    pub scheme: Uritextrangew,
+    pub userInfo: Uritextrangew,
+    pub hostText: Uritextrangew,
+    pub hostData: Urihostdataw,
+    pub portText: Uritextrangew,
+    pub pathHead: *mut Uripathsegmentw,
+    pub pathTail: *mut Uripathsegmentw,
+    pub query: Uritextrangew,
+    pub fragment: Uritextrangew,
+    pub absolutePath: Uribool,
+    pub owner: Uribool,
+    pub reserved: *mut core::ffi::c_void,
+}
+impl<Uritextrangew: Copy, Urihostdataw: Copy, Uripathsegmentw, Uribool: Copy> Copy for Uriuristructw<Uritextrangew, Urihostdataw, Uripathsegmentw, Uribool> {}
+impl<Uritextrangew: Copy, Urihostdataw: Copy, Uripathsegmentw, Uribool: Copy> Clone for Uriuristructw<Uritextrangew, Urihostdataw, Uripathsegmentw, Uribool> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_hashcontext_object (shared layout, round 80).
+#[repr(C)]
+pub struct PhpHashcontextObject<PhpHashOps, ZendObject> {
+    pub ops: *const PhpHashOps,
+    pub context: *mut core::ffi::c_void,
+    pub options: i64,
+    pub key: *mut core::ffi::c_uchar,
+    pub std: ZendObject,
+}
+impl<PhpHashOps, ZendObject: Copy> Copy for PhpHashcontextObject<PhpHashOps, ZendObject> {}
+impl<PhpHashOps, ZendObject: Copy> Clone for PhpHashcontextObject<PhpHashOps, ZendObject> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_hash_ops (shared layout, round 80).
+#[repr(C)]
+pub struct PhpHashOps<PhpHashInitFunc, PhpHashUpdateFunc, PhpHashFinalFunc, PhpHashCopyFunc, PhpHashSerializeFunc, PhpHashUnserializeFunc> {
+    pub algo: *const core::ffi::c_char,
+    pub hash_init: PhpHashInitFunc,
+    pub hash_update: PhpHashUpdateFunc,
+    pub hash_final: PhpHashFinalFunc,
+    pub hash_copy: PhpHashCopyFunc,
+    pub hash_serialize: PhpHashSerializeFunc,
+    pub hash_unserialize: PhpHashUnserializeFunc,
+    pub serialize_spec: *const core::ffi::c_char,
+    pub digest_size: usize,
+    pub block_size: usize,
+    pub context_size: usize,
+    pub is_crypto: [u8; 1],
+    pub c2rust_padding: [u8; 7],
+    pub context_align: usize,
+}
+impl<PhpHashInitFunc: Copy, PhpHashUpdateFunc: Copy, PhpHashFinalFunc: Copy, PhpHashCopyFunc: Copy, PhpHashSerializeFunc: Copy, PhpHashUnserializeFunc: Copy> Copy for PhpHashOps<PhpHashInitFunc, PhpHashUpdateFunc, PhpHashFinalFunc, PhpHashCopyFunc, PhpHashSerializeFunc, PhpHashUnserializeFunc> {}
+impl<PhpHashInitFunc: Copy, PhpHashUpdateFunc: Copy, PhpHashFinalFunc: Copy, PhpHashCopyFunc: Copy, PhpHashSerializeFunc: Copy, PhpHashUnserializeFunc: Copy> Clone for PhpHashOps<PhpHashInitFunc, PhpHashUpdateFunc, PhpHashFinalFunc, PhpHashCopyFunc, PhpHashSerializeFunc, PhpHashUnserializeFunc> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_basic_globals (shared layout, round 80).
+#[repr(C)]
+pub struct PhpBasicGlobals<Un1, Un2, Str, Zv, Hash, ZendFcallInfo, ZendFcallInfoCache, ZendLlist, Time, PhpStreamStatbuf, UrlAdaptStateEx> {
+    pub user_shutdown_function_names: *mut Hash,
+    pub putenv_ht: Hash,
+    pub strtok_string: *mut Str,
+    pub ctype_string: *mut Str,
+    pub locale_changed: bool,
+    pub strtok_last: *mut core::ffi::c_char,
+    pub strtok_table: [core::ffi::c_char; 256],
+    pub strtok_len: usize,
+    pub user_compare_fci: ZendFcallInfo,
+    pub user_compare_fci_cache: ZendFcallInfoCache,
+    pub user_tick_functions: *mut ZendLlist,
+    pub active_ini_file_section: Zv,
+    pub last_http_headers: Zv,
+    pub page_uid: i64,
+    pub page_gid: i64,
+    pub page_inode: i64,
+    pub page_mtime: Time,
+    pub CurrentStatFile: *mut Str,
+    pub CurrentLStatFile: *mut Str,
+    pub ssb: PhpStreamStatbuf,
+    pub lssb: PhpStreamStatbuf,
+    pub syslog_device: *mut core::ffi::c_char,
+    pub serialize_lock: core::ffi::c_uint,
+    pub serialize: Un1,
+    pub unserialize: Un2,
+    pub url_adapt_session_ex: UrlAdaptStateEx,
+    pub url_adapt_session_hosts_ht: Hash,
+    pub url_adapt_output_ex: UrlAdaptStateEx,
+    pub url_adapt_output_hosts_ht: Hash,
+    pub user_filter_map: *mut Hash,
+    pub umask: core::ffi::c_int,
+    pub unserialize_max_depth: i64,
+}
+impl<Un1: Copy, Un2: Copy, Str, Zv: Copy, Hash: Copy, ZendFcallInfo: Copy, ZendFcallInfoCache: Copy, ZendLlist, Time: Copy, PhpStreamStatbuf: Copy, UrlAdaptStateEx: Copy> Copy for PhpBasicGlobals<Un1, Un2, Str, Zv, Hash, ZendFcallInfo, ZendFcallInfoCache, ZendLlist, Time, PhpStreamStatbuf, UrlAdaptStateEx> {}
+impl<Un1: Copy, Un2: Copy, Str, Zv: Copy, Hash: Copy, ZendFcallInfo: Copy, ZendFcallInfoCache: Copy, ZendLlist, Time: Copy, PhpStreamStatbuf: Copy, UrlAdaptStateEx: Copy> Clone for PhpBasicGlobals<Un1, Un2, Str, Zv, Hash, ZendFcallInfo, ZendFcallInfoCache, ZendLlist, Time, PhpStreamStatbuf, UrlAdaptStateEx> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// url_adapt_state_ex_t (shared layout, round 80).
+#[repr(C)]
+pub struct UrlAdaptStateEx<Hash, SmartStr> {
+    pub tag: SmartStr,
+    pub arg: SmartStr,
+    pub val: SmartStr,
+    pub buf: SmartStr,
+    pub result: SmartStr,
+    pub form_app: SmartStr,
+    pub url_app: SmartStr,
+    pub active: core::ffi::c_int,
+    pub lookup_data: *mut core::ffi::c_char,
+    pub state: core::ffi::c_int,
+    pub type_0: core::ffi::c_int,
+    pub attr_val: SmartStr,
+    pub tag_type: core::ffi::c_int,
+    pub attr_type: core::ffi::c_int,
+    pub tags: *mut Hash,
+}
+impl<Hash, SmartStr: Copy> Copy for UrlAdaptStateEx<Hash, SmartStr> {}
+impl<Hash, SmartStr: Copy> Clone for UrlAdaptStateEx<Hash, SmartStr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// in_addr (shared layout, round 80).
+#[repr(C)]
+pub struct InAddr<InAddrT> {
+    pub s_addr: InAddrT,
+}
+impl<InAddrT: Copy> Copy for InAddr<InAddrT> {}
+impl<InAddrT: Copy> Clone for InAddr<InAddrT> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// smart_string (shared layout, round 80).
+#[repr(C)]
+pub struct SmartString {
+    pub c: *mut core::ffi::c_char,
+    pub len: usize,
+    pub a: usize,
+}
+impl Copy for SmartString {}
+impl Clone for SmartString {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// in6_addr (shared layout, round 80).
+#[repr(C)]
+pub struct In6Addr<Un> {
+    pub __in6_u: Un,
+}
+impl<Un: Copy> Copy for In6Addr<Un> {}
+impl<Un: Copy> Clone for In6Addr<Un> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// sockaddr_in (shared layout, round 80).
+#[repr(C)]
+pub struct SockaddrIn<SaFamily, InPort, InAddr> {
+    pub sin_family: SaFamily,
+    pub sin_port: InPort,
+    pub sin_addr: InAddr,
+    pub sin_zero: [core::ffi::c_uchar; 8],
+}
+impl<SaFamily: Copy, InPort: Copy, InAddr: Copy> Copy for SockaddrIn<SaFamily, InPort, InAddr> {}
+impl<SaFamily: Copy, InPort: Copy, InAddr: Copy> Clone for SockaddrIn<SaFamily, InPort, InAddr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// sockaddr_in6 (shared layout, round 80).
+#[repr(C)]
+pub struct SockaddrIn6<SaFamily, InPort, In6Addr> {
+    pub sin6_family: SaFamily,
+    pub sin6_port: InPort,
+    pub sin6_flowinfo: u32,
+    pub sin6_addr: In6Addr,
+    pub sin6_scope_id: u32,
+}
+impl<SaFamily: Copy, InPort: Copy, In6Addr: Copy> Copy for SockaddrIn6<SaFamily, InPort, In6Addr> {}
+impl<SaFamily: Copy, InPort: Copy, In6Addr: Copy> Clone for SockaddrIn6<SaFamily, InPort, In6Addr> {
     fn clone(&self) -> Self {
         *self
     }

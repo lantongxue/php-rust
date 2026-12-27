@@ -516,14 +516,7 @@ pub struct C2RustUnnamed_25 {
     pub si_uid: __uid_t,
 }
 pub type __sighandler_t = Option<unsafe extern "C" fn(::core::ffi::c_int) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sigaction {
-    pub __sigaction_handler: C2RustUnnamed_26,
-    pub sa_mask: __sigset_t,
-    pub sa_flags: ::core::ffi::c_int,
-    pub sa_restorer: Option<unsafe extern "C" fn() -> ()>,
-}
+pub type sigaction = php_zend_layout::Sigaction<C2RustUnnamed_26, __sigset_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_26 {

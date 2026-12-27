@@ -1011,13 +1011,7 @@ pub type _libxml_doc_props = php_xml_layout::LibxmlDocProps<HashTable>;
 pub type php_libxml_node_ptr = _php_libxml_node_ptr;
 pub type _php_libxml_node_ptr = php_zend_layout::PhpLibxmlNodePtr<xmlNodePtr>;
 pub type php_libxml_node_object = _php_libxml_node_object;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_libxml_node_object {
-    pub node: *mut php_libxml_node_ptr,
-    pub document: *mut php_libxml_ref_obj,
-    pub std: zend_object,
-}
+pub type _php_libxml_node_object = php_zend_layout::PhpLibxmlNodeObject<php_libxml_node_ptr, php_libxml_ref_obj, zend_object>;
 pub type php_libxml_export_node = Option<
     unsafe extern "C" fn(*mut zval) -> *mut ::core::ffi::c_void,
 >;

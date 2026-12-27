@@ -771,61 +771,8 @@ pub struct group {
     pub gr_mem: *mut *mut ::core::ffi::c_char,
 }
 pub type php_basic_globals = _php_basic_globals;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_basic_globals {
-    pub user_shutdown_function_names: *mut HashTable,
-    pub putenv_ht: HashTable,
-    pub strtok_string: *mut zend_string,
-    pub ctype_string: *mut zend_string,
-    pub locale_changed: bool,
-    pub strtok_last: *mut ::core::ffi::c_char,
-    pub strtok_table: [::core::ffi::c_char; 256],
-    pub strtok_len: size_t,
-    pub user_compare_fci: zend_fcall_info,
-    pub user_compare_fci_cache: zend_fcall_info_cache,
-    pub user_tick_functions: *mut zend_llist,
-    pub active_ini_file_section: zval,
-    pub last_http_headers: zval,
-    pub page_uid: zend_long,
-    pub page_gid: zend_long,
-    pub page_inode: zend_long,
-    pub page_mtime: time_t,
-    pub CurrentStatFile: *mut zend_string,
-    pub CurrentLStatFile: *mut zend_string,
-    pub ssb: php_stream_statbuf,
-    pub lssb: php_stream_statbuf,
-    pub syslog_device: *mut ::core::ffi::c_char,
-    pub serialize_lock: ::core::ffi::c_uint,
-    pub serialize: C2RustUnnamed_16,
-    pub unserialize: C2RustUnnamed_15,
-    pub url_adapt_session_ex: url_adapt_state_ex_t,
-    pub url_adapt_session_hosts_ht: HashTable,
-    pub url_adapt_output_ex: url_adapt_state_ex_t,
-    pub url_adapt_output_hosts_ht: HashTable,
-    pub user_filter_map: *mut HashTable,
-    pub umask: ::core::ffi::c_int,
-    pub unserialize_max_depth: zend_long,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct url_adapt_state_ex_t {
-    pub tag: smart_str,
-    pub arg: smart_str,
-    pub val: smart_str,
-    pub buf: smart_str,
-    pub result: smart_str,
-    pub form_app: smart_str,
-    pub url_app: smart_str,
-    pub active: ::core::ffi::c_int,
-    pub lookup_data: *mut ::core::ffi::c_char,
-    pub state: ::core::ffi::c_int,
-    pub type_0: ::core::ffi::c_int,
-    pub attr_val: smart_str,
-    pub tag_type: ::core::ffi::c_int,
-    pub attr_type: ::core::ffi::c_int,
-    pub tags: *mut HashTable,
-}
+pub type _php_basic_globals = php_zend_layout::PhpBasicGlobals<C2RustUnnamed_16, C2RustUnnamed_15, zend_string, zval, HashTable, zend_fcall_info, zend_fcall_info_cache, zend_llist, time_t, php_stream_statbuf, url_adapt_state_ex_t>;
+pub type url_adapt_state_ex_t = php_zend_layout::UrlAdaptStateEx<HashTable, smart_str>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_15 {
