@@ -19683,3 +19683,301 @@ impl Clone for C2rustunnamed18V26 {
         *self
     }
 }
+
+/// C2RustUnnamed_19 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed19V26<SyscallSlong: Copy> {
+    pub ru_msgsnd: core::ffi::c_long,
+    pub __ru_msgsnd_word: SyscallSlong,
+}
+impl<SyscallSlong: Copy> Copy for C2rustunnamed19V26<SyscallSlong> {}
+impl<SyscallSlong: Copy> Clone for C2rustunnamed19V26<SyscallSlong> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_3 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed3V16<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> {
+    pub utf_8: LxbEncodingCtxUtf8,
+    pub gb18030: LxbEncodingCtxGb18030,
+    pub lead: core::ffi::c_uint,
+    pub euc_jp: LxbEncodingCtxEucJp,
+    pub iso_2022_jp: LxbEncodingCtx2022Jp,
+}
+impl<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> Copy for C2rustunnamed3V16<LxbEncodingCtxUtf8, LxbEncodingCtxGb18030, LxbEncodingCtxEucJp, LxbEncodingCtx2022Jp> {}
+impl<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> Clone for C2rustunnamed3V16<LxbEncodingCtxUtf8, LxbEncodingCtxGb18030, LxbEncodingCtxEucJp, LxbEncodingCtx2022Jp> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_0 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed0V16 {
+    pub class: *mut core::ffi::c_char,
+    pub name: *mut core::ffi::c_char,
+}
+impl Copy for C2rustunnamed0V16 {}
+impl Clone for C2rustunnamed0V16 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_2 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed2V12<Un: Copy> {
+    pub pad: [core::ffi::c_char; 52],
+    pub _ext: Un,
+}
+impl<Un: Copy> Copy for C2rustunnamed2V12<Un> {}
+impl<Un: Copy> Clone for C2rustunnamed2V12<Un> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_20 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed20V23<Zv, ZendObject> {
+    pub next_slot: core::ffi::c_int,
+    pub obj_ptr: [*mut ZendObject; 8],
+    pub stack_trace: [Zv; 8],
+}
+impl<Zv: Copy, ZendObject> Copy for C2rustunnamed20V23<Zv, ZendObject> {}
+impl<Zv: Copy, ZendObject> Clone for C2rustunnamed20V23<Zv, ZendObject> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_26 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed26V8 {
+    pub response_code: i64,
+    pub header_len: usize,
+}
+impl Copy for C2rustunnamed26V8 {}
+impl Clone for C2rustunnamed26V8 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_31 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed31V6 {
+    pub ttisgmtcnt: u64,
+    pub ttisstdcnt: u64,
+    pub leapcnt: u64,
+    pub timecnt: u64,
+    pub typecnt: u64,
+    pub charcnt: u64,
+}
+impl Copy for C2rustunnamed31V6 {}
+impl Clone for C2rustunnamed31V6 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_32 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed32V6 {
+    pub ttisgmtcnt: u32,
+    pub ttisstdcnt: u32,
+    pub leapcnt: u32,
+    pub timecnt: u32,
+    pub typecnt: u32,
+    pub charcnt: u32,
+}
+impl Copy for C2rustunnamed32V6 {}
+impl Clone for C2rustunnamed32V6 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_34 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed34V7<Str, Zv: Copy, Hash: Copy, Bucket: Copy, ZendRefcounted: Copy> {
+    pub zv: Zv,
+    pub bucket: Bucket,
+    pub ref_0: ZendRefcounted,
+    pub ht: Hash,
+    pub str_0: *mut Str,
+}
+impl<Str, Zv: Copy, Hash: Copy, Bucket: Copy, ZendRefcounted: Copy> Copy for C2rustunnamed34V7<Str, Zv, Hash, Bucket, ZendRefcounted> {}
+impl<Str, Zv: Copy, Hash: Copy, Bucket: Copy, ZendRefcounted: Copy> Clone for C2rustunnamed34V7<Str, Zv, Hash, Bucket, ZendRefcounted> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_35 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed35V7<Str, Zv: Copy, Hash: Copy, Bucket: Copy, ZendRefcounted: Copy> {
+    pub zv: Zv,
+    pub bucket: Bucket,
+    pub ref_0: ZendRefcounted,
+    pub ht: Hash,
+    pub str_0: *mut Str,
+}
+impl<Str, Zv: Copy, Hash: Copy, Bucket: Copy, ZendRefcounted: Copy> Copy for C2rustunnamed35V7<Str, Zv, Hash, Bucket, ZendRefcounted> {}
+impl<Str, Zv: Copy, Hash: Copy, Bucket: Copy, ZendRefcounted: Copy> Clone for C2rustunnamed35V7<Str, Zv, Hash, Bucket, ZendRefcounted> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_36 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed36V6<Zv: Copy, ZendRefcounted, Bucket> {
+    pub zv: *mut Zv,
+    pub ref_0: *mut ZendRefcounted,
+    pub bucket: *mut Bucket,
+    pub ptr: *mut core::ffi::c_void,
+}
+impl<Zv: Copy, ZendRefcounted, Bucket> Copy for C2rustunnamed36V6<Zv, ZendRefcounted, Bucket> {}
+impl<Zv: Copy, ZendRefcounted, Bucket> Clone for C2rustunnamed36V6<Zv, ZendRefcounted, Bucket> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_37 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed37V4<Zv: Copy, Hash: Copy, ZendRefcounted: Copy> {
+    pub zv: Zv,
+    pub ref_0: ZendRefcounted,
+    pub ht: Hash,
+}
+impl<Zv: Copy, Hash: Copy, ZendRefcounted: Copy> Copy for C2rustunnamed37V4<Zv, Hash, ZendRefcounted> {}
+impl<Zv: Copy, Hash: Copy, ZendRefcounted: Copy> Clone for C2rustunnamed37V4<Zv, Hash, ZendRefcounted> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_38 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed38V3<Un, U64> {
+    pub flags: U64,
+    pub address: U64,
+    pub feat: Un,
+}
+impl<Un: Copy, U64: Copy> Copy for C2rustunnamed38V3<Un, U64> {}
+impl<Un: Copy, U64: Copy> Clone for C2rustunnamed38V3<Un, U64> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_40 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed40V2<Un1: Copy, Un2: Copy, Un3: Copy, Un4: Copy, Un5: Copy> {
+    pub pagefault: Un1,
+    pub fork: Un2,
+    pub remap: Un3,
+    pub remove: Un4,
+    pub reserved: Un5,
+}
+impl<Un1: Copy, Un2: Copy, Un3: Copy, Un4: Copy, Un5: Copy> Copy for C2rustunnamed40V2<Un1, Un2, Un3, Un4, Un5> {}
+impl<Un1: Copy, Un2: Copy, Un3: Copy, Un4: Copy, Un5: Copy> Clone for C2rustunnamed40V2<Un1, Un2, Un3, Un4, Un5> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_41 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed41<SyscallSlong: Copy> {
+    pub ru_nswap: core::ffi::c_long,
+    pub __ru_nswap_word: SyscallSlong,
+}
+impl<SyscallSlong: Copy> Copy for C2rustunnamed41<SyscallSlong> {}
+impl<SyscallSlong: Copy> Clone for C2rustunnamed41<SyscallSlong> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_42 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed42<SyscallSlong: Copy> {
+    pub ru_majflt: core::ffi::c_long,
+    pub __ru_majflt_word: SyscallSlong,
+}
+impl<SyscallSlong: Copy> Copy for C2rustunnamed42<SyscallSlong> {}
+impl<SyscallSlong: Copy> Clone for C2rustunnamed42<SyscallSlong> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_43 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed43<SyscallSlong: Copy> {
+    pub ru_minflt: core::ffi::c_long,
+    pub __ru_minflt_word: SyscallSlong,
+}
+impl<SyscallSlong: Copy> Copy for C2rustunnamed43<SyscallSlong> {}
+impl<SyscallSlong: Copy> Clone for C2rustunnamed43<SyscallSlong> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_44 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed44<SyscallSlong: Copy> {
+    pub ru_isrss: core::ffi::c_long,
+    pub __ru_isrss_word: SyscallSlong,
+}
+impl<SyscallSlong: Copy> Copy for C2rustunnamed44<SyscallSlong> {}
+impl<SyscallSlong: Copy> Clone for C2rustunnamed44<SyscallSlong> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_45 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed45<SyscallSlong: Copy> {
+    pub ru_idrss: core::ffi::c_long,
+    pub __ru_idrss_word: SyscallSlong,
+}
+impl<SyscallSlong: Copy> Copy for C2rustunnamed45<SyscallSlong> {}
+impl<SyscallSlong: Copy> Clone for C2rustunnamed45<SyscallSlong> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_46 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed46<SyscallSlong: Copy> {
+    pub ru_ixrss: core::ffi::c_long,
+    pub __ru_ixrss_word: SyscallSlong,
+}
+impl<SyscallSlong: Copy> Copy for C2rustunnamed46<SyscallSlong> {}
+impl<SyscallSlong: Copy> Clone for C2rustunnamed46<SyscallSlong> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_47 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed47<SyscallSlong: Copy> {
+    pub ru_maxrss: core::ffi::c_long,
+    pub __ru_maxrss_word: SyscallSlong,
+}
+impl<SyscallSlong: Copy> Copy for C2rustunnamed47<SyscallSlong> {}
+impl<SyscallSlong: Copy> Clone for C2rustunnamed47<SyscallSlong> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

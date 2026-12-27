@@ -1289,32 +1289,11 @@ pub struct _phpdbg_watch_collision {
 }
 pub type phpdbg_watchpoint_t = _phpdbg_watchpoint_t;
 pub type _phpdbg_watchpoint_t = php_zend_layout::PhpdbgWatchpoint<C2RustUnnamed_36, C2RustUnnamed_35, HashTable, phpdbg_watchtype, zend_refcounted, phpdbg_watch_collision>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_35 {
-    pub zv: zval,
-    pub bucket: Bucket,
-    pub ref_0: zend_refcounted,
-    pub ht: HashTable,
-    pub str_0: *mut zend_string,
-}
+pub type C2RustUnnamed_35 = php_zend_layout::C2rustunnamed35V7<zend_string, zval, HashTable, Bucket, zend_refcounted>;
 pub type phpdbg_watch_collision = _phpdbg_watch_collision;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_36 {
-    pub zv: *mut zval,
-    pub ref_0: *mut zend_refcounted,
-    pub bucket: *mut Bucket,
-    pub ptr: *mut ::core::ffi::c_void,
-}
+pub type C2RustUnnamed_36 = php_zend_layout::C2rustunnamed36V6<zval, zend_refcounted, Bucket>;
 pub type _phpdbg_watch_element = php_zend_layout::PhpdbgWatchElement<C2RustUnnamed_37, zend_string, HashTable, phpdbg_watchpoint_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_37 {
-    pub zv: zval,
-    pub ref_0: zend_refcounted,
-    pub ht: HashTable,
-}
+pub type C2RustUnnamed_37 = php_zend_layout::C2rustunnamed37V4<zval, HashTable, zend_refcounted>;
 pub type phpdbg_watch_element = _phpdbg_watch_element;
 pub type _phpdbg_breakbase_t = php_zend_layout::PhpdbgBreakbase;
 pub type phpdbg_breakbase_t = _phpdbg_breakbase_t;

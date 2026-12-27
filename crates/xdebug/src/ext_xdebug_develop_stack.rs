@@ -893,12 +893,7 @@ pub type C2RustUnnamed_25 = php_zend_layout::C2rustunnamed25V11;
 pub type _sapi_globals_struct = php_zend_layout::SapiGlobals<sapi_request_info, sapi_headers_struct, zend_stat_t, HashTable, zval, zend_fcall_info_cache, sapi_request_parse_body_context>;
 pub type sapi_globals_struct = _sapi_globals_struct;
 pub type sapi_header_line = php_zend_layout::SapiHeaderLine<C2RustUnnamed_26>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_26 {
-    pub response_code: zend_long,
-    pub header_len: size_t,
-}
+pub type C2RustUnnamed_26 = php_zend_layout::C2rustunnamed26V8;
 pub type xdebug_arg = php_zend_layout::XdebugArg;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_TRUE: ::core::ffi::c_int = 3;

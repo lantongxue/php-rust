@@ -1075,48 +1075,13 @@ pub type C2RustUnnamed_37 = php_zend_layout::C2rustunnamed37V3<__syscall_slong_t
 pub type C2RustUnnamed_38 = php_zend_layout::C2rustunnamed38<__syscall_slong_t>;
 pub type C2RustUnnamed_39 = php_zend_layout::C2rustunnamed39<__syscall_slong_t>;
 pub type C2RustUnnamed_40 = php_zend_layout::C2rustunnamed40<__syscall_slong_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_41 {
-    pub ru_nswap: ::core::ffi::c_long,
-    pub __ru_nswap_word: __syscall_slong_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_42 {
-    pub ru_majflt: ::core::ffi::c_long,
-    pub __ru_majflt_word: __syscall_slong_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_43 {
-    pub ru_minflt: ::core::ffi::c_long,
-    pub __ru_minflt_word: __syscall_slong_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_44 {
-    pub ru_isrss: ::core::ffi::c_long,
-    pub __ru_isrss_word: __syscall_slong_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_45 {
-    pub ru_idrss: ::core::ffi::c_long,
-    pub __ru_idrss_word: __syscall_slong_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_46 {
-    pub ru_ixrss: ::core::ffi::c_long,
-    pub __ru_ixrss_word: __syscall_slong_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_47 {
-    pub ru_maxrss: ::core::ffi::c_long,
-    pub __ru_maxrss_word: __syscall_slong_t,
-}
+pub type C2RustUnnamed_41 = php_zend_layout::C2rustunnamed41<__syscall_slong_t>;
+pub type C2RustUnnamed_42 = php_zend_layout::C2rustunnamed42<__syscall_slong_t>;
+pub type C2RustUnnamed_43 = php_zend_layout::C2rustunnamed43<__syscall_slong_t>;
+pub type C2RustUnnamed_44 = php_zend_layout::C2rustunnamed44<__syscall_slong_t>;
+pub type C2RustUnnamed_45 = php_zend_layout::C2rustunnamed45<__syscall_slong_t>;
+pub type C2RustUnnamed_46 = php_zend_layout::C2rustunnamed46<__syscall_slong_t>;
+pub type C2RustUnnamed_47 = php_zend_layout::C2rustunnamed47<__syscall_slong_t>;
 pub type __priority_which = ::core::ffi::c_uint;
 pub const PRIO_USER: __priority_which = 2;
 pub const PRIO_PGRP: __priority_which = 1;

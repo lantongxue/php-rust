@@ -470,12 +470,7 @@ pub union C2RustUnnamed_18 {
     pub ru_msgrcv: ::core::ffi::c_long,
     pub __ru_msgrcv_word: __syscall_slong_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_19 {
-    pub ru_msgsnd: ::core::ffi::c_long,
-    pub __ru_msgsnd_word: __syscall_slong_t,
-}
+pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V26<__syscall_slong_t>;
 pub type C2RustUnnamed_20 = php_zend_layout::C2rustunnamed20V20<__syscall_slong_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -524,26 +519,8 @@ pub type timelib_posix_trans_info = _timelib_posix_trans_info;
 pub type _timelib_posix_str = php_zend_layout::TimelibPosixStr<timelib_sll, timelib_posix_trans_info>;
 pub type timelib_posix_str = _timelib_posix_str;
 pub type _timelib_tzinfo = php_zend_layout::TimelibTzinfo<C2RustUnnamed_32, C2RustUnnamed_31, ttinfo, tlinfo, tlocinfo, timelib_posix_str>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_31 {
-    pub ttisgmtcnt: uint64_t,
-    pub ttisstdcnt: uint64_t,
-    pub leapcnt: uint64_t,
-    pub timecnt: uint64_t,
-    pub typecnt: uint64_t,
-    pub charcnt: uint64_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_32 {
-    pub ttisgmtcnt: uint32_t,
-    pub ttisstdcnt: uint32_t,
-    pub leapcnt: uint32_t,
-    pub timecnt: uint32_t,
-    pub typecnt: uint32_t,
-    pub charcnt: uint32_t,
-}
+pub type C2RustUnnamed_31 = php_zend_layout::C2rustunnamed31V6;
+pub type C2RustUnnamed_32 = php_zend_layout::C2rustunnamed32V6;
 pub type timelib_tzinfo = _timelib_tzinfo;
 pub type _timelib_time_offset = php_zend_layout::TimelibTimeOffset<timelib_sll>;
 pub type timelib_time_offset = _timelib_time_offset;

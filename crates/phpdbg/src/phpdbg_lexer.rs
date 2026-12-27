@@ -485,15 +485,7 @@ pub type _phpdbg_watch_element = php_zend_layout::PhpdbgWatchElement<C2RustUnnam
 pub type C2RustUnnamed_33 = php_zend_layout::C2rustunnamed33V2<zval, HashTable, zend_refcounted>;
 pub type phpdbg_watchpoint_t = _phpdbg_watchpoint_t;
 pub type _phpdbg_watchpoint_t = php_zend_layout::PhpdbgWatchpoint<C2RustUnnamed_35, C2RustUnnamed_34, HashTable, phpdbg_watchtype, zend_refcounted, phpdbg_watch_collision>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_34 {
-    pub zv: zval,
-    pub bucket: Bucket,
-    pub ref_0: zend_refcounted,
-    pub ht: HashTable,
-    pub str_0: *mut zend_string,
-}
+pub type C2RustUnnamed_34 = php_zend_layout::C2rustunnamed34V7<zend_string, zval, HashTable, Bucket, zend_refcounted>;
 pub type phpdbg_watch_collision = _phpdbg_watch_collision;
 #[derive(Copy, Clone)]
 #[repr(C)]

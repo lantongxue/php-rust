@@ -248,12 +248,7 @@ pub struct __res_state {
     pub _flags: ::core::ffi::c_uint,
     pub _u: C2RustUnnamed_2,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_2 {
-    pub pad: [::core::ffi::c_char; 52],
-    pub _ext: C2RustUnnamed_3,
-}
+pub type C2RustUnnamed_2 = php_zend_layout::C2rustunnamed2V12<C2RustUnnamed_3>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_3 {
