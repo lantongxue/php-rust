@@ -20217,3 +20217,73 @@ impl Clone for C2rustunnamed18V29 {
         *self
     }
 }
+
+/// C2RustUnnamed_18 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed18V30<Str, Zv> {
+    pub flags: i64,
+    pub zstr: *mut Str,
+    pub zchildren: Zv,
+    pub zcache: Zv,
+}
+impl<Str, Zv: Copy> Copy for C2rustunnamed18V30<Str, Zv> {}
+impl<Str, Zv: Copy> Clone for C2rustunnamed18V30<Str, Zv> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_3 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed3V19<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> {
+    pub utf_8: LxbEncodingCtxUtf8,
+    pub gb18030: LxbEncodingCtxGb18030,
+    pub lead: core::ffi::c_uint,
+    pub euc_jp: LxbEncodingCtxEucJp,
+    pub iso_2022_jp: LxbEncodingCtx2022Jp,
+}
+impl<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> Copy for C2rustunnamed3V19<LxbEncodingCtxUtf8, LxbEncodingCtxGb18030, LxbEncodingCtxEucJp, LxbEncodingCtx2022Jp> {}
+impl<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> Clone for C2rustunnamed3V19<LxbEncodingCtxUtf8, LxbEncodingCtxGb18030, LxbEncodingCtxEucJp, LxbEncodingCtx2022Jp> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_1 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed1V16 {
+    pub local_path: *mut XdebugStr,
+    pub line_ranges: *mut XdebugVector,
+}
+impl Copy for C2rustunnamed1V16 {}
+impl Clone for C2rustunnamed1V16 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_4 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed4V7<InAddr> {
+    pub addr: InAddr,
+    pub mask: u32,
+}
+impl<InAddr: Copy> Copy for C2rustunnamed4V7<InAddr> {}
+impl<InAddr: Copy> Clone for C2rustunnamed4V7<InAddr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_21 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed21V18<SyscallSlong: Copy> {
+    pub ru_inblock: core::ffi::c_long,
+    pub __ru_inblock_word: SyscallSlong,
+}
+impl<SyscallSlong: Copy> Copy for C2rustunnamed21V18<SyscallSlong> {}
+impl<SyscallSlong: Copy> Clone for C2rustunnamed21V18<SyscallSlong> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

@@ -882,14 +882,7 @@ pub struct C2RustUnnamed_17 {
     pub zarrayit: zval,
     pub iterator: *mut zend_object_iterator,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_18 {
-    pub flags: zend_long,
-    pub zstr: *mut zend_string,
-    pub zchildren: zval,
-    pub zcache: zval,
-}
+pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V30<zend_string, zval>;
 pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V24;
 pub type dual_it_type = ::core::ffi::c_int;
 pub const DIT_Unknown: dual_it_type = -1;

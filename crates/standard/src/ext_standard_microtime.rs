@@ -472,12 +472,7 @@ pub union C2RustUnnamed_18 {
 }
 pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V26<__syscall_slong_t>;
 pub type C2RustUnnamed_20 = php_zend_layout::C2rustunnamed20V20<__syscall_slong_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_21 {
-    pub ru_inblock: ::core::ffi::c_long,
-    pub __ru_inblock_word: __syscall_slong_t,
-}
+pub type C2RustUnnamed_21 = php_zend_layout::C2rustunnamed21V18<__syscall_slong_t>;
 pub type C2RustUnnamed_22 = php_zend_layout::C2rustunnamed22V14<__syscall_slong_t>;
 pub type C2RustUnnamed_23 = php_zend_layout::C2rustunnamed23V12<__syscall_slong_t>;
 pub type C2RustUnnamed_24 = php_zend_layout::C2rustunnamed24V9<__syscall_slong_t>;

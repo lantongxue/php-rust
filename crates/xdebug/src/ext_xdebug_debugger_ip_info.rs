@@ -260,12 +260,7 @@ pub struct C2RustUnnamed_3 {
     pub nsaddrs: [*mut sockaddr_in6; 3],
     pub __glibc_reserved: [::core::ffi::c_uint; 2],
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_4 {
-    pub addr: in_addr,
-    pub mask: uint32_t,
-}
+pub type C2RustUnnamed_4 = php_zend_layout::C2rustunnamed4V7<in_addr>;
 pub type res_state = *mut __res_state;
 pub const PF_INET: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const PF_NETLINK: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
