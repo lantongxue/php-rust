@@ -775,12 +775,7 @@ pub struct var_dtor_entries {
     pub next: *mut ::core::ffi::c_void,
     pub data: [zval; 255],
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_16 {
-    pub data: *mut php_serialize_data,
-    pub level: ::core::ffi::c_uint,
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V8<php_serialize_data>;
 pub type php_basic_globals = _php_basic_globals;
 pub type php_unserialize_data_t = *mut php_unserialize_data;
 pub const INT64_MIN: i64 = i64::MIN;

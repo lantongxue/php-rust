@@ -981,12 +981,7 @@ pub struct RedisSock {
 pub type fold_item = php_zend_layout::FoldItem<FailableResultCallback, RedisCmdCtx>;
 pub type RedisCmdCtx = php_zend_layout::Rediscmdctx<C2RustUnnamed_15, RedisCmdCtxDtor>;
 pub type RedisCmdCtxDtor = unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ();
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_15 {
-    pub ptr: *mut ::core::ffi::c_void,
-    pub mode: RedisCtxMode,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V8<RedisCtxMode>;
 pub type RedisCtxMode = ::core::ffi::c_uint;
 pub const REDIS_CTX_HELLO_VERSION: RedisCtxMode = 23;
 pub const REDIS_CTX_HELLO_SERVER: RedisCtxMode = 22;

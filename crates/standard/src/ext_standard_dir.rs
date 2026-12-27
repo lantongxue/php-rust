@@ -796,12 +796,7 @@ pub struct C2RustUnnamed_15 {
     pub data: *mut php_unserialize_data,
     pub level: ::core::ffi::c_uint,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_16 {
-    pub data: *mut php_serialize_data,
-    pub level: ::core::ffi::c_uint,
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V8<php_serialize_data>;
 pub type php_basic_globals = _php_basic_globals;
 pub const SEEK_SET: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZEND_PATHS_SEPARATOR: ::core::ffi::c_int = ':' as i32;

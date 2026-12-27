@@ -12184,3 +12184,42 @@ impl<Hash: Copy, Generator> Clone for C2rustunnamed28V2<Hash, Generator> {
         *self
     }
 }
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed15V8<Redisctxmode: Copy> {
+    pub ptr: *mut core::ffi::c_void,
+    pub mode: Redisctxmode,
+}
+impl<Redisctxmode: Copy> Copy for C2rustunnamed15V8<Redisctxmode> {}
+impl<Redisctxmode: Copy> Clone for C2rustunnamed15V8<Redisctxmode> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed16V8<PhpSerializeData> {
+    pub data: *mut PhpSerializeData,
+    pub level: core::ffi::c_uint,
+}
+impl<PhpSerializeData> Copy for C2rustunnamed16V8<PhpSerializeData> {}
+impl<PhpSerializeData> Clone for C2rustunnamed16V8<PhpSerializeData> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed17V8 {
+    pub size: core::ffi::c_uint,
+    pub last_branch_nr: *mut core::ffi::c_int,
+}
+impl Copy for C2rustunnamed17V8 {}
+impl Clone for C2rustunnamed17V8 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
