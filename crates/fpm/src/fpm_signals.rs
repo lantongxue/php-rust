@@ -93,13 +93,7 @@ pub union C2RustUnnamed {
     pub _sigpoll: C2RustUnnamed_1,
     pub _sigsys: C2RustUnnamed_0,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_0 {
-    pub _call_addr: *mut ::core::ffi::c_void,
-    pub _syscall: ::core::ffi::c_int,
-    pub _arch: ::core::ffi::c_uint,
-}
+pub type C2RustUnnamed_0 = php_zend_layout::C2rustunnamed0V7;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_1 {

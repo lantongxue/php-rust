@@ -499,12 +499,7 @@ pub union C2RustUnnamed_21 {
     pub leaf: *mut zend_generator,
     pub root: *mut zend_generator,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_22 {
-    pub ht: *mut HashTable,
-    pub single: *mut zend_generator,
-}
+pub type C2RustUnnamed_22 = php_zend_layout::C2rustunnamed22V7<HashTable, zend_generator>;
 pub type xdebug_profiler_globals_t = _xdebug_profiler_globals_t;
 pub type _xdebug_profiler_globals_t = php_zend_layout::XdebugProfilerGlobals<xdebug_hash, xdebug_file>;
 pub const EOF: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);

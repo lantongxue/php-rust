@@ -11955,3 +11955,94 @@ impl Clone for C2rustunnamed17V7 {
         *self
     }
 }
+
+/// C2RustUnnamed_18 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed18V7<FuncAuthPluginGetAuthData, FuncAuthPluginHandleServerResponse> {
+    pub get_auth_data: FuncAuthPluginGetAuthData,
+    pub handle_server_response: FuncAuthPluginHandleServerResponse,
+}
+impl<FuncAuthPluginGetAuthData: Copy, FuncAuthPluginHandleServerResponse: Copy> Copy for C2rustunnamed18V7<FuncAuthPluginGetAuthData, FuncAuthPluginHandleServerResponse> {}
+impl<FuncAuthPluginGetAuthData: Copy, FuncAuthPluginHandleServerResponse: Copy> Clone for C2rustunnamed18V7<FuncAuthPluginGetAuthData, FuncAuthPluginHandleServerResponse> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_19 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed19V7<XdebugBaseGlobals, XdebugCoverageGlobals, XdebugDebuggerGlobals, XdebugDevelopGlobals, XdebugGcStatsGlobals, XdebugLibraryGlobals, XdebugProfilerGlobals, XdebugTracingGlobals> {
+    pub base: XdebugBaseGlobals,
+    pub coverage: XdebugCoverageGlobals,
+    pub debugger: XdebugDebuggerGlobals,
+    pub develop: XdebugDevelopGlobals,
+    pub gc_stats: XdebugGcStatsGlobals,
+    pub library: XdebugLibraryGlobals,
+    pub profiler: XdebugProfilerGlobals,
+    pub tracing: XdebugTracingGlobals,
+}
+impl<XdebugBaseGlobals: Copy, XdebugCoverageGlobals: Copy, XdebugDebuggerGlobals: Copy, XdebugDevelopGlobals: Copy, XdebugGcStatsGlobals: Copy, XdebugLibraryGlobals: Copy, XdebugProfilerGlobals: Copy, XdebugTracingGlobals: Copy> Copy for C2rustunnamed19V7<XdebugBaseGlobals, XdebugCoverageGlobals, XdebugDebuggerGlobals, XdebugDevelopGlobals, XdebugGcStatsGlobals, XdebugLibraryGlobals, XdebugProfilerGlobals, XdebugTracingGlobals> {}
+impl<XdebugBaseGlobals: Copy, XdebugCoverageGlobals: Copy, XdebugDebuggerGlobals: Copy, XdebugDevelopGlobals: Copy, XdebugGcStatsGlobals: Copy, XdebugLibraryGlobals: Copy, XdebugProfilerGlobals: Copy, XdebugTracingGlobals: Copy> Clone for C2rustunnamed19V7<XdebugBaseGlobals, XdebugCoverageGlobals, XdebugDebuggerGlobals, XdebugDevelopGlobals, XdebugGcStatsGlobals, XdebugLibraryGlobals, XdebugProfilerGlobals, XdebugTracingGlobals> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_0 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed0V7 {
+    pub _call_addr: *mut core::ffi::c_void,
+    pub _syscall: core::ffi::c_int,
+    pub _arch: core::ffi::c_uint,
+}
+impl Copy for C2rustunnamed0V7 {}
+impl Clone for C2rustunnamed0V7 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_20 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed20V7<File, Gzfile> {
+    pub normal: *mut File,
+    pub gz: Gzfile,
+}
+impl<File, Gzfile: Copy> Copy for C2rustunnamed20V7<File, Gzfile> {}
+impl<File, Gzfile: Copy> Clone for C2rustunnamed20V7<File, Gzfile> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_21 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed21V7<XdebugBaseGlobals, XdebugCoverageGlobals, XdebugDebuggerGlobals, XdebugDevelopGlobals, XdebugGcStatsGlobals, XdebugLibraryGlobals, XdebugProfilerGlobals, XdebugTracingGlobals> {
+    pub base: XdebugBaseGlobals,
+    pub coverage: XdebugCoverageGlobals,
+    pub debugger: XdebugDebuggerGlobals,
+    pub develop: XdebugDevelopGlobals,
+    pub gc_stats: XdebugGcStatsGlobals,
+    pub library: XdebugLibraryGlobals,
+    pub profiler: XdebugProfilerGlobals,
+    pub tracing: XdebugTracingGlobals,
+}
+impl<XdebugBaseGlobals: Copy, XdebugCoverageGlobals: Copy, XdebugDebuggerGlobals: Copy, XdebugDevelopGlobals: Copy, XdebugGcStatsGlobals: Copy, XdebugLibraryGlobals: Copy, XdebugProfilerGlobals: Copy, XdebugTracingGlobals: Copy> Copy for C2rustunnamed21V7<XdebugBaseGlobals, XdebugCoverageGlobals, XdebugDebuggerGlobals, XdebugDevelopGlobals, XdebugGcStatsGlobals, XdebugLibraryGlobals, XdebugProfilerGlobals, XdebugTracingGlobals> {}
+impl<XdebugBaseGlobals: Copy, XdebugCoverageGlobals: Copy, XdebugDebuggerGlobals: Copy, XdebugDevelopGlobals: Copy, XdebugGcStatsGlobals: Copy, XdebugLibraryGlobals: Copy, XdebugProfilerGlobals: Copy, XdebugTracingGlobals: Copy> Clone for C2rustunnamed21V7<XdebugBaseGlobals, XdebugCoverageGlobals, XdebugDebuggerGlobals, XdebugDevelopGlobals, XdebugGcStatsGlobals, XdebugLibraryGlobals, XdebugProfilerGlobals, XdebugTracingGlobals> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_22 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed22V7<Hash: Copy, Generator> {
+    pub ht: *mut Hash,
+    pub single: *mut Generator,
+}
+impl<Hash: Copy, Generator> Copy for C2rustunnamed22V7<Hash, Generator> {}
+impl<Hash: Copy, Generator> Clone for C2rustunnamed22V7<Hash, Generator> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

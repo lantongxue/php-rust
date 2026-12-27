@@ -489,18 +489,7 @@ pub type xdebug_profile = php_zend_layout::XdebugProfile<xdebug_llist>;
 pub type xdebug_var_name = php_zend_layout::XdebugVarName<zend_string, zval>;
 pub type xdebug_func = _xdebug_func;
 pub type _xdebug_func = php_zend_layout::XdebugFunc<zend_string>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_19 {
-    pub base: xdebug_base_globals_t,
-    pub coverage: xdebug_coverage_globals_t,
-    pub debugger: xdebug_debugger_globals_t,
-    pub develop: xdebug_develop_globals_t,
-    pub gc_stats: xdebug_gc_stats_globals_t,
-    pub library: xdebug_library_globals_t,
-    pub profiler: xdebug_profiler_globals_t,
-    pub tracing: xdebug_tracing_globals_t,
-}
+pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V7<xdebug_base_globals_t, xdebug_coverage_globals_t, xdebug_debugger_globals_t, xdebug_develop_globals_t, xdebug_gc_stats_globals_t, xdebug_library_globals_t, xdebug_profiler_globals_t, xdebug_tracing_globals_t>;
 pub type xdebug_tracing_globals_t = _xdebug_tracing_globals_t;
 pub type _xdebug_tracing_globals_t = php_zend_layout::XdebugTracingGlobals<xdebug_trace_handler_t>;
 pub type xdebug_trace_handler_t = php_zend_layout::XdebugTraceHandler<zend_string, zval, zend_generator, function_stack_entry>;
