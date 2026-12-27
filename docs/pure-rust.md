@@ -4404,3 +4404,50 @@ ssize_t 守卫 + tree 锚点守卫）；剩余 >=3 副本族
 mysqlnd st_* 环锚点、lxb 环锚点、已入 layout
 型参数对齐）。standard offset 下一片 3240。
 php-test 不刷新。
+
+## 第 95 轮（2026-12-27，先去重后 unsafe 化）
+
+用户 2026-12-27 23:34 CST 原话：「那就先去重，
+然后再 unsafe 化」。即先全力 unnamed/均匀小族
+布局副本去重打完地基，再转 safe 化叶子 crate 与
+class_entry 名义化消 unsafe 本身；去重基本打完
+（剩余锚点/环登记清楚）时在本台账标记转段。
+unsafe 近期持平是先去重的预期。
+
+无合并：主线整轮仍 R630，无维护提交。
+b1 zend/dom/xdebug/msgpack 小族 24 型
+（d8f3caa3；首验 E0116 _realpath_cache_bucket
+固有 impl 如实记录，锚点恢复后重验）。
+b2 event/pdo 小族 14 型（085995ad；首验
+E0391 pdo_pgsql 环，锚点恢复后重验）。
+b3 unnamed 小变体 22 型 37 处（101610ab）。
+b4 lexbor diyfp/document_css（01aba001；首验
+E0391 encoding_data/css_rule/document_type 环，
+锚点恢复后重验）。
+b5 misc 小族 6 型（2c0d5805；首验多次失败
+如实记录：max_align_t 注释词误作泛型参数锚点
++删 layout 块，E0116 _php_output_buffer/zlog_stream
+固有 impl，E0391 dba_info/php_dom_obj_map_handler/
+RedisSock/clusterFoldItem 环，均锚点恢复后重验）。
+验证：zend-type-core 单测 239、zend-layout 15、
+lexbor-layout 2、xml-layout 1；各批 oracle 冒烟
+逐字节一致；standard offset3240 38 过/2 跳、
+3280 38/2、3320 35 过/1 Rust 失败/5 跳
+（crypt_blowfish 已知时序抖动，复跑同为该项，
+首跑保留）、3360 34/6 跳、3400 38/2；
+php -m Rust 79 行差仅 oracle 缺 PECL。
+构建 46–216 秒、等锁 0；sccache 不开。
+VPS 剩 15G、target 2.7G。
+度量拆分（grep -raIo 出现次数）：unsafe 本身
+90,406→90,407、extern "C" 87,384→87,385
+（去重阶段预期持平，微升为 layout 文本）；
+去重 *mut 415,607→415,527（副本删除）。
+forbid crate 15 个，crate 总数 93。
+尚未真正纯 Rust，不假装已纯。
+下一步：按用户顺序先去重——剩余 >=3 副本族
+续清（unnamed 下一变体、mysqlnd st_* 环锚点、
+lxb 环锚点、已入 layout 型参数对齐），去重
+基本打完并登记剩余锚点/环后标记转段，再转
+safe 化叶子 crate 与 class_entry 名义化；
+批次边界合并主线必要维护提交。standard
+offset 下一片 3440。php-test 不刷新。
