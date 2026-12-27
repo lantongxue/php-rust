@@ -43,14 +43,7 @@ extern "C" {
     ) -> ::core::ffi::c_int;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct __va_list_tag {
-    pub gp_offset: ::core::ffi::c_uint,
-    pub fp_offset: ::core::ffi::c_uint,
-    pub overflow_arg_area: *mut ::core::ffi::c_void,
-    pub reg_save_area: *mut ::core::ffi::c_void,
-}
+pub type __va_list_tag = php_zend_layout::VaListTag;
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;
@@ -399,28 +392,9 @@ pub type zend_stream_reader_t = Option<
 pub type zend_stream_closer_t = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_stream {
-    pub handle: *mut ::core::ffi::c_void,
-    pub isatty: ::core::ffi::c_int,
-    pub reader: zend_stream_reader_t,
-    pub fsizer: zend_stream_fsizer_t,
-    pub closer: zend_stream_closer_t,
-}
+pub type _zend_stream = php_zend_layout::ZendStream;
 pub type zend_stream = _zend_stream;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_file_handle {
-    pub handle: C2RustUnnamed_15,
-    pub filename: *mut zend_string,
-    pub opened_path: *mut zend_string,
-    pub type_0: uint8_t,
-    pub primary_script: bool,
-    pub in_list: bool,
-    pub buf: *mut ::core::ffi::c_char,
-    pub len: size_t,
-}
+pub type _zend_file_handle = php_zend_layout::ZendFileHandle<C2RustUnnamed_15, zend_string>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_15 {

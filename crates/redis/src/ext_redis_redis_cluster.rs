@@ -1760,15 +1760,7 @@ pub type zend_lazy_objects_store = _zend_lazy_objects_store;
 pub type zend_strtod_bigint = _zend_strtod_bigint;
 pub type _zend_strtod_state = php_zend_layout::ZendStrtodState<zend_strtod_bigint>;
 pub type zend_strtod_state = _zend_strtod_state;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_class_constant {
-    pub value: zval,
-    pub doc_comment: *mut zend_string,
-    pub attributes: *mut HashTable,
-    pub ce: *mut zend_class_entry,
-    pub type_0: zend_type,
-}
+pub type _zend_class_constant = php_zend_layout::ZendClassConstant<zval, zend_string, HashTable, zend_class_entry, zend_type>;
 pub type zend_class_constant = _zend_class_constant;
 pub type __jmp_buf = [::core::ffi::c_long; 8];
 pub type __jmp_buf_tag = php_zend_layout::JmpBufTag;
@@ -2276,15 +2268,7 @@ pub struct sapi_header_struct {
     pub header: *mut ::core::ffi::c_char,
     pub header_len: size_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sapi_headers_struct {
-    pub headers: zend_llist,
-    pub http_response_code: ::core::ffi::c_int,
-    pub send_default_content_type: ::core::ffi::c_uchar,
-    pub mimetype: *mut ::core::ffi::c_char,
-    pub http_status_line: *mut ::core::ffi::c_char,
-}
+pub type sapi_headers_struct = php_zend_layout::SapiHeaders<zend_llist>;
 pub type sapi_header_op_enum = ::core::ffi::c_uint;
 pub const SAPI_HEADER_SET_STATUS: sapi_header_op_enum = 5;
 pub const SAPI_HEADER_DELETE_ALL: sapi_header_op_enum = 4;

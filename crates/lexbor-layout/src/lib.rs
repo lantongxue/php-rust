@@ -490,3 +490,19 @@ const _: () = {
     assert!(core::mem::size_of::<LxbHtmlTokenizer<u8, u8, u8>>() == 264);
     assert!(core::mem::offset_of!(LxbHtmlTokenizer<u8, u8, u8>, base) == 248);
 };
+
+/// lexbor_sbst_entry_static_t (lexbor/core/sbst.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct LexborSbstEntryStatic {
+    pub key: u8,
+    pub value: [u8; 6],
+    pub value_len: core::ffi::c_uchar,
+    pub left: core::ffi::c_ushort,
+    pub right: core::ffi::c_ushort,
+    pub next: core::ffi::c_ushort,
+}
+
+const _: () = {
+    assert!(core::mem::size_of::<LexborSbstEntryStatic>() == 14);
+};

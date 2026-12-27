@@ -462,15 +462,7 @@ pub struct _zend_ast_fcc {
     pub fptr__ptr: *mut zend_function,
 }
 pub type zend_ast_fcc = _zend_ast_fcc;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_class_constant {
-    pub value: zval,
-    pub doc_comment: *mut zend_string,
-    pub attributes: *mut HashTable,
-    pub ce: *mut zend_class_entry,
-    pub type_0: zend_type,
-}
+pub type _zend_class_constant = php_zend_layout::ZendClassConstant<zval, zend_string, HashTable, zend_class_entry, zend_type>;
 pub type zend_class_constant = _zend_class_constant;
 #[derive(Copy, Clone)]
 #[repr(C)]

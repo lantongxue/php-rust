@@ -499,14 +499,7 @@ extern "C" {
     fn php_libxml_unregister_image_svg_handler() -> zend_result;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct __va_list_tag {
-    pub gp_offset: ::core::ffi::c_uint,
-    pub fp_offset: ::core::ffi::c_uint,
-    pub overflow_arg_area: *mut ::core::ffi::c_void,
-    pub reg_save_area: *mut ::core::ffi::c_void,
-}
+pub type __va_list_tag = php_zend_layout::VaListTag;
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;
@@ -1100,15 +1093,7 @@ pub struct sapi_header_struct {
     pub header: *mut ::core::ffi::c_char,
     pub header_len: size_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sapi_headers_struct {
-    pub headers: zend_llist,
-    pub http_response_code: ::core::ffi::c_int,
-    pub send_default_content_type: ::core::ffi::c_uchar,
-    pub mimetype: *mut ::core::ffi::c_char,
-    pub http_status_line: *mut ::core::ffi::c_char,
-}
+pub type sapi_headers_struct = php_zend_layout::SapiHeaders<zend_llist>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _sapi_module_struct {

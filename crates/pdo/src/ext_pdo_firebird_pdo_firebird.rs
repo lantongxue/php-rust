@@ -594,15 +594,7 @@ pub struct _zend_signal_globals_t {
 pub type zend_signal_globals_t = _zend_signal_globals_t;
 pub type _zend_fcall_info_cache = php_zend_layout::ZendFcallInfoCache<zend_function, zend_class_entry, zend_object>;
 pub type zend_fcall_info_cache = _zend_fcall_info_cache;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_class_constant {
-    pub value: zval,
-    pub doc_comment: *mut zend_string,
-    pub attributes: *mut HashTable,
-    pub ce: *mut zend_class_entry,
-    pub type_0: zend_type,
-}
+pub type _zend_class_constant = php_zend_layout::ZendClassConstant<zval, zend_string, HashTable, zend_class_entry, zend_type>;
 pub type zend_class_constant = _zend_class_constant;
 pub type zend_module_dep = _zend_module_dep;
 pub type zend_function_entry = _zend_function_entry;

@@ -984,28 +984,9 @@ pub type C2RustUnnamed_15 = ::core::ffi::c_uint;
 pub const ZEND_HANDLE_STREAM: C2RustUnnamed_15 = 2;
 pub const ZEND_HANDLE_FP: C2RustUnnamed_15 = 1;
 pub const ZEND_HANDLE_FILENAME: C2RustUnnamed_15 = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_stream {
-    pub handle: *mut ::core::ffi::c_void,
-    pub isatty: ::core::ffi::c_int,
-    pub reader: zend_stream_reader_t,
-    pub fsizer: zend_stream_fsizer_t,
-    pub closer: zend_stream_closer_t,
-}
+pub type _zend_stream = php_zend_layout::ZendStream;
 pub type zend_stream = _zend_stream;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_file_handle {
-    pub handle: C2RustUnnamed_16,
-    pub filename: *mut zend_string,
-    pub opened_path: *mut zend_string,
-    pub type_0: uint8_t,
-    pub primary_script: bool,
-    pub in_list: bool,
-    pub buf: *mut ::core::ffi::c_char,
-    pub len: size_t,
-}
+pub type _zend_file_handle = php_zend_layout::ZendFileHandle<C2RustUnnamed_16, zend_string>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_16 {
@@ -1157,15 +1138,7 @@ pub type _zend_brk_cont_element = php_zend_layout::ZendBrkContElement;
 pub type zend_brk_cont_element = _zend_brk_cont_element;
 pub type _zend_oparray_context = php_zend_layout::ZendOparrayContext<zend_op_array, HashTable, zend_string>;
 pub type zend_oparray_context = _zend_oparray_context;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_class_constant {
-    pub value: zval,
-    pub doc_comment: *mut zend_string,
-    pub attributes: *mut HashTable,
-    pub ce: *mut zend_class_entry,
-    pub type_0: zend_type,
-}
+pub type _zend_class_constant = php_zend_layout::ZendClassConstant<zval, zend_string, HashTable, zend_class_entry, zend_type>;
 pub type zend_class_constant = _zend_class_constant;
 pub type __jmp_buf = [::core::ffi::c_long; 8];
 pub type __jmp_buf_tag = php_zend_layout::JmpBufTag;
@@ -1717,15 +1690,7 @@ pub struct sapi_header_struct {
     pub header: *mut ::core::ffi::c_char,
     pub header_len: size_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sapi_headers_struct {
-    pub headers: zend_llist,
-    pub http_response_code: ::core::ffi::c_int,
-    pub send_default_content_type: ::core::ffi::c_uchar,
-    pub mimetype: *mut ::core::ffi::c_char,
-    pub http_status_line: *mut ::core::ffi::c_char,
-}
+pub type sapi_headers_struct = php_zend_layout::SapiHeaders<zend_llist>;
 pub type sapi_header_op_enum = ::core::ffi::c_uint;
 pub const SAPI_HEADER_SET_STATUS: sapi_header_op_enum = 5;
 pub const SAPI_HEADER_DELETE_ALL: sapi_header_op_enum = 4;
@@ -1918,71 +1883,12 @@ pub struct preload_error {
     pub kind: *const ::core::ffi::c_char,
     pub name: *const ::core::ffi::c_char,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sapi_request_info {
-    pub request_method: *const ::core::ffi::c_char,
-    pub query_string: *mut ::core::ffi::c_char,
-    pub cookie_data: *mut ::core::ffi::c_char,
-    pub content_length: zend_long,
-    pub path_translated: *mut ::core::ffi::c_char,
-    pub request_uri: *mut ::core::ffi::c_char,
-    pub request_body: *mut _php_stream,
-    pub content_type: *const ::core::ffi::c_char,
-    pub headers_only: bool,
-    pub no_headers: bool,
-    pub headers_read: bool,
-    pub post_entry: *mut sapi_post_entry,
-    pub content_type_dup: *mut ::core::ffi::c_char,
-    pub auth_user: *mut ::core::ffi::c_char,
-    pub auth_password: *mut ::core::ffi::c_char,
-    pub auth_digest: *mut ::core::ffi::c_char,
-    pub argv0: *mut ::core::ffi::c_char,
-    pub current_user: *mut ::core::ffi::c_char,
-    pub current_user_length: ::core::ffi::c_int,
-    pub argc: ::core::ffi::c_int,
-    pub argv: *mut *mut ::core::ffi::c_char,
-    pub proto_num: ::core::ffi::c_int,
-}
+pub type sapi_request_info = php_zend_layout::SapiRequestInfo<_php_stream, sapi_post_entry>;
 pub type sapi_post_entry = _sapi_post_entry;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _sapi_post_entry {
-    pub content_type: *mut ::core::ffi::c_char,
-    pub content_type_len: uint32_t,
-    pub post_reader: Option<unsafe extern "C" fn() -> ()>,
-    pub post_handler:
-        Option<unsafe extern "C" fn(*mut ::core::ffi::c_char, *mut ::core::ffi::c_void) -> ()>,
-}
+pub type _sapi_post_entry = php_zend_layout::SapiPostEntry;
 pub type sapi_globals_struct = _sapi_globals_struct;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _sapi_globals_struct {
-    pub server_context: *mut ::core::ffi::c_void,
-    pub request_info: sapi_request_info,
-    pub sapi_headers: sapi_headers_struct,
-    pub read_post_bytes: int64_t,
-    pub post_read: ::core::ffi::c_uchar,
-    pub headers_sent: ::core::ffi::c_uchar,
-    pub global_stat: zend_stat_t,
-    pub default_mimetype: *mut ::core::ffi::c_char,
-    pub default_charset: *mut ::core::ffi::c_char,
-    pub rfc1867_uploaded_files: *mut HashTable,
-    pub post_max_size: zend_long,
-    pub options: ::core::ffi::c_int,
-    pub sapi_started: bool,
-    pub global_request_time: ::core::ffi::c_double,
-    pub known_post_content_types: HashTable,
-    pub callback_func: zval,
-    pub fci_cache: zend_fcall_info_cache,
-    pub request_parse_body_context: sapi_request_parse_body_context,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sapi_request_parse_body_context {
-    pub throw_exceptions: bool,
-    pub options_cache: [C2RustUnnamed_27; 5],
-}
+pub type _sapi_globals_struct = php_zend_layout::SapiGlobals<sapi_request_info, sapi_headers_struct, zend_stat_t, HashTable, zval, zend_fcall_info_cache, sapi_request_parse_body_context>;
+pub type sapi_request_parse_body_context = php_zend_layout::SapiRequestParseBodyContext<C2RustUnnamed_27>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_27 {
