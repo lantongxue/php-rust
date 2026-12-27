@@ -18684,3 +18684,133 @@ impl<Str, ZendFunctionEntry> Clone for ZendClassEntryV2<Str, ZendFunctionEntry> 
         *self
     }
 }
+
+/// C2RustUnnamed_23 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed23V12<SyscallSlong: Copy> {
+    pub ru_majflt: core::ffi::c_long,
+    pub __ru_majflt_word: SyscallSlong,
+}
+impl<SyscallSlong: Copy> Copy for C2rustunnamed23V12<SyscallSlong> {}
+impl<SyscallSlong: Copy> Clone for C2rustunnamed23V12<SyscallSlong> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_24 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed24V11<XdebugBaseGlobals, XdebugCoverageGlobals, XdebugDebuggerGlobals, XdebugDevelopGlobals, XdebugGcStatsGlobals, XdebugLibraryGlobals, XdebugProfilerGlobals, XdebugTracingGlobals> {
+    pub base: XdebugBaseGlobals,
+    pub coverage: XdebugCoverageGlobals,
+    pub debugger: XdebugDebuggerGlobals,
+    pub develop: XdebugDevelopGlobals,
+    pub gc_stats: XdebugGcStatsGlobals,
+    pub library: XdebugLibraryGlobals,
+    pub profiler: XdebugProfilerGlobals,
+    pub tracing: XdebugTracingGlobals,
+}
+impl<XdebugBaseGlobals: Copy, XdebugCoverageGlobals: Copy, XdebugDebuggerGlobals: Copy, XdebugDevelopGlobals: Copy, XdebugGcStatsGlobals: Copy, XdebugLibraryGlobals: Copy, XdebugProfilerGlobals: Copy, XdebugTracingGlobals: Copy> Copy for C2rustunnamed24V11<XdebugBaseGlobals, XdebugCoverageGlobals, XdebugDebuggerGlobals, XdebugDevelopGlobals, XdebugGcStatsGlobals, XdebugLibraryGlobals, XdebugProfilerGlobals, XdebugTracingGlobals> {}
+impl<XdebugBaseGlobals: Copy, XdebugCoverageGlobals: Copy, XdebugDebuggerGlobals: Copy, XdebugDevelopGlobals: Copy, XdebugGcStatsGlobals: Copy, XdebugLibraryGlobals: Copy, XdebugProfilerGlobals: Copy, XdebugTracingGlobals: Copy> Clone for C2rustunnamed24V11<XdebugBaseGlobals, XdebugCoverageGlobals, XdebugDebuggerGlobals, XdebugDevelopGlobals, XdebugGcStatsGlobals, XdebugLibraryGlobals, XdebugProfilerGlobals, XdebugTracingGlobals> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_25 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed25V9<Un1: Copy, Un2: Copy, ZendObject> {
+    pub column: core::ffi::c_int,
+    pub cls: Un1,
+    pub func: Un2,
+    pub into: *mut ZendObject,
+}
+impl<Un1: Copy, Un2: Copy, ZendObject> Copy for C2rustunnamed25V9<Un1, Un2, ZendObject> {}
+impl<Un1: Copy, Un2: Copy, ZendObject> Clone for C2rustunnamed25V9<Un1, Un2, ZendObject> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_27 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed27V5<Hash, ZendClassEntry> {
+    pub ctor_args: *mut Hash,
+    pub ce: *mut ZendClassEntry,
+}
+impl<Hash: Copy, ZendClassEntry> Copy for C2rustunnamed27V5<Hash, ZendClassEntry> {}
+impl<Hash: Copy, ZendClassEntry> Clone for C2rustunnamed27V5<Hash, ZendClassEntry> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_33 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed33V5 {
+    pub class: *mut core::ffi::c_char,
+    pub name: *mut core::ffi::c_char,
+}
+impl Copy for C2rustunnamed33V5 {}
+impl Clone for C2rustunnamed33V5 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_35 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed35V5<Zv: Copy, ZendRefcounted, Bucket> {
+    pub zv: *mut Zv,
+    pub ref_0: *mut ZendRefcounted,
+    pub bucket: *mut Bucket,
+    pub ptr: *mut core::ffi::c_void,
+}
+impl<Zv: Copy, ZendRefcounted, Bucket> Copy for C2rustunnamed35V5<Zv, ZendRefcounted, Bucket> {}
+impl<Zv: Copy, ZendRefcounted, Bucket> Clone for C2rustunnamed35V5<Zv, ZendRefcounted, Bucket> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed15V21<ScdfCtx, ZendOp, ZendSsaOp, ZendSsaPhi, ZendBasicBlock> {
+    pub visit_instr:
+        Option<unsafe extern "C" fn(*mut ScdfCtx, *mut ZendOp, *mut ZendSsaOp) -> ()>,
+    pub visit_phi: Option<unsafe extern "C" fn(*mut ScdfCtx, *mut ZendSsaPhi) -> ()>,
+    pub mark_feasible_successors: Option<
+        unsafe extern "C" fn(
+            *mut ScdfCtx,
+            core::ffi::c_int,
+            *mut ZendBasicBlock,
+            *mut ZendOp,
+            *mut ZendSsaOp,
+        ) -> (),
+    >,
+}
+impl<ScdfCtx, ZendOp, ZendSsaOp, ZendSsaPhi, ZendBasicBlock> Copy for C2rustunnamed15V21<ScdfCtx, ZendOp, ZendSsaOp, ZendSsaPhi, ZendBasicBlock> {}
+impl<ScdfCtx, ZendOp, ZendSsaOp, ZendSsaPhi, ZendBasicBlock> Clone for C2rustunnamed15V21<ScdfCtx, ZendOp, ZendSsaOp, ZendSsaPhi, ZendBasicBlock> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed16V21<Asn1OctetString, Pkcs7Signed, Pkcs7Envelope, Pkcs7SignEnvelope, Pkcs7Digest, Pkcs7Encrypt, Asn1Type> {
+    pub ptr: *mut core::ffi::c_char,
+    pub data: *mut Asn1OctetString,
+    pub sign: *mut Pkcs7Signed,
+    pub enveloped: *mut Pkcs7Envelope,
+    pub signed_and_enveloped: *mut Pkcs7SignEnvelope,
+    pub digest: *mut Pkcs7Digest,
+    pub encrypted: *mut Pkcs7Encrypt,
+    pub other: *mut Asn1Type,
+}
+impl<Asn1OctetString, Pkcs7Signed, Pkcs7Envelope, Pkcs7SignEnvelope, Pkcs7Digest, Pkcs7Encrypt, Asn1Type> Copy for C2rustunnamed16V21<Asn1OctetString, Pkcs7Signed, Pkcs7Envelope, Pkcs7SignEnvelope, Pkcs7Digest, Pkcs7Encrypt, Asn1Type> {}
+impl<Asn1OctetString, Pkcs7Signed, Pkcs7Envelope, Pkcs7SignEnvelope, Pkcs7Digest, Pkcs7Encrypt, Asn1Type> Clone for C2rustunnamed16V21<Asn1OctetString, Pkcs7Signed, Pkcs7Envelope, Pkcs7SignEnvelope, Pkcs7Digest, Pkcs7Encrypt, Asn1Type> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

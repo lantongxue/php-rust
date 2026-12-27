@@ -662,21 +662,9 @@ impl _pdo_stmt_t {
     }
 }
 pub type pdo_dbh_t = _pdo_dbh_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_25 {
-    pub column: ::core::ffi::c_int,
-    pub cls: C2RustUnnamed_27,
-    pub func: C2RustUnnamed_26,
-    pub into: *mut zend_object,
-}
+pub type C2RustUnnamed_25 = php_zend_layout::C2rustunnamed25V9<C2RustUnnamed_27, C2RustUnnamed_26, zend_object>;
 pub type C2RustUnnamed_26 = php_zend_layout::C2rustunnamed26V6<zend_fcall_info_cache>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_27 {
-    pub ctor_args: *mut HashTable,
-    pub ce: *mut zend_class_entry,
-}
+pub type C2RustUnnamed_27 = php_zend_layout::C2rustunnamed27V5<HashTable, zend_class_entry>;
 pub type pdo_fetch_type = ::core::ffi::c_uint;
 pub const PDO_FETCH_KEY_PAIR: pdo_fetch_type = 12;
 pub const PDO_FETCH_NAMED: pdo_fetch_type = 11;

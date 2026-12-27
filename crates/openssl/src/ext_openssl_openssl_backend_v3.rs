@@ -955,18 +955,7 @@ pub struct pkcs7_st {
     pub d: C2RustUnnamed_16,
     pub ctx: PKCS7_CTX,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_16 {
-    pub ptr: *mut ::core::ffi::c_char,
-    pub data: *mut ASN1_OCTET_STRING,
-    pub sign: *mut PKCS7_SIGNED,
-    pub enveloped: *mut PKCS7_ENVELOPE,
-    pub signed_and_enveloped: *mut PKCS7_SIGN_ENVELOPE,
-    pub digest: *mut PKCS7_DIGEST,
-    pub encrypted: *mut PKCS7_ENCRYPT,
-    pub other: *mut ASN1_TYPE,
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V21<ASN1_OCTET_STRING, PKCS7_SIGNED, PKCS7_ENVELOPE, PKCS7_SIGN_ENVELOPE, PKCS7_DIGEST, PKCS7_ENCRYPT, ASN1_TYPE>;
 pub type PKCS7_ENCRYPT = pkcs7_encrypted_st;
 #[derive(Copy, Clone)]
 #[repr(C)]

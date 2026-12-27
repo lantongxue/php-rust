@@ -513,14 +513,7 @@ pub const WATCH_ON_STR: phpdbg_watchtype = 3;
 pub const WATCH_ON_REFCOUNTED: phpdbg_watchtype = 2;
 pub const WATCH_ON_HASHTABLE: phpdbg_watchtype = 1;
 pub const WATCH_ON_ZVAL: phpdbg_watchtype = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_35 {
-    pub zv: *mut zval,
-    pub ref_0: *mut zend_refcounted,
-    pub bucket: *mut Bucket,
-    pub ptr: *mut ::core::ffi::c_void,
-}
+pub type C2RustUnnamed_35 = php_zend_layout::C2rustunnamed35V5<zval, zend_refcounted, Bucket>;
 pub type phpdbg_btree = php_zend_layout::PhpdbgBtree<phpdbg_btree_branch>;
 pub type phpdbg_btree_branch = _phpdbg_btree_branch;
 pub type _phpdbg_btree_branch = php_zend_layout::PhpdbgBtreeBranch<phpdbg_btree_result>;

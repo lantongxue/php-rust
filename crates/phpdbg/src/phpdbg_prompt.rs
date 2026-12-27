@@ -1253,12 +1253,7 @@ pub const ADDR_PARAM: phpdbg_param_type = 1;
 pub const EMPTY_PARAM: phpdbg_param_type = 0;
 pub type _phpdbg_param = php_zend_layout::PhpdbgParam<C2RustUnnamed_34, C2RustUnnamed_33, phpdbg_param_type>;
 pub type phpdbg_param_t = _phpdbg_param;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_33 {
-    pub class: *mut ::core::ffi::c_char,
-    pub name: *mut ::core::ffi::c_char,
-}
+pub type C2RustUnnamed_33 = php_zend_layout::C2rustunnamed33V5;
 pub type C2RustUnnamed_34 = php_zend_layout::C2rustunnamed34V5;
 pub type phpdbg_command_handler_t = Option<
     unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,

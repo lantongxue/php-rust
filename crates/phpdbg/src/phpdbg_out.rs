@@ -514,12 +514,7 @@ pub type _phpdbg_btree_branch = php_zend_layout::PhpdbgBtreeBranch<phpdbg_btree_
 pub type phpdbg_btree_result = php_zend_layout::PhpdbgBtreeResult;
 pub type phpdbg_param_t = _phpdbg_param;
 pub type _phpdbg_param = php_zend_layout::PhpdbgParam<C2RustUnnamed_34, C2RustUnnamed_33, phpdbg_param_type>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_33 {
-    pub class: *mut ::core::ffi::c_char,
-    pub name: *mut ::core::ffi::c_char,
-}
+pub type C2RustUnnamed_33 = php_zend_layout::C2rustunnamed33V5;
 pub type C2RustUnnamed_34 = php_zend_layout::C2rustunnamed34V5;
 pub type phpdbg_param_type = ::core::ffi::c_uint;
 pub const RUN_PARAM: phpdbg_param_type = 15;

@@ -651,22 +651,7 @@ pub struct _scdf_ctx {
     pub block_worklist_len: uint32_t,
     pub handlers: C2RustUnnamed_15,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_15 {
-    pub visit_instr:
-        Option<unsafe extern "C" fn(*mut _scdf_ctx, *mut zend_op, *mut zend_ssa_op) -> ()>,
-    pub visit_phi: Option<unsafe extern "C" fn(*mut _scdf_ctx, *mut zend_ssa_phi) -> ()>,
-    pub mark_feasible_successors: Option<
-        unsafe extern "C" fn(
-            *mut _scdf_ctx,
-            ::core::ffi::c_int,
-            *mut zend_basic_block,
-            *mut zend_op,
-            *mut zend_ssa_op,
-        ) -> (),
-    >,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V21<_scdf_ctx, zend_op, zend_ssa_op, zend_ssa_phi, zend_basic_block>;
 pub type zend_bitset = *mut zend_ulong;
 pub const INT64_MIN: ::core::ffi::c_long =
     -(9223372036854775807 as ::core::ffi::c_long) - 1 as ::core::ffi::c_long;
