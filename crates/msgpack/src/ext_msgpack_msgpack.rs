@@ -647,12 +647,7 @@ pub struct msgpack_unpack_stack {
 }
 pub type zend_msgpack_globals = _zend_msgpack_globals;
 pub type _zend_msgpack_globals = php_zend_layout::ZendMsgpackGlobals<C2RustUnnamed_16>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_16 {
-    pub var_hash: *mut ::core::ffi::c_void,
-    pub level: ::core::ffi::c_uint,
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V37;
 pub const MSGPACK_UNPACK_SUCCESS: C2RustUnnamed_21 = 2;
 pub const MSGPACK_UNPACK_EXTRA_BYTES: C2RustUnnamed_21 = 1;
 pub const MSGPACK_UNPACK_CONTINUE: C2RustUnnamed_21 = 0;

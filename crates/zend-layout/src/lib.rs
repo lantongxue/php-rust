@@ -20595,3 +20595,57 @@ impl<Str> Clone for C2rustunnamed18V35<Str> {
         *self
     }
 }
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed15V37<Sockaddr: Copy, Ifmap: Copy, Caddr: Copy> {
+    pub ifru_addr: Sockaddr,
+    pub ifru_dstaddr: Sockaddr,
+    pub ifru_broadaddr: Sockaddr,
+    pub ifru_netmask: Sockaddr,
+    pub ifru_hwaddr: Sockaddr,
+    pub ifru_flags: core::ffi::c_short,
+    pub ifru_ivalue: core::ffi::c_int,
+    pub ifru_mtu: core::ffi::c_int,
+    pub ifru_map: Ifmap,
+    pub ifru_slave: [core::ffi::c_char; 16],
+    pub ifru_newname: [core::ffi::c_char; 16],
+    pub ifru_data: Caddr,
+}
+impl<Sockaddr: Copy, Ifmap: Copy, Caddr: Copy> Copy for C2rustunnamed15V37<Sockaddr, Ifmap, Caddr> {}
+impl<Sockaddr: Copy, Ifmap: Copy, Caddr: Copy> Clone for C2rustunnamed15V37<Sockaddr, Ifmap, Caddr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed16V37 {
+    pub var_hash: *mut core::ffi::c_void,
+    pub level: core::ffi::c_uint,
+}
+impl Copy for C2rustunnamed16V37 {}
+impl Clone for C2rustunnamed16V37 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed17V36<Str, PhpStream, ZendFunction, PhpStreamDirent> {
+    pub dirp: *mut PhpStream,
+    pub sub_path: *mut Str,
+    pub index: core::ffi::c_int,
+    pub func_rewind: *mut ZendFunction,
+    pub func_next: *mut ZendFunction,
+    pub func_valid: *mut ZendFunction,
+    pub entry: PhpStreamDirent,
+}
+impl<Str, PhpStream, ZendFunction, PhpStreamDirent: Copy> Copy for C2rustunnamed17V36<Str, PhpStream, ZendFunction, PhpStreamDirent> {}
+impl<Str, PhpStream, ZendFunction, PhpStreamDirent: Copy> Clone for C2rustunnamed17V36<Str, PhpStream, ZendFunction, PhpStreamDirent> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

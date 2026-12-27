@@ -405,22 +405,7 @@ pub struct ifreq {
     pub ifr_ifrn: C2RustUnnamed_16,
     pub ifr_ifru: C2RustUnnamed_15,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_15 {
-    pub ifru_addr: sockaddr,
-    pub ifru_dstaddr: sockaddr,
-    pub ifru_broadaddr: sockaddr,
-    pub ifru_netmask: sockaddr,
-    pub ifru_hwaddr: sockaddr,
-    pub ifru_flags: ::core::ffi::c_short,
-    pub ifru_ivalue: ::core::ffi::c_int,
-    pub ifru_mtu: ::core::ffi::c_int,
-    pub ifru_map: ifmap,
-    pub ifru_slave: [::core::ffi::c_char; 16],
-    pub ifru_newname: [::core::ffi::c_char; 16],
-    pub ifru_data: __caddr_t,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V37<sockaddr, ifmap, __caddr_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_16 {
