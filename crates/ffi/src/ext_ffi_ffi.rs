@@ -1146,12 +1146,7 @@ pub struct _zend_ffi_symbol {
     pub type_0: *mut zend_ffi_type,
     pub c2rust_unnamed: C2RustUnnamed_22,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_22 {
-    pub addr: *mut ::core::ffi::c_void,
-    pub value: int64_t,
-}
+pub type C2RustUnnamed_22 = php_zend_layout::C2rustunnamed22V9;
 pub type zend_ffi_symbol_kind = _zend_ffi_symbol_kind;
 pub type _zend_ffi_symbol_kind = ::core::ffi::c_uint;
 pub const ZEND_FFI_SYM_FUNC: _zend_ffi_symbol_kind = 3;

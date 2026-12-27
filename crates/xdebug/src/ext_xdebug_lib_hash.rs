@@ -63,12 +63,7 @@ pub union C2RustUnnamed {
     pub str_0: C2RustUnnamed_0,
     pub num: ::core::ffi::c_ulong,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_0 {
-    pub val: *mut ::core::ffi::c_char,
-    pub len: ::core::ffi::c_uint,
-}
+pub type C2RustUnnamed_0 = php_zend_layout::C2rustunnamed0V9;
 pub type xdebug_hash_key = _xdebug_hash_key;
 pub type _xdebug_hash_element = php_zend_layout::XdebugHashElement<xdebug_hash_key>;
 pub type xdebug_hash_element = _xdebug_hash_element;

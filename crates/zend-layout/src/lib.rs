@@ -12363,3 +12363,82 @@ impl<Str> Clone for C2rustunnamed17V9<Str> {
         *self
     }
 }
+
+/// C2RustUnnamed_18 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed18V9 {
+    pub size: core::ffi::c_uint,
+    pub last_branch_nr: *mut core::ffi::c_int,
+}
+impl Copy for C2rustunnamed18V9 {}
+impl Clone for C2rustunnamed18V9 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_19 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed19V9<PhpUnserializeData> {
+    pub data: *mut PhpUnserializeData,
+    pub level: core::ffi::c_uint,
+}
+impl<PhpUnserializeData> Copy for C2rustunnamed19V9<PhpUnserializeData> {}
+impl<PhpUnserializeData> Clone for C2rustunnamed19V9<PhpUnserializeData> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_0 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed0V9 {
+    pub val: *mut core::ffi::c_char,
+    pub len: core::ffi::c_uint,
+}
+impl Copy for C2rustunnamed0V9 {}
+impl Clone for C2rustunnamed0V9 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_20 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed20V9<TimelibTzinfo, TimelibSll: Copy, TimelibAbbrInfo: Copy> {
+    pub tz: *mut TimelibTzinfo,
+    pub utc_offset: TimelibSll,
+    pub z: TimelibAbbrInfo,
+}
+impl<TimelibTzinfo, TimelibSll: Copy, TimelibAbbrInfo: Copy> Copy for C2rustunnamed20V9<TimelibTzinfo, TimelibSll, TimelibAbbrInfo> {}
+impl<TimelibTzinfo, TimelibSll: Copy, TimelibAbbrInfo: Copy> Clone for C2rustunnamed20V9<TimelibTzinfo, TimelibSll, TimelibAbbrInfo> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_21 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed21V9<Generator> {
+    pub leaf: *mut Generator,
+    pub root: *mut Generator,
+}
+impl<Generator> Copy for C2rustunnamed21V9<Generator> {}
+impl<Generator> Clone for C2rustunnamed21V9<Generator> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_22 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed22V9 {
+    pub addr: *mut core::ffi::c_void,
+    pub value: i64,
+}
+impl Copy for C2rustunnamed22V9 {}
+impl Clone for C2rustunnamed22V9 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

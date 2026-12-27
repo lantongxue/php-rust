@@ -493,12 +493,7 @@ pub type zend_generator = _zend_generator;
 pub type _zend_generator = php_zend_layout::ZendGenerator<zend_object, zend_execute_data, zval, zend_function, HashTable>;
 pub type zend_generator_node = _zend_generator_node;
 pub type _zend_generator_node = php_zend_layout::ZendGeneratorNode<HashTable, zend_generator>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_21 {
-    pub leaf: *mut zend_generator,
-    pub root: *mut zend_generator,
-}
+pub type C2RustUnnamed_21 = php_zend_layout::C2rustunnamed21V9<zend_generator>;
 pub type C2RustUnnamed_22 = php_zend_layout::C2rustunnamed22V7<HashTable, zend_generator>;
 pub type xdebug_profiler_globals_t = _xdebug_profiler_globals_t;
 pub type _xdebug_profiler_globals_t = php_zend_layout::XdebugProfilerGlobals<xdebug_hash, xdebug_file>;

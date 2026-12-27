@@ -1282,13 +1282,7 @@ pub struct date_period_it {
     pub object: *mut php_period_obj,
     pub current_index: ::core::ffi::c_int,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_20 {
-    pub tz: *mut timelib_tzinfo,
-    pub utc_offset: timelib_sll,
-    pub z: timelib_abbr_info,
-}
+pub type C2RustUnnamed_20 = php_zend_layout::C2rustunnamed20V9<timelib_tzinfo, timelib_sll, timelib_abbr_info>;
 pub type php_timezone_obj = _php_timezone_obj;
 #[derive(Copy, Clone)]
 #[repr(C)]

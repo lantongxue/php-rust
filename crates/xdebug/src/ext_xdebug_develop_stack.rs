@@ -834,12 +834,7 @@ pub type _xdebug_library_settings_t = php_zend_layout::XdebugLibrarySettings;
 pub type xdebug_library_settings_t = _xdebug_library_settings_t;
 pub type xdebug_coverage_file = php_zend_layout::XdebugCoverageFile<zend_string, xdebug_hash>;
 pub type _xdebug_coverage_globals_t = php_zend_layout::XdebugCoverageGlobals<C2RustUnnamed_18, zend_string, xdebug_hash, xdebug_coverage_file, xdebug_path_info>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_18 {
-    pub size: ::core::ffi::c_uint,
-    pub last_branch_nr: *mut ::core::ffi::c_int,
-}
+pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V9;
 pub type xdebug_coverage_globals_t = _xdebug_coverage_globals_t;
 pub type _xdebug_coverage_settings_t = php_zend_layout::XdebugCoverageSettings;
 pub type xdebug_coverage_settings_t = _xdebug_coverage_settings_t;
