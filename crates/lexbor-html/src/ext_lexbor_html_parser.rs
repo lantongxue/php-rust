@@ -118,16 +118,7 @@ pub const LXB_STATUS_OK: C2RustUnnamed = 0;
 pub type lxb_html_tokenizer = php_lexbor_layout::LxbHtmlTokenizer<lxb_html_token_t, lxb_html_tree_t, lexbor_sbst_entry_static_t>;
 pub type lxb_html_tokenizer_t = lxb_html_tokenizer;
 pub type lxb_html_tokenizer_opt_t = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_sbst_entry_static_t {
-    pub key: lxb_char_t,
-    pub value: [lxb_char_t; 6],
-    pub value_len: ::core::ffi::c_uchar,
-    pub left: ::core::ffi::c_ushort,
-    pub right: ::core::ffi::c_ushort,
-    pub next: ::core::ffi::c_ushort,
-}
+pub type lexbor_sbst_entry_static_t = php_lexbor_layout::LexborSbstEntryStatic;
 pub type lxb_tag_id_t = uintptr_t;
 pub type lxb_html_tree_t = lxb_html_tree;
 #[derive(Copy, Clone)]

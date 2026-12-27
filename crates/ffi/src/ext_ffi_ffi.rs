@@ -423,14 +423,7 @@ extern "C" {
     fn php_globfree(_: *mut php_glob_t);
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct __va_list_tag {
-    pub gp_offset: ::core::ffi::c_uint,
-    pub fp_offset: ::core::ffi::c_uint,
-    pub overflow_arg_area: *mut ::core::ffi::c_void,
-    pub reg_save_area: *mut ::core::ffi::c_void,
-}
+pub type __va_list_tag = php_zend_layout::VaListTag;
 pub type size_t = usize;
 pub type __int8_t = i8;
 pub type __uint8_t = u8;
@@ -904,15 +897,7 @@ pub type _zend_brk_cont_element = php_zend_layout::ZendBrkContElement;
 pub type zend_brk_cont_element = _zend_brk_cont_element;
 pub type _zend_oparray_context = php_zend_layout::ZendOparrayContext<zend_op_array, HashTable, zend_string>;
 pub type zend_oparray_context = _zend_oparray_context;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_class_constant {
-    pub value: zval,
-    pub doc_comment: *mut zend_string,
-    pub attributes: *mut HashTable,
-    pub ce: *mut zend_class_entry,
-    pub type_0: zend_type,
-}
+pub type _zend_class_constant = php_zend_layout::ZendClassConstant<zval, zend_string, HashTable, zend_class_entry, zend_type>;
 pub type zend_class_constant = _zend_class_constant;
 pub type __jmp_buf = [::core::ffi::c_long; 8];
 pub type __jmp_buf_tag = php_zend_layout::JmpBufTag;
@@ -1450,15 +1435,7 @@ pub struct sapi_header_struct {
     pub header: *mut ::core::ffi::c_char,
     pub header_len: size_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sapi_headers_struct {
-    pub headers: zend_llist,
-    pub http_response_code: ::core::ffi::c_int,
-    pub send_default_content_type: ::core::ffi::c_uchar,
-    pub mimetype: *mut ::core::ffi::c_char,
-    pub http_status_line: *mut ::core::ffi::c_char,
-}
+pub type sapi_headers_struct = php_zend_layout::SapiHeaders<zend_llist>;
 pub type sapi_header_op_enum = ::core::ffi::c_uint;
 pub const SAPI_HEADER_SET_STATUS: sapi_header_op_enum = 5;
 pub const SAPI_HEADER_DELETE_ALL: sapi_header_op_enum = 4;

@@ -438,6 +438,7 @@ dependencies = [
  "php-c2rust-lexbor-encoding-multi",
  "php-c2rust-lexbor-encoding-single",
  "php-lexbor-layout",
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 

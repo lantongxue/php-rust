@@ -119,16 +119,7 @@ pub const LXB_STATUS_ERROR_OBJECT_IS_NULL: C2RustUnnamed = 3;
 pub const LXB_STATUS_ERROR_MEMORY_ALLOCATION: C2RustUnnamed = 2;
 pub const LXB_STATUS_ERROR: C2RustUnnamed = 1;
 pub const LXB_STATUS_OK: C2RustUnnamed = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_sbst_entry_static_t {
-    pub key: lxb_char_t,
-    pub value: [lxb_char_t; 6],
-    pub value_len: ::core::ffi::c_uchar,
-    pub left: ::core::ffi::c_ushort,
-    pub right: ::core::ffi::c_ushort,
-    pub next: ::core::ffi::c_ushort,
-}
+pub type lexbor_sbst_entry_static_t = php_lexbor_layout::LexborSbstEntryStatic;
 pub type lexbor_array_obj_t = php_lexbor_layout::LexborArrayObj;
 pub type lxb_html_tokenizer = php_lexbor_layout::LxbHtmlTokenizer<lxb_html_token_t, lxb_html_tree_t, lexbor_sbst_entry_static_t>;
 pub type lxb_html_tokenizer_t = lxb_html_tokenizer;
