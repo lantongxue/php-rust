@@ -1212,15 +1212,7 @@ pub type lxb_encoding_decode_single_f = Option<
     ) -> lxb_codepoint_t,
 >;
 pub type lxb_encoding_decode_t = php_lexbor_layout::LxbEncodingDecode<C2RustUnnamed_18, lxb_encoding_data_t, lxb_codepoint_t, lxb_status_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_18 {
-    pub utf_8: lxb_encoding_ctx_utf_8_t,
-    pub gb18030: lxb_encoding_ctx_gb18030_t,
-    pub lead: ::core::ffi::c_uint,
-    pub euc_jp: lxb_encoding_ctx_euc_jp_t,
-    pub iso_2022_jp: lxb_encoding_ctx_2022_jp_t,
-}
+pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V20<lxb_encoding_ctx_utf_8_t, lxb_encoding_ctx_gb18030_t, lxb_encoding_ctx_euc_jp_t, lxb_encoding_ctx_2022_jp_t>;
 pub type lxb_encoding_ctx_2022_jp_t = php_lexbor_layout::LxbEncodingCtx2022Jp<lxb_char_t>;
 pub type lxb_encoding_ctx_euc_jp_t = php_lexbor_layout::LxbEncodingCtxEucJp<lxb_char_t>;
 pub type lxb_encoding_ctx_gb18030_t = php_lexbor_layout::LxbEncodingCtxGb18030<lxb_char_t>;

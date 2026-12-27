@@ -47,20 +47,7 @@ pub type zend_type = php_zend_layout::ZendTypeV2;
 pub type zend_internal_arg_info = php_zend_layout::ZendInternalArgInfoV2<zend_type>;
 pub type zif_handler = Option<unsafe extern "C" fn(*mut zend_execute_data, *mut zval)>;
 pub type zend_function_entry = php_zend_layout::ZendFunctionEntryV2<zif_handler, zend_internal_arg_info>;
-#[repr(C)]
-pub struct zend_class_entry {
-    pub type_0: ::core::ffi::c_char,
-    pub _pad0: [u8; 7],
-    pub name: *mut zend_string,
-    pub _pad1: [u8; 360 - 16],
-    pub default_object_handlers: *const ::core::ffi::c_void,
-    pub _pad2: [u8; 384 - 368],
-    pub create_object:
-        Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut ::core::ffi::c_void>,
-    pub _pad3: [u8; 504 - 392],
-    pub builtin_functions: *const zend_function_entry,
-    pub _pad4: [u8; 8],
-}
+pub type zend_class_entry = php_zend_layout::ZendClassEntryV2<zend_string, zend_function_entry>;
 
 pub const fn arg_info(
     name: *const ::core::ffi::c_char,

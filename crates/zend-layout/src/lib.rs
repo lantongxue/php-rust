@@ -18590,3 +18590,97 @@ impl<Str, DbaMode: Copy, PhpStream, DbaHandler, DbaLock: Copy> Clone for DbaInfo
         *self
     }
 }
+
+/// C2RustUnnamed_18 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed18V20<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> {
+    pub utf_8: LxbEncodingCtxUtf8,
+    pub gb18030: LxbEncodingCtxGb18030,
+    pub lead: core::ffi::c_uint,
+    pub euc_jp: LxbEncodingCtxEucJp,
+    pub iso_2022_jp: LxbEncodingCtx2022Jp,
+}
+impl<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> Copy for C2rustunnamed18V20<LxbEncodingCtxUtf8, LxbEncodingCtxGb18030, LxbEncodingCtxEucJp, LxbEncodingCtx2022Jp> {}
+impl<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> Clone for C2rustunnamed18V20<LxbEncodingCtxUtf8, LxbEncodingCtxGb18030, LxbEncodingCtxEucJp, LxbEncodingCtx2022Jp> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_19 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed19V20 {
+    pub returncode: core::ffi::c_int,
+}
+impl Copy for C2rustunnamed19V20 {}
+impl Clone for C2rustunnamed19V20 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_20 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed20V20<SyscallSlong: Copy> {
+    pub ru_oublock: core::ffi::c_long,
+    pub __ru_oublock_word: SyscallSlong,
+}
+impl<SyscallSlong: Copy> Copy for C2rustunnamed20V20<SyscallSlong> {}
+impl<SyscallSlong: Copy> Clone for C2rustunnamed20V20<SyscallSlong> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_1 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed1V12 {
+    pub s: [core::ffi::c_char; 4],
+    pub u: u32,
+}
+impl Copy for C2rustunnamed1V12 {}
+impl Clone for C2rustunnamed1V12 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_3 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed3V11<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> {
+    pub utf_8: LxbEncodingCtxUtf8,
+    pub gb18030: LxbEncodingCtxGb18030,
+    pub lead: core::ffi::c_uint,
+    pub euc_jp: LxbEncodingCtxEucJp,
+    pub iso_2022_jp: LxbEncodingCtx2022Jp,
+}
+impl<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> Copy for C2rustunnamed3V11<LxbEncodingCtxUtf8, LxbEncodingCtxGb18030, LxbEncodingCtxEucJp, LxbEncodingCtx2022Jp> {}
+impl<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> Clone for C2rustunnamed3V11<LxbEncodingCtxUtf8, LxbEncodingCtxGb18030, LxbEncodingCtxEucJp, LxbEncodingCtx2022Jp> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+
+
+/// zend_class_entry (shared layout, round 83).
+#[repr(C)]
+pub struct ZendClassEntryV2<Str, ZendFunctionEntry> {
+    pub type_0: core::ffi::c_char,
+    pub _pad0: [u8; 7],
+    pub name: *mut Str,
+    pub _pad1: [u8; 360 - 16],
+    pub default_object_handlers: *const core::ffi::c_void,
+    pub _pad2: [u8; 384 - 368],
+    pub create_object:
+        Option<unsafe extern "C" fn(*mut Self) -> *mut core::ffi::c_void>,
+    pub _pad3: [u8; 504 - 392],
+    pub builtin_functions: *const ZendFunctionEntry,
+    pub _pad4: [u8; 8],
+}
+impl<Str, ZendFunctionEntry> Copy for ZendClassEntryV2<Str, ZendFunctionEntry> {}
+impl<Str, ZendFunctionEntry> Clone for ZendClassEntryV2<Str, ZendFunctionEntry> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

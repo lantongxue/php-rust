@@ -16,20 +16,7 @@ pub type zend_function_entry = php_zend_layout::ZendFunctionEntryV2<zif_handler,
 // offsets (name 8, default_object_handlers 360, create_object
 // 384, info.internal.builtin_functions 504), as in the
 // Normalizer class translation.
-#[repr(C)]
-pub struct zend_class_entry {
-    pub type_0: ::core::ffi::c_char,
-    pub _pad0: [u8; 7],
-    pub name: *mut zend_string,
-    pub _pad1: [u8; 360 - 16],
-    pub default_object_handlers: *const ::core::ffi::c_void,
-    pub _pad2: [u8; 384 - 368],
-    pub create_object:
-        Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut ::core::ffi::c_void>,
-    pub _pad3: [u8; 504 - 392],
-    pub builtin_functions: *const zend_function_entry,
-    pub _pad4: [u8; 8],
-}
+pub type zend_class_entry = php_zend_layout::ZendClassEntryV2<zend_string, zend_function_entry>;
 
 extern "C" {
     static mut zend_string_init_interned: Option<

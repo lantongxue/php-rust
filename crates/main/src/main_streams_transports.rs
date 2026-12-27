@@ -623,11 +623,7 @@ pub const STREAM_CRYPTO_METHOD_TLSv1_0_CLIENT: php_stream_xport_crypt_method_t =
 pub const STREAM_CRYPTO_METHOD_SSLv23_CLIENT: php_stream_xport_crypt_method_t = 57;
 pub const STREAM_CRYPTO_METHOD_SSLv3_CLIENT: php_stream_xport_crypt_method_t = 5;
 pub const STREAM_CRYPTO_METHOD_SSLv2_CLIENT: php_stream_xport_crypt_method_t = 3;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_19 {
-    pub returncode: ::core::ffi::c_int,
-}
+pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V20;
 pub type php_stream_xport_crypto_param = _php_stream_xport_crypto_param;
 #[derive(Copy, Clone)]
 #[repr(C)]

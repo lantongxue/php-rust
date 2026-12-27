@@ -232,12 +232,7 @@ pub struct cdf_catalog_t {
     pub cat_num: size_t,
     pub cat_e: [cdf_catalog_entry_t; 1],
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_1 {
-    pub s: [::core::ffi::c_char; 4],
-    pub u: uint32_t,
-}
+pub type C2RustUnnamed_1 = php_zend_layout::C2rustunnamed1V12;
 pub type C2RustUnnamed_2 = php_zend_layout::C2rustunnamed2V9;
 pub const UINT32_MAX: ::core::ffi::c_uint = 4294967295 as ::core::ffi::c_uint;
 pub const SEEK_SET: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
