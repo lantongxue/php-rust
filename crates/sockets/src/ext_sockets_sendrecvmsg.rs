@@ -537,13 +537,7 @@ pub struct ucred {
     pub gid: gid_t,
 }
 pub type in6_addr = php_zend_layout::In6Addr<C2RustUnnamed_16>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_16 {
-    pub __u6_addr8: [uint8_t; 16],
-    pub __u6_addr16: [uint16_t; 8],
-    pub __u6_addr32: [uint32_t; 4],
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V18;
 pub type PHP_SOCKET = ::core::ffi::c_int;
 pub type php_socket = php_zend_layout::PhpSocket<zval, PHP_SOCKET, zend_object>;
 pub type _zend_sockets_globals = php_zend_layout::ZendSocketsGlobals;

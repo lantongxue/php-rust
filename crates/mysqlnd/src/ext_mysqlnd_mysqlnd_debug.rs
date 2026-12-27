@@ -483,11 +483,7 @@ pub type MYSQLND_STRING = st_mysqlnd_string;
 pub type MYSQLND_STATS = st_mysqlnd_stats;
 pub type st_mysqlnd_stats = php_zend_layout::StMysqlndStats;
 pub type st_mysqlnd_plugin_header = php_zend_layout::StMysqlndPluginHeader<C2RustUnnamed_16, C2RustUnnamed_15>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_15 {
-    pub plugin_shutdown: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> enum_func_status>,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V18<enum_func_status>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_16 {

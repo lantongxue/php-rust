@@ -18044,3 +18044,42 @@ impl Clone for PhpOutputBufferV2 {
         *self
     }
 }
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed15V18<EnumFuncStatus> {
+    pub plugin_shutdown: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> EnumFuncStatus>,
+}
+impl<EnumFuncStatus> Copy for C2rustunnamed15V18<EnumFuncStatus> {}
+impl<EnumFuncStatus> Clone for C2rustunnamed15V18<EnumFuncStatus> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed16V18 {
+    pub __u6_addr8: [u8; 16],
+    pub __u6_addr16: [u16; 8],
+    pub __u6_addr32: [u32; 4],
+}
+impl Copy for C2rustunnamed16V18 {}
+impl Clone for C2rustunnamed16V18 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed17V18<Generator> {
+    pub leaf: *mut Generator,
+    pub root: *mut Generator,
+}
+impl<Generator> Copy for C2rustunnamed17V18<Generator> {}
+impl<Generator> Clone for C2rustunnamed17V18<Generator> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
