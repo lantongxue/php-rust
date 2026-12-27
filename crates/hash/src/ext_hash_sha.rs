@@ -361,13 +361,7 @@ pub type php_hash_update_func_t = Option<
 >;
 pub type php_hash_init_func_t =
     Option<unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut HashTable) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct PHP_SHA1_CTX {
-    pub state: [uint32_t; 5],
-    pub count: [uint32_t; 2],
-    pub buffer: [::core::ffi::c_uchar; 64],
-}
+pub type PHP_SHA1_CTX = php_zend_layout::PhpSha1Ctx;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct PHP_SHA224_CTX {

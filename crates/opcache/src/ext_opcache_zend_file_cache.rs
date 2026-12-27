@@ -685,12 +685,7 @@ pub type zend_executor_globals = _zend_executor_globals;
 pub type zend_attribute_arg = php_zend_layout::ZendAttributeArg<zend_string, zval>;
 pub type _zend_attribute = php_zend_layout::ZendAttribute<zend_string, zend_attribute_arg>;
 pub type zend_attribute = _zend_attribute;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct iovec {
-    pub iov_base: *mut ::core::ffi::c_void,
-    pub iov_len: size_t,
-}
+pub type iovec = php_zend_layout::Iovec;
 pub type _zend_script = php_zend_layout::ZendScript<zend_string, HashTable, zend_op_array>;
 pub type zend_script = _zend_script;
 #[derive(Copy, Clone)]

@@ -635,15 +635,7 @@ pub type _zend_declarables = php_zend_layout::ZendDeclarables;
 pub type zend_declarables = _zend_declarables;
 pub type _zend_file_context = php_zend_layout::ZendFileContext<zend_string, HashTable>;
 pub type zend_file_context = _zend_file_context;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union _zend_parser_stack_elem {
-    pub ast: *mut zend_ast,
-    pub str_0: *mut zend_string,
-    pub num: zend_ulong,
-    pub ptr: *mut ::core::ffi::c_uchar,
-    pub ident: *mut ::core::ffi::c_uchar,
-}
+pub type _zend_parser_stack_elem = php_zend_layout::ZendParserStackElem<zend_string, zend_ast>;
 pub type zend_parser_stack_elem = _zend_parser_stack_elem;
 pub type _zend_brk_cont_element = php_zend_layout::ZendBrkContElement;
 pub type zend_brk_cont_element = _zend_brk_cont_element;

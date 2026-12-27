@@ -598,23 +598,9 @@ pub type xmlDocPtr = *mut xmlDoc;
 pub type xmlDoc = _xmlDoc;
 pub type xmlNsPtr = *mut xmlNs;
 pub type xmlFreeFunc = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _encodeType {
-    pub type_0: ::core::ffi::c_int,
-    pub type_str: *mut ::core::ffi::c_char,
-    pub ns: *mut ::core::ffi::c_char,
-    pub clark_notation: *mut zend_string,
-    pub sdl_type: sdlTypePtr,
-    pub map: soapMappingPtr,
-}
+pub type _encodeType = php_zend_layout::Encodetype<zend_string, sdlTypePtr, soapMappingPtr>;
 pub type soapMappingPtr = *mut _soapMapping;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _soapMapping {
-    pub to_xml: zval,
-    pub to_zval: zval,
-}
+pub type _soapMapping = php_zend_layout::Soapmapping<zval>;
 pub type sdlTypePtr = *mut _sdlType;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -639,14 +625,7 @@ pub const XSD_FORM_UNQUALIFIED: _sdlForm = 2;
 pub const XSD_FORM_QUALIFIED: _sdlForm = 1;
 pub const XSD_FORM_DEFAULT: _sdlForm = 0;
 pub type sdlContentModelPtr = *mut _sdlContentModel;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _sdlContentModel {
-    pub kind: sdlContentKind,
-    pub min_occurs: ::core::ffi::c_int,
-    pub max_occurs: ::core::ffi::c_int,
-    pub u: C2RustUnnamed_15,
-}
+pub type _sdlContentModel = php_zend_layout::Sdlcontentmodel<C2RustUnnamed_15, sdlContentKind>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_15 {
@@ -665,55 +644,15 @@ pub const XSD_CONTENT_ALL: _sdlContentKind = 2;
 pub const XSD_CONTENT_SEQUENCE: _sdlContentKind = 1;
 pub const XSD_CONTENT_ELEMENT: _sdlContentKind = 0;
 pub type encodePtr = *mut _encode;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _encode {
-    pub details: encodeType,
-    pub to_zval: Option<
-        unsafe extern "C" fn(*mut zval, encodeTypePtr, xmlNodePtr) -> *mut zval,
-    >,
-    pub to_xml: Option<
-        unsafe extern "C" fn(
-            encodeTypePtr,
-            *mut zval,
-            ::core::ffi::c_int,
-            xmlNodePtr,
-        ) -> xmlNodePtr,
-    >,
-}
+pub type _encode = php_zend_layout::Encode<zval, encodeType, encodeTypePtr, xmlNodePtr>;
 pub type encodeTypePtr = *mut _encodeType;
 pub type encodeType = _encodeType;
 pub type sdlRestrictionsPtr = *mut _sdlRestrictions;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _sdlRestrictions {
-    pub enumeration: *mut HashTable,
-    pub minExclusive: sdlRestrictionIntPtr,
-    pub minInclusive: sdlRestrictionIntPtr,
-    pub maxExclusive: sdlRestrictionIntPtr,
-    pub maxInclusive: sdlRestrictionIntPtr,
-    pub totalDigits: sdlRestrictionIntPtr,
-    pub fractionDigits: sdlRestrictionIntPtr,
-    pub length: sdlRestrictionIntPtr,
-    pub minLength: sdlRestrictionIntPtr,
-    pub maxLength: sdlRestrictionIntPtr,
-    pub whiteSpace: sdlRestrictionCharPtr,
-    pub pattern: sdlRestrictionCharPtr,
-}
+pub type _sdlRestrictions = php_zend_layout::Sdlrestrictions<HashTable, sdlRestrictionIntPtr, sdlRestrictionCharPtr>;
 pub type sdlRestrictionCharPtr = *mut _sdlRestrictionChar;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _sdlRestrictionChar {
-    pub value: *mut ::core::ffi::c_char,
-    pub fixed: ::core::ffi::c_char,
-}
+pub type _sdlRestrictionChar = php_zend_layout::Sdlrestrictionchar;
 pub type sdlRestrictionIntPtr = *mut _sdlRestrictionInt;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _sdlRestrictionInt {
-    pub value: ::core::ffi::c_int,
-    pub fixed: ::core::ffi::c_char,
-}
+pub type _sdlRestrictionInt = php_zend_layout::Sdlrestrictionint;
 pub type sdlTypeKind = _sdlTypeKind;
 pub type _sdlTypeKind = ::core::ffi::c_uint;
 pub const XSD_TYPEKIND_EXTENSION: _sdlTypeKind = 5;

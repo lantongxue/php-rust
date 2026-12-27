@@ -138,33 +138,13 @@ pub struct C2RustUnnamed_3 {
     pub amount: timelib_sll,
 }
 pub type timelib_rel_time = _timelib_rel_time;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _timelib_time_offset {
-    pub offset: int32_t,
-    pub leap_secs: ::core::ffi::c_uint,
-    pub is_dst: ::core::ffi::c_uint,
-    pub abbr: *mut ::core::ffi::c_char,
-    pub transition_time: timelib_sll,
-}
+pub type _timelib_time_offset = php_zend_layout::TimelibTimeOffset<timelib_sll>;
 pub type timelib_time_offset = _timelib_time_offset;
 pub type _timelib_time = php_zend_layout::TimelibTime<timelib_sll, timelib_tzinfo, timelib_rel_time>;
 pub type timelib_time = _timelib_time;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _timelib_tzdb_index_entry {
-    pub id: *mut ::core::ffi::c_char,
-    pub pos: ::core::ffi::c_uint,
-}
+pub type _timelib_tzdb_index_entry = php_zend_layout::TimelibTzdbIndexEntry;
 pub type timelib_tzdb_index_entry = _timelib_tzdb_index_entry;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _timelib_tzdb {
-    pub version: *const ::core::ffi::c_char,
-    pub index_size: ::core::ffi::c_int,
-    pub index: *const timelib_tzdb_index_entry,
-    pub data: *const ::core::ffi::c_uchar,
-}
+pub type _timelib_tzdb = php_zend_layout::TimelibTzdb<timelib_tzdb_index_entry>;
 pub type timelib_tzdb = _timelib_tzdb;
 pub const INT64_MIN: ::core::ffi::c_long =
     -(9223372036854775807 as ::core::ffi::c_long) - 1 as ::core::ffi::c_long;

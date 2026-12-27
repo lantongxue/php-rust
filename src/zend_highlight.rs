@@ -340,15 +340,7 @@ pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15<FILE, zend_stream>;
 pub type zend_file_handle = _zend_file_handle;
 pub type zend_write_func_t =
     Option<unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> size_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union _zend_parser_stack_elem {
-    pub ast: *mut zend_ast,
-    pub str_0: *mut zend_string,
-    pub num: zend_ulong,
-    pub ptr: *mut ::core::ffi::c_uchar,
-    pub ident: *mut ::core::ffi::c_uchar,
-}
+pub type _zend_parser_stack_elem = php_zend_layout::ZendParserStackElem<zend_string, zend_ast>;
 pub type zend_parser_stack_elem = _zend_parser_stack_elem;
 pub type zend_stack = _zend_stack;
 pub type _zend_stack = php_zend_layout::ZendStack;

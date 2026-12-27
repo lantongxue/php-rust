@@ -194,21 +194,9 @@ pub struct _timelib_tz_lookup_table {
     pub full_tz_name: *const ::core::ffi::c_char,
 }
 pub type timelib_tz_lookup_table = _timelib_tz_lookup_table;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _timelib_tzdb_index_entry {
-    pub id: *mut ::core::ffi::c_char,
-    pub pos: ::core::ffi::c_uint,
-}
+pub type _timelib_tzdb_index_entry = php_zend_layout::TimelibTzdbIndexEntry;
 pub type timelib_tzdb_index_entry = _timelib_tzdb_index_entry;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _timelib_tzdb {
-    pub version: *const ::core::ffi::c_char,
-    pub index_size: ::core::ffi::c_int,
-    pub index: *const timelib_tzdb_index_entry,
-    pub data: *const ::core::ffi::c_uchar,
-}
+pub type _timelib_tzdb = php_zend_layout::TimelibTzdb<timelib_tzdb_index_entry>;
 pub type timelib_tzdb = _timelib_tzdb;
 pub type _timelib_format_specifier_code = ::core::ffi::c_uint;
 pub const TIMELIB_FORMAT_YEAR_ISO: _timelib_format_specifier_code = 40;

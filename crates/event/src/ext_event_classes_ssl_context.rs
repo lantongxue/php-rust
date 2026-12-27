@@ -1,10 +1,7 @@
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type ssl_st = php_zend_layout::SslSt;
-#[repr(C)]
-pub struct x509_st {
-    _private: [u8; 0],
-}
+pub type x509_st = php_zend_layout::X509St;
 #[repr(C)]
 pub struct x509_store_ctx_st {
     _private: [u8; 0],

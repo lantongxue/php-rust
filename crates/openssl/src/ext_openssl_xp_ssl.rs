@@ -15,18 +15,9 @@ pub struct ASN1_VALUE_st {
 pub struct asn1_object_st {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct bio_st {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct evp_pkey_st {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct x509_st {
-    _private: [u8; 0],
-}
+pub type bio_st = php_zend_layout::BioSt;
+pub type evp_pkey_st = php_zend_layout::EvpPkeySt;
+pub type x509_st = php_zend_layout::X509St;
 #[repr(C)]
 pub struct X509_name_st {
     _private: [u8; 0],

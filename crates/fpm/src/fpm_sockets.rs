@@ -234,23 +234,7 @@ pub type in_port_t = uint16_t;
 pub type sockaddr_in = php_zend_layout::SockaddrIn<sa_family_t, in_port_t, in_addr>;
 pub type in_addr = php_zend_layout::InAddr<in_addr_t>;
 pub type in_addr_t = uint32_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union __CONST_SOCKADDR_ARG {
-    pub __sockaddr__: *const sockaddr,
-    pub __sockaddr_at__: *const sockaddr_at,
-    pub __sockaddr_ax25__: *const sockaddr_ax25,
-    pub __sockaddr_dl__: *const sockaddr_dl,
-    pub __sockaddr_eon__: *const sockaddr_eon,
-    pub __sockaddr_in__: *const sockaddr_in,
-    pub __sockaddr_in6__: *const sockaddr_in6,
-    pub __sockaddr_inarp__: *const sockaddr_inarp,
-    pub __sockaddr_ipx__: *const sockaddr_ipx,
-    pub __sockaddr_iso__: *const sockaddr_iso,
-    pub __sockaddr_ns__: *const sockaddr_ns,
-    pub __sockaddr_un__: *const sockaddr_un,
-    pub __sockaddr_x25__: *const sockaddr_x25,
-}
+pub type __CONST_SOCKADDR_ARG = php_zend_layout::ConstSockaddrArg<sockaddr, sockaddr_at, sockaddr_ax25, sockaddr_dl, sockaddr_eon, sockaddr_in, sockaddr_in6, sockaddr_inarp, sockaddr_ipx, sockaddr_iso, sockaddr_ns, sockaddr_un, sockaddr_x25>;
 pub type C2RustUnnamed_0 = ::core::ffi::c_uint;
 pub const IPPROTO_MAX: C2RustUnnamed_0 = 263;
 pub const IPPROTO_MPTCP: C2RustUnnamed_0 = 262;
@@ -281,18 +265,7 @@ pub const IPPROTO_IPIP: C2RustUnnamed_0 = 4;
 pub const IPPROTO_IGMP: C2RustUnnamed_0 = 2;
 pub const IPPROTO_ICMP: C2RustUnnamed_0 = 1;
 pub const IPPROTO_IP: C2RustUnnamed_0 = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct addrinfo {
-    pub ai_flags: ::core::ffi::c_int,
-    pub ai_family: ::core::ffi::c_int,
-    pub ai_socktype: ::core::ffi::c_int,
-    pub ai_protocol: ::core::ffi::c_int,
-    pub ai_addrlen: socklen_t,
-    pub ai_addr: *mut sockaddr,
-    pub ai_canonname: *mut ::core::ffi::c_char,
-    pub ai_next: *mut addrinfo,
-}
+pub type addrinfo = php_zend_layout::Addrinfo<socklen_t, sockaddr>;
 pub type C2RustUnnamed_1 = ::core::ffi::c_uint;
 pub const ZLOG_ALERT: C2RustUnnamed_1 = 5;
 pub const ZLOG_ERROR: C2RustUnnamed_1 = 4;

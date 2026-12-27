@@ -473,12 +473,7 @@ pub type zend_object_clone_obj_t = Option<
 >;
 pub type zend_object_dtor_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
 pub type zend_object_free_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct iovec {
-    pub iov_base: *mut ::core::ffi::c_void,
-    pub iov_len: size_t,
-}
+pub type iovec = php_zend_layout::Iovec;
 pub type zend_bool = bool;
 pub type php_socket_t = ::core::ffi::c_int;
 #[derive(Copy, Clone)]

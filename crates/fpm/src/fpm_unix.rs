@@ -158,26 +158,7 @@ pub struct group {
 }
 pub type fpm_globals_s = php_zend_layout::FpmGlobalsS<pid_t>;
 pub type key_value_s = php_zend_layout::KeyValueS;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct fpm_global_config_s {
-    pub pid_file: *mut ::core::ffi::c_char,
-    pub error_log: *mut ::core::ffi::c_char,
-    pub syslog_ident: *mut ::core::ffi::c_char,
-    pub syslog_facility: ::core::ffi::c_int,
-    pub log_level: ::core::ffi::c_int,
-    pub log_limit: ::core::ffi::c_int,
-    pub log_buffering: ::core::ffi::c_int,
-    pub emergency_restart_threshold: ::core::ffi::c_int,
-    pub emergency_restart_interval: ::core::ffi::c_int,
-    pub process_control_timeout: ::core::ffi::c_int,
-    pub process_max: ::core::ffi::c_int,
-    pub process_priority: ::core::ffi::c_int,
-    pub daemonize: ::core::ffi::c_int,
-    pub rlimit_files: ::core::ffi::c_int,
-    pub rlimit_core: ::core::ffi::c_int,
-    pub events_mechanism: *mut ::core::ffi::c_char,
-}
+pub type fpm_global_config_s = php_zend_layout::FpmGlobalConfigS;
 pub type fpm_worker_pool_config_s = php_zend_layout::FpmWorkerPoolConfigS<key_value_s>;
 pub type C2RustUnnamed = ::core::ffi::c_int;
 pub const FPM_CLEANUP_ALL: C2RustUnnamed = -1;

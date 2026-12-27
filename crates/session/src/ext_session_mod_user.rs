@@ -437,90 +437,10 @@ pub type php_session_status = ::core::ffi::c_uint;
 pub const php_session_active: php_session_status = 2;
 pub const php_session_none: php_session_status = 1;
 pub const php_session_disabled: php_session_status = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_session_rfc1867_progress {
-    pub sid: zval,
-    pub key: smart_str,
-    pub update_step: zend_long,
-    pub next_update: zend_long,
-    pub next_update_time: ::core::ffi::c_double,
-    pub cancel_upload: bool,
-    pub apply_trans_sid: bool,
-    pub content_length: size_t,
-    pub data: zval,
-    pub files: zval,
-    pub post_bytes_processed: *mut zval,
-    pub current_file_bytes_processed: *mut zval,
-    pub current_file: zval,
-}
+pub type _php_session_rfc1867_progress = php_zend_layout::PhpSessionRfc1867Progress<zval, smart_str>;
 pub type php_session_rfc1867_progress = _php_session_rfc1867_progress;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_ps_globals {
-    pub save_path: *mut zend_string,
-    pub session_name: *mut zend_string,
-    pub id: *mut zend_string,
-    pub extern_referer_chk: *mut ::core::ffi::c_char,
-    pub cache_limiter: *mut zend_string,
-    pub cookie_lifetime: zend_long,
-    pub cookie_path: *mut zend_string,
-    pub cookie_domain: *mut zend_string,
-    pub cookie_samesite: *mut zend_string,
-    pub cookie_secure: bool,
-    pub cookie_httponly: bool,
-    pub cookie_partitioned: bool,
-    pub mod_0: *const ps_module,
-    pub default_mod: *const ps_module,
-    pub mod_data: *mut ::core::ffi::c_void,
-    pub session_status: php_session_status,
-    pub session_started_filename: *mut zend_string,
-    pub session_started_lineno: uint32_t,
-    pub module_number: ::core::ffi::c_int,
-    pub random_state: php_random_status_state_pcgoneseq128xslrr64,
-    pub random: php_random_algo_with_state,
-    pub gc_probability: zend_long,
-    pub gc_divisor: zend_long,
-    pub gc_maxlifetime: zend_long,
-    pub cache_expire: zend_long,
-    pub mod_user_names: C2RustUnnamed_15,
-    pub mod_user_class_name: *mut zend_string,
-    pub mod_user_implemented: bool,
-    pub mod_user_is_open: bool,
-    pub auto_start: bool,
-    pub use_cookies: bool,
-    pub use_only_cookies: bool,
-    pub use_trans_sid: bool,
-    pub send_cookie: bool,
-    pub define_sid: bool,
-    pub serializer: *const ps_serializer_struct,
-    pub http_session_vars: zval,
-    pub sid_length: zend_long,
-    pub sid_bits_per_character: zend_long,
-    pub rfc1867_progress: *mut php_session_rfc1867_progress,
-    pub rfc1867_prefix: *mut zend_string,
-    pub rfc1867_name: *mut zend_string,
-    pub rfc1867_freq: zend_long,
-    pub rfc1867_min_freq: ::core::ffi::c_double,
-    pub rfc1867_enabled: bool,
-    pub rfc1867_cleanup: bool,
-    pub use_strict_mode: bool,
-    pub lazy_write: bool,
-    pub in_save_handler: bool,
-    pub set_handler: bool,
-    pub random_seeded: bool,
-    pub session_vars: *mut zend_string,
-    pub in_rfc1867_update: bool,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct ps_serializer_struct {
-    pub name: *const ::core::ffi::c_char,
-    pub encode: Option<unsafe extern "C" fn() -> *mut zend_string>,
-    pub decode: Option<
-        unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> zend_result,
-    >,
-}
+pub type _php_ps_globals = php_zend_layout::PhpPsGlobals<C2RustUnnamed_15, zend_string, zval, ps_module, php_session_status, php_random_status_state_pcgoneseq128xslrr64, php_random_algo_with_state, ps_serializer_struct, php_session_rfc1867_progress>;
+pub type ps_serializer_struct = php_zend_layout::PsSerializerStruct<zend_string, zend_result>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_15 {

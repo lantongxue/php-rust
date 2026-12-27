@@ -1273,13 +1273,7 @@ pub const NAMED_TYPE: reflection_type_kind = 0;
 pub type reflection_type_kind = ::core::ffi::c_uint;
 pub const INTERSECTION_TYPE: reflection_type_kind = 2;
 pub const UNION_TYPE: reflection_type_kind = 1;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct PHP_SHA1_CTX {
-    pub state: [uint32_t; 5],
-    pub count: [uint32_t; 2],
-    pub buffer: [::core::ffi::c_uchar; 64],
-}
+pub type PHP_SHA1_CTX = php_zend_layout::PhpSha1Ctx;
 pub type zend_extension = _zend_extension;
 #[derive(Copy, Clone)]
 #[repr(C)]

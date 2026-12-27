@@ -1,13 +1,7 @@
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-#[repr(C)]
-pub struct UBreakIterator {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct UCollator {
-    _private: [u8; 0],
-}
+pub type UBreakIterator = php_zend_layout::Ubreakiterator;
+pub type UCollator = php_zend_layout::Ucollator;
 extern "C" {
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(

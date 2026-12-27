@@ -16,10 +16,7 @@ pub struct asn1_object_st {
 pub struct ASN1_ITEM_st {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct bio_st {
-    _private: [u8; 0],
-}
+pub type bio_st = php_zend_layout::BioSt;
 #[repr(C)]
 pub struct bignum_st {
     _private: [u8; 0],
@@ -44,18 +41,12 @@ pub struct evp_cipher_ctx_st {
 pub struct evp_md_st {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct evp_pkey_st {
-    _private: [u8; 0],
-}
+pub type evp_pkey_st = php_zend_layout::EvpPkeySt;
 #[repr(C)]
 pub struct evp_pkey_ctx_st {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct x509_st {
-    _private: [u8; 0],
-}
+pub type x509_st = php_zend_layout::X509St;
 #[repr(C)]
 pub struct X509_crl_st {
     _private: [u8; 0],

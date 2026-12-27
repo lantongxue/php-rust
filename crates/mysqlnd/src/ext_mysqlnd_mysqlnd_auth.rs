@@ -1724,13 +1724,7 @@ pub type MYSQLND_PACKET_AUTH = st_mysqlnd_packet_auth;
 pub type MYSQLND_PACKET_CHANGE_AUTH_RESPONSE = st_mysqlnd_packet_change_auth_response;
 pub type MYSQLND_PACKET_CHG_USER_RESPONSE = st_mysqlnd_packet_chg_user_resp;
 pub type MYSQLND_PACKET_OK = st_mysqlnd_packet_ok;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct PHP_SHA1_CTX {
-    pub state: [uint32_t; 5],
-    pub count: [uint32_t; 2],
-    pub buffer: [::core::ffi::c_uchar; 64],
-}
+pub type PHP_SHA1_CTX = php_zend_layout::PhpSha1Ctx;
 pub const TRUE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const FALSE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const SHA1_MAX_LENGTH: ::core::ffi::c_int = 20 as ::core::ffi::c_int;

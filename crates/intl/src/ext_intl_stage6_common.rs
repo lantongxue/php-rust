@@ -43,10 +43,7 @@ pub struct USpoofCheckResult {
 pub struct USet {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct UBreakIterator {
-    _private: [u8; 0],
-}
+pub type UBreakIterator = php_zend_layout::Ubreakiterator;
 #[repr(C)]
 pub struct UText {
     _private: [u8; 0],

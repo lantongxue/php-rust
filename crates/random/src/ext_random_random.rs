@@ -784,13 +784,7 @@ pub struct _php_random_fallback_seed_state {
     pub initialized: bool,
     pub seed: [::core::ffi::c_uchar; 20],
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct PHP_SHA1_CTX {
-    pub state: [uint32_t; 5],
-    pub count: [uint32_t; 2],
-    pub buffer: [::core::ffi::c_uchar; 64],
-}
+pub type PHP_SHA1_CTX = php_zend_layout::PhpSha1Ctx;
 pub type php_random_result = _php_random_result;
 pub type _php_random_result = php_zend_layout::PhpRandomResult;
 pub type php_random_algo = _php_random_algo;

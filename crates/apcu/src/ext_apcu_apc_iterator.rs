@@ -213,29 +213,8 @@ pub type pid_t = __pid_t;
 pub type time_t = __time_t;
 pub type int64_t = __int64_t;
 pub type __sigset_t = php_zend_layout::Sigset;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct __pthread_rwlock_arch_t {
-    pub __readers: ::core::ffi::c_uint,
-    pub __writers: ::core::ffi::c_uint,
-    pub __wrphase_futex: ::core::ffi::c_uint,
-    pub __writers_futex: ::core::ffi::c_uint,
-    pub __pad3: ::core::ffi::c_uint,
-    pub __pad4: ::core::ffi::c_uint,
-    pub __cur_writer: ::core::ffi::c_int,
-    pub __shared: ::core::ffi::c_int,
-    pub __rwelision: ::core::ffi::c_schar,
-    pub __pad1: [::core::ffi::c_uchar; 7],
-    pub __pad2: ::core::ffi::c_ulong,
-    pub __flags: ::core::ffi::c_uint,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union pthread_rwlock_t {
-    pub __data: __pthread_rwlock_arch_t,
-    pub __size: [::core::ffi::c_char; 56],
-    pub __align: ::core::ffi::c_long,
-}
+pub type __pthread_rwlock_arch_t = php_zend_layout::PthreadRwlockArch;
+pub type pthread_rwlock_t = php_zend_layout::PthreadRwlock<__pthread_rwlock_arch_t>;
 pub type __sigval_t = sigval;
 pub type sigval = php_zend_layout::Sigval;
 pub type uint8_t = __uint8_t;
@@ -711,27 +690,7 @@ pub type apc_unserialize_t = Option<
     ) -> ::core::ffi::c_int,
 >;
 pub type apc_serializer_t = php_zend_layout::ApcSerializer<apc_serialize_t, apc_unserialize_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_apcu_globals {
-    pub enabled: zend_bool,
-    pub shm_size: zend_long,
-    pub entries_hint: zend_long,
-    pub gc_ttl: zend_long,
-    pub ttl: zend_long,
-    pub expunge_threshold: ::core::ffi::c_double,
-    pub mmap_file_mask: *mut ::core::ffi::c_char,
-    pub mmap_hugepage_size: zend_long,
-    pub initialized: zend_bool,
-    pub enable_cli: zend_bool,
-    pub slam_defense: zend_bool,
-    pub preload_path: *mut ::core::ffi::c_char,
-    pub coredump_unmap: zend_bool,
-    pub use_request_time: zend_bool,
-    pub request_time: time_t,
-    pub serializer_name: *mut ::core::ffi::c_char,
-    pub entry_level: ::core::ffi::c_uint,
-}
+pub type _zend_apcu_globals = php_zend_layout::ZendApcuGlobals<time_t>;
 pub type zend_apcu_globals = _zend_apcu_globals;
 #[derive(Copy, Clone)]
 #[repr(C)]

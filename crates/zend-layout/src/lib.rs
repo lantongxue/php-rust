@@ -9790,3 +9790,625 @@ impl<Pid: Copy, Uid: Copy, Clock: Copy> Clone for C2rustunnamed22<Pid, Uid, Cloc
         *self
     }
 }
+
+/// redisClusterNode (shared layout, round 83).
+#[repr(C)]
+pub struct Redisclusternode<Hash, Redissock, ZendLlist> {
+    pub sock: *mut Redissock,
+    pub slot: core::ffi::c_short,
+    pub slots: ZendLlist,
+    pub slave: core::ffi::c_ushort,
+    pub slaves: *mut Hash,
+}
+impl<Hash: Copy, Redissock, ZendLlist: Copy> Copy for Redisclusternode<Hash, Redissock, ZendLlist> {}
+impl<Hash: Copy, Redissock, ZendLlist: Copy> Clone for Redisclusternode<Hash, Redissock, ZendLlist> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// clusterFoldItem (shared layout, round 83).
+#[repr(C)]
+pub struct Clusterfolditem<ClusterCb, Rediscmdctx> {
+    pub callback: ClusterCb,
+    pub slot: core::ffi::c_ushort,
+    pub ctx: Rediscmdctx,
+    pub next: *mut Self,
+    pub flags: u8,
+}
+impl<ClusterCb: Copy, Rediscmdctx: Copy> Copy for Clusterfolditem<ClusterCb, Rediscmdctx> {}
+impl<ClusterCb: Copy, Rediscmdctx: Copy> Clone for Clusterfolditem<ClusterCb, Rediscmdctx> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// redisCluster (shared layout, round 83).
+#[repr(C)]
+pub struct Rediscluster<Str, Zv, Hash, Redissock, Redisclusternode, Clusterfolditem, RedisReplyType, ClusterRedirType, ZendObject> {
+    pub flags: *mut Redissock,
+    pub waitms: core::ffi::c_long,
+    pub readonly: core::ffi::c_short,
+    pub failover: core::ffi::c_short,
+    pub session_key_missing: bool,
+    pub seeds: *mut Hash,
+    pub master: [*mut Redisclusternode; 16384],
+    pub nodes: *mut Hash,
+    pub multi_head: *mut Clusterfolditem,
+    pub multi_curr: *mut Clusterfolditem,
+    pub multi_len: [core::ffi::c_schar; 16384],
+    pub multi_resp: Zv,
+    pub clusterdown: core::ffi::c_short,
+    pub cache_key: *mut Str,
+    pub redirections: u64,
+    pub err: *mut Str,
+    pub cmd_slot: core::ffi::c_ushort,
+    pub cmd_sock: *mut Redissock,
+    pub subscribed_slot: core::ffi::c_short,
+    pub line_reply: [core::ffi::c_char; 1024],
+    pub reply_type: RedisReplyType,
+    pub reply_len: core::ffi::c_longlong,
+    pub redir_type: ClusterRedirType,
+    pub redir_host: [core::ffi::c_char; 255],
+    pub redir_host_len: core::ffi::c_int,
+    pub redir_slot: core::ffi::c_ushort,
+    pub redir_port: core::ffi::c_ushort,
+    pub std: ZendObject,
+}
+impl<Str, Zv: Copy, Hash: Copy, Redissock, Redisclusternode, Clusterfolditem, RedisReplyType: Copy, ClusterRedirType: Copy, ZendObject: Copy> Copy for Rediscluster<Str, Zv, Hash, Redissock, Redisclusternode, Clusterfolditem, RedisReplyType, ClusterRedirType, ZendObject> {}
+impl<Str, Zv: Copy, Hash: Copy, Redissock, Redisclusternode, Clusterfolditem, RedisReplyType: Copy, ClusterRedirType: Copy, ZendObject: Copy> Clone for Rediscluster<Str, Zv, Hash, Redissock, Redisclusternode, Clusterfolditem, RedisReplyType, ClusterRedirType, ZendObject> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_apcu_globals (shared layout, round 83).
+#[repr(C)]
+pub struct ZendApcuGlobals<Time> {
+    pub enabled: bool,
+    pub shm_size: i64,
+    pub entries_hint: i64,
+    pub gc_ttl: i64,
+    pub ttl: i64,
+    pub expunge_threshold: core::ffi::c_double,
+    pub mmap_file_mask: *mut core::ffi::c_char,
+    pub mmap_hugepage_size: i64,
+    pub initialized: bool,
+    pub enable_cli: bool,
+    pub slam_defense: bool,
+    pub preload_path: *mut core::ffi::c_char,
+    pub coredump_unmap: bool,
+    pub use_request_time: bool,
+    pub request_time: Time,
+    pub serializer_name: *mut core::ffi::c_char,
+    pub entry_level: core::ffi::c_uint,
+}
+impl<Time: Copy> Copy for ZendApcuGlobals<Time> {}
+impl<Time: Copy> Clone for ZendApcuGlobals<Time> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// __pthread_rwlock_arch_t (shared layout, round 83).
+#[repr(C)]
+pub struct PthreadRwlockArch {
+    pub __readers: core::ffi::c_uint,
+    pub __writers: core::ffi::c_uint,
+    pub __wrphase_futex: core::ffi::c_uint,
+    pub __writers_futex: core::ffi::c_uint,
+    pub __pad3: core::ffi::c_uint,
+    pub __pad4: core::ffi::c_uint,
+    pub __cur_writer: core::ffi::c_int,
+    pub __shared: core::ffi::c_int,
+    pub __rwelision: core::ffi::c_schar,
+    pub __pad1: [core::ffi::c_uchar; 7],
+    pub __pad2: core::ffi::c_ulong,
+    pub __flags: core::ffi::c_uint,
+}
+impl Copy for PthreadRwlockArch {}
+impl Clone for PthreadRwlockArch {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// pthread_rwlock_t (shared layout, round 83).
+#[repr(C)]
+pub union PthreadRwlock<PthreadRwlockArch: Copy> {
+    pub __data: PthreadRwlockArch,
+    pub __size: [core::ffi::c_char; 56],
+    pub __align: core::ffi::c_long,
+}
+impl<PthreadRwlockArch: Copy> Copy for PthreadRwlock<PthreadRwlockArch> {}
+impl<PthreadRwlockArch: Copy> Clone for PthreadRwlock<PthreadRwlockArch> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// fpm_global_config_s (shared layout, round 83).
+#[repr(C)]
+pub struct FpmGlobalConfigS {
+    pub pid_file: *mut core::ffi::c_char,
+    pub error_log: *mut core::ffi::c_char,
+    pub syslog_ident: *mut core::ffi::c_char,
+    pub syslog_facility: core::ffi::c_int,
+    pub log_level: core::ffi::c_int,
+    pub log_limit: core::ffi::c_int,
+    pub log_buffering: core::ffi::c_int,
+    pub emergency_restart_threshold: core::ffi::c_int,
+    pub emergency_restart_interval: core::ffi::c_int,
+    pub process_control_timeout: core::ffi::c_int,
+    pub process_max: core::ffi::c_int,
+    pub process_priority: core::ffi::c_int,
+    pub daemonize: core::ffi::c_int,
+    pub rlimit_files: core::ffi::c_int,
+    pub rlimit_core: core::ffi::c_int,
+    pub events_mechanism: *mut core::ffi::c_char,
+}
+impl Copy for FpmGlobalConfigS {}
+impl Clone for FpmGlobalConfigS {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// addrinfo (shared layout, round 83).
+#[repr(C)]
+pub struct Addrinfo<Socklen, Sockaddr> {
+    pub ai_flags: core::ffi::c_int,
+    pub ai_family: core::ffi::c_int,
+    pub ai_socktype: core::ffi::c_int,
+    pub ai_protocol: core::ffi::c_int,
+    pub ai_addrlen: Socklen,
+    pub ai_addr: *mut Sockaddr,
+    pub ai_canonname: *mut core::ffi::c_char,
+    pub ai_next: *mut Self,
+}
+impl<Socklen: Copy, Sockaddr> Copy for Addrinfo<Socklen, Sockaddr> {}
+impl<Socklen: Copy, Sockaddr> Clone for Addrinfo<Socklen, Sockaddr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// iovec (shared layout, round 83).
+#[repr(C)]
+pub struct Iovec {
+    pub iov_base: *mut core::ffi::c_void,
+    pub iov_len: usize,
+}
+impl Copy for Iovec {}
+impl Clone for Iovec {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// bio_st (shared layout, round 83).
+#[repr(C)]
+pub struct BioSt {
+    _private: [u8; 0],
+}
+impl Copy for BioSt {}
+impl Clone for BioSt {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// evp_pkey_st (shared layout, round 83).
+#[repr(C)]
+pub struct EvpPkeySt {
+    _private: [u8; 0],
+}
+impl Copy for EvpPkeySt {}
+impl Clone for EvpPkeySt {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// x509_st (shared layout, round 83).
+#[repr(C)]
+pub struct X509St {
+    _private: [u8; 0],
+}
+impl Copy for X509St {}
+impl Clone for X509St {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _encodeType (shared layout, round 83).
+#[repr(C)]
+pub struct Encodetype<Str, Sdltypeptr, Soapmappingptr> {
+    pub type_0: core::ffi::c_int,
+    pub type_str: *mut core::ffi::c_char,
+    pub ns: *mut core::ffi::c_char,
+    pub clark_notation: *mut Str,
+    pub sdl_type: Sdltypeptr,
+    pub map: Soapmappingptr,
+}
+impl<Str, Sdltypeptr: Copy, Soapmappingptr: Copy> Copy for Encodetype<Str, Sdltypeptr, Soapmappingptr> {}
+impl<Str, Sdltypeptr: Copy, Soapmappingptr: Copy> Clone for Encodetype<Str, Sdltypeptr, Soapmappingptr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _soapMapping (shared layout, round 83).
+#[repr(C)]
+pub struct Soapmapping<Zv> {
+    pub to_xml: Zv,
+    pub to_zval: Zv,
+}
+impl<Zv: Copy> Copy for Soapmapping<Zv> {}
+impl<Zv: Copy> Clone for Soapmapping<Zv> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _sdlType (shared layout, round 83).
+#[repr(C)]
+pub struct Sdltype<Hash, Sdltypekind, Sdlrestrictionsptr, Encodeptr, Sdlcontentmodelptr, Sdlform> {
+    pub kind: Sdltypekind,
+    pub nillable: core::ffi::c_char,
+    pub name: *mut core::ffi::c_char,
+    pub namens: *mut core::ffi::c_char,
+    pub elements: *mut Hash,
+    pub attributes: *mut Hash,
+    pub restrictions: Sdlrestrictionsptr,
+    pub encode: Encodeptr,
+    pub model: Sdlcontentmodelptr,
+    pub def: *mut core::ffi::c_char,
+    pub fixed: *mut core::ffi::c_char,
+    pub ref_0: *mut core::ffi::c_char,
+    pub form: Sdlform,
+}
+impl<Hash: Copy, Sdltypekind: Copy, Sdlrestrictionsptr: Copy, Encodeptr: Copy, Sdlcontentmodelptr: Copy, Sdlform: Copy> Copy for Sdltype<Hash, Sdltypekind, Sdlrestrictionsptr, Encodeptr, Sdlcontentmodelptr, Sdlform> {}
+impl<Hash: Copy, Sdltypekind: Copy, Sdlrestrictionsptr: Copy, Encodeptr: Copy, Sdlcontentmodelptr: Copy, Sdlform: Copy> Clone for Sdltype<Hash, Sdltypekind, Sdlrestrictionsptr, Encodeptr, Sdlcontentmodelptr, Sdlform> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _sdlContentModel (shared layout, round 83).
+#[repr(C)]
+pub struct Sdlcontentmodel<Un, Sdlcontentkind> {
+    pub kind: Sdlcontentkind,
+    pub min_occurs: core::ffi::c_int,
+    pub max_occurs: core::ffi::c_int,
+    pub u: Un,
+}
+impl<Un: Copy, Sdlcontentkind: Copy> Copy for Sdlcontentmodel<Un, Sdlcontentkind> {}
+impl<Un: Copy, Sdlcontentkind: Copy> Clone for Sdlcontentmodel<Un, Sdlcontentkind> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _encode (shared layout, round 83).
+#[repr(C)]
+pub struct Encode<Zv, Encodetype, Encodetypeptr, Xmlnodeptr> {
+    pub details: Encodetype,
+    pub to_zval: Option<
+        unsafe extern "C" fn(*mut Zv, Encodetypeptr, Xmlnodeptr) -> *mut Zv,
+    >,
+    pub to_xml: Option<
+        unsafe extern "C" fn(
+            Encodetypeptr,
+            *mut Zv,
+            core::ffi::c_int,
+            Xmlnodeptr,
+        ) -> Xmlnodeptr,
+    >,
+}
+impl<Zv: Copy, Encodetype: Copy, Encodetypeptr, Xmlnodeptr> Copy for Encode<Zv, Encodetype, Encodetypeptr, Xmlnodeptr> {}
+impl<Zv: Copy, Encodetype: Copy, Encodetypeptr, Xmlnodeptr> Clone for Encode<Zv, Encodetype, Encodetypeptr, Xmlnodeptr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _sdlRestrictions (shared layout, round 83).
+#[repr(C)]
+pub struct Sdlrestrictions<Hash, Sdlrestrictionintptr, Sdlrestrictioncharptr> {
+    pub enumeration: *mut Hash,
+    pub minExclusive: Sdlrestrictionintptr,
+    pub minInclusive: Sdlrestrictionintptr,
+    pub maxExclusive: Sdlrestrictionintptr,
+    pub maxInclusive: Sdlrestrictionintptr,
+    pub totalDigits: Sdlrestrictionintptr,
+    pub fractionDigits: Sdlrestrictionintptr,
+    pub length: Sdlrestrictionintptr,
+    pub minLength: Sdlrestrictionintptr,
+    pub maxLength: Sdlrestrictionintptr,
+    pub whiteSpace: Sdlrestrictioncharptr,
+    pub pattern: Sdlrestrictioncharptr,
+}
+impl<Hash: Copy, Sdlrestrictionintptr: Copy, Sdlrestrictioncharptr: Copy> Copy for Sdlrestrictions<Hash, Sdlrestrictionintptr, Sdlrestrictioncharptr> {}
+impl<Hash: Copy, Sdlrestrictionintptr: Copy, Sdlrestrictioncharptr: Copy> Clone for Sdlrestrictions<Hash, Sdlrestrictionintptr, Sdlrestrictioncharptr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _sdlRestrictionChar (shared layout, round 83).
+#[repr(C)]
+pub struct Sdlrestrictionchar {
+    pub value: *mut core::ffi::c_char,
+    pub fixed: core::ffi::c_char,
+}
+impl Copy for Sdlrestrictionchar {}
+impl Clone for Sdlrestrictionchar {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _sdlRestrictionInt (shared layout, round 83).
+#[repr(C)]
+pub struct Sdlrestrictionint {
+    pub value: core::ffi::c_int,
+    pub fixed: core::ffi::c_char,
+}
+impl Copy for Sdlrestrictionint {}
+impl Clone for Sdlrestrictionint {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// PHP_SHA1_CTX (shared layout, round 83).
+#[repr(C)]
+pub struct PhpSha1Ctx {
+    pub state: [u32; 5],
+    pub count: [u32; 2],
+    pub buffer: [core::ffi::c_uchar; 64],
+}
+impl Copy for PhpSha1Ctx {}
+impl Clone for PhpSha1Ctx {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_session_rfc1867_progress (shared layout, round 83).
+#[repr(C)]
+pub struct PhpSessionRfc1867Progress<Zv, SmartStr> {
+    pub sid: Zv,
+    pub key: SmartStr,
+    pub update_step: i64,
+    pub next_update: i64,
+    pub next_update_time: core::ffi::c_double,
+    pub cancel_upload: bool,
+    pub apply_trans_sid: bool,
+    pub content_length: usize,
+    pub data: Zv,
+    pub files: Zv,
+    pub post_bytes_processed: *mut Zv,
+    pub current_file_bytes_processed: *mut Zv,
+    pub current_file: Zv,
+}
+impl<Zv: Copy, SmartStr: Copy> Copy for PhpSessionRfc1867Progress<Zv, SmartStr> {}
+impl<Zv: Copy, SmartStr: Copy> Clone for PhpSessionRfc1867Progress<Zv, SmartStr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_ps_globals (shared layout, round 83).
+#[repr(C)]
+pub struct PhpPsGlobals<Un, Str, Zv, PsModule, PhpSessionStatus, PhpRandomStatusStatePcgoneseq128xslrr64, PhpRandomAlgoWithState, PsSerializerStruct, PhpSessionRfc1867Progress> {
+    pub save_path: *mut Str,
+    pub session_name: *mut Str,
+    pub id: *mut Str,
+    pub extern_referer_chk: *mut core::ffi::c_char,
+    pub cache_limiter: *mut Str,
+    pub cookie_lifetime: i64,
+    pub cookie_path: *mut Str,
+    pub cookie_domain: *mut Str,
+    pub cookie_samesite: *mut Str,
+    pub cookie_secure: bool,
+    pub cookie_httponly: bool,
+    pub cookie_partitioned: bool,
+    pub mod_0: *const PsModule,
+    pub default_mod: *const PsModule,
+    pub mod_data: *mut core::ffi::c_void,
+    pub session_status: PhpSessionStatus,
+    pub session_started_filename: *mut Str,
+    pub session_started_lineno: u32,
+    pub module_number: core::ffi::c_int,
+    pub random_state: PhpRandomStatusStatePcgoneseq128xslrr64,
+    pub random: PhpRandomAlgoWithState,
+    pub gc_probability: i64,
+    pub gc_divisor: i64,
+    pub gc_maxlifetime: i64,
+    pub cache_expire: i64,
+    pub mod_user_names: Un,
+    pub mod_user_class_name: *mut Str,
+    pub mod_user_implemented: bool,
+    pub mod_user_is_open: bool,
+    pub auto_start: bool,
+    pub use_cookies: bool,
+    pub use_only_cookies: bool,
+    pub use_trans_sid: bool,
+    pub send_cookie: bool,
+    pub define_sid: bool,
+    pub serializer: *const PsSerializerStruct,
+    pub http_session_vars: Zv,
+    pub sid_length: i64,
+    pub sid_bits_per_character: i64,
+    pub rfc1867_progress: *mut PhpSessionRfc1867Progress,
+    pub rfc1867_prefix: *mut Str,
+    pub rfc1867_name: *mut Str,
+    pub rfc1867_freq: i64,
+    pub rfc1867_min_freq: core::ffi::c_double,
+    pub rfc1867_enabled: bool,
+    pub rfc1867_cleanup: bool,
+    pub use_strict_mode: bool,
+    pub lazy_write: bool,
+    pub in_save_handler: bool,
+    pub set_handler: bool,
+    pub random_seeded: bool,
+    pub session_vars: *mut Str,
+    pub in_rfc1867_update: bool,
+}
+impl<Un: Copy, Str, Zv: Copy, PsModule, PhpSessionStatus: Copy, PhpRandomStatusStatePcgoneseq128xslrr64: Copy, PhpRandomAlgoWithState: Copy, PsSerializerStruct, PhpSessionRfc1867Progress> Copy for PhpPsGlobals<Un, Str, Zv, PsModule, PhpSessionStatus, PhpRandomStatusStatePcgoneseq128xslrr64, PhpRandomAlgoWithState, PsSerializerStruct, PhpSessionRfc1867Progress> {}
+impl<Un: Copy, Str, Zv: Copy, PsModule, PhpSessionStatus: Copy, PhpRandomStatusStatePcgoneseq128xslrr64: Copy, PhpRandomAlgoWithState: Copy, PsSerializerStruct, PhpSessionRfc1867Progress> Clone for PhpPsGlobals<Un, Str, Zv, PsModule, PhpSessionStatus, PhpRandomStatusStatePcgoneseq128xslrr64, PhpRandomAlgoWithState, PsSerializerStruct, PhpSessionRfc1867Progress> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// ps_serializer_struct (shared layout, round 83).
+#[repr(C)]
+pub struct PsSerializerStruct<Str, ZendResult> {
+    pub name: *const core::ffi::c_char,
+    pub encode: Option<unsafe extern "C" fn() -> *mut Str>,
+    pub decode: Option<
+        unsafe extern "C" fn(*const core::ffi::c_char, usize) -> ZendResult,
+    >,
+}
+impl<Str, ZendResult> Copy for PsSerializerStruct<Str, ZendResult> {}
+impl<Str, ZendResult> Clone for PsSerializerStruct<Str, ZendResult> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// UCollator (shared layout, round 83).
+#[repr(C)]
+pub struct Ucollator {
+    _private: [u8; 0],
+}
+impl Copy for Ucollator {}
+impl Clone for Ucollator {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// UBreakIterator (shared layout, round 83).
+#[repr(C)]
+pub struct Ubreakiterator {
+    _private: [u8; 0],
+}
+impl Copy for Ubreakiterator {}
+impl Clone for Ubreakiterator {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _timelib_time_offset (shared layout, round 83).
+#[repr(C)]
+pub struct TimelibTimeOffset<TimelibSll> {
+    pub offset: i32,
+    pub leap_secs: core::ffi::c_uint,
+    pub is_dst: core::ffi::c_uint,
+    pub abbr: *mut core::ffi::c_char,
+    pub transition_time: TimelibSll,
+}
+impl<TimelibSll: Copy> Copy for TimelibTimeOffset<TimelibSll> {}
+impl<TimelibSll: Copy> Clone for TimelibTimeOffset<TimelibSll> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _timelib_tzdb_index_entry (shared layout, round 83).
+#[repr(C)]
+pub struct TimelibTzdbIndexEntry {
+    pub id: *mut core::ffi::c_char,
+    pub pos: core::ffi::c_uint,
+}
+impl Copy for TimelibTzdbIndexEntry {}
+impl Clone for TimelibTzdbIndexEntry {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _timelib_tzdb (shared layout, round 83).
+#[repr(C)]
+pub struct TimelibTzdb<TimelibTzdbIndexEntry> {
+    pub version: *const core::ffi::c_char,
+    pub index_size: core::ffi::c_int,
+    pub index: *const TimelibTzdbIndexEntry,
+    pub data: *const core::ffi::c_uchar,
+}
+impl<TimelibTzdbIndexEntry> Copy for TimelibTzdb<TimelibTzdbIndexEntry> {}
+impl<TimelibTzdbIndexEntry> Clone for TimelibTzdb<TimelibTzdbIndexEntry> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_parser_stack_elem (shared layout, round 83).
+#[repr(C)]
+pub union ZendParserStackElem<Str, ZendAst> {
+    pub ast: *mut ZendAst,
+    pub str_0: *mut Str,
+    pub num: u64,
+    pub ptr: *mut core::ffi::c_uchar,
+    pub ident: *mut core::ffi::c_uchar,
+}
+impl<Str, ZendAst> Copy for ZendParserStackElem<Str, ZendAst> {}
+impl<Str, ZendAst> Clone for ZendParserStackElem<Str, ZendAst> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// __CONST_SOCKADDR_ARG (shared layout, round 83).
+#[repr(C)]
+pub union ConstSockaddrArg<Sockaddr, SockaddrAt, SockaddrAx25, SockaddrDl, SockaddrEon, SockaddrIn, SockaddrIn6, SockaddrInarp, SockaddrIpx, SockaddrIso, SockaddrNs, SockaddrUn, SockaddrX25> {
+    pub __sockaddr__: *const Sockaddr,
+    pub __sockaddr_at__: *const SockaddrAt,
+    pub __sockaddr_ax25__: *const SockaddrAx25,
+    pub __sockaddr_dl__: *const SockaddrDl,
+    pub __sockaddr_eon__: *const SockaddrEon,
+    pub __sockaddr_in__: *const SockaddrIn,
+    pub __sockaddr_in6__: *const SockaddrIn6,
+    pub __sockaddr_inarp__: *const SockaddrInarp,
+    pub __sockaddr_ipx__: *const SockaddrIpx,
+    pub __sockaddr_iso__: *const SockaddrIso,
+    pub __sockaddr_ns__: *const SockaddrNs,
+    pub __sockaddr_un__: *const SockaddrUn,
+    pub __sockaddr_x25__: *const SockaddrX25,
+}
+impl<Sockaddr, SockaddrAt, SockaddrAx25, SockaddrDl, SockaddrEon, SockaddrIn, SockaddrIn6, SockaddrInarp, SockaddrIpx, SockaddrIso, SockaddrNs, SockaddrUn, SockaddrX25> Copy for ConstSockaddrArg<Sockaddr, SockaddrAt, SockaddrAx25, SockaddrDl, SockaddrEon, SockaddrIn, SockaddrIn6, SockaddrInarp, SockaddrIpx, SockaddrIso, SockaddrNs, SockaddrUn, SockaddrX25> {}
+impl<Sockaddr, SockaddrAt, SockaddrAx25, SockaddrDl, SockaddrEon, SockaddrIn, SockaddrIn6, SockaddrInarp, SockaddrIpx, SockaddrIso, SockaddrNs, SockaddrUn, SockaddrX25> Clone for ConstSockaddrArg<Sockaddr, SockaddrAt, SockaddrAx25, SockaddrDl, SockaddrEon, SockaddrIn, SockaddrIn6, SockaddrInarp, SockaddrIpx, SockaddrIso, SockaddrNs, SockaddrUn, SockaddrX25> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// __SOCKADDR_ARG (shared layout, round 83).
+#[repr(C)]
+pub union SockaddrArg<Sockaddr, SockaddrAt, SockaddrAx25, SockaddrDl, SockaddrEon, SockaddrIn, SockaddrIn6, SockaddrInarp, SockaddrIpx, SockaddrIso, SockaddrNs, SockaddrUn, SockaddrX25> {
+    pub __sockaddr__: *mut Sockaddr,
+    pub __sockaddr_at__: *mut SockaddrAt,
+    pub __sockaddr_ax25__: *mut SockaddrAx25,
+    pub __sockaddr_dl__: *mut SockaddrDl,
+    pub __sockaddr_eon__: *mut SockaddrEon,
+    pub __sockaddr_in__: *mut SockaddrIn,
+    pub __sockaddr_in6__: *mut SockaddrIn6,
+    pub __sockaddr_inarp__: *mut SockaddrInarp,
+    pub __sockaddr_ipx__: *mut SockaddrIpx,
+    pub __sockaddr_iso__: *mut SockaddrIso,
+    pub __sockaddr_ns__: *mut SockaddrNs,
+    pub __sockaddr_un__: *mut SockaddrUn,
+    pub __sockaddr_x25__: *mut SockaddrX25,
+}
+impl<Sockaddr, SockaddrAt, SockaddrAx25, SockaddrDl, SockaddrEon, SockaddrIn, SockaddrIn6, SockaddrInarp, SockaddrIpx, SockaddrIso, SockaddrNs, SockaddrUn, SockaddrX25> Copy for SockaddrArg<Sockaddr, SockaddrAt, SockaddrAx25, SockaddrDl, SockaddrEon, SockaddrIn, SockaddrIn6, SockaddrInarp, SockaddrIpx, SockaddrIso, SockaddrNs, SockaddrUn, SockaddrX25> {}
+impl<Sockaddr, SockaddrAt, SockaddrAx25, SockaddrDl, SockaddrEon, SockaddrIn, SockaddrIn6, SockaddrInarp, SockaddrIpx, SockaddrIso, SockaddrNs, SockaddrUn, SockaddrX25> Clone for SockaddrArg<Sockaddr, SockaddrAt, SockaddrAx25, SockaddrDl, SockaddrEon, SockaddrIn, SockaddrIn6, SockaddrInarp, SockaddrIpx, SockaddrIso, SockaddrNs, SockaddrUn, SockaddrX25> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

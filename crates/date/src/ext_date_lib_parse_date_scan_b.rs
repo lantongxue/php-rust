@@ -118,21 +118,9 @@ pub type _timelib_error_message = php_zend_layout::TimelibErrorMessage;
 pub type timelib_error_message = _timelib_error_message;
 pub type _timelib_error_container = php_zend_layout::TimelibErrorContainer<timelib_error_message>;
 pub type timelib_error_container = _timelib_error_container;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _timelib_tzdb_index_entry {
-    pub id: *mut ::core::ffi::c_char,
-    pub pos: ::core::ffi::c_uint,
-}
+pub type _timelib_tzdb_index_entry = php_zend_layout::TimelibTzdbIndexEntry;
 pub type timelib_tzdb_index_entry = _timelib_tzdb_index_entry;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _timelib_tzdb {
-    pub version: *const ::core::ffi::c_char,
-    pub index_size: ::core::ffi::c_int,
-    pub index: *const timelib_tzdb_index_entry,
-    pub data: *const ::core::ffi::c_uchar,
-}
+pub type _timelib_tzdb = php_zend_layout::TimelibTzdb<timelib_tzdb_index_entry>;
 pub type timelib_tzdb = _timelib_tzdb;
 pub type timelib_tz_get_wrapper = Option<
     unsafe extern "C" fn(

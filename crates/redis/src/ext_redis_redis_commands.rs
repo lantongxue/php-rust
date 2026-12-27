@@ -980,15 +980,7 @@ pub type CLUSTER_REDIR_TYPE = ::core::ffi::c_uint;
 pub const REDIR_ASK: CLUSTER_REDIR_TYPE = 2;
 pub const REDIR_MOVED: CLUSTER_REDIR_TYPE = 1;
 pub const REDIR_NONE: CLUSTER_REDIR_TYPE = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct redisClusterNode {
-    pub sock: *mut RedisSock,
-    pub slot: ::core::ffi::c_short,
-    pub slots: zend_llist,
-    pub slave: ::core::ffi::c_ushort,
-    pub slaves: *mut HashTable,
-}
+pub type redisClusterNode = php_zend_layout::Redisclusternode<HashTable, RedisSock, zend_llist>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct clusterFoldItem {
@@ -1006,38 +998,7 @@ pub type cluster_cb = Option<
         RedisCmdCtx,
     ) -> (),
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct redisCluster {
-    pub flags: *mut RedisSock,
-    pub waitms: ::core::ffi::c_long,
-    pub readonly: ::core::ffi::c_short,
-    pub failover: ::core::ffi::c_short,
-    pub session_key_missing: zend_bool,
-    pub seeds: *mut HashTable,
-    pub master: [*mut redisClusterNode; 16384],
-    pub nodes: *mut HashTable,
-    pub multi_head: *mut clusterFoldItem,
-    pub multi_curr: *mut clusterFoldItem,
-    pub multi_len: [::core::ffi::c_schar; 16384],
-    pub multi_resp: zval,
-    pub clusterdown: ::core::ffi::c_short,
-    pub cache_key: *mut zend_string,
-    pub redirections: uint64_t,
-    pub err: *mut zend_string,
-    pub cmd_slot: ::core::ffi::c_ushort,
-    pub cmd_sock: *mut RedisSock,
-    pub subscribed_slot: ::core::ffi::c_short,
-    pub line_reply: [::core::ffi::c_char; 1024],
-    pub reply_type: REDIS_REPLY_TYPE,
-    pub reply_len: ::core::ffi::c_longlong,
-    pub redir_type: CLUSTER_REDIR_TYPE,
-    pub redir_host: [::core::ffi::c_char; 255],
-    pub redir_host_len: ::core::ffi::c_int,
-    pub redir_slot: ::core::ffi::c_ushort,
-    pub redir_port: ::core::ffi::c_ushort,
-    pub std: zend_object,
-}
+pub type redisCluster = php_zend_layout::Rediscluster<zend_string, zval, HashTable, RedisSock, redisClusterNode, clusterFoldItem, REDIS_REPLY_TYPE, CLUSTER_REDIR_TYPE, zend_object>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct subscribeCallback {

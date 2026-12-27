@@ -10,10 +10,7 @@ use crate::ext_intl_collator_collator_class::Collator_ce_ptr;
 use crate::ext_intl_stage2_common::*;
 use crate::ext_intl_stage3_common::*;
 
-#[repr(C)]
-pub struct UCollator {
-    _private: [u8; 0],
-}
+pub type UCollator = php_zend_layout::Ucollator;
 
 const COLLATOR_SORT_REGULAR: i64 = 0;
 const COLLATOR_SORT_STRING: i64 = 1;

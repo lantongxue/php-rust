@@ -41,14 +41,8 @@ pub struct zend_reference {
 pub struct intl_error {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct UBreakIterator {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct UCollator {
-    _private: [u8; 0],
-}
+pub type UBreakIterator = php_zend_layout::Ubreakiterator;
+pub type UCollator = php_zend_layout::Ucollator;
 #[repr(C)]
 pub struct UStringSearch {
     _private: [u8; 0],

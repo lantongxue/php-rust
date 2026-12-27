@@ -28,29 +28,8 @@ pub type __uint32_t = u32;
 pub type __uid_t = ::core::ffi::c_uint;
 pub type __pid_t = ::core::ffi::c_int;
 pub type __clock_t = ::core::ffi::c_long;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct __pthread_rwlock_arch_t {
-    pub __readers: ::core::ffi::c_uint,
-    pub __writers: ::core::ffi::c_uint,
-    pub __wrphase_futex: ::core::ffi::c_uint,
-    pub __writers_futex: ::core::ffi::c_uint,
-    pub __pad3: ::core::ffi::c_uint,
-    pub __pad4: ::core::ffi::c_uint,
-    pub __cur_writer: ::core::ffi::c_int,
-    pub __shared: ::core::ffi::c_int,
-    pub __rwelision: ::core::ffi::c_schar,
-    pub __pad1: [::core::ffi::c_uchar; 7],
-    pub __pad2: ::core::ffi::c_ulong,
-    pub __flags: ::core::ffi::c_uint,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union pthread_rwlock_t {
-    pub __data: __pthread_rwlock_arch_t,
-    pub __size: [::core::ffi::c_char; 56],
-    pub __align: ::core::ffi::c_long,
-}
+pub type __pthread_rwlock_arch_t = php_zend_layout::PthreadRwlockArch;
+pub type pthread_rwlock_t = php_zend_layout::PthreadRwlock<__pthread_rwlock_arch_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union pthread_rwlockattr_t {

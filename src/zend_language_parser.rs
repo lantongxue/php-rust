@@ -709,15 +709,7 @@ pub type yy_state_t = yytype_int16;
 pub type yytype_int16 = ::core::ffi::c_short;
 pub type ZENDSTYPE = zend_parser_stack_elem;
 pub type zend_parser_stack_elem = _zend_parser_stack_elem;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union _zend_parser_stack_elem {
-    pub ast: *mut zend_ast,
-    pub str_0: *mut zend_string,
-    pub num: zend_ulong,
-    pub ptr: *mut ::core::ffi::c_uchar,
-    pub ident: *mut ::core::ffi::c_uchar,
-}
+pub type _zend_parser_stack_elem = php_zend_layout::ZendParserStackElem<zend_string, zend_ast>;
 pub type yysymbol_kind_t = ::core::ffi::c_int;
 pub const YYSYMBOL_isset_variable: yysymbol_kind_t = 373;
 pub const YYSYMBOL_isset_variables: yysymbol_kind_t = 372;

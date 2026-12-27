@@ -514,12 +514,7 @@ pub type llist_dtor_func_t = Option<
 pub type _zend_llist = php_zend_layout::ZendLlist;
 pub type zend_llist = _zend_llist;
 pub type socklen_t = __socklen_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct iovec {
-    pub iov_base: *mut ::core::ffi::c_void,
-    pub iov_len: size_t,
-}
+pub type iovec = php_zend_layout::Iovec;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct msghdr {

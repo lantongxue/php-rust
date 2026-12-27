@@ -7,18 +7,12 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub struct evp_md_ctx_st {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct evp_pkey_st {
-    _private: [u8; 0],
-}
+pub type evp_pkey_st = php_zend_layout::EvpPkeySt;
 #[repr(C)]
 pub struct evp_md_st {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct bio_st {
-    _private: [u8; 0],
-}
+pub type bio_st = php_zend_layout::BioSt;
 extern "C" {
     fn time(__timer: *mut time_t) -> time_t;
     fn free(__ptr: *mut ::core::ffi::c_void);
@@ -827,13 +821,7 @@ pub struct _phar_entry_data {
 }
 pub type phar_entry_data = _phar_entry_data;
 pub type PHP_MD5_CTX = php_zend_layout::PhpMd5Ctx;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct PHP_SHA1_CTX {
-    pub state: [uint32_t; 5],
-    pub count: [uint32_t; 2],
-    pub buffer: [::core::ffi::c_uchar; 64],
-}
+pub type PHP_SHA1_CTX = php_zend_layout::PhpSha1Ctx;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct PHP_SHA256_CTX {

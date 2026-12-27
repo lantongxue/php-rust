@@ -15,18 +15,12 @@ pub struct ossl_lib_ctx_st {
 pub struct stack_st_void {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct evp_pkey_st {
-    _private: [u8; 0],
-}
+pub type evp_pkey_st = php_zend_layout::EvpPkeySt;
 #[repr(C)]
 pub struct X509_req_st {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct x509_st {
-    _private: [u8; 0],
-}
+pub type x509_st = php_zend_layout::X509St;
 #[repr(C)]
 pub struct ASN1_VALUE_st {
     _private: [u8; 0],
@@ -39,10 +33,7 @@ pub struct asn1_object_st {
 pub struct X509_pubkey_st {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct bio_st {
-    _private: [u8; 0],
-}
+pub type bio_st = php_zend_layout::BioSt;
 #[repr(C)]
 pub struct bio_method_st {
     _private: [u8; 0],

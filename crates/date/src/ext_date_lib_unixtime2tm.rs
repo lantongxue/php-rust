@@ -79,15 +79,7 @@ pub struct C2RustUnnamed_3 {
     pub amount: timelib_sll,
 }
 pub type timelib_rel_time = _timelib_rel_time;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _timelib_time_offset {
-    pub offset: int32_t,
-    pub leap_secs: ::core::ffi::c_uint,
-    pub is_dst: ::core::ffi::c_uint,
-    pub abbr: *mut ::core::ffi::c_char,
-    pub transition_time: timelib_sll,
-}
+pub type _timelib_time_offset = php_zend_layout::TimelibTimeOffset<timelib_sll>;
 pub type timelib_time_offset = _timelib_time_offset;
 pub type _timelib_time = php_zend_layout::TimelibTime<timelib_sll, timelib_tzinfo, timelib_rel_time>;
 pub type timelib_time = _timelib_time;

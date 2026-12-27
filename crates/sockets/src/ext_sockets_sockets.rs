@@ -931,23 +931,7 @@ pub type C2RustUnnamed_17 = ::core::ffi::c_uint;
 pub const SHUT_RDWR: C2RustUnnamed_17 = 2;
 pub const SHUT_WR: C2RustUnnamed_17 = 1;
 pub const SHUT_RD: C2RustUnnamed_17 = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union __SOCKADDR_ARG {
-    pub __sockaddr__: *mut sockaddr,
-    pub __sockaddr_at__: *mut sockaddr_at,
-    pub __sockaddr_ax25__: *mut sockaddr_ax25,
-    pub __sockaddr_dl__: *mut sockaddr_dl,
-    pub __sockaddr_eon__: *mut sockaddr_eon,
-    pub __sockaddr_in__: *mut sockaddr_in,
-    pub __sockaddr_in6__: *mut sockaddr_in6,
-    pub __sockaddr_inarp__: *mut sockaddr_inarp,
-    pub __sockaddr_ipx__: *mut sockaddr_ipx,
-    pub __sockaddr_iso__: *mut sockaddr_iso,
-    pub __sockaddr_ns__: *mut sockaddr_ns,
-    pub __sockaddr_un__: *mut sockaddr_un,
-    pub __sockaddr_x25__: *mut sockaddr_x25,
-}
+pub type __SOCKADDR_ARG = php_zend_layout::SockaddrArg<sockaddr, sockaddr_at, sockaddr_ax25, sockaddr_dl, sockaddr_eon, sockaddr_in, sockaddr_in6, sockaddr_inarp, sockaddr_ipx, sockaddr_iso, sockaddr_ns, sockaddr_un, sockaddr_x25>;
 pub type sockaddr_un = php_zend_layout::SockaddrUn<sa_family_t>;
 pub type sockaddr_in6 = php_zend_layout::SockaddrIn6<sa_family_t, in_port_t, in6_addr>;
 pub type in6_addr = php_zend_layout::In6Addr<C2RustUnnamed_18>;
@@ -962,23 +946,7 @@ pub type in_port_t = uint16_t;
 pub type sockaddr_in = php_zend_layout::SockaddrIn<sa_family_t, in_port_t, in_addr>;
 pub type in_addr = php_zend_layout::InAddr<in_addr_t>;
 pub type in_addr_t = uint32_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union __CONST_SOCKADDR_ARG {
-    pub __sockaddr__: *const sockaddr,
-    pub __sockaddr_at__: *const sockaddr_at,
-    pub __sockaddr_ax25__: *const sockaddr_ax25,
-    pub __sockaddr_dl__: *const sockaddr_dl,
-    pub __sockaddr_eon__: *const sockaddr_eon,
-    pub __sockaddr_in__: *const sockaddr_in,
-    pub __sockaddr_in6__: *const sockaddr_in6,
-    pub __sockaddr_inarp__: *const sockaddr_inarp,
-    pub __sockaddr_ipx__: *const sockaddr_ipx,
-    pub __sockaddr_iso__: *const sockaddr_iso,
-    pub __sockaddr_ns__: *const sockaddr_ns,
-    pub __sockaddr_un__: *const sockaddr_un,
-    pub __sockaddr_x25__: *const sockaddr_x25,
-}
+pub type __CONST_SOCKADDR_ARG = php_zend_layout::ConstSockaddrArg<sockaddr, sockaddr_at, sockaddr_ax25, sockaddr_dl, sockaddr_eon, sockaddr_in, sockaddr_in6, sockaddr_inarp, sockaddr_ipx, sockaddr_iso, sockaddr_ns, sockaddr_un, sockaddr_x25>;
 pub type C2RustUnnamed_19 = ::core::ffi::c_uint;
 pub const IPPROTO_MAX: C2RustUnnamed_19 = 263;
 pub const IPPROTO_MPTCP: C2RustUnnamed_19 = 262;
@@ -1018,18 +986,7 @@ pub const IPPROTO_FRAGMENT: C2RustUnnamed_20 = 44;
 pub const IPPROTO_ROUTING: C2RustUnnamed_20 = 43;
 pub const IPPROTO_HOPOPTS: C2RustUnnamed_20 = 0;
 pub type hostent = php_zend_layout::Hostent;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct addrinfo {
-    pub ai_flags: ::core::ffi::c_int,
-    pub ai_family: ::core::ffi::c_int,
-    pub ai_socktype: ::core::ffi::c_int,
-    pub ai_protocol: ::core::ffi::c_int,
-    pub ai_addrlen: socklen_t,
-    pub ai_addr: *mut sockaddr,
-    pub ai_canonname: *mut ::core::ffi::c_char,
-    pub ai_next: *mut addrinfo,
-}
+pub type addrinfo = php_zend_layout::Addrinfo<socklen_t, sockaddr>;
 pub type php_socket_t = ::core::ffi::c_int;
 pub type php_sockaddr_storage = sockaddr_storage;
 pub type _php_netstream_data_t = php_zend_layout::PhpNetstreamData<php_socket_t, timeval>;
