@@ -3578,24 +3578,14 @@ pub struct C2RustUnnamed_19 {
     pub stqh_first: *mut __txn_logrec,
     pub stqh_last: *mut *mut __txn_logrec,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_20 {
-    pub tqh_first: *mut __txn_event,
-    pub tqh_last: *mut *mut __txn_event,
-}
+pub type C2RustUnnamed_20 = php_zend_layout::C2rustunnamed20V10<__txn_event>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct __kids {
     pub tqh_first: *mut __db_txn,
     pub tqh_last: *mut *mut __db_txn,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_21 {
-    pub stqe_next: db_ssize_t,
-    pub stqe_prev: db_ssize_t,
-}
+pub type C2RustUnnamed_21 = php_zend_layout::C2rustunnamed21V10<db_ssize_t>;
 pub type C2RustUnnamed_22 = php_zend_layout::C2rustunnamed22V8<__db_txn>;
 pub type DB_TXNMGR = __db_txnmgr;
 pub type DB_KEY_RANGE = __key_range;

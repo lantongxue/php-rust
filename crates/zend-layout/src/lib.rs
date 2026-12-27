@@ -12631,3 +12631,86 @@ impl Clone for C2rustunnamed17V10 {
         *self
     }
 }
+
+/// C2RustUnnamed_18 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed18V10<Str, PhpStream, Sockaddr, Socklen> {
+    pub client: *mut PhpStream,
+    pub addr: *mut Sockaddr,
+    pub addrlen: Socklen,
+    pub textaddr: *mut Str,
+    pub error_text: *mut Str,
+    pub returncode: core::ffi::c_int,
+    pub error_code: core::ffi::c_int,
+}
+impl<Str, PhpStream, Sockaddr, Socklen: Copy> Copy for C2rustunnamed18V10<Str, PhpStream, Sockaddr, Socklen> {}
+impl<Str, PhpStream, Sockaddr, Socklen: Copy> Clone for C2rustunnamed18V10<Str, PhpStream, Sockaddr, Socklen> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_19 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed19V10<PhpSerializeData> {
+    pub data: *mut PhpSerializeData,
+    pub level: core::ffi::c_uint,
+}
+impl<PhpSerializeData> Copy for C2rustunnamed19V10<PhpSerializeData> {}
+impl<PhpSerializeData> Clone for C2rustunnamed19V10<PhpSerializeData> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_0 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed0V10 {
+    pub s_len: u32,
+    pub s_buf: *const core::ffi::c_char,
+}
+impl Copy for C2rustunnamed0V10 {}
+impl Clone for C2rustunnamed0V10 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_20 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed20V10<TxnEvent> {
+    pub tqh_first: *mut TxnEvent,
+    pub tqh_last: *mut *mut TxnEvent,
+}
+impl<TxnEvent> Copy for C2rustunnamed20V10<TxnEvent> {}
+impl<TxnEvent> Clone for C2rustunnamed20V10<TxnEvent> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_21 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed21V10<DbSsize> {
+    pub stqe_next: DbSsize,
+    pub stqe_prev: DbSsize,
+}
+impl<DbSsize: Copy> Copy for C2rustunnamed21V10<DbSsize> {}
+impl<DbSsize: Copy> Clone for C2rustunnamed21V10<DbSsize> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_22 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed22V10 {
+    pub d: core::ffi::c_double,
+    pub u: u64,
+}
+impl Copy for C2rustunnamed22V10 {}
+impl Clone for C2rustunnamed22V10 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

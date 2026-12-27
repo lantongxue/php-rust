@@ -1338,12 +1338,7 @@ pub struct C2RustUnnamed_18 {
     pub data: *mut php_unserialize_data,
     pub level: ::core::ffi::c_uint,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_19 {
-    pub data: *mut php_serialize_data,
-    pub level: ::core::ffi::c_uint,
-}
+pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V10<php_serialize_data>;
 pub type php_basic_globals = _php_basic_globals;
 pub const INT64_MAX: ::core::ffi::c_long = 9223372036854775807 as ::core::ffi::c_long;
 pub const ZEND_LONG_MAX: ::core::ffi::c_long = INT64_MAX;

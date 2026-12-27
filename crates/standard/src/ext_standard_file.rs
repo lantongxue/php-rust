@@ -1040,12 +1040,7 @@ pub struct C2RustUnnamed_18 {
     pub data: *mut php_unserialize_data,
     pub level: ::core::ffi::c_uint,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_19 {
-    pub data: *mut php_serialize_data,
-    pub level: ::core::ffi::c_uint,
-}
+pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V10<php_serialize_data>;
 pub type php_basic_globals = _php_basic_globals;
 pub type C2RustUnnamed_20 = ::core::ffi::c_uint;
 pub const IPPROTO_MAX: C2RustUnnamed_20 = 263;

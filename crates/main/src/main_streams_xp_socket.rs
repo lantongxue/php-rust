@@ -704,17 +704,7 @@ pub struct _php_stream_xport_param {
     pub inputs: C2RustUnnamed_19,
     pub outputs: C2RustUnnamed_18,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_18 {
-    pub client: *mut php_stream,
-    pub addr: *mut sockaddr,
-    pub addrlen: socklen_t,
-    pub textaddr: *mut zend_string,
-    pub error_text: *mut zend_string,
-    pub returncode: ::core::ffi::c_int,
-    pub error_code: ::core::ffi::c_int,
-}
+pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V10<zend_string, php_stream, sockaddr, socklen_t>;
 pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V8<timeval, sockaddr, socklen_t>;
 pub type C2RustUnnamed_20 = ::core::ffi::c_uint;
 pub const STREAM_XPORT_OP_SHUTDOWN: C2RustUnnamed_20 = 9;

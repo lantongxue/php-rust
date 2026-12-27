@@ -1006,12 +1006,7 @@ pub struct hash_si_pair {
     pub key_hash: uint32_t,
     pub value: uint32_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_22 {
-    pub d: ::core::ffi::c_double,
-    pub u: uint64_t,
-}
+pub type C2RustUnnamed_22 = php_zend_layout::C2rustunnamed22V10;
 pub const hash_si_code_inserted: hash_si_code = 0;
 pub type hash_si_code = ::core::ffi::c_uint;
 pub const hash_si_code_exception: hash_si_code = 2;
