@@ -4451,3 +4451,47 @@ lxb 环锚点、已入 layout 型参数对齐），去重
 safe 化叶子 crate 与 class_entry 名义化；
 批次边界合并主线必要维护提交。standard
 offset 下一片 3440。php-test 不刷新。
+
+## 第 96 轮（2026-12-27/28，先去重后 unsafe 化）
+
+无合并：主线整轮仍 R630，无维护提交。
+b1 unnamed _15–_17 下一变体 6 处（6ab4aa95）。
+b2 unnamed 小变体 8 处（6ae68f20）。
+b3 unnamed 小变体 10 处（bf1b663e；首验
+E0391 C2RustUnnamed_25 环如实记录，锚点恢复
+后重验；validate tail 误导、直跑 VPS 构建
+日志定位）。
+b4 function_entry 19 处（69607e0d；同批试
+fiber_context/mbfl_convert_filter/fpm_child/
+zend_extension/hashcontext/watch_collision/
+pdo_dbh/pdo_stmt/UriMemoryManager 均 E0391
+别名环，逐个锚点恢复登记，不重复）。
+b5 unnamed _15–_19 下一变体 7 处（494cab8f；
+同批试 lexbor css selector/list/parser/syntax/
+encoding_data/css_rule/dom_document_type/
+unicode_normalizer 均 E0391 环，锚点恢复
+登记后转 unnamed）。
+验证：zend-type-core 单测 239、zend-layout 15、
+lexbor-layout 2、xml-layout 1；各批 oracle 冒烟
+逐字节一致；standard offset3440 39 过/1 跳、
+3480 35 过/2 双边失败/3 跳、3520 32/8 跳、
+3560 31/2 双边失败/7 跳、3600 38/2 跳，
+Rust 独有失败 0；php -m Rust 79 行差仅
+oracle 缺 PECL。构建 65–245 秒、等锁 0；
+sccache 不开。VPS 剩 15G、target 2.7G。
+度量拆分（grep -raIo 出现次数）：unsafe 本身
+90,407→90,406、extern "C" 87,385→87,384
+（去重阶段预期持平）；去重 *mut
+415,527→415,540（layout 参数文本微升，
+副本 census >=3 由 2,714/83 型降至
+2,652/76 型，其中 519x3 为
+handlers/zval/function 锚点）。
+forbid crate 15 个，crate 总数 93。
+尚未真正纯 Rust，不假装已纯。
+下一步：按用户顺序先去重——unnamed 下一变体
+续清，剩余锚点/环（mysqlnd st_*、lxb、
+fiber/mbfl/fpm/extension/hashcontext/watch/
+pdo/uri）登记清楚后标记转段，再转 safe 化
+叶子 crate 与 class_entry 名义化；批次边界
+合并主线必要维护提交。standard offset
+下一片 3640。php-test 不刷新。
