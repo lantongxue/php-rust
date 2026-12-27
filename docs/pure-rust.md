@@ -4324,3 +4324,42 @@ ssize_t 守卫 + tree 锚点守卫）；剩余 >=3 副本族
 续清（unnamed 下一变体、mysqlnd st_* 环锚点、
 lxb_css/html/dom 环锚点、已入 layout 型参数对齐）。
 standard offset 下一片 2840。php-test 不刷新。
+
+### 第 93 轮（2026-12-27）
+5 批，无合并（主线整轮仍 R630 许可证轮，
+无 R631+ 维护提交；上次合并 15:05 CST R630），
+零落后、领先 940（docs 提交前）。
+用户定全力推进纯 Rust、主线只做必要维护。
+本轮转攻均匀小族（unnamed 变体收益已小）：
+b1 mysqlnd xetters 13 型 65 处（db94d067）。
+b2 jit/msgpack/random/zend 小族 14 型 62 处
+（aaab3329）。
+b3 lexbor html/css/dom 20 型 78 处（4144fe35；
+首验构建失败 E0391 lxb_unicode_normalizer 环
+如实记录，锚点恢复 3 文件后重验；sync 拒绝
+重试数次）。
+b4 redis/apcu/imagick/pg/sqlite/openssl 21 型
+84 处（8da69ee7；sync ssh 断开重试 5 次）。
+b5 event/xdebug-xml/soap/phar/mysqli/sockets
+30 型 122 处（5959ba90；gen 漏小写 event 参数，
+字段改 *mut Event 修正）。
+验证：zend-type-core 单测 239、zend-layout 15、
+lexbor-layout 2、xml-layout 1；各批 oracle 冒烟
+逐字节一致；standard offset2840 37 过/3 双边
+失败、2880 39/1 跳、2920 40、2960 39/1、
+3000 37/2 双边失败/1 跳，双边一致 Rust 独有
+失败 0；php -m Rust 79 行差仅 oracle 缺 PECL。
+构建 8–232 秒、等锁 0；sccache 不开。
+VPS 剩 16G、target 2.7G。
+度量（grep -raIo 出现次数）：unsafe
+90,524→90,416、extern "C" 87,502→87,394、
+*mut 416,386→415,976（下降为副本删除）；
+forbid crate 15 个，crate 总数 93。
+尚未真正纯 Rust，不假装已纯。
+下一步：全力推进一轮接一轮；批次边界合并主线
+必要维护提交（新文件补 layout 别名 + PhpStream
+ssize_t 守卫 + tree 锚点守卫）；剩余 >=3 副本族
+续清（均匀小族下一批、unnamed 下一变体、
+mysqlnd st_* 环锚点、lxb 环锚点、已入 layout
+型参数对齐）。standard offset 下一片 3040。
+php-test 不刷新。
