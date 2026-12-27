@@ -249,17 +249,7 @@ pub struct __res_state {
     pub _u: C2RustUnnamed_2,
 }
 pub type C2RustUnnamed_2 = php_zend_layout::C2rustunnamed2V12<C2RustUnnamed_3>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_3 {
-    pub nscount: uint16_t,
-    pub nsmap: [uint16_t; 3],
-    pub nssocks: [::core::ffi::c_int; 3],
-    pub nscount6: uint16_t,
-    pub nsinit: uint16_t,
-    pub nsaddrs: [*mut sockaddr_in6; 3],
-    pub __glibc_reserved: [::core::ffi::c_uint; 2],
-}
+pub type C2RustUnnamed_3 = php_zend_layout::C2rustunnamed3V27<sockaddr_in6>;
 pub type C2RustUnnamed_4 = php_zend_layout::C2rustunnamed4V7<in_addr>;
 pub type res_state = *mut __res_state;
 pub const PF_INET: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

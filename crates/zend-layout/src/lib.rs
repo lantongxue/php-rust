@@ -21567,3 +21567,34 @@ impl<LexborStr: Copy> Clone for C2rustunnamed3V26<LexborStr> {
         *self
     }
 }
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed16V53<ZendPropertyInfo, ZendFunction> {
+    pub hooked_prop: *const ZendPropertyInfo,
+    pub hook_func: *const ZendFunction,
+}
+impl<ZendPropertyInfo, ZendFunction> Copy for C2rustunnamed16V53<ZendPropertyInfo, ZendFunction> {}
+impl<ZendPropertyInfo, ZendFunction> Clone for C2rustunnamed16V53<ZendPropertyInfo, ZendFunction> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_3 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed3V27<SockaddrIn6> {
+    pub nscount: u16,
+    pub nsmap: [u16; 3],
+    pub nssocks: [core::ffi::c_int; 3],
+    pub nscount6: u16,
+    pub nsinit: u16,
+    pub nsaddrs: [*mut SockaddrIn6; 3],
+    pub __glibc_reserved: [core::ffi::c_uint; 2],
+}
+impl<SockaddrIn6> Copy for C2rustunnamed3V27<SockaddrIn6> {}
+impl<SockaddrIn6> Clone for C2rustunnamed3V27<SockaddrIn6> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
