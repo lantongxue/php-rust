@@ -13,14 +13,8 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
-#[repr(C)]
-pub struct fpm_event_s {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct fpm_scoreboard_s {
-    _private: [u8; 0],
-}
+pub type fpm_event_s = php_zend_layout::FpmEventSV2;
+pub type fpm_scoreboard_s = php_zend_layout::FpmScoreboardSV2;
 #[repr(C)]
 pub struct fpm_child_s {
     _private: [u8; 0],

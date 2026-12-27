@@ -14,10 +14,7 @@ pub type sockaddr_eon = php_zend_layout::SockaddrEon;
 pub type sockaddr_dl = php_zend_layout::SockaddrDl;
 pub type sockaddr_ax25 = php_zend_layout::SockaddrAx25;
 pub type sockaddr_at = php_zend_layout::SockaddrAt;
-#[repr(C)]
-pub struct fpm_event_s {
-    _private: [u8; 0],
-}
+pub type fpm_event_s = php_zend_layout::FpmEventSV2;
 #[repr(C)]
 pub struct fpm_child_s {
     _private: [u8; 0],

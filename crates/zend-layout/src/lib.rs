@@ -17799,3 +17799,248 @@ impl<SyscallSlong: Copy> Clone for C2rustunnamed39<SyscallSlong> {
         *self
     }
 }
+
+
+/// zend_string (shared layout, round 83).
+#[repr(C)]
+pub struct ZendStringV2 {
+    _private: [u8; 0],
+}
+impl Copy for ZendStringV2 {}
+impl Clone for ZendStringV2 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// zend_value (shared layout, round 83).
+#[repr(C)]
+pub union ZendValueV2<Str> {
+    pub lval: i64,
+    pub str_0: *mut Str,
+    pub ptr: *mut core::ffi::c_void,
+}
+impl<Str> Copy for ZendValueV2<Str> {}
+impl<Str> Clone for ZendValueV2<Str> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// zval (shared layout, round 83).
+#[repr(C)]
+pub struct ZvalV2<ZendValue> {
+    pub value: ZendValue,
+    pub u1: u32,
+    pub u2: u32,
+}
+impl<ZendValue: Copy> Copy for ZvalV2<ZendValue> {}
+impl<ZendValue: Copy> Clone for ZvalV2<ZendValue> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// zend_execute_data (shared layout, round 83).
+#[repr(C)]
+pub struct ZendExecuteDataV2 {
+    _private: [u8; 0],
+}
+impl Copy for ZendExecuteDataV2 {}
+impl Clone for ZendExecuteDataV2 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// clusterFoldItem (shared layout, round 83).
+#[repr(C)]
+pub struct ClusterfolditemV2<ClusterCb, Rediscmdctx> {
+    pub callback: ClusterCb,
+    pub slot: core::ffi::c_ushort,
+    pub ctx: Rediscmdctx,
+    pub next: *mut Self,
+    pub flags: u8,
+}
+impl<ClusterCb: Copy, Rediscmdctx: Copy> Copy for ClusterfolditemV2<ClusterCb, Rediscmdctx> {}
+impl<ClusterCb: Copy, Rediscmdctx: Copy> Clone for ClusterfolditemV2<ClusterCb, Rediscmdctx> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// fpm_event_s (shared layout, round 83).
+#[repr(C)]
+pub struct FpmEventSV2 {
+    _private: [u8; 0],
+}
+impl Copy for FpmEventSV2 {}
+impl Clone for FpmEventSV2 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// dba_info (shared layout, round 83).
+#[repr(C)]
+pub struct DbaInfoV2<Str, DbaMode, PhpStream, DbaHandler, DbaLock> {
+    pub dbf: *mut core::ffi::c_void,
+    pub path: *mut Str,
+    pub mode: DbaMode,
+    pub fp: *mut PhpStream,
+    pub fd: core::ffi::c_int,
+    pub file_permission: core::ffi::c_int,
+    pub map_size: i64,
+    pub driver_flags: i64,
+    pub flags: core::ffi::c_int,
+    pub hnd: *const DbaHandler,
+    pub lock: DbaLock,
+}
+impl<Str, DbaMode: Copy, PhpStream, DbaHandler, DbaLock: Copy> Copy for DbaInfoV2<Str, DbaMode, PhpStream, DbaHandler, DbaLock> {}
+impl<Str, DbaMode: Copy, PhpStream, DbaHandler, DbaLock: Copy> Clone for DbaInfoV2<Str, DbaMode, PhpStream, DbaHandler, DbaLock> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// zlog_stream (shared layout, round 83).
+#[repr(C)]
+pub struct ZlogStreamV2<ZlogStreamBuffer> {
+    pub flags: core::ffi::c_int,
+    pub use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger: [u8; 2],
+    pub c2rust_padding: [u8; 2],
+    pub fd: core::ffi::c_int,
+    pub line: core::ffi::c_int,
+    pub child_pid: core::ffi::c_int,
+    pub function: *const core::ffi::c_char,
+    pub buf: ZlogStreamBuffer,
+    pub len: usize,
+    pub buf_init_size: usize,
+    pub prefix_len: usize,
+    pub msg_prefix: *mut core::ffi::c_char,
+    pub msg_prefix_len: usize,
+    pub msg_suffix: *mut core::ffi::c_char,
+    pub msg_suffix_len: usize,
+    pub msg_final_suffix: *mut core::ffi::c_char,
+    pub msg_final_suffix_len: usize,
+}
+impl<ZlogStreamBuffer: Copy> Copy for ZlogStreamV2<ZlogStreamBuffer> {}
+impl<ZlogStreamBuffer: Copy> Clone for ZlogStreamV2<ZlogStreamBuffer> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// RedisSock (shared layout, round 83).
+#[repr(C)]
+pub struct RedissockV2<Str, Hash, Redissocktype, PhpStream, Redisbackoff, RedisSockStatus, RedisSerializer, Redishello, FoldItem, SmartString> {
+    pub type_0: Redissocktype,
+    pub stream: *mut PhpStream,
+    pub host: *mut Str,
+    pub port: core::ffi::c_int,
+    pub user: *mut Str,
+    pub pass: *mut Str,
+    pub context: *mut Hash,
+    pub timeout: core::ffi::c_double,
+    pub read_timeout: core::ffi::c_double,
+    pub retry_interval: core::ffi::c_long,
+    pub max_retries: core::ffi::c_int,
+    pub backoff: Redisbackoff,
+    pub status: RedisSockStatus,
+    pub persistent: bool,
+    pub watching: bool,
+    pub persistent_id: *mut Str,
+    pub subs: [*mut Hash; 3],
+    pub serializer: RedisSerializer,
+    pub pack_ignore_numbers: bool,
+    pub compression: core::ffi::c_int,
+    pub compression_level: core::ffi::c_int,
+    pub dbNumber: core::ffi::c_long,
+    pub prefix: *mut Str,
+    pub hello: Redishello,
+    pub mode: core::ffi::c_short,
+    pub reply_callback: *mut FoldItem,
+    pub reply_callback_count: usize,
+    pub reply_callback_capacity: usize,
+    pub pipeline_cmd: SmartString,
+    pub err: *mut Str,
+    pub scan: core::ffi::c_int,
+    pub readonly: bool,
+    pub reply_literal: bool,
+    pub null_mbulk_as_null: bool,
+    pub tcp_keepalive: bool,
+    pub txBytes: usize,
+    pub rxBytes: usize,
+    pub flags: u8,
+}
+impl<Str, Hash: Copy, Redissocktype: Copy, PhpStream, Redisbackoff: Copy, RedisSockStatus: Copy, RedisSerializer: Copy, Redishello: Copy, FoldItem, SmartString: Copy> Copy for RedissockV2<Str, Hash, Redissocktype, PhpStream, Redisbackoff, RedisSockStatus, RedisSerializer, Redishello, FoldItem, SmartString> {}
+impl<Str, Hash: Copy, Redissocktype: Copy, PhpStream, Redisbackoff: Copy, RedisSockStatus: Copy, RedisSerializer: Copy, Redishello: Copy, FoldItem, SmartString: Copy> Clone for RedissockV2<Str, Hash, Redissocktype, PhpStream, Redisbackoff, RedisSockStatus, RedisSerializer, Redishello, FoldItem, SmartString> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// php_dom_obj_map_handler (shared layout, round 83).
+#[repr(C)]
+pub struct PhpDomObjMapHandlerV2<Str, Zv, DomNnodemapObject, Xmlnodeptr, PhpDomObjMapCollectionIter> {
+    pub length: Option<unsafe extern "C" fn(*mut DomNnodemapObject) -> i64>,
+    pub get_item: Option<
+        unsafe extern "C" fn(*mut DomNnodemapObject, i64, *mut Zv) -> (),
+    >,
+    pub get_ns_named_item: Option<
+        unsafe extern "C" fn(
+            *mut DomNnodemapObject,
+            *const Str,
+            *const core::ffi::c_char,
+        ) -> Xmlnodeptr,
+    >,
+    pub has_ns_named_item: Option<
+        unsafe extern "C" fn(
+            *mut DomNnodemapObject,
+            *const Str,
+            *const core::ffi::c_char,
+        ) -> bool,
+    >,
+    pub collection_named_item_iter: Option<
+        unsafe extern "C" fn(
+            *mut DomNnodemapObject,
+            *mut PhpDomObjMapCollectionIter,
+        ) -> (),
+    >,
+    pub use_cache: bool,
+    pub nameless: bool,
+}
+impl<Str, Zv: Copy, DomNnodemapObject, Xmlnodeptr, PhpDomObjMapCollectionIter> Copy for PhpDomObjMapHandlerV2<Str, Zv, DomNnodemapObject, Xmlnodeptr, PhpDomObjMapCollectionIter> {}
+impl<Str, Zv: Copy, DomNnodemapObject, Xmlnodeptr, PhpDomObjMapCollectionIter> Clone for PhpDomObjMapHandlerV2<Str, Zv, DomNnodemapObject, Xmlnodeptr, PhpDomObjMapCollectionIter> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// fpm_scoreboard_s (shared layout, round 83).
+#[repr(C)]
+pub struct FpmScoreboardSV2 {
+    _private: [u8; 0],
+}
+impl Copy for FpmScoreboardSV2 {}
+impl Clone for FpmScoreboardSV2 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_output_buffer (shared layout, round 83).
+#[repr(C)]
+pub struct PhpOutputBufferV2 {
+    pub data: *mut core::ffi::c_char,
+    pub size: usize,
+    pub used: usize,
+    pub free__reserved: [u8; 4],
+    pub c2rust_padding: [u8; 4],
+}
+impl Copy for PhpOutputBufferV2 {}
+impl Clone for PhpOutputBufferV2 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

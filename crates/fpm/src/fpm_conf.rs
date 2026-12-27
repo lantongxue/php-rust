@@ -7,10 +7,7 @@
 // for the pointer-only uses in this translation).
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-#[repr(C)]
-pub struct fpm_scoreboard_s {
-    _private: [u8; 0],
-}
+pub type fpm_scoreboard_s = php_zend_layout::FpmScoreboardSV2;
 #[repr(C)]
 pub struct fpm_child_s {
     _private: [u8; 0],

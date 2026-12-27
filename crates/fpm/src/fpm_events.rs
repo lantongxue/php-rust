@@ -5,10 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct fpm_scoreboard_s {
-    _private: [u8; 0],
-}
+pub type fpm_scoreboard_s = php_zend_layout::FpmScoreboardSV2;
 extern "C" {
     fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
     fn free(__ptr: *mut ::core::ffi::c_void);

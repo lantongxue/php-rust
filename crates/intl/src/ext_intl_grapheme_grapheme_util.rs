@@ -5,14 +5,8 @@
 // ext/intl C/C++ as-is). Structure and error paths mirror
 // upstream, including the global break-iterator clone.
 
-#[repr(C)]
-pub struct zend_string {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct zend_execute_data {
-    _private: [u8; 0],
-}
+pub type zend_string = php_zend_layout::ZendStringV2;
+pub type zend_execute_data = php_zend_layout::ZendExecuteDataV2;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union zend_value {
@@ -22,13 +16,7 @@ pub union zend_value {
     pub arr: *mut zend_array,
     pub ref_0: *mut zend_reference,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zval {
-    pub value: zend_value,
-    pub u1: u32,
-    pub u2: u32,
-}
+pub type zval = php_zend_layout::ZvalV2<zend_value>;
 #[repr(C)]
 pub struct zend_array {
     _private: [u8; 0],

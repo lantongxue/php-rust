@@ -9,10 +9,7 @@
 // stages); the functions are translated now so those stages bind
 // to them unchanged.
 
-#[repr(C)]
-pub struct zend_string {
-    _private: [u8; 0],
-}
+pub type zend_string = php_zend_layout::ZendStringV2;
 
 type UErrorCode = i32;
 const U_ZERO_ERROR: UErrorCode = 0;

@@ -14,10 +14,7 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub struct fpm_child_s {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct fpm_event_s {
-    _private: [u8; 0],
-}
+pub type fpm_event_s = php_zend_layout::FpmEventSV2;
 extern "C" {
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(

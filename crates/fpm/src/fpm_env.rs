@@ -5,14 +5,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct fpm_event_s {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct fpm_scoreboard_s {
-    _private: [u8; 0],
-}
+pub type fpm_event_s = php_zend_layout::FpmEventSV2;
+pub type fpm_scoreboard_s = php_zend_layout::FpmScoreboardSV2;
 #[repr(C)]
 pub struct fpm_child_s {
     _private: [u8; 0],

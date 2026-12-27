@@ -9,24 +9,11 @@
 // handlers and iterator plumbing live in the same upstream TU and
 // land in a later stage); only the constants register here.
 
-#[repr(C)]
-pub struct zend_string { _private: [u8; 0] }
+pub type zend_string = php_zend_layout::ZendStringV2;
 #[repr(C)]
 pub struct HashTable { _private: [u8; 0] }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union zend_value {
-    pub lval: i64,
-    pub str_0: *mut zend_string,
-    pub ptr: *mut ::core::ffi::c_void,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zval {
-    pub value: zend_value,
-    pub u1: u32,
-    pub u2: u32,
-}
+pub type zend_value = php_zend_layout::ZendValueV2<zend_string>;
+pub type zval = php_zend_layout::ZvalV2<zend_value>;
 #[repr(C)]
 pub struct zend_constant {
     pub value: zval,
