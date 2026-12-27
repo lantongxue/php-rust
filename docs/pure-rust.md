@@ -3750,3 +3750,67 @@ layout 别名）；_zend_object_handlers 锚点评估（handler
 别名环，须 ZendObject 签名改造）/ _IO_FILE 族 253 /
 executor globals 族 213 / php_stream 族 184。
 standard offset 下一片 3760。
+
+### 第 78 轮（2026-12-27）
+IO/libc + executor 小族 + fiber 入 zend-layout
+（IoFile/IoWideData/IoCodecvt/IoMarker/Timespec/Sigset/Stat/
+JmpBufTag/ZendAtomicBool/HashTableIterator/ZendOomInfo/
+ZendLazyObjectsStore/ZendStrtodState/ZendCallStack/
+ZendObjectsStore/ZendVmStack/ZendFiberContext/ZendFiber，
+单测 7→8），3,949 处副本别名删除、净删约 28k 行
+（分 4 段推送至 b177b9a7）。executor_globals +
+php_stream 族 + llist/fcall/arena 入 layout
+（ZendExecutorGlobals 15 参数、PhpStream* 12 型
+Self 构造破环、ZendLlist/ZendFcallInfoCache/ZendArena，
+单测 8→9），3,062 处别名删除、净删约 66k 行
+（分 4 段推送至 797922c4）；_php_stream 固有 impl
+15 个 bitfield 访问器移入 layout、删 133 处本地 impl；
+ssize_t 少数派 i64 以泛型 Ssize 参数吸收（无 ssize_t
+定义的文件别名用 isize，合并接线须守卫）。
+compiler globals 族入 layout（ZendStrtodBigint/
+SmartStr/ZendAst/ZendFcallInfo/ZendEncoding/
+ZendDeclarables/ZendFileContext/ZendBrkContElement/
+ZendOparrayContext/ZendCompilerGlobals，单测 9→10），
+998 处别名删除（分 3 段推送至 bbdb5dbf）。
+新建 forbid crate lexbor-layout（lexbor 核心容器
+11 型 + avl/array_obj，单测 1），1,539 处别名删除
+（分 2 段推送至 9ca274b7）；hash_entry 静态初始化
+u 联合构造 255 处改 LexborHashEntryU（dom 两文件
+encoding ctx 的 u 误替换已按原名恢复）。
+合并：07:41 CST 双亲合并主线 R628+R629（9b9f282，
+零冲突，仅 zend_execute vm_loop + README/NOTES，
+README 纯状态 R629），零落后、领先 835。
+续批：core globals/ini/generator/timeval 入 layout
+（Timeval/ArgSeparators/PhpCoreGlobals/ZendAttributeArg/
+ZendIniParserParam/ZendGenerator(+node 双联合)，
+ini_entry opaque 65 处别名到既有 ZendIniEntry<Str>，
+单测 10→11），632 处别名删除（分 5 段推送至
+0b39e187，领先 840）。
+验证：zend-type-core 单测 239、zend-layout 单测 11、
+lexbor-layout 单测 1；各批 oracle 冒烟逐字节一致
+（b5 冒烟 get_cfg_var('display_errors') 双边差
+oracle 有 ini 值/rust 无，为环境 ini 差非改造引入，
+如实记录）；standard offset3760 40 过、offset3800
+39 过/1 跳、offset3840 31 过/9 跳、offset3880
+38 过/2 跳、合并 offset3920 23 过/1 跳，均双边一致
+Rust 独有失败 0，offset3960 总数 0（standard 列表
+已走完，下轮回绕 offset 0）；php -m Rust 79 行差仅
+oracle 缺 PECL。构建 79–235 秒、等锁全程 0；
+sccache 不开。VPS 剩 17G、target 1.4G。
+插曲：derive Copy 泛型 bound 污染两处手工 Copy/Clone
+修复（executor 小族、core globals 字段 bound）；
+validate tail-5 误导，真实错误经 VPS 直跑构建日志
+定位；b5 推送 part03 连接断开 + 服务重启丢锁，
+核对远端 part00–02 已推后重拿锁补推 03/04，
+未重复已生效推送。
+度量（grep -raIo 出现次数）：unsafe 96,981→93,157、
+extern "C" 93,963→90,137、*mut 478,070→439,287
+（下降为副本删除，合并 R628+R629 带入少量）；
+forbid crate 14 个，crate 总数 92。尚未真正纯 Rust，
+不假装已纯。
+下一步：约 09:43 CST 检查点合并 R630+（新文件补
+layout 别名，php_stream 别名守卫 ssize_t）；
+lxb_dom 族 120（document/node/element/attr 等，
+入 lexbor-layout 或新 dom-layout）/ lxb_html 族 106 /
+_zend_object_handlers 锚点评估（handler 别名环，
+须 ZendObject 签名改造）。standard offset 回绕 0。
