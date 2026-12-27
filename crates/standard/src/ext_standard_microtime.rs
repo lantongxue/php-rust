@@ -474,12 +474,7 @@ pub type C2RustUnnamed_24 = php_zend_layout::C2rustunnamed24V9<__syscall_slong_t
 pub type C2RustUnnamed_25 = php_zend_layout::C2rustunnamed25V10<__syscall_slong_t>;
 pub type C2RustUnnamed_26 = php_zend_layout::C2rustunnamed26V7<__syscall_slong_t>;
 pub type C2RustUnnamed_27 = php_zend_layout::C2rustunnamed27V8<__syscall_slong_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_28 {
-    pub ru_maxrss: ::core::ffi::c_long,
-    pub __ru_maxrss_word: __syscall_slong_t,
-}
+pub type C2RustUnnamed_28 = php_zend_layout::C2rustunnamed28V5<__syscall_slong_t>;
 pub type __rusage_who_t = __rusage_who;
 pub type timelib_sll = ::core::ffi::c_longlong;
 pub type ttinfo = _ttinfo;
@@ -487,19 +482,8 @@ pub type tlinfo = _tlinfo;
 pub type _tlocinfo = php_zend_layout::Tlocinfo;
 pub type tlocinfo = _tlocinfo;
 pub type _timelib_posix_trans_info = php_zend_layout::TimelibPosixTransInfo<C2RustUnnamed_29>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_29 {
-    pub days: ::core::ffi::c_int,
-    pub mwd: C2RustUnnamed_30,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_30 {
-    pub month: ::core::ffi::c_int,
-    pub week: ::core::ffi::c_int,
-    pub dow: ::core::ffi::c_int,
-}
+pub type C2RustUnnamed_29 = php_zend_layout::C2rustunnamed29V5<C2RustUnnamed_30>;
+pub type C2RustUnnamed_30 = php_zend_layout::C2rustunnamed30V6;
 pub type timelib_posix_trans_info = _timelib_posix_trans_info;
 pub type _timelib_posix_str = php_zend_layout::TimelibPosixStr<timelib_sll, timelib_posix_trans_info>;
 pub type timelib_posix_str = _timelib_posix_str;

@@ -20923,3 +20923,84 @@ impl Clone for C2rustunnamed17V37 {
         *self
     }
 }
+
+/// C2RustUnnamed (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamedV13 {
+    pub local_path: *mut XdebugStr,
+    pub line_ranges: *mut XdebugVector,
+}
+impl Copy for C2rustunnamedV13 {}
+impl Clone for C2rustunnamedV13 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_3 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed3V23<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> {
+    pub utf_8: LxbEncodingCtxUtf8,
+    pub gb18030: LxbEncodingCtxGb18030,
+    pub lead: core::ffi::c_uint,
+    pub euc_jp: LxbEncodingCtxEucJp,
+    pub iso_2022_jp: LxbEncodingCtx2022Jp,
+}
+impl<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> Copy for C2rustunnamed3V23<LxbEncodingCtxUtf8, LxbEncodingCtxGb18030, LxbEncodingCtxEucJp, LxbEncodingCtx2022Jp> {}
+impl<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> Clone for C2rustunnamed3V23<LxbEncodingCtxUtf8, LxbEncodingCtxGb18030, LxbEncodingCtxEucJp, LxbEncodingCtx2022Jp> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_28 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed28V5<SyscallSlong: Copy> {
+    pub ru_maxrss: core::ffi::c_long,
+    pub __ru_maxrss_word: SyscallSlong,
+}
+impl<SyscallSlong: Copy> Copy for C2rustunnamed28V5<SyscallSlong> {}
+impl<SyscallSlong: Copy> Clone for C2rustunnamed28V5<SyscallSlong> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_29 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed29V5<Un: Copy> {
+    pub days: core::ffi::c_int,
+    pub mwd: Un,
+}
+impl<Un: Copy> Copy for C2rustunnamed29V5<Un> {}
+impl<Un: Copy> Clone for C2rustunnamed29V5<Un> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_30 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed30V6 {
+    pub month: core::ffi::c_int,
+    pub week: core::ffi::c_int,
+    pub dow: core::ffi::c_int,
+}
+impl Copy for C2rustunnamed30V6 {}
+impl Clone for C2rustunnamed30V6 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_39 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed39V3<U32: Copy> {
+    pub ptid: U32,
+}
+impl<U32: Copy> Copy for C2rustunnamed39V3<U32> {}
+impl<U32: Copy> Clone for C2rustunnamed39V3<U32> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

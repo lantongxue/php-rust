@@ -1106,11 +1106,7 @@ pub struct phpdbg_watch_parse_struct {
     pub str_0: *mut zend_string,
 }
 pub type C2RustUnnamed_38 = php_zend_layout::C2rustunnamed38V3<C2RustUnnamed_39, __u64>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_39 {
-    pub ptid: __u32,
-}
+pub type C2RustUnnamed_39 = php_zend_layout::C2rustunnamed39V3<__u32>;
 pub type C2RustUnnamed_40 = php_zend_layout::C2rustunnamed40V2<C2RustUnnamed_38, C2RustUnnamed_44, C2RustUnnamed_43, C2RustUnnamed_42, C2RustUnnamed_41>;
 pub type C2RustUnnamed_41 = php_zend_layout::C2rustunnamed41V2<__u64>;
 pub type C2RustUnnamed_42 = php_zend_layout::C2rustunnamed42V2<__u64>;

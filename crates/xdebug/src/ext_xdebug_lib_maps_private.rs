@@ -70,12 +70,7 @@ pub struct xdebug_path_map_range {
     pub local_end: ::core::ffi::c_int,
 }
 pub type xdebug_path_mapping = php_zend_layout::XdebugPathMapping<C2RustUnnamed>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed {
-    pub local_path: *mut xdebug_str,
-    pub line_ranges: *mut xdebug_vector,
-}
+pub type C2RustUnnamed = php_zend_layout::C2rustunnamedV13;
 pub type xdebug_path_maps = php_zend_layout::XdebugPathMaps<xdebug_hash>;
 pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
 #[inline]
