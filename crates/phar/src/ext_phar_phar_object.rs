@@ -1230,12 +1230,7 @@ pub type url_adapt_state_ex_t = php_zend_layout::UrlAdaptStateEx<HashTable, smar
 pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V9<php_unserialize_data>;
 pub type C2RustUnnamed_20 = php_zend_layout::C2rustunnamed20V8<php_serialize_data>;
 pub type sapi_header_line = php_zend_layout::SapiHeaderLine<C2RustUnnamed_21>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_21 {
-    pub response_code: zend_long,
-    pub header_len: size_t,
-}
+pub type C2RustUnnamed_21 = php_zend_layout::C2rustunnamed21V14;
 pub type sapi_header_op_enum = ::core::ffi::c_uint;
 pub const SAPI_HEADER_SET_STATUS: sapi_header_op_enum = 5;
 pub const SAPI_HEADER_DELETE_ALL: sapi_header_op_enum = 4;

@@ -1034,12 +1034,7 @@ pub const STREAM_CRYPTO_METHOD_SSLv3_CLIENT: C2RustUnnamed_17 = 5;
 pub const STREAM_CRYPTO_METHOD_SSLv2_CLIENT: C2RustUnnamed_17 = 3;
 pub type url_adapt_state_ex_t = php_zend_layout::UrlAdaptStateEx<HashTable, smart_str>;
 pub type _php_basic_globals = php_zend_layout::PhpBasicGlobals<C2RustUnnamed_19, C2RustUnnamed_18, zend_string, zval, HashTable, zend_fcall_info, zend_fcall_info_cache, zend_llist, time_t, php_stream_statbuf, url_adapt_state_ex_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_18 {
-    pub data: *mut php_unserialize_data,
-    pub level: ::core::ffi::c_uint,
-}
+pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V14<php_unserialize_data>;
 pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V10<php_serialize_data>;
 pub type php_basic_globals = _php_basic_globals;
 pub type C2RustUnnamed_20 = ::core::ffi::c_uint;

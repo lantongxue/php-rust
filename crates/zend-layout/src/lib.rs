@@ -13615,3 +13615,82 @@ impl<EnumFuncStatus> Clone for C2rustunnamed17V14<EnumFuncStatus> {
         *self
     }
 }
+
+/// C2RustUnnamed_18 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed18V14<PhpUnserializeData> {
+    pub data: *mut PhpUnserializeData,
+    pub level: core::ffi::c_uint,
+}
+impl<PhpUnserializeData> Copy for C2rustunnamed18V14<PhpUnserializeData> {}
+impl<PhpUnserializeData> Clone for C2rustunnamed18V14<PhpUnserializeData> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_19 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed19V14<TxnLogrec> {
+    pub stqh_first: *mut TxnLogrec,
+    pub stqh_last: *mut *mut TxnLogrec,
+}
+impl<TxnLogrec> Copy for C2rustunnamed19V14<TxnLogrec> {}
+impl<TxnLogrec> Clone for C2rustunnamed19V14<TxnLogrec> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamedV9<Un: Copy> {
+    pub str_0: Un,
+    pub num: core::ffi::c_ulong,
+}
+impl<Un: Copy> Copy for C2rustunnamedV9<Un> {}
+impl<Un: Copy> Clone for C2rustunnamedV9<Un> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_20 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed20V14<ZendReference, ZendObject, ZendArray> {
+    pub reference: *mut ZendReference,
+    pub object: *mut ZendObject,
+    pub array: *mut ZendArray,
+}
+impl<ZendReference, ZendObject, ZendArray> Copy for C2rustunnamed20V14<ZendReference, ZendObject, ZendArray> {}
+impl<ZendReference, ZendObject, ZendArray> Clone for C2rustunnamed20V14<ZendReference, ZendObject, ZendArray> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_21 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed21V14 {
+    pub response_code: i64,
+    pub header_len: usize,
+}
+impl Copy for C2rustunnamed21V14 {}
+impl Clone for C2rustunnamed21V14 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_22 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed22V14<SyscallSlong: Copy> {
+    pub ru_nswap: core::ffi::c_long,
+    pub __ru_nswap_word: SyscallSlong,
+}
+impl<SyscallSlong: Copy> Copy for C2rustunnamed22V14<SyscallSlong> {}
+impl<SyscallSlong: Copy> Clone for C2rustunnamed22V14<SyscallSlong> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

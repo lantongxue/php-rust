@@ -3572,12 +3572,7 @@ pub struct C2RustUnnamed_18 {
     pub tqe_next: *mut __db_txn,
     pub tqe_prev: *mut *mut __db_txn,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_19 {
-    pub stqh_first: *mut __txn_logrec,
-    pub stqh_last: *mut *mut __txn_logrec,
-}
+pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V14<__txn_logrec>;
 pub type C2RustUnnamed_20 = php_zend_layout::C2rustunnamed20V10<__txn_event>;
 #[derive(Copy, Clone)]
 #[repr(C)]

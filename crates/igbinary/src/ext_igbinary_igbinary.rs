@@ -884,13 +884,7 @@ pub const IG_REF_IS_EMPTY_ARRAY: zval_ref_type = 3;
 pub const IG_REF_IS_ARRAY: zval_ref_type = 2;
 pub const IG_REF_IS_OBJECT: zval_ref_type = 1;
 pub const IG_REF_IS_REFERENCE: zval_ref_type = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_20 {
-    pub reference: *mut zend_reference,
-    pub object: *mut zend_object,
-    pub array: *mut zend_array,
-}
+pub type C2RustUnnamed_20 = php_zend_layout::C2rustunnamed20V14<zend_reference, zend_object, zend_array>;
 pub type igbinary_type = ::core::ffi::c_uint;
 pub const igbinary_type_enum_case: igbinary_type = 39;
 pub const igbinary_type_string64: igbinary_type = 38;
