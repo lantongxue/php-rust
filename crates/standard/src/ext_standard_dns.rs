@@ -565,17 +565,7 @@ pub union C2RustUnnamed_16 {
     pub pad: [::core::ffi::c_char; 52],
     pub _ext: C2RustUnnamed_17,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_17 {
-    pub nscount: uint16_t,
-    pub nsmap: [uint16_t; 3],
-    pub nssocks: [::core::ffi::c_int; 3],
-    pub nscount6: uint16_t,
-    pub nsinit: uint16_t,
-    pub nsaddrs: [*mut sockaddr_in6; 3],
-    pub __glibc_reserved: [::core::ffi::c_uint; 2],
-}
+pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V44<sockaddr_in6>;
 pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V31<in_addr>;
 
 // Hand-written bitfield accessors (round 12): the c2rust-bitfields

@@ -562,12 +562,7 @@ pub type zend_optimizer_ctx = _zend_optimizer_ctx;
 pub type _zend_optimizer_ctx = php_zend_layout::ZendOptimizerCtx<HashTable, zend_arena, zend_script>;
 pub type zend_op_array_func_t =
     Option<unsafe extern "C" fn(*mut zend_op_array, *mut ::core::ffi::c_void) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_15 {
-    pub pass: [zend_optimizer_pass_t; 32],
-    pub last: ::core::ffi::c_int,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V45<zend_optimizer_pass_t>;
 pub type zend_func_info = _zend_func_info;
 pub type _zend_func_info = php_zend_layout::ZendFuncInfo<zend_ssa, zend_call_info, zend_ssa_var_info>;
 pub type zend_ssa_var_info = _zend_ssa_var_info;

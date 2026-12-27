@@ -21273,3 +21273,50 @@ impl<Zv: Copy, ZendObjectIterator> Clone for C2rustunnamed17V43<Zv, ZendObjectIt
         *self
     }
 }
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed15V45<ZendOptimizerPass> {
+    pub pass: [ZendOptimizerPass; 32],
+    pub last: core::ffi::c_int,
+}
+impl<ZendOptimizerPass: Copy> Copy for C2rustunnamed15V45<ZendOptimizerPass> {}
+impl<ZendOptimizerPass: Copy> Clone for C2rustunnamed15V45<ZendOptimizerPass> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed16V45<Str, PcreCacheEntry, RegexMode> {
+    pub flags: i64,
+    pub preg_flags: i64,
+    pub pce: *mut PcreCacheEntry,
+    pub regex: *mut Str,
+    pub mode: RegexMode,
+}
+impl<Str, PcreCacheEntry, RegexMode: Copy> Copy for C2rustunnamed16V45<Str, PcreCacheEntry, RegexMode> {}
+impl<Str, PcreCacheEntry, RegexMode: Copy> Clone for C2rustunnamed16V45<Str, PcreCacheEntry, RegexMode> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed17V44<SockaddrIn6> {
+    pub nscount: u16,
+    pub nsmap: [u16; 3],
+    pub nssocks: [core::ffi::c_int; 3],
+    pub nscount6: u16,
+    pub nsinit: u16,
+    pub nsaddrs: [*mut SockaddrIn6; 3],
+    pub __glibc_reserved: [core::ffi::c_uint; 2],
+}
+impl<SockaddrIn6> Copy for C2rustunnamed17V44<SockaddrIn6> {}
+impl<SockaddrIn6> Clone for C2rustunnamed17V44<SockaddrIn6> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

@@ -852,15 +852,7 @@ pub struct _spl_dual_it_object {
     pub std: zend_object,
 }
 pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V38<C2RustUnnamed_19, C2RustUnnamed_18, C2RustUnnamed_17, C2RustUnnamed_16, zend_fcall_info_cache>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_16 {
-    pub flags: zend_long,
-    pub preg_flags: zend_long,
-    pub pce: *mut pcre_cache_entry,
-    pub regex: *mut zend_string,
-    pub mode: regex_mode,
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V45<zend_string, pcre_cache_entry, regex_mode>;
 pub type regex_mode = ::core::ffi::c_uint;
 pub const REGIT_MODE_MAX: regex_mode = 5;
 pub const REGIT_MODE_REPLACE: regex_mode = 4;
