@@ -1394,20 +1394,7 @@ pub struct C2RustUnnamed_34 {
 pub type phpdbg_command_handler_t = Option<
     unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _phpdbg_command_t {
-    pub name: *const ::core::ffi::c_char,
-    pub name_len: size_t,
-    pub tip: *const ::core::ffi::c_char,
-    pub tip_len: size_t,
-    pub alias: ::core::ffi::c_char,
-    pub handler: phpdbg_command_handler_t,
-    pub subs: *const phpdbg_command_t,
-    pub args: *mut ::core::ffi::c_char,
-    pub parent: *const phpdbg_command_t,
-    pub flags: bool,
-}
+pub type _phpdbg_command_t = php_zend_layout::PhpdbgCommand<phpdbg_command_handler_t>;
 pub type phpdbg_command_t = _phpdbg_command_t;
 pub type phpdbg_frame_t = php_zend_layout::PhpdbgFrame<zend_execute_data, zend_generator>;
 pub type phpdbg_lexer_data = php_zend_layout::PhpdbgLexerData;

@@ -402,12 +402,7 @@ pub type _zend_fcall_info_cache = php_zend_layout::ZendFcallInfoCache<zend_funct
 pub type zend_fcall_info_cache = _zend_fcall_info_cache;
 pub type zend_bool = bool;
 pub type SSL_CTX = ssl_ctx_st;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_event_callback_t {
-    pub func_name: zval,
-    pub fci_cache: zend_fcall_info_cache,
-}
+pub type _php_event_callback_t = php_zend_layout::PhpEventCallback<zval, zend_fcall_info_cache>;
 pub type php_event_callback_t = _php_event_callback_t;
 #[derive(Copy, Clone)]
 #[repr(C)]

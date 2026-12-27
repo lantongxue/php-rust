@@ -498,12 +498,7 @@ pub const EVHTTP_REQ_PUT: evhttp_cmd_type = 8;
 pub const EVHTTP_REQ_HEAD: evhttp_cmd_type = 4;
 pub const EVHTTP_REQ_POST: evhttp_cmd_type = 2;
 pub const EVHTTP_REQ_GET: evhttp_cmd_type = 1;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_event_callback_t {
-    pub func_name: zval,
-    pub fci_cache: zend_fcall_info_cache,
-}
+pub type _php_event_callback_t = php_zend_layout::PhpEventCallback<zval, zend_fcall_info_cache>;
 pub type php_event_callback_t = _php_event_callback_t;
 #[derive(Copy, Clone)]
 #[repr(C)]

@@ -7,18 +7,9 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
-#[repr(C)]
-pub struct pcre2_real_match_context_8 {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct pcre2_real_code_8 {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct pcre2_real_match_data_8 {
-    _private: [u8; 0],
-}
+pub type pcre2_real_match_context_8 = php_zend_layout::Pcre2RealMatchContext8;
+pub type pcre2_real_code_8 = php_zend_layout::Pcre2RealCode8;
+pub type pcre2_real_match_data_8 = php_zend_layout::Pcre2RealMatchData8;
 #[repr(C)]
 pub struct zip_file {
     _private: [u8; 0],
@@ -1362,41 +1353,7 @@ pub struct zip_options {
 }
 pub type zip_int16_t = int16_t;
 pub type zip_source_t = zip_source;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_glob_t {
-    pub gl_pathc: size_t,
-    pub gl_matchc: size_t,
-    pub gl_offs: size_t,
-    pub gl_flags: ::core::ffi::c_int,
-    pub gl_pathv: *mut *mut ::core::ffi::c_char,
-    pub gl_statv: *mut *mut zend_stat_t,
-    pub gl_errfunc: Option<
-        unsafe extern "C" fn(
-            *const ::core::ffi::c_char,
-            ::core::ffi::c_int,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub gl_closedir: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
-    pub gl_readdir: Option<
-        unsafe extern "C" fn(*mut ::core::ffi::c_void) -> *mut dirent,
-    >,
-    pub gl_opendir: Option<
-        unsafe extern "C" fn(*const ::core::ffi::c_char) -> *mut ::core::ffi::c_void,
-    >,
-    pub gl_lstat: Option<
-        unsafe extern "C" fn(
-            *const ::core::ffi::c_char,
-            *mut zend_stat_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub gl_stat: Option<
-        unsafe extern "C" fn(
-            *const ::core::ffi::c_char,
-            *mut zend_stat_t,
-        ) -> ::core::ffi::c_int,
-    >,
-}
+pub type php_glob_t = php_zend_layout::PhpGlob<zend_stat_t, dirent>;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

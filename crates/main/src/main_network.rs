@@ -26,74 +26,47 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct sockaddr_x25 {
-    _private: [u8; 0],
-}
+pub type sockaddr_x25 = php_zend_layout::SockaddrX25;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct sockaddr_ns {
-    _private: [u8; 0],
-}
+pub type sockaddr_ns = php_zend_layout::SockaddrNs;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct sockaddr_iso {
-    _private: [u8; 0],
-}
+pub type sockaddr_iso = php_zend_layout::SockaddrIso;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct sockaddr_ipx {
-    _private: [u8; 0],
-}
+pub type sockaddr_ipx = php_zend_layout::SockaddrIpx;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct sockaddr_inarp {
-    _private: [u8; 0],
-}
+pub type sockaddr_inarp = php_zend_layout::SockaddrInarp;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct sockaddr_eon {
-    _private: [u8; 0],
-}
+pub type sockaddr_eon = php_zend_layout::SockaddrEon;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct sockaddr_dl {
-    _private: [u8; 0],
-}
+pub type sockaddr_dl = php_zend_layout::SockaddrDl;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct sockaddr_ax25 {
-    _private: [u8; 0],
-}
+pub type sockaddr_ax25 = php_zend_layout::SockaddrAx25;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct sockaddr_at {
-    _private: [u8; 0],
-}
+pub type sockaddr_at = php_zend_layout::SockaddrAt;
 
 extern "C" {
     fn strtoll(

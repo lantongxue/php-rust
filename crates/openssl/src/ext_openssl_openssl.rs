@@ -131,10 +131,7 @@ pub struct ASN1_ITEM_st {
 pub struct bignum_st {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct ssl_st {
-    _private: [u8; 0],
-}
+pub type ssl_st = php_zend_layout::SslSt;
 extern "C" {
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(

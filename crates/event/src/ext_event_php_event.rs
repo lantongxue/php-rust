@@ -3,10 +3,7 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
-#[repr(C)]
-pub struct event_base {
-    _private: [u8; 0],
-}
+pub type event_base = php_zend_layout::EventBase;
 #[repr(C)]
 pub struct event {
     _private: [u8; 0],
@@ -43,10 +40,7 @@ pub struct evhttp {
 pub struct evhttp_request {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct ssl_st {
-    _private: [u8; 0],
-}
+pub type ssl_st = php_zend_layout::SslSt;
 #[repr(C)]
 pub struct ossl_lib_ctx_st {
     _private: [u8; 0],
@@ -1446,12 +1440,7 @@ pub struct php_event_http_req_t {
     pub zo: zend_object,
 }
 pub type php_event_callback_t = _php_event_callback_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_event_callback_t {
-    pub func_name: zval,
-    pub fci_cache: zend_fcall_info_cache,
-}
+pub type _php_event_callback_t = php_zend_layout::PhpEventCallback<zval, zend_fcall_info_cache>;
 pub type php_event_http_t = _php_event_http_t;
 #[derive(Copy, Clone)]
 #[repr(C)]

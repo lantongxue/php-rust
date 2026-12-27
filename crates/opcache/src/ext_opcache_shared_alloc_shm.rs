@@ -22,14 +22,7 @@ pub type __time_t = ::core::ffi::c_long;
 pub type __key_t = ::core::ffi::c_int;
 pub type __syscall_ulong_t = ::core::ffi::c_ulong;
 pub type key_t = __key_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_shared_segment {
-    pub size: size_t,
-    pub end: size_t,
-    pub pos: size_t,
-    pub p: *mut ::core::ffi::c_void,
-}
+pub type _zend_shared_segment = php_zend_layout::ZendSharedSegment;
 pub type zend_shared_segment = _zend_shared_segment;
 pub type create_segments_t = Option<
     unsafe extern "C" fn(

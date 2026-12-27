@@ -316,14 +316,7 @@ pub type zend_object_clone_obj_t =
     Option<unsafe extern "C" fn(*mut zend_object) -> *mut zend_object>;
 pub type zend_object_dtor_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
 pub type zend_object_free_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_shared_segment {
-    pub size: size_t,
-    pub end: size_t,
-    pub pos: size_t,
-    pub p: *mut ::core::ffi::c_void,
-}
+pub type _zend_shared_segment = php_zend_layout::ZendSharedSegment;
 pub type zend_shared_segment = _zend_shared_segment;
 pub type create_segments_t = Option<
     unsafe extern "C" fn(

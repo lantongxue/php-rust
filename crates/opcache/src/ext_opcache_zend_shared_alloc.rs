@@ -359,14 +359,7 @@ pub type _zend_accel_directives = php_zend_layout::ZendAccelDirectives;
 pub type zend_accel_directives = _zend_accel_directives;
 pub type _zend_accel_globals = php_zend_layout::ZendAccelGlobals<zend_string, HashTable, zend_accel_directives, time_t, zend_persistent_script, zend_op>;
 pub type zend_accel_globals = _zend_accel_globals;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_shared_segment {
-    pub size: size_t,
-    pub end: size_t,
-    pub pos: size_t,
-    pub p: *mut ::core::ffi::c_void,
-}
+pub type _zend_shared_segment = php_zend_layout::ZendSharedSegment;
 pub type zend_shared_segment = _zend_shared_segment;
 pub type create_segments_t = Option<
     unsafe extern "C" fn(

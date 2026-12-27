@@ -1107,41 +1107,7 @@ pub struct C2RustUnnamed_21 {
     pub name: *const ::core::ffi::c_char,
     pub type_0: *const zend_ffi_type,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_glob_t {
-    pub gl_pathc: size_t,
-    pub gl_matchc: size_t,
-    pub gl_offs: size_t,
-    pub gl_flags: ::core::ffi::c_int,
-    pub gl_pathv: *mut *mut ::core::ffi::c_char,
-    pub gl_statv: *mut *mut zend_stat_t,
-    pub gl_errfunc: Option<
-        unsafe extern "C" fn(
-            *const ::core::ffi::c_char,
-            ::core::ffi::c_int,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub gl_closedir: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
-    pub gl_readdir: Option<
-        unsafe extern "C" fn(*mut ::core::ffi::c_void) -> *mut dirent,
-    >,
-    pub gl_opendir: Option<
-        unsafe extern "C" fn(*const ::core::ffi::c_char) -> *mut ::core::ffi::c_void,
-    >,
-    pub gl_lstat: Option<
-        unsafe extern "C" fn(
-            *const ::core::ffi::c_char,
-            *mut zend_stat_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub gl_stat: Option<
-        unsafe extern "C" fn(
-            *const ::core::ffi::c_char,
-            *mut zend_stat_t,
-        ) -> ::core::ffi::c_int,
-    >,
-}
+pub type php_glob_t = php_zend_layout::PhpGlob<zend_stat_t, dirent>;
 pub type zend_ffi = _zend_ffi;
 #[derive(Copy, Clone)]
 #[repr(C)]

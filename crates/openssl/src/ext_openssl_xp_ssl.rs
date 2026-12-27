@@ -39,10 +39,7 @@ pub struct x509_store_st {
 pub struct x509_store_ctx_st {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct ssl_st {
-    _private: [u8; 0],
-}
+pub type ssl_st = php_zend_layout::SslSt;
 pub type ssl_ctx_st = php_zend_layout::SslCtxSt;
 #[repr(C)]
 pub struct stack_st_GENERAL_NAME {

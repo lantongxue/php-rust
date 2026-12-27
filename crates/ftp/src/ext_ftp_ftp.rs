@@ -6,50 +6,20 @@ pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-#[repr(C)]
-pub struct sockaddr_x25 {
-    _private: [u8; 0],
-}
+pub type sockaddr_x25 = php_zend_layout::SockaddrX25;
 #[repr(C)]
 pub struct sockaddr_un {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct sockaddr_ns {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct sockaddr_iso {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct sockaddr_ipx {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct sockaddr_inarp {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct sockaddr_eon {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct sockaddr_dl {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct sockaddr_ax25 {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct sockaddr_at {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct ssl_st {
-    _private: [u8; 0],
-}
+pub type sockaddr_ns = php_zend_layout::SockaddrNs;
+pub type sockaddr_iso = php_zend_layout::SockaddrIso;
+pub type sockaddr_ipx = php_zend_layout::SockaddrIpx;
+pub type sockaddr_inarp = php_zend_layout::SockaddrInarp;
+pub type sockaddr_eon = php_zend_layout::SockaddrEon;
+pub type sockaddr_dl = php_zend_layout::SockaddrDl;
+pub type sockaddr_ax25 = php_zend_layout::SockaddrAx25;
+pub type sockaddr_at = php_zend_layout::SockaddrAt;
+pub type ssl_st = php_zend_layout::SslSt;
 pub type ssl_ctx_st = php_zend_layout::SslCtxSt;
 #[repr(C)]
 pub struct ssl_method_st {

@@ -1,9 +1,6 @@
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-#[repr(C)]
-pub struct event_base {
-    _private: [u8; 0],
-}
+pub type event_base = php_zend_layout::EventBase;
 #[repr(C)]
 pub struct evdns_base {
     _private: [u8; 0],

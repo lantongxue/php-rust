@@ -2073,53 +2073,7 @@ pub struct st_mysqlnd_debug {
     pub m: *mut st_mysqlnd_debug_methods,
     pub skip_functions: *mut *const ::core::ffi::c_char,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_debug_methods {
-    pub open: Option<unsafe extern "C" fn(*mut MYSQLND_DEBUG, bool) -> enum_func_status>,
-    pub set_mode:
-        Option<unsafe extern "C" fn(*mut MYSQLND_DEBUG, *const ::core::ffi::c_char) -> ()>,
-    pub log: Option<
-        unsafe extern "C" fn(
-            *mut MYSQLND_DEBUG,
-            ::core::ffi::c_uint,
-            *const ::core::ffi::c_char,
-            ::core::ffi::c_uint,
-            *const ::core::ffi::c_char,
-            *const ::core::ffi::c_char,
-        ) -> enum_func_status,
-    >,
-    pub log_va: Option<
-        unsafe extern "C" fn(
-            *mut MYSQLND_DEBUG,
-            ::core::ffi::c_uint,
-            *const ::core::ffi::c_char,
-            ::core::ffi::c_uint,
-            *const ::core::ffi::c_char,
-            *const ::core::ffi::c_char,
-            ...
-        ) -> enum_func_status,
-    >,
-    pub func_enter: Option<
-        unsafe extern "C" fn(
-            *mut MYSQLND_DEBUG,
-            ::core::ffi::c_uint,
-            *const ::core::ffi::c_char,
-            *const ::core::ffi::c_char,
-            ::core::ffi::c_uint,
-        ) -> bool,
-    >,
-    pub func_leave: Option<
-        unsafe extern "C" fn(
-            *mut MYSQLND_DEBUG,
-            ::core::ffi::c_uint,
-            *const ::core::ffi::c_char,
-            uint64_t,
-        ) -> enum_func_status,
-    >,
-    pub close: Option<unsafe extern "C" fn(*mut MYSQLND_DEBUG) -> enum_func_status>,
-    pub free_handle: Option<unsafe extern "C" fn(*mut MYSQLND_DEBUG) -> enum_func_status>,
-}
+pub type st_mysqlnd_debug_methods = php_zend_layout::StMysqlndDebugMethods<MYSQLND_DEBUG, enum_func_status>;
 pub type MYSQLND_DEBUG = st_mysqlnd_debug;
 pub type _zend_mysqlnd_globals = php_zend_layout::ZendMysqlndGlobals<MYSQLND_DEBUG>;
 pub type zend_mysqlnd_globals = _zend_mysqlnd_globals;

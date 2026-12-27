@@ -1,9 +1,6 @@
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-#[repr(C)]
-pub struct event_base {
-    _private: [u8; 0],
-}
+pub type event_base = php_zend_layout::EventBase;
 #[repr(C)]
 pub struct bufferevent {
     _private: [u8; 0],
@@ -16,10 +13,7 @@ pub struct evhttp {
 pub struct evhttp_request {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct ssl_st {
-    _private: [u8; 0],
-}
+pub type ssl_st = php_zend_layout::SslSt;
 pub type ssl_ctx_st = php_zend_layout::SslCtxSt;
 extern "C" {
     fn free(__ptr: *mut ::core::ffi::c_void);
@@ -444,12 +438,7 @@ pub const BUFFEREVENT_SSL_CONNECTING: bufferevent_ssl_state = 1;
 pub const BUFFEREVENT_SSL_OPEN: bufferevent_ssl_state = 0;
 pub type SSL = ssl_st;
 pub type SSL_CTX = ssl_ctx_st;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_event_callback_t {
-    pub func_name: zval,
-    pub fci_cache: zend_fcall_info_cache,
-}
+pub type _php_event_callback_t = php_zend_layout::PhpEventCallback<zval, zend_fcall_info_cache>;
 pub type php_event_callback_t = _php_event_callback_t;
 pub type _php_event_base_t = php_zend_layout::PhpEventBase<HashTable, event_base, zend_object>;
 pub type php_event_base_t = _php_event_base_t;

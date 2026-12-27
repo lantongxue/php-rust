@@ -447,29 +447,7 @@ pub const PHP_PCRE_INTERNAL_ERROR: php_pcre_error_code = 1;
 pub const PHP_PCRE_NO_ERROR: php_pcre_error_code = 0;
 pub type pcre2_compile_context_8 = pcre2_real_compile_context_8;
 pub type PCRE2_SPTR8 = *const PCRE2_UCHAR8;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_glob_t {
-    pub gl_pathc: size_t,
-    pub gl_matchc: size_t,
-    pub gl_offs: size_t,
-    pub gl_flags: ::core::ffi::c_int,
-    pub gl_pathv: *mut *mut ::core::ffi::c_char,
-    pub gl_statv: *mut *mut zend_stat_t,
-    pub gl_errfunc: Option<
-        unsafe extern "C" fn(*const ::core::ffi::c_char, ::core::ffi::c_int) -> ::core::ffi::c_int,
-    >,
-    pub gl_closedir: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
-    pub gl_readdir: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> *mut dirent>,
-    pub gl_opendir:
-        Option<unsafe extern "C" fn(*const ::core::ffi::c_char) -> *mut ::core::ffi::c_void>,
-    pub gl_lstat: Option<
-        unsafe extern "C" fn(*const ::core::ffi::c_char, *mut zend_stat_t) -> ::core::ffi::c_int,
-    >,
-    pub gl_stat: Option<
-        unsafe extern "C" fn(*const ::core::ffi::c_char, *mut zend_stat_t) -> ::core::ffi::c_int,
-    >,
-}
+pub type php_glob_t = php_zend_layout::PhpGlob<zend_stat_t, dirent>;
 pub type pcre2_match_data_8 = pcre2_real_match_data_8;
 pub type pcre2_match_context_8 = pcre2_real_match_context_8;
 pub const ACCEL_LOG_FATAL: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -976,10 +954,7 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct pcre2_real_code_8 {
-    _private: [u8; 0],
-}
+pub type pcre2_real_code_8 = php_zend_layout::Pcre2RealCode8;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
@@ -1000,15 +975,9 @@ pub struct pcre2_real_compile_context_8 {
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct pcre2_real_match_data_8 {
-    _private: [u8; 0],
-}
+pub type pcre2_real_match_data_8 = php_zend_layout::Pcre2RealMatchData8;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct pcre2_real_match_context_8 {
-    _private: [u8; 0],
-}
+pub type pcre2_real_match_context_8 = php_zend_layout::Pcre2RealMatchContext8;

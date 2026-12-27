@@ -908,14 +908,7 @@ pub struct _zend_shared_memory_state {
     pub shared_free: size_t,
 }
 pub type zend_shared_segment = _zend_shared_segment;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_shared_segment {
-    pub size: size_t,
-    pub end: size_t,
-    pub pos: size_t,
-    pub p: *mut ::core::ffi::c_void,
-}
+pub type _zend_shared_segment = php_zend_layout::ZendSharedSegment;
 pub const _ZEND_TYPE_NAME_BIT: ::core::ffi::c_uint =
     (1 as ::core::ffi::c_uint) << 24 as ::core::ffi::c_int;
 pub const _ZEND_TYPE_LIST_BIT: ::core::ffi::c_uint =

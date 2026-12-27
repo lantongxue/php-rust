@@ -10,10 +10,7 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
-#[repr(C)]
-pub struct ssl_st {
-    _private: [u8; 0],
-}
+pub type ssl_st = php_zend_layout::SslSt;
 #[repr(C)]
 pub struct ssl_session_st {
     _private: [u8; 0],

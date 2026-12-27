@@ -1,9 +1,6 @@
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-#[repr(C)]
-pub struct event_base {
-    _private: [u8; 0],
-}
+pub type event_base = php_zend_layout::EventBase;
 #[repr(C)]
 pub struct event {
     _private: [u8; 0],
@@ -415,12 +412,7 @@ pub type zend_object_free_obj_t = Option<unsafe extern "C" fn(*mut zend_object) 
 pub type _zend_fcall_info_cache = php_zend_layout::ZendFcallInfoCache<zend_function, zend_class_entry, zend_object>;
 pub type zend_fcall_info_cache = _zend_fcall_info_cache;
 pub type zend_bool = bool;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_event_callback_t {
-    pub func_name: zval,
-    pub fci_cache: zend_fcall_info_cache,
-}
+pub type _php_event_callback_t = php_zend_layout::PhpEventCallback<zval, zend_fcall_info_cache>;
 pub type php_event_callback_t = _php_event_callback_t;
 pub type _php_event_base_t = php_zend_layout::PhpEventBase<HashTable, event_base, zend_object>;
 pub type php_event_base_t = _php_event_base_t;

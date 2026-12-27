@@ -8884,3 +8884,340 @@ impl Clone for XdebugArg {
         *self
     }
 }
+
+/// sockaddr_x25 (shared layout, round 83).
+#[repr(C)]
+pub struct SockaddrX25 {
+    _private: [u8; 0],
+}
+impl Copy for SockaddrX25 {}
+impl Clone for SockaddrX25 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// sockaddr_ns (shared layout, round 83).
+#[repr(C)]
+pub struct SockaddrNs {
+    _private: [u8; 0],
+}
+impl Copy for SockaddrNs {}
+impl Clone for SockaddrNs {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// sockaddr_iso (shared layout, round 83).
+#[repr(C)]
+pub struct SockaddrIso {
+    _private: [u8; 0],
+}
+impl Copy for SockaddrIso {}
+impl Clone for SockaddrIso {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// sockaddr_ipx (shared layout, round 83).
+#[repr(C)]
+pub struct SockaddrIpx {
+    _private: [u8; 0],
+}
+impl Copy for SockaddrIpx {}
+impl Clone for SockaddrIpx {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// sockaddr_inarp (shared layout, round 83).
+#[repr(C)]
+pub struct SockaddrInarp {
+    _private: [u8; 0],
+}
+impl Copy for SockaddrInarp {}
+impl Clone for SockaddrInarp {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// sockaddr_eon (shared layout, round 83).
+#[repr(C)]
+pub struct SockaddrEon {
+    _private: [u8; 0],
+}
+impl Copy for SockaddrEon {}
+impl Clone for SockaddrEon {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// sockaddr_dl (shared layout, round 83).
+#[repr(C)]
+pub struct SockaddrDl {
+    _private: [u8; 0],
+}
+impl Copy for SockaddrDl {}
+impl Clone for SockaddrDl {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// sockaddr_ax25 (shared layout, round 83).
+#[repr(C)]
+pub struct SockaddrAx25 {
+    _private: [u8; 0],
+}
+impl Copy for SockaddrAx25 {}
+impl Clone for SockaddrAx25 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// sockaddr_at (shared layout, round 83).
+#[repr(C)]
+pub struct SockaddrAt {
+    _private: [u8; 0],
+}
+impl Copy for SockaddrAt {}
+impl Clone for SockaddrAt {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _phpdbg_command_t (shared layout, round 83).
+#[repr(C)]
+pub struct PhpdbgCommand<PhpdbgCommandHandler> {
+    pub name: *const core::ffi::c_char,
+    pub name_len: usize,
+    pub tip: *const core::ffi::c_char,
+    pub tip_len: usize,
+    pub alias: core::ffi::c_char,
+    pub handler: PhpdbgCommandHandler,
+    pub subs: *const Self,
+    pub args: *mut core::ffi::c_char,
+    pub parent: *const Self,
+    pub flags: bool,
+}
+impl<PhpdbgCommandHandler: Copy> Copy for PhpdbgCommand<PhpdbgCommandHandler> {}
+impl<PhpdbgCommandHandler: Copy> Clone for PhpdbgCommand<PhpdbgCommandHandler> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// ssl_st (shared layout, round 83).
+#[repr(C)]
+pub struct SslSt {
+    _private: [u8; 0],
+}
+impl Copy for SslSt {}
+impl Clone for SslSt {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_debug (shared layout, round 83).
+#[repr(C)]
+pub struct StMysqlndDebug<Hash, PhpStream, ZendStack, StMysqlndDebugMethods> {
+    pub stream: *mut PhpStream,
+    pub flags: core::ffi::c_uint,
+    pub nest_level_limit: core::ffi::c_uint,
+    pub pid: core::ffi::c_int,
+    pub file_name: *mut core::ffi::c_char,
+    pub call_stack: ZendStack,
+    pub call_time_stack: ZendStack,
+    pub not_filtered_functions: Hash,
+    pub function_profiles: Hash,
+    pub m: *mut StMysqlndDebugMethods,
+    pub skip_functions: *mut *const core::ffi::c_char,
+}
+impl<Hash: Copy, PhpStream, ZendStack: Copy, StMysqlndDebugMethods> Copy for StMysqlndDebug<Hash, PhpStream, ZendStack, StMysqlndDebugMethods> {}
+impl<Hash: Copy, PhpStream, ZendStack: Copy, StMysqlndDebugMethods> Clone for StMysqlndDebug<Hash, PhpStream, ZendStack, StMysqlndDebugMethods> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_debug_methods (shared layout, round 83).
+#[repr(C)]
+pub struct StMysqlndDebugMethods<MysqlndDebug, EnumFuncStatus> {
+    pub open: Option<unsafe extern "C" fn(*mut MysqlndDebug, bool) -> EnumFuncStatus>,
+    pub set_mode:
+        Option<unsafe extern "C" fn(*mut MysqlndDebug, *const core::ffi::c_char) -> ()>,
+    pub log: Option<
+        unsafe extern "C" fn(
+            *mut MysqlndDebug,
+            core::ffi::c_uint,
+            *const core::ffi::c_char,
+            core::ffi::c_uint,
+            *const core::ffi::c_char,
+            *const core::ffi::c_char,
+        ) -> EnumFuncStatus,
+    >,
+    pub log_va: Option<
+        unsafe extern "C" fn(
+            *mut MysqlndDebug,
+            core::ffi::c_uint,
+            *const core::ffi::c_char,
+            core::ffi::c_uint,
+            *const core::ffi::c_char,
+            *const core::ffi::c_char,
+            ...
+        ) -> EnumFuncStatus,
+    >,
+    pub func_enter: Option<
+        unsafe extern "C" fn(
+            *mut MysqlndDebug,
+            core::ffi::c_uint,
+            *const core::ffi::c_char,
+            *const core::ffi::c_char,
+            core::ffi::c_uint,
+        ) -> bool,
+    >,
+    pub func_leave: Option<
+        unsafe extern "C" fn(
+            *mut MysqlndDebug,
+            core::ffi::c_uint,
+            *const core::ffi::c_char,
+            u64,
+        ) -> EnumFuncStatus,
+    >,
+    pub close: Option<unsafe extern "C" fn(*mut MysqlndDebug) -> EnumFuncStatus>,
+    pub free_handle: Option<unsafe extern "C" fn(*mut MysqlndDebug) -> EnumFuncStatus>,
+}
+impl<MysqlndDebug, EnumFuncStatus> Copy for StMysqlndDebugMethods<MysqlndDebug, EnumFuncStatus> {}
+impl<MysqlndDebug, EnumFuncStatus> Clone for StMysqlndDebugMethods<MysqlndDebug, EnumFuncStatus> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_event_callback_t (shared layout, round 83).
+#[repr(C)]
+pub struct PhpEventCallback<Zv, ZendFcallInfoCache> {
+    pub func_name: Zv,
+    pub fci_cache: ZendFcallInfoCache,
+}
+impl<Zv: Copy, ZendFcallInfoCache: Copy> Copy for PhpEventCallback<Zv, ZendFcallInfoCache> {}
+impl<Zv: Copy, ZendFcallInfoCache: Copy> Clone for PhpEventCallback<Zv, ZendFcallInfoCache> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// event_base (shared layout, round 83).
+#[repr(C)]
+pub struct EventBase {
+    _private: [u8; 0],
+}
+impl Copy for EventBase {}
+impl Clone for EventBase {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// php_glob_t (shared layout, round 83).
+#[repr(C)]
+pub struct PhpGlob<ZendStat, Dirent> {
+    pub gl_pathc: usize,
+    pub gl_matchc: usize,
+    pub gl_offs: usize,
+    pub gl_flags: core::ffi::c_int,
+    pub gl_pathv: *mut *mut core::ffi::c_char,
+    pub gl_statv: *mut *mut ZendStat,
+    pub gl_errfunc: Option<
+        unsafe extern "C" fn(
+            *const core::ffi::c_char,
+            core::ffi::c_int,
+        ) -> core::ffi::c_int,
+    >,
+    pub gl_closedir: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
+    pub gl_readdir: Option<
+        unsafe extern "C" fn(*mut core::ffi::c_void) -> *mut Dirent,
+    >,
+    pub gl_opendir: Option<
+        unsafe extern "C" fn(*const core::ffi::c_char) -> *mut core::ffi::c_void,
+    >,
+    pub gl_lstat: Option<
+        unsafe extern "C" fn(
+            *const core::ffi::c_char,
+            *mut ZendStat,
+        ) -> core::ffi::c_int,
+    >,
+    pub gl_stat: Option<
+        unsafe extern "C" fn(
+            *const core::ffi::c_char,
+            *mut ZendStat,
+        ) -> core::ffi::c_int,
+    >,
+}
+impl<ZendStat, Dirent> Copy for PhpGlob<ZendStat, Dirent> {}
+impl<ZendStat, Dirent> Clone for PhpGlob<ZendStat, Dirent> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// pcre2_real_match_context_8 (shared layout, round 83).
+#[repr(C)]
+pub struct Pcre2RealMatchContext8 {
+    _private: [u8; 0],
+}
+impl Copy for Pcre2RealMatchContext8 {}
+impl Clone for Pcre2RealMatchContext8 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// pcre2_real_code_8 (shared layout, round 83).
+#[repr(C)]
+pub struct Pcre2RealCode8 {
+    _private: [u8; 0],
+}
+impl Copy for Pcre2RealCode8 {}
+impl Clone for Pcre2RealCode8 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// pcre2_real_match_data_8 (shared layout, round 83).
+#[repr(C)]
+pub struct Pcre2RealMatchData8 {
+    _private: [u8; 0],
+}
+impl Copy for Pcre2RealMatchData8 {}
+impl Clone for Pcre2RealMatchData8 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_shared_segment (shared layout, round 83).
+#[repr(C)]
+pub struct ZendSharedSegment {
+    pub size: usize,
+    pub end: usize,
+    pub pos: usize,
+    pub p: *mut core::ffi::c_void,
+}
+impl Copy for ZendSharedSegment {}
+impl Clone for ZendSharedSegment {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+

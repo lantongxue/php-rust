@@ -10,18 +10,9 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
-#[repr(C)]
-pub struct pcre2_real_match_context_8 {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct pcre2_real_code_8 {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct pcre2_real_match_data_8 {
-    _private: [u8; 0],
-}
+pub type pcre2_real_match_context_8 = php_zend_layout::Pcre2RealMatchContext8;
+pub type pcre2_real_code_8 = php_zend_layout::Pcre2RealCode8;
+pub type pcre2_real_match_data_8 = php_zend_layout::Pcre2RealMatchData8;
 #[repr(C)]
 pub struct _pcre_cache_entry {
     _private: [u8; 0],
