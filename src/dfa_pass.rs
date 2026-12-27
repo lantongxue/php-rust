@@ -480,14 +480,7 @@ pub struct zend_type_list {
 }
 pub type zend_arena = _zend_arena;
 pub type _zend_arena = php_zend_layout::ZendArena;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_script {
-    pub filename: *mut zend_string,
-    pub main_op_array: zend_op_array,
-    pub function_table: HashTable,
-    pub class_table: HashTable,
-}
+pub type _zend_script = php_zend_layout::ZendScript<zend_string, HashTable, zend_op_array>;
 pub type zend_script = _zend_script;
 #[derive(Copy, Clone)]
 #[repr(C)]

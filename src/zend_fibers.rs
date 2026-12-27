@@ -498,21 +498,7 @@ pub type _zend_executor_globals = php_zend_layout::ZendExecutorGlobals<zval, zen
 pub type zend_call_stack = _zend_call_stack;
 pub type _zend_call_stack = php_zend_layout::ZendCallStack;
 pub type zend_fiber = _zend_fiber;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_fiber {
-    pub std: zend_object,
-    pub flags: uint8_t,
-    pub context: zend_fiber_context,
-    pub caller: *mut zend_fiber_context,
-    pub previous: *mut zend_fiber_context,
-    pub fci: zend_fcall_info,
-    pub fci_cache: zend_fcall_info_cache,
-    pub execute_data: *mut zend_execute_data,
-    pub stack_bottom: *mut zend_execute_data,
-    pub vm_stack: zend_vm_stack,
-    pub result: zval,
-}
+pub type _zend_fiber = php_zend_layout::ZendFiberFull<zval, zend_execute_data, zend_object, zend_fiber_context, zend_fcall_info, zend_fcall_info_cache, zend_vm_stack>;
 pub type zend_vm_stack = *mut _zend_vm_stack;
 pub type _zend_vm_stack = php_zend_layout::ZendVmStack<zval>;
 pub type zend_fiber_context = _zend_fiber_context;
@@ -543,13 +529,7 @@ pub struct _zend_fiber_stack {
 pub type zend_fiber_clean = Option<unsafe extern "C" fn(*mut zend_fiber_context) -> ()>;
 pub type zend_fiber_coroutine = Option<unsafe extern "C" fn(*mut zend_fiber_transfer) -> ()>;
 pub type zend_fiber_transfer = _zend_fiber_transfer;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_fiber_transfer {
-    pub context: *mut zend_fiber_context,
-    pub value: zval,
-    pub flags: uint8_t,
-}
+pub type _zend_fiber_transfer = php_zend_layout::ZendFiberTransfer<zval, zend_fiber_context>;
 pub type zend_objects_store = _zend_objects_store;
 pub type _zend_objects_store = php_zend_layout::ZendObjectsStore<zend_object>;
 pub type zend_executor_globals = _zend_executor_globals;

@@ -578,14 +578,7 @@ pub type _zend_objects_store = php_zend_layout::ZendObjectsStore<zend_object>;
 pub type zend_vm_stack = *mut _zend_vm_stack;
 pub type _zend_vm_stack = php_zend_layout::ZendVmStack<zval>;
 pub type zend_executor_globals = _zend_executor_globals;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_script {
-    pub filename: *mut zend_string,
-    pub main_op_array: zend_op_array,
-    pub function_table: HashTable,
-    pub class_table: HashTable,
-}
+pub type _zend_script = php_zend_layout::ZendScript<zend_string, HashTable, zend_op_array>;
 pub type zend_script = _zend_script;
 #[derive(Copy, Clone)]
 #[repr(C)]

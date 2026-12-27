@@ -406,13 +406,7 @@ pub type zend_fiber_coroutine = Option<
     unsafe extern "C" fn(*mut zend_fiber_transfer) -> (),
 >;
 pub type zend_fiber_transfer = _zend_fiber_transfer;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_fiber_transfer {
-    pub context: *mut zend_fiber_context,
-    pub value: zval,
-    pub flags: uint8_t,
-}
+pub type _zend_fiber_transfer = php_zend_layout::ZendFiberTransfer<zval, zend_fiber_context>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _zend_test_fiber {

@@ -3467,6 +3467,11 @@ const _: () = {
 #[cfg(test)]
 mod xdebug_layout_tests {
     #[test]
+    fn b3_layout_sizes() {
+        assert_eq!(core::mem::size_of::<super::PdoScanner>(), 32);
+        assert_eq!(core::mem::size_of::<super::BcStruct<i32>>(), 32);
+    }
+    #[test]
     fn mysqlnd_layout_sizes() {
         assert_eq!(core::mem::size_of::<super::StMysqlndString>(), 16);
         assert_eq!(core::mem::size_of::<super::StMysqlndConstString>(), 16);
@@ -4494,6 +4499,330 @@ pub struct StMysqlndInfile<FuncMysqlndLocalInfileInit, FuncMysqlndLocalInfileRea
 }
 impl<FuncMysqlndLocalInfileInit: Copy, FuncMysqlndLocalInfileRead: Copy, FuncMysqlndLocalInfileError: Copy, FuncMysqlndLocalInfileEnd: Copy> Copy for StMysqlndInfile<FuncMysqlndLocalInfileInit, FuncMysqlndLocalInfileRead, FuncMysqlndLocalInfileError, FuncMysqlndLocalInfileEnd> {}
 impl<FuncMysqlndLocalInfileInit: Copy, FuncMysqlndLocalInfileRead: Copy, FuncMysqlndLocalInfileError: Copy, FuncMysqlndLocalInfileEnd: Copy> Clone for StMysqlndInfile<FuncMysqlndLocalInfileInit, FuncMysqlndLocalInfileRead, FuncMysqlndLocalInfileError, FuncMysqlndLocalInfileEnd> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+/// _mbfl_convert_filter (shared layout, round 80).
+#[repr(C)]
+pub struct MbflConvertFilter<FilterFlush, OutputFunction, FlushFunction, MbflEncoding> {
+    pub filter_dtor: Option<unsafe extern "C" fn(*mut Self) -> ()>,
+    pub filter_copy:
+        Option<unsafe extern "C" fn(*mut Self, *mut Self) -> ()>,
+    pub filter_function: Option<
+        unsafe extern "C" fn(core::ffi::c_int, *mut Self) -> core::ffi::c_int,
+    >,
+    pub filter_flush: FilterFlush,
+    pub output_function: OutputFunction,
+    pub flush_function: FlushFunction,
+    pub data: *mut core::ffi::c_void,
+    pub status: core::ffi::c_int,
+    pub cache: core::ffi::c_int,
+    pub from: *const MbflEncoding,
+    pub to: *const MbflEncoding,
+    pub illegal_mode: core::ffi::c_int,
+    pub illegal_substchar: u32,
+    pub num_illegalchar: usize,
+    pub opaque: *mut core::ffi::c_void,
+}
+impl<FilterFlush: Copy, OutputFunction: Copy, FlushFunction: Copy, MbflEncoding> Copy for MbflConvertFilter<FilterFlush, OutputFunction, FlushFunction, MbflEncoding> {}
+impl<FilterFlush: Copy, OutputFunction: Copy, FlushFunction: Copy, MbflEncoding> Clone for MbflConvertFilter<FilterFlush, OutputFunction, FlushFunction, MbflEncoding> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// mbfl_encoding (shared layout, round 80).
+#[repr(C)]
+pub struct MbflEncoding<MbflNoEncoding, MbflConvertVtbl, MbToWcharFn, MbFromWcharFn, MbCheckFn, MbCutFn> {
+    pub no_encoding: MbflNoEncoding,
+    pub name: *const core::ffi::c_char,
+    pub mime_name: *const core::ffi::c_char,
+    pub aliases: *mut *const core::ffi::c_char,
+    pub mblen_table: *const core::ffi::c_uchar,
+    pub flag: core::ffi::c_uint,
+    pub input_filter: *const MbflConvertVtbl,
+    pub output_filter: *const MbflConvertVtbl,
+    pub to_wchar: MbToWcharFn,
+    pub from_wchar: MbFromWcharFn,
+    pub check: MbCheckFn,
+    pub cut: MbCutFn,
+}
+impl<MbflNoEncoding: Copy, MbflConvertVtbl, MbToWcharFn: Copy, MbFromWcharFn: Copy, MbCheckFn: Copy, MbCutFn: Copy> Copy for MbflEncoding<MbflNoEncoding, MbflConvertVtbl, MbToWcharFn, MbFromWcharFn, MbCheckFn, MbCutFn> {}
+impl<MbflNoEncoding: Copy, MbflConvertVtbl, MbToWcharFn: Copy, MbFromWcharFn: Copy, MbCheckFn: Copy, MbCutFn: Copy> Clone for MbflEncoding<MbflNoEncoding, MbflConvertVtbl, MbToWcharFn, MbFromWcharFn, MbCheckFn, MbCutFn> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// mb_convert_buf (shared layout, round 80).
+#[repr(C)]
+pub struct MbConvertBuf<Str> {
+    pub out: *mut core::ffi::c_uchar,
+    pub limit: *mut core::ffi::c_uchar,
+    pub state: u32,
+    pub errors: u32,
+    pub replacement_char: u32,
+    pub error_mode: core::ffi::c_uint,
+    pub str_0: *mut Str,
+}
+impl<Str> Copy for MbConvertBuf<Str> {}
+impl<Str> Clone for MbConvertBuf<Str> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// mbfl_convert_vtbl (shared layout, round 80).
+#[repr(C)]
+pub struct MbflConvertVtbl<MbflNoEncoding, MbflConvertFilter> {
+    pub from: MbflNoEncoding,
+    pub to: MbflNoEncoding,
+    pub filter_ctor: Option<unsafe extern "C" fn(*mut MbflConvertFilter) -> ()>,
+    pub filter_dtor: Option<unsafe extern "C" fn(*mut MbflConvertFilter) -> ()>,
+    pub filter_function: Option<
+        unsafe extern "C" fn(core::ffi::c_int, *mut MbflConvertFilter) -> core::ffi::c_int,
+    >,
+    pub filter_flush: Option<unsafe extern "C" fn(*mut MbflConvertFilter) -> core::ffi::c_int>,
+    pub filter_copy:
+        Option<unsafe extern "C" fn(*mut MbflConvertFilter, *mut MbflConvertFilter) -> ()>,
+}
+impl<MbflNoEncoding: Copy, MbflConvertFilter> Copy for MbflConvertVtbl<MbflNoEncoding, MbflConvertFilter> {}
+impl<MbflNoEncoding: Copy, MbflConvertFilter> Clone for MbflConvertVtbl<MbflNoEncoding, MbflConvertFilter> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _sapi_module_struct (shared layout, round 80).
+#[repr(C)]
+pub struct SapiModuleStruct<Zv, Hash, ZendStat, SapiHeaderStruct, SapiHeaderOpEnum, SapiHeadersStruct, ZendResult, Uid, Gid, ZendFunctionEntry> {
+    pub name: *mut core::ffi::c_char,
+    pub pretty_name: *mut core::ffi::c_char,
+    pub startup: Option<
+        unsafe extern "C" fn(*mut Self) -> core::ffi::c_int,
+    >,
+    pub shutdown: Option<
+        unsafe extern "C" fn(*mut Self) -> core::ffi::c_int,
+    >,
+    pub activate: Option<unsafe extern "C" fn() -> core::ffi::c_int>,
+    pub deactivate: Option<unsafe extern "C" fn() -> core::ffi::c_int>,
+    pub ub_write: Option<
+        unsafe extern "C" fn(*const core::ffi::c_char, usize) -> usize,
+    >,
+    pub flush: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
+    pub get_stat: Option<unsafe extern "C" fn() -> *mut ZendStat>,
+    pub getenv: Option<
+        unsafe extern "C" fn(
+            *const core::ffi::c_char,
+            usize,
+        ) -> *mut core::ffi::c_char,
+    >,
+    pub sapi_error: Option<
+        unsafe extern "C" fn(core::ffi::c_int, *const core::ffi::c_char, ...) -> (),
+    >,
+    pub header_handler: Option<
+        unsafe extern "C" fn(
+            *mut SapiHeaderStruct,
+            SapiHeaderOpEnum,
+            *mut SapiHeadersStruct,
+        ) -> core::ffi::c_int,
+    >,
+    pub send_headers: Option<
+        unsafe extern "C" fn(*mut SapiHeadersStruct) -> core::ffi::c_int,
+    >,
+    pub send_header: Option<
+        unsafe extern "C" fn(*mut SapiHeaderStruct, *mut core::ffi::c_void) -> (),
+    >,
+    pub read_post: Option<
+        unsafe extern "C" fn(*mut core::ffi::c_char, usize) -> usize,
+    >,
+    pub read_cookies: Option<unsafe extern "C" fn() -> *mut core::ffi::c_char>,
+    pub register_server_variables: Option<unsafe extern "C" fn(*mut Zv) -> ()>,
+    pub log_message: Option<
+        unsafe extern "C" fn(*const core::ffi::c_char, core::ffi::c_int) -> (),
+    >,
+    pub get_request_time: Option<
+        unsafe extern "C" fn(*mut core::ffi::c_double) -> ZendResult,
+    >,
+    pub terminate_process: Option<unsafe extern "C" fn() -> ()>,
+    pub php_ini_path_override: *mut core::ffi::c_char,
+    pub default_post_reader: Option<unsafe extern "C" fn() -> ()>,
+    pub treat_data: Option<
+        unsafe extern "C" fn(
+            core::ffi::c_int,
+            *mut core::ffi::c_char,
+            *mut Zv,
+        ) -> (),
+    >,
+    pub executable_location: *mut core::ffi::c_char,
+    pub php_ini_ignore: core::ffi::c_int,
+    pub php_ini_ignore_cwd: core::ffi::c_int,
+    pub get_fd: Option<
+        unsafe extern "C" fn(*mut core::ffi::c_int) -> core::ffi::c_int,
+    >,
+    pub force_http_10: Option<unsafe extern "C" fn() -> core::ffi::c_int>,
+    pub get_target_uid: Option<unsafe extern "C" fn(*mut Uid) -> core::ffi::c_int>,
+    pub get_target_gid: Option<unsafe extern "C" fn(*mut Gid) -> core::ffi::c_int>,
+    pub input_filter: Option<
+        unsafe extern "C" fn(
+            core::ffi::c_int,
+            *const core::ffi::c_char,
+            *mut *mut core::ffi::c_char,
+            usize,
+            *mut usize,
+        ) -> core::ffi::c_uint,
+    >,
+    pub ini_defaults: Option<unsafe extern "C" fn(*mut Hash) -> ()>,
+    pub phpinfo_as_text: core::ffi::c_int,
+    pub ini_entries: *const core::ffi::c_char,
+    pub additional_functions: *const ZendFunctionEntry,
+    pub input_filter_init: Option<unsafe extern "C" fn() -> core::ffi::c_uint>,
+    pub pre_request_init: Option<unsafe extern "C" fn() -> core::ffi::c_int>,
+}
+impl<Zv: Copy, Hash, ZendStat, SapiHeaderStruct, SapiHeaderOpEnum, SapiHeadersStruct, ZendResult, Uid, Gid, ZendFunctionEntry> Copy for SapiModuleStruct<Zv, Hash, ZendStat, SapiHeaderStruct, SapiHeaderOpEnum, SapiHeadersStruct, ZendResult, Uid, Gid, ZendFunctionEntry> {}
+impl<Zv: Copy, Hash, ZendStat, SapiHeaderStruct, SapiHeaderOpEnum, SapiHeadersStruct, ZendResult, Uid, Gid, ZendFunctionEntry> Clone for SapiModuleStruct<Zv, Hash, ZendStat, SapiHeaderStruct, SapiHeaderOpEnum, SapiHeadersStruct, ZendResult, Uid, Gid, ZendFunctionEntry> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_fiber_context (shared layout, round 80).
+#[repr(C)]
+pub struct ZendFiberContextFull<ExecuteData, ZendFiberCoroutine, ZendFiberClean, ZendFiberStack, ZendFiberStatus> {
+    pub handle: *mut core::ffi::c_void,
+    pub kind: *mut core::ffi::c_void,
+    pub function: ZendFiberCoroutine,
+    pub cleanup: ZendFiberClean,
+    pub stack: *mut ZendFiberStack,
+    pub status: ZendFiberStatus,
+    pub top_observed_frame: *mut ExecuteData,
+    pub reserved: [*mut core::ffi::c_void; 6],
+}
+impl<ExecuteData, ZendFiberCoroutine: Copy, ZendFiberClean: Copy, ZendFiberStack, ZendFiberStatus: Copy> Copy for ZendFiberContextFull<ExecuteData, ZendFiberCoroutine, ZendFiberClean, ZendFiberStack, ZendFiberStatus> {}
+impl<ExecuteData, ZendFiberCoroutine: Copy, ZendFiberClean: Copy, ZendFiberStack, ZendFiberStatus: Copy> Clone for ZendFiberContextFull<ExecuteData, ZendFiberCoroutine, ZendFiberClean, ZendFiberStack, ZendFiberStatus> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_fiber_transfer (shared layout, round 80).
+#[repr(C)]
+pub struct ZendFiberTransfer<Zv, ZendFiberContextFull> {
+    pub context: *mut ZendFiberContextFull,
+    pub value: Zv,
+    pub flags: u8,
+}
+impl<Zv: Copy, ZendFiberContextFull> Copy for ZendFiberTransfer<Zv, ZendFiberContextFull> {}
+impl<Zv: Copy, ZendFiberContextFull> Clone for ZendFiberTransfer<Zv, ZendFiberContextFull> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_script (shared layout, round 80).
+#[repr(C)]
+pub struct ZendScript<Str, Hash, OpArray> {
+    pub filename: *mut Str,
+    pub main_op_array: OpArray,
+    pub function_table: Hash,
+    pub class_table: Hash,
+}
+impl<Str, Hash: Copy, OpArray: Copy> Copy for ZendScript<Str, Hash, OpArray> {}
+impl<Str, Hash: Copy, OpArray: Copy> Clone for ZendScript<Str, Hash, OpArray> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_fiber (shared layout, round 80).
+#[repr(C)]
+pub struct ZendFiberFull<Zv, ExecuteData, ZendObject, ZendFiberContextFull, ZendFcallInfo, ZendFcallInfoCache, ZendVmStack> {
+    pub std: ZendObject,
+    pub flags: u8,
+    pub context: ZendFiberContextFull,
+    pub caller: *mut ZendFiberContextFull,
+    pub previous: *mut ZendFiberContextFull,
+    pub fci: ZendFcallInfo,
+    pub fci_cache: ZendFcallInfoCache,
+    pub execute_data: *mut ExecuteData,
+    pub stack_bottom: *mut ExecuteData,
+    pub vm_stack: ZendVmStack,
+    pub result: Zv,
+}
+impl<Zv: Copy, ExecuteData, ZendObject: Copy, ZendFiberContextFull: Copy, ZendFcallInfo: Copy, ZendFcallInfoCache: Copy, ZendVmStack: Copy> Copy for ZendFiberFull<Zv, ExecuteData, ZendObject, ZendFiberContextFull, ZendFcallInfo, ZendFcallInfoCache, ZendVmStack> {}
+impl<Zv: Copy, ExecuteData, ZendObject: Copy, ZendFiberContextFull: Copy, ZendFcallInfo: Copy, ZendFcallInfoCache: Copy, ZendVmStack: Copy> Clone for ZendFiberFull<Zv, ExecuteData, ZendObject, ZendFiberContextFull, ZendFcallInfo, ZendFcallInfoCache, ZendVmStack> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// php_file_globals (shared layout, round 80).
+#[repr(C)]
+pub struct PhpFileGlobals<Hash, PhpStreamContext, Hostent> {
+    pub pclose_ret: core::ffi::c_int,
+    pub def_chunk_size: usize,
+    pub auto_detect_line_endings: bool,
+    pub default_socket_timeout: i64,
+    pub user_agent: *mut core::ffi::c_char,
+    pub from_address: *mut core::ffi::c_char,
+    pub user_stream_current_filename: *const core::ffi::c_char,
+    pub default_context: *mut PhpStreamContext,
+    pub stream_wrappers: *mut Hash,
+    pub stream_filters: *mut Hash,
+    pub wrapper_errors: *mut Hash,
+    pub pclose_wait: core::ffi::c_int,
+    pub tmp_host_info: Hostent,
+    pub tmp_host_buf: *mut core::ffi::c_char,
+    pub tmp_host_buf_len: usize,
+}
+impl<Hash, PhpStreamContext, Hostent: Copy> Copy for PhpFileGlobals<Hash, PhpStreamContext, Hostent> {}
+impl<Hash, PhpStreamContext, Hostent: Copy> Clone for PhpFileGlobals<Hash, PhpStreamContext, Hostent> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _pdo_scanner_t (shared layout, round 80).
+#[repr(C)]
+pub struct PdoScanner {
+    pub ptr: *const core::ffi::c_char,
+    pub cur: *const core::ffi::c_char,
+    pub tok: *const core::ffi::c_char,
+    pub end: *const core::ffi::c_char,
+}
+impl Copy for PdoScanner {}
+impl Clone for PdoScanner {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_libxml_node_ptr (shared layout, round 80).
+#[repr(C)]
+pub struct PhpLibxmlNodePtr<Xmlnodeptr> {
+    pub node: Xmlnodeptr,
+    pub refcount: core::ffi::c_uint,
+    pub _private: *mut core::ffi::c_void,
+}
+impl<Xmlnodeptr: Copy> Copy for PhpLibxmlNodePtr<Xmlnodeptr> {}
+impl<Xmlnodeptr: Copy> Clone for PhpLibxmlNodePtr<Xmlnodeptr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// bc_struct (shared layout, round 80).
+#[repr(C)]
+pub struct BcStruct<Sign> {
+    pub n_len: usize,
+    pub n_scale: usize,
+    pub n_value: *mut core::ffi::c_char,
+    pub n_refs: core::ffi::c_uint,
+    pub n_sign: Sign,
+}
+impl<Sign: Copy> Copy for BcStruct<Sign> {}
+impl<Sign: Copy> Clone for BcStruct<Sign> {
     fn clone(&self) -> Self {
         *self
     }

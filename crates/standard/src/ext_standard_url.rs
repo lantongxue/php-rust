@@ -713,25 +713,7 @@ pub struct php_url {
     pub fragment: *mut zend_string,
 }
 pub type hostent = php_zend_layout::Hostent;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_file_globals {
-    pub pclose_ret: ::core::ffi::c_int,
-    pub def_chunk_size: size_t,
-    pub auto_detect_line_endings: bool,
-    pub default_socket_timeout: zend_long,
-    pub user_agent: *mut ::core::ffi::c_char,
-    pub from_address: *mut ::core::ffi::c_char,
-    pub user_stream_current_filename: *const ::core::ffi::c_char,
-    pub default_context: *mut php_stream_context,
-    pub stream_wrappers: *mut HashTable,
-    pub stream_filters: *mut HashTable,
-    pub wrapper_errors: *mut HashTable,
-    pub pclose_wait: ::core::ffi::c_int,
-    pub tmp_host_info: hostent,
-    pub tmp_host_buf: *mut ::core::ffi::c_char,
-    pub tmp_host_buf_len: size_t,
-}
+pub type php_file_globals = php_zend_layout::PhpFileGlobals<HashTable, php_stream_context, hostent>;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_LONG: ::core::ffi::c_int = 4;

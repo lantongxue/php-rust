@@ -504,14 +504,7 @@ pub type zend_executor_globals = _zend_executor_globals;
 pub type binary_op_type = Option<
     unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> zend_result,
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_script {
-    pub filename: *mut zend_string,
-    pub main_op_array: zend_op_array,
-    pub function_table: HashTable,
-    pub class_table: HashTable,
-}
+pub type _zend_script = php_zend_layout::ZendScript<zend_string, HashTable, zend_op_array>;
 pub type zend_script = _zend_script;
 #[derive(Copy, Clone)]
 #[repr(C)]

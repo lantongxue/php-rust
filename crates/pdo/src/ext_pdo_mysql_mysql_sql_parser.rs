@@ -1,12 +1,5 @@
 pub type pdo_scanner_t = _pdo_scanner_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _pdo_scanner_t {
-    pub ptr: *const ::core::ffi::c_char,
-    pub cur: *const ::core::ffi::c_char,
-    pub tok: *const ::core::ffi::c_char,
-    pub end: *const ::core::ffi::c_char,
-}
+pub type _pdo_scanner_t = php_zend_layout::PdoScanner;
 #[no_mangle]
 pub unsafe extern "C" fn pdo_mysql_scanner(mut s: *mut pdo_scanner_t) -> ::core::ffi::c_int {
     let mut current_block: u64;

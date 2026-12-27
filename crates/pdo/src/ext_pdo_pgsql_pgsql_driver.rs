@@ -1208,14 +1208,7 @@ pub type pdo_dbh_sql_scanner = Option<
     unsafe extern "C" fn(*mut pdo_scanner_t) -> ::core::ffi::c_int,
 >;
 pub type pdo_scanner_t = _pdo_scanner_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _pdo_scanner_t {
-    pub ptr: *const ::core::ffi::c_char,
-    pub cur: *const ::core::ffi::c_char,
-    pub tok: *const ::core::ffi::c_char,
-    pub end: *const ::core::ffi::c_char,
-}
+pub type _pdo_scanner_t = php_zend_layout::PdoScanner;
 pub type pdo_dbh_get_gc_func = Option<
     unsafe extern "C" fn(*mut pdo_dbh_t, *mut zend_get_gc_buffer) -> (),
 >;
@@ -1303,25 +1296,7 @@ pub type pdo_placeholder_support = ::core::ffi::c_uint;
 pub const PDO_PLACEHOLDER_POSITIONAL: pdo_placeholder_support = 2;
 pub const PDO_PLACEHOLDER_NAMED: pdo_placeholder_support = 1;
 pub const PDO_PLACEHOLDER_NONE: pdo_placeholder_support = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_file_globals {
-    pub pclose_ret: ::core::ffi::c_int,
-    pub def_chunk_size: size_t,
-    pub auto_detect_line_endings: bool,
-    pub default_socket_timeout: zend_long,
-    pub user_agent: *mut ::core::ffi::c_char,
-    pub from_address: *mut ::core::ffi::c_char,
-    pub user_stream_current_filename: *const ::core::ffi::c_char,
-    pub default_context: *mut php_stream_context,
-    pub stream_wrappers: *mut HashTable,
-    pub stream_filters: *mut HashTable,
-    pub wrapper_errors: *mut HashTable,
-    pub pclose_wait: ::core::ffi::c_int,
-    pub tmp_host_info: hostent,
-    pub tmp_host_buf: *mut ::core::ffi::c_char,
-    pub tmp_host_buf_len: size_t,
-}
+pub type php_file_globals = php_zend_layout::PhpFileGlobals<HashTable, php_stream_context, hostent>;
 pub type Oid = ::core::ffi::c_uint;
 pub type pg_int64 = ::core::ffi::c_long;
 pub type ConnStatusType = ::core::ffi::c_uint;

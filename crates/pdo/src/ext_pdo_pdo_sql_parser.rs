@@ -921,14 +921,7 @@ pub struct pdo_dbh_methods {
 pub type pdo_dbh_sql_scanner =
     Option<unsafe extern "C" fn(*mut pdo_scanner_t) -> ::core::ffi::c_int>;
 pub type pdo_scanner_t = _pdo_scanner_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _pdo_scanner_t {
-    pub ptr: *const ::core::ffi::c_char,
-    pub cur: *const ::core::ffi::c_char,
-    pub tok: *const ::core::ffi::c_char,
-    pub end: *const ::core::ffi::c_char,
-}
+pub type _pdo_scanner_t = php_zend_layout::PdoScanner;
 pub type pdo_dbh_get_gc_func =
     Option<unsafe extern "C" fn(*mut pdo_dbh_t, *mut zend_get_gc_buffer) -> ()>;
 pub type pdo_dbh_txn_func = Option<unsafe extern "C" fn(*mut pdo_dbh_t) -> bool>;
