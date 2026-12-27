@@ -68,12 +68,7 @@ pub type zend_stat_t = stat;
 pub type buffer = php_zend_layout::Buffer<zend_stat_t, zend_off_t>;
 pub type VALUETYPE = php_zend_layout::Valuetype;
 pub type magic = php_zend_layout::Magic<C2RustUnnamed, VALUETYPE>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed {
-    pub _mask: uint64_t,
-    pub _s: C2RustUnnamed_0,
-}
+pub type C2RustUnnamed = php_zend_layout::C2rustunnamedV3<C2RustUnnamed_0>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_0 {

@@ -431,18 +431,7 @@ pub type C2RustUnnamed_23 = php_zend_layout::C2rustunnamed23V2<__sigval_t>;
 pub type C2RustUnnamed_24 = php_zend_layout::C2rustunnamed24V2<__pid_t, __uid_t>;
 pub type __sighandler_t = Option<unsafe extern "C" fn(::core::ffi::c_int) -> ()>;
 pub type sigaction = php_zend_layout::Sigaction<C2RustUnnamed_25, __sigset_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_25 {
-    pub sa_handler: __sighandler_t,
-    pub sa_sigaction: Option<
-        unsafe extern "C" fn(
-            ::core::ffi::c_int,
-            *mut siginfo_t,
-            *mut ::core::ffi::c_void,
-        ) -> (),
-    >,
-}
+pub type C2RustUnnamed_25 = php_zend_layout::C2rustunnamed25V3<__sighandler_t, siginfo_t>;
 pub type zend_bool = bool;
 pub type apc_serialize_t = Option<
     unsafe extern "C" fn(

@@ -1137,15 +1137,7 @@ pub struct C2RustUnnamed_22 {
     pub _lower: *mut ::core::ffi::c_void,
     pub _upper: *mut ::core::ffi::c_void,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_23 {
-    pub si_pid: __pid_t,
-    pub si_uid: __uid_t,
-    pub si_status: ::core::ffi::c_int,
-    pub si_utime: __clock_t,
-    pub si_stime: __clock_t,
-}
+pub type C2RustUnnamed_23 = php_zend_layout::C2rustunnamed23V3<__pid_t, __uid_t, __clock_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_24 {

@@ -616,12 +616,7 @@ pub type lxb_css_value_number_t = lxb_css_value_percentage_t;
 pub type lxb_css_value_percentage_t = php_lexbor_layout::LxbCssValuePercentage;
 pub type lxb_css_value_type_t = ::core::ffi::c_uint;
 pub type lxb_css_value_hue_t = php_lexbor_layout::LxbCssValueHue<C2RustUnnamed_4, lxb_css_value_type_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_4 {
-    pub number: lxb_css_value_number_t,
-    pub angle: lxb_css_value_angle_t,
-}
+pub type C2RustUnnamed_4 = php_zend_layout::C2rustunnamed4V2<lxb_css_value_number_t, lxb_css_value_angle_t>;
 pub type lxb_css_value_angle_t = php_lexbor_layout::LxbCssValueAngle<lxb_css_unit_angle_t>;
 pub type lxb_css_unit_angle_t = ::core::ffi::c_uint;
 pub const LXB_CSS_UNIT_ANGLE__LAST_ENTRY: lxb_css_unit_angle_t = 26;

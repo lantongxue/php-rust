@@ -554,28 +554,14 @@ pub union C2RustUnnamed_32 {
     pub ptr: *mut ::core::ffi::c_void,
 }
 pub type _phpdbg_watch_element = php_zend_layout::PhpdbgWatchElement<C2RustUnnamed_33, zend_string, HashTable, phpdbg_watchpoint_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_33 {
-    pub zv: zval,
-    pub ref_0: zend_refcounted,
-    pub ht: HashTable,
-}
+pub type C2RustUnnamed_33 = php_zend_layout::C2rustunnamed33V2<zval, HashTable, zend_refcounted>;
 pub type phpdbg_watch_element = _phpdbg_watch_element;
 pub type _phpdbg_oplog_entry = php_zend_layout::PhpdbgOplogEntry<zend_string, zend_class_entry, zend_op>;
 pub type phpdbg_oplog_entry = _phpdbg_oplog_entry;
 pub type _phpdbg_oplog_list = php_zend_layout::PhpdbgOplogList<phpdbg_oplog_entry>;
 pub type phpdbg_oplog_list = _phpdbg_oplog_list;
 pub type _zend_phpdbg_globals = php_zend_layout::ZendPhpdbgGlobals<C2RustUnnamed_35, C2RustUnnamed_34, zend_string, zval, HashTable, zend_execute_data, zend_op_array, FILE, zend_object, phpdbg_frame_t, phpdbg_lexer_data, phpdbg_param_t, sigaction, pthread_t, phpdbg_btree, phpdbg_watch_element, zend_file_handle, zend_compile_position, zend_arena, phpdbg_oplog_list, phpdbg_oplog_entry, php_stream, phpdbg_color_t, php_stream_wrapper, phpdbg_signal_safe_mem, sigjmp_buf>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_34 {
-    pub active: bool,
-    pub type_0: ::core::ffi::c_int,
-    pub fd: ::core::ffi::c_int,
-    pub msg: *mut ::core::ffi::c_char,
-    pub msglen: ::core::ffi::c_int,
-}
+pub type C2RustUnnamed_34 = php_zend_layout::C2rustunnamed34V2;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_35 {
