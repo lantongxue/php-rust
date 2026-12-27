@@ -64,13 +64,7 @@ pub const FAILURE: C2RustUnnamed = -1;
 pub const SUCCESS: C2RustUnnamed = 0;
 pub type siginfo_t = php_zend_layout::Siginfo<C2RustUnnamed_0>;
 pub type C2RustUnnamed_0 = php_zend_layout::C2rustunnamed0V8<C2RustUnnamed_9, C2RustUnnamed_8, C2RustUnnamed_7, C2RustUnnamed_6, C2RustUnnamed_3, C2RustUnnamed_2, C2RustUnnamed_1>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_1 {
-    pub _call_addr: *mut ::core::ffi::c_void,
-    pub _syscall: ::core::ffi::c_int,
-    pub _arch: ::core::ffi::c_uint,
-}
+pub type C2RustUnnamed_1 = php_zend_layout::C2rustunnamed1V8;
 pub type C2RustUnnamed_2 = php_zend_layout::C2rustunnamed2V5;
 pub type C2RustUnnamed_3 = php_zend_layout::C2rustunnamed3V4<C2RustUnnamed_4>;
 pub type C2RustUnnamed_4 = php_zend_layout::C2rustunnamed4V3<C2RustUnnamed_5, __uint32_t>;

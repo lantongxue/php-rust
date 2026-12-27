@@ -139,12 +139,7 @@ pub struct lxb_css_value_length_percentage_t {
     pub type_0: lxb_css_value_type_t,
     pub u: C2RustUnnamed_4,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_4 {
-    pub length: lxb_css_value_length_t,
-    pub percentage: lxb_css_value_percentage_t,
-}
+pub type C2RustUnnamed_4 = php_zend_layout::C2rustunnamed4V6<lxb_css_value_length_t, lxb_css_value_percentage_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct lxb_css_value_number_type_t {
@@ -164,12 +159,7 @@ pub struct lxb_css_value_number_length_t {
     pub type_0: lxb_css_value_type_t,
     pub u: C2RustUnnamed_5,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_5 {
-    pub number: lxb_css_value_number_t,
-    pub length: lxb_css_value_length_t,
-}
+pub type C2RustUnnamed_5 = php_zend_layout::C2rustunnamed5V5<lxb_css_value_number_t, lxb_css_value_length_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct lxb_css_data_t {

@@ -13425,3 +13425,153 @@ impl Clone for C2rustunnamed22V13 {
         *self
     }
 }
+
+/// C2RustUnnamed_1 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed1V8 {
+    pub _call_addr: *mut core::ffi::c_void,
+    pub _syscall: core::ffi::c_int,
+    pub _arch: core::ffi::c_uint,
+}
+impl Copy for C2rustunnamed1V8 {}
+impl Clone for C2rustunnamed1V8 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_23 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed23V8<Db> {
+    pub tqe_next: *mut Db,
+    pub tqe_prev: *mut *mut Db,
+}
+impl<Db> Copy for C2rustunnamed23V8<Db> {}
+impl<Db> Clone for C2rustunnamed23V8<Db> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_24 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed24V7<Asn1Boolean: Copy, Asn1String, Asn1Object, Asn1Integer, Asn1Enumerated, Asn1BitString, Asn1OctetString, Asn1Printablestring, Asn1T61string, Asn1Ia5string, Asn1Generalstring, Asn1Bmpstring, Asn1Universalstring, Asn1Utctime, Asn1Generalizedtime, Asn1Visiblestring, Asn1Utf8string, Asn1Value> {
+    pub ptr: *mut core::ffi::c_char,
+    pub boolean: Asn1Boolean,
+    pub asn1_string: *mut Asn1String,
+    pub object: *mut Asn1Object,
+    pub integer: *mut Asn1Integer,
+    pub enumerated: *mut Asn1Enumerated,
+    pub bit_string: *mut Asn1BitString,
+    pub octet_string: *mut Asn1OctetString,
+    pub printablestring: *mut Asn1Printablestring,
+    pub t61string: *mut Asn1T61string,
+    pub ia5string: *mut Asn1Ia5string,
+    pub generalstring: *mut Asn1Generalstring,
+    pub bmpstring: *mut Asn1Bmpstring,
+    pub universalstring: *mut Asn1Universalstring,
+    pub utctime: *mut Asn1Utctime,
+    pub generalizedtime: *mut Asn1Generalizedtime,
+    pub visiblestring: *mut Asn1Visiblestring,
+    pub utf8string: *mut Asn1Utf8string,
+    pub set: *mut Asn1String,
+    pub sequence: *mut Asn1String,
+    pub asn1_value: *mut Asn1Value,
+}
+impl<Asn1Boolean: Copy, Asn1String, Asn1Object, Asn1Integer, Asn1Enumerated, Asn1BitString, Asn1OctetString, Asn1Printablestring, Asn1T61string, Asn1Ia5string, Asn1Generalstring, Asn1Bmpstring, Asn1Universalstring, Asn1Utctime, Asn1Generalizedtime, Asn1Visiblestring, Asn1Utf8string, Asn1Value> Copy for C2rustunnamed24V7<Asn1Boolean, Asn1String, Asn1Object, Asn1Integer, Asn1Enumerated, Asn1BitString, Asn1OctetString, Asn1Printablestring, Asn1T61string, Asn1Ia5string, Asn1Generalstring, Asn1Bmpstring, Asn1Universalstring, Asn1Utctime, Asn1Generalizedtime, Asn1Visiblestring, Asn1Utf8string, Asn1Value> {}
+impl<Asn1Boolean: Copy, Asn1String, Asn1Object, Asn1Integer, Asn1Enumerated, Asn1BitString, Asn1OctetString, Asn1Printablestring, Asn1T61string, Asn1Ia5string, Asn1Generalstring, Asn1Bmpstring, Asn1Universalstring, Asn1Utctime, Asn1Generalizedtime, Asn1Visiblestring, Asn1Utf8string, Asn1Value> Clone for C2rustunnamed24V7<Asn1Boolean, Asn1String, Asn1Object, Asn1Integer, Asn1Enumerated, Asn1BitString, Asn1OctetString, Asn1Printablestring, Asn1T61string, Asn1Ia5string, Asn1Generalstring, Asn1Bmpstring, Asn1Universalstring, Asn1Utctime, Asn1Generalizedtime, Asn1Visiblestring, Asn1Utf8string, Asn1Value> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_25 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed25V5<Db> {
+    pub le_next: *mut Db,
+    pub le_prev: *mut *mut Db,
+}
+impl<Db> Copy for C2rustunnamed25V5<Db> {}
+impl<Db> Clone for C2rustunnamed25V5<Db> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_34 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed34V3<Zv: Copy, ZendRefcounted, Bucket> {
+    pub zv: *mut Zv,
+    pub ref_0: *mut ZendRefcounted,
+    pub bucket: *mut Bucket,
+    pub ptr: *mut core::ffi::c_void,
+}
+impl<Zv: Copy, ZendRefcounted, Bucket> Copy for C2rustunnamed34V3<Zv, ZendRefcounted, Bucket> {}
+impl<Zv: Copy, ZendRefcounted, Bucket> Clone for C2rustunnamed34V3<Zv, ZendRefcounted, Bucket> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_2 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed2V8<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> {
+    pub utf_8: LxbEncodingCtxUtf8,
+    pub gb18030: LxbEncodingCtxGb18030,
+    pub lead: core::ffi::c_uint,
+    pub euc_jp: LxbEncodingCtxEucJp,
+    pub iso_2022_jp: LxbEncodingCtx2022Jp,
+}
+impl<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> Copy for C2rustunnamed2V8<LxbEncodingCtxUtf8, LxbEncodingCtxGb18030, LxbEncodingCtxEucJp, LxbEncodingCtx2022Jp> {}
+impl<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> Clone for C2rustunnamed2V8<LxbEncodingCtxUtf8, LxbEncodingCtxGb18030, LxbEncodingCtxEucJp, LxbEncodingCtx2022Jp> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_3 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed3V7<Un: Copy, Int16: Copy, CdfTimestamp: Copy> {
+    pub _pi_u16: u16,
+    pub _pi_s16: Int16,
+    pub _pi_u32: u32,
+    pub _pi_s32: i32,
+    pub _pi_u64: u64,
+    pub _pi_s64: i64,
+    pub _pi_tp: CdfTimestamp,
+    pub _pi_f: core::ffi::c_float,
+    pub _pi_d: core::ffi::c_double,
+    pub _pi_str: Un,
+}
+impl<Un: Copy, Int16: Copy, CdfTimestamp: Copy> Copy for C2rustunnamed3V7<Un, Int16, CdfTimestamp> {}
+impl<Un: Copy, Int16: Copy, CdfTimestamp: Copy> Clone for C2rustunnamed3V7<Un, Int16, CdfTimestamp> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_4 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed4V6<LxbCssValueLength: Copy, LxbCssValuePercentage: Copy> {
+    pub length: LxbCssValueLength,
+    pub percentage: LxbCssValuePercentage,
+}
+impl<LxbCssValueLength: Copy, LxbCssValuePercentage: Copy> Copy for C2rustunnamed4V6<LxbCssValueLength, LxbCssValuePercentage> {}
+impl<LxbCssValueLength: Copy, LxbCssValuePercentage: Copy> Clone for C2rustunnamed4V6<LxbCssValueLength, LxbCssValuePercentage> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_5 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed5V5<LxbCssValueNumber: Copy, LxbCssValueLength: Copy> {
+    pub number: LxbCssValueNumber,
+    pub length: LxbCssValueLength,
+}
+impl<LxbCssValueNumber: Copy, LxbCssValueLength: Copy> Copy for C2rustunnamed5V5<LxbCssValueNumber, LxbCssValueLength> {}
+impl<LxbCssValueNumber: Copy, LxbCssValueLength: Copy> Clone for C2rustunnamed5V5<LxbCssValueNumber, LxbCssValueLength> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

@@ -3611,19 +3611,9 @@ pub struct __db_compact {
     pub compact_pages_truncated: db_pgno_t,
     pub compact_truncate: db_pgno_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_23 {
-    pub tqe_next: *mut __db,
-    pub tqe_prev: *mut *mut __db,
-}
+pub type C2RustUnnamed_23 = php_zend_layout::C2rustunnamed23V8<__db>;
 pub type C2RustUnnamed_24 = php_zend_layout::C2rustunnamed24V5<__db_foreign_info>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_25 {
-    pub le_next: *mut __db,
-    pub le_prev: *mut *mut __db,
-}
+pub type C2RustUnnamed_25 = php_zend_layout::C2rustunnamed25V5<__db>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_26 {
