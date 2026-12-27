@@ -741,14 +741,7 @@ pub struct statvfs {
     pub f_type: ::core::ffi::c_uint,
     pub __f_spare: [::core::ffi::c_int; 5],
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct group {
-    pub gr_name: *mut ::core::ffi::c_char,
-    pub gr_passwd: *mut ::core::ffi::c_char,
-    pub gr_gid: __gid_t,
-    pub gr_mem: *mut *mut ::core::ffi::c_char,
-}
+pub type group = php_zend_layout::Group<__gid_t>;
 pub type php_basic_globals = _php_basic_globals;
 pub type _php_basic_globals = php_zend_layout::PhpBasicGlobals<C2RustUnnamed_16, C2RustUnnamed_15, zend_string, zval, HashTable, zend_fcall_info, zend_fcall_info_cache, zend_llist, time_t, php_stream_statbuf, url_adapt_state_ex_t>;
 pub type url_adapt_state_ex_t = php_zend_layout::UrlAdaptStateEx<HashTable, smart_str>;

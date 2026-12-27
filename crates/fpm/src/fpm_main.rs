@@ -1058,13 +1058,7 @@ pub type zend_extension = _zend_extension;
 pub type startup_func_t = Option<
     unsafe extern "C" fn(*mut zend_extension) -> ::core::ffi::c_int,
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _opt_struct {
-    pub opt_char: ::core::ffi::c_char,
-    pub need_param: ::core::ffi::c_int,
-    pub opt_name: *mut ::core::ffi::c_char,
-}
+pub type _opt_struct = php_zend_layout::OptStruct;
 pub type opt_struct = _opt_struct;
 #[derive(Copy, Clone)]
 #[repr(C)]

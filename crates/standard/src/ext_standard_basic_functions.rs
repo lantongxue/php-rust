@@ -2053,43 +2053,7 @@ pub struct servent {
     pub s_proto: *mut ::core::ffi::c_char,
 }
 pub type zend_lex_state = _zend_lex_state;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_lex_state {
-    pub yy_leng: ::core::ffi::c_uint,
-    pub yy_start: *mut ::core::ffi::c_uchar,
-    pub yy_text: *mut ::core::ffi::c_uchar,
-    pub yy_cursor: *mut ::core::ffi::c_uchar,
-    pub yy_marker: *mut ::core::ffi::c_uchar,
-    pub yy_limit: *mut ::core::ffi::c_uchar,
-    pub yy_state: ::core::ffi::c_int,
-    pub state_stack: zend_stack,
-    pub heredoc_label_stack: zend_ptr_stack,
-    pub nest_location_stack: zend_stack,
-    pub in_0: *mut zend_file_handle,
-    pub lineno: uint32_t,
-    pub filename: *mut zend_string,
-    pub script_org: *mut ::core::ffi::c_uchar,
-    pub script_org_size: size_t,
-    pub script_filtered: *mut ::core::ffi::c_uchar,
-    pub script_filtered_size: size_t,
-    pub input_filter: zend_encoding_filter,
-    pub output_filter: zend_encoding_filter,
-    pub script_encoding: *const zend_encoding,
-    pub on_event: Option<
-        unsafe extern "C" fn(
-            zend_php_scanner_event,
-            ::core::ffi::c_int,
-            ::core::ffi::c_int,
-            *const ::core::ffi::c_char,
-            size_t,
-            *mut ::core::ffi::c_void,
-        ) -> (),
-    >,
-    pub on_event_context: *mut ::core::ffi::c_void,
-    pub ast: *mut zend_ast,
-    pub ast_arena: *mut zend_arena,
-}
+pub type _zend_lex_state = php_zend_layout::ZendLexState<zend_string, zend_stack, zend_ptr_stack, zend_file_handle, zend_encoding_filter, zend_encoding, zend_php_scanner_event, zend_ast, zend_arena>;
 pub type php_shutdown_function_entry = _php_shutdown_function_entry;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -2099,13 +2063,7 @@ pub struct _php_shutdown_function_entry {
     pub param_count: uint32_t,
 }
 pub type opt_struct = _opt_struct;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _opt_struct {
-    pub opt_char: ::core::ffi::c_char,
-    pub need_param: ::core::ffi::c_int,
-    pub opt_name: *mut ::core::ffi::c_char,
-}
+pub type _opt_struct = php_zend_layout::OptStruct;
 pub type C2RustUnnamed_21 = ::core::ffi::c_uint;
 pub const _NL_NUM: C2RustUnnamed_21 = 786449;
 pub const _NL_NUM_LC_IDENTIFICATION: C2RustUnnamed_21 = 786448;

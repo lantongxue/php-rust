@@ -597,34 +597,7 @@ pub const PSFS_FEED_ME: php_stream_filter_status_t = 1;
 pub const PSFS_ERR_FATAL: php_stream_filter_status_t = 0;
 pub type php_stream_ops = _php_stream_ops;
 pub type _php_stream_ops = php_zend_layout::PhpStreamOps<zval, zend_resource, zend_string, ssize_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lconv {
-    pub decimal_point: *mut ::core::ffi::c_char,
-    pub thousands_sep: *mut ::core::ffi::c_char,
-    pub grouping: *mut ::core::ffi::c_char,
-    pub int_curr_symbol: *mut ::core::ffi::c_char,
-    pub currency_symbol: *mut ::core::ffi::c_char,
-    pub mon_decimal_point: *mut ::core::ffi::c_char,
-    pub mon_thousands_sep: *mut ::core::ffi::c_char,
-    pub mon_grouping: *mut ::core::ffi::c_char,
-    pub positive_sign: *mut ::core::ffi::c_char,
-    pub negative_sign: *mut ::core::ffi::c_char,
-    pub int_frac_digits: ::core::ffi::c_char,
-    pub frac_digits: ::core::ffi::c_char,
-    pub p_cs_precedes: ::core::ffi::c_char,
-    pub p_sep_by_space: ::core::ffi::c_char,
-    pub n_cs_precedes: ::core::ffi::c_char,
-    pub n_sep_by_space: ::core::ffi::c_char,
-    pub p_sign_posn: ::core::ffi::c_char,
-    pub n_sign_posn: ::core::ffi::c_char,
-    pub int_p_cs_precedes: ::core::ffi::c_char,
-    pub int_p_sep_by_space: ::core::ffi::c_char,
-    pub int_n_cs_precedes: ::core::ffi::c_char,
-    pub int_n_sep_by_space: ::core::ffi::c_char,
-    pub int_p_sign_posn: ::core::ffi::c_char,
-    pub int_n_sign_posn: ::core::ffi::c_char,
-}
+pub type lconv = php_zend_layout::Lconv;
 pub const SIZE_MAX: size_t = size_t::MAX;
 pub const ZEND_SIZE_MAX: size_t = SIZE_MAX;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

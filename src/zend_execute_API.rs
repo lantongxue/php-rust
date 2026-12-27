@@ -767,11 +767,7 @@ pub const ZEND_AST_CONSTANT: _zend_ast_kind = 65;
 pub const ZEND_AST_ZVAL: _zend_ast_kind = 64;
 pub type _zend_ast_zval = php_zend_layout::ZendAstZval<zval, zend_ast_kind, zend_ast_attr>;
 pub type zend_ast_zval = _zend_ast_zval;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_ast_evaluate_ctx {
-    pub had_side_effects: bool,
-}
+pub type zend_ast_evaluate_ctx = php_zend_layout::ZendAstEvaluateCtx;
 pub type zend_error_handling_t = ::core::ffi::c_uint;
 pub const EH_THROW: zend_error_handling_t = 1;
 pub const EH_NORMAL: zend_error_handling_t = 0;

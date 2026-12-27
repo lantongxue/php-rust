@@ -736,12 +736,7 @@ pub type zend_oom_state = _zend_oom_state;
 pub type _zend_oom_info = php_zend_layout::ZendOomInfo<zend_string>;
 pub type zend_oom_info = _zend_oom_info;
 pub type zend_get_gc_buffer = php_zend_layout::ZendGetGcBuffer<zval>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_hash_key {
-    pub h: zend_ulong,
-    pub key: *mut zend_string,
-}
+pub type _zend_hash_key = php_zend_layout::ZendHashKey<zend_string>;
 pub type zend_hash_key = _zend_hash_key;
 pub type apply_func_args_t = Option<
     unsafe extern "C" fn(

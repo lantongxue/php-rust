@@ -418,23 +418,7 @@ pub const ZEND_MEMOIZE_NONE: zend_memoize_mode = 0;
 pub type zend_arena = _zend_arena;
 pub type _zend_arena = php_zend_layout::ZendArena;
 pub type zend_encoding = _zend_encoding;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ini_scanner_globals {
-    pub yy_in: *mut zend_file_handle,
-    pub yy_out: *mut zend_file_handle,
-    pub yy_leng: ::core::ffi::c_uint,
-    pub yy_start: *const ::core::ffi::c_uchar,
-    pub yy_text: *const ::core::ffi::c_uchar,
-    pub yy_cursor: *const ::core::ffi::c_uchar,
-    pub yy_marker: *const ::core::ffi::c_uchar,
-    pub yy_limit: *const ::core::ffi::c_uchar,
-    pub yy_state: ::core::ffi::c_int,
-    pub state_stack: zend_stack,
-    pub filename: *mut zend_string,
-    pub lineno: ::core::ffi::c_int,
-    pub scanner_mode: ::core::ffi::c_int,
-}
+pub type _zend_ini_scanner_globals = php_zend_layout::ZendIniScannerGlobals<zend_string, zend_file_handle, zend_stack>;
 pub type zend_ini_scanner_globals = _zend_ini_scanner_globals;
 pub type ini_tokentype = ::core::ffi::c_int;
 pub const END_OF_LINE: ini_tokentype = 273;

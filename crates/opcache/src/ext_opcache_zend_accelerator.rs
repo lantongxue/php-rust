@@ -1081,14 +1081,7 @@ pub type zend_objects_store = _zend_objects_store;
 pub type _zend_objects_store = php_zend_layout::ZendObjectsStore<zend_object>;
 pub type zend_executor_globals = _zend_executor_globals;
 pub type zend_auto_global_callback = Option<unsafe extern "C" fn(*mut zend_string) -> bool>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_auto_global {
-    pub name: *mut zend_string,
-    pub auto_global_callback: zend_auto_global_callback,
-    pub jit: bool,
-    pub armed: bool,
-}
+pub type _zend_auto_global = php_zend_layout::ZendAutoGlobal<zend_string, zend_auto_global_callback>;
 pub type zend_auto_global = _zend_auto_global;
 pub type _zend_constant = php_zend_layout::ZendConstant<zval, zend_string, HashTable>;
 pub type zend_constant = _zend_constant;
@@ -1282,15 +1275,7 @@ pub type zend_jit_trace_rec = _zend_jit_trace_rec;
 pub type zend_sym_node = _sym_node;
 pub type align_test = _align_test;
 pub type _align_test = php_zend_layout::AlignTest;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct flock {
-    pub l_type: ::core::ffi::c_short,
-    pub l_whence: ::core::ffi::c_short,
-    pub l_start: __off_t,
-    pub l_len: __off_t,
-    pub l_pid: __pid_t,
-}
+pub type flock = php_zend_layout::Flock<__off_t, __pid_t>;
 pub type sapi_module_struct = _sapi_module_struct;
 pub type _sapi_module_struct = php_zend_layout::SapiModuleStruct<zval, HashTable, zend_stat_t, sapi_header_struct, sapi_header_op_enum, sapi_headers_struct, zend_result, uid_t, gid_t, zend_function_entry>;
 pub type sapi_header_struct = php_zend_layout::SapiHeader;

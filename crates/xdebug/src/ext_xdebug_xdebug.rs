@@ -794,12 +794,7 @@ pub type zend_executor_globals = _zend_executor_globals;
 pub type zend_function_entry = _zend_function_entry;
 pub type zend_bool = bool;
 pub type xdebug_str = php_zend_layout::XdebugStr;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_extension_version_info {
-    pub zend_extension_api_no: ::core::ffi::c_int,
-    pub build_id: *const ::core::ffi::c_char,
-}
+pub type _zend_extension_version_info = php_zend_layout::ZendExtensionVersionInfo;
 pub type zend_extension_version_info = _zend_extension_version_info;
 #[derive(Copy, Clone)]
 #[repr(C)]

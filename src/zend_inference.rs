@@ -558,13 +558,7 @@ pub union C2RustUnnamed_15 {
     pub phi: *mut zend_ssa_phi,
 }
 pub type zend_worklist_stack = _zend_worklist_stack;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_worklist_stack {
-    pub buf: *mut ::core::ffi::c_int,
-    pub len: ::core::ffi::c_int,
-    pub capacity: ::core::ffi::c_int,
-}
+pub type _zend_worklist_stack = php_zend_layout::ZendWorklistStack;
 pub type zend_func_info = _zend_func_info;
 pub type _zend_func_info = php_zend_layout::ZendFuncInfo<zend_ssa, zend_call_info, zend_ssa_var_info>;
 pub type zend_call_info = _zend_call_info;

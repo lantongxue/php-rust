@@ -642,18 +642,7 @@ pub type _zend_ast_list = php_zend_layout::ZendAstList<zend_ast_kind, zend_ast_a
 pub type zend_ast_list = _zend_ast_list;
 pub type _zend_ast_zval = php_zend_layout::ZendAstZval<zval, zend_ast_kind, zend_ast_attr>;
 pub type zend_ast_zval = _zend_ast_zval;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ast_decl {
-    pub kind: zend_ast_kind,
-    pub attr: zend_ast_attr,
-    pub start_lineno: uint32_t,
-    pub end_lineno: uint32_t,
-    pub flags: uint32_t,
-    pub doc_comment: *mut zend_string,
-    pub name: *mut zend_string,
-    pub child: [*mut zend_ast; 5],
-}
+pub type _zend_ast_decl = php_zend_layout::ZendAstDecl<zend_string, zend_ast_kind, zend_ast_attr, zend_ast>;
 pub type zend_ast_decl = _zend_ast_decl;
 pub type zend_stream_fsizer_t = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> size_t>;
 pub type zend_stream_reader_t = Option<
@@ -1088,12 +1077,7 @@ pub const ZENDEMPTY: zendtokentype = -2;
 pub type yy_state_fast_t = ::core::ffi::c_int;
 pub const END: zendtokentype = 0;
 pub const YYENOMEM: C2RustUnnamed_17 = -2;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct yypcontext_t {
-    pub yyssp: *mut yy_state_t,
-    pub yytoken: yysymbol_kind_t,
-}
+pub type yypcontext_t = php_zend_layout::Yypcontext<yy_state_t, yysymbol_kind_t>;
 pub const YYARGS_MAX: C2RustUnnamed_16 = 5;
 pub type C2RustUnnamed_16 = ::core::ffi::c_uint;
 pub const T_CLASS_C: zendtokentype = 349;

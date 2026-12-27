@@ -409,13 +409,7 @@ pub type zend_basic_block = _zend_basic_block;
 pub type _zend_cfg = php_zend_layout::ZendCfg<zend_basic_block>;
 pub type zend_cfg = _zend_cfg;
 pub type zend_worklist_stack = _zend_worklist_stack;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_worklist_stack {
-    pub buf: *mut ::core::ffi::c_int,
-    pub len: ::core::ffi::c_int,
-    pub capacity: ::core::ffi::c_int,
-}
+pub type _zend_worklist_stack = php_zend_layout::ZendWorklistStack;
 pub type zend_worklist = _zend_worklist;
 #[derive(Copy, Clone)]
 #[repr(C)]

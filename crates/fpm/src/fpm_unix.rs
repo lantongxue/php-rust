@@ -135,12 +135,7 @@ pub const RLIMIT_DATA: __rlimit_resource = 2;
 pub const RLIMIT_FSIZE: __rlimit_resource = 1;
 pub const RLIMIT_CPU: __rlimit_resource = 0;
 pub type rlim_t = __rlim_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct rlimit {
-    pub rlim_cur: rlim_t,
-    pub rlim_max: rlim_t,
-}
+pub type rlimit = php_zend_layout::Rlimit<rlim_t>;
 pub type __priority_which = ::core::ffi::c_uint;
 pub const PRIO_USER: __priority_which = 2;
 pub const PRIO_PGRP: __priority_which = 1;
@@ -148,14 +143,7 @@ pub const PRIO_PROCESS: __priority_which = 0;
 pub type __rlimit_resource_t = __rlimit_resource;
 pub type __priority_which_t = __priority_which;
 pub type passwd = php_zend_layout::Passwd<__uid_t, __gid_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct group {
-    pub gr_name: *mut ::core::ffi::c_char,
-    pub gr_passwd: *mut ::core::ffi::c_char,
-    pub gr_gid: __gid_t,
-    pub gr_mem: *mut *mut ::core::ffi::c_char,
-}
+pub type group = php_zend_layout::Group<__gid_t>;
 pub type fpm_globals_s = php_zend_layout::FpmGlobalsS<pid_t>;
 pub type key_value_s = php_zend_layout::KeyValueS;
 pub type fpm_global_config_s = php_zend_layout::FpmGlobalConfigS;

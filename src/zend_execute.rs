@@ -1012,11 +1012,7 @@ pub const ZEND_STR_CLASS: _zend_known_string_id = 3;
 pub const ZEND_STR_FUNCTION: _zend_known_string_id = 2;
 pub const ZEND_STR_LINE: _zend_known_string_id = 1;
 pub const ZEND_STR_FILE: _zend_known_string_id = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_ast_evaluate_ctx {
-    pub had_side_effects: bool,
-}
+pub type zend_ast_evaluate_ctx = php_zend_layout::ZendAstEvaluateCtx;
 pub type zend_stream_fsizer_t = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> size_t>;
 pub type zend_stream_reader_t = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_char, size_t) -> ssize_t,

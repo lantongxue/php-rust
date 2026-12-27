@@ -1124,11 +1124,7 @@ pub struct _zend_utility_functions {
     >,
 }
 pub type zend_utility_functions = _zend_utility_functions;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_utility_values {
-    pub html_errors: bool,
-}
+pub type _zend_utility_values = php_zend_layout::ZendUtilityValues;
 pub type zend_utility_values = _zend_utility_values;
 pub type zend_error_handling_t = ::core::ffi::c_uint;
 pub const EH_THROW: zend_error_handling_t = 1;

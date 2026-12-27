@@ -1168,12 +1168,7 @@ pub struct C2RustUnnamed_31 {
 }
 pub type _sapi_globals_struct = php_zend_layout::SapiGlobals<sapi_request_info, sapi_headers_struct, zend_stat_t, HashTable, zval, zend_fcall_info_cache, sapi_request_parse_body_context>;
 pub type sapi_globals_struct = _sapi_globals_struct;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_extension_version_info {
-    pub zend_extension_api_no: ::core::ffi::c_int,
-    pub build_id: *const ::core::ffi::c_char,
-}
+pub type _zend_extension_version_info = php_zend_layout::ZendExtensionVersionInfo;
 pub type zend_extension_version_info = _zend_extension_version_info;
 #[derive(Copy, Clone)]
 #[repr(C)]

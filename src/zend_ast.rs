@@ -650,18 +650,7 @@ pub type _zend_ast_zval = php_zend_layout::ZendAstZval<zval, zend_ast_kind, zend
 pub type zend_ast_zval = _zend_ast_zval;
 pub type _zend_ast_op_array = php_zend_layout::ZendAstOpArray<zend_op_array, zend_ast_kind, zend_ast_attr>;
 pub type zend_ast_op_array = _zend_ast_op_array;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ast_decl {
-    pub kind: zend_ast_kind,
-    pub attr: zend_ast_attr,
-    pub start_lineno: uint32_t,
-    pub end_lineno: uint32_t,
-    pub flags: uint32_t,
-    pub doc_comment: *mut zend_string,
-    pub name: *mut zend_string,
-    pub child: [*mut zend_ast; 5],
-}
+pub type _zend_ast_decl = php_zend_layout::ZendAstDecl<zend_string, zend_ast_kind, zend_ast_attr, zend_ast>;
 pub type zend_ast_decl = _zend_ast_decl;
 pub type _zend_ast_fcc = php_zend_layout::ZendAstFcc<zend_ast_kind, zend_ast_attr, zend_function>;
 pub type zend_ast_fcc = _zend_ast_fcc;
@@ -693,11 +682,7 @@ pub type zend_llist_element = _zend_llist_element;
 pub type _zend_llist_element = php_zend_layout::ZendLlistElement;
 pub type llist_dtor_func_t = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
 pub const ZEND_STR_CLASS: _zend_known_string_id = 3;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_ast_evaluate_ctx {
-    pub had_side_effects: bool,
-}
+pub type zend_ast_evaluate_ctx = php_zend_layout::ZendAstEvaluateCtx;
 pub type zend_executor_globals = _zend_executor_globals;
 pub type _zend_executor_globals = php_zend_layout::ZendExecutorGlobals<zval, zend_array, HashTable, _zend_execute_data, zend_class_entry, zend_object, zend_op, _zend_module_entry, zend_ini_entry, zend_string, zend_error_info, zend_fiber_context, zend_fiber, zend_function, zend_strtod_bigint>;
 pub type zend_oom_info = _zend_oom_info;

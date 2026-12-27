@@ -15267,3 +15267,457 @@ impl Clone for AlignTest {
         *self
     }
 }
+
+/// _zend_dfg (shared layout, round 83).
+#[repr(C)]
+pub struct ZendDfg<ZendBitset> {
+    pub vars: core::ffi::c_int,
+    pub size: u32,
+    pub tmp: ZendBitset,
+    pub def: ZendBitset,
+    pub use_0: ZendBitset,
+    pub in_0: ZendBitset,
+    pub out: ZendBitset,
+}
+impl<ZendBitset: Copy> Copy for ZendDfg<ZendBitset> {}
+impl<ZendBitset: Copy> Clone for ZendDfg<ZendBitset> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_utility_values (shared layout, round 83).
+#[repr(C)]
+pub struct ZendUtilityValues {
+    pub html_errors: bool,
+}
+impl Copy for ZendUtilityValues {}
+impl Clone for ZendUtilityValues {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_worklist_stack (shared layout, round 83).
+#[repr(C)]
+pub struct ZendWorklistStack {
+    pub buf: *mut core::ffi::c_int,
+    pub len: core::ffi::c_int,
+    pub capacity: core::ffi::c_int,
+}
+impl Copy for ZendWorklistStack {}
+impl Clone for ZendWorklistStack {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// zend_ast_evaluate_ctx (shared layout, round 83).
+#[repr(C)]
+pub struct ZendAstEvaluateCtx {
+    pub had_side_effects: bool,
+}
+impl Copy for ZendAstEvaluateCtx {}
+impl Clone for ZendAstEvaluateCtx {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_ini_scanner_globals (shared layout, round 83).
+#[repr(C)]
+pub struct ZendIniScannerGlobals<Str, ZendFileHandle, ZendStack> {
+    pub yy_in: *mut ZendFileHandle,
+    pub yy_out: *mut ZendFileHandle,
+    pub yy_leng: core::ffi::c_uint,
+    pub yy_start: *const core::ffi::c_uchar,
+    pub yy_text: *const core::ffi::c_uchar,
+    pub yy_cursor: *const core::ffi::c_uchar,
+    pub yy_marker: *const core::ffi::c_uchar,
+    pub yy_limit: *const core::ffi::c_uchar,
+    pub yy_state: core::ffi::c_int,
+    pub state_stack: ZendStack,
+    pub filename: *mut Str,
+    pub lineno: core::ffi::c_int,
+    pub scanner_mode: core::ffi::c_int,
+}
+impl<Str, ZendFileHandle, ZendStack: Copy> Copy for ZendIniScannerGlobals<Str, ZendFileHandle, ZendStack> {}
+impl<Str, ZendFileHandle, ZendStack: Copy> Clone for ZendIniScannerGlobals<Str, ZendFileHandle, ZendStack> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// yypcontext_t (shared layout, round 83).
+#[repr(C)]
+pub struct Yypcontext<YyState, YysymbolKind> {
+    pub yyssp: *mut YyState,
+    pub yytoken: YysymbolKind,
+}
+impl<YyState, YysymbolKind: Copy> Copy for Yypcontext<YyState, YysymbolKind> {}
+impl<YyState, YysymbolKind: Copy> Clone for Yypcontext<YyState, YysymbolKind> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_internal_attribute (shared layout, round 83).
+#[repr(C)]
+pub struct ZendInternalAttribute<Str, ZendClassEntry, ZendAttribute> {
+    pub ce: *mut ZendClassEntry,
+    pub flags: u32,
+    pub validator: Option<
+        unsafe extern "C" fn(
+            *mut ZendAttribute,
+            u32,
+            *mut ZendClassEntry,
+        ) -> *mut Str,
+    >,
+}
+impl<Str, ZendClassEntry, ZendAttribute> Copy for ZendInternalAttribute<Str, ZendClassEntry, ZendAttribute> {}
+impl<Str, ZendClassEntry, ZendAttribute> Clone for ZendInternalAttribute<Str, ZendClassEntry, ZendAttribute> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_extension_version_info (shared layout, round 83).
+#[repr(C)]
+pub struct ZendExtensionVersionInfo {
+    pub zend_extension_api_no: core::ffi::c_int,
+    pub build_id: *const core::ffi::c_char,
+}
+impl Copy for ZendExtensionVersionInfo {}
+impl Clone for ZendExtensionVersionInfo {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_hash_key (shared layout, round 83).
+#[repr(C)]
+pub struct ZendHashKey<Str> {
+    pub h: u64,
+    pub key: *mut Str,
+}
+impl<Str> Copy for ZendHashKey<Str> {}
+impl<Str> Clone for ZendHashKey<Str> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_ast_decl (shared layout, round 83).
+#[repr(C)]
+pub struct ZendAstDecl<Str, ZendAstKind, ZendAstAttr, ZendAst> {
+    pub kind: ZendAstKind,
+    pub attr: ZendAstAttr,
+    pub start_lineno: u32,
+    pub end_lineno: u32,
+    pub flags: u32,
+    pub doc_comment: *mut Str,
+    pub name: *mut Str,
+    pub child: [*mut ZendAst; 5],
+}
+impl<Str, ZendAstKind: Copy, ZendAstAttr: Copy, ZendAst> Copy for ZendAstDecl<Str, ZendAstKind, ZendAstAttr, ZendAst> {}
+impl<Str, ZendAstKind: Copy, ZendAstAttr: Copy, ZendAst> Clone for ZendAstDecl<Str, ZendAstKind, ZendAstAttr, ZendAst> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_observer_fcall_handlers (shared layout, round 83).
+#[repr(C)]
+pub struct ZendObserverFcallHandlers<ZendObserverFcallBeginHandler, ZendObserverFcallEndHandler> {
+    pub begin: ZendObserverFcallBeginHandler,
+    pub end: ZendObserverFcallEndHandler,
+}
+impl<ZendObserverFcallBeginHandler: Copy, ZendObserverFcallEndHandler: Copy> Copy for ZendObserverFcallHandlers<ZendObserverFcallBeginHandler, ZendObserverFcallEndHandler> {}
+impl<ZendObserverFcallBeginHandler: Copy, ZendObserverFcallEndHandler: Copy> Clone for ZendObserverFcallHandlers<ZendObserverFcallBeginHandler, ZendObserverFcallEndHandler> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_auto_global (shared layout, round 83).
+#[repr(C)]
+pub struct ZendAutoGlobal<Str, ZendAutoGlobalCallback> {
+    pub name: *mut Str,
+    pub auto_global_callback: ZendAutoGlobalCallback,
+    pub jit: bool,
+    pub armed: bool,
+}
+impl<Str, ZendAutoGlobalCallback: Copy> Copy for ZendAutoGlobal<Str, ZendAutoGlobalCallback> {}
+impl<Str, ZendAutoGlobalCallback: Copy> Clone for ZendAutoGlobal<Str, ZendAutoGlobalCallback> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_lex_state (shared layout, round 83).
+#[repr(C)]
+pub struct ZendLexState<Str, ZendStack, ZendPtrStack, ZendFileHandle, ZendEncodingFilter, ZendEncoding, ZendPhpScannerEvent, ZendAst, ZendArena> {
+    pub yy_leng: core::ffi::c_uint,
+    pub yy_start: *mut core::ffi::c_uchar,
+    pub yy_text: *mut core::ffi::c_uchar,
+    pub yy_cursor: *mut core::ffi::c_uchar,
+    pub yy_marker: *mut core::ffi::c_uchar,
+    pub yy_limit: *mut core::ffi::c_uchar,
+    pub yy_state: core::ffi::c_int,
+    pub state_stack: ZendStack,
+    pub heredoc_label_stack: ZendPtrStack,
+    pub nest_location_stack: ZendStack,
+    pub in_0: *mut ZendFileHandle,
+    pub lineno: u32,
+    pub filename: *mut Str,
+    pub script_org: *mut core::ffi::c_uchar,
+    pub script_org_size: usize,
+    pub script_filtered: *mut core::ffi::c_uchar,
+    pub script_filtered_size: usize,
+    pub input_filter: ZendEncodingFilter,
+    pub output_filter: ZendEncodingFilter,
+    pub script_encoding: *const ZendEncoding,
+    pub on_event: Option<
+        unsafe extern "C" fn(
+            ZendPhpScannerEvent,
+            core::ffi::c_int,
+            core::ffi::c_int,
+            *const core::ffi::c_char,
+            usize,
+            *mut core::ffi::c_void,
+        ) -> (),
+    >,
+    pub on_event_context: *mut core::ffi::c_void,
+    pub ast: *mut ZendAst,
+    pub ast_arena: *mut ZendArena,
+}
+impl<Str, ZendStack: Copy, ZendPtrStack: Copy, ZendFileHandle, ZendEncodingFilter: Copy, ZendEncoding, ZendPhpScannerEvent, ZendAst, ZendArena> Copy for ZendLexState<Str, ZendStack, ZendPtrStack, ZendFileHandle, ZendEncodingFilter, ZendEncoding, ZendPhpScannerEvent, ZendAst, ZendArena> {}
+impl<Str, ZendStack: Copy, ZendPtrStack: Copy, ZendFileHandle, ZendEncodingFilter: Copy, ZendEncoding, ZendPhpScannerEvent, ZendAst, ZendArena> Clone for ZendLexState<Str, ZendStack, ZendPtrStack, ZendFileHandle, ZendEncodingFilter, ZendEncoding, ZendPhpScannerEvent, ZendAst, ZendArena> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_test_fiber (shared layout, round 83).
+#[repr(C)]
+pub struct ZendTestFiber<Zv, ZendObject, ZendFiberContext, ZendFcallInfo, ZendFcallInfoCache> {
+    pub std: ZendObject,
+    pub flags: u8,
+    pub context: ZendFiberContext,
+    pub caller: *mut ZendFiberContext,
+    pub previous: *mut ZendFiberContext,
+    pub target: *mut Self,
+    pub fci: ZendFcallInfo,
+    pub fci_cache: ZendFcallInfoCache,
+    pub result: Zv,
+}
+impl<Zv: Copy, ZendObject: Copy, ZendFiberContext: Copy, ZendFcallInfo: Copy, ZendFcallInfoCache: Copy> Copy for ZendTestFiber<Zv, ZendObject, ZendFiberContext, ZendFcallInfo, ZendFcallInfoCache> {}
+impl<Zv: Copy, ZendObject: Copy, ZendFiberContext: Copy, ZendFcallInfo: Copy, ZendFcallInfoCache: Copy> Clone for ZendTestFiber<Zv, ZendObject, ZendFiberContext, ZendFcallInfo, ZendFcallInfoCache> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_zend_test_globals (shared layout, round 83).
+#[repr(C)]
+pub struct ZendZendTestGlobals<Str, Hash, ZendArray, ZendMmHeap, ZendTestFiber> {
+    pub observer_enabled: core::ffi::c_int,
+    pub observer_show_output: core::ffi::c_int,
+    pub observer_observe_all: core::ffi::c_int,
+    pub observer_observe_includes: core::ffi::c_int,
+    pub observer_observe_functions: core::ffi::c_int,
+    pub observer_observe_declaring: core::ffi::c_int,
+    pub observer_observe_function_names: *mut ZendArray,
+    pub observer_show_return_type: core::ffi::c_int,
+    pub observer_show_return_value: core::ffi::c_int,
+    pub observer_show_init_backtrace: core::ffi::c_int,
+    pub observer_show_opcode: core::ffi::c_int,
+    pub observer_show_opcode_in_user_handler: *mut core::ffi::c_char,
+    pub observer_set_vm_interrupt_on_begin: core::ffi::c_int,
+    pub observer_set_vm_interrupt_on_begin_without_callback: core::ffi::c_int,
+    pub observer_set_vm_interrupt_on_end: core::ffi::c_int,
+    pub observer_throw_on_vm_interrupt: bool,
+    pub observer_nesting_depth: core::ffi::c_int,
+    pub observer_fiber_init: core::ffi::c_int,
+    pub observer_fiber_switch: core::ffi::c_int,
+    pub observer_fiber_destroy: core::ffi::c_int,
+    pub observer_execute_internal: core::ffi::c_int,
+    pub observer_reserve_op_array_handle: core::ffi::c_int,
+    pub global_weakmap: *mut Hash,
+    pub replace_zend_execute_ex: core::ffi::c_int,
+    pub register_passes: core::ffi::c_int,
+    pub rearm_vm_interrupt: bool,
+    pub print_stderr_mshutdown: bool,
+    pub warn_on_startup: bool,
+    pub limit_copy_file_range: i64,
+    pub observe_opline_in_zendmm: core::ffi::c_int,
+    pub zend_orig_heap: *mut ZendMmHeap,
+    pub zend_test_heap: *mut ZendMmHeap,
+    pub active_fiber: *mut ZendTestFiber,
+    pub quantity_value: i64,
+    pub str_test: *mut Str,
+    pub not_empty_str_test: *mut Str,
+    pub zend_mm_custom_handlers_enabled: core::ffi::c_int,
+    pub original_heap: *mut ZendMmHeap,
+    pub custom_malloc: Option<unsafe extern "C" fn(usize) -> *mut core::ffi::c_void>,
+    pub custom_free: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
+    pub custom_realloc: Option<
+        unsafe extern "C" fn(
+            *mut core::ffi::c_void,
+            usize,
+        ) -> *mut core::ffi::c_void,
+    >,
+    pub custom_gc: Option<unsafe extern "C" fn() -> usize>,
+    pub custom_shutdown: Option<unsafe extern "C" fn(bool, bool) -> ()>,
+    pub observed_heap: *mut ZendMmHeap,
+}
+impl<Str, Hash: Copy, ZendArray, ZendMmHeap, ZendTestFiber> Copy for ZendZendTestGlobals<Str, Hash, ZendArray, ZendMmHeap, ZendTestFiber> {}
+impl<Str, Hash: Copy, ZendArray, ZendMmHeap, ZendTestFiber> Clone for ZendZendTestGlobals<Str, Hash, ZendArray, ZendMmHeap, ZendTestFiber> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// rlimit (shared layout, round 83).
+#[repr(C)]
+pub struct Rlimit<Rlim> {
+    pub rlim_cur: Rlim,
+    pub rlim_max: Rlim,
+}
+impl<Rlim: Copy> Copy for Rlimit<Rlim> {}
+impl<Rlim: Copy> Clone for Rlimit<Rlim> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// flock (shared layout, round 83).
+#[repr(C)]
+pub struct Flock<Off, Pid> {
+    pub l_type: core::ffi::c_short,
+    pub l_whence: core::ffi::c_short,
+    pub l_start: Off,
+    pub l_len: Off,
+    pub l_pid: Pid,
+}
+impl<Off: Copy, Pid: Copy> Copy for Flock<Off, Pid> {}
+impl<Off: Copy, Pid: Copy> Clone for Flock<Off, Pid> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// group (shared layout, round 83).
+#[repr(C)]
+pub struct Group<Gid> {
+    pub gr_name: *mut core::ffi::c_char,
+    pub gr_passwd: *mut core::ffi::c_char,
+    pub gr_gid: Gid,
+    pub gr_mem: *mut *mut core::ffi::c_char,
+}
+impl<Gid: Copy> Copy for Group<Gid> {}
+impl<Gid: Copy> Clone for Group<Gid> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// msghdr (shared layout, round 83).
+#[repr(C)]
+pub struct Msghdr<Socklen, Iovec> {
+    pub msg_name: *mut core::ffi::c_void,
+    pub msg_namelen: Socklen,
+    pub msg_iov: *mut Iovec,
+    pub msg_iovlen: usize,
+    pub msg_control: *mut core::ffi::c_void,
+    pub msg_controllen: usize,
+    pub msg_flags: core::ffi::c_int,
+}
+impl<Socklen: Copy, Iovec> Copy for Msghdr<Socklen, Iovec> {}
+impl<Socklen: Copy, Iovec> Clone for Msghdr<Socklen, Iovec> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lconv (shared layout, round 83).
+#[repr(C)]
+pub struct Lconv {
+    pub decimal_point: *mut core::ffi::c_char,
+    pub thousands_sep: *mut core::ffi::c_char,
+    pub grouping: *mut core::ffi::c_char,
+    pub int_curr_symbol: *mut core::ffi::c_char,
+    pub currency_symbol: *mut core::ffi::c_char,
+    pub mon_decimal_point: *mut core::ffi::c_char,
+    pub mon_thousands_sep: *mut core::ffi::c_char,
+    pub mon_grouping: *mut core::ffi::c_char,
+    pub positive_sign: *mut core::ffi::c_char,
+    pub negative_sign: *mut core::ffi::c_char,
+    pub int_frac_digits: core::ffi::c_char,
+    pub frac_digits: core::ffi::c_char,
+    pub p_cs_precedes: core::ffi::c_char,
+    pub p_sep_by_space: core::ffi::c_char,
+    pub n_cs_precedes: core::ffi::c_char,
+    pub n_sep_by_space: core::ffi::c_char,
+    pub p_sign_posn: core::ffi::c_char,
+    pub n_sign_posn: core::ffi::c_char,
+    pub int_p_cs_precedes: core::ffi::c_char,
+    pub int_p_sep_by_space: core::ffi::c_char,
+    pub int_n_cs_precedes: core::ffi::c_char,
+    pub int_n_sep_by_space: core::ffi::c_char,
+    pub int_p_sign_posn: core::ffi::c_char,
+    pub int_n_sign_posn: core::ffi::c_char,
+}
+impl Copy for Lconv {}
+impl Clone for Lconv {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// shmid_ds (shared layout, round 83).
+#[repr(C)]
+pub struct ShmidDs<IpcPerm, Time, Pid, Shmatt, SyscallUlong> {
+    pub shm_perm: IpcPerm,
+    pub shm_segsz: usize,
+    pub shm_atime: Time,
+    pub shm_dtime: Time,
+    pub shm_ctime: Time,
+    pub shm_cpid: Pid,
+    pub shm_lpid: Pid,
+    pub shm_nattch: Shmatt,
+    pub __glibc_reserved5: SyscallUlong,
+    pub __glibc_reserved6: SyscallUlong,
+}
+impl<IpcPerm: Copy, Time: Copy, Pid: Copy, Shmatt: Copy, SyscallUlong: Copy> Copy for ShmidDs<IpcPerm, Time, Pid, Shmatt, SyscallUlong> {}
+impl<IpcPerm: Copy, Time: Copy, Pid: Copy, Shmatt: Copy, SyscallUlong: Copy> Clone for ShmidDs<IpcPerm, Time, Pid, Shmatt, SyscallUlong> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _opt_struct (shared layout, round 83).
+#[repr(C)]
+pub struct OptStruct {
+    pub opt_char: core::ffi::c_char,
+    pub need_param: core::ffi::c_int,
+    pub opt_name: *mut core::ffi::c_char,
+}
+impl Copy for OptStruct {}
+impl Clone for OptStruct {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// __dirstream (shared layout, round 83).
+#[repr(C)]
+pub struct Dirstream {
+    _private: [u8; 0],
+}
+impl Copy for Dirstream {}
+impl Clone for Dirstream {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

@@ -561,12 +561,7 @@ pub type _phpdbg_oplog_list = php_zend_layout::PhpdbgOplogList<phpdbg_oplog_entr
 pub type yy_state_fast_t = ::core::ffi::c_int;
 pub const END: phpdbg_tokentype = 0;
 pub const YYENOMEM: C2RustUnnamed_38 = -2;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct yypcontext_t {
-    pub yyssp: *mut yy_state_t,
-    pub yytoken: yysymbol_kind_t,
-}
+pub type yypcontext_t = php_zend_layout::Yypcontext<yy_state_t, yysymbol_kind_t>;
 pub const YYARGS_MAX: C2RustUnnamed_37 = 5;
 pub type C2RustUnnamed_37 = ::core::ffi::c_uint;
 pub const PHPDBG_UNDEF: phpdbg_tokentype = 257;

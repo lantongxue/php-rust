@@ -401,73 +401,9 @@ pub type zend_fiber_coroutine = Option<
 >;
 pub type zend_fiber_transfer = _zend_fiber_transfer;
 pub type _zend_fiber_transfer = php_zend_layout::ZendFiberTransfer<zval, zend_fiber_context>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_test_fiber {
-    pub std: zend_object,
-    pub flags: uint8_t,
-    pub context: zend_fiber_context,
-    pub caller: *mut zend_fiber_context,
-    pub previous: *mut zend_fiber_context,
-    pub target: *mut zend_test_fiber,
-    pub fci: zend_fcall_info,
-    pub fci_cache: zend_fcall_info_cache,
-    pub result: zval,
-}
+pub type _zend_test_fiber = php_zend_layout::ZendTestFiber<zval, zend_object, zend_fiber_context, zend_fcall_info, zend_fcall_info_cache>;
 pub type zend_test_fiber = _zend_test_fiber;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_zend_test_globals {
-    pub observer_enabled: ::core::ffi::c_int,
-    pub observer_show_output: ::core::ffi::c_int,
-    pub observer_observe_all: ::core::ffi::c_int,
-    pub observer_observe_includes: ::core::ffi::c_int,
-    pub observer_observe_functions: ::core::ffi::c_int,
-    pub observer_observe_declaring: ::core::ffi::c_int,
-    pub observer_observe_function_names: *mut zend_array,
-    pub observer_show_return_type: ::core::ffi::c_int,
-    pub observer_show_return_value: ::core::ffi::c_int,
-    pub observer_show_init_backtrace: ::core::ffi::c_int,
-    pub observer_show_opcode: ::core::ffi::c_int,
-    pub observer_show_opcode_in_user_handler: *mut ::core::ffi::c_char,
-    pub observer_set_vm_interrupt_on_begin: ::core::ffi::c_int,
-    pub observer_set_vm_interrupt_on_begin_without_callback: ::core::ffi::c_int,
-    pub observer_set_vm_interrupt_on_end: ::core::ffi::c_int,
-    pub observer_throw_on_vm_interrupt: bool,
-    pub observer_nesting_depth: ::core::ffi::c_int,
-    pub observer_fiber_init: ::core::ffi::c_int,
-    pub observer_fiber_switch: ::core::ffi::c_int,
-    pub observer_fiber_destroy: ::core::ffi::c_int,
-    pub observer_execute_internal: ::core::ffi::c_int,
-    pub observer_reserve_op_array_handle: ::core::ffi::c_int,
-    pub global_weakmap: *mut HashTable,
-    pub replace_zend_execute_ex: ::core::ffi::c_int,
-    pub register_passes: ::core::ffi::c_int,
-    pub rearm_vm_interrupt: bool,
-    pub print_stderr_mshutdown: bool,
-    pub warn_on_startup: bool,
-    pub limit_copy_file_range: zend_long,
-    pub observe_opline_in_zendmm: ::core::ffi::c_int,
-    pub zend_orig_heap: *mut zend_mm_heap,
-    pub zend_test_heap: *mut zend_mm_heap,
-    pub active_fiber: *mut zend_test_fiber,
-    pub quantity_value: zend_long,
-    pub str_test: *mut zend_string,
-    pub not_empty_str_test: *mut zend_string,
-    pub zend_mm_custom_handlers_enabled: ::core::ffi::c_int,
-    pub original_heap: *mut zend_mm_heap,
-    pub custom_malloc: Option<unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void>,
-    pub custom_free: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
-    pub custom_realloc: Option<
-        unsafe extern "C" fn(
-            *mut ::core::ffi::c_void,
-            size_t,
-        ) -> *mut ::core::ffi::c_void,
-    >,
-    pub custom_gc: Option<unsafe extern "C" fn() -> size_t>,
-    pub custom_shutdown: Option<unsafe extern "C" fn(bool, bool) -> ()>,
-    pub observed_heap: *mut zend_mm_heap,
-}
+pub type _zend_zend_test_globals = php_zend_layout::ZendZendTestGlobals<zend_string, HashTable, zend_array, zend_mm_heap, zend_test_fiber>;
 pub type zend_zend_test_globals = _zend_zend_test_globals;
 pub const MODULE_TEMPORARY: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 #[no_mangle]

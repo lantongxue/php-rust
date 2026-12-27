@@ -378,34 +378,7 @@ pub const LM_STD: length_modifier_e = 0;
 pub const LEFT: C2RustUnnamed_16 = 0;
 pub type C2RustUnnamed_16 = ::core::ffi::c_uint;
 pub const RIGHT: C2RustUnnamed_16 = 1;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lconv {
-    pub decimal_point: *mut ::core::ffi::c_char,
-    pub thousands_sep: *mut ::core::ffi::c_char,
-    pub grouping: *mut ::core::ffi::c_char,
-    pub int_curr_symbol: *mut ::core::ffi::c_char,
-    pub currency_symbol: *mut ::core::ffi::c_char,
-    pub mon_decimal_point: *mut ::core::ffi::c_char,
-    pub mon_thousands_sep: *mut ::core::ffi::c_char,
-    pub mon_grouping: *mut ::core::ffi::c_char,
-    pub positive_sign: *mut ::core::ffi::c_char,
-    pub negative_sign: *mut ::core::ffi::c_char,
-    pub int_frac_digits: ::core::ffi::c_char,
-    pub frac_digits: ::core::ffi::c_char,
-    pub p_cs_precedes: ::core::ffi::c_char,
-    pub p_sep_by_space: ::core::ffi::c_char,
-    pub n_cs_precedes: ::core::ffi::c_char,
-    pub n_sep_by_space: ::core::ffi::c_char,
-    pub p_sign_posn: ::core::ffi::c_char,
-    pub n_sign_posn: ::core::ffi::c_char,
-    pub int_p_cs_precedes: ::core::ffi::c_char,
-    pub int_p_sep_by_space: ::core::ffi::c_char,
-    pub int_n_cs_precedes: ::core::ffi::c_char,
-    pub int_n_sep_by_space: ::core::ffi::c_char,
-    pub int_p_sign_posn: ::core::ffi::c_char,
-    pub int_n_sign_posn: ::core::ffi::c_char,
-}
+pub type lconv = php_zend_layout::Lconv;
 #[inline(always)]
 unsafe extern "C" fn zval_get_type(mut pz: *const zval) -> uint8_t {
     return (*pz).u1.v.type_0;

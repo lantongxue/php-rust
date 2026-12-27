@@ -345,17 +345,7 @@ pub type _zend_basic_block = php_zend_layout::ZendBasicBlock;
 pub type zend_basic_block = _zend_basic_block;
 pub type _zend_cfg = php_zend_layout::ZendCfg<zend_basic_block>;
 pub type zend_cfg = _zend_cfg;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_dfg {
-    pub vars: ::core::ffi::c_int,
-    pub size: uint32_t,
-    pub tmp: zend_bitset,
-    pub def: zend_bitset,
-    pub use_0: zend_bitset,
-    pub in_0: zend_bitset,
-    pub out: zend_bitset,
-}
+pub type _zend_dfg = php_zend_layout::ZendDfg<zend_bitset>;
 pub type zend_dfg = _zend_dfg;
 pub const ZEND_ACC_RETURN_REFERENCE: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 12 as ::core::ffi::c_int;

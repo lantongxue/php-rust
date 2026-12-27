@@ -1,7 +1,4 @@
-#[repr(C)]
-pub struct __dirstream {
-    _private: [u8; 0],
-}
+pub type __dirstream = php_zend_layout::Dirstream;
 extern "C" {
     fn strtoll(
         __nptr: *const ::core::ffi::c_char,

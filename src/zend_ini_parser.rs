@@ -483,23 +483,7 @@ pub type zend_ini_parser_cb_t = Option<
         *mut ::core::ffi::c_void,
     ) -> (),
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ini_scanner_globals {
-    pub yy_in: *mut zend_file_handle,
-    pub yy_out: *mut zend_file_handle,
-    pub yy_leng: ::core::ffi::c_uint,
-    pub yy_start: *const ::core::ffi::c_uchar,
-    pub yy_text: *const ::core::ffi::c_uchar,
-    pub yy_cursor: *const ::core::ffi::c_uchar,
-    pub yy_marker: *const ::core::ffi::c_uchar,
-    pub yy_limit: *const ::core::ffi::c_uchar,
-    pub yy_state: ::core::ffi::c_int,
-    pub state_stack: zend_stack,
-    pub filename: *mut zend_string,
-    pub lineno: ::core::ffi::c_int,
-    pub scanner_mode: ::core::ffi::c_int,
-}
+pub type _zend_ini_scanner_globals = php_zend_layout::ZendIniScannerGlobals<zend_string, zend_file_handle, zend_stack>;
 pub type zend_ini_scanner_globals = _zend_ini_scanner_globals;
 pub type yy_state_t = yytype_int8;
 pub type yytype_int8 = ::core::ffi::c_schar;
@@ -569,12 +553,7 @@ pub const INI_EMPTY: ini_tokentype = -2;
 pub type yy_state_fast_t = ::core::ffi::c_int;
 pub const END: ini_tokentype = 0;
 pub const YYENOMEM: C2RustUnnamed_17 = -2;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct yypcontext_t {
-    pub yyssp: *mut yy_state_t,
-    pub yytoken: yysymbol_kind_t,
-}
+pub type yypcontext_t = php_zend_layout::Yypcontext<yy_state_t, yysymbol_kind_t>;
 pub const YYARGS_MAX: C2RustUnnamed_16 = 5;
 pub type C2RustUnnamed_16 = ::core::ffi::c_uint;
 pub const INI_UNDEF: ini_tokentype = 257;

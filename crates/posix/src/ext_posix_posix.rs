@@ -925,12 +925,7 @@ pub const RLIMIT_CPU: __rlimit_resource = 0;
 pub const RLIMIT_CORE: __rlimit_resource = 4;
 pub const RLIMIT_AS: __rlimit_resource = 9;
 pub type php_socket_t = ::core::ffi::c_int;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct rlimit {
-    pub rlim_cur: rlim_t,
-    pub rlim_max: rlim_t,
-}
+pub type rlimit = php_zend_layout::Rlimit<rlim_t>;
 pub type rlim_t = __rlim_t;
 pub type __rlimit_resource_t = __rlimit_resource;
 pub type __rlimit_resource = ::core::ffi::c_uint;
@@ -943,14 +938,7 @@ pub struct limitlist {
     pub limit: ::core::ffi::c_int,
     pub name: *const ::core::ffi::c_char,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct group {
-    pub gr_name: *mut ::core::ffi::c_char,
-    pub gr_passwd: *mut ::core::ffi::c_char,
-    pub gr_gid: __gid_t,
-    pub gr_mem: *mut *mut ::core::ffi::c_char,
-}
+pub type group = php_zend_layout::Group<__gid_t>;
 pub type tms = php_zend_layout::Tms<clock_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]

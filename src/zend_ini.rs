@@ -493,11 +493,7 @@ pub type apply_func_arg_t =
 pub type bucket_compare_func_t =
     Option<unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int>;
 pub type smart_str = php_zend_layout::SmartStr<zend_string>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_utility_values {
-    pub html_errors: bool,
-}
+pub type _zend_utility_values = php_zend_layout::ZendUtilityValues;
 pub type zend_utility_values = _zend_utility_values;
 pub type zend_write_func_t =
     Option<unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> size_t>;

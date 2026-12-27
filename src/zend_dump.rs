@@ -374,17 +374,7 @@ pub type _zend_call_info = php_zend_layout::ZendCallInfo<zend_op_array, zend_op,
 pub type zend_send_arg_info = _zend_send_arg_info;
 pub type _zend_send_arg_info = php_zend_layout::ZendSendArgInfo<zend_op>;
 pub type zend_func_info = _zend_func_info;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_dfg {
-    pub vars: ::core::ffi::c_int,
-    pub size: uint32_t,
-    pub tmp: zend_bitset,
-    pub def: zend_bitset,
-    pub use_0: zend_bitset,
-    pub in_0: zend_bitset,
-    pub out: zend_bitset,
-}
+pub type _zend_dfg = php_zend_layout::ZendDfg<zend_bitset>;
 pub type zend_dfg = _zend_dfg;
 pub const INT64_MIN: ::core::ffi::c_long =
     -(9223372036854775807 as ::core::ffi::c_long) - 1 as ::core::ffi::c_long;

@@ -858,12 +858,7 @@ pub type zend_observer_fcall_begin_handler = Option<
 pub type zend_observer_fcall_end_handler = Option<
     unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_observer_fcall_handlers {
-    pub begin: zend_observer_fcall_begin_handler,
-    pub end: zend_observer_fcall_end_handler,
-}
+pub type _zend_observer_fcall_handlers = php_zend_layout::ZendObserverFcallHandlers<zend_observer_fcall_begin_handler, zend_observer_fcall_end_handler>;
 pub type zend_observer_fcall_handlers = _zend_observer_fcall_handlers;
 pub type zend_observer_fcall_init = Option<
     unsafe extern "C" fn(*mut zend_execute_data) -> zend_observer_fcall_handlers,

@@ -942,18 +942,7 @@ pub type _zend_ast_list = php_zend_layout::ZendAstList<zend_ast_kind, zend_ast_a
 pub type zend_ast_list = _zend_ast_list;
 pub type _zend_ast_zval = php_zend_layout::ZendAstZval<zval, zend_ast_kind, zend_ast_attr>;
 pub type zend_ast_zval = _zend_ast_zval;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ast_decl {
-    pub kind: zend_ast_kind,
-    pub attr: zend_ast_attr,
-    pub start_lineno: uint32_t,
-    pub end_lineno: uint32_t,
-    pub flags: uint32_t,
-    pub doc_comment: *mut zend_string,
-    pub name: *mut zend_string,
-    pub child: [*mut zend_ast; 5],
-}
+pub type _zend_ast_decl = php_zend_layout::ZendAstDecl<zend_string, zend_ast_kind, zend_ast_attr, zend_ast>;
 pub type zend_ast_decl = _zend_ast_decl;
 pub type zend_ast_apply_func =
     Option<unsafe extern "C" fn(*mut *mut zend_ast, *mut ::core::ffi::c_void) -> ()>;
@@ -1123,19 +1112,7 @@ pub type zend_attribute = _zend_attribute;
 pub type _zend_attribute = php_zend_layout::ZendAttribute<zend_string, zend_attribute_arg>;
 pub type zend_attribute_arg = php_zend_layout::ZendAttributeArg<zend_string, zval>;
 pub type zend_internal_attribute = _zend_internal_attribute;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_internal_attribute {
-    pub ce: *mut zend_class_entry,
-    pub flags: uint32_t,
-    pub validator: Option<
-        unsafe extern "C" fn(
-            *mut zend_attribute,
-            uint32_t,
-            *mut zend_class_entry,
-        ) -> *mut zend_string,
-    >,
-}
+pub type _zend_internal_attribute = php_zend_layout::ZendInternalAttribute<zend_string, zend_class_entry, zend_attribute>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct const_expr_context {
@@ -1169,14 +1146,7 @@ pub struct _builtin_type_info {
     pub type_0: uint8_t,
 }
 pub type zend_auto_global = _zend_auto_global;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_auto_global {
-    pub name: *mut zend_string,
-    pub auto_global_callback: zend_auto_global_callback,
-    pub jit: bool,
-    pub armed: bool,
-}
+pub type _zend_auto_global = php_zend_layout::ZendAutoGlobal<zend_string, zend_auto_global_callback>;
 pub type zend_auto_global_callback = Option<unsafe extern "C" fn(*mut zend_string) -> bool>;
 pub type zend_loop_var = _zend_loop_var;
 #[derive(Copy, Clone)]

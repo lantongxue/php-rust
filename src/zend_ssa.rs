@@ -373,17 +373,7 @@ pub type _zend_basic_block = php_zend_layout::ZendBasicBlock;
 pub type zend_basic_block = _zend_basic_block;
 pub type _zend_cfg = php_zend_layout::ZendCfg<zend_basic_block>;
 pub type zend_cfg = _zend_cfg;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_dfg {
-    pub vars: ::core::ffi::c_int,
-    pub size: uint32_t,
-    pub tmp: zend_bitset,
-    pub def: zend_bitset,
-    pub use_0: zend_bitset,
-    pub in_0: zend_bitset,
-    pub out: zend_bitset,
-}
+pub type _zend_dfg = php_zend_layout::ZendDfg<zend_bitset>;
 pub type zend_dfg = _zend_dfg;
 pub type _zend_script = php_zend_layout::ZendScript<zend_string, HashTable, zend_op_array>;
 pub type zend_script = _zend_script;
@@ -421,13 +411,7 @@ pub type zend_ssa_var_info = _zend_ssa_var_info;
 pub type _zend_ssa = php_zend_layout::ZendSsa<zend_cfg, zend_ssa_block, zend_ssa_op, zend_ssa_var, zend_ssa_var_info>;
 pub type zend_ssa = _zend_ssa;
 pub type zend_worklist_stack = _zend_worklist_stack;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_worklist_stack {
-    pub buf: *mut ::core::ffi::c_int,
-    pub len: ::core::ffi::c_int,
-    pub capacity: ::core::ffi::c_int,
-}
+pub type _zend_worklist_stack = php_zend_layout::ZendWorklistStack;
 pub const INT64_MIN: ::core::ffi::c_long =
     -(9223372036854775807 as ::core::ffi::c_long) - 1 as ::core::ffi::c_long;
 pub const INT64_MAX: ::core::ffi::c_long = 9223372036854775807 as ::core::ffi::c_long;

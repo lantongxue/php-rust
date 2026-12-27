@@ -509,14 +509,7 @@ pub type zend_compile_position = _zend_compile_position;
 pub type zend_auto_global_callback = Option<
     unsafe extern "C" fn(*mut zend_string) -> bool,
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_auto_global {
-    pub name: *mut zend_string,
-    pub auto_global_callback: zend_auto_global_callback,
-    pub jit: bool,
-    pub armed: bool,
-}
+pub type _zend_auto_global = php_zend_layout::ZendAutoGlobal<zend_string, zend_auto_global_callback>;
 pub type zend_auto_global = _zend_auto_global;
 pub type _zend_constant = php_zend_layout::ZendConstant<zval, zend_string, HashTable>;
 pub type zend_constant = _zend_constant;

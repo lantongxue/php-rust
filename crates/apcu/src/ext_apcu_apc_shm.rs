@@ -40,20 +40,7 @@ pub type __syscall_ulong_t = ::core::ffi::c_ulong;
 pub type key_t = __key_t;
 pub type size_t = usize;
 pub type int64_t = __int64_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct shmid_ds {
-    pub shm_perm: ipc_perm,
-    pub shm_segsz: size_t,
-    pub shm_atime: __time_t,
-    pub shm_dtime: __time_t,
-    pub shm_ctime: __time_t,
-    pub shm_cpid: __pid_t,
-    pub shm_lpid: __pid_t,
-    pub shm_nattch: shmatt_t,
-    pub __glibc_reserved5: __syscall_ulong_t,
-    pub __glibc_reserved6: __syscall_ulong_t,
-}
+pub type shmid_ds = php_zend_layout::ShmidDs<ipc_perm, __time_t, __pid_t, shmatt_t, __syscall_ulong_t>;
 pub type shmatt_t = __syscall_ulong_t;
 pub type ipc_perm = php_zend_layout::IpcPerm<__key_t, __uid_t, __gid_t, __mode_t, __syscall_ulong_t>;
 pub type zend_long = int64_t;

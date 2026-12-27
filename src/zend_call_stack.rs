@@ -408,12 +408,7 @@ pub type zend_ini_entry = _zend_ini_entry;
 pub type zend_vm_stack = *mut _zend_vm_stack;
 pub type zend_executor_globals = _zend_executor_globals;
 pub type rlim_t = __rlim_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct rlimit {
-    pub rlim_cur: rlim_t,
-    pub rlim_max: rlim_t,
-}
+pub type rlimit = php_zend_layout::Rlimit<rlim_t>;
 pub type __rlimit_resource_t = __rlimit_resource;
 pub type __rlimit_resource = ::core::ffi::c_uint;
 pub const __RLIM_NLIMITS: __rlimit_resource = 16;

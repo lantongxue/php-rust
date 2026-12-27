@@ -1158,11 +1158,7 @@ pub struct _zend_utility_functions {
     >,
 }
 pub type zend_utility_functions = _zend_utility_functions;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_utility_values {
-    pub html_errors: bool,
-}
+pub type _zend_utility_values = php_zend_layout::ZendUtilityValues;
 pub type zend_utility_values = _zend_utility_values;
 pub type zend_write_func_t =
     Option<unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> size_t>;
@@ -1232,23 +1228,7 @@ pub type zend_encoding_filter = Option<
 pub type zend_ptr_stack = _zend_ptr_stack;
 pub type _zend_ptr_stack = php_zend_layout::ZendPtrStack;
 pub type zend_ini_scanner_globals = _zend_ini_scanner_globals;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ini_scanner_globals {
-    pub yy_in: *mut zend_file_handle,
-    pub yy_out: *mut zend_file_handle,
-    pub yy_leng: ::core::ffi::c_uint,
-    pub yy_start: *const ::core::ffi::c_uchar,
-    pub yy_text: *const ::core::ffi::c_uchar,
-    pub yy_cursor: *const ::core::ffi::c_uchar,
-    pub yy_marker: *const ::core::ffi::c_uchar,
-    pub yy_limit: *const ::core::ffi::c_uchar,
-    pub yy_state: ::core::ffi::c_int,
-    pub state_stack: zend_stack,
-    pub filename: *mut zend_string,
-    pub lineno: ::core::ffi::c_int,
-    pub scanner_mode: ::core::ffi::c_int,
-}
+pub type _zend_ini_scanner_globals = php_zend_layout::ZendIniScannerGlobals<zend_string, zend_file_handle, zend_stack>;
 pub type zend_compile_position = _zend_compile_position;
 pub type _zend_compile_position = ::core::ffi::c_uint;
 pub const ZEND_COMPILE_POSITION_AFTER_OPEN_TAG: _zend_compile_position = 2;

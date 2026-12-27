@@ -515,17 +515,7 @@ pub type _zend_llist = php_zend_layout::ZendLlist;
 pub type zend_llist = _zend_llist;
 pub type socklen_t = __socklen_t;
 pub type iovec = php_zend_layout::Iovec;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct msghdr {
-    pub msg_name: *mut ::core::ffi::c_void,
-    pub msg_namelen: socklen_t,
-    pub msg_iov: *mut iovec,
-    pub msg_iovlen: size_t,
-    pub msg_control: *mut ::core::ffi::c_void,
-    pub msg_controllen: size_t,
-    pub msg_flags: ::core::ffi::c_int,
-}
+pub type msghdr = php_zend_layout::Msghdr<socklen_t, iovec>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct cmsghdr {

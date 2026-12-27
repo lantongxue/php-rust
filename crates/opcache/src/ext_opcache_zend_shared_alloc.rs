@@ -385,15 +385,7 @@ pub type _zend_smm_shared_globals = php_zend_layout::ZendSmmSharedGlobals<zend_s
 pub type zend_smm_shared_globals = _zend_smm_shared_globals;
 pub type align_test = _align_test;
 pub type _align_test = php_zend_layout::AlignTest;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct flock {
-    pub l_type: ::core::ffi::c_short,
-    pub l_whence: ::core::ffi::c_short,
-    pub l_start: __off_t,
-    pub l_len: __off_t,
-    pub l_pid: __pid_t,
-}
+pub type flock = php_zend_layout::Flock<__off_t, __pid_t>;
 pub const MFD_CLOEXEC: ::core::ffi::c_uint = 1 as ::core::ffi::c_uint;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
 pub const ACCEL_LOG_FATAL: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

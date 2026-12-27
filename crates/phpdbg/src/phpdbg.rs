@@ -913,13 +913,7 @@ pub type sapi_request_parse_body_context = php_zend_layout::SapiRequestParseBody
 pub type C2RustUnnamed_27 = php_zend_layout::C2rustunnamed27V2;
 pub type _sapi_globals_struct = php_zend_layout::SapiGlobals<sapi_request_info, sapi_headers_struct, zend_stat_t, HashTable, zval, zend_fcall_info_cache, sapi_request_parse_body_context>;
 pub type sapi_globals_struct = _sapi_globals_struct;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _opt_struct {
-    pub opt_char: ::core::ffi::c_char,
-    pub need_param: ::core::ffi::c_int,
-    pub opt_name: *mut ::core::ffi::c_char,
-}
+pub type _opt_struct = php_zend_layout::OptStruct;
 pub type opt_struct = _opt_struct;
 pub type phpdbg_signal_safe_mem = php_zend_layout::PhpdbgSignalSafeMem<zend_mm_heap>;
 pub type C2RustUnnamed_28 = ::core::ffi::c_uint;

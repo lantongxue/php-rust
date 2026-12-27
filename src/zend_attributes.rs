@@ -693,19 +693,7 @@ pub type zend_expected_type = _zend_expected_type;
 pub type zend_attribute_arg = php_zend_layout::ZendAttributeArg<zend_string, zval>;
 pub type _zend_attribute = php_zend_layout::ZendAttribute<zend_string, zend_attribute_arg>;
 pub type zend_attribute = _zend_attribute;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_internal_attribute {
-    pub ce: *mut zend_class_entry,
-    pub flags: uint32_t,
-    pub validator: Option<
-        unsafe extern "C" fn(
-            *mut zend_attribute,
-            uint32_t,
-            *mut zend_class_entry,
-        ) -> *mut zend_string,
-    >,
-}
+pub type _zend_internal_attribute = php_zend_layout::ZendInternalAttribute<zend_string, zend_class_entry, zend_attribute>;
 pub type zend_internal_attribute = _zend_internal_attribute;
 pub const HT_MIN_SIZE: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

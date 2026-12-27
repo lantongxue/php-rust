@@ -38,13 +38,7 @@ pub type __off64_t = ::core::ffi::c_long;
 pub type _IO_FILE = php_zend_layout::IoFile;
 pub type _IO_lock_t = ();
 pub type FILE = _IO_FILE;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _opt_struct {
-    pub opt_char: ::core::ffi::c_char,
-    pub need_param: ::core::ffi::c_int,
-    pub opt_name: *mut ::core::ffi::c_char,
-}
+pub type _opt_struct = php_zend_layout::OptStruct;
 pub type opt_struct = _opt_struct;
 pub const EOF: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 pub const PHP_GETOPT_INVALID_ARG: ::core::ffi::c_int = -(2 as ::core::ffi::c_int);

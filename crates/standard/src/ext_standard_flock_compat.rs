@@ -5,15 +5,7 @@ extern "C" {
 }
 pub type __off_t = ::core::ffi::c_long;
 pub type __pid_t = ::core::ffi::c_int;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct flock {
-    pub l_type: ::core::ffi::c_short,
-    pub l_whence: ::core::ffi::c_short,
-    pub l_start: __off_t,
-    pub l_len: __off_t,
-    pub l_pid: __pid_t,
-}
+pub type flock = php_zend_layout::Flock<__off_t, __pid_t>;
 pub const F_SETLK64: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const F_SETLKW64: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const F_SETLK: ::core::ffi::c_int = F_SETLK64;

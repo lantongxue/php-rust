@@ -716,43 +716,7 @@ pub const T_DOC_COMMENT: zendtokentype = 393;
 pub const T_COMMENT: zendtokentype = 392;
 pub const T_WHITESPACE: zendtokentype = 397;
 pub type zend_lex_state = _zend_lex_state;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_lex_state {
-    pub yy_leng: ::core::ffi::c_uint,
-    pub yy_start: *mut ::core::ffi::c_uchar,
-    pub yy_text: *mut ::core::ffi::c_uchar,
-    pub yy_cursor: *mut ::core::ffi::c_uchar,
-    pub yy_marker: *mut ::core::ffi::c_uchar,
-    pub yy_limit: *mut ::core::ffi::c_uchar,
-    pub yy_state: ::core::ffi::c_int,
-    pub state_stack: zend_stack,
-    pub heredoc_label_stack: zend_ptr_stack,
-    pub nest_location_stack: zend_stack,
-    pub in_0: *mut zend_file_handle,
-    pub lineno: uint32_t,
-    pub filename: *mut zend_string,
-    pub script_org: *mut ::core::ffi::c_uchar,
-    pub script_org_size: size_t,
-    pub script_filtered: *mut ::core::ffi::c_uchar,
-    pub script_filtered_size: size_t,
-    pub input_filter: zend_encoding_filter,
-    pub output_filter: zend_encoding_filter,
-    pub script_encoding: *const zend_encoding,
-    pub on_event: Option<
-        unsafe extern "C" fn(
-            zend_php_scanner_event,
-            ::core::ffi::c_int,
-            ::core::ffi::c_int,
-            *const ::core::ffi::c_char,
-            size_t,
-            *mut ::core::ffi::c_void,
-        ) -> (),
-    >,
-    pub on_event_context: *mut ::core::ffi::c_void,
-    pub ast: *mut zend_ast,
-    pub ast_arena: *mut zend_arena,
-}
+pub type _zend_lex_state = php_zend_layout::ZendLexState<zend_string, zend_stack, zend_ptr_stack, zend_file_handle, zend_encoding_filter, zend_encoding, zend_php_scanner_event, zend_ast, zend_arena>;
 pub const T_HALT_COMPILER: zendtokentype = 335;
 pub const T_INLINE_HTML: zendtokentype = 267;
 pub const yycINITIAL: YYCONDTYPE = 8;

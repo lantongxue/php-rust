@@ -16,10 +16,7 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct __dirstream {
-    _private: [u8; 0],
-}
+pub type __dirstream = php_zend_layout::Dirstream;
 extern "C" {
     fn stat(__file: *const ::core::ffi::c_char, __buf: *mut stat) -> ::core::ffi::c_int;
     fn lstat(__file: *const ::core::ffi::c_char, __buf: *mut stat) -> ::core::ffi::c_int;
