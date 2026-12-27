@@ -822,14 +822,7 @@ pub const XSD_FORM_QUALIFIED: _sdlForm = 1;
 pub const XSD_FORM_DEFAULT: _sdlForm = 0;
 pub type sdlContentModelPtr = *mut _sdlContentModel;
 pub type _sdlContentModel = php_zend_layout::Sdlcontentmodel<C2RustUnnamed_15, sdlContentKind>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_15 {
-    pub element: sdlTypePtr,
-    pub group: sdlTypePtr,
-    pub content: *mut HashTable,
-    pub group_ref: *mut ::core::ffi::c_char,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V14<HashTable, sdlTypePtr>;
 pub type sdlContentKind = _sdlContentKind;
 pub type _sdlContentKind = ::core::ffi::c_uint;
 pub const XSD_CONTENT_ANY: _sdlContentKind = 6;

@@ -582,12 +582,7 @@ pub type pcre_cache_entry = _pcre_cache_entry;
 pub type buffer = php_zend_layout::Buffer<zend_stat_t, zend_off_t>;
 pub type VALUETYPE = php_zend_layout::Valuetype;
 pub type magic = php_zend_layout::Magic<C2RustUnnamed_16, VALUETYPE>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_16 {
-    pub _mask: uint64_t,
-    pub _s: C2RustUnnamed_17,
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V14<C2RustUnnamed_17>;
 pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V10;
 pub type mlist = php_zend_layout::Mlist<magic>;
 pub type level_info = php_zend_layout::LevelInfo;

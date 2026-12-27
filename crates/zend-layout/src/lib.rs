@@ -13575,3 +13575,43 @@ impl<LxbCssValueNumber: Copy, LxbCssValueLength: Copy> Clone for C2rustunnamed5V
         *self
     }
 }
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed15V14<Hash: Copy, Sdltypeptr: Copy> {
+    pub element: Sdltypeptr,
+    pub group: Sdltypeptr,
+    pub content: *mut Hash,
+    pub group_ref: *mut core::ffi::c_char,
+}
+impl<Hash: Copy, Sdltypeptr: Copy> Copy for C2rustunnamed15V14<Hash, Sdltypeptr> {}
+impl<Hash: Copy, Sdltypeptr: Copy> Clone for C2rustunnamed15V14<Hash, Sdltypeptr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed16V14<Un: Copy> {
+    pub _mask: u64,
+    pub _s: Un,
+}
+impl<Un: Copy> Copy for C2rustunnamed16V14<Un> {}
+impl<Un: Copy> Clone for C2rustunnamed16V14<Un> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed17V14<EnumFuncStatus> {
+    pub plugin_shutdown: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> EnumFuncStatus>,
+}
+impl<EnumFuncStatus> Copy for C2rustunnamed17V14<EnumFuncStatus> {}
+impl<EnumFuncStatus> Clone for C2rustunnamed17V14<EnumFuncStatus> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
