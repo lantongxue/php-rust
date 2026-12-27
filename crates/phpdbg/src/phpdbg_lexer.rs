@@ -475,11 +475,7 @@ pub type _zend_phpdbg_globals = php_zend_layout::ZendPhpdbgGlobals<C2RustUnnamed
 pub type phpdbg_color_t = _phpdbg_color_t;
 pub type _phpdbg_color_t = php_zend_layout::PhpdbgColor;
 pub type C2RustUnnamed_31 = php_zend_layout::C2rustunnamed31V4;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_32 {
-    pub fd: ::core::ffi::c_int,
-}
+pub type C2RustUnnamed_32 = php_zend_layout::C2rustunnamed32V5;
 pub type phpdbg_oplog_entry = _phpdbg_oplog_entry;
 pub type _phpdbg_oplog_entry = php_zend_layout::PhpdbgOplogEntry<zend_string, zend_class_entry, zend_op>;
 pub type phpdbg_oplog_list = _phpdbg_oplog_list;

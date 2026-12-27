@@ -28,12 +28,7 @@ pub type st_mysqlnd_plugin_header = php_zend_layout::StMysqlndPluginHeader<C2Rus
 pub struct C2RustUnnamed {
     pub plugin_shutdown: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> enum_func_status>,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_0 {
-    pub values: *mut MYSQLND_STATS,
-    pub names: *const MYSQLND_STRING,
-}
+pub type C2RustUnnamed_0 = php_zend_layout::C2rustunnamed0V15<MYSQLND_STATS, MYSQLND_STRING>;
 pub const check_null_id: mysqlnd_encoding_valid = 0;
 pub const mysqlnd_mbcharlen_null_id: mysqlnd_encoding_charlen = 0;
 pub const check_mb_utf8_valid_id: mysqlnd_encoding_valid = 10;

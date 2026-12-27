@@ -1151,12 +1151,7 @@ pub type _sapi_post_entry = php_zend_layout::SapiPostEntry;
 pub type sapi_post_entry = _sapi_post_entry;
 pub type sapi_request_info = php_zend_layout::SapiRequestInfo<_php_stream, sapi_post_entry>;
 pub type sapi_request_parse_body_context = php_zend_layout::SapiRequestParseBodyContext<C2RustUnnamed_31>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_31 {
-    pub set: bool,
-    pub value: zend_long,
-}
+pub type C2RustUnnamed_31 = php_zend_layout::C2rustunnamed31V5;
 pub type _sapi_globals_struct = php_zend_layout::SapiGlobals<sapi_request_info, sapi_headers_struct, zend_stat_t, HashTable, zval, zend_fcall_info_cache, sapi_request_parse_body_context>;
 pub type sapi_globals_struct = _sapi_globals_struct;
 pub type _zend_extension_version_info = php_zend_layout::ZendExtensionVersionInfo;
@@ -1328,15 +1323,7 @@ pub type phpdbg_oplog_entry = _phpdbg_oplog_entry;
 pub type _phpdbg_oplog_list = php_zend_layout::PhpdbgOplogList<phpdbg_oplog_entry>;
 pub type phpdbg_oplog_list = _phpdbg_oplog_list;
 pub type _zend_phpdbg_globals = php_zend_layout::ZendPhpdbgGlobals<C2RustUnnamed_39, C2RustUnnamed_38, zend_string, zval, HashTable, zend_execute_data, zend_op_array, FILE, zend_object, phpdbg_frame_t, phpdbg_lexer_data, phpdbg_param_t, sigaction, pthread_t, phpdbg_btree, phpdbg_watch_element, zend_file_handle, zend_compile_position, zend_arena, phpdbg_oplog_list, phpdbg_oplog_entry, php_stream, phpdbg_color_t, php_stream_wrapper, phpdbg_signal_safe_mem, sigjmp_buf>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_38 {
-    pub active: bool,
-    pub type_0: ::core::ffi::c_int,
-    pub fd: ::core::ffi::c_int,
-    pub msg: *mut ::core::ffi::c_char,
-    pub msglen: ::core::ffi::c_int,
-}
+pub type C2RustUnnamed_38 = php_zend_layout::C2rustunnamed38V2;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_39 {

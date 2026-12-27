@@ -629,13 +629,7 @@ pub union entity_multicodepoint_row {
     pub leading_entry: C2RustUnnamed_20,
     pub normal_entry: C2RustUnnamed_19,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_19 {
-    pub entity: *const ::core::ffi::c_char,
-    pub second_cp: ::core::ffi::c_uint,
-    pub entity_len: ::core::ffi::c_ushort,
-}
+pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V25;
 pub type C2RustUnnamed_20 = php_zend_layout::C2rustunnamed20V19;
 pub type C2RustUnnamed_21 = php_zend_layout::C2rustunnamed21V17;
 #[derive(Copy, Clone)]

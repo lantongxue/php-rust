@@ -1068,28 +1068,13 @@ pub struct rusage {
     pub c2rust_unnamed_11: C2RustUnnamed_35,
     pub c2rust_unnamed_12: C2RustUnnamed_34,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_34 {
-    pub ru_nivcsw: ::core::ffi::c_long,
-    pub __ru_nivcsw_word: __syscall_slong_t,
-}
+pub type C2RustUnnamed_34 = php_zend_layout::C2rustunnamed34V6<__syscall_slong_t>;
 pub type C2RustUnnamed_35 = php_zend_layout::C2rustunnamed35V4<__syscall_slong_t>;
 pub type C2RustUnnamed_36 = php_zend_layout::C2rustunnamed36V4<__syscall_slong_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_37 {
-    pub ru_msgrcv: ::core::ffi::c_long,
-    pub __ru_msgrcv_word: __syscall_slong_t,
-}
+pub type C2RustUnnamed_37 = php_zend_layout::C2rustunnamed37V3<__syscall_slong_t>;
 pub type C2RustUnnamed_38 = php_zend_layout::C2rustunnamed38<__syscall_slong_t>;
 pub type C2RustUnnamed_39 = php_zend_layout::C2rustunnamed39<__syscall_slong_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_40 {
-    pub ru_inblock: ::core::ffi::c_long,
-    pub __ru_inblock_word: __syscall_slong_t,
-}
+pub type C2RustUnnamed_40 = php_zend_layout::C2rustunnamed40<__syscall_slong_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_41 {

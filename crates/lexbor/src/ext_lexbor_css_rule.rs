@@ -658,16 +658,7 @@ pub type lxb_css_property__undef_t = php_lexbor_layout::LxbCssPropertyUndef<lxb_
 pub type lxb_css_property_type_t = uintptr_t;
 pub type lxb_css_rule_declaration_t = lxb_css_rule_declaration;
 pub type lxb_css_rule_at = php_lexbor_layout::LxbCssRuleAt<C2RustUnnamed_9, lxb_css_rule_t, uintptr_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_9 {
-    pub undef: *mut lxb_css_at_rule__undef_t,
-    pub custom: *mut lxb_css_at_rule__custom_t,
-    pub font_face: *mut lxb_css_at_rule_font_face_t,
-    pub media: *mut lxb_css_at_rule_media_t,
-    pub ns: *mut lxb_css_at_rule_namespace_t,
-    pub user: *mut ::core::ffi::c_void,
-}
+pub type C2RustUnnamed_9 = php_zend_layout::C2rustunnamed9V3<lxb_css_at_rule__undef_t, lxb_css_at_rule__custom_t, lxb_css_at_rule_font_face_t, lxb_css_at_rule_media_t, lxb_css_at_rule_namespace_t>;
 pub type lxb_css_at_rule_namespace_t = php_lexbor_layout::LxbCssAtRuleNamespace<uintptr_t>;
 pub type lxb_css_at_rule_media_t = php_lexbor_layout::LxbCssAtRuleMedia<lxb_css_rule_list_t>;
 pub type lxb_css_at_rule_font_face_t = php_lexbor_layout::LxbCssAtRuleFontFace<lxb_css_rule_list_t>;

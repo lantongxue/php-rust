@@ -1305,12 +1305,7 @@ pub struct _virtual_cwd_globals {
 }
 pub type virtual_cwd_globals = _virtual_cwd_globals;
 pub type sapi_header_line = php_zend_layout::SapiHeaderLine<C2RustUnnamed_18>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_18 {
-    pub response_code: zend_long,
-    pub header_len: size_t,
-}
+pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V25;
 pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V19;
 #[inline]
 unsafe extern "C" fn atoll(mut __nptr: *const ::core::ffi::c_char) -> ::core::ffi::c_longlong {
