@@ -670,11 +670,7 @@ pub union C2RustUnnamed_25 {
     pub func: C2RustUnnamed_26,
     pub into: *mut zend_object,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_26 {
-    pub fcc: zend_fcall_info_cache,
-}
+pub type C2RustUnnamed_26 = php_zend_layout::C2rustunnamed26V6<zend_fcall_info_cache>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_27 {

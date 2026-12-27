@@ -18173,3 +18173,159 @@ impl Clone for C2rustunnamed33V4 {
         *self
     }
 }
+
+/// C2RustUnnamed_3 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed3V10<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> {
+    pub utf_8: LxbEncodingCtxUtf8,
+    pub gb18030: LxbEncodingCtxGb18030,
+    pub lead: core::ffi::c_uint,
+    pub euc_jp: LxbEncodingCtxEucJp,
+    pub iso_2022_jp: LxbEncodingCtx2022Jp,
+}
+impl<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> Copy for C2rustunnamed3V10<LxbEncodingCtxUtf8, LxbEncodingCtxGb18030, LxbEncodingCtxEucJp, LxbEncodingCtx2022Jp> {}
+impl<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> Clone for C2rustunnamed3V10<LxbEncodingCtxUtf8, LxbEncodingCtxGb18030, LxbEncodingCtxEucJp, LxbEncodingCtx2022Jp> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_23 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed23V11 {
+    pub str_0: *const core::ffi::c_char,
+    pub len: usize,
+}
+impl Copy for C2rustunnamed23V11 {}
+impl Clone for C2rustunnamed23V11 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_24 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed24V10<XdebugBaseSettings, XdebugCoverageSettings, XdebugDebuggerSettings, XdebugDevelopSettings, XdebugGcStatsSettings, XdebugLibrarySettings, XdebugProfilerSettings, XdebugTracingSettings> {
+    pub base: XdebugBaseSettings,
+    pub coverage: XdebugCoverageSettings,
+    pub debugger: XdebugDebuggerSettings,
+    pub develop: XdebugDevelopSettings,
+    pub gc_stats: XdebugGcStatsSettings,
+    pub library: XdebugLibrarySettings,
+    pub profiler: XdebugProfilerSettings,
+    pub tracing: XdebugTracingSettings,
+}
+impl<XdebugBaseSettings: Copy, XdebugCoverageSettings: Copy, XdebugDebuggerSettings: Copy, XdebugDevelopSettings: Copy, XdebugGcStatsSettings: Copy, XdebugLibrarySettings: Copy, XdebugProfilerSettings: Copy, XdebugTracingSettings: Copy> Copy for C2rustunnamed24V10<XdebugBaseSettings, XdebugCoverageSettings, XdebugDebuggerSettings, XdebugDevelopSettings, XdebugGcStatsSettings, XdebugLibrarySettings, XdebugProfilerSettings, XdebugTracingSettings> {}
+impl<XdebugBaseSettings: Copy, XdebugCoverageSettings: Copy, XdebugDebuggerSettings: Copy, XdebugDevelopSettings: Copy, XdebugGcStatsSettings: Copy, XdebugLibrarySettings: Copy, XdebugProfilerSettings: Copy, XdebugTracingSettings: Copy> Clone for C2rustunnamed24V10<XdebugBaseSettings, XdebugCoverageSettings, XdebugDebuggerSettings, XdebugDevelopSettings, XdebugGcStatsSettings, XdebugLibrarySettings, XdebugProfilerSettings, XdebugTracingSettings> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_25 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed25V8<Un1: Copy, Un2: Copy, ZendObject> {
+    pub column: core::ffi::c_int,
+    pub cls: Un1,
+    pub func: Un2,
+    pub into: *mut ZendObject,
+}
+impl<Un1: Copy, Un2: Copy, ZendObject> Copy for C2rustunnamed25V8<Un1, Un2, ZendObject> {}
+impl<Un1: Copy, Un2: Copy, ZendObject> Clone for C2rustunnamed25V8<Un1, Un2, ZendObject> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_26 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed26V6<ZendFcallInfoCache> {
+    pub fcc: ZendFcallInfoCache,
+}
+impl<ZendFcallInfoCache: Copy> Copy for C2rustunnamed26V6<ZendFcallInfoCache> {}
+impl<ZendFcallInfoCache: Copy> Clone for C2rustunnamed26V6<ZendFcallInfoCache> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_30 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed30V4<Zv: Copy, Hash: Copy, ZendRefcounted: Copy> {
+    pub zv: Zv,
+    pub ref_0: ZendRefcounted,
+    pub ht: Hash,
+}
+impl<Zv: Copy, Hash: Copy, ZendRefcounted: Copy> Copy for C2rustunnamed30V4<Zv, Hash, ZendRefcounted> {}
+impl<Zv: Copy, Hash: Copy, ZendRefcounted: Copy> Clone for C2rustunnamed30V4<Zv, Hash, ZendRefcounted> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_31 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed31V4 {
+    pub active: bool,
+    pub type_0: core::ffi::c_int,
+    pub fd: core::ffi::c_int,
+    pub msg: *mut core::ffi::c_char,
+    pub msglen: core::ffi::c_int,
+}
+impl Copy for C2rustunnamed31V4 {}
+impl Clone for C2rustunnamed31V4 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_32 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed32V4 {
+    pub no: core::ffi::c_int,
+}
+impl Copy for C2rustunnamed32V4 {}
+impl Clone for C2rustunnamed32V4 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_34 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed34V5 {
+    pub name: *mut core::ffi::c_char,
+    pub line: u64,
+}
+impl Copy for C2rustunnamed34V5 {}
+impl Clone for C2rustunnamed34V5 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_35 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed35V4<SyscallSlong: Copy> {
+    pub ru_nvcsw: core::ffi::c_long,
+    pub __ru_nvcsw_word: SyscallSlong,
+}
+impl<SyscallSlong: Copy> Copy for C2rustunnamed35V4<SyscallSlong> {}
+impl<SyscallSlong: Copy> Clone for C2rustunnamed35V4<SyscallSlong> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_36 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed36V4<SyscallSlong: Copy> {
+    pub ru_nsignals: core::ffi::c_long,
+    pub __ru_nsignals_word: SyscallSlong,
+}
+impl<SyscallSlong: Copy> Copy for C2rustunnamed36V4<SyscallSlong> {}
+impl<SyscallSlong: Copy> Clone for C2rustunnamed36V4<SyscallSlong> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

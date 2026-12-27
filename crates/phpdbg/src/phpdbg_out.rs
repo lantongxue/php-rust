@@ -488,13 +488,7 @@ pub type phpdbg_oplog_list = _phpdbg_oplog_list;
 pub type _phpdbg_oplog_list = php_zend_layout::PhpdbgOplogList<phpdbg_oplog_entry>;
 pub type phpdbg_watch_element = _phpdbg_watch_element;
 pub type _phpdbg_watch_element = php_zend_layout::PhpdbgWatchElement<C2RustUnnamed_30, zend_string, HashTable, phpdbg_watchpoint_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_30 {
-    pub zv: zval,
-    pub ref_0: zend_refcounted,
-    pub ht: HashTable,
-}
+pub type C2RustUnnamed_30 = php_zend_layout::C2rustunnamed30V4<zval, HashTable, zend_refcounted>;
 pub type phpdbg_watchpoint_t = _phpdbg_watchpoint_t;
 pub type _phpdbg_watchpoint_t = php_zend_layout::PhpdbgWatchpoint<C2RustUnnamed_32, C2RustUnnamed_31, HashTable, phpdbg_watchtype, zend_refcounted, phpdbg_watch_collision>;
 pub type C2RustUnnamed_31 = php_zend_layout::C2rustunnamed31V3<zend_string, zval, HashTable, Bucket, zend_refcounted>;
@@ -526,12 +520,7 @@ pub struct C2RustUnnamed_33 {
     pub class: *mut ::core::ffi::c_char,
     pub name: *mut ::core::ffi::c_char,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_34 {
-    pub name: *mut ::core::ffi::c_char,
-    pub line: zend_ulong,
-}
+pub type C2RustUnnamed_34 = php_zend_layout::C2rustunnamed34V5;
 pub type phpdbg_param_type = ::core::ffi::c_uint;
 pub const RUN_PARAM: phpdbg_param_type = 15;
 pub const ORIG_PARAM: phpdbg_param_type = 14;

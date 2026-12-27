@@ -1074,18 +1074,8 @@ pub union C2RustUnnamed_34 {
     pub ru_nivcsw: ::core::ffi::c_long,
     pub __ru_nivcsw_word: __syscall_slong_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_35 {
-    pub ru_nvcsw: ::core::ffi::c_long,
-    pub __ru_nvcsw_word: __syscall_slong_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_36 {
-    pub ru_nsignals: ::core::ffi::c_long,
-    pub __ru_nsignals_word: __syscall_slong_t,
-}
+pub type C2RustUnnamed_35 = php_zend_layout::C2rustunnamed35V4<__syscall_slong_t>;
+pub type C2RustUnnamed_36 = php_zend_layout::C2rustunnamed36V4<__syscall_slong_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_37 {

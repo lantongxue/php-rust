@@ -1154,12 +1154,7 @@ pub struct sunioncardOptions {
     pub limit: zend_long,
     pub approx: zend_bool,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_23 {
-    pub str_0: *const ::core::ffi::c_char,
-    pub len: size_t,
-}
+pub type C2RustUnnamed_23 = php_zend_layout::C2rustunnamed23V11;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct redisVAddOptions {

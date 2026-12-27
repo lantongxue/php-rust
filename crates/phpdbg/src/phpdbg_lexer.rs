@@ -474,15 +474,7 @@ pub type zend_phpdbg_globals = _zend_phpdbg_globals;
 pub type _zend_phpdbg_globals = php_zend_layout::ZendPhpdbgGlobals<C2RustUnnamed_32, C2RustUnnamed_31, zend_string, zval, HashTable, zend_execute_data, zend_op_array, FILE, zend_object, phpdbg_frame_t, phpdbg_lexer_data, phpdbg_param_t, sigaction, pthread_t, phpdbg_btree, phpdbg_watch_element, zend_file_handle, zend_compile_position, zend_arena, phpdbg_oplog_list, phpdbg_oplog_entry, php_stream, phpdbg_color_t, php_stream_wrapper, phpdbg_signal_safe_mem, sigjmp_buf>;
 pub type phpdbg_color_t = _phpdbg_color_t;
 pub type _phpdbg_color_t = php_zend_layout::PhpdbgColor;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_31 {
-    pub active: bool,
-    pub type_0: ::core::ffi::c_int,
-    pub fd: ::core::ffi::c_int,
-    pub msg: *mut ::core::ffi::c_char,
-    pub msglen: ::core::ffi::c_int,
-}
+pub type C2RustUnnamed_31 = php_zend_layout::C2rustunnamed31V4;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_32 {

@@ -1934,11 +1934,7 @@ pub struct php_curl {
     pub std: zend_object,
 }
 pub type _php_curlsh = php_zend_layout::PhpCurlsh<C2RustUnnamed_32, zend_object>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_32 {
-    pub no: ::core::ffi::c_int,
-}
+pub type C2RustUnnamed_32 = php_zend_layout::C2rustunnamed32V4;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _php_curl_error {
