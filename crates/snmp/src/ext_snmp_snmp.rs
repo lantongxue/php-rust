@@ -3047,9 +3047,7 @@ unsafe fn snmp_session_init(
         return false_0 != 0;
     }
     if timeout_argument_offset != -(1 as ::core::ffi::c_int) {
-        if timeout < -(1 as ::core::ffi::c_int) as zend_long
-            || timeout > LONG_MAX as zend_long
-        {
+        if !crate::snmp_core::timeout_valid(timeout) {
             zend_argument_value_error(
                 timeout_argument_offset as uint32_t,
                 b"must be between -1 and %ld\0" as *const u8
@@ -3058,9 +3056,7 @@ unsafe fn snmp_session_init(
             );
             return false_0 != 0;
         }
-        if retries < -(1 as ::core::ffi::c_int) as zend_long
-            || retries > INT_MAX as zend_long
-        {
+        if !crate::snmp_core::retries_valid(retries) {
             zend_argument_value_error(
                 (timeout_argument_offset + 1 as ::core::ffi::c_int) as uint32_t,
                 b"must be between -1 and %d\0" as *const u8
@@ -3238,7 +3234,7 @@ unsafe fn snmp_session_init(
                 let mut pport: *mut ::core::ffi::c_char = pptr
                     .offset(2 as ::core::ffi::c_int as isize);
                 tmp_port = atoi(pport);
-                if tmp_port < 0 as ::core::ffi::c_int || tmp_port > USHRT_MAX {
+                if !crate::snmp_core::remote_port_valid(tmp_port) {
                     zend_argument_value_error(
                         hostname_argument_offset as uint32_t,
                         b"remote port must be between 0 and %u\0" as *const u8
@@ -3265,7 +3261,7 @@ unsafe fn snmp_session_init(
             let mut pport_0: *mut ::core::ffi::c_char = pptr
                 .offset(1 as ::core::ffi::c_int as isize);
             tmp_port = atoi(pport_0);
-            if tmp_port < 0 as ::core::ffi::c_int || tmp_port > USHRT_MAX {
+            if !crate::snmp_core::remote_port_valid(tmp_port) {
                 zend_argument_value_error(
                     hostname_argument_offset as uint32_t,
                     b"remote port must be between 0 and %u\0" as *const u8

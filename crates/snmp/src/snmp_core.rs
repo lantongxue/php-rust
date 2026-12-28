@@ -53,6 +53,23 @@ pub fn priv_protocol(name: &[u8]) -> Option<usize> {
     }
 }
 
+/// Session timeout range -1..=LONG_MAX (microseconds,
+/// -1 = default), upstream bounds kept.
+pub fn timeout_valid(timeout: i64) -> bool {
+    (-1..=i64::MAX).contains(&timeout)
+}
+
+/// Session retries range -1..=INT_MAX (-1 = default).
+pub fn retries_valid(retries: i64) -> bool {
+    (-1..=2147483647).contains(&retries)
+}
+
+/// Remote port parsed from the hostname suffix,
+/// range 0..=USHRT_MAX.
+pub fn remote_port_valid(port: i32) -> bool {
+    (0..=65535).contains(&port)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -76,5 +93,17 @@ mod tests {
         assert_eq!(priv_protocol(b"AES128"), Some(1));
         assert_eq!(priv_protocol(b"aes"), Some(1));
         assert_eq!(priv_protocol(b"AES256"), None);
+        assert!(!timeout_valid(-2));
+        assert!(timeout_valid(-1));
+        assert!(timeout_valid(0));
+        assert!(timeout_valid(i64::MAX));
+        assert!(!retries_valid(-2));
+        assert!(retries_valid(-1));
+        assert!(retries_valid(2147483647));
+        assert!(!retries_valid(2147483648));
+        assert!(!remote_port_valid(-1));
+        assert!(remote_port_valid(0));
+        assert!(remote_port_valid(65535));
+        assert!(!remote_port_valid(65536));
     }
 }
