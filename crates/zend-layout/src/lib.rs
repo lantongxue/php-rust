@@ -1744,49 +1744,49 @@ impl<Zv, Res, Str, Ssize> PhpStream<Zv, Res, Str, Ssize> {
     pub fn is_persistent(&self) -> u16 {
         ((u16::from_le_bytes(self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error) >> 0) & 1) as u16
     }
-    pub fn set___exposed(&mut self, value: u16) {
+    pub const fn set___exposed(&mut self, value: u16) {
         let value = value as u16;
         let mut bits = u16::from_le_bytes(self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error);
         bits = (bits & !(1 << 4)) | ((value & 1) << 4);
         self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error = bits.to_le_bytes();
     }
-    pub fn set_eof(&mut self, value: u16) {
+    pub const fn set_eof(&mut self, value: u16) {
         let value = value as u16;
         let mut bits = u16::from_le_bytes(self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error);
         bits = (bits & !(1 << 3)) | ((value & 1) << 3);
         self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error = bits.to_le_bytes();
     }
-    pub fn set_fclose_stdiocast(&mut self, value: u16) {
+    pub const fn set_fclose_stdiocast(&mut self, value: u16) {
         let value = value as u16;
         let mut bits = u16::from_le_bytes(self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error);
         bits = (bits & !(3 << 5)) | ((value & 3) << 5);
         self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error = bits.to_le_bytes();
     }
-    pub fn set_fclose_stdiocast_flush_in_progress(&mut self, value: u16) {
+    pub const fn set_fclose_stdiocast_flush_in_progress(&mut self, value: u16) {
         let value = value as u16;
         let mut bits = u16::from_le_bytes(self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error);
         bits = (bits & !(1 << 8)) | ((value & 1) << 8);
         self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error = bits.to_le_bytes();
     }
-    pub fn set_has_buffered_data(&mut self, value: u16) {
+    pub const fn set_has_buffered_data(&mut self, value: u16) {
         let value = value as u16;
         let mut bits = u16::from_le_bytes(self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error);
         bits = (bits & !(1 << 7)) | ((value & 1) << 7);
         self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error = bits.to_le_bytes();
     }
-    pub fn set_in_free(&mut self, value: u16) {
+    pub const fn set_in_free(&mut self, value: u16) {
         let value = value as u16;
         let mut bits = u16::from_le_bytes(self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error);
         bits = (bits & !(3 << 1)) | ((value & 3) << 1);
         self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error = bits.to_le_bytes();
     }
-    pub fn set_is_persistent(&mut self, value: u16) {
+    pub const fn set_is_persistent(&mut self, value: u16) {
         let value = value as u16;
         let mut bits = u16::from_le_bytes(self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error);
         bits = (bits & !(1 << 0)) | ((value & 1) << 0);
         self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error = bits.to_le_bytes();
     }
-    pub fn set_fatal_error(&mut self, value: u16) {
+    pub const fn set_fatal_error(&mut self, value: u16) {
         let mut bits = u16::from_le_bytes(self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error);
         bits = (bits & !(1 << 9)) | ((value as u16 & 1) << 9);
         self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error = bits.to_le_bytes();
@@ -3239,14 +3239,14 @@ impl<Un, Str, Zv, Hash, ExecuteData, OpArray, Llist, VarName> FunctionStackEntry
     pub fn user_defined(&self) -> core::ffi::c_ushort {
         (u16::from_le_bytes(self.user_defined_level) & 1) as core::ffi::c_ushort
     }
-    pub fn set_user_defined(&mut self, val: core::ffi::c_ushort) {
+    pub const fn set_user_defined(&mut self, val: core::ffi::c_ushort) {
         let cur = u16::from_le_bytes(self.user_defined_level);
         self.user_defined_level = ((cur & !1u16) | (val as u16 & 1)).to_le_bytes();
     }
     pub fn level(&self) -> core::ffi::c_ushort {
         (u16::from_le_bytes(self.user_defined_level) >> 1) as core::ffi::c_ushort
     }
-    pub fn set_level(&mut self, val: core::ffi::c_ushort) {
+    pub const fn set_level(&mut self, val: core::ffi::c_ushort) {
         let cur = u16::from_le_bytes(self.user_defined_level);
         self.user_defined_level = ((cur & 1u16) | ((val as u16 & 0x7fff) << 1)).to_le_bytes();
     }
@@ -6735,19 +6735,19 @@ impl<ZendSsaPhi> ZendSsaVar<ZendSsaPhi> {
     pub fn alias(&self) -> u32 {
         ((self.no_val_scc_entry_alias_escape_state[0] >> 2) & 0b11) as u32
     }
-    pub fn set_escape_state(&mut self, value: u32) {
+    pub const fn set_escape_state(&mut self, value: u32) {
         let b = &mut self.no_val_scc_entry_alias_escape_state[0];
         *b = (*b & !(0b11 << 4)) | (((value as u8) & 0b11) << 4);
     }
-    pub fn set_no_val(&mut self, value: bool) {
+    pub const fn set_no_val(&mut self, value: bool) {
         let b = &mut self.no_val_scc_entry_alias_escape_state[0];
         *b = (*b & !1) | (value as u8);
     }
-    pub fn set_scc_entry(&mut self, value: bool) {
+    pub const fn set_scc_entry(&mut self, value: bool) {
         let b = &mut self.no_val_scc_entry_alias_escape_state[0];
         *b = (*b & !(1 << 1)) | ((value as u8) << 1);
     }
-    pub fn set_alias(&mut self, value: u32) {
+    pub const fn set_alias(&mut self, value: u32) {
         let b = &mut self.no_val_scc_entry_alias_escape_state[0];
         *b = (*b & !(0b11 << 2)) | (((value as u8) & 0b11) << 2);
     }
@@ -6762,18 +6762,18 @@ impl<ZendSsaRange, ZendClassEntry> ZendSsaVarInfo<ZendSsaRange, ZendClassEntry> 
     pub fn use_as_double(&self) -> bool {
         (self.has_range_is_instanceof_recursive_use_as_double_delayed_fetch_this_avoid_refcounting_guarded_reference_indirect_reference[0] >> 3) & 1 != 0
     }
-    pub fn set_has_range(&mut self, value: bool) {
+    pub const fn set_has_range(&mut self, value: bool) {
         let b = &mut self.has_range_is_instanceof_recursive_use_as_double_delayed_fetch_this_avoid_refcounting_guarded_reference_indirect_reference[0];
         *b = (*b & !1) | (value as u8);
     }
-    pub fn set_is_instanceof(&mut self, value: bool) {
+    pub const fn set_is_instanceof(&mut self, value: bool) {
         let b = &mut self.has_range_is_instanceof_recursive_use_as_double_delayed_fetch_this_avoid_refcounting_guarded_reference_indirect_reference[0];
         *b = (*b & !(1 << 1)) | ((value as u8) << 1);
     }
     pub fn recursive(&self) -> bool {
         (self.has_range_is_instanceof_recursive_use_as_double_delayed_fetch_this_avoid_refcounting_guarded_reference_indirect_reference[0] >> 2) & 1 != 0
     }
-    pub fn set_use_as_double(&mut self, value: bool) {
+    pub const fn set_use_as_double(&mut self, value: bool) {
         let b = &mut self.has_range_is_instanceof_recursive_use_as_double_delayed_fetch_this_avoid_refcounting_guarded_reference_indirect_reference[0];
         *b = (*b & !(1 << 3)) | ((value as u8) << 3);
     }
@@ -6961,7 +6961,7 @@ impl<A, B, C, D, E, F> PhpHashOps<A, B, C, D, E, F> {
     pub fn is_crypto(&self) -> core::ffi::c_uint {
         (self.is_crypto[0] & 1) as core::ffi::c_uint
     }
-    pub fn set_is_crypto(&mut self, v: core::ffi::c_uint) {
+    pub const fn set_is_crypto(&mut self, v: core::ffi::c_uint) {
         self.is_crypto[0] = (self.is_crypto[0] & !1) | (v as u8 & 1);
     }
 }
@@ -7939,7 +7939,7 @@ impl<H, S, M> PharArchiveData<H, S, M> {
     pub fn is_temporary_alias(&self) -> u32 {
         ((u16::from_le_bytes(self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent) >> 0) & 1) as u32
     }
-    pub fn set_is_temporary_alias(&mut self, value: u32) {
+    pub const fn set_is_temporary_alias(&mut self, value: u32) {
         let value = value as u16;
         let mut bits = u16::from_le_bytes(self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent);
         bits = (bits & !(1 << 0)) | ((value & 1) << 0);
@@ -7948,7 +7948,7 @@ impl<H, S, M> PharArchiveData<H, S, M> {
     pub fn is_modified(&self) -> u32 {
         ((u16::from_le_bytes(self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent) >> 1) & 1) as u32
     }
-    pub fn set_is_modified(&mut self, value: u32) {
+    pub const fn set_is_modified(&mut self, value: u32) {
         let value = value as u16;
         let mut bits = u16::from_le_bytes(self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent);
         bits = (bits & !(1 << 1)) | ((value & 1) << 1);
@@ -7957,7 +7957,7 @@ impl<H, S, M> PharArchiveData<H, S, M> {
     pub fn is_writeable(&self) -> u32 {
         ((u16::from_le_bytes(self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent) >> 2) & 1) as u32
     }
-    pub fn set_is_writeable(&mut self, value: u32) {
+    pub const fn set_is_writeable(&mut self, value: u32) {
         let value = value as u16;
         let mut bits = u16::from_le_bytes(self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent);
         bits = (bits & !(1 << 2)) | ((value & 1) << 2);
@@ -7966,7 +7966,7 @@ impl<H, S, M> PharArchiveData<H, S, M> {
     pub fn is_brandnew(&self) -> u32 {
         ((u16::from_le_bytes(self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent) >> 3) & 1) as u32
     }
-    pub fn set_is_brandnew(&mut self, value: u32) {
+    pub const fn set_is_brandnew(&mut self, value: u32) {
         let value = value as u16;
         let mut bits = u16::from_le_bytes(self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent);
         bits = (bits & !(1 << 3)) | ((value & 1) << 3);
@@ -7975,7 +7975,7 @@ impl<H, S, M> PharArchiveData<H, S, M> {
     pub fn donotflush(&self) -> u32 {
         ((u16::from_le_bytes(self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent) >> 4) & 1) as u32
     }
-    pub fn set_donotflush(&mut self, value: u32) {
+    pub const fn set_donotflush(&mut self, value: u32) {
         let value = value as u16;
         let mut bits = u16::from_le_bytes(self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent);
         bits = (bits & !(1 << 4)) | ((value & 1) << 4);
@@ -7984,7 +7984,7 @@ impl<H, S, M> PharArchiveData<H, S, M> {
     pub fn is_zip(&self) -> u32 {
         ((u16::from_le_bytes(self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent) >> 5) & 1) as u32
     }
-    pub fn set_is_zip(&mut self, value: u32) {
+    pub const fn set_is_zip(&mut self, value: u32) {
         let value = value as u16;
         let mut bits = u16::from_le_bytes(self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent);
         bits = (bits & !(1 << 5)) | ((value & 1) << 5);
@@ -7993,7 +7993,7 @@ impl<H, S, M> PharArchiveData<H, S, M> {
     pub fn is_tar(&self) -> u32 {
         ((u16::from_le_bytes(self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent) >> 6) & 1) as u32
     }
-    pub fn set_is_tar(&mut self, value: u32) {
+    pub const fn set_is_tar(&mut self, value: u32) {
         let value = value as u16;
         let mut bits = u16::from_le_bytes(self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent);
         bits = (bits & !(1 << 6)) | ((value & 1) << 6);
@@ -8002,7 +8002,7 @@ impl<H, S, M> PharArchiveData<H, S, M> {
     pub fn is_data(&self) -> u32 {
         ((u16::from_le_bytes(self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent) >> 7) & 1) as u32
     }
-    pub fn set_is_data(&mut self, value: u32) {
+    pub const fn set_is_data(&mut self, value: u32) {
         let value = value as u16;
         let mut bits = u16::from_le_bytes(self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent);
         bits = (bits & !(1 << 7)) | ((value & 1) << 7);
@@ -8011,7 +8011,7 @@ impl<H, S, M> PharArchiveData<H, S, M> {
     pub fn is_persistent(&self) -> u32 {
         ((u16::from_le_bytes(self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent) >> 8) & 1) as u32
     }
-    pub fn set_is_persistent(&mut self, value: u32) {
+    pub const fn set_is_persistent(&mut self, value: u32) {
         let value = value as u16;
         let mut bits = u16::from_le_bytes(self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent);
         bits = (bits & !(1 << 8)) | ((value & 1) << 8);
@@ -8023,7 +8023,7 @@ impl<A, B, C, D, E> PharEntryInfo<A, B, C, D, E> {
     pub fn is_crc_checked(&self) -> u32 {
         ((u16::from_le_bytes(self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent) >> 0) & 1) as u32
     }
-    pub fn set_is_crc_checked(&mut self, value: u32) {
+    pub const fn set_is_crc_checked(&mut self, value: u32) {
         let value = value as u16;
         let mut bits = u16::from_le_bytes(self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent);
         bits = (bits & !(1 << 0)) | ((value & 1) << 0);
@@ -8032,7 +8032,7 @@ impl<A, B, C, D, E> PharEntryInfo<A, B, C, D, E> {
     pub fn is_modified(&self) -> u32 {
         ((u16::from_le_bytes(self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent) >> 1) & 1) as u32
     }
-    pub fn set_is_modified(&mut self, value: u32) {
+    pub const fn set_is_modified(&mut self, value: u32) {
         let value = value as u16;
         let mut bits = u16::from_le_bytes(self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent);
         bits = (bits & !(1 << 1)) | ((value & 1) << 1);
@@ -8041,7 +8041,7 @@ impl<A, B, C, D, E> PharEntryInfo<A, B, C, D, E> {
     pub fn is_deleted(&self) -> u32 {
         ((u16::from_le_bytes(self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent) >> 2) & 1) as u32
     }
-    pub fn set_is_deleted(&mut self, value: u32) {
+    pub const fn set_is_deleted(&mut self, value: u32) {
         let value = value as u16;
         let mut bits = u16::from_le_bytes(self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent);
         bits = (bits & !(1 << 2)) | ((value & 1) << 2);
@@ -8050,7 +8050,7 @@ impl<A, B, C, D, E> PharEntryInfo<A, B, C, D, E> {
     pub fn is_dir(&self) -> u32 {
         ((u16::from_le_bytes(self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent) >> 3) & 1) as u32
     }
-    pub fn set_is_dir(&mut self, value: u32) {
+    pub const fn set_is_dir(&mut self, value: u32) {
         let value = value as u16;
         let mut bits = u16::from_le_bytes(self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent);
         bits = (bits & !(1 << 3)) | ((value & 1) << 3);
@@ -8059,7 +8059,7 @@ impl<A, B, C, D, E> PharEntryInfo<A, B, C, D, E> {
     pub fn is_mounted(&self) -> u32 {
         ((u16::from_le_bytes(self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent) >> 4) & 1) as u32
     }
-    pub fn set_is_mounted(&mut self, value: u32) {
+    pub const fn set_is_mounted(&mut self, value: u32) {
         let value = value as u16;
         let mut bits = u16::from_le_bytes(self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent);
         bits = (bits & !(1 << 4)) | ((value & 1) << 4);
@@ -8068,7 +8068,7 @@ impl<A, B, C, D, E> PharEntryInfo<A, B, C, D, E> {
     pub fn is_temp_dir(&self) -> u32 {
         ((u16::from_le_bytes(self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent) >> 5) & 1) as u32
     }
-    pub fn set_is_temp_dir(&mut self, value: u32) {
+    pub const fn set_is_temp_dir(&mut self, value: u32) {
         let value = value as u16;
         let mut bits = u16::from_le_bytes(self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent);
         bits = (bits & !(1 << 5)) | ((value & 1) << 5);
@@ -8077,7 +8077,7 @@ impl<A, B, C, D, E> PharEntryInfo<A, B, C, D, E> {
     pub fn is_tar(&self) -> u32 {
         ((u16::from_le_bytes(self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent) >> 6) & 1) as u32
     }
-    pub fn set_is_tar(&mut self, value: u32) {
+    pub const fn set_is_tar(&mut self, value: u32) {
         let value = value as u16;
         let mut bits = u16::from_le_bytes(self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent);
         bits = (bits & !(1 << 6)) | ((value & 1) << 6);
@@ -8086,7 +8086,7 @@ impl<A, B, C, D, E> PharEntryInfo<A, B, C, D, E> {
     pub fn is_zip(&self) -> u32 {
         ((u16::from_le_bytes(self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent) >> 7) & 1) as u32
     }
-    pub fn set_is_zip(&mut self, value: u32) {
+    pub const fn set_is_zip(&mut self, value: u32) {
         let value = value as u16;
         let mut bits = u16::from_le_bytes(self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent);
         bits = (bits & !(1 << 7)) | ((value & 1) << 7);
@@ -8095,7 +8095,7 @@ impl<A, B, C, D, E> PharEntryInfo<A, B, C, D, E> {
     pub fn is_persistent(&self) -> u32 {
         ((u16::from_le_bytes(self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent) >> 8) & 1) as u32
     }
-    pub fn set_is_persistent(&mut self, value: u32) {
+    pub const fn set_is_persistent(&mut self, value: u32) {
         let value = value as u16;
         let mut bits = u16::from_le_bytes(self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent);
         bits = (bits & !(1 << 8)) | ((value & 1) << 8);
@@ -20984,7 +20984,7 @@ impl<Time> RealpathCacheBucketV2<Time> {
     pub fn is_dir(&self) -> u8 {
         self.is_dir[0] & 1
     }
-    pub fn set_is_dir(&mut self, value: u8) {
+    pub const fn set_is_dir(&mut self, value: u8) {
         self.is_dir[0] = (self.is_dir[0] & !1) | (value & 1);
     }
 }
@@ -21008,7 +21008,7 @@ impl<Un1, Un2, Un3> PhpStreamXportParamV2<Un1, Un2, Un3> {
     pub fn want_addr(&self) -> u32 {
         ((u8::from_le_bytes(self.want_addr_want_textaddr_want_errortext_how) >> 0) & 1) as u32
     }
-    pub fn set_want_addr(&mut self, value: u32) {
+    pub const fn set_want_addr(&mut self, value: u32) {
         let value = value as u8;
         let mut bits = u8::from_le_bytes(self.want_addr_want_textaddr_want_errortext_how);
         bits = (bits & !(1 << 0)) | ((value & 1) << 0);
@@ -21017,7 +21017,7 @@ impl<Un1, Un2, Un3> PhpStreamXportParamV2<Un1, Un2, Un3> {
     pub fn want_textaddr(&self) -> u32 {
         ((u8::from_le_bytes(self.want_addr_want_textaddr_want_errortext_how) >> 1) & 1) as u32
     }
-    pub fn set_want_textaddr(&mut self, value: u32) {
+    pub const fn set_want_textaddr(&mut self, value: u32) {
         let value = value as u8;
         let mut bits = u8::from_le_bytes(self.want_addr_want_textaddr_want_errortext_how);
         bits = (bits & !(1 << 1)) | ((value & 1) << 1);
@@ -21026,7 +21026,7 @@ impl<Un1, Un2, Un3> PhpStreamXportParamV2<Un1, Un2, Un3> {
     pub fn want_errortext(&self) -> u32 {
         ((u8::from_le_bytes(self.want_addr_want_textaddr_want_errortext_how) >> 2) & 1) as u32
     }
-    pub fn set_want_errortext(&mut self, value: u32) {
+    pub const fn set_want_errortext(&mut self, value: u32) {
         let value = value as u8;
         let mut bits = u8::from_le_bytes(self.want_addr_want_textaddr_want_errortext_how);
         bits = (bits & !(1 << 2)) | ((value & 1) << 2);
@@ -21035,7 +21035,7 @@ impl<Un1, Un2, Un3> PhpStreamXportParamV2<Un1, Un2, Un3> {
     pub fn how(&self) -> u32 {
         ((u8::from_le_bytes(self.want_addr_want_textaddr_want_errortext_how) >> 3) & 3) as u32
     }
-    pub fn set_how(&mut self, value: u32) {
+    pub const fn set_how(&mut self, value: u32) {
         let value = value as u8;
         let mut bits = u8::from_le_bytes(self.want_addr_want_textaddr_want_errortext_how);
         bits = (bits & !(3 << 3)) | ((value & 3) << 3);
@@ -21100,7 +21100,7 @@ impl<ZlogStreamBuffer> ZlogStreamV3<ZlogStreamBuffer> {
     pub fn use_syslog(&self) -> u32 {
         ((u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger) >> 0) & 1) as u32
     }
-    pub fn set_use_syslog(&mut self, value: u32) {
+    pub const fn set_use_syslog(&mut self, value: u32) {
         let value = value as u16;
         let mut bits = u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger);
         bits = (bits & !(1 << 0)) | ((value & 1) << 0);
@@ -21109,7 +21109,7 @@ impl<ZlogStreamBuffer> ZlogStreamV3<ZlogStreamBuffer> {
     pub fn use_fd(&self) -> u32 {
         ((u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger) >> 1) & 1) as u32
     }
-    pub fn set_use_fd(&mut self, value: u32) {
+    pub const fn set_use_fd(&mut self, value: u32) {
         let value = value as u16;
         let mut bits = u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger);
         bits = (bits & !(1 << 1)) | ((value & 1) << 1);
@@ -21118,7 +21118,7 @@ impl<ZlogStreamBuffer> ZlogStreamV3<ZlogStreamBuffer> {
     pub fn use_buffer(&self) -> u32 {
         ((u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger) >> 2) & 1) as u32
     }
-    pub fn set_use_buffer(&mut self, value: u32) {
+    pub const fn set_use_buffer(&mut self, value: u32) {
         let value = value as u16;
         let mut bits = u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger);
         bits = (bits & !(1 << 2)) | ((value & 1) << 2);
@@ -21127,7 +21127,7 @@ impl<ZlogStreamBuffer> ZlogStreamV3<ZlogStreamBuffer> {
     pub fn use_stderr(&self) -> u32 {
         ((u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger) >> 3) & 1) as u32
     }
-    pub fn set_use_stderr(&mut self, value: u32) {
+    pub const fn set_use_stderr(&mut self, value: u32) {
         let value = value as u16;
         let mut bits = u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger);
         bits = (bits & !(1 << 3)) | ((value & 1) << 3);
@@ -21136,7 +21136,7 @@ impl<ZlogStreamBuffer> ZlogStreamV3<ZlogStreamBuffer> {
     pub fn prefix_buffer(&self) -> u32 {
         ((u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger) >> 4) & 1) as u32
     }
-    pub fn set_prefix_buffer(&mut self, value: u32) {
+    pub const fn set_prefix_buffer(&mut self, value: u32) {
         let value = value as u16;
         let mut bits = u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger);
         bits = (bits & !(1 << 4)) | ((value & 1) << 4);
@@ -21145,7 +21145,7 @@ impl<ZlogStreamBuffer> ZlogStreamV3<ZlogStreamBuffer> {
     pub fn finished(&self) -> u32 {
         ((u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger) >> 5) & 1) as u32
     }
-    pub fn set_finished(&mut self, value: u32) {
+    pub const fn set_finished(&mut self, value: u32) {
         let value = value as u16;
         let mut bits = u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger);
         bits = (bits & !(1 << 5)) | ((value & 1) << 5);
@@ -21154,7 +21154,7 @@ impl<ZlogStreamBuffer> ZlogStreamV3<ZlogStreamBuffer> {
     pub fn full(&self) -> u32 {
         ((u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger) >> 6) & 1) as u32
     }
-    pub fn set_full(&mut self, value: u32) {
+    pub const fn set_full(&mut self, value: u32) {
         let value = value as u16;
         let mut bits = u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger);
         bits = (bits & !(1 << 6)) | ((value & 1) << 6);
@@ -21163,7 +21163,7 @@ impl<ZlogStreamBuffer> ZlogStreamV3<ZlogStreamBuffer> {
     pub fn wrap(&self) -> u32 {
         ((u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger) >> 7) & 1) as u32
     }
-    pub fn set_wrap(&mut self, value: u32) {
+    pub const fn set_wrap(&mut self, value: u32) {
         let value = value as u16;
         let mut bits = u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger);
         bits = (bits & !(1 << 7)) | ((value & 1) << 7);
@@ -21172,7 +21172,7 @@ impl<ZlogStreamBuffer> ZlogStreamV3<ZlogStreamBuffer> {
     pub fn msg_quote(&self) -> u32 {
         ((u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger) >> 8) & 1) as u32
     }
-    pub fn set_msg_quote(&mut self, value: u32) {
+    pub const fn set_msg_quote(&mut self, value: u32) {
         let value = value as u16;
         let mut bits = u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger);
         bits = (bits & !(1 << 8)) | ((value & 1) << 8);
@@ -21181,7 +21181,7 @@ impl<ZlogStreamBuffer> ZlogStreamV3<ZlogStreamBuffer> {
     pub fn decorate(&self) -> u32 {
         ((u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger) >> 9) & 1) as u32
     }
-    pub fn set_decorate(&mut self, value: u32) {
+    pub const fn set_decorate(&mut self, value: u32) {
         let value = value as u16;
         let mut bits = u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger);
         bits = (bits & !(1 << 9)) | ((value & 1) << 9);
@@ -21190,7 +21190,7 @@ impl<ZlogStreamBuffer> ZlogStreamV3<ZlogStreamBuffer> {
     pub fn is_stdout(&self) -> u32 {
         ((u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger) >> 10) & 1) as u32
     }
-    pub fn set_is_stdout(&mut self, value: u32) {
+    pub const fn set_is_stdout(&mut self, value: u32) {
         let value = value as u16;
         let mut bits = u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger);
         bits = (bits & !(1 << 10)) | ((value & 1) << 10);
@@ -21199,7 +21199,7 @@ impl<ZlogStreamBuffer> ZlogStreamV3<ZlogStreamBuffer> {
     pub fn over_limit(&self) -> u32 {
         ((u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger) >> 11) & 1) as u32
     }
-    pub fn set_over_limit(&mut self, value: u32) {
+    pub const fn set_over_limit(&mut self, value: u32) {
         let value = value as u16;
         let mut bits = u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger);
         bits = (bits & !(1 << 11)) | ((value & 1) << 11);
@@ -21208,7 +21208,7 @@ impl<ZlogStreamBuffer> ZlogStreamV3<ZlogStreamBuffer> {
     pub fn use_external_logger(&self) -> u32 {
         ((u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger) >> 12) & 1) as u32
     }
-    pub fn set_use_external_logger(&mut self, value: u32) {
+    pub const fn set_use_external_logger(&mut self, value: u32) {
         let value = value as u16;
         let mut bits = u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger);
         bits = (bits & !(1 << 12)) | ((value & 1) << 12);
@@ -21238,7 +21238,7 @@ impl PhpOutputBufferV3 {
     pub fn free(&self) -> u32 {
         ((u32::from_le_bytes(self.free__reserved) >> 0) & 1) as u32
     }
-    pub fn set_free(&mut self, value: u32) {
+    pub const fn set_free(&mut self, value: u32) {
         let value = value as u32;
         let mut bits = u32::from_le_bytes(self.free__reserved);
         bits = (bits & !(1 << 0)) | ((value & 1) << 0);
@@ -21247,7 +21247,7 @@ impl PhpOutputBufferV3 {
     pub fn _reserved(&self) -> u32 {
         ((u32::from_le_bytes(self.free__reserved) >> 1) & 2147483647) as u32
     }
-    pub fn set__reserved(&mut self, value: u32) {
+    pub const fn set__reserved(&mut self, value: u32) {
         let value = value as u32;
         let mut bits = u32::from_le_bytes(self.free__reserved);
         bits = (bits & !(2147483647 << 1)) | ((value & 2147483647) << 1);
@@ -21308,7 +21308,7 @@ impl<Mysqlnd, PdoMysqlErrorInfo> PdoMysqlDbHandleV2<Mysqlnd, PdoMysqlErrorInfo> 
     pub fn assume_national_character_set_strings(&self) -> ::core::ffi::c_uint {
         ((u8::from_le_bytes(self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile) >> 0) & 1) as ::core::ffi::c_uint
     }
-    pub fn set_assume_national_character_set_strings(&mut self, value: ::core::ffi::c_uint) {
+    pub const fn set_assume_national_character_set_strings(&mut self, value: ::core::ffi::c_uint) {
         let mut bits = u8::from_le_bytes(self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile);
         bits = (bits & !(1 << 0)) | ((value as u8 & 1) << 0);
         self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile = bits.to_le_bytes();
@@ -21316,7 +21316,7 @@ impl<Mysqlnd, PdoMysqlErrorInfo> PdoMysqlDbHandleV2<Mysqlnd, PdoMysqlErrorInfo> 
     pub fn attached(&self) -> ::core::ffi::c_uint {
         ((u8::from_le_bytes(self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile) >> 1) & 1) as ::core::ffi::c_uint
     }
-    pub fn set_attached(&mut self, value: ::core::ffi::c_uint) {
+    pub const fn set_attached(&mut self, value: ::core::ffi::c_uint) {
         let mut bits = u8::from_le_bytes(self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile);
         bits = (bits & !(1 << 1)) | ((value as u8 & 1) << 1);
         self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile = bits.to_le_bytes();
@@ -21324,7 +21324,7 @@ impl<Mysqlnd, PdoMysqlErrorInfo> PdoMysqlDbHandleV2<Mysqlnd, PdoMysqlErrorInfo> 
     pub fn buffered(&self) -> ::core::ffi::c_uint {
         ((u8::from_le_bytes(self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile) >> 2) & 1) as ::core::ffi::c_uint
     }
-    pub fn set_buffered(&mut self, value: ::core::ffi::c_uint) {
+    pub const fn set_buffered(&mut self, value: ::core::ffi::c_uint) {
         let mut bits = u8::from_le_bytes(self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile);
         bits = (bits & !(1 << 2)) | ((value as u8 & 1) << 2);
         self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile = bits.to_le_bytes();
@@ -21332,7 +21332,7 @@ impl<Mysqlnd, PdoMysqlErrorInfo> PdoMysqlDbHandleV2<Mysqlnd, PdoMysqlErrorInfo> 
     pub fn emulate_prepare(&self) -> ::core::ffi::c_uint {
         ((u8::from_le_bytes(self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile) >> 3) & 1) as ::core::ffi::c_uint
     }
-    pub fn set_emulate_prepare(&mut self, value: ::core::ffi::c_uint) {
+    pub const fn set_emulate_prepare(&mut self, value: ::core::ffi::c_uint) {
         let mut bits = u8::from_le_bytes(self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile);
         bits = (bits & !(1 << 3)) | ((value as u8 & 1) << 3);
         self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile = bits.to_le_bytes();
@@ -21340,7 +21340,7 @@ impl<Mysqlnd, PdoMysqlErrorInfo> PdoMysqlDbHandleV2<Mysqlnd, PdoMysqlErrorInfo> 
     pub fn fetch_table_names(&self) -> ::core::ffi::c_uint {
         ((u8::from_le_bytes(self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile) >> 4) & 1) as ::core::ffi::c_uint
     }
-    pub fn set_fetch_table_names(&mut self, value: ::core::ffi::c_uint) {
+    pub const fn set_fetch_table_names(&mut self, value: ::core::ffi::c_uint) {
         let mut bits = u8::from_le_bytes(self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile);
         bits = (bits & !(1 << 4)) | ((value as u8 & 1) << 4);
         self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile = bits.to_le_bytes();
@@ -21348,7 +21348,7 @@ impl<Mysqlnd, PdoMysqlErrorInfo> PdoMysqlDbHandleV2<Mysqlnd, PdoMysqlErrorInfo> 
     pub fn local_infile(&self) -> ::core::ffi::c_uint {
         ((u8::from_le_bytes(self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile) >> 5) & 1) as ::core::ffi::c_uint
     }
-    pub fn set_local_infile(&mut self, value: ::core::ffi::c_uint) {
+    pub const fn set_local_infile(&mut self, value: ::core::ffi::c_uint) {
         let mut bits = u8::from_le_bytes(self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile);
         bits = (bits & !(1 << 5)) | ((value as u8 & 1) << 5);
         self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile = bits.to_le_bytes();

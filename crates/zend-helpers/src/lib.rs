@@ -31,6 +31,7 @@ pub type HashTable = NominalArray;
 /// Callers must only wrap genuinely read-only tables; the
 /// census guards exclude any table with an assignment,
 /// `&raw mut`/`&raw const`, or `as_mut_ptr` reference.
+#[repr(transparent)]
 pub struct SyncStatic<T>(pub T);
 // SAFETY: wrapped tables are read-only by the census guards
 // above; sharing them across threads only shares reads.
