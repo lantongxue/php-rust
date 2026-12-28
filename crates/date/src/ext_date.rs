@@ -1139,17 +1139,13 @@ pub const IS_OBJECT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const IS_REFERENCE: ::core::ffi::c_int = 10;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zval_get_type(mut pz: *const zval) -> uint8_t {
-    return (*pz).u1.v.type_0;
-}
+use php_zend_helpers::zval_get_type;
+
 pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zval_gc_flags(mut gc_type_info: uint32_t) -> uint32_t {
-    return gc_type_info >> GC_FLAGS_SHIFT & (GC_FLAGS_MASK >> GC_FLAGS_SHIFT) as uint32_t;
-}
+use php_zend_helpers::zval_gc_flags;
+
 pub const GC_NOT_COLLECTABLE: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int;
 pub const GC_IMMUTABLE: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int;
@@ -1176,14 +1172,8 @@ pub const IS_OBJ_LAZY_PROXY: ::core::ffi::c_uint =
 unsafe extern "C" fn zend_gc_refcount(mut p: *const zend_refcounted_h) -> uint32_t {
     return (*p).refcount;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_gc_set_refcount(
-    mut p: *mut zend_refcounted_h,
-    mut rc: uint32_t,
-) -> uint32_t {
-    (*p).refcount = rc;
-    return (*p).refcount;
-}
+use php_zend_helpers::zend_gc_set_refcount;
+
 #[inline(always)]
 unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
     (*p).refcount = (*p).refcount.wrapping_add(1);
@@ -1201,11 +1191,8 @@ unsafe extern "C" fn zend_gc_try_delref(mut p: *mut zend_refcounted_h) {
         (*p).refcount = (*p).refcount.wrapping_sub(1);
     }
 }
-#[inline(always)]
-unsafe extern "C" fn zend_gc_delref(mut p: *mut zend_refcounted_h) -> uint32_t {
-    (*p).refcount = (*p).refcount.wrapping_sub(1);
-    return (*p).refcount;
-}
+use php_zend_helpers::zend_gc_delref;
+
 #[inline(always)]
 unsafe extern "C" fn zval_addref_p(mut pz: *mut zval) -> uint32_t {
     return zend_gc_addref(&raw mut (*(*pz).value.counted).gc);

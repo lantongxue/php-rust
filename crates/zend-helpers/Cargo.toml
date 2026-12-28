@@ -1,0 +1,14 @@
+[package]
+name = "php-zend-helpers"
+version = "0.1.0"
+edition = "2021"
+description = "Canonical Zend inline helpers (zval/GC/string/hash) replacing per-TU duplicated private definitions (pure-Rust line round 111); FFI quarantine crate, bodies dereference raw pointers"
+license = "PHP-3.01"
+
+[lib]
+name = "php_zend_helpers"
+path = "src/lib.rs"
+
+[dependencies]
+php-zend-layout = { path = "../zend-layout" }
+php-zend-type-core = { path = "../zend-type-core" }
