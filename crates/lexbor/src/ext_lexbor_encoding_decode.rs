@@ -4603,7 +4603,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_default_single(
     return lxb_encoding_decode_utf_8_single(ctx, data, end);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_auto_single(
+pub extern "C" fn lxb_encoding_decode_auto_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -4611,7 +4611,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_auto_single(
     return LXB_ENCODING_DECODE_ERROR as ::core::ffi::c_int as lxb_codepoint_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_undefined_single(
+pub extern "C" fn lxb_encoding_decode_undefined_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -5978,7 +5978,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_valid_utf_8_single_reverse(
     return LXB_ENCODING_DECODE_ERROR as ::core::ffi::c_int as lxb_codepoint_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_utf_8_length(
+pub extern "C" fn lxb_encoding_decode_utf_8_length(
     mut data: lxb_char_t,
 ) -> uint8_t {
     if (data as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
@@ -6196,7 +6196,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_macintosh_single(
         .codepoint;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_replacement_single(
+pub extern "C" fn lxb_encoding_decode_replacement_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,

@@ -672,7 +672,7 @@ pub unsafe extern "C" fn php_json_encode(
         json_globals.encode_max_depth as zend_long,
     );
 }
-unsafe extern "C" fn php_json_get_error_msg(
+extern "C" fn php_json_get_error_msg(
     mut error_code: php_json_error_code,
 ) -> *const ::core::ffi::c_char {
     match error_code as ::core::ffi::c_uint {

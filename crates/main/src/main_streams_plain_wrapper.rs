@@ -3072,7 +3072,7 @@ pub const LOCK_UN: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const MAP_FAILED: *mut ::core::ffi::c_void =
     -(1 as ::core::ffi::c_int) as *mut ::core::ffi::c_void;
 #[inline]
-unsafe extern "C" fn gnu_dev_major(mut __dev: __dev_t) -> ::core::ffi::c_uint {
+extern "C" fn gnu_dev_major(mut __dev: __dev_t) -> ::core::ffi::c_uint {
     let mut __major: ::core::ffi::c_uint = 0;
     __major = ((__dev & 0xfff00 as ::core::ffi::c_uint as __dev_t) >> 8 as ::core::ffi::c_int)
         as ::core::ffi::c_uint;
@@ -3082,7 +3082,7 @@ unsafe extern "C" fn gnu_dev_major(mut __dev: __dev_t) -> ::core::ffi::c_uint {
     return __major;
 }
 #[inline]
-unsafe extern "C" fn gnu_dev_minor(mut __dev: __dev_t) -> ::core::ffi::c_uint {
+extern "C" fn gnu_dev_minor(mut __dev: __dev_t) -> ::core::ffi::c_uint {
     let mut __minor: ::core::ffi::c_uint = 0;
     __minor = ((__dev & 0xff as ::core::ffi::c_uint as __dev_t) >> 0 as ::core::ffi::c_int)
         as ::core::ffi::c_uint;

@@ -63,7 +63,7 @@ unsafe fn dfo_fetch_constructed(object: *mut zval) -> *mut dateformatter_object_
     }
     dfo
 }
-unsafe fn dfo_intern(dfo: *mut dateformatter_object_layout) -> *mut intl_object_layout {
+fn dfo_intern(dfo: *mut dateformatter_object_layout) -> *mut intl_object_layout {
     dfo as *mut intl_object_layout
 }
 
@@ -1545,7 +1545,7 @@ unsafe fn utf8_offset_to_utf16(
 }
 
 /// intl_convert_utf16_offset_to_utf8
-unsafe fn utf16_offset_to_utf8(text_u: &[u16], parse_pos: i32) -> i32 {
+fn utf16_offset_to_utf8(text_u: &[u16], parse_pos: i32) -> i32 {
     if php_zend_type_core::value_is_negative(parse_pos) {
         return parse_pos;
     }

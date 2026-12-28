@@ -223,7 +223,7 @@ unsafe extern "C" fn lxb_punycode_decode_realloc(
     *end = tmp.offset(nsize as isize);
     return tmp.offset(cur_size as isize);
 }
-unsafe extern "C" fn lxb_punycode_encode_digit(mut d: size_t) -> ::core::ffi::c_char {
+extern "C" fn lxb_punycode_encode_digit(mut d: size_t) -> ::core::ffi::c_char {
     return d
         .wrapping_add(22 as size_t)
         .wrapping_add(
@@ -231,7 +231,7 @@ unsafe extern "C" fn lxb_punycode_encode_digit(mut d: size_t) -> ::core::ffi::c_
                 as size_t,
         ) as ::core::ffi::c_char;
 }
-unsafe extern "C" fn lxb_punycode_decode_digit(mut cp: lxb_codepoint_t) -> size_t {
+extern "C" fn lxb_punycode_decode_digit(mut cp: lxb_codepoint_t) -> size_t {
     return (if cp.wrapping_sub(48 as lxb_codepoint_t) < 10 as lxb_codepoint_t {
         cp.wrapping_sub(22 as lxb_codepoint_t)
     } else if cp.wrapping_sub(65 as lxb_codepoint_t) < 26 as lxb_codepoint_t {
@@ -242,7 +242,7 @@ unsafe extern "C" fn lxb_punycode_decode_digit(mut cp: lxb_codepoint_t) -> size_
         LXB_PUNYCODE_BASE as ::core::ffi::c_int as lxb_codepoint_t
     }) as size_t;
 }
-unsafe extern "C" fn lxb_punycode_adapt(
+extern "C" fn lxb_punycode_adapt(
     mut delta: size_t,
     mut numpoints: size_t,
     mut firsttime: bool,

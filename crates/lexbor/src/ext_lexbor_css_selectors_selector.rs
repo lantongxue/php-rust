@@ -1476,7 +1476,7 @@ pub unsafe extern "C" fn lxb_css_selector_list_destroy_memory(
         lxb_css_memory_destroy((*list).memory, true_0 != 0);
     }
 }
-unsafe extern "C" fn lxb_css_selector_destroy_undef(
+extern "C" fn lxb_css_selector_destroy_undef(
     mut selector: *mut lxb_css_selector_t,
     mut mem: *mut lxb_css_memory_t,
 ) {}
@@ -1553,7 +1553,7 @@ unsafe extern "C" fn lxb_css_selector_destroy_pseudo_class_function(
         1 | 2 | 5 | _ => {}
     };
 }
-unsafe extern "C" fn lxb_css_selector_destroy_pseudo_element_function(
+extern "C" fn lxb_css_selector_destroy_pseudo_element_function(
     mut selector: *mut lxb_css_selector_t,
     mut mem: *mut lxb_css_memory_t,
 ) {}
@@ -1838,7 +1838,7 @@ pub unsafe extern "C" fn lxb_css_selector_serialize_list_chain_char(
     }
     return ::core::ptr::null_mut::<lxb_char_t>();
 }
-unsafe extern "C" fn lxb_css_selector_serialize_undef(
+extern "C" fn lxb_css_selector_serialize_undef(
     mut selector: *mut lxb_css_selector_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
@@ -2307,7 +2307,7 @@ unsafe extern "C" fn lxb_css_selector_serialize_pseudo_element(
 ) -> lxb_status_t {
     return lxb_css_selector_serialize_pseudo_single(selector, cb, ctx, false_0 != 0);
 }
-unsafe extern "C" fn lxb_css_selector_serialize_pseudo_element_function(
+extern "C" fn lxb_css_selector_serialize_pseudo_element_function(
     mut selector: *mut lxb_css_selector_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,

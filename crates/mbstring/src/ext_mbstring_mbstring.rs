@@ -1813,7 +1813,7 @@ pub const MBFL_OUTPUTFILTER_ILLEGAL_MODE_LONG: ::core::ffi::c_int = 2 as ::core:
 pub const MBFL_OUTPUTFILTER_ILLEGAL_MODE_ENTITY: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const MBFL_OUTPUTFILTER_ILLEGAL_MODE_BADUTF8_0: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn mbfl_is_error(mut len: size_t) -> ::core::ffi::c_int {
+extern "C" fn mbfl_is_error(mut len: size_t) -> ::core::ffi::c_int {
     return (len >= -(16 as ::core::ffi::c_int) as size_t) as ::core::ffi::c_int;
 }
 pub const MBFL_ERROR_NOT_FOUND: size_t = -(1 as ::core::ffi::c_int) as size_t;
@@ -4105,7 +4105,7 @@ pub unsafe extern "C" fn zif_mb_detect_order(
     };
 }
 #[inline]
-unsafe extern "C" fn php_mb_check_code_point(mut cp: zend_long) -> bool {
+extern "C" fn php_mb_check_code_point(mut cp: zend_long) -> bool {
     if php_zend_type_core::value_is_negative(cp) || cp >= 0x110000 as zend_long {
         return php_zend_type_core::value_is_nonzero(false_0);
     }
@@ -5155,7 +5155,7 @@ unsafe extern "C" fn mb_fast_strlen_utf8(
     return len;
 }
 #[cfg(not(target_arch = "x86_64"))]
-unsafe extern "C" fn mb_fast_strlen_utf8(p: *mut ::core::ffi::c_uchar, len: size_t) -> size_t {
+extern "C" fn mb_fast_strlen_utf8(p: *mut ::core::ffi::c_uchar, len: size_t) -> size_t {
     // The caller has already checked the UTF-8 validity flag.
     let bytes = std::slice::from_raw_parts(p, len);
     bytes.iter().filter(|&&byte| byte & 0xc0 != 0x80).count()
@@ -5302,7 +5302,7 @@ pub unsafe extern "C" fn zif_mb_strlen(
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
 }
 #[inline]
-unsafe extern "C" fn php_mb_is_no_encoding_utf8(mut no_enc: mbfl_no_encoding) -> bool {
+extern "C" fn php_mb_is_no_encoding_utf8(mut no_enc: mbfl_no_encoding) -> bool {
     return no_enc as ::core::ffi::c_int >= mbfl_no_encoding_utf8 as ::core::ffi::c_int
         && no_enc as ::core::ffi::c_int <= mbfl_no_encoding_utf8_sb as ::core::ffi::c_int;
 }
@@ -8074,7 +8074,7 @@ pub unsafe extern "C" fn zif_mb_strimwidth(
         }) as uint32_t;
 }
 #[inline]
-unsafe extern "C" fn php_mb_is_unsupported_no_encoding(mut no_enc: mbfl_no_encoding) -> bool {
+extern "C" fn php_mb_is_unsupported_no_encoding(mut no_enc: mbfl_no_encoding) -> bool {
     return no_enc as ::core::ffi::c_int >= mbfl_no_encoding_invalid as ::core::ffi::c_int
         && no_enc as ::core::ffi::c_int <= mbfl_no_encoding_qprint as ::core::ffi::c_int
         || no_enc as ::core::ffi::c_int >= mbfl_no_encoding_utf7 as ::core::ffi::c_int
@@ -16449,7 +16449,7 @@ pub unsafe extern "C" fn zif_mb_encode_mimeheader(
             IS_STRING_EX
         }) as uint32_t;
 }
-unsafe extern "C" fn decode_base64(mut c: ::core::ffi::c_uchar) -> int8_t {
+extern "C" fn decode_base64(mut c: ::core::ffi::c_uchar) -> int8_t {
     if c as ::core::ffi::c_int >= 'A' as i32 && c as ::core::ffi::c_int <= 'Z' as i32 {
         return (c as ::core::ffi::c_int - 'A' as i32) as int8_t;
     } else if c as ::core::ffi::c_int >= 'a' as i32 && c as ::core::ffi::c_int <= 'z' as i32 {

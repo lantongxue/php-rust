@@ -502,7 +502,7 @@ static mut xport_hash: HashTable = _zend_array {
     pDestructor: None,
 };
 #[no_mangle]
-pub unsafe extern "C" fn php_stream_xport_get_hash() -> *mut HashTable {
+pub extern "C" fn php_stream_xport_get_hash() -> *mut HashTable {
     return &raw mut xport_hash;
 }
 #[no_mangle]

@@ -61,7 +61,7 @@ unsafe extern "C" fn lexbor_mem_chunk_length(mut mem: *mut lexbor_mem_t) -> size
 use php_lexbor_helpers::lexbor_mem_align;
 
 #[inline]
-unsafe extern "C" fn lexbor_mem_align_floor(mut size: size_t) -> size_t {
+extern "C" fn lexbor_mem_align_floor(mut size: size_t) -> size_t {
     return if size.wrapping_rem(LEXBOR_MEM_ALIGN_STEP) != 0 as size_t {
         size.wrapping_sub(size.wrapping_rem(LEXBOR_MEM_ALIGN_STEP))
     } else {
@@ -263,6 +263,6 @@ pub unsafe extern "C" fn lexbor_mem_align_noi(mut size: size_t) -> size_t {
     return lexbor_mem_align(size);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lexbor_mem_align_floor_noi(mut size: size_t) -> size_t {
+pub extern "C" fn lexbor_mem_align_floor_noi(mut size: size_t) -> size_t {
     return lexbor_mem_align_floor(size);
 }

@@ -280,7 +280,7 @@ static mut lxb_html_tree_active_formatting_marker_node_static: *mut lxb_dom_node
         as *mut lxb_dom_node_t
 };
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_active_formatting_marker() -> *mut lxb_html_element_t {
+pub extern "C" fn lxb_html_tree_active_formatting_marker() -> *mut lxb_html_element_t {
     return &raw mut lxb_html_tree_active_formatting_marker_static;
 }
 #[no_mangle]

@@ -314,7 +314,7 @@ unsafe extern "C" fn php_json_scanner_copy_string(
         (*s).pstr = (*s).pstr.offset(len as isize);
     }
 }
-unsafe extern "C" fn php_json_hex_to_int(mut code: ::core::ffi::c_uchar) -> ::core::ffi::c_int {
+extern "C" fn php_json_hex_to_int(mut code: ::core::ffi::c_uchar) -> ::core::ffi::c_int {
     if code as ::core::ffi::c_int >= '0' as i32 && code as ::core::ffi::c_int <= '9' as i32 {
         return code as ::core::ffi::c_int - '0' as i32;
     } else if code as ::core::ffi::c_int >= 'A' as i32 && code as ::core::ffi::c_int <= 'F' as i32 {

@@ -2453,7 +2453,7 @@ unsafe extern "C" fn php_output_handler_default_func(
     php_output_context_pass(output_context);
     return SUCCESS;
 }
-unsafe extern "C" fn php_output_handler_devnull_func(
+extern "C" fn php_output_handler_devnull_func(
     mut handler_context: *mut *mut ::core::ffi::c_void,
     mut output_context: *mut php_output_context,
 ) -> zend_result {

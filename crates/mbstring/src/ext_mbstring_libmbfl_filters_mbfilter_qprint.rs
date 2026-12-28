@@ -883,7 +883,7 @@ unsafe extern "C" fn mb_qprint_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn qprint_enc_nibble(mut nibble: ::core::ffi::c_uchar) -> ::core::ffi::c_uchar {
+extern "C" fn qprint_enc_nibble(mut nibble: ::core::ffi::c_uchar) -> ::core::ffi::c_uchar {
     if (nibble as ::core::ffi::c_int) < 10 as ::core::ffi::c_int {
         return (nibble as ::core::ffi::c_int + '0' as i32) as ::core::ffi::c_uchar;
     } else {

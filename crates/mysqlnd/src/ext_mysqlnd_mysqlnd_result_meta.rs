@@ -1505,7 +1505,7 @@ pub unsafe extern "C" fn mysqlnd_result_meta_init(
     return ret;
 }
 #[no_mangle]
-pub unsafe extern "C" fn mysqlnd_result_metadata_get_methods() -> *mut st_mysqlnd_res_meta_methods {
+pub extern "C" fn mysqlnd_result_metadata_get_methods() -> *mut st_mysqlnd_res_meta_methods {
     return &raw mut mysqlnd_mysqlnd_res_meta_methods;
 }
 #[no_mangle]

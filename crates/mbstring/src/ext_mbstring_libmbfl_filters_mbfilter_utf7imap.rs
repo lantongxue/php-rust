@@ -1176,10 +1176,10 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_utf7imap_flush(
     return 0 as ::core::ffi::c_int;
 }
 #[inline]
-unsafe extern "C" fn is_base64_end(mut c: ::core::ffi::c_uchar) -> bool {
+extern "C" fn is_base64_end(mut c: ::core::ffi::c_uchar) -> bool {
     return c as ::core::ffi::c_int >= DASH;
 }
-unsafe extern "C" fn decode_base64(mut c: ::core::ffi::c_uchar) -> ::core::ffi::c_uchar {
+extern "C" fn decode_base64(mut c: ::core::ffi::c_uchar) -> ::core::ffi::c_uchar {
     if c as ::core::ffi::c_int >= 'A' as i32 && c as ::core::ffi::c_int <= 'Z' as i32 {
         return (c as ::core::ffi::c_int - 65 as ::core::ffi::c_int) as ::core::ffi::c_uchar;
     } else if c as ::core::ffi::c_int >= 'a' as i32 && c as ::core::ffi::c_int <= 'z' as i32 {
@@ -1774,7 +1774,7 @@ unsafe extern "C" fn mb_wchar_to_utf7imap(
     (*buf).out = out;
     (*buf).limit = limit;
 }
-unsafe extern "C" fn is_utf16_cp_valid(mut cp: uint16_t, mut is_surrogate: bool) -> bool {
+extern "C" fn is_utf16_cp_valid(mut cp: uint16_t, mut is_surrogate: bool) -> bool {
     if is_surrogate {
         return cp as ::core::ffi::c_int >= 0xdc00 as ::core::ffi::c_int
             && cp as ::core::ffi::c_int <= 0xdfff as ::core::ffi::c_int;
@@ -1942,7 +1942,7 @@ pub const DASH: ::core::ffi::c_int = 0xfc as ::core::ffi::c_int;
 pub const ASCII: ::core::ffi::c_int = 0xfe as ::core::ffi::c_int;
 pub const ILLEGAL: ::core::ffi::c_int = 0xff as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn is_base64_end_valid(
+extern "C" fn is_base64_end_valid(
     mut n: ::core::ffi::c_uchar,
     mut gap: bool,
     mut is_surrogate: bool,
@@ -1953,7 +1953,7 @@ unsafe extern "C" fn is_base64_end_valid(
         || n as ::core::ffi::c_int == ILLEGAL);
 }
 #[inline]
-unsafe extern "C" fn has_surrogate(mut cp: uint16_t, mut is_surrogate: bool) -> bool {
+extern "C" fn has_surrogate(mut cp: uint16_t, mut is_surrogate: bool) -> bool {
     return !is_surrogate
         && cp as ::core::ffi::c_int >= 0xd800 as ::core::ffi::c_int
         && cp as ::core::ffi::c_int <= 0xdbff as ::core::ffi::c_int;

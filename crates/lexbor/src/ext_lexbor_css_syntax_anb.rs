@@ -346,7 +346,7 @@ pub const LONG_MAX: ::core::ffi::c_long = __LONG_MAX__;
 pub const LONG_MIN: ::core::ffi::c_long = -__LONG_MAX__ - 1 as ::core::ffi::c_long;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn lexbor_conv_double_to_long(
+extern "C" fn lexbor_conv_double_to_long(
     mut number: ::core::ffi::c_double,
 ) -> ::core::ffi::c_long {
     if number > LONG_MAX as ::core::ffi::c_double {
@@ -461,7 +461,7 @@ unsafe extern "C" fn lxb_css_syntax_anb_state(
     }
     return lxb_css_parser_success(parser);
 }
-unsafe extern "C" fn lxb_css_syntax_anb_end(
+extern "C" fn lxb_css_syntax_anb_end(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,

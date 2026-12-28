@@ -155,7 +155,7 @@ use php_zend_helpers::mb_convert_buf_ensure;
 use php_zend_helpers::mb_convert_buf_add;
 
 #[inline]
-unsafe extern "C" fn coalesce(mut a: uint32_t, mut b: uint32_t) -> uint32_t {
+extern "C" fn coalesce(mut a: uint32_t, mut b: uint32_t) -> uint32_t {
     return if php_zend_type_core::value_is_nonzero(a) { a } else { b };
 }
 unsafe extern "C" fn mbfl_conv_singlebyte_table(

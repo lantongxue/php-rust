@@ -373,7 +373,7 @@ pub struct zend_fcall_info_cache {
     pub object: *mut ::core::ffi::c_void,
     pub closure: *mut ::core::ffi::c_void,
 }
-pub unsafe fn empty_fci() -> zend_fcall_info {
+pub fn empty_fci() -> zend_fcall_info {
     zend_fcall_info {
         size: 0,
         function_name: zval { value: zend_value { lval: 0 }, u1: IS_UNDEF, u2: 0 },
@@ -385,7 +385,7 @@ pub unsafe fn empty_fci() -> zend_fcall_info {
         named_params: ::core::ptr::null_mut(),
     }
 }
-pub unsafe fn empty_fcc() -> zend_fcall_info_cache {
+pub fn empty_fcc() -> zend_fcall_info_cache {
     zend_fcall_info_cache {
         function_handler: ::core::ptr::null_mut(),
         calling_scope: ::core::ptr::null_mut(),
@@ -570,7 +570,7 @@ pub unsafe fn check_locale_len(locale_len: usize) -> bool {
 /// bogus iff the language subtag (up to _/-/@) is at least
 /// ULOC_LANG_CAPACITY (12) characters; single-char and
 /// unknown languages are not bogus.
-pub unsafe fn locale_is_bogus(locale: &[u8]) -> bool {
+pub fn locale_is_bogus(locale: &[u8]) -> bool {
     let lang_end = locale
         .iter()
         .position(|&c| c == b'_' || c == b'-' || c == b'@')

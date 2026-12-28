@@ -1761,7 +1761,7 @@ unsafe extern "C" fn php_json_parser_array_create_validate(
     (*array).u1.type_info = IS_NULL as uint32_t;
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_json_parser_array_append_validate(
+extern "C" fn php_json_parser_array_append_validate(
     mut parser: *mut php_json_parser,
     mut array: *mut zval,
     mut zvalue: *mut zval,
@@ -1775,7 +1775,7 @@ unsafe extern "C" fn php_json_parser_object_create_validate(
     (*object).u1.type_info = IS_NULL as uint32_t;
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_json_parser_object_update_validate(
+extern "C" fn php_json_parser_object_update_validate(
     mut parser: *mut php_json_parser,
     mut object: *mut zval,
     mut key: *mut zend_string,
@@ -1919,7 +1919,7 @@ pub unsafe extern "C" fn php_json_parse(mut parser: *mut php_json_parser) -> ::c
     return php_json_yyparse(parser);
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_json_get_validate_methods() -> *const php_json_parser_methods {
+pub extern "C" fn php_json_get_validate_methods() -> *const php_json_parser_methods {
     return &raw const validate_parser_methods;
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

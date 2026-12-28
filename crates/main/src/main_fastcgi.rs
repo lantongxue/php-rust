@@ -1372,7 +1372,7 @@ pub unsafe extern "C" fn fcgi_set_allowed_clients(mut ip: *mut ::core::ffi::c_ch
         }
     }
 }
-unsafe extern "C" fn fcgi_hook_dummy() {}
+extern "C" fn fcgi_hook_dummy() {}
 #[no_mangle]
 pub unsafe extern "C" fn fcgi_init_request(
     mut listen_socket: ::core::ffi::c_int,

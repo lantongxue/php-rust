@@ -1935,7 +1935,7 @@ pub unsafe extern "C" fn cfg_get_string(
     return SUCCESS;
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_ini_get_configuration_hash() -> *mut HashTable {
+pub extern "C" fn php_ini_get_configuration_hash() -> *mut HashTable {
     return &raw mut configuration_hash;
 }
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

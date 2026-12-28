@@ -3274,11 +3274,11 @@ unsafe extern "C" fn mysqlnd_mysqlnd_conn_data_info_pub(
     return (*conn).last_message.s;
 }
 #[no_mangle]
-pub unsafe extern "C" fn mysqlnd_get_client_info() -> *const ::core::ffi::c_char {
+pub extern "C" fn mysqlnd_get_client_info() -> *const ::core::ffi::c_char {
     return b"mysqlnd 8.5.14-dev\0" as *const u8 as *const ::core::ffi::c_char;
 }
 #[no_mangle]
-pub unsafe extern "C" fn mysqlnd_get_client_version() -> ::core::ffi::c_ulong {
+pub extern "C" fn mysqlnd_get_client_version() -> ::core::ffi::c_ulong {
     return MYSQLND_VERSION_ID as ::core::ffi::c_ulong;
 }
 unsafe extern "C" fn mysqlnd_mysqlnd_conn_data_get_server_info_pub(

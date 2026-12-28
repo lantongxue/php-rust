@@ -4721,7 +4721,7 @@ pub unsafe extern "C" fn zif_mysqli_num_rows(
         return;
     };
 }
-unsafe extern "C" fn mysqli_options_get_option_zval_type(
+extern "C" fn mysqli_options_get_option_zval_type(
     mut option: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     match option {

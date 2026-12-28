@@ -667,7 +667,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_base64dec_flush(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn decode_base64(mut c: ::core::ffi::c_char) -> ::core::ffi::c_int {
+extern "C" fn decode_base64(mut c: ::core::ffi::c_char) -> ::core::ffi::c_int {
     if c as ::core::ffi::c_int >= 'A' as i32 && c as ::core::ffi::c_int <= 'Z' as i32 {
         return c as ::core::ffi::c_int - 'A' as i32;
     } else if c as ::core::ffi::c_int >= 'a' as i32 && c as ::core::ffi::c_int <= 'z' as i32 {

@@ -439,7 +439,7 @@ unsafe extern "C" fn lxb_css_syntax_state_valid_escape(
     return false_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_syntax_state_non_ascii(mut cp: lxb_codepoint_t) -> bool {
+extern "C" fn lxb_css_syntax_state_non_ascii(mut cp: lxb_codepoint_t) -> bool {
     if cp <= 0x2040 as lxb_codepoint_t {
         if cp <= 0xf6 as lxb_codepoint_t {
             if cp >= 0xb7 as lxb_codepoint_t && cp <= 0xb7 as lxb_codepoint_t {

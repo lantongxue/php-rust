@@ -376,7 +376,7 @@ static mut stream_filters_hash: HashTable = _zend_array {
     pDestructor: None,
 };
 #[no_mangle]
-pub unsafe extern "C" fn php_get_stream_filters_hash_global() -> *mut HashTable {
+pub extern "C" fn php_get_stream_filters_hash_global() -> *mut HashTable {
     return &raw mut stream_filters_hash;
 }
 #[no_mangle]

@@ -854,10 +854,10 @@ pub unsafe extern "C" fn lxb_encoding_data_encoding_noi(
     return lxb_encoding_data_encoding(data);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_t_sizeof() -> size_t {
+pub extern "C" fn lxb_encoding_encode_t_sizeof() -> size_t {
     return ::core::mem::size_of::<lxb_encoding_encode_t>() as size_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_t_sizeof() -> size_t {
+pub extern "C" fn lxb_encoding_decode_t_sizeof() -> size_t {
     return ::core::mem::size_of::<lxb_encoding_decode_t>() as size_t;
 }

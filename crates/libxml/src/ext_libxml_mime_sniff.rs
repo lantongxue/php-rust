@@ -305,30 +305,30 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-unsafe extern "C" fn is_not_slash(mut c: ::core::ffi::c_char) -> bool {
+extern "C" fn is_not_slash(mut c: ::core::ffi::c_char) -> bool {
     return c as ::core::ffi::c_int != '/' as i32;
 }
-unsafe extern "C" fn is_not_semicolon(mut c: ::core::ffi::c_char) -> bool {
+extern "C" fn is_not_semicolon(mut c: ::core::ffi::c_char) -> bool {
     return c as ::core::ffi::c_int != ';' as i32;
 }
-unsafe extern "C" fn is_not_semicolon_or_equals(mut c: ::core::ffi::c_char) -> bool {
+extern "C" fn is_not_semicolon_or_equals(mut c: ::core::ffi::c_char) -> bool {
     return c as ::core::ffi::c_int != ';' as i32
         && c as ::core::ffi::c_int != '=' as i32;
 }
-unsafe extern "C" fn is_not_quote_or_backslash(mut c: ::core::ffi::c_char) -> bool {
+extern "C" fn is_not_quote_or_backslash(mut c: ::core::ffi::c_char) -> bool {
     return c as ::core::ffi::c_int != '"' as i32
         && c as ::core::ffi::c_int != '\\' as i32;
 }
-unsafe extern "C" fn is_http_tab_or_space(mut c: ::core::ffi::c_char) -> bool {
+extern "C" fn is_http_tab_or_space(mut c: ::core::ffi::c_char) -> bool {
     return c as ::core::ffi::c_int == 0x9 as ::core::ffi::c_int
         || c as ::core::ffi::c_int == 0x20 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn is_http_whitespace(mut c: ::core::ffi::c_char) -> bool {
+extern "C" fn is_http_whitespace(mut c: ::core::ffi::c_char) -> bool {
     return c as ::core::ffi::c_int == 0xa as ::core::ffi::c_int
         || c as ::core::ffi::c_int == 0xd as ::core::ffi::c_int
         || php_zend_type_core::value_is_nonzero(is_http_tab_or_space(c) as ::core::ffi::c_int);
 }
-unsafe extern "C" fn is_http_quoted_string_token(mut c: ::core::ffi::c_uchar) -> bool {
+extern "C" fn is_http_quoted_string_token(mut c: ::core::ffi::c_uchar) -> bool {
     return c as ::core::ffi::c_int == 0x9 as ::core::ffi::c_int
         || c as ::core::ffi::c_int >= 0x20 as ::core::ffi::c_int
             && c as ::core::ffi::c_int != 0x7f as ::core::ffi::c_int;
@@ -401,13 +401,13 @@ unsafe extern "C" fn collect_an_http_quoted_string_with_extract_value(
     *position_out = position;
     return value;
 }
-unsafe extern "C" fn is_ascii_alpha_numeric(mut c: ::core::ffi::c_char) -> bool {
+extern "C" fn is_ascii_alpha_numeric(mut c: ::core::ffi::c_char) -> bool {
     return c as ::core::ffi::c_int >= '0' as i32 && c as ::core::ffi::c_int <= '9' as i32
         || c as ::core::ffi::c_int >= 'a' as i32 && c as ::core::ffi::c_int <= 'z' as i32
         || c as ::core::ffi::c_int >= 'A' as i32
             && c as ::core::ffi::c_int <= 'Z' as i32;
 }
-unsafe extern "C" fn is_http_token(mut c: ::core::ffi::c_char) -> bool {
+extern "C" fn is_http_token(mut c: ::core::ffi::c_char) -> bool {
     return c as ::core::ffi::c_int == 0x21 as ::core::ffi::c_int
         || c as ::core::ffi::c_int >= 0x23 as ::core::ffi::c_int
             && c as ::core::ffi::c_int <= 0x27 as ::core::ffi::c_int

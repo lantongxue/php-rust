@@ -598,7 +598,7 @@ unsafe extern "C" fn php_stream_memory_close(
     _efree(ms as *mut ::core::ffi::c_void);
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_stream_memory_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
+extern "C" fn php_stream_memory_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;
 }
 unsafe extern "C" fn php_stream_memory_seek(
@@ -668,7 +668,7 @@ unsafe extern "C" fn php_stream_memory_seek(
         }
     };
 }
-unsafe extern "C" fn php_stream_memory_cast(
+extern "C" fn php_stream_memory_cast(
     mut stream: *mut php_stream,
     mut castas: ::core::ffi::c_int,
     mut ret: *mut *mut ::core::ffi::c_void,
@@ -814,7 +814,7 @@ pub unsafe extern "C" fn php_stream_mode_from_str(
     return TEMP_STREAM_READONLY;
 }
 #[no_mangle]
-pub unsafe extern "C" fn _php_stream_mode_to_str(
+pub extern "C" fn _php_stream_mode_to_str(
     mut mode: ::core::ffi::c_int,
 ) -> *const ::core::ffi::c_char {
     if mode == TEMP_STREAM_READONLY {

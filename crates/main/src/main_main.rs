@@ -1405,15 +1405,15 @@ const fn build_date_bytes() -> [u8; 21] {
     out
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_version() -> *const ::core::ffi::c_char {
+pub extern "C" fn php_version() -> *const ::core::ffi::c_char {
     return PHP_VERSION.as_ptr();
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_version_id() -> ::core::ffi::c_uint {
+pub extern "C" fn php_version_id() -> ::core::ffi::c_uint {
     return PHP_VERSION_ID as ::core::ffi::c_uint;
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_build_provider() -> *const ::core::ffi::c_char {
+pub extern "C" fn php_build_provider() -> *const ::core::ffi::c_char {
     return ::core::ptr::null::<::core::ffi::c_char>();
 }
 #[no_mangle]
@@ -4130,7 +4130,7 @@ pub unsafe extern "C" fn php_request_shutdown(mut dummy: *mut ::core::ffi::c_voi
     core_globals.modules_activated = false;
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_com_initialize() {}
+pub extern "C" fn php_com_initialize() {}
 unsafe extern "C" fn core_globals_dtor(mut core_globals_0: *mut php_core_globals) {
     if php_zend_type_core::ptr_is_present((*core_globals_0).php_binary.is_null()) {
         free((*core_globals_0).php_binary as *mut ::core::ffi::c_void);

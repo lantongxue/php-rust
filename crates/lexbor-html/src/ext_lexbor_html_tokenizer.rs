@@ -1492,7 +1492,7 @@ pub unsafe extern "C" fn lxb_html_tokenizer_end(
     }
     return (*tkz).status;
 }
-unsafe extern "C" fn lxb_html_tokenizer_token_done(
+extern "C" fn lxb_html_tokenizer_token_done(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut token: *mut lxb_html_token_t,
     mut ctx: *mut ::core::ffi::c_void,

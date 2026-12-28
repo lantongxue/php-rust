@@ -1617,7 +1617,7 @@ pub unsafe extern "C" fn mysqlnd_debug_init(
     return ret;
 }
 #[no_mangle]
-pub unsafe extern "C" fn mysqlnd_debug(mut mode: *const ::core::ffi::c_char) {}
+pub extern "C" fn mysqlnd_debug(mut mode: *const ::core::ffi::c_char) {}
 static mut mysqlnd_plugin_trace_log_plugin: st_mysqlnd_plugin_trace_log = {
     st_mysqlnd_plugin_trace_log {
         plugin_header: st_mysqlnd_plugin_header {

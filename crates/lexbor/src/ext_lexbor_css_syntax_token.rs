@@ -1419,7 +1419,7 @@ pub unsafe extern "C" fn lxb_css_syntax_token_string_free(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_syntax_token_type_name_by_id(
+pub extern "C" fn lxb_css_syntax_token_type_name_by_id(
     mut type_0: lxb_css_syntax_token_type_t,
 ) -> *const lxb_char_t {
     match type_0 as ::core::ffi::c_uint {

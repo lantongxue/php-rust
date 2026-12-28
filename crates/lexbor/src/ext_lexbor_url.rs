@@ -2011,7 +2011,7 @@ unsafe extern "C" fn lxb_url_str_copy(
     }) as lxb_status_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_url_is_noncharacter(mut cp: lxb_codepoint_t) -> bool {
+extern "C" fn lxb_url_is_noncharacter(mut cp: lxb_codepoint_t) -> bool {
     if cp >= 0xfdd0 as lxb_codepoint_t && cp <= 0xfdef as lxb_codepoint_t {
         return true_0 != 0;
     }
@@ -2424,7 +2424,7 @@ unsafe extern "C" fn lxb_url_encoding_init(
     lxb_encoding_encode_init_single(encode, encoding);
 }
 #[inline]
-unsafe extern "C" fn lxb_url_output_encoding(
+extern "C" fn lxb_url_output_encoding(
     mut encoding: lxb_encoding_t,
 ) -> lxb_encoding_t {
     match encoding as ::core::ffi::c_uint {

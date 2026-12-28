@@ -1280,7 +1280,7 @@ pub unsafe extern "C" fn lxb_css_at_rule_media_destroy(
     return lxb_css_at_rule__undef_destroy(memory, style, self_destroy);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_at_rule_media_serialize(
+pub extern "C" fn lxb_css_at_rule_media_serialize(
     mut style: *const ::core::ffi::c_void,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
@@ -1305,7 +1305,7 @@ pub unsafe extern "C" fn lxb_css_at_rule_namespace_destroy(
     return lxb_css_at_rule__undef_destroy(memory, style, self_destroy);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_at_rule_namespace_serialize(
+pub extern "C" fn lxb_css_at_rule_namespace_serialize(
     mut style: *const ::core::ffi::c_void,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,

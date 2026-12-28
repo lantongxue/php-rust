@@ -827,7 +827,7 @@ pub unsafe extern "C" fn mbfl_no_encoding2name(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn mbfl_get_supported_encodings() -> *mut *const mbfl_encoding {
+pub extern "C" fn mbfl_get_supported_encodings() -> *mut *const mbfl_encoding {
     return &raw mut mbfl_encoding_ptr_list as *mut *const mbfl_encoding;
 }
 #[no_mangle]

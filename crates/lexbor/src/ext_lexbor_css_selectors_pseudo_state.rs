@@ -576,7 +576,7 @@ pub unsafe extern "C" fn lxb_css_selectors_state_pseudo_class_function_where(
     return true_0 != 0;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_selectors_state_pseudo_element_function__undef(
+pub extern "C" fn lxb_css_selectors_state_pseudo_element_function__undef(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,

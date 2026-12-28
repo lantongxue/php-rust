@@ -1111,7 +1111,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_html_dec_copy(
         (html_enc_buffer_size + 1 as ::core::ffi::c_int) as size_t,
     );
 }
-unsafe extern "C" fn is_html_entity_char(mut c: ::core::ffi::c_uchar) -> bool {
+extern "C" fn is_html_entity_char(mut c: ::core::ffi::c_uchar) -> bool {
     return c as ::core::ffi::c_int >= '0' as i32 && c as ::core::ffi::c_int <= '9' as i32
         || c as ::core::ffi::c_int >= 'A' as i32 && c as ::core::ffi::c_int <= 'Z' as i32
         || c as ::core::ffi::c_int >= 'a' as i32 && c as ::core::ffi::c_int <= 'z' as i32

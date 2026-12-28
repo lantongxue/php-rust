@@ -924,7 +924,7 @@ pub unsafe extern "C" fn _php_stream_get_url_stream_wrappers_hash() -> *mut Hash
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_stream_get_url_stream_wrappers_hash_global() -> *mut HashTable {
+pub extern "C" fn php_stream_get_url_stream_wrappers_hash_global() -> *mut HashTable {
     return &raw mut url_stream_wrappers_hash;
 }
 unsafe extern "C" fn forget_persistent_resource_id_numbers(

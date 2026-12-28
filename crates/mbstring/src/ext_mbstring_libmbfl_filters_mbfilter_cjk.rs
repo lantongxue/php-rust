@@ -2002,7 +2002,7 @@ unsafe extern "C" fn mb_check_iso2022jp(
     return state == ASCII as ::core::ffi::c_uint;
 }
 #[inline]
-unsafe extern "C" fn convert_emoji_cp(mut cp: ::core::ffi::c_int) -> ::core::ffi::c_int {
+extern "C" fn convert_emoji_cp(mut cp: ::core::ffi::c_int) -> ::core::ffi::c_int {
     if cp > 0xf000 as ::core::ffi::c_int {
         return cp + 0x10000 as ::core::ffi::c_int;
     } else if cp > 0xe000 as ::core::ffi::c_int {
@@ -8059,7 +8059,7 @@ unsafe extern "C" fn mbfl_filt_conv_2022jpms_wchar_flush(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn cp932ext3_cp932ext2_jis(mut c: ::core::ffi::c_int) -> ::core::ffi::c_int {
+extern "C" fn cp932ext3_cp932ext2_jis(mut c: ::core::ffi::c_int) -> ::core::ffi::c_int {
     let mut idx: ::core::ffi::c_int = 0;
     idx = (if 0xfa as ::core::ffi::c_int > 0x9f as ::core::ffi::c_int {
         (0xfa as ::core::ffi::c_int - 0xc1 as ::core::ffi::c_int) * 188 as ::core::ffi::c_int
@@ -27085,7 +27085,7 @@ static mut cp950_pua_tbl: [[::core::ffi::c_ushort; 4]; 5] = [
     ],
 ];
 #[inline]
-unsafe extern "C" fn is_in_cp950_pua(
+extern "C" fn is_in_cp950_pua(
     mut c1: ::core::ffi::c_int,
     mut c: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {

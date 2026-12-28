@@ -139,7 +139,7 @@ pub unsafe extern "C" fn mbfl_filter_output_pipe(
     .expect("non-null function pointer")(c, filter);
 }
 #[no_mangle]
-pub unsafe extern "C" fn mbfl_filter_output_null(
+pub extern "C" fn mbfl_filter_output_null(
     mut c: ::core::ffi::c_int,
     mut data: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {

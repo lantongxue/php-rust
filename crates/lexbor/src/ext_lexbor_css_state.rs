@@ -1024,23 +1024,23 @@ pub unsafe extern "C" fn lxb_css_state_blank(
     return lxb_css_parser_success(parser);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_state_cb_list_rules() -> *const lxb_css_syntax_cb_list_rules_t {
+pub extern "C" fn lxb_css_state_cb_list_rules() -> *const lxb_css_syntax_cb_list_rules_t {
     return &raw const lxb_css_state_list_rules;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_state_cb_at_rule() -> *const lxb_css_syntax_cb_at_rule_t {
+pub extern "C" fn lxb_css_state_cb_at_rule() -> *const lxb_css_syntax_cb_at_rule_t {
     return &raw const lxb_css_state_at_rule;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_state_cb_qualified_rule() -> *const lxb_css_syntax_cb_qualified_rule_t {
+pub extern "C" fn lxb_css_state_cb_qualified_rule() -> *const lxb_css_syntax_cb_qualified_rule_t {
     return &raw const lxb_css_state_qualified_rule;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_state_cb_block() -> *const lxb_css_syntax_cb_block_t {
+pub extern "C" fn lxb_css_state_cb_block() -> *const lxb_css_syntax_cb_block_t {
     return &raw const lxb_css_state_block;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_state_cb_declarations() -> *const lxb_css_syntax_cb_declarations_t {
+pub extern "C" fn lxb_css_state_cb_declarations() -> *const lxb_css_syntax_cb_declarations_t {
     return &raw const lxb_css_state_declaration;
 }
 unsafe extern "C" fn lxb_css_state_list_rules_next(

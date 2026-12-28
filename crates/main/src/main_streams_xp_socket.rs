@@ -1043,7 +1043,7 @@ unsafe extern "C" fn php_sockop_close(
     };
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_sockop_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
+extern "C" fn php_sockop_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;
 }
 unsafe extern "C" fn php_sockop_stat(
