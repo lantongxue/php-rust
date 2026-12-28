@@ -2262,32 +2262,10 @@ unsafe fn _php_pgsql_identifier_is_escaped(
     mut identifier: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> bool {
-    if len <= 2 as size_t {
-        return false_0 != 0;
-    }
-    if *identifier.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-        == '"' as i32
-        && *identifier.offset(len.wrapping_sub(1 as size_t) as isize)
-            as ::core::ffi::c_int == '"' as i32
-    {
-        let mut i: size_t = 0;
-        i = 1 as size_t;
-        while i < len.wrapping_sub(1 as size_t) {
-            if *identifier.offset(i as isize) as ::core::ffi::c_int == '"' as i32
-                && {
-                    i = i.wrapping_add(1);
-                    *identifier.offset(i as isize) as ::core::ffi::c_int != '"' as i32
-                        || i == len.wrapping_sub(1 as size_t)
-                }
-            {
-                return false_0 != 0;
-            }
-            i = i.wrapping_add(1);
-        }
-    } else {
-        return false_0 != 0
-    }
-    return true_0 != 0;
+    crate::pgsql_core::identifier_is_escaped(::core::slice::from_raw_parts(
+        identifier as *const u8,
+        len,
+    ))
 }
 unsafe fn PQchangePassword(
     mut conn: *mut PGconn,

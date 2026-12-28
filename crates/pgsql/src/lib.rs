@@ -9,3 +9,4 @@
 //! stay small.
 
 pub mod ext_pgsql_pgsql;
+pub mod pgsql_core;
