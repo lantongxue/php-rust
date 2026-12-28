@@ -9,4 +9,5 @@
 //! stay small.
 
 pub mod ext_xml_compat;
+pub mod xml_core;
 pub mod ext_xml_xml;

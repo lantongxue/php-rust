@@ -1679,33 +1679,25 @@ unsafe fn xml_set_handler(
 extern "C" fn xml_encode_iso_8859_1(
     mut c: ::core::ffi::c_uchar,
 ) -> ::core::ffi::c_ushort {
-    return c as ::core::ffi::c_ushort;
+    return crate::xml_core::encode_iso_8859_1(c);
 }
 #[inline]
 extern "C" fn xml_decode_iso_8859_1(
     mut c: ::core::ffi::c_ushort,
 ) -> ::core::ffi::c_char {
-    return (if c as ::core::ffi::c_int > 0xff as ::core::ffi::c_int {
-        '?' as i32
-    } else {
-        c as ::core::ffi::c_int
-    }) as ::core::ffi::c_char;
+    return crate::xml_core::decode_iso_8859_1(c) as ::core::ffi::c_char;
 }
 #[inline]
 extern "C" fn xml_encode_us_ascii(
     mut c: ::core::ffi::c_uchar,
 ) -> ::core::ffi::c_ushort {
-    return c as ::core::ffi::c_ushort;
+    return crate::xml_core::encode_us_ascii(c);
 }
 #[inline]
 extern "C" fn xml_decode_us_ascii(
     mut c: ::core::ffi::c_ushort,
 ) -> ::core::ffi::c_char {
-    return (if c as ::core::ffi::c_int > 0x7f as ::core::ffi::c_int {
-        '?' as i32
-    } else {
-        c as ::core::ffi::c_int
-    }) as ::core::ffi::c_char;
+    return crate::xml_core::decode_us_ascii(c) as ::core::ffi::c_char;
 }
 unsafe fn xml_get_encoding(mut name: *const XML_Char) -> *const xml_encoding {
     let mut enc: *const xml_encoding = (&raw const xml_encodings as *const xml_encoding)
