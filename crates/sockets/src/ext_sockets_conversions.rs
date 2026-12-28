@@ -1183,7 +1183,7 @@ pub unsafe extern "C" fn from_zval_write_int(
     if php_zend_type_core::value_is_nonzero((*ctx).err.has_error) {
         return;
     }
-    if lval > INT_MAX as zend_long || lval < INT_MIN as zend_long {
+    if crate::sockets_core::int_out_of_bounds(lval, INT_MIN as zend_long, INT_MAX as zend_long) {
         do_from_zval_err(
             ctx,
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1210,10 +1210,10 @@ unsafe extern "C" fn from_zval_write_uint32(
     if php_zend_type_core::value_is_nonzero((*ctx).err.has_error) {
         return;
     }
-    if ::core::mem::size_of::<zend_long>() as usize
-        > ::core::mem::size_of::<uint32_t>() as usize
-        && (php_zend_type_core::value_is_negative(lval) || lval > 0xffffffff as zend_long)
-    {
+    if crate::sockets_core::uint32_out_of_bounds(
+        lval,
+        ::core::mem::size_of::<zend_long>() > ::core::mem::size_of::<uint32_t>(),
+    ) {
         do_from_zval_err(
             ctx,
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1240,7 +1240,7 @@ unsafe extern "C" fn from_zval_write_net_uint16(
     if php_zend_type_core::value_is_nonzero((*ctx).err.has_error) {
         return;
     }
-    if php_zend_type_core::value_is_negative(lval) || lval > 0xffff as zend_long {
+    if crate::sockets_core::net_uint16_out_of_bounds(lval) {
         do_from_zval_err(
             ctx,
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1267,9 +1267,10 @@ unsafe extern "C" fn from_zval_write_sa_family(
     if php_zend_type_core::value_is_nonzero((*ctx).err.has_error) {
         return;
     }
-    if php_zend_type_core::value_is_negative(lval)
-        || lval > -(1 as ::core::ffi::c_int) as sa_family_t as zend_long
-    {
+    if crate::sockets_core::sa_family_out_of_bounds(
+        lval,
+        -(1 as ::core::ffi::c_int) as sa_family_t as zend_long,
+    ) {
         do_from_zval_err(
             ctx,
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1296,7 +1297,7 @@ unsafe extern "C" fn from_zval_write_pid_t(
     if php_zend_type_core::value_is_nonzero((*ctx).err.has_error) {
         return;
     }
-    if php_zend_type_core::value_is_negative(lval) || lval as pid_t as zend_long != lval {
+    if crate::sockets_core::pid_out_of_bounds(lval, lval as pid_t as zend_long) {
         do_from_zval_err(
             ctx,
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,

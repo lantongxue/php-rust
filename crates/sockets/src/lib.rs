@@ -8,6 +8,7 @@
 //! modules so existing paths keep working and main-line merges
 //! stay small.
 
+pub mod sockets_core;
 pub mod ext_sockets_conversions;
 pub mod ext_sockets_multicast;
 pub mod ext_sockets_sendrecvmsg;
