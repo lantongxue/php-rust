@@ -100,6 +100,32 @@ pub fn has_surrogate(cp: u16, is_surrogate: bool) -> bool {
     !is_surrogate && (0xd800..=0xdbff).contains(&cp)
 }
 
+/// Trim one comma-separated detect-order segment exactly as
+/// upstream php_mb_parse_encoding_list: leading spaces/tabs
+/// skipped, then the end pointer starts at the last byte and
+/// moves left over spaces/tabs but never past the (trimmed)
+/// start, so an all-whitespace or empty segment yields
+/// length 0 and a single non-space byte is never trimmed
+/// from the right. Returns (start offset, length).
+pub fn trim_detect_segment(seg: &[u8]) -> (usize, usize) {
+    let mut start = 0usize;
+    while start < seg.len() && (seg[start] == b' ' || seg[start] == b'\t') {
+        start += 1;
+    }
+    let mut end = seg.len() as isize - 1;
+    while end > start as isize && (seg[end as usize] == b' ' || seg[end as usize] == b'\t') {
+        end -= 1;
+    }
+    let len = (end - start as isize + 1).max(0) as usize;
+    (start, len)
+}
+
+/// The special detect-order entry "auto" (ASCII
+/// case-insensitive, exact length).
+pub fn is_auto_name(name: &[u8]) -> bool {
+    name.eq_ignore_ascii_case(b"auto")
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

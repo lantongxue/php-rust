@@ -2197,28 +2197,18 @@ unsafe fn php_mb_parse_encoding_list(
                 endp.offset_from(p1) as ::core::ffi::c_long as size_t,
             ) as *const ::core::ffi::c_char;
             let mut p: *const ::core::ffi::c_char = if php_zend_type_core::ptr_is_present(comma.is_null()) { comma } else { endp };
-            while p1 < p
-                && (*p1 as ::core::ffi::c_int == ' ' as i32
-                    || *p1 as ::core::ffi::c_int == '\t' as i32)
-            {
-                p1 = p1.offset(1);
-            }
-            p = p.offset(-1);
-            while p > p1
-                && (*p as ::core::ffi::c_int == ' ' as i32
-                    || *p as ::core::ffi::c_int == '\t' as i32)
-            {
-                p = p.offset(-1);
-            }
-            let mut p1_length: size_t =
-                (p.offset_from(p1) as ::core::ffi::c_long + 1 as ::core::ffi::c_long) as size_t;
-            if p1_length == strlen(b"auto\0" as *const u8 as *const ::core::ffi::c_char)
-                && strncasecmp(
-                    p1,
-                    b"auto\0" as *const u8 as *const ::core::ffi::c_char,
-                    p1_length,
-                ) == 0 as ::core::ffi::c_int
-            {
+            let (trim_off, trim_len) = crate::mbstring_core::trim_detect_segment(
+                ::core::slice::from_raw_parts(
+                    p1 as *const u8,
+                    p.offset_from(p1) as ::core::ffi::c_long as usize,
+                ),
+            );
+            p1 = p1.offset(trim_off as isize);
+            let mut p1_length: size_t = trim_len;
+            if crate::mbstring_core::is_auto_name(::core::slice::from_raw_parts(
+                p1 as *const u8,
+                p1_length,
+            ))            {
                 if !included_auto {
                     let mut src: *const mbfl_no_encoding =
                         mbstring_globals.default_detect_order_list;
