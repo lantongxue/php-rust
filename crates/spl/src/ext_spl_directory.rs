@@ -903,12 +903,8 @@ pub const ZEND_CALL_FRAME_SLOT: ::core::ffi::c_int = (::core::mem::size_of::<zen
     .wrapping_div(::core::mem::size_of::<zval>() as ::core::ffi::c_ulong)
     as ::core::ffi::c_int;
 pub const ZEND_USER_FUNCTION: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_object_is_lazy(mut obj: *const zend_object) -> bool {
-    return (*obj).extra_flags
-        & (IS_OBJ_LAZY_UNINITIALIZED as uint32_t | IS_OBJ_LAZY_PROXY as uint32_t)
-        != 0;
-}
+use php_zend_helpers::zend_object_is_lazy;
+
 #[inline(always)]
 unsafe extern "C" fn zend_lazy_object_must_init(mut obj: *const zend_object) -> bool {
     return zend_object_is_lazy(obj);
@@ -963,14 +959,8 @@ use php_zend_helpers::zval_ptr_dtor_str;
 
 use php_zend_helpers::instanceof_function;
 
-#[inline(always)]
-unsafe extern "C" fn zend_memrchr(
-    mut s: *const ::core::ffi::c_void,
-    mut c: ::core::ffi::c_int,
-    mut n: size_t,
-) -> *const ::core::ffi::c_void {
-    return memrchr(s, c, n) as *const ::core::ffi::c_void;
-}
+use php_zend_helpers::zend_memrchr;
+
 use php_zend_helpers::zend_object_properties_size;
 
 pub const PHP_STREAM_FLAG_NO_FCLOSE: ::core::ffi::c_int = 0x80 as ::core::ffi::c_int;

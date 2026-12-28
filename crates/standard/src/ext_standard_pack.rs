@@ -533,28 +533,8 @@ use php_zend_helpers::zend_string_release_ex;
 
 use php_zend_helpers::_zend_handle_numeric_str;
 
-#[inline(always)]
-unsafe extern "C" fn zend_symtable_update(
-    mut ht: *mut HashTable,
-    mut key: *mut zend_string,
-    mut pData: *mut zval,
-) -> *mut zval {
-    let mut idx: zend_ulong = 0;
-    let mut current_block_3: u64;
-    if _zend_handle_numeric_str(
-        &raw mut (*key).val as *mut ::core::ffi::c_char,
-        (*key).len,
-        &raw mut idx,
-    ) {
-        current_block_3 = 792017965103506125;
-    } else {
-        current_block_3 = 9386390421034826751;
-    }
-    match current_block_3 {
-        9386390421034826751 => return zend_hash_update(ht, key, pData),
-        _ => return zend_hash_index_update(ht, idx, pData),
-    };
-}
+use php_zend_helpers::zend_symtable_update;
+
 use php_zend_helpers::zval_get_long;
 
 use php_zend_helpers::zval_get_double;

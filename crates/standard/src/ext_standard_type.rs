@@ -685,54 +685,10 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
     }
     return true;
 }
-#[inline(always)]
-unsafe extern "C" fn is_numeric_string_ex(
-    mut str: *const ::core::ffi::c_char,
-    mut length: size_t,
-    mut lval: *mut zend_long,
-    mut dval: *mut ::core::ffi::c_double,
-    mut allow_errors: bool,
-    mut oflow_info: *mut ::core::ffi::c_int,
-    mut trailing_data: *mut bool,
-) -> uint8_t {
-    let mut current_block_1: u64;
-    if *str as ::core::ffi::c_int > '9' as i32 {
-        current_block_1 = 18088007599891946824;
-    } else {
-        current_block_1 = 16668937799742929182;
-    }
-    match current_block_1 {
-        16668937799742929182 => {}
-        _ => return 0 as uint8_t,
-    }
-    return _is_numeric_string_ex(
-        str,
-        length,
-        lval,
-        dval,
-        allow_errors,
-        oflow_info,
-        trailing_data,
-    );
-}
-#[inline(always)]
-unsafe extern "C" fn is_numeric_string(
-    mut str: *const ::core::ffi::c_char,
-    mut length: size_t,
-    mut lval: *mut zend_long,
-    mut dval: *mut ::core::ffi::c_double,
-    mut allow_errors: bool,
-) -> uint8_t {
-    return is_numeric_string_ex(
-        str,
-        length,
-        lval,
-        dval,
-        allow_errors,
-        ::core::ptr::null_mut::<::core::ffi::c_int>(),
-        ::core::ptr::null_mut::<bool>(),
-    );
-}
+use php_zend_helpers::is_numeric_string_ex;
+
+use php_zend_helpers::is_numeric_string;
+
 use php_zend_helpers::zval_get_long;
 
 use php_zend_helpers::zval_get_double;

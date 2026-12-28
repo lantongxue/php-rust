@@ -847,57 +847,12 @@ use php_zend_helpers::zend_parse_arg_array;
 
 use php_zend_helpers::zend_parse_arg_array_ht;
 
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_resource(
-    mut arg: *mut zval,
-    mut dest: *mut *mut zval,
-    mut check_null: bool,
-) -> bool {
-    if (zval_get_type(arg) as ::core::ffi::c_int == 9 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
-        *dest = arg;
-    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-    {
-        *dest = ::core::ptr::null_mut::<zval>();
-    } else {
-        return false;
-    }
-    return true;
-}
+use php_zend_helpers::zend_parse_arg_resource;
+
 use php_zend_helpers::zend_parse_arg_zval_deref;
 
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_array_ht_or_str(
-    mut arg: *mut zval,
-    mut dest_ht: *mut *mut HashTable,
-    mut dest_str: *mut *mut zend_string,
-    mut allow_null: bool,
-    mut arg_num: uint32_t,
-) -> bool {
-    if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
-        *dest_ht = ::core::ptr::null_mut::<HashTable>();
-        *dest_str = (*arg).value.str_0 as *mut zend_string;
-    } else if (zval_get_type(arg) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
-    {
-        *dest_ht = (*arg).value.arr as *mut HashTable;
-        *dest_str = ::core::ptr::null_mut::<zend_string>();
-    } else if php_zend_type_core::value_is_nonzero(allow_null as ::core::ffi::c_int)
-        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-    {
-        *dest_ht = ::core::ptr::null_mut::<HashTable>();
-        *dest_str = ::core::ptr::null_mut::<zend_string>();
-    } else {
-        *dest_ht = ::core::ptr::null_mut::<HashTable>();
-        return zend_parse_arg_str_slow(arg, dest_str, arg_num);
-    }
-    return true;
-}
+use php_zend_helpers::zend_parse_arg_array_ht_or_str;
+
 use php_zend_helpers::zend_string_addref;
 
 use php_zend_helpers::zend_string_copy;
@@ -931,26 +886,8 @@ use php_zend_helpers::zend_hash_num_elements;
 
 use php_zend_helpers::zend_hash_add_ptr;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_next_index_insert_ptr(
-    mut ht: *mut HashTable,
-    mut pData: *mut ::core::ffi::c_void,
-) -> *mut ::core::ffi::c_void {
-    let mut tmp: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    tmp.value.ptr = pData;
-    tmp.u1.type_info = IS_PTR as uint32_t;
-    zv = zend_hash_next_index_insert(ht, &raw mut tmp);
-    if php_zend_type_core::ptr_is_present(zv.is_null()) {
-        return (*zv).value.ptr;
-    } else {
-        return NULL;
-    };
-}
+use php_zend_helpers::zend_hash_next_index_insert_ptr;
+
 #[inline(always)]
 unsafe extern "C" fn zend_hash_index_find_deref(
     mut ht: *const HashTable,

@@ -262,11 +262,8 @@ use php_zend_helpers::zend_gc_delref;
 pub const ZEND_ACC_ENUM: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 28 as ::core::ffi::c_int;
 pub const ZEND_INTERNAL_CLASS: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_object_is_lazy(mut obj: *const zend_object) -> bool {
-    return (*obj).extra_flags
-        & (IS_OBJ_LAZY_UNINITIALIZED as uint32_t | IS_OBJ_LAZY_PROXY as uint32_t) != 0;
-}
+use php_zend_helpers::zend_object_is_lazy;
+
 #[inline(always)]
 unsafe extern "C" fn zend_lazy_object_initialized(mut obj: *const zend_object) -> bool {
     return php_zend_type_core::flags_are_clear((*obj).extra_flags, IS_OBJ_LAZY_UNINITIALIZED as uint32_t);

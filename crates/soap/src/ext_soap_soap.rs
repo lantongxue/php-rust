@@ -1577,62 +1577,10 @@ use php_zend_helpers::zend_parse_arg_path_str;
 
 use php_zend_helpers::zend_parse_arg_zval_deref;
 
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_array_ht_or_str(
-    mut arg: *mut zval,
-    mut dest_ht: *mut *mut HashTable,
-    mut dest_str: *mut *mut zend_string,
-    mut allow_null: bool,
-    mut arg_num: uint32_t,
-) -> bool {
-    if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-    {
-        *dest_ht = ::core::ptr::null_mut::<HashTable>();
-        *dest_str = (*arg).value.str_0 as *mut zend_string;
-    } else if (zval_get_type(arg) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
-    {
-        *dest_ht = (*arg).value.arr as *mut HashTable;
-        *dest_str = ::core::ptr::null_mut::<zend_string>();
-    } else if php_zend_type_core::value_is_nonzero(allow_null as ::core::ffi::c_int)
-        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-    {
-        *dest_ht = ::core::ptr::null_mut::<HashTable>();
-        *dest_str = ::core::ptr::null_mut::<zend_string>();
-    } else {
-        *dest_ht = ::core::ptr::null_mut::<HashTable>();
-        return zend_parse_arg_str_slow(arg, dest_str, arg_num);
-    }
-    return true;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_str_or_long(
-    mut arg: *mut zval,
-    mut dest_str: *mut *mut zend_string,
-    mut dest_long: *mut zend_long,
-    mut is_null: *mut bool,
-    mut allow_null: bool,
-    mut arg_num: uint32_t,
-) -> bool {
-    if allow_null {
-        *is_null = false;
-    }
-    if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-    {
-        *dest_str = (*arg).value.str_0 as *mut zend_string;
-    } else if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-    {
-        *dest_str = ::core::ptr::null_mut::<zend_string>();
-        *dest_long = (*arg).value.lval;
-    } else if php_zend_type_core::value_is_nonzero(allow_null as ::core::ffi::c_int)
-        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-    {
-        *dest_str = ::core::ptr::null_mut::<zend_string>();
-        *is_null = true;
-    } else {
-        return zend_parse_arg_str_or_long_slow(arg, dest_str, dest_long, arg_num)
-    }
-    return true;
-}
+use php_zend_helpers::zend_parse_arg_array_ht_or_str;
+
+use php_zend_helpers::zend_parse_arg_str_or_long;
+
 use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;
@@ -1653,30 +1601,12 @@ use php_zend_helpers::zend_hash_str_exists;
 
 use php_zend_helpers::zend_hash_index_exists;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_internal_pointer_reset(mut ht: *mut HashTable) {
-    zend_hash_internal_pointer_reset_ex(ht, &raw mut (*ht).nInternalPointer);
-}
+use php_zend_helpers::zend_hash_internal_pointer_reset;
+
 use php_zend_helpers::zend_hash_num_elements;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_str_add_ptr(
-    mut ht: *mut HashTable,
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-    mut pData: *mut ::core::ffi::c_void,
-) -> *mut ::core::ffi::c_void {
-    let mut tmp: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    tmp.value.ptr = pData;
-    tmp.u1.type_info = IS_PTR as uint32_t;
-    zv = zend_hash_str_add(ht, str, len, &raw mut tmp);
-    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL_0 };
-}
+use php_zend_helpers::zend_hash_str_add_ptr;
+
 use php_zend_helpers::zend_hash_update_ptr;
 
 #[inline(always)]
@@ -1719,10 +1649,8 @@ use php_zend_helpers::zval_get_long;
 
 use php_zend_helpers::zval_get_string;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_tolower(mut str: *mut zend_string) -> *mut zend_string {
-    return zend_string_tolower_ex(str, false_0 != 0);
-}
+use php_zend_helpers::zend_string_tolower;
+
 use php_zend_helpers::zend_object_properties_size;
 
 use php_zend_helpers::zend_object_alloc;

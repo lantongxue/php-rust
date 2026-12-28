@@ -1236,33 +1236,8 @@ use php_zend_helpers::zend_parse_arg_string;
 
 use php_zend_helpers::zend_parse_arg_path_str;
 
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_array_ht_or_str(
-    mut arg: *mut zval,
-    mut dest_ht: *mut *mut HashTable,
-    mut dest_str: *mut *mut zend_string,
-    mut allow_null: bool,
-    mut arg_num: uint32_t,
-) -> bool {
-    if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-    {
-        *dest_ht = ::core::ptr::null_mut::<HashTable>();
-        *dest_str = (*arg).value.str_0 as *mut zend_string;
-    } else if (zval_get_type(arg) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
-    {
-        *dest_ht = (*arg).value.arr as *mut HashTable;
-        *dest_str = ::core::ptr::null_mut::<zend_string>();
-    } else if php_zend_type_core::value_is_nonzero(allow_null as ::core::ffi::c_int)
-        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-    {
-        *dest_ht = ::core::ptr::null_mut::<HashTable>();
-        *dest_str = ::core::ptr::null_mut::<zend_string>();
-    } else {
-        *dest_ht = ::core::ptr::null_mut::<HashTable>();
-        return zend_parse_arg_str_slow(arg, dest_str, arg_num);
-    }
-    return true;
-}
+use php_zend_helpers::zend_parse_arg_array_ht_or_str;
+
 use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;
@@ -1284,47 +1259,10 @@ unsafe extern "C" fn zend_dval_to_lval_cap(
     // pure-Rust line: logic in forbid php-zend-numeric-core.
     php_zend_numeric_core::dval_to_lval_cap(d)
 }
-#[inline(always)]
-unsafe extern "C" fn is_numeric_string_ex(
-    mut str: *const ::core::ffi::c_char,
-    mut length: size_t,
-    mut lval: *mut zend_long,
-    mut dval: *mut ::core::ffi::c_double,
-    mut allow_errors: bool,
-    mut oflow_info: *mut ::core::ffi::c_int,
-    mut trailing_data: *mut bool,
-) -> uint8_t {
-    if *str as ::core::ffi::c_int > '9' as i32 {
-        return 0 as uint8_t;
-    }
-    return _is_numeric_string_ex(
-        str,
-        length,
-        lval,
-        dval,
-        allow_errors,
-        oflow_info,
-        trailing_data,
-    );
-}
-#[inline(always)]
-unsafe extern "C" fn is_numeric_string(
-    mut str: *const ::core::ffi::c_char,
-    mut length: size_t,
-    mut lval: *mut zend_long,
-    mut dval: *mut ::core::ffi::c_double,
-    mut allow_errors: bool,
-) -> uint8_t {
-    return is_numeric_string_ex(
-        str,
-        length,
-        lval,
-        dval,
-        allow_errors,
-        ::core::ptr::null_mut::<::core::ffi::c_int>(),
-        ::core::ptr::null_mut::<bool>(),
-    );
-}
+use php_zend_helpers::is_numeric_string_ex;
+
+use php_zend_helpers::is_numeric_string;
+
 use php_zend_helpers::zval_get_long;
 
 use php_zend_helpers::zval_get_tmp_string;

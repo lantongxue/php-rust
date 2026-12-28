@@ -816,26 +816,8 @@ use php_zend_helpers::zend_string_equals;
 
 use php_zend_helpers::zend_hash_exists;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_next_index_insert_ptr(
-    mut ht: *mut HashTable,
-    mut pData: *mut ::core::ffi::c_void,
-) -> *mut ::core::ffi::c_void {
-    let mut tmp: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    tmp.value.ptr = pData;
-    tmp.u1.type_info = IS_PTR as uint32_t;
-    zv = zend_hash_next_index_insert(ht, &raw mut tmp);
-    if php_zend_type_core::ptr_is_present(zv.is_null()) {
-        return (*zv).value.ptr;
-    } else {
-        return NULL;
-    };
-}
+use php_zend_helpers::zend_hash_next_index_insert_ptr;
+
 use php_zend_helpers::zend_hash_find_ptr;
 
 use php_zend_helpers::zend_hash_str_find_ptr;
@@ -855,10 +837,8 @@ unsafe extern "C" fn zend_hash_get_current_data_ptr_ex(
 }
 use php_zend_helpers::instanceof_function;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_tolower(mut str: *mut zend_string) -> *mut zend_string {
-    return zend_string_tolower_ex(str, false_0 != 0);
-}
+use php_zend_helpers::zend_string_tolower;
+
 use php_zend_helpers::zend_object_release;
 
 pub const USE_PATH: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;

@@ -822,10 +822,8 @@ unsafe extern "C" fn zend_memnstr(
         return zend_memnstr_ex(haystack, needle, needle_len, end);
     };
 }
-#[inline(always)]
-unsafe extern "C" fn zend_string_tolower(mut str: *mut zend_string) -> *mut zend_string {
-    return zend_string_tolower_ex(str, php_zend_type_core::value_is_nonzero(false_0));
-}
+use php_zend_helpers::zend_string_tolower;
+
 pub const BROWSCAP_NUM_CONTAINS: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
 static mut global_bdata: browser_data = browser_data {
     htab: ::core::ptr::null::<HashTable>() as *mut HashTable,

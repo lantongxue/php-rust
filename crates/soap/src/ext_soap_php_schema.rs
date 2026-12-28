@@ -585,32 +585,14 @@ unsafe extern "C" fn zend_hash_get_current_key_type(
 ) -> zend_hash_key_type {
     return zend_hash_get_current_key_type_ex(ht, &raw const (*ht).nInternalPointer);
 }
-#[inline(always)]
-unsafe extern "C" fn zend_hash_internal_pointer_reset(mut ht: *mut HashTable) {
-    zend_hash_internal_pointer_reset_ex(ht, &raw mut (*ht).nInternalPointer);
-}
+use php_zend_helpers::zend_hash_internal_pointer_reset;
+
 use php_zend_helpers::zend_hash_num_elements;
 
 use php_zend_helpers::zend_hash_add_ptr;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_str_add_ptr(
-    mut ht: *mut HashTable,
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-    mut pData: *mut ::core::ffi::c_void,
-) -> *mut ::core::ffi::c_void {
-    let mut tmp: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    tmp.value.ptr = pData;
-    tmp.u1.type_info = IS_PTR as uint32_t;
-    zv = zend_hash_str_add(ht, str, len, &raw mut tmp);
-    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL_0 };
-}
+use php_zend_helpers::zend_hash_str_add_ptr;
+
 use php_zend_helpers::zend_hash_update_ptr;
 
 use php_zend_helpers::zend_hash_str_update_ptr;
@@ -632,22 +614,8 @@ unsafe extern "C" fn zend_hash_index_add_ptr(
     zv = zend_hash_index_add(ht, h, &raw mut tmp);
     return if php_zend_type_core::ptr_is_present(zv.is_null()) { (*zv).value.ptr } else { NULL_0 };
 }
-#[inline(always)]
-unsafe extern "C" fn zend_hash_next_index_insert_ptr(
-    mut ht: *mut HashTable,
-    mut pData: *mut ::core::ffi::c_void,
-) -> *mut ::core::ffi::c_void {
-    let mut tmp: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    tmp.value.ptr = pData;
-    tmp.u1.type_info = IS_PTR as uint32_t;
-    zv = zend_hash_next_index_insert(ht, &raw mut tmp);
-    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL_0 };
-}
+use php_zend_helpers::zend_hash_next_index_insert_ptr;
+
 use php_zend_helpers::zend_hash_find_ptr;
 
 use php_zend_helpers::zend_hash_str_find_ptr;

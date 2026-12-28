@@ -801,37 +801,8 @@ unsafe extern "C" fn zend_parse_arg_obj(
 }
 use php_zend_helpers::zend_parse_arg_zval_deref;
 
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_str_or_long(
-    mut arg: *mut zval,
-    mut dest_str: *mut *mut zend_string,
-    mut dest_long: *mut zend_long,
-    mut is_null: *mut bool,
-    mut allow_null: bool,
-    mut arg_num: uint32_t,
-) -> bool {
-    if allow_null {
-        *is_null = false;
-    }
-    if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
-        *dest_str = (*arg).value.str_0 as *mut zend_string;
-    } else if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-    {
-        *dest_str = ::core::ptr::null_mut::<zend_string>();
-        *dest_long = (*arg).value.lval;
-    } else if php_zend_type_core::value_is_nonzero(allow_null as ::core::ffi::c_int)
-        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-    {
-        *dest_str = ::core::ptr::null_mut::<zend_string>();
-        *is_null = true;
-    } else {
-        return zend_parse_arg_str_or_long_slow(arg, dest_str, dest_long, arg_num);
-    }
-    return true;
-}
+use php_zend_helpers::zend_parse_arg_str_or_long;
+
 use php_zend_helpers::zend_string_forget_hash_val;
 
 use php_zend_helpers::zend_string_falloc;
@@ -870,31 +841,14 @@ unsafe extern "C" fn zend_hash_has_more_elements_ex(
 unsafe extern "C" fn zend_hash_move_forward(mut ht: *mut HashTable) -> zend_result {
     return zend_hash_move_forward_ex(ht, &raw mut (*ht).nInternalPointer);
 }
-#[inline(always)]
-unsafe extern "C" fn zend_hash_internal_pointer_reset(mut ht: *mut HashTable) {
-    zend_hash_internal_pointer_reset_ex(ht, &raw mut (*ht).nInternalPointer);
-}
+use php_zend_helpers::zend_hash_internal_pointer_reset;
+
 use php_zend_helpers::zend_hash_num_elements;
 
 use php_zend_helpers::_zend_handle_numeric_str;
 
-#[inline(always)]
-unsafe extern "C" fn zend_symtable_update(
-    mut ht: *mut HashTable,
-    mut key: *mut zend_string,
-    mut pData: *mut zval,
-) -> *mut zval {
-    let mut idx: zend_ulong = 0;
-    if _zend_handle_numeric_str(
-        &raw mut (*key).val as *mut ::core::ffi::c_char,
-        (*key).len,
-        &raw mut idx,
-    ) {
-        return zend_hash_index_update(ht, idx, pData);
-    } else {
-        return zend_hash_update(ht, key, pData);
-    };
-}
+use php_zend_helpers::zend_symtable_update;
+
 use php_zend_helpers::zend_hash_update_ptr;
 
 #[inline(always)]
@@ -982,42 +936,10 @@ unsafe extern "C" fn zend_hash_update_mem(
     memcpy(p, pData, size);
     return zend_hash_update_ptr(ht, key, p);
 }
-#[inline(always)]
-unsafe extern "C" fn zend_hash_index_fupdate_ptr(
-    mut ht: *mut HashTable,
-    mut h: zend_ulong,
-    mut pData: *mut ::core::ffi::c_void,
-    mut fallible: bool,
-) -> *mut ::core::ffi::c_void {
-    let mut tmp: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    tmp.value.ptr = pData;
-    tmp.u1.type_info = IS_PTR as uint32_t;
-    if fallible {
-        zv = zend_hash_index_fupdate(ht, h, &raw mut tmp);
-        if (zv == -(1 as ::core::ffi::c_int) as *mut zval) as ::core::ffi::c_int
-            as ::core::ffi::c_long
-            != 0
-        {
-            return HASH_NOMEM as *mut ::core::ffi::c_void;
-        }
-    } else {
-        zv = zend_hash_index_update(ht, h, &raw mut tmp);
-    }
-    return (*zv).value.ptr;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_hash_index_update_ptr(
-    mut ht: *mut HashTable,
-    mut h: zend_ulong,
-    mut pData: *mut ::core::ffi::c_void,
-) -> *mut ::core::ffi::c_void {
-    return zend_hash_index_fupdate_ptr(ht, h, pData, false_0 != 0);
-}
+use php_zend_helpers::zend_hash_index_fupdate_ptr;
+
+use php_zend_helpers::zend_hash_index_update_ptr;
+
 #[inline(always)]
 unsafe extern "C" fn zend_hash_index_update_mem(
     mut ht: *mut HashTable,

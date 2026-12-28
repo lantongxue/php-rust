@@ -806,12 +806,8 @@ pub const BP_VAR_W: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const BP_VAR_RW: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const BP_VAR_IS: ::core::ffi::c_int = 3;
 pub const BP_VAR_UNSET: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_object_is_lazy(mut obj: *const zend_object) -> bool {
-    return (*obj).extra_flags
-        & (IS_OBJ_LAZY_UNINITIALIZED as uint32_t | IS_OBJ_LAZY_PROXY as uint32_t)
-        != 0;
-}
+use php_zend_helpers::zend_object_is_lazy;
+
 #[inline(always)]
 unsafe extern "C" fn zend_lazy_object_must_init(mut obj: *const zend_object) -> bool {
     return zend_object_is_lazy(obj);

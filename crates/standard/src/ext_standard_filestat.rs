@@ -670,37 +670,8 @@ use php_zend_helpers::zend_parse_arg_path_str;
 
 use php_zend_helpers::zend_parse_arg_path;
 
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_str_or_long(
-    mut arg: *mut zval,
-    mut dest_str: *mut *mut zend_string,
-    mut dest_long: *mut zend_long,
-    mut is_null: *mut bool,
-    mut allow_null: bool,
-    mut arg_num: uint32_t,
-) -> bool {
-    if allow_null {
-        *is_null = false;
-    }
-    if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
-        *dest_str = (*arg).value.str_0 as *mut zend_string;
-    } else if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-    {
-        *dest_str = ::core::ptr::null_mut::<zend_string>();
-        *dest_long = (*arg).value.lval;
-    } else if php_zend_type_core::value_is_nonzero(allow_null as ::core::ffi::c_int)
-        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-    {
-        *dest_str = ::core::ptr::null_mut::<zend_string>();
-        *is_null = true;
-    } else {
-        return zend_parse_arg_str_or_long_slow(arg, dest_str, dest_long, arg_num);
-    }
-    return true;
-}
+use php_zend_helpers::zend_parse_arg_str_or_long;
+
 use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;

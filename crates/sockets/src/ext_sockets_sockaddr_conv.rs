@@ -230,47 +230,10 @@ pub type php_socket = php_zend_layout::PhpSocket<zval, PHP_SOCKET, zend_object>;
 pub type _zend_sockets_globals = php_zend_layout::ZendSocketsGlobals;
 pub type zend_sockets_globals = _zend_sockets_globals;
 pub const IS_LONG: ::core::ffi::c_int = 4;
-#[inline(always)]
-unsafe extern "C" fn is_numeric_string_ex(
-    mut str: *const ::core::ffi::c_char,
-    mut length: size_t,
-    mut lval: *mut zend_long,
-    mut dval: *mut ::core::ffi::c_double,
-    mut allow_errors: bool,
-    mut oflow_info: *mut ::core::ffi::c_int,
-    mut trailing_data: *mut bool,
-) -> uint8_t {
-    if *str as ::core::ffi::c_int > '9' as i32 {
-        return 0 as uint8_t;
-    }
-    return _is_numeric_string_ex(
-        str,
-        length,
-        lval,
-        dval,
-        allow_errors,
-        oflow_info,
-        trailing_data,
-    );
-}
-#[inline(always)]
-unsafe extern "C" fn is_numeric_string(
-    mut str: *const ::core::ffi::c_char,
-    mut length: size_t,
-    mut lval: *mut zend_long,
-    mut dval: *mut ::core::ffi::c_double,
-    mut allow_errors: bool,
-) -> uint8_t {
-    return is_numeric_string_ex(
-        str,
-        length,
-        lval,
-        dval,
-        allow_errors,
-        ::core::ptr::null_mut::<::core::ffi::c_int>(),
-        ::core::ptr::null_mut::<bool>(),
-    );
-}
+use php_zend_helpers::is_numeric_string_ex;
+
+use php_zend_helpers::is_numeric_string;
+
 pub const PF_INET: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const PF_INET6: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
 pub const AF_INET: ::core::ffi::c_int = PF_INET;

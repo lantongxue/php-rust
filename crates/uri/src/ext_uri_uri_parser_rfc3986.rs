@@ -509,14 +509,8 @@ use php_zend_helpers::zend_string_free;
 
 use php_zend_helpers::zend_string_release_ex;
 
-#[inline(always)]
-unsafe extern "C" fn zend_memrchr(
-    mut s: *const ::core::ffi::c_void,
-    mut c: ::core::ffi::c_int,
-    mut n: size_t,
-) -> *const ::core::ffi::c_void {
-    return memrchr(s, c, n) as *const ::core::ffi::c_void;
-}
+use php_zend_helpers::zend_memrchr;
+
 use php_zend_helpers::zend_mempcpy;
 
 pub const PHP_URI_PARSER_RFC3986: [::core::ffi::c_char; 16] = unsafe {

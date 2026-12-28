@@ -791,16 +791,10 @@ unsafe extern "C" fn zend_get_unmangled_property_name(
     return prop_name;
 }
 pub const ZEND_INTERNAL_CLASS: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_object_is_lazy(mut obj: *const zend_object) -> bool {
-    return (*obj).extra_flags
-        & (IS_OBJ_LAZY_UNINITIALIZED as uint32_t | IS_OBJ_LAZY_PROXY as uint32_t)
-        != 0;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_object_is_lazy_proxy(mut obj: *const zend_object) -> bool {
-    return php_zend_type_core::flags_any_set((*obj).extra_flags, IS_OBJ_LAZY_PROXY as uint32_t);
-}
+use php_zend_helpers::zend_object_is_lazy;
+
+use php_zend_helpers::zend_object_is_lazy_proxy;
+
 pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
 #[inline(always)]
@@ -953,10 +947,8 @@ unsafe extern "C" fn zval_try_get_tmp_string(
         return *tmp;
     };
 }
-#[inline(always)]
-unsafe extern "C" fn zend_string_tolower(mut str: *mut zend_string) -> *mut zend_string {
-    return zend_string_tolower_ex(str, php_zend_type_core::value_is_nonzero(false_0));
-}
+use php_zend_helpers::zend_string_tolower;
+
 use php_zend_helpers::zend_print_ulong_to_buf;
 
 use php_zend_helpers::zend_print_long_to_buf;

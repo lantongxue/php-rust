@@ -598,10 +598,8 @@ unsafe extern "C" fn zend_hash_get_current_key(
         &raw const (*ht).nInternalPointer,
     );
 }
-#[inline(always)]
-unsafe extern "C" fn zend_hash_internal_pointer_reset(mut ht: *mut HashTable) {
-    zend_hash_internal_pointer_reset_ex(ht, &raw mut (*ht).nInternalPointer);
-}
+use php_zend_helpers::zend_hash_internal_pointer_reset;
+
 #[inline(always)]
 unsafe extern "C" fn zend_hash_get_current_data_ptr_ex(
     mut ht: *const HashTable,

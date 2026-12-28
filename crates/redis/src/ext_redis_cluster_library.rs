@@ -990,21 +990,8 @@ use php_zend_helpers::zend_string_init;
 
 use php_zend_helpers::zend_string_copy;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_dup(
-    mut s: *mut zend_string,
-    mut persistent: bool,
-) -> *mut zend_string {
-    if php_zend_type_core::flags_any_set(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        return s
-    } else {
-        return zend_string_init(
-            &raw mut (*s).val as *mut ::core::ffi::c_char,
-            (*s).len,
-            persistent,
-        )
-    };
-}
+use php_zend_helpers::zend_string_dup;
+
 use php_zend_helpers::zend_string_release;
 
 use php_zend_helpers::zend_string_release_ex;
@@ -1018,41 +1005,10 @@ use php_zend_helpers::zend_hash_num_elements;
 
 use php_zend_helpers::zend_hash_str_update_ptr;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_index_fupdate_ptr(
-    mut ht: *mut HashTable,
-    mut h: zend_ulong,
-    mut pData: *mut ::core::ffi::c_void,
-    mut fallible: bool,
-) -> *mut ::core::ffi::c_void {
-    let mut tmp: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    tmp.value.ptr = pData;
-    tmp.u1.type_info = IS_PTR as uint32_t;
-    if fallible {
-        zv = zend_hash_index_fupdate(ht, h, &raw mut tmp);
-        if (zv == -(1 as ::core::ffi::c_int) as *mut zval) as ::core::ffi::c_int
-            as ::core::ffi::c_long != 0
-        {
-            return HASH_NOMEM as *mut ::core::ffi::c_void;
-        }
-    } else {
-        zv = zend_hash_index_update(ht, h, &raw mut tmp);
-    }
-    return (*zv).value.ptr;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_hash_index_update_ptr(
-    mut ht: *mut HashTable,
-    mut h: zend_ulong,
-    mut pData: *mut ::core::ffi::c_void,
-) -> *mut ::core::ffi::c_void {
-    return zend_hash_index_fupdate_ptr(ht, h, pData, php_zend_type_core::value_is_nonzero(false_0));
-}
+use php_zend_helpers::zend_hash_index_fupdate_ptr;
+
+use php_zend_helpers::zend_hash_index_update_ptr;
+
 use php_zend_helpers::zend_hash_find_ptr;
 
 use php_zend_helpers::zend_hash_str_find_ptr;
