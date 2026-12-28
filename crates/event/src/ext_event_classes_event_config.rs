@@ -201,10 +201,8 @@ pub type php_event_timestamp_t = ::core::ffi::c_double;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_TRUE: ::core::ffi::c_int = 3;
 pub const IS_OBJECT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zval_get_type(mut pz: *const zval) -> uint8_t {
-    return (*pz).u1.v.type_0;
-}
+use php_zend_helpers::zval_get_type;
+
 #[inline(always)]
 unsafe extern "C" fn php_event_config_fetch_object(
     mut obj: *mut zend_object,

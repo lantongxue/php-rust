@@ -269,10 +269,8 @@ pub struct PHP_MURMUR3F_CTX {
     pub len: uint32_t,
 }
 pub const IS_LONG: ::core::ffi::c_int = 4;
-#[inline(always)]
-unsafe extern "C" fn zval_get_type(mut pz: *const zval) -> uint8_t {
-    return (*pz).u1.v.type_0;
-}
+use php_zend_helpers::zval_get_type;
+
 #[inline(always)]
 unsafe extern "C" fn zend_hash_str_find_deref(
     mut ht: *const HashTable,
