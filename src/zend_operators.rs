@@ -7787,21 +7787,8 @@ pub unsafe extern "C" fn zend_dval_to_lval_slow(
     // pure-Rust line: logic in forbid php-zend-numeric-core.
     php_zend_numeric_core::dval_to_lval_slow(d)
 }
-#[inline(always)]
-unsafe extern "C" fn zend_dval_to_lval(mut d: ::core::ffi::c_double) -> zend_long {
-    // pure-Rust line: classification in forbid php-zend-numeric-core.
-    match php_zend_numeric_core::dval_to_lval_classify(d) {
-        php_zend_numeric_core::DvalClass::InRange(v) => v,
-        php_zend_numeric_core::DvalClass::NonFinite => {
-            zend_oob_double_to_long_error(d);
-            0 as zend_long
-        }
-        php_zend_numeric_core::DvalClass::OutOfRange => {
-            zend_oob_double_to_long_error(d);
-            zend_dval_to_lval_slow(d)
-        }
-    }
-}
+use php_zend_helpers::zend_dval_to_lval;
+
 #[inline(always)]
 unsafe extern "C" fn zend_dval_to_lval_cap(
     mut d: ::core::ffi::c_double,
@@ -7811,14 +7798,8 @@ unsafe extern "C" fn zend_dval_to_lval_cap(
     // pure-Rust line: logic in forbid php-zend-numeric-core.
     php_zend_numeric_core::dval_to_lval_cap(d)
 }
-#[inline(always)]
-unsafe extern "C" fn zend_is_long_compatible(
-    mut d: ::core::ffi::c_double,
-    mut l: zend_long,
-) -> bool {
-    // pure-Rust line: logic in forbid php-zend-numeric-core.
-    php_zend_numeric_core::is_long_compatible(d, l)
-}
+use php_zend_helpers::zend_is_long_compatible;
+
 #[inline(always)]
 unsafe extern "C" fn zend_dval_to_lval_safe(mut d: ::core::ffi::c_double) -> zend_long {
     let mut l: zend_long = zend_dval_to_lval(d);

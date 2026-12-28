@@ -1778,23 +1778,8 @@ pub unsafe extern "C" fn zend_constant_add_attributes(
 }
 pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_add_global_constant_attribute(
-    mut c: *mut zend_constant,
-    mut name: *mut zend_string,
-    mut argc: uint32_t,
-) -> *mut zend_attribute {
-    let mut flags: uint32_t =
-        crate::zend_type_core::const_attribute_flags((*c).value.u2.constant_flags);
-    return zend_add_attribute(
-        &raw mut (*c).attributes,
-        name,
-        argc,
-        flags,
-        0 as uint32_t,
-        0 as uint32_t,
-    );
-}
+use php_zend_helpers::zend_add_global_constant_attribute;
+
 pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_long;
 pub const ZEND_MM_CHUNK_SIZE: size_t =
     (2 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;

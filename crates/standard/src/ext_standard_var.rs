@@ -847,21 +847,8 @@ use php_zend_helpers::zend_hash_num_elements;
 
 use php_zend_helpers::zend_array_release;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_str_find_deref(
-    mut ht: *const HashTable,
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-) -> *mut zval {
-    let mut zv: *mut zval = zend_hash_str_find(ht, str, len);
-    if php_zend_type_core::ptr_is_present(zv.is_null()) {
-        if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        {
-            zv = &raw mut (*(*zv).value.ref_0).val;
-        }
-    }
-    return zv;
-}
+use php_zend_helpers::zend_hash_str_find_deref;
+
 #[inline(always)]
 unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
     if ((*ref_0).gc.u.type_info
@@ -1066,15 +1053,11 @@ unsafe extern "C" fn zend_get_typed_property_info_for_slot(
 // defines the `#[no_mangle] pub` version in zend_hash.rs; a second
 // exported one would be a duplicate symbol). The only caller,
 // `zend_call_stack_overflowed`, compares it against the stack limit.
-unsafe extern "C" fn zend_call_stack_position() -> *mut ::core::ffi::c_void {
-    let slot: u8 = 0;
-    &slot as *const u8 as *mut ::core::ffi::c_void
-}
+use php_zend_helpers::zend_call_stack_position;
 
-#[inline(always)]
-unsafe extern "C" fn zend_call_stack_overflowed(mut stack_limit: *mut ::core::ffi::c_void) -> bool {
-    return zend_call_stack_position() as uintptr_t <= stack_limit as uintptr_t;
-}
+
+use php_zend_helpers::zend_call_stack_overflowed;
+
 unsafe extern "C" fn php_array_element_dump(
     mut zv: *mut zval,
     mut index: zend_ulong,

@@ -344,10 +344,8 @@ unsafe extern "C" fn zend_call_stack_default_size() -> size_t {
 // exported one would be a duplicate symbol). The callers are in
 // `zend_call_stack_init` (the stack-base fallback when
 // `zend_call_stack_get` fails to detect the stack).
-unsafe extern "C" fn zend_call_stack_position() -> *mut ::core::ffi::c_void {
-    let slot: u8 = 0;
-    &slot as *const u8 as *mut ::core::ffi::c_void
-}
+use php_zend_helpers::zend_call_stack_position;
+
 
 #[no_mangle]
 pub unsafe extern "C" fn zend_call_stack_init() {

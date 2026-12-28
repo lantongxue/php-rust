@@ -811,10 +811,8 @@ use php_zend_helpers::zend_object_is_lazy_proxy;
 unsafe extern "C" fn zend_lazy_object_initialized(mut obj: *const zend_object) -> bool {
     return crate::zend_type_core::flags_are_clear((*obj).extra_flags, IS_OBJ_LAZY_UNINITIALIZED as uint32_t);
 }
-#[inline(always)]
-unsafe extern "C" fn zend_lazy_object_must_init(mut obj: *const zend_object) -> bool {
-    return zend_object_is_lazy(obj);
-}
+use php_zend_helpers::zend_lazy_object_must_init;
+
 #[inline]
 unsafe extern "C" fn zend_lazy_object_initialize_on_serialize(mut obj: *const zend_object) -> bool {
     return crate::zend_type_core::flags_are_clear(zend_lazy_object_get_flags(obj) as ::core::ffi::c_int, ZEND_LAZY_OBJECT_SKIP_INITIALIZATION_ON_SERIALIZE);
@@ -6599,10 +6597,8 @@ unsafe extern "C" fn zend_check_method_accessible(
     }
     return true_0 != 0;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_call_stack_overflowed(mut stack_limit: *mut ::core::ffi::c_void) -> bool {
-    return zend_call_stack_position() as uintptr_t <= stack_limit as uintptr_t;
-}
+use php_zend_helpers::zend_call_stack_overflowed;
+
 
 // ---------------------------------------------------------------------------
 // Fixup (hand-written stub): zend_call_stack_position() lives in
@@ -6613,10 +6609,8 @@ unsafe extern "C" fn zend_call_stack_overflowed(mut stack_limit: *mut ::core::ff
 // inside this module by zend_call_stack_overflowed; returning the address
 // of a stack slot is a faithful stand-in.
 // ---------------------------------------------------------------------------
-unsafe extern "C" fn zend_call_stack_position() -> *mut ::core::ffi::c_void {
-    let slot: u8 = 0;
-    &slot as *const u8 as *mut ::core::ffi::c_void
-}
+use php_zend_helpers::zend_call_stack_position;
+
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const E_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long;
 pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_long;

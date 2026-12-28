@@ -1592,12 +1592,8 @@ unsafe extern "C" fn zend_arena_destroy(mut arena: *mut zend_arena) {
         }
     };
 }
-#[inline(always)]
-unsafe extern "C" fn zend_call_stack_overflowed(
-    mut stack_limit: *mut ::core::ffi::c_void,
-) -> bool {
-    return zend_call_stack_position() as uintptr_t <= stack_limit as uintptr_t;
-}
+use php_zend_helpers::zend_call_stack_overflowed;
+
 #[inline]
 unsafe extern "C" fn zend_call_stack_limit(
     mut base: *mut ::core::ffi::c_void,
@@ -9600,28 +9596,8 @@ unsafe extern "C" fn zend_add_class_constant_attribute(
         0 as uint32_t,
     );
 }
-#[inline(always)]
-unsafe extern "C" fn zend_add_global_constant_attribute(
-    mut c: *mut zend_constant,
-    mut name: *mut zend_string,
-    mut argc: uint32_t,
-) -> *mut zend_attribute {
-    let mut flags: uint32_t = (if (*c).value.u2.constant_flags >> 8 as ::core::ffi::c_int
-        == PHP_USER_CONSTANT as uint32_t
-    {
-        0 as ::core::ffi::c_int
-    } else {
-        ZEND_ATTRIBUTE_PERSISTENT
-    }) as uint32_t;
-    return zend_add_attribute(
-        &raw mut (*c).attributes,
-        name,
-        argc,
-        flags,
-        0 as uint32_t,
-        0 as uint32_t,
-    );
-}
+use php_zend_helpers::zend_add_global_constant_attribute;
+
 pub const TRACK_VARS_POST: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const TRACK_VARS_FILES: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
 #[inline(always)]
@@ -23143,7 +23119,5 @@ static INIT_ARRAY: [unsafe extern "C" fn(); 1] = [run_static_initializers];
 // Header static-inline zend_call_stack_position (zend_call_stack.h):
 // c2rust left the calls undefined; the address of a stack slot is a
 // faithful stand-in, as in the main crate (round 6/8 precedent).
-unsafe extern "C" fn zend_call_stack_position() -> *mut ::core::ffi::c_void {
-    let slot: u8 = 0;
-    &slot as *const u8 as *mut ::core::ffi::c_void
-}
+use php_zend_helpers::zend_call_stack_position;
+

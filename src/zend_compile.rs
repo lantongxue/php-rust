@@ -23456,10 +23456,8 @@ unsafe extern "C" fn zend_eval_const_expr(mut ast_ptr: *mut *mut zend_ast) {
     zend_ast_destroy(ast);
     *ast_ptr = zend_ast_create_zval(&raw mut result);
 }
-#[inline(always)]
-unsafe extern "C" fn zend_call_stack_overflowed(mut stack_limit: *mut ::core::ffi::c_void) -> bool {
-    return zend_call_stack_position() as uintptr_t <= stack_limit as uintptr_t;
-}
+use php_zend_helpers::zend_call_stack_overflowed;
+
 #[inline(always)]
 unsafe extern "C" fn zend_arena_create(mut size: size_t) -> *mut zend_arena {
     let mut arena: *mut zend_arena = (if false {
@@ -23801,14 +23799,8 @@ unsafe extern "C" fn zend_dval_to_lval_silent(mut d: ::core::ffi::c_double) -> z
     // pure-Rust line: logic in forbid php-zend-numeric-core.
     php_zend_numeric_core::dval_to_lval_silent(d)
 }
-#[inline(always)]
-unsafe extern "C" fn zend_is_long_compatible(
-    mut d: ::core::ffi::c_double,
-    mut l: zend_long,
-) -> bool {
-    // pure-Rust line: logic in forbid php-zend-numeric-core.
-    php_zend_numeric_core::is_long_compatible(d, l)
-}
+use php_zend_helpers::zend_is_long_compatible;
+
 use php_zend_helpers::is_numeric_string_ex;
 
 use php_zend_helpers::is_numeric_string;
@@ -24515,7 +24507,5 @@ filename: ::core::ptr::null_mut(),
 // `zend_object_handlers.rs`: the address of a stack slot is a faithful
 // stand-in (round 1 already defines the `#[no_mangle] pub` version in
 // zend_hash.rs; a second exported one would be a duplicate symbol).
-unsafe extern "C" fn zend_call_stack_position() -> *mut ::core::ffi::c_void {
-    let slot: u8 = 0;
-    &slot as *const u8 as *mut ::core::ffi::c_void
-}
+use php_zend_helpers::zend_call_stack_position;
+

@@ -1194,45 +1194,10 @@ unsafe extern "C" fn zend_get_gc_buffer_add_fcc(
 }
 use php_zend_helpers::zend_call_known_fcc;
 
-#[inline(always)]
-unsafe extern "C" fn zend_try_array_init_size(
-    mut zv: *mut zval,
-    mut size: uint32_t,
-) -> *mut zval {
-    let mut arr: *mut zend_array = if false {
-        if size <= HT_MIN_SIZE as uint32_t {
-            _zend_new_array_0() as *mut zend_array
-        } else {
-            _zend_new_array(size) as *mut zend_array
-        }
-    } else {
-        _zend_new_array(size) as *mut zend_array
-    };
-    if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-    {
-        let mut ref_0: *mut zend_reference = (*zv).value.ref_0;
-        if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null())
-        {
-            if zend_try_assign_typed_ref_arr(ref_0, arr) as ::core::ffi::c_int
-                == FAILURE as ::core::ffi::c_int
-            {
-                return ::core::ptr::null_mut::<zval>();
-            }
-            return &raw mut (*ref_0).val;
-        }
-        zv = &raw mut (*ref_0).val as *mut zval;
-    }
-    zval_ptr_safe_dtor(zv as *mut zval);
-    let mut __arr: *mut zend_array = arr;
-    let mut __z: *mut zval = zv;
-    (*__z).value.arr = __arr as *mut zend_array;
-    (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    return zv;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_try_array_init(mut zv: *mut zval) -> *mut zval {
-    return zend_try_array_init_size(zv, 0 as uint32_t);
-}
+use php_zend_helpers::zend_try_array_init_size;
+
+use php_zend_helpers::zend_try_array_init;
+
 use php_zend_helpers::zend_string_forget_hash_val;
 
 use php_zend_helpers::zend_string_addref;
@@ -1374,41 +1339,10 @@ unsafe extern "C" fn zend_hash_index_find_deref(
 }
 use php_zend_helpers::zval_ptr_dtor_str;
 
-#[inline(always)]
-unsafe extern "C" fn zend_get_gc_buffer_add_zval(
-    mut gc_buffer: *mut zend_get_gc_buffer,
-    mut zv: *mut zval,
-) {
-    if php_zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_nonzero() {
-        if ((*gc_buffer).cur == (*gc_buffer).end) as ::core::ffi::c_int
-            as ::core::ffi::c_long != 0
-        {
-            zend_get_gc_buffer_grow(gc_buffer);
-        }
-        let mut _z1: *mut zval = (*gc_buffer).cur;
-        let mut _z2: *const zval = zv;
-        let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
-        let mut _t: uint32_t = (*_z2).u1.type_info;
-        (*_z1).value.counted = _gc;
-        (*_z1).u1.type_info = _t;
-        (*gc_buffer).cur = (*gc_buffer).cur.offset(1);
-    }
-}
-#[inline(always)]
-unsafe extern "C" fn zend_get_gc_buffer_add_obj(
-    mut gc_buffer: *mut zend_get_gc_buffer,
-    mut obj: *mut zend_object,
-) {
-    if ((*gc_buffer).cur == (*gc_buffer).end) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0
-    {
-        zend_get_gc_buffer_grow(gc_buffer);
-    }
-    let mut __z: *mut zval = (*gc_buffer).cur;
-    (*__z).value.obj = obj;
-    (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
-    (*gc_buffer).cur = (*gc_buffer).cur.offset(1);
-}
+use php_zend_helpers::zend_get_gc_buffer_add_zval;
+
+use php_zend_helpers::zend_get_gc_buffer_add_obj;
+
 use php_zend_helpers::zend_get_gc_buffer_use;
 
 use php_zend_helpers::zval_get_long;

@@ -796,14 +796,8 @@ unsafe extern "C" fn zend_dval_to_lval_silent(mut d: ::core::ffi::c_double) -> z
     // pure-Rust line: logic in forbid php-zend-numeric-core.
     php_zend_numeric_core::dval_to_lval_silent(d)
 }
-#[inline(always)]
-unsafe extern "C" fn zend_is_long_compatible(
-    mut d: ::core::ffi::c_double,
-    mut l: zend_long,
-) -> bool {
-    // pure-Rust line: logic in forbid php-zend-numeric-core.
-    php_zend_numeric_core::is_long_compatible(d, l)
-}
+use php_zend_helpers::zend_is_long_compatible;
+
 use php_zend_helpers::is_numeric_string_ex;
 
 use php_zend_helpers::is_numeric_string;
