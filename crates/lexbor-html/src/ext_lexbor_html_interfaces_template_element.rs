@@ -83,35 +83,14 @@ pub type lxb_dom_document_t = lxb_dom_document;
 pub type lxb_dom_document = php_lexbor_layout::LxbDomDocument<lxb_dom_document_type_t, php_lexbor_layout::LexborStr, php_lexbor_layout::LexborAvlNode, lexbor_mraw_t, lexbor_hash_t, lxb_dom_document_css_t>;
 pub type lxb_dom_document_css_t = lxb_dom_document_css;
 pub type lxb_dom_document_node_cb_t = php_lexbor_layout::LxbDomDocumentNodeCb<lxb_dom_document_t>;
-pub type lxb_dom_node_cb_set_value_f = Option<
-    unsafe extern "C" fn(*mut lxb_dom_node_t, *const lxb_char_t, size_t) -> lxb_status_t,
->;
-pub type lxb_dom_node_cb_destroy_f = Option<
-    unsafe extern "C" fn(*mut lxb_dom_node_t) -> lxb_status_t,
->;
-pub type lxb_dom_node_cb_remove_f = Option<
-    unsafe extern "C" fn(*mut lxb_dom_node_t) -> lxb_status_t,
->;
-pub type lxb_dom_node_cb_insert_f = Option<
-    unsafe extern "C" fn(*mut lxb_dom_node_t) -> lxb_status_t,
->;
-pub type lxb_dom_interface_destroy_f = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void,
->;
+pub type lxb_dom_node_cb_set_value_f = php_zend_layout::LxbDomNodeCbSetValueF<lxb_dom_node_t, lxb_char_t, lxb_status_t>;
+pub type lxb_dom_node_cb_destroy_f = php_zend_layout::LxbDomNodeCbDestroyF<lxb_dom_node_t, lxb_status_t>;
+pub type lxb_dom_node_cb_remove_f = php_zend_layout::LxbDomNodeCbRemoveF<lxb_dom_node_t, lxb_status_t>;
+pub type lxb_dom_node_cb_insert_f = php_zend_layout::LxbDomNodeCbInsertF<lxb_dom_node_t, lxb_status_t>;
+pub type lxb_dom_interface_destroy_f = php_zend_layout::LxbDomInterfaceDestroyF;
 pub type lxb_dom_interface_t = ();
-pub type lxb_dom_interface_clone_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_dom_document_t,
-        *const ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_void,
->;
-pub type lxb_dom_interface_create_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_dom_document_t,
-        lxb_tag_id_t,
-        lxb_ns_id_t,
-    ) -> *mut ::core::ffi::c_void,
->;
+pub type lxb_dom_interface_clone_f = php_zend_layout::LxbDomInterfaceCloneF<lxb_dom_document_t>;
+pub type lxb_dom_interface_create_f = php_zend_layout::LxbDomInterfaceCreateF<lxb_dom_document_t, lxb_tag_id_t, lxb_ns_id_t>;
 pub type lxb_dom_element_t = lxb_dom_element;
 pub type lxb_dom_element = php_lexbor_layout::LxbDomElement<lxb_dom_document_t, php_lexbor_layout::LexborStr, php_lexbor_layout::LexborAvlNode>;
 pub type lxb_dom_element_custom_state_t = ::core::ffi::c_uint;
@@ -144,14 +123,10 @@ pub const LXB_HTML_DOCUMENT_READY_STATE_COMPLETE: lxb_html_document_ready_state_
 pub const LXB_HTML_DOCUMENT_READY_STATE_INTERACTIVE: lxb_html_document_ready_state_t = 2;
 pub const LXB_HTML_DOCUMENT_READY_STATE_LOADING: lxb_html_document_ready_state_t = 1;
 pub const LXB_HTML_DOCUMENT_READY_STATE_UNDEF: lxb_html_document_ready_state_t = 0;
-pub type lxb_html_document_done_cb_f = Option<
-    unsafe extern "C" fn(*mut lxb_html_document_t) -> lxb_status_t,
->;
+pub type lxb_html_document_done_cb_f = php_zend_layout::LxbHtmlDocumentDoneCbF<lxb_html_document_t, lxb_status_t>;
 pub type lxb_html_document_t = lxb_html_document;
 pub type lxb_html_document_parse_cb_t = php_lexbor_layout::LxbHtmlDocumentParseCb<lxb_html_tree_t, lxb_dom_node_t>;
-pub type lxb_html_document_parse_cb_f = Option<
-    unsafe extern "C" fn(*mut lxb_html_tree_t, *mut lxb_dom_node_t) -> lxb_status_t,
->;
+pub type lxb_html_document_parse_cb_f = php_zend_layout::LxbHtmlDocumentParseCbF<lxb_html_tree_t, lxb_dom_node_t, lxb_status_t>;
 pub type lxb_html_body_element_t = lxb_html_body_element;
 pub type lxb_html_head_element_t = lxb_html_head_element;
 pub type lxb_html_element = php_lexbor_layout::LxbHtmlElement<lxb_dom_element_t>;
