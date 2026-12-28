@@ -1521,10 +1521,8 @@ unsafe extern "C" fn zend_inline_hash_func(
 }
 pub const HASH_FLAG_STATIC_KEYS: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_hash_exists(mut ht: *const HashTable, mut key: *mut zend_string) -> bool {
-    return !zend_hash_find(ht, key).is_null();
-}
+use php_zend_helpers::zend_hash_exists;
+
 #[inline(always)]
 unsafe extern "C" fn zend_hash_str_exists(
     mut ht: *const HashTable,

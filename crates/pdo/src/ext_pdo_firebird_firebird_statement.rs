@@ -954,14 +954,8 @@ use php_zend_helpers::zend_gc_delref;
 
 use php_zend_helpers::zval_delref_p;
 
-#[inline(always)]
-unsafe extern "C" fn add_assoc_long(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut n: zend_long,
-) {
-    add_assoc_long_ex(arg, key, strlen(key), n);
-}
+use php_zend_helpers::add_assoc_long;
+
 pub const ZEND_MM_ALIGNMENT_MASK: size_t = !ZEND_MM_ALIGNMENT.wrapping_sub(1 as size_t);
 pub const ZSTR_MAX_OVERHEAD: size_t = (24 as size_t)
     .wrapping_add(1 as size_t)
@@ -1029,14 +1023,8 @@ use php_zend_helpers::zend_string_copy;
 
 use php_zend_helpers::zend_string_release;
 
-#[inline(always)]
-unsafe extern "C" fn zval_ptr_dtor_str(mut zval_ptr: *mut zval) {
-    if php_zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero()
-        && zval_delref_p(zval_ptr) == 0
-    {
-        _efree((*zval_ptr).value.str_0 as *mut ::core::ffi::c_void);
-    }
-}
+use php_zend_helpers::zval_ptr_dtor_str;
+
 #[inline(always)]
 unsafe extern "C" fn is_numeric_string_ex(
     mut str: *const ::core::ffi::c_char,

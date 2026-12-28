@@ -706,22 +706,10 @@ pub const IS_ARRAY_EX: ::core::ffi::c_int = IS_ARRAY
 pub const IS_STR_PERSISTENT: ::core::ffi::c_int = GC_PERSISTENT;
 use php_zend_helpers::zend_gc_set_refcount;
 
-#[inline(always)]
-unsafe extern "C" fn add_assoc_long(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut n: zend_long,
-) {
-    add_assoc_long_ex(arg, key, strlen(key), n);
-}
-#[inline(always)]
-unsafe extern "C" fn add_assoc_string(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut str: *const ::core::ffi::c_char,
-) {
-    add_assoc_string_ex(arg, key, strlen(key), str);
-}
+use php_zend_helpers::add_assoc_long;
+
+use php_zend_helpers::add_assoc_string;
+
 use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;

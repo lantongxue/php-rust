@@ -374,22 +374,8 @@ use php_zend_helpers::zval_addref_p;
 
 pub const ZEND_ACC_PUBLIC: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 0 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn add_next_index_zval(
-    mut arg: *mut zval,
-    mut value: *mut zval,
-) -> zend_result {
-    return (if !zend_hash_next_index_insert(
-            (*arg).value.arr as *mut HashTable,
-            value as *mut zval,
-        )
-        .is_null()
-    {
-        SUCCESS as ::core::ffi::c_int
-    } else {
-        FAILURE as ::core::ffi::c_int
-    }) as zend_result;
-}
+use php_zend_helpers::add_next_index_zval;
+
 use php_zend_helpers::zend_string_copy;
 
 use php_zend_helpers::zend_string_release;
@@ -410,30 +396,8 @@ unsafe extern "C" fn zend_hash_str_exists(
 }
 use php_zend_helpers::zend_hash_num_elements;
 
-#[inline(always)]
-unsafe extern "C" fn _zend_handle_numeric_str(
-    mut key: *const ::core::ffi::c_char,
-    mut length: size_t,
-    mut idx: *mut zend_ulong,
-) -> bool {
-    let mut tmp: *const ::core::ffi::c_char = key;
-    if (*tmp as ::core::ffi::c_int > '9' as i32) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0
-    {
-        return 0 as ::core::ffi::c_int != 0
-    } else if (*tmp as ::core::ffi::c_int) < '0' as i32 {
-        if *tmp as ::core::ffi::c_int != '-' as i32 {
-            return 0 as ::core::ffi::c_int != 0;
-        }
-        tmp = tmp.offset(1);
-        if *tmp as ::core::ffi::c_int > '9' as i32
-            || (*tmp as ::core::ffi::c_int) < '0' as i32
-        {
-            return 0 as ::core::ffi::c_int != 0;
-        }
-    }
-    return _zend_handle_numeric_str_ex(key, length, idx);
-}
+use php_zend_helpers::_zend_handle_numeric_str;
+
 #[inline(always)]
 unsafe extern "C" fn zend_symtable_update(
     mut ht: *mut HashTable,

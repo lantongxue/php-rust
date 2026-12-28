@@ -578,26 +578,8 @@ unsafe extern "C" fn zend_string_starts_with_cstr_ci(
             prefix_length,
         ) == 0;
 }
-#[inline(always)]
-unsafe extern "C" fn _zend_handle_numeric_str(
-    mut key: *const ::core::ffi::c_char,
-    mut length: size_t,
-    mut idx: *mut zend_ulong,
-) -> bool {
-    let mut tmp: *const ::core::ffi::c_char = key;
-    if (*tmp as ::core::ffi::c_int > '9' as i32) {
-        return false;
-    } else if (*tmp as ::core::ffi::c_int) < '0' as i32 {
-        if *tmp as ::core::ffi::c_int != '-' as i32 {
-            return false;
-        }
-        tmp = tmp.offset(1);
-        if *tmp as ::core::ffi::c_int > '9' as i32 || (*tmp as ::core::ffi::c_int) < '0' as i32 {
-            return false;
-        }
-    }
-    return _zend_handle_numeric_str_ex(key, length, idx);
-}
+use php_zend_helpers::_zend_handle_numeric_str;
+
 #[inline(always)]
 unsafe extern "C" fn zend_symtable_update(
     mut ht: *mut HashTable,

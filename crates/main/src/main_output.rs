@@ -562,14 +562,8 @@ use php_zend_helpers::zend_gc_addref;
 
 use php_zend_helpers::zend_gc_delref;
 
-#[inline(always)]
-unsafe extern "C" fn add_assoc_long(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut n: zend_long,
-) {
-    add_assoc_long_ex(arg, key, strlen(key), n);
-}
+use php_zend_helpers::add_assoc_long;
+
 #[inline(always)]
 unsafe extern "C" fn add_assoc_str(
     mut arg: *mut zval,
@@ -578,16 +572,8 @@ unsafe extern "C" fn add_assoc_str(
 ) {
     add_assoc_str_ex(arg, key, strlen(key), str);
 }
-#[inline(always)]
-unsafe extern "C" fn add_next_index_zval(mut arg: *mut zval, mut value: *mut zval) -> zend_result {
-    return (if !zend_hash_next_index_insert((*arg).value.arr as *mut HashTable, value as *mut zval)
-        .is_null()
-    {
-        SUCCESS as ::core::ffi::c_int
-    } else {
-        FAILURE as ::core::ffi::c_int
-    }) as zend_result;
-}
+use php_zend_helpers::add_next_index_zval;
+
 use php_zend_helpers::zend_string_addref;
 
 use php_zend_helpers::zend_string_falloc;

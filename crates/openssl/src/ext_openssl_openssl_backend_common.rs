@@ -1142,14 +1142,8 @@ unsafe extern "C" fn add_assoc_str(
 ) {
     add_assoc_str_ex(arg, key, strlen(key), str);
 }
-#[inline(always)]
-unsafe extern "C" fn add_assoc_string(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut str: *const ::core::ffi::c_char,
-) {
-    add_assoc_string_ex(arg, key, strlen(key), str);
-}
+use php_zend_helpers::add_assoc_string;
+
 #[inline(always)]
 unsafe extern "C" fn add_assoc_stringl(
     mut arg: *mut zval,
@@ -1174,14 +1168,8 @@ use php_zend_helpers::zend_string_release_ex;
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 2 as ::core::ffi::c_int;
 pub const S_IFREG: ::core::ffi::c_int = __S_IFREG;
-#[inline(always)]
-unsafe extern "C" fn zval_ptr_dtor_str(mut zval_ptr: *mut zval) {
-    if php_zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero()
-        && zval_delref_p(zval_ptr) == 0
-    {
-        _efree((*zval_ptr).value.str_0 as *mut ::core::ffi::c_void);
-    }
-}
+use php_zend_helpers::zval_ptr_dtor_str;
+
 #[inline(always)]
 unsafe extern "C" fn zval_try_get_string(mut op: *mut zval) -> *mut zend_string {
     if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)

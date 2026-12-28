@@ -1319,42 +1319,18 @@ use php_zend_helpers::zend_gc_delref;
 
 use php_zend_helpers::zval_delref_p;
 
-#[inline(always)]
-unsafe extern "C" fn add_assoc_long(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut n: zend_long,
-) {
-    add_assoc_long_ex(arg, key, strlen(key), n);
-}
-#[inline(always)]
-unsafe extern "C" fn add_assoc_string(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut str: *const ::core::ffi::c_char,
-) {
-    add_assoc_string_ex(arg, key, strlen(key), str);
-}
-#[inline(always)]
-unsafe extern "C" fn add_assoc_zval(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut value: *mut zval,
-) {
-    add_assoc_zval_ex(arg, key, strlen(key), value);
-}
+use php_zend_helpers::add_assoc_long;
+
+use php_zend_helpers::add_assoc_string;
+
+use php_zend_helpers::add_assoc_zval;
+
 use php_zend_helpers::zend_string_copy;
 
 use php_zend_helpers::zend_hash_num_elements;
 
-#[inline(always)]
-unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
-    if php_zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero()
-        && zval_delref_p(zval_ptr) == 0
-    {
-        rc_dtor_func((*zval_ptr).value.counted);
-    }
-}
+use php_zend_helpers::zval_ptr_dtor_nogc;
+
 pub const PDO_PARAM_FLAGS: ::core::ffi::c_uint = 0xffff0000 as ::core::ffi::c_uint;
 pub const NOT_NULL_FLAG: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PRI_KEY_FLAG: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

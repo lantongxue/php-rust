@@ -544,30 +544,8 @@ unsafe extern "C" fn zend_hash_str_exists(
 ) -> bool {
     return !zend_hash_str_find(ht, str, len).is_null();
 }
-#[inline(always)]
-unsafe extern "C" fn _zend_handle_numeric_str(
-    mut key: *const ::core::ffi::c_char,
-    mut length: size_t,
-    mut idx: *mut zend_ulong,
-) -> bool {
-    let mut tmp: *const ::core::ffi::c_char = key;
-    if (*tmp as ::core::ffi::c_int > '9' as i32) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0
-    {
-        return 0 as ::core::ffi::c_int != 0
-    } else if (*tmp as ::core::ffi::c_int) < '0' as i32 {
-        if *tmp as ::core::ffi::c_int != '-' as i32 {
-            return 0 as ::core::ffi::c_int != 0;
-        }
-        tmp = tmp.offset(1);
-        if *tmp as ::core::ffi::c_int > '9' as i32
-            || (*tmp as ::core::ffi::c_int) < '0' as i32
-        {
-            return 0 as ::core::ffi::c_int != 0;
-        }
-    }
-    return _zend_handle_numeric_str_ex(key, length, idx);
-}
+use php_zend_helpers::_zend_handle_numeric_str;
+
 #[inline(always)]
 unsafe extern "C" fn zend_symtable_update(
     mut ht: *mut HashTable,
@@ -587,14 +565,8 @@ unsafe extern "C" fn zend_symtable_update(
 }
 use php_zend_helpers::zend_hash_find_ptr;
 
-#[inline(always)]
-unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int
-        && zval_delref_p(zval_ptr) == 0
-    {
-        rc_dtor_func((*zval_ptr).value.counted);
-    }
-}
+use php_zend_helpers::zval_ptr_dtor_nogc;
+
 #[inline(always)]
 unsafe extern "C" fn zval_try_get_string(mut op: *mut zval) -> *mut zend_string {
     if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
@@ -608,19 +580,8 @@ unsafe extern "C" fn zval_try_get_string(mut op: *mut zval) -> *mut zend_string 
         return zval_try_get_string_func(op)
     };
 }
-#[inline(always)]
-unsafe extern "C" fn zend_object_release(mut obj: *mut zend_object) {
-    if zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t {
-        zend_objects_store_del(obj);
-    } else if ((*(obj as *mut zend_refcounted)).gc.u.type_info
-        & (0xfffffc00 as uint32_t
-            | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int)
-                << 0 as ::core::ffi::c_int) as uint32_t) == 0 as uint32_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
-    {
-        gc_possible_root(obj as *mut zend_refcounted);
-    }
-}
+use php_zend_helpers::zend_object_release;
+
 pub const VAR_ENTRIES_MAX: ::core::ffi::c_int = 1024 as ::core::ffi::c_int;
 unsafe extern "C" fn msgpack_var_push(
     mut var_hashx: *mut msgpack_var_hash,

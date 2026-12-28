@@ -477,10 +477,8 @@ unsafe extern "C" fn zend_hash_find_ex(
         return zend_hash_find(ht, key);
     };
 }
-#[inline(always)]
-unsafe extern "C" fn zend_hash_exists(mut ht: *const HashTable, mut key: *mut zend_string) -> bool {
-    return !zend_hash_find(ht, key).is_null();
-}
+use php_zend_helpers::zend_hash_exists;
+
 use php_zend_helpers::zend_hash_num_elements;
 
 #[inline(always)]

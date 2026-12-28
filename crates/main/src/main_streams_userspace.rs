@@ -605,10 +605,8 @@ use php_zend_helpers::zend_string_copy;
 
 use php_zend_helpers::zend_string_release_ex;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_exists(mut ht: *const HashTable, mut key: *mut zend_string) -> bool {
-    return !zend_hash_find(ht, key).is_null();
-}
+use php_zend_helpers::zend_hash_exists;
+
 use php_zend_helpers::zend_hash_find_ptr;
 
 use php_zend_helpers::zval_get_long;

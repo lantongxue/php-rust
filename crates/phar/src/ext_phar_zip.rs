@@ -748,13 +748,8 @@ pub const ZEND_HASH_APPLY_REMOVE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 0 as ::core::ffi::c_int;
 pub const ZEND_HASH_APPLY_STOP: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 1 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_hash_exists(
-    mut ht: *const HashTable,
-    mut key: *mut zend_string,
-) -> bool {
-    return !zend_hash_find(ht, key).is_null();
-}
+use php_zend_helpers::zend_hash_exists;
+
 #[inline(always)]
 unsafe extern "C" fn zend_hash_str_exists(
     mut ht: *const HashTable,

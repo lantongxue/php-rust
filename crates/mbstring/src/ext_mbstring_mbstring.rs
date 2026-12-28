@@ -1296,14 +1296,8 @@ unsafe extern "C" fn _array_finit_ex(
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     return php_zend_type_core::value_is_nonzero(true_0);
 }
-#[inline(always)]
-unsafe extern "C" fn add_assoc_long(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut n: zend_long,
-) {
-    add_assoc_long_ex(arg, key, strlen(key), n);
-}
+use php_zend_helpers::add_assoc_long;
+
 #[inline(always)]
 unsafe extern "C" fn add_assoc_str(
     mut arg: *mut zval,
@@ -1312,22 +1306,10 @@ unsafe extern "C" fn add_assoc_str(
 ) {
     add_assoc_str_ex(arg, key, strlen(key), str);
 }
-#[inline(always)]
-unsafe extern "C" fn add_assoc_string(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut str: *const ::core::ffi::c_char,
-) {
-    add_assoc_string_ex(arg, key, strlen(key), str);
-}
-#[inline(always)]
-unsafe extern "C" fn add_assoc_zval(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut value: *mut zval,
-) {
-    add_assoc_zval_ex(arg, key, strlen(key), value);
-}
+use php_zend_helpers::add_assoc_string;
+
+use php_zend_helpers::add_assoc_zval;
+
 use php_zend_helpers::zend_str_has_nul_byte;
 
 #[inline(always)]
@@ -1604,14 +1586,8 @@ unsafe extern "C" fn zend_array_release(mut array: *mut zend_array) {
         }
     }
 }
-#[inline(always)]
-unsafe extern "C" fn zval_ptr_dtor_str(mut zval_ptr: *mut zval) {
-    if php_zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero()
-        && zval_delref_p(zval_ptr) == 0
-    {
-        _efree((*zval_ptr).value.str_0 as *mut ::core::ffi::c_void);
-    }
-}
+use php_zend_helpers::zval_ptr_dtor_str;
+
 #[inline(always)]
 unsafe extern "C" fn zend_memnstr(
     mut haystack: *const ::core::ffi::c_char,
@@ -18259,78 +18235,14 @@ pub const DEFAULT_POST_CONTENT_TYPE: [::core::ffi::c_char; 34] = unsafe {
         *b"application/x-www-form-urlencoded\0",
     )
 };
-#[inline(always)]
-unsafe extern "C" fn smart_str_falloc(
-    mut str: *mut smart_str,
-    mut len: size_t,
-    mut persistent: bool,
-    mut fallible: bool,
-) -> size_t {
-    let mut current_block_11: u64;
-    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) {
-        current_block_11 = 6072513760585976796;
-    } else {
-        len = len.wrapping_add((*(*str).s).len);
-        if (len >= (*str).a) {
-            current_block_11 = 6072513760585976796;
-        } else {
-            current_block_11 = 11050875288958768710;
-        }
-    }
-    match current_block_11 {
-        6072513760585976796 => {
-            if persistent {
-                let mut success: bool = smart_str_frealloc(str, len, fallible);
-                if (if false {
-                    fallible as ::core::ffi::c_int
-                } else {
-                    1 as ::core::ffi::c_int
-                }) != 0
-                    && !success
-                {
-                    return -(1 as ::core::ffi::c_int) as size_t;
-                }
-            } else {
-                let mut success_0: bool = smart_str_ferealloc(str, len, fallible);
-                if (if false {
-                    fallible as ::core::ffi::c_int
-                } else {
-                    1 as ::core::ffi::c_int
-                }) != 0
-                    && !success_0
-                {
-                    return -(1 as ::core::ffi::c_int) as size_t;
-                }
-            }
-        }
-        _ => {}
-    }
-    return len;
-}
-#[inline(always)]
-unsafe extern "C" fn smart_str_alloc(
-    mut str: *mut smart_str,
-    mut len: size_t,
-    mut persistent: bool,
-) -> size_t {
-    let mut result: size_t = smart_str_falloc(str, len, persistent, php_zend_type_core::value_is_nonzero(false_0));
-    return result;
-}
-#[inline(always)]
-unsafe extern "C" fn smart_str_0(mut str: *mut smart_str) {
-    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
-        *(&raw mut (*(*str).s).val as *mut ::core::ffi::c_char).offset((*(*str).s).len as isize) =
-            '\0' as i32 as ::core::ffi::c_char;
-    }
-}
-#[inline(always)]
-unsafe extern "C" fn smart_str_trim_to_size_ex(mut str: *mut smart_str, mut persistent: bool) {
-    if php_zend_type_core::ptr_is_present((*str).s.is_null()) && (*str).a > (*(*str).s).len {
-        (*str).s = zend_string_realloc((*str).s as *mut zend_string, (*(*str).s).len, persistent)
-            as *mut zend_string;
-        (*str).a = (*(*str).s).len;
-    }
-}
+use php_zend_helpers::smart_str_falloc;
+
+use php_zend_helpers::smart_str_alloc;
+
+use php_zend_helpers::smart_str_0;
+
+use php_zend_helpers::smart_str_trim_to_size_ex;
+
 #[inline(always)]
 unsafe extern "C" fn smart_str_extract_ex(
     mut str: *mut smart_str,
@@ -18351,72 +18263,18 @@ unsafe extern "C" fn smart_str_extract_ex(
 unsafe extern "C" fn smart_str_extract(mut dest: *mut smart_str) -> *mut zend_string {
     return smart_str_extract_ex(dest, php_zend_type_core::value_is_nonzero(false_0));
 }
-#[inline(always)]
-unsafe extern "C" fn smart_str_appendc_ex(
-    mut dest: *mut smart_str,
-    mut ch: ::core::ffi::c_char,
-    mut persistent: bool,
-) {
-    let mut new_len: size_t = smart_str_alloc(dest, 1 as size_t, persistent);
-    *(&raw mut (*(*dest).s).val as *mut ::core::ffi::c_char)
-        .offset(new_len.wrapping_sub(1 as size_t) as isize) = ch;
-    (*(*dest).s).len = new_len;
-}
-#[inline(always)]
-unsafe extern "C" fn smart_str_fappendl_ex(
-    mut dest: *mut smart_str,
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-    mut persistent: bool,
-    mut fallible: bool,
-) -> bool {
-    let mut new_len: size_t = smart_str_falloc(dest, len, persistent, fallible);
-    if (if false {
-        fallible as ::core::ffi::c_int
-    } else {
-        1 as ::core::ffi::c_int
-    }) != 0
-        && new_len == -(1 as ::core::ffi::c_int) as size_t
-    {
-        return php_zend_type_core::value_is_nonzero(false_0);
-    }
-    memcpy(
-        (&raw mut (*(*dest).s).val as *mut ::core::ffi::c_char).offset((*(*dest).s).len as isize)
-            as *mut ::core::ffi::c_void,
-        str as *const ::core::ffi::c_void,
-        len,
-    );
-    (*(*dest).s).len = new_len;
-    return php_zend_type_core::value_is_nonzero(true_0);
-}
-#[inline(always)]
-unsafe extern "C" fn smart_str_appendl_ex(
-    mut dest: *mut smart_str,
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-    mut persistent: bool,
-) {
-    smart_str_fappendl_ex(dest, str, len, persistent, php_zend_type_core::value_is_nonzero(false_0));
-}
-#[inline(always)]
-unsafe extern "C" fn smart_str_appendl(
-    mut dest: *mut smart_str,
-    mut src: *const ::core::ffi::c_char,
-    mut length: size_t,
-) {
-    smart_str_appendl_ex(dest, src, length, php_zend_type_core::value_is_nonzero(false_0));
-}
-#[inline(always)]
-unsafe extern "C" fn smart_str_appends(
-    mut dest: *mut smart_str,
-    mut src: *const ::core::ffi::c_char,
-) {
-    smart_str_appendl_ex(dest, src, strlen(src), php_zend_type_core::value_is_nonzero(false_0));
-}
-#[inline(always)]
-unsafe extern "C" fn smart_str_appendc(mut dest: *mut smart_str, mut ch: ::core::ffi::c_char) {
-    smart_str_appendc_ex(dest, ch, php_zend_type_core::value_is_nonzero(false_0));
-}
+use php_zend_helpers::smart_str_appendc_ex;
+
+use php_zend_helpers::smart_str_fappendl_ex;
+
+use php_zend_helpers::smart_str_appendl_ex;
+
+use php_zend_helpers::smart_str_appendl;
+
+use php_zend_helpers::smart_str_appends;
+
+use php_zend_helpers::smart_str_appendc;
+
 static mut arginfo_mb_language: [zend_internal_arg_info; 2] = [_zend_internal_arg_info {
     name: ::core::ptr::null::<::core::ffi::c_char>(),
     type_0: zend_type {

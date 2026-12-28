@@ -625,14 +625,8 @@ use php_zend_helpers::zend_string_release;
 
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 2 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int
-        && zval_delref_p(zval_ptr) == 0
-    {
-        rc_dtor_func((*zval_ptr).value.counted);
-    }
-}
+use php_zend_helpers::zval_ptr_dtor_nogc;
+
 pub const APC_SERIALIZER_ABI: [::core::ffi::c_char; 2] = unsafe {
     ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"0\0")
 };
@@ -663,13 +657,8 @@ unsafe extern "C" fn apc_register_serializer(
     zend_string_release(php_lookup as *mut zend_string);
     return retval;
 }
-#[inline(always)]
-unsafe extern "C" fn smart_str_0(mut str: *mut smart_str) {
-    if !(*str).s.is_null() {
-        *(&raw mut (*(*str).s).val as *mut ::core::ffi::c_char)
-            .offset((*(*str).s).len as isize) = '\0' as i32 as ::core::ffi::c_char;
-    }
-}
+use php_zend_helpers::smart_str_0;
+
 #[no_mangle]
 pub static mut msgpack_globals: zend_msgpack_globals = _zend_msgpack_globals {
     error_display: false,

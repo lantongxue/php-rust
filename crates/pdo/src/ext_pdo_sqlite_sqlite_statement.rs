@@ -848,14 +848,8 @@ pub const IS_STR_INTERNED: ::core::ffi::c_int = GC_IMMUTABLE;
 pub const IS_STR_PERSISTENT: ::core::ffi::c_int = GC_PERSISTENT;
 use php_zend_helpers::zend_gc_set_refcount;
 
-#[inline(always)]
-unsafe extern "C" fn add_assoc_long(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut n: zend_long,
-) {
-    add_assoc_long_ex(arg, key, strlen(key), n);
-}
+use php_zend_helpers::add_assoc_long;
+
 #[inline(always)]
 unsafe extern "C" fn add_assoc_str(
     mut arg: *mut zval,
@@ -864,22 +858,10 @@ unsafe extern "C" fn add_assoc_str(
 ) {
     add_assoc_str_ex(arg, key, strlen(key), str);
 }
-#[inline(always)]
-unsafe extern "C" fn add_assoc_string(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut str: *const ::core::ffi::c_char,
-) {
-    add_assoc_string_ex(arg, key, strlen(key), str);
-}
-#[inline(always)]
-unsafe extern "C" fn add_assoc_zval(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut value: *mut zval,
-) {
-    add_assoc_zval_ex(arg, key, strlen(key), value);
-}
+use php_zend_helpers::add_assoc_string;
+
+use php_zend_helpers::add_assoc_zval;
+
 use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;

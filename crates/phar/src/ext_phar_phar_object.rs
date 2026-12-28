@@ -1151,14 +1151,8 @@ unsafe extern "C" fn add_assoc_str(
 ) {
     add_assoc_str_ex(arg, key, strlen(key), str);
 }
-#[inline(always)]
-unsafe extern "C" fn add_assoc_string(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut str: *const ::core::ffi::c_char,
-) {
-    add_assoc_string_ex(arg, key, strlen(key), str);
-}
+use php_zend_helpers::add_assoc_string;
+
 #[inline(always)]
 unsafe extern "C" fn add_assoc_stringl(
     mut arg: *mut zval,
@@ -1262,14 +1256,8 @@ unsafe extern "C" fn zend_parse_arg_array_ht_or_str(
     }
     return true;
 }
-#[inline(always)]
-unsafe extern "C" fn instanceof_function(
-    mut instance_ce: *const zend_class_entry,
-    mut ce: *const zend_class_entry,
-) -> bool {
-    return instance_ce == ce
-        || instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int != 0;
-}
+use php_zend_helpers::instanceof_function;
+
 #[inline(always)]
 unsafe extern "C" fn zend_memrchr(
     mut s: *const ::core::ffi::c_void,
@@ -1356,13 +1344,8 @@ pub const HASH_FLAG_UNINITIALIZED: ::core::ffi::c_int = (1 as ::core::ffi::c_int
 pub const ZEND_HASH_APPLY_KEEP: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZEND_HASH_APPLY_STOP: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 1 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_hash_exists(
-    mut ht: *const HashTable,
-    mut key: *mut zend_string,
-) -> bool {
-    return !zend_hash_find(ht, key).is_null();
-}
+use php_zend_helpers::zend_hash_exists;
+
 #[inline(always)]
 unsafe extern "C" fn zend_hash_str_exists(
     mut ht: *const HashTable,
@@ -13991,14 +13974,8 @@ unsafe extern "C" fn register_class_PharFileInfo(
     );
     return class_entry;
 }
-#[inline(always)]
-unsafe extern "C" fn zval_ptr_dtor_str(mut zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int
-        && zval_delref_p(zval_ptr) == 0
-    {
-        _efree((*zval_ptr).value.str_0 as *mut ::core::ffi::c_void);
-    }
-}
+use php_zend_helpers::zval_ptr_dtor_str;
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

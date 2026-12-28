@@ -890,14 +890,8 @@ unsafe extern "C" fn add_assoc_stringl(
 ) {
     add_assoc_stringl_ex(arg, key, strlen(key), str, length);
 }
-#[inline(always)]
-unsafe extern "C" fn add_assoc_zval(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut value: *mut zval,
-) {
-    add_assoc_zval_ex(arg, key, strlen(key), value);
-}
+use php_zend_helpers::add_assoc_zval;
+
 use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;
