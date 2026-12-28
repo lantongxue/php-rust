@@ -450,16 +450,8 @@ pub struct key_value {
 }
 pub type ser_context = _ser_context;
 pub type res_context = _res_context;
-pub type from_zval_write_field = unsafe extern "C" fn(
-    *const zval,
-    *mut ::core::ffi::c_char,
-    *mut ser_context,
-) -> ();
-pub type to_zval_read_field = unsafe extern "C" fn(
-    *const ::core::ffi::c_char,
-    *mut zval,
-    *mut res_context,
-) -> ();
+pub type from_zval_write_field = php_zend_layout::FromZvalWriteField<zval, ser_context>;
+pub type to_zval_read_field = php_zend_layout::ToZvalReadField<zval, res_context>;
 pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V28<HashTable>;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -467,10 +459,7 @@ pub struct anc_reg_key {
     pub cmsg_level: ::core::ffi::c_int,
     pub cmsg_type: ::core::ffi::c_int,
 }
-pub type calculate_req_space = unsafe extern "C" fn(
-    *const zval,
-    *mut ser_context,
-) -> size_t;
+pub type calculate_req_space = php_zend_layout::CalculateReqSpace<zval, ser_context>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct ancillary_reg_entry {

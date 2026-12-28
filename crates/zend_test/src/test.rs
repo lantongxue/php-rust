@@ -1185,9 +1185,7 @@ pub type arg_separators = _arg_separators;
 pub type _arg_separators = php_zend_layout::ArgSeparators<zend_string>;
 pub type zend_script = _zend_script;
 pub type _zend_script = php_zend_layout::ZendScript<zend_string, HashTable, zend_op_array>;
-pub type zend_optimizer_pass_t = Option<
-    unsafe extern "C" fn(*mut zend_script, *mut ::core::ffi::c_void) -> (),
->;
+pub type zend_optimizer_pass_t = php_zend_layout::ZendOptimizerPassT<zend_script>;
 pub type zend_attribute = _zend_attribute;
 pub type _zend_attribute = php_zend_layout::ZendAttribute<zend_string, zend_attribute_arg>;
 pub type zend_attribute_arg = php_zend_layout::ZendAttributeArg<zend_string, zval>;

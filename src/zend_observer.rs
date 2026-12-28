@@ -313,24 +313,18 @@ pub type _zend_objects_store = php_zend_layout::ZendObjectsStore<zend_object>;
 pub type zend_ini_entry = _zend_ini_entry;
 pub type zend_executor_globals = _zend_executor_globals;
 pub type zend_observer_fcall_begin_handler = php_zend_layout::ZendObserverFcallBeginHandler<zend_execute_data>;
-pub type zend_observer_fcall_end_handler =
-    Option<unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> ()>;
+pub type zend_observer_fcall_end_handler = php_zend_layout::ZendObserverFcallEndHandler<zend_execute_data, zval>;
 pub type _zend_observer_fcall_handlers = php_zend_layout::ZendObserverFcallHandlers<zend_observer_fcall_begin_handler, zend_observer_fcall_end_handler>;
 pub type zend_observer_fcall_handlers = _zend_observer_fcall_handlers;
-pub type zend_observer_fcall_init =
-    Option<unsafe extern "C" fn(*mut zend_execute_data) -> zend_observer_fcall_handlers>;
-pub type zend_observer_fiber_destroy_handler =
-    Option<unsafe extern "C" fn(*mut zend_fiber_context) -> ()>;
+pub type zend_observer_fcall_init = php_zend_layout::ZendObserverFcallInit<zend_execute_data, zend_observer_fcall_handlers>;
+pub type zend_observer_fiber_destroy_handler = php_zend_layout::ZendObserverFiberDestroyHandler<zend_fiber_context>;
 pub type zend_observer_fiber_switch_handler = php_zend_layout::ZendObserverFiberSwitchHandler<zend_fiber_context>;
-pub type zend_observer_fiber_init_handler =
-    Option<unsafe extern "C" fn(*mut zend_fiber_context) -> ()>;
+pub type zend_observer_fiber_init_handler = php_zend_layout::ZendObserverFiberInitHandler<zend_fiber_context>;
 pub type zend_observer_error_cb = Option<
     unsafe extern "C" fn(::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string) -> (),
 >;
-pub type zend_observer_class_linked_cb =
-    Option<unsafe extern "C" fn(*mut zend_class_entry, *mut zend_string) -> ()>;
-pub type zend_observer_function_declared_cb =
-    Option<unsafe extern "C" fn(*mut zend_op_array, *mut zend_string) -> ()>;
+pub type zend_observer_class_linked_cb = php_zend_layout::ZendObserverClassLinkedCb<zend_class_entry, zend_string>;
+pub type zend_observer_function_declared_cb = php_zend_layout::ZendObserverFunctionDeclaredCb<zend_op_array, zend_string>;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 #[inline(always)]
 unsafe extern "C" fn zval_get_type(mut pz: *const zval) -> uint8_t {

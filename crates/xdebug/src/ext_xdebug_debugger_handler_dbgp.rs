@@ -595,14 +595,7 @@ pub type zend_oom_info = _zend_oom_info;
 pub type zend_get_gc_buffer = php_zend_layout::ZendGetGcBuffer<zval>;
 pub type _zend_hash_key = php_zend_layout::ZendHashKey<zend_string>;
 pub type zend_hash_key = _zend_hash_key;
-pub type apply_func_args_t = Option<
-    unsafe extern "C" fn(
-        *mut zval,
-        ::core::ffi::c_int,
-        ::core::ffi::VaList,
-        *mut zend_hash_key,
-    ) -> ::core::ffi::c_int,
->;
+pub type apply_func_args_t = php_zend_layout::ApplyFuncArgsT<zval, zend_hash_key>;
 pub type stat = php_zend_layout::Stat;
 pub type zend_stat_t = stat;
 pub type zend_error_handling_t = ::core::ffi::c_uint;

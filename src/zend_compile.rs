@@ -828,8 +828,7 @@ pub type _zend_ast_zval = php_zend_layout::ZendAstZval<zval, zend_ast_kind, zend
 pub type zend_ast_zval = _zend_ast_zval;
 pub type _zend_ast_decl = php_zend_layout::ZendAstDecl<zend_string, zend_ast_kind, zend_ast_attr, zend_ast>;
 pub type zend_ast_decl = _zend_ast_decl;
-pub type zend_ast_apply_func =
-    Option<unsafe extern "C" fn(*mut *mut zend_ast, *mut ::core::ffi::c_void) -> ()>;
+pub type zend_ast_apply_func = php_zend_layout::ZendAstApplyFunc<zend_ast>;
 pub type _zend_oom_state = ::core::ffi::c_uint;
 pub const ZEND_OOM_STATE_HANDLED: _zend_oom_state = 3;
 pub const ZEND_OOM_STATE_HANDLING: _zend_oom_state = 2;

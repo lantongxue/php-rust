@@ -576,9 +576,8 @@ pub struct AvifInfoFeatures {
     pub primary_item_id_location: uint64_t,
     pub primary_item_id_bytes: uint8_t,
 }
-pub type read_stream_t =
-    Option<unsafe extern "C" fn(*mut ::core::ffi::c_void, size_t) -> *const uint8_t>;
-pub type skip_stream_t = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void, size_t) -> ()>;
+pub type read_stream_t = php_zend_layout::ReadStreamT;
+pub type skip_stream_t = php_zend_layout::SkipStreamT;
 pub type C2RustUnnamed_15 = ::core::ffi::c_uint;
 pub const IMAGE_FILETYPE_FIXED_COUNT: C2RustUnnamed_15 = 21;
 pub const IMAGE_FILETYPE_HEIF: C2RustUnnamed_15 = 20;
@@ -602,7 +601,7 @@ pub const IMAGE_FILETYPE_PNG: C2RustUnnamed_15 = 3;
 pub const IMAGE_FILETYPE_JPEG: C2RustUnnamed_15 = 2;
 pub const IMAGE_FILETYPE_GIF: C2RustUnnamed_15 = 1;
 pub const IMAGE_FILETYPE_UNKNOWN: C2RustUnnamed_15 = 0;
-pub type php_image_identify = Option<unsafe extern "C" fn(*mut php_stream) -> zend_result>;
+pub type php_image_identify = php_zend_layout::PhpImageIdentify<php_stream>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct php_image_handler {
@@ -612,7 +611,7 @@ pub struct php_image_handler {
     pub identify: php_image_identify,
     pub get_info: php_image_get_info,
 }
-pub type php_image_get_info = Option<unsafe extern "C" fn(*mut php_stream) -> *mut php_gfxinfo>;
+pub type php_image_get_info = php_zend_layout::PhpImageGetInfo<php_stream, php_gfxinfo>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct php_gfxinfo {

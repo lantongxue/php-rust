@@ -760,78 +760,17 @@ pub struct XML_Parser_Struct {
     pub h_start_ns: XML_StartNamespaceDeclHandler,
     pub h_end_ns: XML_EndNamespaceDeclHandler,
 }
-pub type XML_EndNamespaceDeclHandler = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *const XML_Char) -> (),
->;
-pub type XML_StartNamespaceDeclHandler = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *const XML_Char,
-        *const XML_Char,
-    ) -> (),
->;
-pub type XML_ExternalEntityRefHandler = Option<
-    unsafe extern "C" fn(
-        XML_Parser,
-        *const XML_Char,
-        *const XML_Char,
-        *const XML_Char,
-        *const XML_Char,
-    ) -> ::core::ffi::c_int,
->;
-pub type XML_NotationDeclHandler = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *const XML_Char,
-        *const XML_Char,
-        *const XML_Char,
-        *const XML_Char,
-    ) -> (),
->;
-pub type XML_UnparsedEntityDeclHandler = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *const XML_Char,
-        *const XML_Char,
-        *const XML_Char,
-        *const XML_Char,
-        *const XML_Char,
-    ) -> (),
->;
-pub type XML_DefaultHandler = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *const XML_Char,
-        ::core::ffi::c_int,
-    ) -> (),
->;
-pub type XML_CommentHandler = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *const XML_Char) -> (),
->;
-pub type XML_ProcessingInstructionHandler = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *const XML_Char,
-        *const XML_Char,
-    ) -> (),
->;
-pub type XML_CharacterDataHandler = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *const XML_Char,
-        ::core::ffi::c_int,
-    ) -> (),
->;
-pub type XML_EndElementHandler = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *const XML_Char) -> (),
->;
-pub type XML_StartElementHandler = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *const XML_Char,
-        *mut *const XML_Char,
-    ) -> (),
->;
+pub type XML_EndNamespaceDeclHandler = php_zend_layout::XMLEndNamespaceDeclHandler<XML_Char>;
+pub type XML_StartNamespaceDeclHandler = php_zend_layout::XMLStartNamespaceDeclHandler<XML_Char>;
+pub type XML_ExternalEntityRefHandler = php_zend_layout::XMLExternalEntityRefHandler<XML_Parser, XML_Char>;
+pub type XML_NotationDeclHandler = php_zend_layout::XMLNotationDeclHandler<XML_Char>;
+pub type XML_UnparsedEntityDeclHandler = php_zend_layout::XMLUnparsedEntityDeclHandler<XML_Char>;
+pub type XML_DefaultHandler = php_zend_layout::XMLDefaultHandler<XML_Char>;
+pub type XML_CommentHandler = php_zend_layout::XMLCommentHandler<XML_Char>;
+pub type XML_ProcessingInstructionHandler = php_zend_layout::XMLProcessingInstructionHandler<XML_Char>;
+pub type XML_CharacterDataHandler = php_zend_layout::XMLCharacterDataHandler<XML_Char>;
+pub type XML_EndElementHandler = php_zend_layout::XMLEndElementHandler<XML_Char>;
+pub type XML_StartElementHandler = php_zend_layout::XMLStartElementHandler<XML_Char>;
 pub type xmlParserCtxtPtr = *mut xmlParserCtxt;
 pub type xmlParserCtxt = _xmlParserCtxt;
 pub type _xmlParserCtxt = php_xml_layout::Xmlparserctxt<_xmlSAXHandler, xmlDocPtr, xmlChar, xmlParserInputPtr, xmlNodePtr, xmlParserNodeInfoSeq, xmlValidCtxt, xmlParserInputState, xmlDictPtr, xmlStartTag, xmlHashTablePtr, xmlAttrPtr, xmlError, xmlParserMode, xmlParserNodeInfo>;

@@ -992,12 +992,8 @@ pub const XML_CHAR_ENCODING_NONE: xmlCharEncoding = 0;
 pub const XML_CHAR_ENCODING_ERROR: xmlCharEncoding = -1;
 pub type xmlRelaxNGPtr = *mut xmlRelaxNG;
 pub type xmlRelaxNG = _xmlRelaxNG;
-pub type xmlRelaxNGValidityWarningFunc = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *const ::core::ffi::c_char, ...) -> (),
->;
-pub type xmlRelaxNGValidityErrorFunc = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *const ::core::ffi::c_char, ...) -> (),
->;
+pub type xmlRelaxNGValidityWarningFunc = php_zend_layout::XmlRelaxNGValidityWarningFunc;
+pub type xmlRelaxNGValidityErrorFunc = php_zend_layout::XmlRelaxNGValidityErrorFunc;
 pub type xmlRelaxNGParserCtxtPtr = *mut xmlRelaxNGParserCtxt;
 pub type xmlRelaxNGParserCtxt = _xmlRelaxNGParserCtxt;
 pub type xmlURI = _xmlURI;

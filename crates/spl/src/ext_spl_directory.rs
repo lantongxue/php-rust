@@ -816,9 +816,8 @@ pub const SPL_FS_DIR: SPL_FS_OBJ_TYPE = 1;
 pub const SPL_FS_INFO: SPL_FS_OBJ_TYPE = 0;
 pub type spl_other_handler = _spl_other_handler;
 pub type _spl_other_handler = php_zend_layout::SplOtherHandler<spl_foreign_dtor_t, spl_foreign_clone_t>;
-pub type spl_foreign_clone_t =
-    Option<unsafe extern "C" fn(*mut spl_filesystem_object, *mut spl_filesystem_object) -> ()>;
-pub type spl_foreign_dtor_t = Option<unsafe extern "C" fn(*mut spl_filesystem_object) -> ()>;
+pub type spl_foreign_clone_t = php_zend_layout::SplForeignCloneT<spl_filesystem_object>;
+pub type spl_foreign_dtor_t = php_zend_layout::SplForeignDtorT<spl_filesystem_object>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct spl_filesystem_iterator {

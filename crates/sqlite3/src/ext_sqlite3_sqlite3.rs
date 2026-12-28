@@ -955,7 +955,7 @@ pub struct php_sqlite3_bound_param {
     pub type_0: zend_long,
     pub parameter: zval,
 }
-pub type sqlite3_destructor_type = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
+pub type sqlite3_destructor_type = php_zend_layout::Sqlite3DestructorType;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct php_stream_sqlite3_data {

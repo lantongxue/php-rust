@@ -233,8 +233,7 @@ pub type zend_arena = _zend_arena;
 pub type _zend_arena = php_zend_layout::ZendArena;
 pub type _zend_script = php_zend_layout::ZendScript<zend_string, HashTable, zend_op_array>;
 pub type zend_script = _zend_script;
-pub type zend_op_array_func_t =
-    Option<unsafe extern "C" fn(*mut zend_op_array, *mut ::core::ffi::c_void) -> ()>;
+pub type zend_op_array_func_t = php_zend_layout::ZendOpArrayFuncT<zend_op_array>;
 pub type _zend_basic_block = php_zend_layout::ZendBasicBlock;
 pub type zend_basic_block = _zend_basic_block;
 pub type _zend_cfg = php_zend_layout::ZendCfg<zend_basic_block>;

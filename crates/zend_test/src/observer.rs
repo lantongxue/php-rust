@@ -399,28 +399,16 @@ pub type _zend_test_fiber = php_zend_layout::ZendTestFiber<zval, zend_object, ze
 pub type zend_test_fiber = _zend_test_fiber;
 pub type _zend_zend_test_globals = php_zend_layout::ZendZendTestGlobals<zend_string, HashTable, zend_array, zend_mm_heap, zend_test_fiber>;
 pub type zend_zend_test_globals = _zend_zend_test_globals;
-pub type zend_observer_class_linked_cb = Option<
-    unsafe extern "C" fn(*mut zend_class_entry, *mut zend_string) -> (),
->;
-pub type zend_observer_function_declared_cb = Option<
-    unsafe extern "C" fn(*mut zend_op_array, *mut zend_string) -> (),
->;
-pub type zend_observer_fiber_destroy_handler = Option<
-    unsafe extern "C" fn(*mut zend_fiber_context) -> (),
->;
+pub type zend_observer_class_linked_cb = php_zend_layout::ZendObserverClassLinkedCb<zend_class_entry, zend_string>;
+pub type zend_observer_function_declared_cb = php_zend_layout::ZendObserverFunctionDeclaredCb<zend_op_array, zend_string>;
+pub type zend_observer_fiber_destroy_handler = php_zend_layout::ZendObserverFiberDestroyHandler<zend_fiber_context>;
 pub type zend_observer_fiber_switch_handler = php_zend_layout::ZendObserverFiberSwitchHandler<zend_fiber_context>;
-pub type zend_observer_fiber_init_handler = Option<
-    unsafe extern "C" fn(*mut zend_fiber_context) -> (),
->;
-pub type zend_observer_fcall_end_handler = Option<
-    unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
->;
+pub type zend_observer_fiber_init_handler = php_zend_layout::ZendObserverFiberInitHandler<zend_fiber_context>;
+pub type zend_observer_fcall_end_handler = php_zend_layout::ZendObserverFcallEndHandler<zend_execute_data, zval>;
 pub type zend_observer_fcall_begin_handler = php_zend_layout::ZendObserverFcallBeginHandler<zend_execute_data>;
 pub type zend_observer_fcall_handlers = _zend_observer_fcall_handlers;
 pub type _zend_observer_fcall_handlers = php_zend_layout::ZendObserverFcallHandlers<zend_observer_fcall_begin_handler, zend_observer_fcall_end_handler>;
-pub type zend_observer_fcall_init = Option<
-    unsafe extern "C" fn(*mut zend_execute_data) -> zend_observer_fcall_handlers,
->;
+pub type zend_observer_fcall_init = php_zend_layout::ZendObserverFcallInit<zend_execute_data, zend_observer_fcall_handlers>;
 #[inline(always)]
 unsafe extern "C" fn zend_atomic_bool_store_ex(
     mut obj: *mut zend_atomic_bool,

@@ -476,13 +476,7 @@ pub const REDIS_CTX_DEFAULT: RedisCtxMode = 0;
 pub type FailableResultCallback = php_zend_layout::FailableResultCallback<zend_execute_data, zval, RedisSock, RedisCmdCtx>;
 pub type redis_object = php_zend_layout::RedisObject<RedisSock, zend_object>;
 pub type RedisCmd = php_zend_layout::Rediscmd<RedisSock, smart_string, RedisCmdCtx>;
-pub type redis_kw_cmd_cb = unsafe extern "C" fn(
-    *mut zend_execute_data,
-    *mut zval,
-    *mut RedisSock,
-    *const ::core::ffi::c_char,
-    size_t,
-) -> *mut RedisCmd;
+pub type redis_kw_cmd_cb = php_zend_layout::RedisKwCmdCb<zend_execute_data, zval, RedisSock, RedisCmd>;
 pub type redis_sentinel_object = redis_object;
 pub type zend_attribute = _zend_attribute;
 pub type _zend_attribute = php_zend_layout::ZendAttribute<zend_string, zend_attribute_arg>;

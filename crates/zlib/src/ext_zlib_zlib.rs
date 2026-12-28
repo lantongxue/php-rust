@@ -762,8 +762,8 @@ pub type uInt = ::core::ffi::c_uint;
 pub type uLong = ::core::ffi::c_ulong;
 pub type Bytef = Byte;
 pub type voidpf = *mut ::core::ffi::c_void;
-pub type alloc_func = Option<unsafe extern "C" fn(voidpf, uInt, uInt) -> voidpf>;
-pub type free_func = Option<unsafe extern "C" fn(voidpf, voidpf) -> ()>;
+pub type alloc_func = php_zend_layout::AllocFunc<voidpf, uInt>;
+pub type free_func = php_zend_layout::FreeFunc<voidpf>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct z_stream_s {

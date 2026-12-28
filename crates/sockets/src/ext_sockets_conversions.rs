@@ -496,16 +496,8 @@ pub struct _res_context {
     pub keys: zend_llist,
 }
 pub type res_context = _res_context;
-pub type from_zval_write_field = unsafe extern "C" fn(
-    *const zval,
-    *mut ::core::ffi::c_char,
-    *mut ser_context,
-) -> ();
-pub type to_zval_read_field = unsafe extern "C" fn(
-    *const ::core::ffi::c_char,
-    *mut zval,
-    *mut res_context,
-) -> ();
+pub type from_zval_write_field = php_zend_layout::FromZvalWriteField<zval, ser_context>;
+pub type to_zval_read_field = php_zend_layout::ToZvalReadField<zval, res_context>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct field_descriptor {
@@ -525,10 +517,7 @@ pub struct ancillary_reg_entry {
     pub from_array: Option<from_zval_write_field>,
     pub to_array: Option<to_zval_read_field>,
 }
-pub type calculate_req_space = unsafe extern "C" fn(
-    *const zval,
-    *mut ser_context,
-) -> size_t;
+pub type calculate_req_space = php_zend_layout::CalculateReqSpace<zval, ser_context>;
 #[inline]
 unsafe extern "C" fn __bswap_16(mut __bsx: __uint16_t) -> __uint16_t {
     return (__bsx as ::core::ffi::c_int >> 8 as ::core::ffi::c_int

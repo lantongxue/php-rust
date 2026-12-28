@@ -519,15 +519,7 @@ pub type _zend_objects_store = php_zend_layout::ZendObjectsStore<zend_object>;
 pub type zend_vm_stack = *mut _zend_vm_stack;
 pub type _zend_vm_stack = php_zend_layout::ZendVmStack<zval>;
 pub type zend_executor_globals = _zend_executor_globals;
-pub type php_output_handler_func_t = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_char,
-        size_t,
-        *mut *mut ::core::ffi::c_char,
-        *mut size_t,
-        ::core::ffi::c_int,
-    ) -> (),
->;
+pub type php_output_handler_func_t = php_zend_layout::PhpOutputHandlerFuncT;
 pub type _php_stream = php_zend_layout::PhpStream<zval, zend_resource, zend_string, ssize_t>;
 pub type php_stream_wrapper = _php_stream_wrapper;
 pub type _php_stream_wrapper = php_zend_layout::PhpStreamWrapper<zval, zend_resource, zend_string, ssize_t>;

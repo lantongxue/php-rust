@@ -766,17 +766,8 @@ pub struct _xsltElemPreComp {
     pub inst: xmlNodePtr,
     pub free: xsltElemPreCompDeallocator,
 }
-pub type xsltElemPreCompDeallocator = Option<
-    unsafe extern "C" fn(xsltElemPreCompPtr) -> (),
->;
-pub type xsltTransformFunction = Option<
-    unsafe extern "C" fn(
-        xsltTransformContextPtr,
-        xmlNodePtr,
-        xmlNodePtr,
-        xsltElemPreCompPtr,
-    ) -> (),
->;
+pub type xsltElemPreCompDeallocator = php_zend_layout::XsltElemPreCompDeallocator<xsltElemPreCompPtr>;
+pub type xsltTransformFunction = php_zend_layout::XsltTransformFunction<xsltTransformContextPtr, xmlNodePtr, xsltElemPreCompPtr>;
 pub type xsltTransformContextPtr = *mut xsltTransformContext;
 pub type xsltTransformContext = _xsltTransformContext;
 #[derive(Copy, Clone)]
@@ -857,15 +848,9 @@ pub struct _xsltTransformContext {
     pub freeLocale: xsltFreeLocaleFunc,
     pub genSortKey: xsltGenSortKeyFunc,
 }
-pub type xsltGenSortKeyFunc = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *const xmlChar) -> *mut xmlChar,
->;
-pub type xsltFreeLocaleFunc = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
->;
-pub type xsltNewLocaleFunc = Option<
-    unsafe extern "C" fn(*const xmlChar, ::core::ffi::c_int) -> *mut ::core::ffi::c_void,
->;
+pub type xsltGenSortKeyFunc = php_zend_layout::XsltGenSortKeyFunc<xmlChar>;
+pub type xsltFreeLocaleFunc = php_zend_layout::XsltFreeLocaleFunc;
+pub type xsltNewLocaleFunc = php_zend_layout::XsltNewLocaleFunc<xmlChar>;
 pub type xsltTransformCachePtr = *mut xsltTransformCache;
 pub type xsltTransformCache = _xsltTransformCache;
 #[derive(Copy, Clone)]
@@ -1000,13 +985,7 @@ pub const XSLT_FUNC_ELEMENT: xsltStyleType = 4;
 pub const XSLT_FUNC_TEXT: xsltStyleType = 3;
 pub const XSLT_FUNC_SORT: xsltStyleType = 2;
 pub const XSLT_FUNC_COPY: xsltStyleType = 1;
-pub type xsltSortFunc = Option<
-    unsafe extern "C" fn(
-        xsltTransformContextPtr,
-        *mut xmlNodePtr,
-        ::core::ffi::c_int,
-    ) -> (),
->;
+pub type xsltSortFunc = php_zend_layout::XsltSortFunc<xsltTransformContextPtr, xmlNodePtr>;
 pub type xsltRuntimeExtraPtr = *mut xsltRuntimeExtra;
 pub type xsltRuntimeExtra = _xsltRuntimeExtra;
 #[derive(Copy, Clone)]

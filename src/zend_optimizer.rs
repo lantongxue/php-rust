@@ -427,16 +427,13 @@ pub type _zend_vm_stack = php_zend_layout::ZendVmStack<zval>;
 pub type zend_executor_globals = _zend_executor_globals;
 pub type unary_op_type = php_zend_layout::UnaryOpType<zval>;
 pub type binary_op_type = php_zend_layout::BinaryOpType<zval>;
-pub type zend_needs_live_range_cb =
-    Option<unsafe extern "C" fn(*mut zend_op_array, *mut zend_op) -> bool>;
+pub type zend_needs_live_range_cb = php_zend_layout::ZendNeedsLiveRangeCb<zend_op_array, zend_op>;
 pub type _zend_script = php_zend_layout::ZendScript<zend_string, HashTable, zend_op_array>;
 pub type zend_script = _zend_script;
-pub type zend_optimizer_pass_t =
-    Option<unsafe extern "C" fn(*mut zend_script, *mut ::core::ffi::c_void) -> ()>;
+pub type zend_optimizer_pass_t = php_zend_layout::ZendOptimizerPassT<zend_script>;
 pub type zend_optimizer_ctx = _zend_optimizer_ctx;
 pub type _zend_optimizer_ctx = php_zend_layout::ZendOptimizerCtx<HashTable, zend_arena, zend_script>;
-pub type zend_op_array_func_t =
-    Option<unsafe extern "C" fn(*mut zend_op_array, *mut ::core::ffi::c_void) -> ()>;
+pub type zend_op_array_func_t = php_zend_layout::ZendOpArrayFuncT<zend_op_array>;
 pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V45<zend_optimizer_pass_t>;
 pub type zend_func_info = _zend_func_info;
 pub type _zend_func_info = php_zend_layout::ZendFuncInfo<zend_ssa, zend_call_info, zend_ssa_var_info>;

@@ -355,14 +355,7 @@ pub type __jmp_buf_tag = php_zend_layout::JmpBufTag;
 pub type __jmp_buf = [::core::ffi::c_long; 8];
 pub type apply_func_t = php_zend_layout::ApplyFuncT<zval>;
 pub type apply_func_arg_t = php_zend_layout::ApplyFuncArgT<zval>;
-pub type apply_func_args_t = Option<
-    unsafe extern "C" fn(
-        *mut zval,
-        ::core::ffi::c_int,
-        ::core::ffi::VaList,
-        *mut zend_hash_key,
-    ) -> ::core::ffi::c_int,
->;
+pub type apply_func_args_t = php_zend_layout::ApplyFuncArgsT<zval, zend_hash_key>;
 pub type bucket_compare_func_t = php_zend_layout::BucketCompareFuncT<Bucket>;
 pub const INT64_MIN: ::core::ffi::c_long =
     -(9223372036854775807 as ::core::ffi::c_long) - 1 as ::core::ffi::c_long;

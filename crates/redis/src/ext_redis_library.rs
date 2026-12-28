@@ -846,24 +846,12 @@ pub struct _php_hashcontext_object {
 pub type php_hash_ops = _php_hash_ops;
 pub type _php_hash_ops = php_zend_layout::PhpHashOps<php_hash_init_func_t, php_hash_update_func_t, php_hash_final_func_t, php_hash_copy_func_t, php_hash_serialize_func_t, php_hash_unserialize_func_t>;
 // Hand-written bitfield accessors (round 525, after round 514): c2rust-bitfields derive dropped, layout mirrors C.
-pub type php_hash_unserialize_func_t = Option<
-    unsafe extern "C" fn(
-        *mut php_hashcontext_object,
-        zend_long,
-        *const zval,
-    ) -> hash_spec_result,
->;
+pub type php_hash_unserialize_func_t = php_zend_layout::PhpHashUnserializeFuncT<php_hashcontext_object, zval, hash_spec_result>;
 pub type php_hashcontext_object = _php_hashcontext_object;
 pub type php_hash_serialize_func_t = php_zend_layout::PhpHashSerializeFuncT<php_hashcontext_object, zval, hash_spec_result>;
 pub type php_hash_copy_func_t = php_zend_layout::PhpHashCopyFuncT;
 pub type php_hash_final_func_t = php_zend_layout::PhpHashFinalFuncT;
-pub type php_hash_update_func_t = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *const ::core::ffi::c_uchar,
-        size_t,
-    ) -> (),
->;
+pub type php_hash_update_func_t = php_zend_layout::PhpHashUpdateFuncT;
 pub type php_hash_init_func_t = php_zend_layout::PhpHashInitFuncT<HashTable>;
 pub type php_serialize_data_t = *mut php_serialize_data;
 pub type php_unserialize_data_t = *mut php_unserialize_data;
@@ -1027,7 +1015,7 @@ pub type C2RustUnnamed_17 = ::core::ffi::c_uint;
 pub const REDIS_GEOSEARCH_WITHHASH: C2RustUnnamed_17 = 4;
 pub const REDIS_GEOSEARCH_WITHDIST: C2RustUnnamed_17 = 2;
 pub const REDIS_GEOSEARCH_WITHCOORD: C2RustUnnamed_17 = 1;
-pub type SuccessCallback = Option<unsafe extern "C" fn(*mut RedisSock) -> ()>;
+pub type SuccessCallback = php_zend_layout::SuccessCallback<RedisSock>;
 pub type subscribeCallback = php_zend_layout::Subscribecallback<zend_fcall_info, zend_fcall_info_cache>;
 pub type subscribeContext = php_zend_layout::Subscribecontext<subscribeCallback>;
 #[inline]

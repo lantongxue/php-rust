@@ -1844,19 +1844,9 @@ pub struct clusterMultiCmd {
     pub cmd: *mut RedisCmd,
 }
 pub type clusterReply = php_zend_layout::Clusterreply<REDIS_REPLY_TYPE>;
-pub type redis_cmd_cb = unsafe extern "C" fn(
-    *mut zend_execute_data,
-    *mut zval,
-    *mut RedisSock,
-) -> *mut RedisCmd;
+pub type redis_cmd_cb = php_zend_layout::RedisCmdCb<zend_execute_data, zval, RedisSock, RedisCmd>;
 pub type redisBlessArgs = php_zend_layout::Redisblessargs<zend_string, zval>;
-pub type redis_kw_cmd_cb = unsafe extern "C" fn(
-    *mut zend_execute_data,
-    *mut zval,
-    *mut RedisSock,
-    *const ::core::ffi::c_char,
-    size_t,
-) -> *mut RedisCmd;
+pub type redis_kw_cmd_cb = php_zend_layout::RedisKwCmdCb<zend_execute_data, zval, RedisSock, RedisCmd>;
 pub type zend_attribute = _zend_attribute;
 pub type _zend_attribute = php_zend_layout::ZendAttribute<zend_string, zend_attribute_arg>;
 pub type zend_attribute_arg = php_zend_layout::ZendAttributeArg<zend_string, zval>;

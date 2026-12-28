@@ -49,9 +49,8 @@ pub struct AvifInfoInternalForward {
     pub data: *const uint8_t,
     pub data_size: size_t,
 }
-pub type skip_stream_t = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void, size_t) -> ()>;
-pub type read_stream_t =
-    Option<unsafe extern "C" fn(*mut ::core::ffi::c_void, size_t) -> *const uint8_t>;
+pub type skip_stream_t = php_zend_layout::SkipStreamT;
+pub type read_stream_t = php_zend_layout::ReadStreamT;
 pub type AvifInfoInternalStatus = ::core::ffi::c_uint;
 pub const kInvalid: AvifInfoInternalStatus = 4;
 pub const kAborted: AvifInfoInternalStatus = 3;
