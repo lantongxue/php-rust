@@ -715,15 +715,7 @@ pub type zend_ast_attr = uint16_t;
 pub type zend_ast_kind = uint16_t;
 pub type compare_func_t = php_zend_layout::CompareFuncT;
 pub type swap_func_t = php_zend_layout::SwapFuncT;
-pub type sort_func_t = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        size_t,
-        size_t,
-        compare_func_t,
-        swap_func_t,
-    ) -> (),
->;
+pub type sort_func_t = php_zend_layout::SortFuncT<compare_func_t, swap_func_t>;
 pub type zend_type_list = php_zend_layout::ZendTypeList<zend_type>;
 pub type HashPosition = uint32_t;
 pub type _HashTableIterator = php_zend_layout::HashTableIterator<HashTable>;
@@ -1028,10 +1020,10 @@ pub type statement_handler_func_t = php_zend_layout::StatementHandlerFuncT<zend_
 pub type op_array_handler_func_t = php_zend_layout::OpArrayHandlerFuncT<zend_op_array>;
 pub type message_handler_func_t = php_zend_layout::MessageHandlerFuncT;
 pub type deactivate_func_t = php_zend_layout::DeactivateFuncT;
-pub type activate_func_t = Option<unsafe extern "C" fn() -> ()>;
-pub type shutdown_func_t = Option<unsafe extern "C" fn(*mut zend_extension) -> ()>;
+pub type activate_func_t = php_zend_layout::ActivateFuncT;
+pub type shutdown_func_t = php_zend_layout::ShutdownFuncT<zend_extension>;
 pub type zend_extension = _zend_extension;
-pub type startup_func_t = Option<unsafe extern "C" fn(*mut zend_extension) -> ::core::ffi::c_int>;
+pub type startup_func_t = php_zend_layout::StartupFuncT<zend_extension>;
 pub type _zend_script = php_zend_layout::ZendScript<zend_string, HashTable, zend_op_array>;
 pub type zend_script = _zend_script;
 pub type _zend_accel_hash_entry = php_zend_layout::ZendAccelHashEntry<zend_string, uintptr_t>;

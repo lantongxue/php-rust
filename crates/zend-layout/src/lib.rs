@@ -22834,3 +22834,21 @@ pub type StatementHandlerFuncT<ZendExecuteData> = Option<unsafe extern "C" fn(*m
 pub type OpArrayHandlerFuncT<ZendOpArray> = Option<unsafe extern "C" fn(*mut ZendOpArray) -> ()>;
 pub type MessageHandlerFuncT = Option<unsafe extern "C" fn(core::ffi::c_int, *mut core::ffi::c_void) -> ()>;
 pub type DeactivateFuncT = Option<unsafe extern "C" fn() -> ()>;
+
+/// Fn-typedef nominal cluster (round 109): duplicated
+/// callback typedefs, anchored types as parameters.
+pub type ActivateFuncT = Option<unsafe extern "C" fn() -> ()>;
+pub type ShutdownFuncT<ZendExtension> = Option<unsafe extern "C" fn(*mut ZendExtension) -> ()>;
+pub type StartupFuncT<ZendExtension> = Option<unsafe extern "C" fn(*mut ZendExtension) -> core::ffi::c_int>;
+pub type PhpUriPropertyHandlerWrite<Zval> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *mut Zval, *mut Zval) -> core::ffi::c_int>;
+pub type PhpUriPropertyHandlerRead<PhpUriComponentReadMode, Zval> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, PhpUriComponentReadMode, *mut Zval,) -> core::ffi::c_int>;
+pub type PdoStmtFetchFunc<PdoStmtT, PdoFetchOrientation> = Option<unsafe extern "C" fn(*mut PdoStmtT, PdoFetchOrientation, i64,) -> core::ffi::c_int>;
+pub type PdoDbhGetDriverMethodsFunc<PdoDbhT, ZendFunctionEntry> = Option<unsafe extern "C" fn(*mut PdoDbhT, core::ffi::c_int,) -> *const ZendFunctionEntry>;
+pub type PdoDbhQuoteFunc<PdoDbhT, ZendString, PdoParamType> = Option<unsafe extern "C" fn(*mut PdoDbhT, *const ZendString, PdoParamType,) -> *mut ZendString>;
+pub type PdoDbhPrepareFunc<PdoDbhT, ZendString, PdoStmtT, Zval> = Option<unsafe extern "C" fn(*mut PdoDbhT, *mut ZendString, *mut PdoStmtT, *mut Zval,) -> bool>;
+pub type ApplyFuncT<Zval> = Option<unsafe extern "C" fn(*mut Zval) -> core::ffi::c_int>;
+pub type LxbEncodingDecodeSingleF<LxbEncodingDecodeT, LxbCharT, LxbCodepointT> = Option<unsafe extern "C" fn(*mut LxbEncodingDecodeT, *mut *const LxbCharT, *const LxbCharT,) -> LxbCodepointT>;
+pub type LxbEncodingEncodeSingleF<LxbEncodingEncodeT, LxbCharT, LxbCodepointT> = Option<unsafe extern "C" fn(*mut LxbEncodingEncodeT, *mut *mut LxbCharT, *const LxbCharT, LxbCodepointT,) -> i8>;
+pub type LxbEncodingDecodeF<LxbEncodingDecodeT, LxbCharT, LxbStatusT> = Option<unsafe extern "C" fn(*mut LxbEncodingDecodeT, *mut *const LxbCharT, *const LxbCharT,) -> LxbStatusT>;
+pub type LxbEncodingEncodeF<LxbEncodingEncodeT, LxbCodepointT, LxbStatusT> = Option<unsafe extern "C" fn(*mut LxbEncodingEncodeT, *mut *const LxbCodepointT, *const LxbCodepointT,) -> LxbStatusT>;
+pub type SortFuncT<CompareFuncT, SwapFuncT> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, usize, usize, CompareFuncT, SwapFuncT,) -> ()>;

@@ -1011,36 +1011,11 @@ pub struct lxb_encoding_data {
     pub decode_single: lxb_encoding_decode_single_f,
     pub name: *mut lxb_char_t,
 }
-pub type lxb_encoding_decode_single_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_encoding_decode_t,
-        *mut *const lxb_char_t,
-        *const lxb_char_t,
-    ) -> lxb_codepoint_t,
->;
-pub type lxb_encoding_encode_single_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_encoding_encode_t,
-        *mut *mut lxb_char_t,
-        *const lxb_char_t,
-        lxb_codepoint_t,
-    ) -> int8_t,
->;
+pub type lxb_encoding_decode_single_f = php_zend_layout::LxbEncodingDecodeSingleF<lxb_encoding_decode_t, lxb_char_t, lxb_codepoint_t>;
+pub type lxb_encoding_encode_single_f = php_zend_layout::LxbEncodingEncodeSingleF<lxb_encoding_encode_t, lxb_char_t, lxb_codepoint_t>;
 pub type lxb_encoding_encode_t = php_lexbor_layout::LxbEncodingEncode<lxb_encoding_data_t, lxb_char_t>;
-pub type lxb_encoding_decode_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_encoding_decode_t,
-        *mut *const lxb_char_t,
-        *const lxb_char_t,
-    ) -> lxb_status_t,
->;
-pub type lxb_encoding_encode_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_encoding_encode_t,
-        *mut *const lxb_codepoint_t,
-        *const lxb_codepoint_t,
-    ) -> lxb_status_t,
->;
+pub type lxb_encoding_decode_f = php_zend_layout::LxbEncodingDecodeF<lxb_encoding_decode_t, lxb_char_t, lxb_status_t>;
+pub type lxb_encoding_encode_f = php_zend_layout::LxbEncodingEncodeF<lxb_encoding_encode_t, lxb_codepoint_t, lxb_status_t>;
 pub type lxb_encoding_t = ::core::ffi::c_uint;
 pub const LXB_ENCODING_LAST_ENTRY: lxb_encoding_t = 43;
 pub const LXB_ENCODING_X_USER_DEFINED: lxb_encoding_t = 42;

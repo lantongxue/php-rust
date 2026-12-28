@@ -790,7 +790,7 @@ pub const ZEND_STR_CLASS: _zend_known_string_id = 3;
 pub const ZEND_STR_FUNCTION: _zend_known_string_id = 2;
 pub const ZEND_STR_LINE: _zend_known_string_id = 1;
 pub const ZEND_STR_FILE: _zend_known_string_id = 0;
-pub type apply_func_t = Option<unsafe extern "C" fn(*mut zval) -> ::core::ffi::c_int>;
+pub type apply_func_t = php_zend_layout::ApplyFuncT<zval>;
 pub type stat = php_zend_layout::Stat;
 pub type zend_stream_fsizer_t = php_zend_layout::ZendStreamFsizerT;
 pub type zend_stream_reader_t = php_zend_layout::ZendStreamReaderT;
@@ -993,12 +993,10 @@ pub type statement_handler_func_t = php_zend_layout::StatementHandlerFuncT<zend_
 pub type op_array_handler_func_t = php_zend_layout::OpArrayHandlerFuncT<zend_op_array>;
 pub type message_handler_func_t = php_zend_layout::MessageHandlerFuncT;
 pub type deactivate_func_t = php_zend_layout::DeactivateFuncT;
-pub type activate_func_t = Option<unsafe extern "C" fn() -> ()>;
-pub type shutdown_func_t = Option<unsafe extern "C" fn(*mut zend_extension) -> ()>;
+pub type activate_func_t = php_zend_layout::ActivateFuncT;
+pub type shutdown_func_t = php_zend_layout::ShutdownFuncT<zend_extension>;
 pub type zend_extension = _zend_extension;
-pub type startup_func_t = Option<
-    unsafe extern "C" fn(*mut zend_extension) -> ::core::ffi::c_int,
->;
+pub type startup_func_t = php_zend_layout::StartupFuncT<zend_extension>;
 pub type phpdbg_signal_safe_mem = php_zend_layout::PhpdbgSignalSafeMem<zend_mm_heap>;
 pub type C2RustUnnamed_32 = ::core::ffi::c_uint;
 pub const P_LOG: C2RustUnnamed_32 = 7;

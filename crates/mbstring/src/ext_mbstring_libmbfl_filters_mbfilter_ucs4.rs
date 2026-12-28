@@ -142,35 +142,15 @@ pub struct _mbfl_convert_filter {
     pub opaque: *mut ::core::ffi::c_void,
 }
 pub type mbfl_encoding = php_zend_layout::MbflEncoding<mbfl_no_encoding, mbfl_convert_vtbl, mb_to_wchar_fn, mb_from_wchar_fn, mb_check_fn, mb_cut_fn>;
-pub type mb_cut_fn = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_uchar,
-        size_t,
-        size_t,
-        *mut ::core::ffi::c_uchar,
-    ) -> *mut zend_string,
->;
-pub type mb_check_fn = Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, size_t) -> bool>;
-pub type mb_from_wchar_fn =
-    Option<unsafe extern "C" fn(*mut uint32_t, size_t, *mut mb_convert_buf, bool) -> ()>;
+pub type mb_cut_fn = php_zend_layout::MbCutFn<zend_string>;
+pub type mb_check_fn = php_zend_layout::MbCheckFn;
+pub type mb_from_wchar_fn = php_zend_layout::MbFromWcharFn<mb_convert_buf>;
 pub type mb_convert_buf = php_zend_layout::MbConvertBuf<zend_string>;
-pub type mb_to_wchar_fn = Option<
-    unsafe extern "C" fn(
-        *mut *mut ::core::ffi::c_uchar,
-        *mut size_t,
-        *mut uint32_t,
-        size_t,
-        *mut ::core::ffi::c_uint,
-    ) -> size_t,
->;
+pub type mb_to_wchar_fn = php_zend_layout::MbToWcharFn;
 pub type mbfl_convert_vtbl = php_zend_layout::MbflConvertVtbl<mbfl_no_encoding, _mbfl_convert_filter>;
-pub type flush_function_t =
-    Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ::core::ffi::c_int>;
-pub type output_function_t = Option<
-    unsafe extern "C" fn(::core::ffi::c_int, *mut ::core::ffi::c_void) -> ::core::ffi::c_int,
->;
-pub type filter_flush_t =
-    Option<unsafe extern "C" fn(*mut mbfl_convert_filter) -> ::core::ffi::c_int>;
+pub type flush_function_t = php_zend_layout::FlushFunctionT;
+pub type output_function_t = php_zend_layout::OutputFunctionT;
+pub type filter_flush_t = php_zend_layout::FilterFlushT<mbfl_convert_filter>;
 pub type mbfl_convert_filter = _mbfl_convert_filter;
 #[inline]
 unsafe extern "C" fn mb_convert_buf_ensure(

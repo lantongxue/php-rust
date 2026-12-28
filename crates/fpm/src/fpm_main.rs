@@ -648,15 +648,7 @@ pub type zend_ast_attr = uint16_t;
 pub type zend_ast_kind = uint16_t;
 pub type compare_func_t = php_zend_layout::CompareFuncT;
 pub type swap_func_t = php_zend_layout::SwapFuncT;
-pub type sort_func_t = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        size_t,
-        size_t,
-        compare_func_t,
-        swap_func_t,
-    ) -> (),
->;
+pub type sort_func_t = php_zend_layout::SortFuncT<compare_func_t, swap_func_t>;
 pub type copy_ctor_func_t = php_zend_layout::CopyCtorFuncT<zval>;
 pub type HashPosition = uint32_t;
 pub type _HashTableIterator = php_zend_layout::HashTableIterator<HashTable>;
@@ -690,13 +682,7 @@ pub type bucket_compare_func_t = Option<
 >;
 pub type stat = php_zend_layout::Stat;
 pub type zend_stream_fsizer_t = php_zend_layout::ZendStreamFsizerT;
-pub type zend_stream_reader_t = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *mut ::core::ffi::c_char,
-        size_t,
-    ) -> ssize_t,
->;
+pub type zend_stream_reader_t = php_zend_layout::ZendStreamReaderT;
 pub type zend_stream_closer_t = php_zend_layout::ZendStreamCloserT;
 pub type _zend_stream = php_zend_layout::ZendStream;
 pub type zend_stream = _zend_stream;
@@ -850,12 +836,10 @@ pub type statement_handler_func_t = php_zend_layout::StatementHandlerFuncT<zend_
 pub type op_array_handler_func_t = php_zend_layout::OpArrayHandlerFuncT<zend_op_array>;
 pub type message_handler_func_t = php_zend_layout::MessageHandlerFuncT;
 pub type deactivate_func_t = php_zend_layout::DeactivateFuncT;
-pub type activate_func_t = Option<unsafe extern "C" fn() -> ()>;
-pub type shutdown_func_t = Option<unsafe extern "C" fn(*mut zend_extension) -> ()>;
+pub type activate_func_t = php_zend_layout::ActivateFuncT;
+pub type shutdown_func_t = php_zend_layout::ShutdownFuncT<zend_extension>;
 pub type zend_extension = _zend_extension;
-pub type startup_func_t = Option<
-    unsafe extern "C" fn(*mut zend_extension) -> ::core::ffi::c_int,
->;
+pub type startup_func_t = php_zend_layout::StartupFuncT<zend_extension>;
 pub type _opt_struct = php_zend_layout::OptStruct;
 pub type opt_struct = _opt_struct;
 #[derive(Copy, Clone)]

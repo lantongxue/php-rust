@@ -290,39 +290,14 @@ pub struct lxb_encoding_data {
     pub decode_single: lxb_encoding_decode_single_f,
     pub name: *mut lxb_char_t,
 }
-pub type lxb_encoding_decode_single_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_encoding_decode_t,
-        *mut *const lxb_char_t,
-        *const lxb_char_t,
-    ) -> lxb_codepoint_t,
->;
+pub type lxb_encoding_decode_single_f = php_zend_layout::LxbEncodingDecodeSingleF<lxb_encoding_decode_t, lxb_char_t, lxb_codepoint_t>;
 pub type lxb_encoding_decode_t = php_lexbor_layout::LxbEncodingDecode<C2RustUnnamed_2, lxb_encoding_data_t, lxb_codepoint_t, lxb_status_t>;
 pub type C2RustUnnamed_2 = php_zend_layout::C2rustunnamed2V8<lxb_encoding_ctx_utf_8_t, lxb_encoding_ctx_gb18030_t, lxb_encoding_ctx_euc_jp_t, lxb_encoding_ctx_2022_jp_t>;
 pub type lxb_encoding_data_t = lxb_encoding_data;
-pub type lxb_encoding_encode_single_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_encoding_encode_t,
-        *mut *mut lxb_char_t,
-        *const lxb_char_t,
-        lxb_codepoint_t,
-    ) -> int8_t,
->;
+pub type lxb_encoding_encode_single_f = php_zend_layout::LxbEncodingEncodeSingleF<lxb_encoding_encode_t, lxb_char_t, lxb_codepoint_t>;
 pub type lxb_encoding_encode_t = php_lexbor_layout::LxbEncodingEncode<lxb_encoding_data_t, lxb_char_t>;
-pub type lxb_encoding_decode_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_encoding_decode_t,
-        *mut *const lxb_char_t,
-        *const lxb_char_t,
-    ) -> lxb_status_t,
->;
-pub type lxb_encoding_encode_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_encoding_encode_t,
-        *mut *const lxb_codepoint_t,
-        *const lxb_codepoint_t,
-    ) -> lxb_status_t,
->;
+pub type lxb_encoding_decode_f = php_zend_layout::LxbEncodingDecodeF<lxb_encoding_decode_t, lxb_char_t, lxb_status_t>;
+pub type lxb_encoding_encode_f = php_zend_layout::LxbEncodingEncodeF<lxb_encoding_encode_t, lxb_codepoint_t, lxb_status_t>;
 pub type lxb_unicode_quick_type_t = uint8_t;
 #[derive(Copy, Clone)]
 #[repr(C)]
