@@ -22,6 +22,7 @@ pub mod ext_redis_redis_cmd;
 pub mod ext_redis_cluster_library;
 pub mod ext_redis_redis_sentinel;
 pub mod ext_redis_sentinel_library;
+pub mod redis_core;
 pub mod ext_redis_backoff;
 pub mod ext_redis_liblzf_lzf_c;
 pub mod ext_redis_liblzf_lzf_d;
