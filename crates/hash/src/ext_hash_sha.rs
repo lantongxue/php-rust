@@ -1282,15 +1282,15 @@ pub static mut php_hash_sha512_224_ops: php_hash_ops = _php_hash_ops {
     context_align: 0,
 };
 pub const PHP_SHA1_SPEC: [::core::ffi::c_char; 9] =
-    unsafe { ::core::mem::transmute::<[u8; 9], [::core::ffi::c_char; 9]>(*b"l5l2b64.\0") };
+    { const __S: &[u8; 9] = b"l5l2b64.\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const PHP_SHA224_SPEC: [::core::ffi::c_char; 9] =
-    unsafe { ::core::mem::transmute::<[u8; 9], [::core::ffi::c_char; 9]>(*b"l8l2b64.\0") };
+    { const __S: &[u8; 9] = b"l8l2b64.\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const PHP_SHA256_SPEC: [::core::ffi::c_char; 9] =
-    unsafe { ::core::mem::transmute::<[u8; 9], [::core::ffi::c_char; 9]>(*b"l8l2b64.\0") };
+    { const __S: &[u8; 9] = b"l8l2b64.\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const PHP_SHA384_SPEC: [::core::ffi::c_char; 10] =
-    unsafe { ::core::mem::transmute::<[u8; 10], [::core::ffi::c_char; 10]>(*b"q8q2b128.\0") };
+    { const __S: &[u8; 10] = b"q8q2b128.\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const PHP_SHA512_SPEC: [::core::ffi::c_char; 10] =
-    unsafe { ::core::mem::transmute::<[u8; 10], [::core::ffi::c_char; 10]>(*b"q8q2b128.\0") };
+    { const __S: &[u8; 10] = b"q8q2b128.\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe extern "C" fn run_static_initializers() {
     php_hash_sha1_ops = {
         let mut init = _php_hash_ops {

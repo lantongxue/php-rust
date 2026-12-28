@@ -10546,9 +10546,7 @@ pub unsafe extern "C" fn php_dom_create_html_doc() -> xmlDocPtr {
     }
     return lxml_doc;
 }
-pub const LIBXML_DOTTED_VERSION: [::core::ffi::c_char; 7] = unsafe {
-    ::core::mem::transmute::<[u8; 7], [::core::ffi::c_char; 7]>(*b"2.9.14\0")
-};
+pub const LIBXML_DOTTED_VERSION: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"2.9.14\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XML_XML_NAMESPACE: *const xmlChar = b"http://www.w3.org/XML/1998/namespace\0"
     as *const u8 as *const ::core::ffi::c_char as *const xmlChar;
 use php_dom_helpers::php_dom_obj_from_obj;
@@ -10561,9 +10559,7 @@ use php_dom_helpers::php_dom_follow_spec_doc_ref;
 
 use php_dom_helpers::php_dom_follow_spec_intern;
 
-pub const DOM_API_VERSION: [::core::ffi::c_char; 9] = unsafe {
-    ::core::mem::transmute::<[u8; 9], [::core::ffi::c_char; 9]>(*b"20031129\0")
-};
+pub const DOM_API_VERSION: [::core::ffi::c_char; 9] = { const __S: &[u8; 9] = b"20031129\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline]
 unsafe extern "C" fn php_dom_namespace_node_obj_from_obj(
     mut obj: *mut zend_object,

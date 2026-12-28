@@ -2111,12 +2111,8 @@ unsafe extern "C" fn set_text_binary(
     mut nme: uint32_t,
     mut starttest: uint32_t,
 ) -> uint32_t {
-    static mut text: [::core::ffi::c_char; 5] = unsafe {
-        ::core::mem::transmute::<[u8; 5], [::core::ffi::c_char; 5]>(*b"text\0")
-    };
-    static mut binary: [::core::ffi::c_char; 7] = unsafe {
-        ::core::mem::transmute::<[u8; 7], [::core::ffi::c_char; 7]>(*b"binary\0")
-    };
+    static mut text: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"text\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+    static mut binary: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"binary\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     static mut len: size_t = unsafe {
         ::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t
     };
@@ -5691,9 +5687,7 @@ unsafe extern "C" fn apprentice_compile(
     _efree(dbname as *mut ::core::ffi::c_void);
     return rv;
 }
-static mut ext: [::core::ffi::c_char; 5] = unsafe {
-    ::core::mem::transmute::<[u8; 5], [::core::ffi::c_char; 5]>(*b".mgc\0")
-};
+static mut ext: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b".mgc\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe extern "C" fn mkdbname(
     mut ms: *mut magic_set,
     mut fn_0: *const ::core::ffi::c_char,

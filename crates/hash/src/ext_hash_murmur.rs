@@ -694,11 +694,11 @@ pub unsafe extern "C" fn PHP_MURMUR3FCopy(
     return SUCCESS;
 }
 pub const PHP_MURMUR3A_SPEC: [::core::ffi::c_char; 4] =
-    unsafe { ::core::mem::transmute::<[u8; 4], [::core::ffi::c_char; 4]>(*b"lll\0") };
+    { const __S: &[u8; 4] = b"lll\0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const PHP_MURMUR3C_SPEC: [::core::ffi::c_char; 10] =
-    unsafe { ::core::mem::transmute::<[u8; 10], [::core::ffi::c_char; 10]>(*b"lllllllll\0") };
+    { const __S: &[u8; 10] = b"lllllllll\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const PHP_MURMUR3F_SPEC: [::core::ffi::c_char; 6] =
-    unsafe { ::core::mem::transmute::<[u8; 6], [::core::ffi::c_char; 6]>(*b"qqqql\0") };
+    { const __S: &[u8; 6] = b"qqqql\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const E_DEPRECATED: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 13 as ::core::ffi::c_long;
 unsafe extern "C" fn run_static_initializers() {

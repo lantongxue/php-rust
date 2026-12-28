@@ -344,9 +344,7 @@ pub unsafe extern "C" fn fpm_stdio_init_child(
     zlog_set_fd(-(1 as ::core::ffi::c_int), 0 as zlog_bool);
     return 0 as ::core::ffi::c_int;
 }
-pub const FPM_STDIO_CMD_FLUSH: [::core::ffi::c_char; 6] = unsafe {
-    ::core::mem::transmute::<[u8; 6], [::core::ffi::c_char; 6]>(*b"\0fscf\0")
-};
+pub const FPM_STDIO_CMD_FLUSH: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"\0fscf\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
 pub unsafe extern "C" fn fpm_stdio_flush_child() -> ::core::ffi::c_int {
     return write(

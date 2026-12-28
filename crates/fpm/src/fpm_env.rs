@@ -291,9 +291,7 @@ pub unsafe extern "C" fn fpm_env_init_main() -> ::core::ffi::c_int {
     _efree(title as *mut ::core::ffi::c_void);
     return 0 as ::core::ffi::c_int;
 }
-pub const SETPROCTITLE_PREFIX: [::core::ffi::c_char; 10] = unsafe {
-    ::core::mem::transmute::<[u8; 10], [::core::ffi::c_char; 10]>(*b"php-fpm: \0")
-};
+pub const SETPROCTITLE_PREFIX: [::core::ffi::c_char; 10] = { const __S: &[u8; 10] = b"php-fpm: \0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

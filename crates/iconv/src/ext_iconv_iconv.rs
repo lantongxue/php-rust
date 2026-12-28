@@ -834,9 +834,7 @@ pub const PHP_OUTPUT_HANDLER_CLEAN: ::core::ffi::c_int = 0x2 as ::core::ffi::c_i
 pub const PHP_OUTPUT_HANDLER_FINAL: ::core::ffi::c_int = 0x8 as ::core::ffi::c_int;
 pub const PHP_OUTPUT_SENT: ::core::ffi::c_int = 0x8 as ::core::ffi::c_int;
 pub const PSFS_FLAG_NORMAL: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const SAPI_DEFAULT_MIMETYPE: [::core::ffi::c_char; 10] = unsafe {
-    ::core::mem::transmute::<[u8; 10], [::core::ffi::c_char; 10]>(*b"text/html\0")
-};
+pub const SAPI_DEFAULT_MIMETYPE: [::core::ffi::c_char; 10] = { const __S: &[u8; 10] = b"text/html\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe extern "C" fn get_iconv_version() -> *const ::core::ffi::c_char {
     let mut version: *const ::core::ffi::c_char = b"unknown\0" as *const u8
         as *const ::core::ffi::c_char;
@@ -5696,12 +5694,8 @@ unsafe extern "C" fn php_iconv_stream_filter_unregister_factory() -> php_iconv_e
     return PHP_ICONV_ERR_SUCCESS;
 }
 pub const PHP_ICONV_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
-pub const ICONV_ASCII_ENCODING: [::core::ffi::c_char; 6] = unsafe {
-    ::core::mem::transmute::<[u8; 6], [::core::ffi::c_char; 6]>(*b"ASCII\0")
-};
-pub const ICONV_UCS4_ENCODING: [::core::ffi::c_char; 8] = unsafe {
-    ::core::mem::transmute::<[u8; 8], [::core::ffi::c_char; 8]>(*b"UCS-4LE\0")
-};
+pub const ICONV_ASCII_ENCODING: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"ASCII\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const ICONV_UCS4_ENCODING: [::core::ffi::c_char; 8] = { const __S: &[u8; 8] = b"UCS-4LE\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const ICONV_CSNMAXLEN: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
 use php_zend_helpers::smart_str_falloc;
 
@@ -5879,9 +5873,7 @@ pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
 pub const EILSEQ: ::core::ffi::c_int = 84;
 pub const E2BIG: ::core::ffi::c_int = 7;
 pub const EINVAL: ::core::ffi::c_int = 22;
-pub const PHP_VERSION: [::core::ffi::c_char; 11] = unsafe {
-    ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(*b"8.5.15-dev\0")
-};
+pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 1 as ::core::ffi::c_long;
 pub const E_NOTICE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)

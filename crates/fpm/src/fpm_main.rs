@@ -878,16 +878,12 @@ pub const EX_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const EX_USAGE: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
 pub const EX_SOFTWARE: ::core::ffi::c_int = 70 as ::core::ffi::c_int;
 pub const EX_CONFIG: ::core::ffi::c_int = 78 as ::core::ffi::c_int;
-pub const PHP_PREFIX: [::core::ffi::c_char; 11] = unsafe {
-    ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(*b"/usr/local\0")
-};
+pub const PHP_PREFIX: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"/usr/local\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 use php_zend_helpers::atoi;
 
 use php_zend_helpers::atol;
 
-pub const PHP_VERSION: [::core::ffi::c_char; 11] = unsafe {
-    ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(*b"8.5.15-dev\0")
-};
+pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const EOF: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_TRUE: ::core::ffi::c_int = 3;
@@ -5747,9 +5743,7 @@ unsafe extern "C" fn init_request_info() {
         _efree(tmp_0 as *mut ::core::ffi::c_void);
     }
 }
-pub const APACHE_PROXY_FCGI_PREFIX: [::core::ffi::c_char; 14] = unsafe {
-    ::core::mem::transmute::<[u8; 14], [::core::ffi::c_char; 14]>(*b"proxy:fcgi://\0")
-};
+pub const APACHE_PROXY_FCGI_PREFIX: [::core::ffi::c_char; 14] = { const __S: &[u8; 14] = b"proxy:fcgi://\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const APACHE_PROXY_BALANCER_PREFIX: [::core::ffi::c_char; 18] = unsafe {
     ::core::mem::transmute::<
         [u8; 18],

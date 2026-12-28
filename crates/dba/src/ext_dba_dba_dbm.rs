@@ -669,9 +669,7 @@ pub unsafe extern "C" fn dba_info_dbm(
     }
     return _estrdup(b"DBM\0" as *const u8 as *const ::core::ffi::c_char);
 }
-pub const DBM_VERSION: [::core::ffi::c_char; 4] = unsafe {
-    ::core::mem::transmute::<[u8; 4], [::core::ffi::c_char; 4]>(*b"DBM\0")
-};
+pub const DBM_VERSION: [::core::ffi::c_char; 4] = { const __S: &[u8; 4] = b"DBM\0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

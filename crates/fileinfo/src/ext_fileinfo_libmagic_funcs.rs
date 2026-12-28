@@ -751,9 +751,7 @@ pub unsafe extern "C" fn file_badread(mut ms: *mut magic_set) {
         b"error reading\0" as *const u8 as *const ::core::ffi::c_char,
     );
 }
-pub const FILE_SEPARATOR: [::core::ffi::c_char; 4] = unsafe {
-    ::core::mem::transmute::<[u8; 4], [::core::ffi::c_char; 4]>(*b"\n- \0")
-};
+pub const FILE_SEPARATOR: [::core::ffi::c_char; 4] = { const __S: &[u8; 4] = b"\n- \0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
 pub unsafe extern "C" fn file_separator(mut ms: *mut magic_set) -> ::core::ffi::c_int {
     return file_printf(ms, FILE_SEPARATOR.as_ptr());

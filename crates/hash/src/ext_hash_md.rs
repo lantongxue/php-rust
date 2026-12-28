@@ -351,11 +351,11 @@ unsafe extern "C" fn php_md2_unserialize(
     }) as hash_spec_result;
 }
 pub const PHP_MD5_SPEC: [::core::ffi::c_char; 14] =
-    unsafe { ::core::mem::transmute::<[u8; 14], [::core::ffi::c_char; 14]>(*b"llllllb64l16.\0") };
+    { const __S: &[u8; 14] = b"llllllb64l16.\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const PHP_MD4_SPEC: [::core::ffi::c_char; 9] =
-    unsafe { ::core::mem::transmute::<[u8; 9], [::core::ffi::c_char; 9]>(*b"l4l2b64.\0") };
+    { const __S: &[u8; 9] = b"l4l2b64.\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const PHP_MD2_SPEC: [::core::ffi::c_char; 12] =
-    unsafe { ::core::mem::transmute::<[u8; 12], [::core::ffi::c_char; 12]>(*b"b48b16b16b.\0") };
+    { const __S: &[u8; 12] = b"b48b16b16b.\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe extern "C" fn run_static_initializers() {
     php_hash_md2_ops = {
         let mut init = _php_hash_ops {

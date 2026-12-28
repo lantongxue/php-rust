@@ -6952,12 +6952,8 @@ static mut class_ImagickKernel_methods: [zend_function_entry; 8] = [_zend_functi
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 8];
-pub const PHP_IMAGICK_EXTNAME: [::core::ffi::c_char; 8] = unsafe {
-    ::core::mem::transmute::<[u8; 8], [::core::ffi::c_char; 8]>(*b"imagick\0")
-};
-pub const PHP_IMAGICK_VERSION: [::core::ffi::c_char; 6] = unsafe {
-    ::core::mem::transmute::<[u8; 6], [::core::ffi::c_char; 6]>(*b"3.8.1\0")
-};
+pub const PHP_IMAGICK_EXTNAME: [::core::ffi::c_char; 8] = { const __S: &[u8; 8] = b"imagick\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const PHP_IMAGICK_VERSION: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"3.8.1\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

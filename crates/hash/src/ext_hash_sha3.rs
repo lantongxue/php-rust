@@ -222,7 +222,7 @@ pub type PHP_SHA3_384_CTX = PHP_SHA3_CTX;
 pub type PHP_SHA3_512_CTX = PHP_SHA3_CTX;
 pub const PHP_HASH_SERIALIZE_MAGIC_KECCAK: ::core::ffi::c_int = 100 as ::core::ffi::c_int;
 pub const PHP_KECCAK_SPEC: [::core::ffi::c_char; 10] =
-    unsafe { ::core::mem::transmute::<[u8; 10], [::core::ffi::c_char; 10]>(*b"b200IiIIB\0") };
+    { const __S: &[u8; 10] = b"b200IiIIB\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe extern "C" fn php_keccak_serialize(
     mut hash: *const php_hashcontext_object,
     mut magic: *mut zend_long,

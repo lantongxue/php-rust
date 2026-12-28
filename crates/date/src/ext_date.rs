@@ -1352,7 +1352,7 @@ use php_zend_helpers::zend_object_alloc;
 
 pub const PHP_USER_CONSTANT: ::core::ffi::c_int = 0x7fffff as ::core::ffi::c_int;
 pub const TIMELIB_ASCII_VERSION: [::core::ffi::c_char; 8] =
-    unsafe { ::core::mem::transmute::<[u8; 8], [::core::ffi::c_char; 8]>(*b"2022.17\0") };
+    { const __S: &[u8; 8] = b"2022.17\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const TIMELIB_LONG_MAX: ::core::ffi::c_long = INT64_MAX;
 pub const TIMELIB_LONG_MIN: ::core::ffi::c_long = INT64_MIN;
 pub const TIMELIB_ZONETYPE_OFFSET: ::core::ffi::c_int = 1;
@@ -1409,38 +1409,22 @@ pub unsafe extern "C" fn php_time() -> time_t {
     }
     return tm.tv_sec as time_t;
 }
-pub const DATE_FORMAT_RFC822: [::core::ffi::c_char; 17] = unsafe {
-    ::core::mem::transmute::<[u8; 17], [::core::ffi::c_char; 17]>(*b"D, d M y H:i:s O\0")
-};
-pub const DATE_FORMAT_RFC850: [::core::ffi::c_char; 17] = unsafe {
-    ::core::mem::transmute::<[u8; 17], [::core::ffi::c_char; 17]>(*b"l, d-M-y H:i:s T\0")
-};
-pub const DATE_FORMAT_RFC1036: [::core::ffi::c_char; 17] = unsafe {
-    ::core::mem::transmute::<[u8; 17], [::core::ffi::c_char; 17]>(*b"D, d M y H:i:s O\0")
-};
-pub const DATE_FORMAT_RFC1123: [::core::ffi::c_char; 17] = unsafe {
-    ::core::mem::transmute::<[u8; 17], [::core::ffi::c_char; 17]>(*b"D, d M Y H:i:s O\0")
-};
-pub const DATE_FORMAT_RFC7231: [::core::ffi::c_char; 22] = unsafe {
-    ::core::mem::transmute::<[u8; 22], [::core::ffi::c_char; 22]>(*b"D, d M Y H:i:s \\G\\M\\T\0")
-};
-pub const DATE_FORMAT_RFC2822: [::core::ffi::c_char; 17] = unsafe {
-    ::core::mem::transmute::<[u8; 17], [::core::ffi::c_char; 17]>(*b"D, d M Y H:i:s O\0")
-};
+pub const DATE_FORMAT_RFC822: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"D, d M y H:i:s O\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const DATE_FORMAT_RFC850: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"l, d-M-y H:i:s T\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const DATE_FORMAT_RFC1036: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"D, d M y H:i:s O\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const DATE_FORMAT_RFC1123: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"D, d M Y H:i:s O\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const DATE_FORMAT_RFC7231: [::core::ffi::c_char; 22] = { const __S: &[u8; 22] = b"D, d M Y H:i:s \\G\\M\\T\0"; let mut __a = [0 as ::core::ffi::c_char; 22]; let mut __i = 0usize; while __i < 22 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const DATE_FORMAT_RFC2822: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"D, d M Y H:i:s O\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const DATE_FORMAT_RFC3339: [::core::ffi::c_char; 14] =
-    unsafe { ::core::mem::transmute::<[u8; 14], [::core::ffi::c_char; 14]>(*b"Y-m-d\\TH:i:sP\0") };
+    { const __S: &[u8; 14] = b"Y-m-d\\TH:i:sP\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const DATE_FORMAT_ISO8601: [::core::ffi::c_char; 14] =
-    unsafe { ::core::mem::transmute::<[u8; 14], [::core::ffi::c_char; 14]>(*b"Y-m-d\\TH:i:sO\0") };
+    { const __S: &[u8; 14] = b"Y-m-d\\TH:i:sO\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const DATE_FORMAT_ISO8601_EXPANDED: [::core::ffi::c_char; 14] =
-    unsafe { ::core::mem::transmute::<[u8; 14], [::core::ffi::c_char; 14]>(*b"X-m-d\\TH:i:sP\0") };
+    { const __S: &[u8; 14] = b"X-m-d\\TH:i:sP\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const DATE_FORMAT_ISO8601_LARGE_YEAR: [::core::ffi::c_char; 14] =
-    unsafe { ::core::mem::transmute::<[u8; 14], [::core::ffi::c_char; 14]>(*b"x-m-d\\TH:i:sP\0") };
-pub const DATE_FORMAT_RFC3339_EXTENDED: [::core::ffi::c_char; 16] = unsafe {
-    ::core::mem::transmute::<[u8; 16], [::core::ffi::c_char; 16]>(*b"Y-m-d\\TH:i:s.vP\0")
-};
-pub const DATE_FORMAT_COOKIE: [::core::ffi::c_char; 17] = unsafe {
-    ::core::mem::transmute::<[u8; 17], [::core::ffi::c_char; 17]>(*b"l, d-M-Y H:i:s T\0")
-};
+    { const __S: &[u8; 14] = b"x-m-d\\TH:i:sP\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const DATE_FORMAT_RFC3339_EXTENDED: [::core::ffi::c_char; 16] = { const __S: &[u8; 16] = b"Y-m-d\\TH:i:s.vP\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const DATE_FORMAT_COOKIE: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"l, d-M-Y H:i:s T\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const SUNFUNCS_RET_TIMESTAMP: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const SUNFUNCS_RET_STRING: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const SUNFUNCS_RET_DOUBLE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
@@ -22869,7 +22853,7 @@ pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_MM_MAX_LARGE_SIZE: size_t =
     ZEND_MM_CHUNK_SIZE.wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
 pub const PHP_VERSION: [::core::ffi::c_char; 11] =
-    unsafe { ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(*b"8.5.14-dev\0") };
+    { const __S: &[u8; 11] = b"8.5.14-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const __INT_MAX__: ::core::ffi::c_int = 2147483647 as ::core::ffi::c_int;
 pub const E_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long;
 pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_long;

@@ -181,9 +181,7 @@ pub const FILE_MSDOSTIME: ::core::ffi::c_int = 56;
 pub const FILE_LEMSDOSTIME: ::core::ffi::c_int = 57;
 pub const FILE_BEMSDOSTIME: ::core::ffi::c_int = 58;
 pub const FILE_OCTAL: ::core::ffi::c_int = 59;
-pub const FILE_OPS: [::core::ffi::c_char; 9] = unsafe {
-    ::core::mem::transmute::<[u8; 9], [::core::ffi::c_char; 9]>(*b"&|^+-*/%\0")
-};
+pub const FILE_OPS: [::core::ffi::c_char; 9] = { const __S: &[u8; 9] = b"&|^+-*/%\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const FILE_OPS_MASK: ::core::ffi::c_int = 0x7 as ::core::ffi::c_int;
 pub const FILE_OPINVERSE: ::core::ffi::c_int = 0x40 as ::core::ffi::c_int;
 pub const STRING_COMPACT_WHITESPACE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)

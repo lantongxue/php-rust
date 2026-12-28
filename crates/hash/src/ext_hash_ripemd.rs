@@ -418,13 +418,13 @@ pub unsafe extern "C" fn PHP_RIPEMD320Final(
     unsafe { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
 }
 pub const PHP_RIPEMD128_SPEC: [::core::ffi::c_char; 9] =
-    unsafe { ::core::mem::transmute::<[u8; 9], [::core::ffi::c_char; 9]>(*b"l4l2b64.\0") };
+    { const __S: &[u8; 9] = b"l4l2b64.\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const PHP_RIPEMD160_SPEC: [::core::ffi::c_char; 9] =
-    unsafe { ::core::mem::transmute::<[u8; 9], [::core::ffi::c_char; 9]>(*b"l5l2b64.\0") };
+    { const __S: &[u8; 9] = b"l5l2b64.\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const PHP_RIPEMD256_SPEC: [::core::ffi::c_char; 9] =
-    unsafe { ::core::mem::transmute::<[u8; 9], [::core::ffi::c_char; 9]>(*b"l8l2b64.\0") };
+    { const __S: &[u8; 9] = b"l8l2b64.\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const PHP_RIPEMD320_SPEC: [::core::ffi::c_char; 10] =
-    unsafe { ::core::mem::transmute::<[u8; 10], [::core::ffi::c_char; 10]>(*b"l10l2b64.\0") };
+    { const __S: &[u8; 10] = b"l10l2b64.\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe extern "C" fn run_static_initializers() {
     php_hash_ripemd128_ops = {
         let mut init = _php_hash_ops {

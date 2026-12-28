@@ -415,9 +415,7 @@ use php_zend_helpers::zend_string_release_ex;
 
 use php_zend_helpers::zend_string_equals_cstr;
 
-pub const PHP_URI_PARSER_PHP_PARSE_URL: [::core::ffi::c_char; 10] = unsafe {
-    ::core::mem::transmute::<[u8; 10], [::core::ffi::c_char; 10]>(*b"parse_url\0")
-};
+pub const PHP_URI_PARSER_PHP_PARSE_URL: [::core::ffi::c_char; 10] = { const __S: &[u8; 10] = b"parse_url\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const SIZEOF_LONG: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

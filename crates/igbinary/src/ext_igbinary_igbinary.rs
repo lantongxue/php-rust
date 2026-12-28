@@ -1034,9 +1034,7 @@ pub const INCOMPLETE_CLASS: [::core::ffi::c_char; 23] = unsafe {
         [::core::ffi::c_char; 23],
     >(*b"__PHP_Incomplete_Class\0")
 };
-pub const APC_SERIALIZER_ABI: [::core::ffi::c_char; 2] = unsafe {
-    ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"0\0")
-};
+pub const APC_SERIALIZER_ABI: [::core::ffi::c_char; 2] = { const __S: &[u8; 2] = b"0\0"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe extern "C" fn apc_register_serializer(
     mut name: *const ::core::ffi::c_char,
     mut serialize: apc_serialize_t,
@@ -9109,9 +9107,7 @@ unsafe extern "C" fn igbinary_unserialize_zval(
     return 0 as ::core::ffi::c_int;
 }
 pub const IGBINARY_FORMAT_VERSION: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
-pub const PHP_IGBINARY_VERSION: [::core::ffi::c_char; 11] = unsafe {
-    ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(*b"3.2.18-dev\0")
-};
+pub const PHP_IGBINARY_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"3.2.18-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline(always)]
 unsafe extern "C" fn igbinary_zend_hash_add_or_find(
     mut ht: *mut HashTable,

@@ -1361,9 +1361,7 @@ pub const LBER_ERROR: ber_tag_t = -(1 as ::core::ffi::c_int) as ber_tag_t;
 pub const LBER_USE_DER: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const LDAP_VERSION3: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const LDAP_API_VERSION: ::core::ffi::c_int = 3001 as ::core::ffi::c_int;
-pub const LDAP_VENDOR_NAME: [::core::ffi::c_char; 9] = unsafe {
-    ::core::mem::transmute::<[u8; 9], [::core::ffi::c_char; 9]>(*b"OpenLDAP\0")
-};
+pub const LDAP_VENDOR_NAME: [::core::ffi::c_char; 9] = { const __S: &[u8; 9] = b"OpenLDAP\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const LDAP_PORT: ::core::ffi::c_int = 389 as ::core::ffi::c_int;
 pub const LDAP_OPT_DEREF: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
 pub const LDAP_OPT_SIZELIMIT: ::core::ffi::c_int = 0x3 as ::core::ffi::c_int;
@@ -1411,12 +1409,8 @@ pub const LDAP_OPT_SUCCESS: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const LDAP_OPT_OFF: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
-pub const LDAP_CONTROL_PRE_READ: [::core::ffi::c_char; 15] = unsafe {
-    ::core::mem::transmute::<[u8; 15], [::core::ffi::c_char; 15]>(*b"1.3.6.1.1.13.1\0")
-};
-pub const LDAP_CONTROL_POST_READ: [::core::ffi::c_char; 15] = unsafe {
-    ::core::mem::transmute::<[u8; 15], [::core::ffi::c_char; 15]>(*b"1.3.6.1.1.13.2\0")
-};
+pub const LDAP_CONTROL_PRE_READ: [::core::ffi::c_char; 15] = { const __S: &[u8; 15] = b"1.3.6.1.1.13.1\0"; let mut __a = [0 as ::core::ffi::c_char; 15]; let mut __i = 0usize; while __i < 15 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const LDAP_CONTROL_POST_READ: [::core::ffi::c_char; 15] = { const __S: &[u8; 15] = b"1.3.6.1.1.13.2\0"; let mut __a = [0 as ::core::ffi::c_char; 15]; let mut __i = 0usize; while __i < 15 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const LDAP_CONTROL_SORTRESPONSE: [::core::ffi::c_char; 23] = unsafe {
     ::core::mem::transmute::<
         [u8; 23],
@@ -10576,15 +10570,9 @@ pub const LDAP_MODIFY_BATCH_ADD: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const LDAP_MODIFY_BATCH_REMOVE: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
 pub const LDAP_MODIFY_BATCH_REMOVE_ALL: ::core::ffi::c_int = 0x12 as ::core::ffi::c_int;
 pub const LDAP_MODIFY_BATCH_REPLACE: ::core::ffi::c_int = 0x3 as ::core::ffi::c_int;
-pub const LDAP_MODIFY_BATCH_ATTRIB: [::core::ffi::c_char; 7] = unsafe {
-    ::core::mem::transmute::<[u8; 7], [::core::ffi::c_char; 7]>(*b"attrib\0")
-};
-pub const LDAP_MODIFY_BATCH_MODTYPE: [::core::ffi::c_char; 8] = unsafe {
-    ::core::mem::transmute::<[u8; 8], [::core::ffi::c_char; 8]>(*b"modtype\0")
-};
-pub const LDAP_MODIFY_BATCH_VALUES: [::core::ffi::c_char; 7] = unsafe {
-    ::core::mem::transmute::<[u8; 7], [::core::ffi::c_char; 7]>(*b"values\0")
-};
+pub const LDAP_MODIFY_BATCH_ATTRIB: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"attrib\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const LDAP_MODIFY_BATCH_MODTYPE: [::core::ffi::c_char; 8] = { const __S: &[u8; 8] = b"modtype\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const LDAP_MODIFY_BATCH_VALUES: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"values\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const SASL_CB_LIST_END: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const SASL_CB_USER: ::core::ffi::c_ulong = 16385 as ::core::ffi::c_ulong;
 pub const SASL_CB_AUTHNAME: ::core::ffi::c_ulong = 16386 as ::core::ffi::c_ulong;
@@ -12280,9 +12268,7 @@ pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
 pub const E_DEPRECATED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 13 as ::core::ffi::c_long;
 pub const LDAP_VENDOR_VERSION: ::core::ffi::c_int = 20610 as ::core::ffi::c_int;
-pub const PHP_VERSION: [::core::ffi::c_char; 11] = unsafe {
-    ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(*b"8.5.15-dev\0")
-};
+pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const ZEND_MM_CHUNK_SIZE: size_t = (2 as ::core::ffi::c_int
     * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;
 pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int = 4 as ::core::ffi::c_int

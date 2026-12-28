@@ -102,9 +102,7 @@ unsafe extern "C" fn lexbor_str_length_set(
     return (*str).data;
 }
 #[no_mangle]
-pub static mut lexbor_str_res_ansi_replacement_character: [lxb_char_t; 4] = unsafe {
-    ::core::mem::transmute::<[u8; 4], [lxb_char_t; 4]>(*b"\xEF\xBF\xBD\0")
-};
+pub static mut lexbor_str_res_ansi_replacement_character: [lxb_char_t; 4] = { const __S: &[u8; 4] = b"\xEF\xBF\xBD\0"; let mut __a = [0 as lxb_char_t; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
 #[no_mangle]
 pub static mut lexbor_str_res_map_num: [lxb_char_t; 256] = [
     0xff as ::core::ffi::c_int as lxb_char_t,

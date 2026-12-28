@@ -3563,12 +3563,8 @@ pub static mut ext_functions: [zend_function_entry; 15] = [_zend_function_entry 
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 15];
-pub const PHP_APCU_VERSION: [::core::ffi::c_char; 10] = unsafe {
-    ::core::mem::transmute::<[u8; 10], [::core::ffi::c_char; 10]>(*b"5.2.1-dev\0")
-};
-pub const PHP_APCU_EXTNAME: [::core::ffi::c_char; 5] = unsafe {
-    ::core::mem::transmute::<[u8; 5], [::core::ffi::c_char; 5]>(*b"apcu\0")
-};
+pub const PHP_APCU_VERSION: [::core::ffi::c_char; 10] = { const __S: &[u8; 10] = b"5.2.1-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const PHP_APCU_EXTNAME: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"apcu\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

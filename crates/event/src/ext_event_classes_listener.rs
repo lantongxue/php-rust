@@ -422,9 +422,7 @@ pub const AF_INET: ::core::ffi::c_int = PF_INET;
 pub const AF_INET6: ::core::ffi::c_int = PF_INET6;
 pub const LEV_OPT_LEAVE_SOCKETS_BLOCKING: ::core::ffi::c_uint = (1
     as ::core::ffi::c_uint) << 0 as ::core::ffi::c_int;
-pub const PHP_EVENT_SUN_PREFIX: [::core::ffi::c_char; 6] = unsafe {
-    ::core::mem::transmute::<[u8; 6], [::core::ffi::c_char; 6]>(*b"unix:\0")
-};
+pub const PHP_EVENT_SUN_PREFIX: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"unix:\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 use php_zend_helpers::php_event_free_callback;
 
 use php_zend_helpers::php_event_copy_callback;

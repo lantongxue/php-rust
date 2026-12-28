@@ -476,9 +476,7 @@ pub const PHP_JSON_INVALID_UTF8_IGNORE: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 20 as ::core::ffi::c_int;
 pub const PHP_JSON_INVALID_UTF8_SUBSTITUTE: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 21 as ::core::ffi::c_int;
-static mut digits: [::core::ffi::c_char; 17] = unsafe {
-    ::core::mem::transmute::<[u8; 17], [::core::ffi::c_char; 17]>(*b"0123456789abcdef\0")
-};
+static mut digits: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"0123456789abcdef\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline(always)]
 unsafe extern "C" fn php_json_check_stack_limit() -> bool {
     return zend_call_stack_overflowed(executor_globals.stack_limit);

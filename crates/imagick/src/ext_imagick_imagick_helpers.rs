@@ -1178,9 +1178,7 @@ use php_zend_helpers::zval_get_long;
 use php_zend_helpers::zval_get_double;
 
 pub const LC_NUMERIC: ::core::ffi::c_int = __LC_NUMERIC;
-pub const IMAGICK_LC_NUMERIC_LOCALE: [::core::ffi::c_char; 2] = unsafe {
-    ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"C\0")
-};
+pub const IMAGICK_LC_NUMERIC_LOCALE: [::core::ffi::c_char; 2] = { const __S: &[u8; 2] = b"C\0"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 use php_zend_helpers::php_imagickpixel_fetch_object;
 
 #[no_mangle]

@@ -1378,9 +1378,7 @@ use php_zend_helpers::zend_string_init;
 
 use php_zend_helpers::zend_hash_str_find_ptr;
 
-pub const U_UNICODE_VERSION: [::core::ffi::c_char; 5] = unsafe {
-    ::core::mem::transmute::<[u8; 5], [::core::ffi::c_char; 5]>(*b"15.1\0")
-};
+pub const U_UNICODE_VERSION: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"15.1\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
 pub static mut intl_globals: zend_intl_globals = _zend_intl_globals {
     current_collator: ::core::ptr::null::<UCollator>() as *mut UCollator,
@@ -2138,9 +2136,7 @@ unsafe extern "C" fn register_class_IntlException(
     );
     return class_entry;
 }
-pub const PHP_VERSION: [::core::ffi::c_char; 11] = unsafe {
-    ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(*b"8.5.15-dev\0")
-};
+pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
@@ -2158,12 +2154,8 @@ pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int = 4 as ::core::ffi::c_int
 pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
     .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
-pub const U_ICU_VERSION: [::core::ffi::c_char; 5] = unsafe {
-    ::core::mem::transmute::<[u8; 5], [::core::ffi::c_char; 5]>(*b"74.2\0")
-};
-pub const U_ICU_DATA_VERSION: [::core::ffi::c_char; 5] = unsafe {
-    ::core::mem::transmute::<[u8; 5], [::core::ffi::c_char; 5]>(*b"74.2\0")
-};
+pub const U_ICU_VERSION: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"74.2\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const U_ICU_DATA_VERSION: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"74.2\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe extern "C" fn run_static_initializers() {
     ini_entries = [
         _zend_ini_entry_def {

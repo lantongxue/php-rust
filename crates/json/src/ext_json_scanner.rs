@@ -258,9 +258,7 @@ pub const PHP_JSON_YYerror: php_json_yytokentype = 256;
 pub const PHP_JSON_YYEOF: php_json_yytokentype = 0;
 pub const PHP_JSON_YYEMPTY: php_json_yytokentype = -2;
 pub const MAX_LENGTH_OF_LONG: ::core::ffi::c_int = 20 as ::core::ffi::c_int;
-pub const LONG_MIN_DIGITS: [::core::ffi::c_char; 20] = unsafe {
-    ::core::mem::transmute::<[u8; 20], [::core::ffi::c_char; 20]>(*b"9223372036854775808\0")
-};
+pub const LONG_MIN_DIGITS: [::core::ffi::c_char; 20] = { const __S: &[u8; 20] = b"9223372036854775808\0"; let mut __a = [0 as ::core::ffi::c_char; 20]; let mut __i = 0usize; while __i < 20 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_TRUE: ::core::ffi::c_int = 3;

@@ -513,9 +513,7 @@ pub const AF_UNSPEC: ::core::ffi::c_int = PF_UNSPEC;
 pub const AF_UNIX: ::core::ffi::c_int = PF_UNIX;
 pub const AF_INET: ::core::ffi::c_int = PF_INET;
 pub const AF_INET6: ::core::ffi::c_int = PF_INET6;
-pub const PHP_EVENT_SUN_PREFIX: [::core::ffi::c_char; 6] = unsafe {
-    ::core::mem::transmute::<[u8; 6], [::core::ffi::c_char; 6]>(*b"unix:\0")
-};
+pub const PHP_EVENT_SUN_PREFIX: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"unix:\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline(always)]
 unsafe extern "C" fn php_event_init_callback(mut cb: *mut php_event_callback_t) {
     (*cb).func_name.u1.type_info = IS_UNDEF as uint32_t;

@@ -161,9 +161,7 @@ unsafe extern "C" fn is_tar(
     mut buf: *const ::core::ffi::c_uchar,
     mut nbytes: size_t,
 ) -> ::core::ffi::c_int {
-    static mut gpkg_match: [::core::ffi::c_char; 8] = unsafe {
-        ::core::mem::transmute::<[u8; 8], [::core::ffi::c_char; 8]>(*b"/gpkg-1\0")
-    };
+    static mut gpkg_match: [::core::ffi::c_char; 8] = { const __S: &[u8; 8] = b"/gpkg-1\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     let mut header: *const record = buf as uintptr_t as *const ::core::ffi::c_void
         as uintptr_t as *const record;
     let mut i: size_t = 0;
@@ -302,9 +300,5 @@ pub const MAGIC_EXTENSION: ::core::ffi::c_int = 0x1000000 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
-pub const TMAGIC: [::core::ffi::c_char; 6] = unsafe {
-    ::core::mem::transmute::<[u8; 6], [::core::ffi::c_char; 6]>(*b"ustar\0")
-};
-pub const GNUTMAGIC: [::core::ffi::c_char; 8] = unsafe {
-    ::core::mem::transmute::<[u8; 8], [::core::ffi::c_char; 8]>(*b"ustar  \0")
-};
+pub const TMAGIC: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"ustar\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const GNUTMAGIC: [::core::ffi::c_char; 8] = { const __S: &[u8; 8] = b"ustar  \0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };

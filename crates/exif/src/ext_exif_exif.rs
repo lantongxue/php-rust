@@ -869,9 +869,7 @@ pub type mn_byte_order_t = ::core::ffi::c_uint;
 pub const MN_ORDER_NORMAL: mn_byte_order_t = 2;
 pub const MN_ORDER_MOTOROLA: mn_byte_order_t = 1;
 pub const MN_ORDER_INTEL: mn_byte_order_t = 0;
-pub const PHP_VERSION: [::core::ffi::c_char; 11] = unsafe {
-    ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(*b"8.5.15-dev\0")
-};
+pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const INT32_MAX: ::core::ffi::c_int = 2147483647 as ::core::ffi::c_int;
 pub const UINTPTR_MAX: ::core::ffi::c_ulong = 18446744073709551615
     as ::core::ffi::c_ulong;

@@ -2796,9 +2796,9 @@ unsafe extern "C" fn XXH_INLINE_XXH128_canonicalFromHash(
     );
 }
 pub const PHP_XXH32_SPEC: [::core::ffi::c_char; 13] =
-    unsafe { ::core::mem::transmute::<[u8; 13], [::core::ffi::c_char; 13]>(*b"llllllllllll\0") };
+    { const __S: &[u8; 13] = b"llllllllllll\0"; let mut __a = [0 as ::core::ffi::c_char; 13]; let mut __i = 0usize; while __i < 13 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const PHP_XXH64_SPEC: [::core::ffi::c_char; 13] =
-    unsafe { ::core::mem::transmute::<[u8; 13], [::core::ffi::c_char; 13]>(*b"qqqqqqqqqllq\0") };
+    { const __S: &[u8; 13] = b"qqqqqqqqqllq\0"; let mut __a = [0 as ::core::ffi::c_char; 13]; let mut __i = 0usize; while __i < 13 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const PHP_XXH3_SECRET_SIZE_MIN: ::core::ffi::c_int = XXH3_SECRET_SIZE_MIN;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_long;

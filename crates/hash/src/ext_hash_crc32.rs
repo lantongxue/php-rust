@@ -365,7 +365,7 @@ pub static mut php_hash_crc32c_ops: php_hash_ops = _php_hash_ops {
     context_align: 0,
 };
 pub const PHP_CRC32_SPEC: [::core::ffi::c_char; 3] =
-    unsafe { ::core::mem::transmute::<[u8; 3], [::core::ffi::c_char; 3]>(*b"l.\0") };
+    { const __S: &[u8; 3] = b"l.\0"; let mut __a = [0 as ::core::ffi::c_char; 3]; let mut __i = 0usize; while __i < 3 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe extern "C" fn run_static_initializers() {
     php_hash_crc32_ops = {
         let mut init = _php_hash_ops {

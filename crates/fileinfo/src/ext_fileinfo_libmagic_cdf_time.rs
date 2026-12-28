@@ -123,9 +123,7 @@ pub unsafe extern "C" fn cdf_timestamp_to_timespec(
         tm_gmtoff: 0,
         tm_zone: ::core::ptr::null::<::core::ffi::c_char>(),
     };
-    static mut UTC: [::core::ffi::c_char; 4] = unsafe {
-        ::core::mem::transmute::<[u8; 4], [::core::ffi::c_char; 4]>(*b"UTC\0")
-    };
+    static mut UTC: [::core::ffi::c_char; 4] = { const __S: &[u8; 4] = b"UTC\0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     let mut rdays: ::core::ffi::c_int = 0;
     (*ts).tv_nsec = (t % CDF_TIME_PREC as cdf_timestamp_t * 100 as cdf_timestamp_t)
         as __syscall_slong_t;

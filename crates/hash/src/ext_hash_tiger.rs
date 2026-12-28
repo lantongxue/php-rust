@@ -402,7 +402,7 @@ pub static mut php_hash_4tiger192_ops: php_hash_ops = _php_hash_ops {
     context_align: 0,
 };
 pub const PHP_TIGER_SPEC: [::core::ffi::c_char; 8] =
-    unsafe { ::core::mem::transmute::<[u8; 8], [::core::ffi::c_char; 8]>(*b"q3qb64l\0") };
+    { const __S: &[u8; 8] = b"q3qb64l\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe extern "C" fn run_static_initializers() {
     php_hash_3tiger128_ops = {
         let mut init = _php_hash_ops {

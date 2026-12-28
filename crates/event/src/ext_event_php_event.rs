@@ -9651,9 +9651,7 @@ pub unsafe extern "C" fn zm_info_event(mut zend_module: *mut zend_module_entry) 
     );
     php_info_print_table_end();
 }
-pub const PHP_EVENT_VERSION: [::core::ffi::c_char; 6] = unsafe {
-    ::core::mem::transmute::<[u8; 6], [::core::ffi::c_char; 6]>(*b"4.0.2\0")
-};
+pub const PHP_EVENT_VERSION: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"4.0.2\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 use php_zend_helpers::php_event_free_callback;
 
 use php_zend_helpers::php_event_base_fetch_object;
@@ -10709,9 +10707,7 @@ pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int = 4 as ::core::ffi::c_int
 pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
     .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
-pub const EVENT__VERSION: [::core::ffi::c_char; 14] = unsafe {
-    ::core::mem::transmute::<[u8; 14], [::core::ffi::c_char; 14]>(*b"2.1.12-stable\0")
-};
+pub const EVENT__VERSION: [::core::ffi::c_char; 14] = { const __S: &[u8; 14] = b"2.1.12-stable\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe extern "C" fn run_static_initializers() {
     class_EventSslContext_methods = [
         _zend_function_entry {
