@@ -1373,9 +1373,9 @@ static unknown_sqlstate: php_zend_helpers::SyncStatic<*const ::core::ffi::c_char
 pub static mut mysqlnd_empty_string: *const ::core::ffi::c_char =
     b"\0" as *const u8 as *const ::core::ffi::c_char;
 #[no_mangle]
-pub static mut mysqlnd_read_header_name: [::core::ffi::c_char; 20] = { const __S: &[u8; 20] = b"mysqlnd_read_header\0"; let mut __a = [0 as ::core::ffi::c_char; 20]; let mut __i = 0usize; while __i < 20 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub static mysqlnd_read_header_name: [::core::ffi::c_char; 20] = { const __S: &[u8; 20] = b"mysqlnd_read_header\0"; let mut __a = [0 as ::core::ffi::c_char; 20]; let mut __i = 0usize; while __i < 20 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
-pub static mut mysqlnd_read_body_name: [::core::ffi::c_char; 18] = { const __S: &[u8; 18] = b"mysqlnd_read_body\0"; let mut __a = [0 as ::core::ffi::c_char; 18]; let mut __i = 0usize; while __i < 18 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub static mysqlnd_read_body_name: [::core::ffi::c_char; 18] = { const __S: &[u8; 18] = b"mysqlnd_read_body\0"; let mut __a = [0 as ::core::ffi::c_char; 18]; let mut __i = 0usize; while __i < 18 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const ERROR_MARKER: ::core::ffi::c_int = 0xff as ::core::ffi::c_int;
 pub const EODATA_MARKER: ::core::ffi::c_int = 0xfe as ::core::ffi::c_int;
 pub const MARIADB_RPL_VERSION_HACK: [::core::ffi::c_char; 7] =

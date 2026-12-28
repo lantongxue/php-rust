@@ -2326,7 +2326,7 @@ unsafe extern "C" fn pgsql_stmt_get_attr(
     };
 }
 #[no_mangle]
-pub static mut pgsql_stmt_methods: pdo_stmt_methods = {
+pub static pgsql_stmt_methods: pdo_stmt_methods = {
     pdo_stmt_methods {
         dtor: Some(
             pgsql_stmt_dtor

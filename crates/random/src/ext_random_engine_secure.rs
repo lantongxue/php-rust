@@ -219,7 +219,7 @@ unsafe extern "C" fn range(
     return result;
 }
 #[no_mangle]
-pub static mut php_random_algo_secure: php_random_algo = {
+pub static php_random_algo_secure: php_random_algo = {
     _php_random_algo {
         state_size: 0 as size_t,
         generate: Some(

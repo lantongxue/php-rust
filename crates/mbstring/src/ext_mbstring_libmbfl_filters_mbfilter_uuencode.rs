@@ -195,7 +195,7 @@ pub static mut mbfl_encoding_uuencode: mbfl_encoding = {
     }
 };
 #[no_mangle]
-pub static mut vtbl_uuencode_8bit: mbfl_convert_vtbl = {
+pub static vtbl_uuencode_8bit: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_uuencode,
         to: mbfl_no_encoding_8bit,

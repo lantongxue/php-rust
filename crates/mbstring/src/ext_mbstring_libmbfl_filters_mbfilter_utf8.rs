@@ -222,7 +222,7 @@ use php_zend_helpers::mb_convert_buf_add3;
 use php_zend_helpers::mb_convert_buf_add4;
 
 #[no_mangle]
-pub static mut mblen_table_utf8: [::core::ffi::c_uchar; 256] = [
+pub static mblen_table_utf8: [::core::ffi::c_uchar; 256] = [
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -688,7 +688,7 @@ pub static mut mbfl_encoding_utf8: mbfl_encoding = {
     }
 };
 #[no_mangle]
-pub static mut vtbl_utf8_wchar: mbfl_convert_vtbl = {
+pub static vtbl_utf8_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_utf8,
         to: mbfl_no_encoding_wchar,
@@ -708,7 +708,7 @@ pub static mut vtbl_utf8_wchar: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut vtbl_wchar_utf8: mbfl_convert_vtbl = {
+pub static vtbl_wchar_utf8: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_utf8,
@@ -849,7 +849,7 @@ pub static mut mbfl_encoding_utf8_sb: mbfl_encoding = {
     }
 };
 #[no_mangle]
-pub static mut vtbl_utf8_docomo_wchar: mbfl_convert_vtbl = {
+pub static vtbl_utf8_docomo_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_utf8_docomo,
         to: mbfl_no_encoding_wchar,
@@ -869,7 +869,7 @@ pub static mut vtbl_utf8_docomo_wchar: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut vtbl_wchar_utf8_docomo: mbfl_convert_vtbl = {
+pub static vtbl_wchar_utf8_docomo: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_utf8_docomo,
@@ -889,7 +889,7 @@ pub static mut vtbl_wchar_utf8_docomo: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut vtbl_utf8_kddi_a_wchar: mbfl_convert_vtbl = {
+pub static vtbl_utf8_kddi_a_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_utf8_kddi_a,
         to: mbfl_no_encoding_wchar,
@@ -909,7 +909,7 @@ pub static mut vtbl_utf8_kddi_a_wchar: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut vtbl_wchar_utf8_kddi_a: mbfl_convert_vtbl = {
+pub static vtbl_wchar_utf8_kddi_a: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_utf8_kddi_a,
@@ -929,7 +929,7 @@ pub static mut vtbl_wchar_utf8_kddi_a: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut vtbl_utf8_kddi_b_wchar: mbfl_convert_vtbl = {
+pub static vtbl_utf8_kddi_b_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_utf8_kddi_b,
         to: mbfl_no_encoding_wchar,
@@ -949,7 +949,7 @@ pub static mut vtbl_utf8_kddi_b_wchar: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut vtbl_wchar_utf8_kddi_b: mbfl_convert_vtbl = {
+pub static vtbl_wchar_utf8_kddi_b: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_utf8_kddi_b,
@@ -969,7 +969,7 @@ pub static mut vtbl_wchar_utf8_kddi_b: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut vtbl_utf8_sb_wchar: mbfl_convert_vtbl = {
+pub static vtbl_utf8_sb_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_utf8_sb,
         to: mbfl_no_encoding_wchar,
@@ -989,7 +989,7 @@ pub static mut vtbl_utf8_sb_wchar: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut vtbl_wchar_utf8_sb: mbfl_convert_vtbl = {
+pub static vtbl_wchar_utf8_sb: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_utf8_sb,

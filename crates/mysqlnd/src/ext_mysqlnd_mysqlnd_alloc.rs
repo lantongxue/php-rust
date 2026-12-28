@@ -3323,7 +3323,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
     };
 }
 #[no_mangle]
-pub static mut mysqlnd_allocator: st_mysqlnd_allocator_methods = {
+pub static mysqlnd_allocator: st_mysqlnd_allocator_methods = {
     st_mysqlnd_allocator_methods {
         m_emalloc: Some(
             _mysqlnd_emalloc,

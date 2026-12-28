@@ -1202,7 +1202,7 @@ static mut startup_done: bool = false_0 != 0;
 #[no_mangle]
 pub static mut zend_uv: zend_utility_values = _zend_utility_values { html_errors: false };
 #[no_mangle]
-pub static mut zend_dtrace_enabled: bool = false;
+pub static zend_dtrace_enabled: bool = false;
 pub static mut zend_version_info: *mut ::core::ffi::c_char =
     ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char;
 pub static mut zend_version_info_length: uint32_t = 0;
@@ -1245,7 +1245,7 @@ pub static mut zend_post_startup_cb: php_zend_layout::OptExternFn0<zend_result> 
 #[no_mangle]
 pub static mut zend_post_shutdown_cb: php_zend_layout::OptExternFn0<()> = None;
 #[no_mangle]
-pub static mut zend_accel_schedule_restart_hook: php_zend_layout::OptExternFn1<::core::ffi::c_int, ()> = None;
+pub static zend_accel_schedule_restart_hook: php_zend_layout::OptExternFn1<::core::ffi::c_int, ()> = None;
 #[no_mangle]
 pub static mut zend_random_bytes: php_zend_layout::OptExternFn4<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_char, size_t, zend_result> = None;
 #[no_mangle]

@@ -257,7 +257,7 @@ pub static mut mbfl_encoding_ucs4le: mbfl_encoding = {
     }
 };
 #[no_mangle]
-pub static mut vtbl_ucs4_wchar: mbfl_convert_vtbl = {
+pub static vtbl_ucs4_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_ucs4,
         to: mbfl_no_encoding_wchar,
@@ -277,7 +277,7 @@ pub static mut vtbl_ucs4_wchar: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut vtbl_wchar_ucs4: mbfl_convert_vtbl = {
+pub static vtbl_wchar_ucs4: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_ucs4,
@@ -297,7 +297,7 @@ pub static mut vtbl_wchar_ucs4: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut vtbl_ucs4be_wchar: mbfl_convert_vtbl = {
+pub static vtbl_ucs4be_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_ucs4be,
         to: mbfl_no_encoding_wchar,
@@ -317,7 +317,7 @@ pub static mut vtbl_ucs4be_wchar: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut vtbl_wchar_ucs4be: mbfl_convert_vtbl = {
+pub static vtbl_wchar_ucs4be: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_ucs4be,
@@ -337,7 +337,7 @@ pub static mut vtbl_wchar_ucs4be: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut vtbl_ucs4le_wchar: mbfl_convert_vtbl = {
+pub static vtbl_ucs4le_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_ucs4le,
         to: mbfl_no_encoding_wchar,
@@ -357,7 +357,7 @@ pub static mut vtbl_ucs4le_wchar: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut vtbl_wchar_ucs4le: mbfl_convert_vtbl = {
+pub static vtbl_wchar_ucs4le: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_ucs4le,

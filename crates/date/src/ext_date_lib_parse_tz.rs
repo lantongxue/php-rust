@@ -7049,7 +7049,7 @@ pub static mut timezonedb_idx_builtin: [timelib_tzdb_index_entry; 598] = [
     },
 ];
 #[no_mangle]
-pub static mut timelib_timezone_db_data_builtin: [::core::ffi::c_uchar; 356818] = [
+pub static timelib_timezone_db_data_builtin: [::core::ffi::c_uchar; 356818] = [
     0x50 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0x48 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0x50 as ::core::ffi::c_int as ::core::ffi::c_uchar,

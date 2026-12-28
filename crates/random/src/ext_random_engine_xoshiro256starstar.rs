@@ -412,7 +412,7 @@ unsafe extern "C" fn unserialize(
     return true_0 != 0;
 }
 #[no_mangle]
-pub static mut php_random_algo_xoshiro256starstar: php_random_algo = {
+pub static php_random_algo_xoshiro256starstar: php_random_algo = {
     _php_random_algo {
         state_size: ::core::mem::size_of::<php_random_status_state_xoshiro256starstar>() as size_t,
         generate: Some(

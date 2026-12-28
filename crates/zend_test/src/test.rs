@@ -8821,7 +8821,7 @@ pub unsafe extern "C" fn bug79532(mut array: *mut off_t, mut elems: size_t) {
     }
 }
 #[no_mangle]
-pub static mut bug79177_cb: php_zend_layout::OptExternFn0<*mut ::core::ffi::c_int> = None;
+pub static bug79177_cb: php_zend_layout::OptExternFn0<*mut ::core::ffi::c_int> = None;
 #[no_mangle]
 pub unsafe extern "C" fn bug79177() {
     bug79177_cb.expect("non-null function pointer")();
@@ -8833,17 +8833,17 @@ pub extern "C" fn ffi_bug80847(mut s: bug80847_02) -> bug80847_02 {
     return s;
 }
 #[no_mangle]
-pub static mut bug_gh9090_void_none_ptr: php_zend_layout::OptExternFn0<()> = None;
+pub static bug_gh9090_void_none_ptr: php_zend_layout::OptExternFn0<()> = None;
 #[no_mangle]
-pub static mut bug_gh9090_void_int_char_ptr: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut ::core::ffi::c_char, ()> = None;
+pub static bug_gh9090_void_int_char_ptr: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut ::core::ffi::c_char, ()> = None;
 #[no_mangle]
 pub static mut bug_gh9090_void_int_char_var_ptr: Option<
     unsafe extern "C" fn(::core::ffi::c_int, *mut ::core::ffi::c_char, ...) -> (),
 > = None;
 #[no_mangle]
-pub static mut bug_gh9090_void_char_int_ptr: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_char, ::core::ffi::c_int, ()> = None;
+pub static bug_gh9090_void_char_int_ptr: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_char, ::core::ffi::c_int, ()> = None;
 #[no_mangle]
-pub static mut bug_gh9090_int_int_char_ptr: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut ::core::ffi::c_char, ::core::ffi::c_int> = None;
+pub static bug_gh9090_int_int_char_ptr: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut ::core::ffi::c_char, ::core::ffi::c_int> = None;
 #[no_mangle]
 pub unsafe extern "C" fn bug_gh9090_void_none() {
     php_printf(b"bug_gh9090_none\n\0" as *const u8 as *const ::core::ffi::c_char);
@@ -8879,7 +8879,7 @@ pub unsafe extern "C" fn bug_gh9090_void_int_char_var(
     _efree(buffer as *mut ::core::ffi::c_void);
 }
 #[no_mangle]
-pub static mut gh11934b_ffi_var_test_cdata: ::core::ffi::c_int = 0;
+pub static gh11934b_ffi_var_test_cdata: ::core::ffi::c_int = 0;
 #[no_mangle]
 pub extern "C" fn bug_gh16013_return_char() -> ::core::ffi::c_char {
     return 'A' as i32 as ::core::ffi::c_char;

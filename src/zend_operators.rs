@@ -1129,7 +1129,7 @@ use php_zend_helpers::gc_check_possible_root_no_ref;
 
 pub const BLOCKCONV_STRIDE: usize = ::core::mem::size_of::<__m128i>();
 #[no_mangle]
-pub static mut zend_tolower_map: [::core::ffi::c_uchar; 256] = [
+pub static zend_tolower_map: [::core::ffi::c_uchar; 256] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0x1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0x2 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -1388,7 +1388,7 @@ pub static mut zend_tolower_map: [::core::ffi::c_uchar; 256] = [
     0xff as ::core::ffi::c_int as ::core::ffi::c_uchar,
 ];
 #[no_mangle]
-pub static mut zend_toupper_map: [::core::ffi::c_uchar; 256] = [
+pub static zend_toupper_map: [::core::ffi::c_uchar; 256] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0x1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0x2 as ::core::ffi::c_int as ::core::ffi::c_uchar,

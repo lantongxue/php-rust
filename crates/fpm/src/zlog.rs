@@ -110,7 +110,7 @@ static level_names: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 6]
     b"ALERT\0" as *const u8 as *const ::core::ffi::c_char,
 ]);
 #[no_mangle]
-pub static mut syslog_priorities: [::core::ffi::c_int; 6] = [
+pub static syslog_priorities: [::core::ffi::c_int; 6] = [
     0,
     LOG_DEBUG,
     LOG_NOTICE,

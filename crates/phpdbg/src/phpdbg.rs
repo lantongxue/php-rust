@@ -3378,7 +3378,7 @@ static mut OPTIONS: [opt_struct; 19] = [
     },
 ];
 #[no_mangle]
-pub static mut phpdbg_ini_hardcoded: [::core::ffi::c_char; 139] = { const __S: &[u8; 139] = b"html_errors=Off\nimplicit_flush=On\ndisplay_errors=Off\nlog_errors=On\nmax_execution_time=0\nmax_input_time=-1\nerror_log=\noutput_buffering=off\n\0"; let mut __a = [0 as ::core::ffi::c_char; 139]; let mut __i = 0usize; while __i < 139 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub static phpdbg_ini_hardcoded: [::core::ffi::c_char; 139] = { const __S: &[u8; 139] = b"html_errors=Off\nimplicit_flush=On\ndisplay_errors=Off\nlog_errors=On\nmax_execution_time=0\nmax_input_time=-1\nerror_log=\noutput_buffering=off\n\0"; let mut __a = [0 as ::core::ffi::c_char; 139]; let mut __i = 0usize; while __i < 139 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe fn phpdbg_welcome(mut cleaning: bool) {
     if !cleaning {
         phpdbg_print(

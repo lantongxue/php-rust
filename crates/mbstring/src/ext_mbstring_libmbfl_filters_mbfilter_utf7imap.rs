@@ -187,7 +187,7 @@ pub static mut mbfl_encoding_utf7imap: mbfl_encoding = {
     }
 };
 #[no_mangle]
-pub static mut vtbl_utf7imap_wchar: mbfl_convert_vtbl = {
+pub static vtbl_utf7imap_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_utf7imap,
         to: mbfl_no_encoding_wchar,
@@ -207,7 +207,7 @@ pub static mut vtbl_utf7imap_wchar: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut vtbl_wchar_utf7imap: mbfl_convert_vtbl = {
+pub static vtbl_wchar_utf7imap: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_utf7imap,

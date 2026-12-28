@@ -10742,7 +10742,7 @@ unsafe fn jp_kana_convert(
     return mb_convert_buf_result(&raw mut buf, encoding);
 }
 #[no_mangle]
-pub static mut mb_convert_kana_flags: [::core::ffi::c_char; 17] = [
+pub static mb_convert_kana_flags: [::core::ffi::c_char; 17] = [
     'A' as i32 as ::core::ffi::c_char,
     'R' as i32 as ::core::ffi::c_char,
     'N' as i32 as ::core::ffi::c_char,

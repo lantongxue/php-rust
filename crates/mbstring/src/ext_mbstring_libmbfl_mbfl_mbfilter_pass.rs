@@ -151,7 +151,7 @@ pub static mut mbfl_encoding_pass: mbfl_encoding = {
     }
 };
 #[no_mangle]
-pub static mut vtbl_pass: mbfl_convert_vtbl = {
+pub static vtbl_pass: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_pass,
         to: mbfl_no_encoding_pass,

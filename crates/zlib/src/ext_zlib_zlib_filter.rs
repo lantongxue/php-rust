@@ -1209,7 +1209,7 @@ unsafe extern "C" fn php_zlib_filter_create(
     return _php_stream_filter_alloc(fops, data as *mut ::core::ffi::c_void, persistent);
 }
 #[no_mangle]
-pub static mut php_zlib_filter_factory: php_stream_filter_factory = {
+pub static php_zlib_filter_factory: php_stream_filter_factory = {
     _php_stream_filter_factory {
         create_filter: Some(
             php_zlib_filter_create

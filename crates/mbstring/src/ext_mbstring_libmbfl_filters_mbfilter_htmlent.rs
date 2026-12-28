@@ -494,7 +494,7 @@ pub static mut mbfl_encoding_html_ent: mbfl_encoding = {
     }
 };
 #[no_mangle]
-pub static mut vtbl_wchar_html: mbfl_convert_vtbl = {
+pub static vtbl_wchar_html: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_html_ent,
@@ -514,7 +514,7 @@ pub static mut vtbl_wchar_html: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut vtbl_html_wchar: mbfl_convert_vtbl = {
+pub static vtbl_html_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_html_ent,
         to: mbfl_no_encoding_wchar,

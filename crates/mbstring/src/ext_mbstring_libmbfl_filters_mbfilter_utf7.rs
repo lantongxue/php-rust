@@ -252,7 +252,7 @@ pub static mut mbfl_encoding_utf7: mbfl_encoding = {
     }
 };
 #[no_mangle]
-pub static mut vtbl_utf7_wchar: mbfl_convert_vtbl = {
+pub static vtbl_utf7_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_utf7,
         to: mbfl_no_encoding_wchar,
@@ -272,7 +272,7 @@ pub static mut vtbl_utf7_wchar: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut vtbl_wchar_utf7: mbfl_convert_vtbl = {
+pub static vtbl_wchar_utf7: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_utf7,

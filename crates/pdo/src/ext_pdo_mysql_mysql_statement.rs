@@ -2320,7 +2320,7 @@ unsafe extern "C" fn pdo_mysql_stmt_cursor_closer(mut stmt: *mut pdo_stmt_t) -> 
     return 1 as ::core::ffi::c_int;
 }
 #[no_mangle]
-pub static mut mysql_stmt_methods: pdo_stmt_methods = {
+pub static mysql_stmt_methods: pdo_stmt_methods = {
     pdo_stmt_methods {
         dtor: Some(
             pdo_mysql_stmt_dtor,

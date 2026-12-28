@@ -1256,7 +1256,7 @@ pub const LOG_LOCAL5: ::core::ffi::c_int = (21 as ::core::ffi::c_int) << 3 as ::
 pub const LOG_LOCAL6: ::core::ffi::c_int = (22 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int;
 pub const LOG_LOCAL7: ::core::ffi::c_int = (23 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int;
 #[no_mangle]
-pub static mut php_register_internal_extensions_func: php_zend_layout::OptExternFn0<::core::ffi::c_int> = {
+pub static php_register_internal_extensions_func: php_zend_layout::OptExternFn0<::core::ffi::c_int> = {
     Some(php_register_internal_extensions)
 };
 #[no_mangle]
@@ -1380,7 +1380,7 @@ pub static mut core_globals: php_core_globals = _php_core_globals {
     error_log_mode: 0,
 };
 #[no_mangle]
-pub static mut php_build_date: [::core::ffi::c_char; 21] = unsafe {
+pub static php_build_date: [::core::ffi::c_char; 21] = unsafe {
     ::core::mem::transmute::<[u8; 21], [::core::ffi::c_char; 21]>(build_date_bytes())
 };
 

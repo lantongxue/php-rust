@@ -180,7 +180,7 @@ pub static mut mbfl_encoding_qprint: mbfl_encoding = {
     }
 };
 #[no_mangle]
-pub static mut vtbl_8bit_qprint: mbfl_convert_vtbl = {
+pub static vtbl_8bit_qprint: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_8bit,
         to: mbfl_no_encoding_qprint,
@@ -200,7 +200,7 @@ pub static mut vtbl_8bit_qprint: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut vtbl_qprint_8bit: mbfl_convert_vtbl = {
+pub static vtbl_qprint_8bit: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_qprint,
         to: mbfl_no_encoding_8bit,

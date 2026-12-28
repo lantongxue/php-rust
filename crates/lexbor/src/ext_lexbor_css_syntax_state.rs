@@ -160,7 +160,7 @@ pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const LEXBOR_STR_RES_SLIP: ::core::ffi::c_int = 0xff as ::core::ffi::c_int;
 pub const LXB_CSS_SYNTAX_RES_NAME_START: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 #[no_mangle]
-pub static mut lxb_css_syntax_res_name_map: [lxb_char_t; 256] = [
+pub static lxb_css_syntax_res_name_map: [lxb_char_t; 256] = [
     0 as ::core::ffi::c_int as lxb_char_t,
     0 as ::core::ffi::c_int as lxb_char_t,
     0 as ::core::ffi::c_int as lxb_char_t,

@@ -1085,7 +1085,7 @@ use php_zend_helpers::zend_call_known_instance_method;
 
 pub const ZEND_MM_ALIGNMENT_MASK: size_t = !ZEND_MM_ALIGNMENT.wrapping_sub(1 as size_t);
 #[no_mangle]
-pub static mut zend_ast_process: zend_ast_process_t = None;
+pub static zend_ast_process: zend_ast_process_t = None;
 #[inline]
 unsafe extern "C" fn zend_ast_alloc(mut size: size_t) -> *mut ::core::ffi::c_void {
     return zend_arena_alloc(&raw mut compiler_globals.ast_arena, size);

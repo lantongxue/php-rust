@@ -3035,7 +3035,7 @@ unsafe extern "C" fn pdo_firebird_stmt_cursor_closer(
     return 1 as ::core::ffi::c_int;
 }
 #[no_mangle]
-pub static mut firebird_stmt_methods: pdo_stmt_methods = {
+pub static firebird_stmt_methods: pdo_stmt_methods = {
     pdo_stmt_methods {
         dtor: Some(
             pdo_firebird_stmt_dtor

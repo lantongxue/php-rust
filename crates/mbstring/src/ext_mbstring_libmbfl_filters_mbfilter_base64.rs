@@ -204,7 +204,7 @@ pub static mut mbfl_encoding_base64: mbfl_encoding = {
     }
 };
 #[no_mangle]
-pub static mut vtbl_8bit_b64: mbfl_convert_vtbl = {
+pub static vtbl_8bit_b64: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_8bit,
         to: mbfl_no_encoding_base64,
@@ -224,7 +224,7 @@ pub static mut vtbl_8bit_b64: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut vtbl_b64_8bit: mbfl_convert_vtbl = {
+pub static vtbl_b64_8bit: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_base64,
         to: mbfl_no_encoding_8bit,

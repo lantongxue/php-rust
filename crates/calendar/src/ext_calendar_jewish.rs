@@ -1,5 +1,5 @@
 #[no_mangle]
-pub static mut monthsPerYear: [::core::ffi::c_int; 19] = [
+pub static monthsPerYear: [::core::ffi::c_int; 19] = [
     12 as ::core::ffi::c_int,
     12 as ::core::ffi::c_int,
     13 as ::core::ffi::c_int,
