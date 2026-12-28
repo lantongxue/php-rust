@@ -406,15 +406,7 @@ pub type zend_arena = _zend_arena;
 pub type _zend_arena = php_zend_layout::ZendArena;
 pub type zend_encoding = _zend_encoding;
 pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParam<zval>;
-pub type zend_ini_parser_cb_t = Option<
-    unsafe extern "C" fn(
-        *mut zval,
-        *mut zval,
-        *mut zval,
-        ::core::ffi::c_int,
-        *mut ::core::ffi::c_void,
-    ) -> (),
->;
+pub type zend_ini_parser_cb_t = php_zend_layout::ZendIniParserCbT<zval>;
 pub type _php_stream = php_zend_layout::PhpStream<zval, zend_resource, zend_string, ssize_t>;
 // Hand-written bitfield accessors (round 509): c2rust-bitfields derive dropped, layout mirrors C.
 pub type php_stream_wrapper = _php_stream_wrapper;

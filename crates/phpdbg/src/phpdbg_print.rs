@@ -312,9 +312,7 @@ pub type __sigval_t = sigval;
 pub type sigval = php_zend_layout::Sigval;
 pub type zend_get_gc_buffer = php_zend_layout::ZendGetGcBuffer<zval>;
 pub type stat = php_zend_layout::Stat;
-pub type zend_stream_fsizer_t = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> size_t,
->;
+pub type zend_stream_fsizer_t = php_zend_layout::ZendStreamFsizerT;
 pub type zend_stream_reader_t = Option<
     unsafe extern "C" fn(
         *mut ::core::ffi::c_void,
@@ -322,9 +320,7 @@ pub type zend_stream_reader_t = Option<
         size_t,
     ) -> ssize_t,
 >;
-pub type zend_stream_closer_t = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
->;
+pub type zend_stream_closer_t = php_zend_layout::ZendStreamCloserT;
 pub type _zend_stream = php_zend_layout::ZendStream;
 pub type zend_stream = _zend_stream;
 pub type _zend_file_handle = php_zend_layout::ZendFileHandle<C2RustUnnamed_15, zend_string>;

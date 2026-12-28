@@ -829,9 +829,7 @@ pub type apply_func_arg_t = Option<
     unsafe extern "C" fn(*mut zval, *mut ::core::ffi::c_void) -> ::core::ffi::c_int,
 >;
 pub type stat = php_zend_layout::Stat;
-pub type zend_stream_fsizer_t = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> size_t,
->;
+pub type zend_stream_fsizer_t = php_zend_layout::ZendStreamFsizerT;
 pub type zend_stream_reader_t = Option<
     unsafe extern "C" fn(
         *mut ::core::ffi::c_void,
@@ -839,9 +837,7 @@ pub type zend_stream_reader_t = Option<
         size_t,
     ) -> ssize_t,
 >;
-pub type zend_stream_closer_t = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
->;
+pub type zend_stream_closer_t = php_zend_layout::ZendStreamCloserT;
 pub type _zend_stream = php_zend_layout::ZendStream;
 pub type zend_stream = _zend_stream;
 pub type _zend_file_handle = php_zend_layout::ZendFileHandle<C2RustUnnamed_15, zend_string>;
