@@ -306,32 +306,25 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 extern "C" fn is_not_slash(mut c: ::core::ffi::c_char) -> bool {
-    return c as ::core::ffi::c_int != '/' as i32;
+    return crate::libxml_core::is_not_slash(c);
 }
 extern "C" fn is_not_semicolon(mut c: ::core::ffi::c_char) -> bool {
-    return c as ::core::ffi::c_int != ';' as i32;
+    return crate::libxml_core::is_not_semicolon(c);
 }
 extern "C" fn is_not_semicolon_or_equals(mut c: ::core::ffi::c_char) -> bool {
-    return c as ::core::ffi::c_int != ';' as i32
-        && c as ::core::ffi::c_int != '=' as i32;
+    return crate::libxml_core::is_not_semicolon_or_equals(c);
 }
 extern "C" fn is_not_quote_or_backslash(mut c: ::core::ffi::c_char) -> bool {
-    return c as ::core::ffi::c_int != '"' as i32
-        && c as ::core::ffi::c_int != '\\' as i32;
+    return crate::libxml_core::is_not_quote_or_backslash(c);
 }
 extern "C" fn is_http_tab_or_space(mut c: ::core::ffi::c_char) -> bool {
-    return c as ::core::ffi::c_int == 0x9 as ::core::ffi::c_int
-        || c as ::core::ffi::c_int == 0x20 as ::core::ffi::c_int;
+    return crate::libxml_core::is_http_tab_or_space(c);
 }
 extern "C" fn is_http_whitespace(mut c: ::core::ffi::c_char) -> bool {
-    return c as ::core::ffi::c_int == 0xa as ::core::ffi::c_int
-        || c as ::core::ffi::c_int == 0xd as ::core::ffi::c_int
-        || php_zend_type_core::value_is_nonzero(is_http_tab_or_space(c) as ::core::ffi::c_int);
+    return crate::libxml_core::is_http_whitespace(c);
 }
 extern "C" fn is_http_quoted_string_token(mut c: ::core::ffi::c_uchar) -> bool {
-    return c as ::core::ffi::c_int == 0x9 as ::core::ffi::c_int
-        || c as ::core::ffi::c_int >= 0x20 as ::core::ffi::c_int
-            && c as ::core::ffi::c_int != 0x7f as ::core::ffi::c_int;
+    return crate::libxml_core::is_http_quoted_string_token(c);
 }
 #[inline(always)]
 unsafe fn collect_a_sequence_of_code_points(
@@ -402,54 +395,26 @@ unsafe fn collect_an_http_quoted_string_with_extract_value(
     return value;
 }
 extern "C" fn is_ascii_alpha_numeric(mut c: ::core::ffi::c_char) -> bool {
-    return c as ::core::ffi::c_int >= '0' as i32 && c as ::core::ffi::c_int <= '9' as i32
-        || c as ::core::ffi::c_int >= 'a' as i32 && c as ::core::ffi::c_int <= 'z' as i32
-        || c as ::core::ffi::c_int >= 'A' as i32
-            && c as ::core::ffi::c_int <= 'Z' as i32;
+    return crate::libxml_core::is_ascii_alpha_numeric(c);
 }
 extern "C" fn is_http_token(mut c: ::core::ffi::c_char) -> bool {
-    return c as ::core::ffi::c_int == 0x21 as ::core::ffi::c_int
-        || c as ::core::ffi::c_int >= 0x23 as ::core::ffi::c_int
-            && c as ::core::ffi::c_int <= 0x27 as ::core::ffi::c_int
-        || c as ::core::ffi::c_int == 0x2a as ::core::ffi::c_int
-        || c as ::core::ffi::c_int == 0x2b as ::core::ffi::c_int
-        || c as ::core::ffi::c_int == 0x2d as ::core::ffi::c_int
-        || c as ::core::ffi::c_int == 0x2e as ::core::ffi::c_int
-        || c as ::core::ffi::c_int == 0x5e as ::core::ffi::c_int
-        || c as ::core::ffi::c_int == 0x5f as ::core::ffi::c_int
-        || c as ::core::ffi::c_int == 0x60 as ::core::ffi::c_int
-        || c as ::core::ffi::c_int == 0x7c as ::core::ffi::c_int
-        || c as ::core::ffi::c_int == 0x7e as ::core::ffi::c_int
-        || php_zend_type_core::value_is_nonzero(is_ascii_alpha_numeric(c) as ::core::ffi::c_int);
+    return crate::libxml_core::is_http_token(c);
 }
 unsafe fn is_empty_string_or_does_not_solely_contain_http_token_code_points(
     mut start: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> bool {
-    if php_zend_type_core::value_is_zero(len) {
-        return true_0 != 0;
-    }
-    while php_zend_type_core::value_is_positive(len) {
-        if !is_http_token(*start) {
-            return true_0 != 0;
-        }
-        len = len.wrapping_sub(1);
-        start = start.offset(1);
-    }
-    return false_0 != 0;
+    return crate::libxml_core::is_empty_or_not_solely_http_token(
+        ::core::slice::from_raw_parts(start, len),
+    );
 }
 unsafe fn solely_contains_http_quoted_string_tokens(
     mut start: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> bool {
-    while php_zend_type_core::value_is_positive(len) {
-        if !is_http_quoted_string_token(*start as ::core::ffi::c_uchar) {
-            return false_0 != 0;
-        }
-        len = len.wrapping_sub(1);
-        start = start.offset(1);
-    }
-    return true_0 != 0;
+    return crate::libxml_core::solely_http_quoted_string_tokens(
+        ::core::slice::from_raw_parts(start as *const ::core::ffi::c_uchar, len),
+    );
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_libxml_sniff_charset_from_string(
