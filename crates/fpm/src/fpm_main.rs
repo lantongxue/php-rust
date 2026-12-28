@@ -1766,24 +1766,14 @@ unsafe extern "C" fn sapi_cgi_read_post(
                     ((({ const __S: &[u8; 18] = b"REQUEST_BODY_FILE\0"; let mut __a = [0 as ::core::ffi::c_char; 18]; let mut __i = 0usize; while __i < 18 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                         as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                         .wrapping_add(
-                            (::core::mem::transmute::<
-                                [u8; 18],
-                                [::core::ffi::c_char; 18],
-                            >(
-                                *b"REQUEST_BODY_FILE\0",
-                            )[(::core::mem::size_of::<[::core::ffi::c_char; 18]>()
+                            ({ const __S: &[u8; 18] = b"REQUEST_BODY_FILE\0"; let mut __a = [0 as ::core::ffi::c_char; 18]; let mut __i = 0usize; while __i < 18 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 18]>()
                                 as usize)
                                 .wrapping_sub(1 as usize)
                                 .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                                 << 4 as ::core::ffi::c_int,
                         )
                         .wrapping_add(
-                            (::core::mem::transmute::<
-                                [u8; 18],
-                                [::core::ffi::c_char; 18],
-                            >(
-                                *b"REQUEST_BODY_FILE\0",
-                            )[(::core::mem::size_of::<[::core::ffi::c_char; 18]>()
+                            ({ const __S: &[u8; 18] = b"REQUEST_BODY_FILE\0"; let mut __a = [0 as ::core::ffi::c_char; 18]; let mut __i = 0usize; while __i < 18 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 18]>()
                                 as usize)
                                 .wrapping_sub(1 as usize)
                                 .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
@@ -1861,23 +1851,13 @@ unsafe extern "C" fn sapi_cgi_read_cookies() -> *mut ::core::ffi::c_char {
             ((({ const __S: &[u8; 12] = b"HTTP_COOKIE\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                 as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                 .wrapping_add(
-                    (::core::mem::transmute::<
-                        [u8; 12],
-                        [::core::ffi::c_char; 12],
-                    >(
-                        *b"HTTP_COOKIE\0",
-                    )[(::core::mem::size_of::<[::core::ffi::c_char; 12]>() as usize)
+                    ({ const __S: &[u8; 12] = b"HTTP_COOKIE\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 12]>() as usize)
                         .wrapping_sub(1 as usize)
                         .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                         << 4 as ::core::ffi::c_int,
                 )
                 .wrapping_add(
-                    (::core::mem::transmute::<
-                        [u8; 12],
-                        [::core::ffi::c_char; 12],
-                    >(
-                        *b"HTTP_COOKIE\0",
-                    )[(::core::mem::size_of::<[::core::ffi::c_char; 12]>() as usize)
+                    ({ const __S: &[u8; 12] = b"HTTP_COOKIE\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 12]>() as usize)
                         .wrapping_sub(1 as usize)
                         .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
                         << 2 as ::core::ffi::c_int,
@@ -2519,23 +2499,13 @@ unsafe extern "C" fn sapi_cgi_pre_request_init() -> ::core::ffi::c_int {
                 ((({ const __S: &[u8; 12] = b"SERVER_NAME\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                     as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                     .wrapping_add(
-                        (::core::mem::transmute::<
-                            [u8; 12],
-                            [::core::ffi::c_char; 12],
-                        >(
-                            *b"SERVER_NAME\0",
-                        )[(::core::mem::size_of::<[::core::ffi::c_char; 12]>() as usize)
+                        ({ const __S: &[u8; 12] = b"SERVER_NAME\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 12]>() as usize)
                             .wrapping_sub(1 as usize)
                             .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                             << 4 as ::core::ffi::c_int,
                     )
                     .wrapping_add(
-                        (::core::mem::transmute::<
-                            [u8; 12],
-                            [::core::ffi::c_char; 12],
-                        >(
-                            *b"SERVER_NAME\0",
-                        )[(::core::mem::size_of::<[::core::ffi::c_char; 12]>() as usize)
+                        ({ const __S: &[u8; 12] = b"SERVER_NAME\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 12]>() as usize)
                             .wrapping_sub(1 as usize)
                             .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
                             << 2 as ::core::ffi::c_int,
@@ -2670,24 +2640,14 @@ unsafe extern "C" fn sapi_cgi_pre_request_init() -> ::core::ffi::c_int {
                     ((({ const __S: &[u8; 14] = b"DOCUMENT_ROOT\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                         as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                         .wrapping_add(
-                            (::core::mem::transmute::<
-                                [u8; 14],
-                                [::core::ffi::c_char; 14],
-                            >(
-                                *b"DOCUMENT_ROOT\0",
-                            )[(::core::mem::size_of::<[::core::ffi::c_char; 14]>()
+                            ({ const __S: &[u8; 14] = b"DOCUMENT_ROOT\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 14]>()
                                 as usize)
                                 .wrapping_sub(1 as usize)
                                 .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                                 << 4 as ::core::ffi::c_int,
                         )
                         .wrapping_add(
-                            (::core::mem::transmute::<
-                                [u8; 14],
-                                [::core::ffi::c_char; 14],
-                            >(
-                                *b"DOCUMENT_ROOT\0",
-                            )[(::core::mem::size_of::<[::core::ffi::c_char; 14]>()
+                            ({ const __S: &[u8; 14] = b"DOCUMENT_ROOT\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 14]>()
                                 as usize)
                                 .wrapping_sub(1 as usize)
                                 .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
@@ -2897,23 +2857,13 @@ unsafe fn init_request_info() {
             ((({ const __S: &[u8; 16] = b"SCRIPT_FILENAME\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                 as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                 .wrapping_add(
-                    (::core::mem::transmute::<
-                        [u8; 16],
-                        [::core::ffi::c_char; 16],
-                    >(
-                        *b"SCRIPT_FILENAME\0",
-                    )[(::core::mem::size_of::<[::core::ffi::c_char; 16]>() as usize)
+                    ({ const __S: &[u8; 16] = b"SCRIPT_FILENAME\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 16]>() as usize)
                         .wrapping_sub(1 as usize)
                         .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                         << 4 as ::core::ffi::c_int,
                 )
                 .wrapping_add(
-                    (::core::mem::transmute::<
-                        [u8; 16],
-                        [::core::ffi::c_char; 16],
-                    >(
-                        *b"SCRIPT_FILENAME\0",
-                    )[(::core::mem::size_of::<[::core::ffi::c_char; 16]>() as usize)
+                    ({ const __S: &[u8; 16] = b"SCRIPT_FILENAME\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 16]>() as usize)
                         .wrapping_sub(1 as usize)
                         .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
                         << 2 as ::core::ffi::c_int,
@@ -2939,23 +2889,13 @@ unsafe fn init_request_info() {
             ((({ const __S: &[u8; 16] = b"PATH_TRANSLATED\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                 as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                 .wrapping_add(
-                    (::core::mem::transmute::<
-                        [u8; 16],
-                        [::core::ffi::c_char; 16],
-                    >(
-                        *b"PATH_TRANSLATED\0",
-                    )[(::core::mem::size_of::<[::core::ffi::c_char; 16]>() as usize)
+                    ({ const __S: &[u8; 16] = b"PATH_TRANSLATED\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 16]>() as usize)
                         .wrapping_sub(1 as usize)
                         .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                         << 4 as ::core::ffi::c_int,
                 )
                 .wrapping_add(
-                    (::core::mem::transmute::<
-                        [u8; 16],
-                        [::core::ffi::c_char; 16],
-                    >(
-                        *b"PATH_TRANSLATED\0",
-                    )[(::core::mem::size_of::<[::core::ffi::c_char; 16]>() as usize)
+                    ({ const __S: &[u8; 16] = b"PATH_TRANSLATED\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 16]>() as usize)
                         .wrapping_sub(1 as usize)
                         .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
                         << 2 as ::core::ffi::c_int,
@@ -2992,23 +2932,13 @@ unsafe fn init_request_info() {
             ((({ const __S: &[u8; 15] = b"REQUEST_METHOD\0"; let mut __a = [0 as ::core::ffi::c_char; 15]; let mut __i = 0usize; while __i < 15 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                 as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                 .wrapping_add(
-                    (::core::mem::transmute::<
-                        [u8; 15],
-                        [::core::ffi::c_char; 15],
-                    >(
-                        *b"REQUEST_METHOD\0",
-                    )[(::core::mem::size_of::<[::core::ffi::c_char; 15]>() as usize)
+                    ({ const __S: &[u8; 15] = b"REQUEST_METHOD\0"; let mut __a = [0 as ::core::ffi::c_char; 15]; let mut __i = 0usize; while __i < 15 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 15]>() as usize)
                         .wrapping_sub(1 as usize)
                         .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                         << 4 as ::core::ffi::c_int,
                 )
                 .wrapping_add(
-                    (::core::mem::transmute::<
-                        [u8; 15],
-                        [::core::ffi::c_char; 15],
-                    >(
-                        *b"REQUEST_METHOD\0",
-                    )[(::core::mem::size_of::<[::core::ffi::c_char; 15]>() as usize)
+                    ({ const __S: &[u8; 15] = b"REQUEST_METHOD\0"; let mut __a = [0 as ::core::ffi::c_char; 15]; let mut __i = 0usize; while __i < 15 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 15]>() as usize)
                         .wrapping_sub(1 as usize)
                         .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
                         << 2 as ::core::ffi::c_int,
@@ -3049,23 +2979,13 @@ unsafe fn init_request_info() {
                 ((({ const __S: &[u8; 15] = b"CONTENT_LENGTH\0"; let mut __a = [0 as ::core::ffi::c_char; 15]; let mut __i = 0usize; while __i < 15 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                     as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                     .wrapping_add(
-                        (::core::mem::transmute::<
-                            [u8; 15],
-                            [::core::ffi::c_char; 15],
-                        >(
-                            *b"CONTENT_LENGTH\0",
-                        )[(::core::mem::size_of::<[::core::ffi::c_char; 15]>() as usize)
+                        ({ const __S: &[u8; 15] = b"CONTENT_LENGTH\0"; let mut __a = [0 as ::core::ffi::c_char; 15]; let mut __i = 0usize; while __i < 15 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 15]>() as usize)
                             .wrapping_sub(1 as usize)
                             .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                             << 4 as ::core::ffi::c_int,
                     )
                     .wrapping_add(
-                        (::core::mem::transmute::<
-                            [u8; 15],
-                            [::core::ffi::c_char; 15],
-                        >(
-                            *b"CONTENT_LENGTH\0",
-                        )[(::core::mem::size_of::<[::core::ffi::c_char; 15]>() as usize)
+                        ({ const __S: &[u8; 15] = b"CONTENT_LENGTH\0"; let mut __a = [0 as ::core::ffi::c_char; 15]; let mut __i = 0usize; while __i < 15 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 15]>() as usize)
                             .wrapping_sub(1 as usize)
                             .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
                             << 2 as ::core::ffi::c_int,
@@ -3092,23 +3012,13 @@ unsafe fn init_request_info() {
                 ((({ const __S: &[u8; 13] = b"CONTENT_TYPE\0"; let mut __a = [0 as ::core::ffi::c_char; 13]; let mut __i = 0usize; while __i < 13 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                     as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                     .wrapping_add(
-                        (::core::mem::transmute::<
-                            [u8; 13],
-                            [::core::ffi::c_char; 13],
-                        >(
-                            *b"CONTENT_TYPE\0",
-                        )[(::core::mem::size_of::<[::core::ffi::c_char; 13]>() as usize)
+                        ({ const __S: &[u8; 13] = b"CONTENT_TYPE\0"; let mut __a = [0 as ::core::ffi::c_char; 13]; let mut __i = 0usize; while __i < 13 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 13]>() as usize)
                             .wrapping_sub(1 as usize)
                             .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                             << 4 as ::core::ffi::c_int,
                     )
                     .wrapping_add(
-                        (::core::mem::transmute::<
-                            [u8; 13],
-                            [::core::ffi::c_char; 13],
-                        >(
-                            *b"CONTENT_TYPE\0",
-                        )[(::core::mem::size_of::<[::core::ffi::c_char; 13]>() as usize)
+                        ({ const __S: &[u8; 13] = b"CONTENT_TYPE\0"; let mut __a = [0 as ::core::ffi::c_char; 13]; let mut __i = 0usize; while __i < 13 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 13]>() as usize)
                             .wrapping_sub(1 as usize)
                             .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
                             << 2 as ::core::ffi::c_int,
@@ -3135,23 +3045,13 @@ unsafe fn init_request_info() {
                 ((({ const __S: &[u8; 10] = b"PATH_INFO\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                     as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                     .wrapping_add(
-                        (::core::mem::transmute::<
-                            [u8; 10],
-                            [::core::ffi::c_char; 10],
-                        >(
-                            *b"PATH_INFO\0",
-                        )[(::core::mem::size_of::<[::core::ffi::c_char; 10]>() as usize)
+                        ({ const __S: &[u8; 10] = b"PATH_INFO\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 10]>() as usize)
                             .wrapping_sub(1 as usize)
                             .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                             << 4 as ::core::ffi::c_int,
                     )
                     .wrapping_add(
-                        (::core::mem::transmute::<
-                            [u8; 10],
-                            [::core::ffi::c_char; 10],
-                        >(
-                            *b"PATH_INFO\0",
-                        )[(::core::mem::size_of::<[::core::ffi::c_char; 10]>() as usize)
+                        ({ const __S: &[u8; 10] = b"PATH_INFO\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 10]>() as usize)
                             .wrapping_sub(1 as usize)
                             .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
                             << 2 as ::core::ffi::c_int,
@@ -3178,23 +3078,13 @@ unsafe fn init_request_info() {
                 ((({ const __S: &[u8; 12] = b"SCRIPT_NAME\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                     as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                     .wrapping_add(
-                        (::core::mem::transmute::<
-                            [u8; 12],
-                            [::core::ffi::c_char; 12],
-                        >(
-                            *b"SCRIPT_NAME\0",
-                        )[(::core::mem::size_of::<[::core::ffi::c_char; 12]>() as usize)
+                        ({ const __S: &[u8; 12] = b"SCRIPT_NAME\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 12]>() as usize)
                             .wrapping_sub(1 as usize)
                             .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                             << 4 as ::core::ffi::c_int,
                     )
                     .wrapping_add(
-                        (::core::mem::transmute::<
-                            [u8; 12],
-                            [::core::ffi::c_char; 12],
-                        >(
-                            *b"SCRIPT_NAME\0",
-                        )[(::core::mem::size_of::<[::core::ffi::c_char; 12]>() as usize)
+                        ({ const __S: &[u8; 12] = b"SCRIPT_NAME\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 12]>() as usize)
                             .wrapping_sub(1 as usize)
                             .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
                             << 2 as ::core::ffi::c_int,
@@ -3221,23 +3111,13 @@ unsafe fn init_request_info() {
                 ((({ const __S: &[u8; 16] = b"SERVER_SOFTWARE\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                     as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                     .wrapping_add(
-                        (::core::mem::transmute::<
-                            [u8; 16],
-                            [::core::ffi::c_char; 16],
-                        >(
-                            *b"SERVER_SOFTWARE\0",
-                        )[(::core::mem::size_of::<[::core::ffi::c_char; 16]>() as usize)
+                        ({ const __S: &[u8; 16] = b"SERVER_SOFTWARE\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 16]>() as usize)
                             .wrapping_sub(1 as usize)
                             .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                             << 4 as ::core::ffi::c_int,
                     )
                     .wrapping_add(
-                        (::core::mem::transmute::<
-                            [u8; 16],
-                            [::core::ffi::c_char; 16],
-                        >(
-                            *b"SERVER_SOFTWARE\0",
-                        )[(::core::mem::size_of::<[::core::ffi::c_char; 16]>() as usize)
+                        ({ const __S: &[u8; 16] = b"SERVER_SOFTWARE\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 16]>() as usize)
                             .wrapping_sub(1 as usize)
                             .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
                             << 2 as ::core::ffi::c_int,
@@ -3276,24 +3156,14 @@ unsafe fn init_request_info() {
                     ((({ const __S: &[u8; 15] = b"ORIG_PATH_INFO\0"; let mut __a = [0 as ::core::ffi::c_char; 15]; let mut __i = 0usize; while __i < 15 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                         as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                         .wrapping_add(
-                            (::core::mem::transmute::<
-                                [u8; 15],
-                                [::core::ffi::c_char; 15],
-                            >(
-                                *b"ORIG_PATH_INFO\0",
-                            )[(::core::mem::size_of::<[::core::ffi::c_char; 15]>()
+                            ({ const __S: &[u8; 15] = b"ORIG_PATH_INFO\0"; let mut __a = [0 as ::core::ffi::c_char; 15]; let mut __i = 0usize; while __i < 15 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 15]>()
                                 as usize)
                                 .wrapping_sub(1 as usize)
                                 .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                                 << 4 as ::core::ffi::c_int,
                         )
                         .wrapping_add(
-                            (::core::mem::transmute::<
-                                [u8; 15],
-                                [::core::ffi::c_char; 15],
-                            >(
-                                *b"ORIG_PATH_INFO\0",
-                            )[(::core::mem::size_of::<[::core::ffi::c_char; 15]>()
+                            ({ const __S: &[u8; 15] = b"ORIG_PATH_INFO\0"; let mut __a = [0 as ::core::ffi::c_char; 15]; let mut __i = 0usize; while __i < 15 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 15]>()
                                 as usize)
                                 .wrapping_sub(1 as usize)
                                 .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
@@ -3327,24 +3197,14 @@ unsafe fn init_request_info() {
                     ((({ const __S: &[u8; 10] = b"PATH_INFO\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                         as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                         .wrapping_add(
-                            (::core::mem::transmute::<
-                                [u8; 10],
-                                [::core::ffi::c_char; 10],
-                            >(
-                                *b"PATH_INFO\0",
-                            )[(::core::mem::size_of::<[::core::ffi::c_char; 10]>()
+                            ({ const __S: &[u8; 10] = b"PATH_INFO\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 10]>()
                                 as usize)
                                 .wrapping_sub(1 as usize)
                                 .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                                 << 4 as ::core::ffi::c_int,
                         )
                         .wrapping_add(
-                            (::core::mem::transmute::<
-                                [u8; 10],
-                                [::core::ffi::c_char; 10],
-                            >(
-                                *b"PATH_INFO\0",
-                            )[(::core::mem::size_of::<[::core::ffi::c_char; 10]>()
+                            ({ const __S: &[u8; 10] = b"PATH_INFO\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 10]>()
                                 as usize)
                                 .wrapping_sub(1 as usize)
                                 .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
@@ -3460,24 +3320,14 @@ unsafe fn init_request_info() {
                     ((({ const __S: &[u8; 13] = b"REDIRECT_URL\0"; let mut __a = [0 as ::core::ffi::c_char; 13]; let mut __i = 0usize; while __i < 13 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                         as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                         .wrapping_add(
-                            (::core::mem::transmute::<
-                                [u8; 13],
-                                [::core::ffi::c_char; 13],
-                            >(
-                                *b"REDIRECT_URL\0",
-                            )[(::core::mem::size_of::<[::core::ffi::c_char; 13]>()
+                            ({ const __S: &[u8; 13] = b"REDIRECT_URL\0"; let mut __a = [0 as ::core::ffi::c_char; 13]; let mut __i = 0usize; while __i < 13 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 13]>()
                                 as usize)
                                 .wrapping_sub(1 as usize)
                                 .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                                 << 4 as ::core::ffi::c_int,
                         )
                         .wrapping_add(
-                            (::core::mem::transmute::<
-                                [u8; 13],
-                                [::core::ffi::c_char; 13],
-                            >(
-                                *b"REDIRECT_URL\0",
-                            )[(::core::mem::size_of::<[::core::ffi::c_char; 13]>()
+                            ({ const __S: &[u8; 13] = b"REDIRECT_URL\0"; let mut __a = [0 as ::core::ffi::c_char; 13]; let mut __i = 0usize; while __i < 13 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 13]>()
                                 as usize)
                                 .wrapping_sub(1 as usize)
                                 .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
@@ -3505,24 +3355,14 @@ unsafe fn init_request_info() {
                     ((({ const __S: &[u8; 14] = b"DOCUMENT_ROOT\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                         as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                         .wrapping_add(
-                            (::core::mem::transmute::<
-                                [u8; 14],
-                                [::core::ffi::c_char; 14],
-                            >(
-                                *b"DOCUMENT_ROOT\0",
-                            )[(::core::mem::size_of::<[::core::ffi::c_char; 14]>()
+                            ({ const __S: &[u8; 14] = b"DOCUMENT_ROOT\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 14]>()
                                 as usize)
                                 .wrapping_sub(1 as usize)
                                 .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                                 << 4 as ::core::ffi::c_int,
                         )
                         .wrapping_add(
-                            (::core::mem::transmute::<
-                                [u8; 14],
-                                [::core::ffi::c_char; 14],
-                            >(
-                                *b"DOCUMENT_ROOT\0",
-                            )[(::core::mem::size_of::<[::core::ffi::c_char; 14]>()
+                            ({ const __S: &[u8; 14] = b"DOCUMENT_ROOT\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 14]>()
                                 as usize)
                                 .wrapping_sub(1 as usize)
                                 .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
@@ -3557,24 +3397,14 @@ unsafe fn init_request_info() {
                         ((({ const __S: &[u8; 14] = b"DOCUMENT_ROOT\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                             as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                             .wrapping_add(
-                                (::core::mem::transmute::<
-                                    [u8; 14],
-                                    [::core::ffi::c_char; 14],
-                                >(
-                                    *b"DOCUMENT_ROOT\0",
-                                )[(::core::mem::size_of::<[::core::ffi::c_char; 14]>()
+                                ({ const __S: &[u8; 14] = b"DOCUMENT_ROOT\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 14]>()
                                     as usize)
                                     .wrapping_sub(1 as usize)
                                     .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                                     << 4 as ::core::ffi::c_int,
                             )
                             .wrapping_add(
-                                (::core::mem::transmute::<
-                                    [u8; 14],
-                                    [::core::ffi::c_char; 14],
-                                >(
-                                    *b"DOCUMENT_ROOT\0",
-                                )[(::core::mem::size_of::<[::core::ffi::c_char; 14]>()
+                                ({ const __S: &[u8; 14] = b"DOCUMENT_ROOT\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 14]>()
                                     as usize)
                                     .wrapping_sub(1 as usize)
                                     .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
@@ -3694,24 +3524,14 @@ unsafe fn init_request_info() {
                                         ((({ const __S: &[u8; 15] = b"ORIG_PATH_INFO\0"; let mut __a = [0 as ::core::ffi::c_char; 15]; let mut __i = 0usize; while __i < 15 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                                             as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                                             .wrapping_add(
-                                                (::core::mem::transmute::<
-                                                    [u8; 15],
-                                                    [::core::ffi::c_char; 15],
-                                                >(
-                                                    *b"ORIG_PATH_INFO\0",
-                                                )[(::core::mem::size_of::<[::core::ffi::c_char; 15]>()
+                                                ({ const __S: &[u8; 15] = b"ORIG_PATH_INFO\0"; let mut __a = [0 as ::core::ffi::c_char; 15]; let mut __i = 0usize; while __i < 15 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 15]>()
                                                     as usize)
                                                     .wrapping_sub(1 as usize)
                                                     .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                                                     << 4 as ::core::ffi::c_int,
                                             )
                                             .wrapping_add(
-                                                (::core::mem::transmute::<
-                                                    [u8; 15],
-                                                    [::core::ffi::c_char; 15],
-                                                >(
-                                                    *b"ORIG_PATH_INFO\0",
-                                                )[(::core::mem::size_of::<[::core::ffi::c_char; 15]>()
+                                                ({ const __S: &[u8; 15] = b"ORIG_PATH_INFO\0"; let mut __a = [0 as ::core::ffi::c_char; 15]; let mut __i = 0usize; while __i < 15 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 15]>()
                                                     as usize)
                                                     .wrapping_sub(1 as usize)
                                                     .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
@@ -3750,24 +3570,14 @@ unsafe fn init_request_info() {
                                                 ((({ const __S: &[u8; 17] = b"ORIG_SCRIPT_NAME\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                                                     as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                                                     .wrapping_add(
-                                                        (::core::mem::transmute::<
-                                                            [u8; 17],
-                                                            [::core::ffi::c_char; 17],
-                                                        >(
-                                                            *b"ORIG_SCRIPT_NAME\0",
-                                                        )[(::core::mem::size_of::<[::core::ffi::c_char; 17]>()
+                                                        ({ const __S: &[u8; 17] = b"ORIG_SCRIPT_NAME\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 17]>()
                                                             as usize)
                                                             .wrapping_sub(1 as usize)
                                                             .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                                                             << 4 as ::core::ffi::c_int,
                                                     )
                                                     .wrapping_add(
-                                                        (::core::mem::transmute::<
-                                                            [u8; 17],
-                                                            [::core::ffi::c_char; 17],
-                                                        >(
-                                                            *b"ORIG_SCRIPT_NAME\0",
-                                                        )[(::core::mem::size_of::<[::core::ffi::c_char; 17]>()
+                                                        ({ const __S: &[u8; 17] = b"ORIG_SCRIPT_NAME\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 17]>()
                                                             as usize)
                                                             .wrapping_sub(1 as usize)
                                                             .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
@@ -3799,24 +3609,14 @@ unsafe fn init_request_info() {
                                             ((({ const __S: &[u8; 12] = b"SCRIPT_NAME\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                                                 as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                                                 .wrapping_add(
-                                                    (::core::mem::transmute::<
-                                                        [u8; 12],
-                                                        [::core::ffi::c_char; 12],
-                                                    >(
-                                                        *b"SCRIPT_NAME\0",
-                                                    )[(::core::mem::size_of::<[::core::ffi::c_char; 12]>()
+                                                    ({ const __S: &[u8; 12] = b"SCRIPT_NAME\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 12]>()
                                                         as usize)
                                                         .wrapping_sub(1 as usize)
                                                         .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                                                         << 4 as ::core::ffi::c_int,
                                                 )
                                                 .wrapping_add(
-                                                    (::core::mem::transmute::<
-                                                        [u8; 12],
-                                                        [::core::ffi::c_char; 12],
-                                                    >(
-                                                        *b"SCRIPT_NAME\0",
-                                                    )[(::core::mem::size_of::<[::core::ffi::c_char; 12]>()
+                                                    ({ const __S: &[u8; 12] = b"SCRIPT_NAME\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 12]>()
                                                         as usize)
                                                         .wrapping_sub(1 as usize)
                                                         .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
@@ -3886,24 +3686,14 @@ unsafe fn init_request_info() {
                                             ((({ const __S: &[u8; 17] = b"ORIG_SCRIPT_NAME\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                                                 as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                                                 .wrapping_add(
-                                                    (::core::mem::transmute::<
-                                                        [u8; 17],
-                                                        [::core::ffi::c_char; 17],
-                                                    >(
-                                                        *b"ORIG_SCRIPT_NAME\0",
-                                                    )[(::core::mem::size_of::<[::core::ffi::c_char; 17]>()
+                                                    ({ const __S: &[u8; 17] = b"ORIG_SCRIPT_NAME\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 17]>()
                                                         as usize)
                                                         .wrapping_sub(1 as usize)
                                                         .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                                                         << 4 as ::core::ffi::c_int,
                                                 )
                                                 .wrapping_add(
-                                                    (::core::mem::transmute::<
-                                                        [u8; 17],
-                                                        [::core::ffi::c_char; 17],
-                                                    >(
-                                                        *b"ORIG_SCRIPT_NAME\0",
-                                                    )[(::core::mem::size_of::<[::core::ffi::c_char; 17]>()
+                                                    ({ const __S: &[u8; 17] = b"ORIG_SCRIPT_NAME\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 17]>()
                                                         as usize)
                                                         .wrapping_sub(1 as usize)
                                                         .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
@@ -3937,24 +3727,14 @@ unsafe fn init_request_info() {
                                             ((({ const __S: &[u8; 12] = b"SCRIPT_NAME\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                                                 as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                                                 .wrapping_add(
-                                                    (::core::mem::transmute::<
-                                                        [u8; 12],
-                                                        [::core::ffi::c_char; 12],
-                                                    >(
-                                                        *b"SCRIPT_NAME\0",
-                                                    )[(::core::mem::size_of::<[::core::ffi::c_char; 12]>()
+                                                    ({ const __S: &[u8; 12] = b"SCRIPT_NAME\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 12]>()
                                                         as usize)
                                                         .wrapping_sub(1 as usize)
                                                         .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                                                         << 4 as ::core::ffi::c_int,
                                                 )
                                                 .wrapping_add(
-                                                    (::core::mem::transmute::<
-                                                        [u8; 12],
-                                                        [::core::ffi::c_char; 12],
-                                                    >(
-                                                        *b"SCRIPT_NAME\0",
-                                                    )[(::core::mem::size_of::<[::core::ffi::c_char; 12]>()
+                                                    ({ const __S: &[u8; 12] = b"SCRIPT_NAME\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 12]>()
                                                         as usize)
                                                         .wrapping_sub(1 as usize)
                                                         .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
@@ -3988,24 +3768,14 @@ unsafe fn init_request_info() {
                                         ((({ const __S: &[u8; 10] = b"PATH_INFO\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                                             as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                                             .wrapping_add(
-                                                (::core::mem::transmute::<
-                                                    [u8; 10],
-                                                    [::core::ffi::c_char; 10],
-                                                >(
-                                                    *b"PATH_INFO\0",
-                                                )[(::core::mem::size_of::<[::core::ffi::c_char; 10]>()
+                                                ({ const __S: &[u8; 10] = b"PATH_INFO\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 10]>()
                                                     as usize)
                                                     .wrapping_sub(1 as usize)
                                                     .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                                                     << 4 as ::core::ffi::c_int,
                                             )
                                             .wrapping_add(
-                                                (::core::mem::transmute::<
-                                                    [u8; 10],
-                                                    [::core::ffi::c_char; 10],
-                                                >(
-                                                    *b"PATH_INFO\0",
-                                                )[(::core::mem::size_of::<[::core::ffi::c_char; 10]>()
+                                                ({ const __S: &[u8; 10] = b"PATH_INFO\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 10]>()
                                                     as usize)
                                                     .wrapping_sub(1 as usize)
                                                     .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
@@ -4038,24 +3808,14 @@ unsafe fn init_request_info() {
                                         ((({ const __S: &[u8; 10] = b"PATH_INFO\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                                             as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                                             .wrapping_add(
-                                                (::core::mem::transmute::<
-                                                    [u8; 10],
-                                                    [::core::ffi::c_char; 10],
-                                                >(
-                                                    *b"PATH_INFO\0",
-                                                )[(::core::mem::size_of::<[::core::ffi::c_char; 10]>()
+                                                ({ const __S: &[u8; 10] = b"PATH_INFO\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 10]>()
                                                     as usize)
                                                     .wrapping_sub(1 as usize)
                                                     .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                                                     << 4 as ::core::ffi::c_int,
                                             )
                                             .wrapping_add(
-                                                (::core::mem::transmute::<
-                                                    [u8; 10],
-                                                    [::core::ffi::c_char; 10],
-                                                >(
-                                                    *b"PATH_INFO\0",
-                                                )[(::core::mem::size_of::<[::core::ffi::c_char; 10]>()
+                                                ({ const __S: &[u8; 10] = b"PATH_INFO\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 10]>()
                                                     as usize)
                                                     .wrapping_sub(1 as usize)
                                                     .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
@@ -4090,32 +3850,17 @@ unsafe fn init_request_info() {
                                             as ::core::ffi::c_uint)
                                             .wrapping_sub(1 as ::core::ffi::c_uint) as usize
                                     } else {
-                                        (((::core::mem::transmute::<
-                                            [u8; 21],
-                                            [::core::ffi::c_char; 21],
-                                        >(
-                                            *b"ORIG_SCRIPT_FILENAME\0",
-                                        )[3 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint)
+                                        ((({ const __S: &[u8; 21] = b"ORIG_SCRIPT_FILENAME\0"; let mut __a = [0 as ::core::ffi::c_char; 21]; let mut __i = 0usize; while __i < 21 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint)
                                             << 2 as ::core::ffi::c_int)
                                             .wrapping_add(
-                                                (::core::mem::transmute::<
-                                                    [u8; 21],
-                                                    [::core::ffi::c_char; 21],
-                                                >(
-                                                    *b"ORIG_SCRIPT_FILENAME\0",
-                                                )[(::core::mem::size_of::<[::core::ffi::c_char; 21]>()
+                                                ({ const __S: &[u8; 21] = b"ORIG_SCRIPT_FILENAME\0"; let mut __a = [0 as ::core::ffi::c_char; 21]; let mut __i = 0usize; while __i < 21 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 21]>()
                                                     as usize)
                                                     .wrapping_sub(1 as usize)
                                                     .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                                                     << 4 as ::core::ffi::c_int,
                                             )
                                             .wrapping_add(
-                                                (::core::mem::transmute::<
-                                                    [u8; 21],
-                                                    [::core::ffi::c_char; 21],
-                                                >(
-                                                    *b"ORIG_SCRIPT_FILENAME\0",
-                                                )[(::core::mem::size_of::<[::core::ffi::c_char; 21]>()
+                                                ({ const __S: &[u8; 21] = b"ORIG_SCRIPT_FILENAME\0"; let mut __a = [0 as ::core::ffi::c_char; 21]; let mut __i = 0usize; while __i < 21 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 21]>()
                                                     as usize)
                                                     .wrapping_sub(1 as usize)
                                                     .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
@@ -4147,24 +3892,14 @@ unsafe fn init_request_info() {
                                     ((({ const __S: &[u8; 16] = b"SCRIPT_FILENAME\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                                         as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                                         .wrapping_add(
-                                            (::core::mem::transmute::<
-                                                [u8; 16],
-                                                [::core::ffi::c_char; 16],
-                                            >(
-                                                *b"SCRIPT_FILENAME\0",
-                                            )[(::core::mem::size_of::<[::core::ffi::c_char; 16]>()
+                                            ({ const __S: &[u8; 16] = b"SCRIPT_FILENAME\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 16]>()
                                                 as usize)
                                                 .wrapping_sub(1 as usize)
                                                 .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                                                 << 4 as ::core::ffi::c_int,
                                         )
                                         .wrapping_add(
-                                            (::core::mem::transmute::<
-                                                [u8; 16],
-                                                [::core::ffi::c_char; 16],
-                                            >(
-                                                *b"SCRIPT_FILENAME\0",
-                                            )[(::core::mem::size_of::<[::core::ffi::c_char; 16]>()
+                                            ({ const __S: &[u8; 16] = b"SCRIPT_FILENAME\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 16]>()
                                                 as usize)
                                                 .wrapping_sub(1 as usize)
                                                 .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
@@ -4369,32 +4104,17 @@ unsafe fn init_request_info() {
                                             as ::core::ffi::c_uint)
                                             .wrapping_sub(1 as ::core::ffi::c_uint) as usize
                                     } else {
-                                        (((::core::mem::transmute::<
-                                            [u8; 21],
-                                            [::core::ffi::c_char; 21],
-                                        >(
-                                            *b"ORIG_PATH_TRANSLATED\0",
-                                        )[3 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint)
+                                        ((({ const __S: &[u8; 21] = b"ORIG_PATH_TRANSLATED\0"; let mut __a = [0 as ::core::ffi::c_char; 21]; let mut __i = 0usize; while __i < 21 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint)
                                             << 2 as ::core::ffi::c_int)
                                             .wrapping_add(
-                                                (::core::mem::transmute::<
-                                                    [u8; 21],
-                                                    [::core::ffi::c_char; 21],
-                                                >(
-                                                    *b"ORIG_PATH_TRANSLATED\0",
-                                                )[(::core::mem::size_of::<[::core::ffi::c_char; 21]>()
+                                                ({ const __S: &[u8; 21] = b"ORIG_PATH_TRANSLATED\0"; let mut __a = [0 as ::core::ffi::c_char; 21]; let mut __i = 0usize; while __i < 21 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 21]>()
                                                     as usize)
                                                     .wrapping_sub(1 as usize)
                                                     .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                                                     << 4 as ::core::ffi::c_int,
                                             )
                                             .wrapping_add(
-                                                (::core::mem::transmute::<
-                                                    [u8; 21],
-                                                    [::core::ffi::c_char; 21],
-                                                >(
-                                                    *b"ORIG_PATH_TRANSLATED\0",
-                                                )[(::core::mem::size_of::<[::core::ffi::c_char; 21]>()
+                                                ({ const __S: &[u8; 21] = b"ORIG_PATH_TRANSLATED\0"; let mut __a = [0 as ::core::ffi::c_char; 21]; let mut __i = 0usize; while __i < 21 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 21]>()
                                                     as usize)
                                                     .wrapping_sub(1 as usize)
                                                     .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
@@ -4426,24 +4146,14 @@ unsafe fn init_request_info() {
                                     ((({ const __S: &[u8; 16] = b"PATH_TRANSLATED\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                                         as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                                         .wrapping_add(
-                                            (::core::mem::transmute::<
-                                                [u8; 16],
-                                                [::core::ffi::c_char; 16],
-                                            >(
-                                                *b"PATH_TRANSLATED\0",
-                                            )[(::core::mem::size_of::<[::core::ffi::c_char; 16]>()
+                                            ({ const __S: &[u8; 16] = b"PATH_TRANSLATED\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 16]>()
                                                 as usize)
                                                 .wrapping_sub(1 as usize)
                                                 .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                                                 << 4 as ::core::ffi::c_int,
                                         )
                                         .wrapping_add(
-                                            (::core::mem::transmute::<
-                                                [u8; 16],
-                                                [::core::ffi::c_char; 16],
-                                            >(
-                                                *b"PATH_TRANSLATED\0",
-                                            )[(::core::mem::size_of::<[::core::ffi::c_char; 16]>()
+                                            ({ const __S: &[u8; 16] = b"PATH_TRANSLATED\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 16]>()
                                                 as usize)
                                                 .wrapping_sub(1 as usize)
                                                 .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
@@ -4643,32 +4353,17 @@ unsafe fn init_request_info() {
                                             as ::core::ffi::c_uint)
                                             .wrapping_sub(1 as ::core::ffi::c_uint) as usize
                                     } else {
-                                        (((::core::mem::transmute::<
-                                            [u8; 21],
-                                            [::core::ffi::c_char; 21],
-                                        >(
-                                            *b"ORIG_PATH_TRANSLATED\0",
-                                        )[3 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint)
+                                        ((({ const __S: &[u8; 21] = b"ORIG_PATH_TRANSLATED\0"; let mut __a = [0 as ::core::ffi::c_char; 21]; let mut __i = 0usize; while __i < 21 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint)
                                             << 2 as ::core::ffi::c_int)
                                             .wrapping_add(
-                                                (::core::mem::transmute::<
-                                                    [u8; 21],
-                                                    [::core::ffi::c_char; 21],
-                                                >(
-                                                    *b"ORIG_PATH_TRANSLATED\0",
-                                                )[(::core::mem::size_of::<[::core::ffi::c_char; 21]>()
+                                                ({ const __S: &[u8; 21] = b"ORIG_PATH_TRANSLATED\0"; let mut __a = [0 as ::core::ffi::c_char; 21]; let mut __i = 0usize; while __i < 21 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 21]>()
                                                     as usize)
                                                     .wrapping_sub(1 as usize)
                                                     .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                                                     << 4 as ::core::ffi::c_int,
                                             )
                                             .wrapping_add(
-                                                (::core::mem::transmute::<
-                                                    [u8; 21],
-                                                    [::core::ffi::c_char; 21],
-                                                >(
-                                                    *b"ORIG_PATH_TRANSLATED\0",
-                                                )[(::core::mem::size_of::<[::core::ffi::c_char; 21]>()
+                                                ({ const __S: &[u8; 21] = b"ORIG_PATH_TRANSLATED\0"; let mut __a = [0 as ::core::ffi::c_char; 21]; let mut __i = 0usize; while __i < 21 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 21]>()
                                                     as usize)
                                                     .wrapping_sub(1 as usize)
                                                     .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
@@ -4700,24 +4395,14 @@ unsafe fn init_request_info() {
                                     ((({ const __S: &[u8; 16] = b"PATH_TRANSLATED\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                                         as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                                         .wrapping_add(
-                                            (::core::mem::transmute::<
-                                                [u8; 16],
-                                                [::core::ffi::c_char; 16],
-                                            >(
-                                                *b"PATH_TRANSLATED\0",
-                                            )[(::core::mem::size_of::<[::core::ffi::c_char; 16]>()
+                                            ({ const __S: &[u8; 16] = b"PATH_TRANSLATED\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 16]>()
                                                 as usize)
                                                 .wrapping_sub(1 as usize)
                                                 .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                                                 << 4 as ::core::ffi::c_int,
                                         )
                                         .wrapping_add(
-                                            (::core::mem::transmute::<
-                                                [u8; 16],
-                                                [::core::ffi::c_char; 16],
-                                            >(
-                                                *b"PATH_TRANSLATED\0",
-                                            )[(::core::mem::size_of::<[::core::ffi::c_char; 16]>()
+                                            ({ const __S: &[u8; 16] = b"PATH_TRANSLATED\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 16]>()
                                                 as usize)
                                                 .wrapping_sub(1 as usize)
                                                 .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
@@ -4754,32 +4439,17 @@ unsafe fn init_request_info() {
                                     as ::core::ffi::c_uint)
                                     .wrapping_sub(1 as ::core::ffi::c_uint) as usize
                             } else {
-                                (((::core::mem::transmute::<
-                                    [u8; 21],
-                                    [::core::ffi::c_char; 21],
-                                >(
-                                    *b"ORIG_SCRIPT_FILENAME\0",
-                                )[3 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint)
+                                ((({ const __S: &[u8; 21] = b"ORIG_SCRIPT_FILENAME\0"; let mut __a = [0 as ::core::ffi::c_char; 21]; let mut __i = 0usize; while __i < 21 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint)
                                     << 2 as ::core::ffi::c_int)
                                     .wrapping_add(
-                                        (::core::mem::transmute::<
-                                            [u8; 21],
-                                            [::core::ffi::c_char; 21],
-                                        >(
-                                            *b"ORIG_SCRIPT_FILENAME\0",
-                                        )[(::core::mem::size_of::<[::core::ffi::c_char; 21]>()
+                                        ({ const __S: &[u8; 21] = b"ORIG_SCRIPT_FILENAME\0"; let mut __a = [0 as ::core::ffi::c_char; 21]; let mut __i = 0usize; while __i < 21 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 21]>()
                                             as usize)
                                             .wrapping_sub(1 as usize)
                                             .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                                             << 4 as ::core::ffi::c_int,
                                     )
                                     .wrapping_add(
-                                        (::core::mem::transmute::<
-                                            [u8; 21],
-                                            [::core::ffi::c_char; 21],
-                                        >(
-                                            *b"ORIG_SCRIPT_FILENAME\0",
-                                        )[(::core::mem::size_of::<[::core::ffi::c_char; 21]>()
+                                        ({ const __S: &[u8; 21] = b"ORIG_SCRIPT_FILENAME\0"; let mut __a = [0 as ::core::ffi::c_char; 21]; let mut __i = 0usize; while __i < 21 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 21]>()
                                             as usize)
                                             .wrapping_sub(1 as usize)
                                             .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
@@ -4811,24 +4481,14 @@ unsafe fn init_request_info() {
                             ((({ const __S: &[u8; 16] = b"SCRIPT_FILENAME\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                                 as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                                 .wrapping_add(
-                                    (::core::mem::transmute::<
-                                        [u8; 16],
-                                        [::core::ffi::c_char; 16],
-                                    >(
-                                        *b"SCRIPT_FILENAME\0",
-                                    )[(::core::mem::size_of::<[::core::ffi::c_char; 16]>()
+                                    ({ const __S: &[u8; 16] = b"SCRIPT_FILENAME\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 16]>()
                                         as usize)
                                         .wrapping_sub(1 as usize)
                                         .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                                         << 4 as ::core::ffi::c_int,
                                 )
                                 .wrapping_add(
-                                    (::core::mem::transmute::<
-                                        [u8; 16],
-                                        [::core::ffi::c_char; 16],
-                                    >(
-                                        *b"SCRIPT_FILENAME\0",
-                                    )[(::core::mem::size_of::<[::core::ffi::c_char; 16]>()
+                                    ({ const __S: &[u8; 16] = b"SCRIPT_FILENAME\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 16]>()
                                         as usize)
                                         .wrapping_sub(1 as usize)
                                         .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
@@ -4868,24 +4528,14 @@ unsafe fn init_request_info() {
                                     ((({ const __S: &[u8; 17] = b"ORIG_SCRIPT_NAME\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                                         as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                                         .wrapping_add(
-                                            (::core::mem::transmute::<
-                                                [u8; 17],
-                                                [::core::ffi::c_char; 17],
-                                            >(
-                                                *b"ORIG_SCRIPT_NAME\0",
-                                            )[(::core::mem::size_of::<[::core::ffi::c_char; 17]>()
+                                            ({ const __S: &[u8; 17] = b"ORIG_SCRIPT_NAME\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 17]>()
                                                 as usize)
                                                 .wrapping_sub(1 as usize)
                                                 .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                                                 << 4 as ::core::ffi::c_int,
                                         )
                                         .wrapping_add(
-                                            (::core::mem::transmute::<
-                                                [u8; 17],
-                                                [::core::ffi::c_char; 17],
-                                            >(
-                                                *b"ORIG_SCRIPT_NAME\0",
-                                            )[(::core::mem::size_of::<[::core::ffi::c_char; 17]>()
+                                            ({ const __S: &[u8; 17] = b"ORIG_SCRIPT_NAME\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 17]>()
                                                 as usize)
                                                 .wrapping_sub(1 as usize)
                                                 .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
@@ -4917,24 +4567,14 @@ unsafe fn init_request_info() {
                                 ((({ const __S: &[u8; 12] = b"SCRIPT_NAME\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                                     as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                                     .wrapping_add(
-                                        (::core::mem::transmute::<
-                                            [u8; 12],
-                                            [::core::ffi::c_char; 12],
-                                        >(
-                                            *b"SCRIPT_NAME\0",
-                                        )[(::core::mem::size_of::<[::core::ffi::c_char; 12]>()
+                                        ({ const __S: &[u8; 12] = b"SCRIPT_NAME\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 12]>()
                                             as usize)
                                             .wrapping_sub(1 as usize)
                                             .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                                             << 4 as ::core::ffi::c_int,
                                     )
                                     .wrapping_add(
-                                        (::core::mem::transmute::<
-                                            [u8; 12],
-                                            [::core::ffi::c_char; 12],
-                                        >(
-                                            *b"SCRIPT_NAME\0",
-                                        )[(::core::mem::size_of::<[::core::ffi::c_char; 12]>()
+                                        ({ const __S: &[u8; 12] = b"SCRIPT_NAME\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 12]>()
                                             as usize)
                                             .wrapping_sub(1 as usize)
                                             .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
@@ -4976,32 +4616,17 @@ unsafe fn init_request_info() {
                                     as ::core::ffi::c_uint)
                                     .wrapping_sub(1 as ::core::ffi::c_uint) as usize
                             } else {
-                                (((::core::mem::transmute::<
-                                    [u8; 21],
-                                    [::core::ffi::c_char; 21],
-                                >(
-                                    *b"ORIG_SCRIPT_FILENAME\0",
-                                )[3 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint)
+                                ((({ const __S: &[u8; 21] = b"ORIG_SCRIPT_FILENAME\0"; let mut __a = [0 as ::core::ffi::c_char; 21]; let mut __i = 0usize; while __i < 21 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint)
                                     << 2 as ::core::ffi::c_int)
                                     .wrapping_add(
-                                        (::core::mem::transmute::<
-                                            [u8; 21],
-                                            [::core::ffi::c_char; 21],
-                                        >(
-                                            *b"ORIG_SCRIPT_FILENAME\0",
-                                        )[(::core::mem::size_of::<[::core::ffi::c_char; 21]>()
+                                        ({ const __S: &[u8; 21] = b"ORIG_SCRIPT_FILENAME\0"; let mut __a = [0 as ::core::ffi::c_char; 21]; let mut __i = 0usize; while __i < 21 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 21]>()
                                             as usize)
                                             .wrapping_sub(1 as usize)
                                             .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                                             << 4 as ::core::ffi::c_int,
                                     )
                                     .wrapping_add(
-                                        (::core::mem::transmute::<
-                                            [u8; 21],
-                                            [::core::ffi::c_char; 21],
-                                        >(
-                                            *b"ORIG_SCRIPT_FILENAME\0",
-                                        )[(::core::mem::size_of::<[::core::ffi::c_char; 21]>()
+                                        ({ const __S: &[u8; 21] = b"ORIG_SCRIPT_FILENAME\0"; let mut __a = [0 as ::core::ffi::c_char; 21]; let mut __i = 0usize; while __i < 21 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 21]>()
                                             as usize)
                                             .wrapping_sub(1 as usize)
                                             .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
@@ -5033,24 +4658,14 @@ unsafe fn init_request_info() {
                             ((({ const __S: &[u8; 16] = b"SCRIPT_FILENAME\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                                 as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                                 .wrapping_add(
-                                    (::core::mem::transmute::<
-                                        [u8; 16],
-                                        [::core::ffi::c_char; 16],
-                                    >(
-                                        *b"SCRIPT_FILENAME\0",
-                                    )[(::core::mem::size_of::<[::core::ffi::c_char; 16]>()
+                                    ({ const __S: &[u8; 16] = b"SCRIPT_FILENAME\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 16]>()
                                         as usize)
                                         .wrapping_sub(1 as usize)
                                         .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                                         << 4 as ::core::ffi::c_int,
                                 )
                                 .wrapping_add(
-                                    (::core::mem::transmute::<
-                                        [u8; 16],
-                                        [::core::ffi::c_char; 16],
-                                    >(
-                                        *b"SCRIPT_FILENAME\0",
-                                    )[(::core::mem::size_of::<[::core::ffi::c_char; 16]>()
+                                    ({ const __S: &[u8; 16] = b"SCRIPT_FILENAME\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 16]>()
                                         as usize)
                                         .wrapping_sub(1 as usize)
                                         .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
@@ -5084,24 +4699,14 @@ unsafe fn init_request_info() {
                                 ((({ const __S: &[u8; 15] = b"ORIG_PATH_INFO\0"; let mut __a = [0 as ::core::ffi::c_char; 15]; let mut __i = 0usize; while __i < 15 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                                     as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                                     .wrapping_add(
-                                        (::core::mem::transmute::<
-                                            [u8; 15],
-                                            [::core::ffi::c_char; 15],
-                                        >(
-                                            *b"ORIG_PATH_INFO\0",
-                                        )[(::core::mem::size_of::<[::core::ffi::c_char; 15]>()
+                                        ({ const __S: &[u8; 15] = b"ORIG_PATH_INFO\0"; let mut __a = [0 as ::core::ffi::c_char; 15]; let mut __i = 0usize; while __i < 15 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 15]>()
                                             as usize)
                                             .wrapping_sub(1 as usize)
                                             .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                                             << 4 as ::core::ffi::c_int,
                                     )
                                     .wrapping_add(
-                                        (::core::mem::transmute::<
-                                            [u8; 15],
-                                            [::core::ffi::c_char; 15],
-                                        >(
-                                            *b"ORIG_PATH_INFO\0",
-                                        )[(::core::mem::size_of::<[::core::ffi::c_char; 15]>()
+                                        ({ const __S: &[u8; 15] = b"ORIG_PATH_INFO\0"; let mut __a = [0 as ::core::ffi::c_char; 15]; let mut __i = 0usize; while __i < 15 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 15]>()
                                             as usize)
                                             .wrapping_sub(1 as usize)
                                             .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
@@ -5132,24 +4737,14 @@ unsafe fn init_request_info() {
                                 ((({ const __S: &[u8; 10] = b"PATH_INFO\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                                     as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                                     .wrapping_add(
-                                        (::core::mem::transmute::<
-                                            [u8; 10],
-                                            [::core::ffi::c_char; 10],
-                                        >(
-                                            *b"PATH_INFO\0",
-                                        )[(::core::mem::size_of::<[::core::ffi::c_char; 10]>()
+                                        ({ const __S: &[u8; 10] = b"PATH_INFO\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 10]>()
                                             as usize)
                                             .wrapping_sub(1 as usize)
                                             .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                                             << 4 as ::core::ffi::c_int,
                                     )
                                     .wrapping_add(
-                                        (::core::mem::transmute::<
-                                            [u8; 10],
-                                            [::core::ffi::c_char; 10],
-                                        >(
-                                            *b"PATH_INFO\0",
-                                        )[(::core::mem::size_of::<[::core::ffi::c_char; 10]>()
+                                        ({ const __S: &[u8; 10] = b"PATH_INFO\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 10]>()
                                             as usize)
                                             .wrapping_sub(1 as usize)
                                             .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
@@ -5179,32 +4774,17 @@ unsafe fn init_request_info() {
                                     as ::core::ffi::c_uint)
                                     .wrapping_sub(1 as ::core::ffi::c_uint) as usize
                             } else {
-                                (((::core::mem::transmute::<
-                                    [u8; 21],
-                                    [::core::ffi::c_char; 21],
-                                >(
-                                    *b"ORIG_PATH_TRANSLATED\0",
-                                )[3 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint)
+                                ((({ const __S: &[u8; 21] = b"ORIG_PATH_TRANSLATED\0"; let mut __a = [0 as ::core::ffi::c_char; 21]; let mut __i = 0usize; while __i < 21 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint)
                                     << 2 as ::core::ffi::c_int)
                                     .wrapping_add(
-                                        (::core::mem::transmute::<
-                                            [u8; 21],
-                                            [::core::ffi::c_char; 21],
-                                        >(
-                                            *b"ORIG_PATH_TRANSLATED\0",
-                                        )[(::core::mem::size_of::<[::core::ffi::c_char; 21]>()
+                                        ({ const __S: &[u8; 21] = b"ORIG_PATH_TRANSLATED\0"; let mut __a = [0 as ::core::ffi::c_char; 21]; let mut __i = 0usize; while __i < 21 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 21]>()
                                             as usize)
                                             .wrapping_sub(1 as usize)
                                             .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                                             << 4 as ::core::ffi::c_int,
                                     )
                                     .wrapping_add(
-                                        (::core::mem::transmute::<
-                                            [u8; 21],
-                                            [::core::ffi::c_char; 21],
-                                        >(
-                                            *b"ORIG_PATH_TRANSLATED\0",
-                                        )[(::core::mem::size_of::<[::core::ffi::c_char; 21]>()
+                                        ({ const __S: &[u8; 21] = b"ORIG_PATH_TRANSLATED\0"; let mut __a = [0 as ::core::ffi::c_char; 21]; let mut __i = 0usize; while __i < 21 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 21]>()
                                             as usize)
                                             .wrapping_sub(1 as usize)
                                             .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
@@ -5235,24 +4815,14 @@ unsafe fn init_request_info() {
                                 ((({ const __S: &[u8; 16] = b"PATH_TRANSLATED\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                                     as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                                     .wrapping_add(
-                                        (::core::mem::transmute::<
-                                            [u8; 16],
-                                            [::core::ffi::c_char; 16],
-                                        >(
-                                            *b"PATH_TRANSLATED\0",
-                                        )[(::core::mem::size_of::<[::core::ffi::c_char; 16]>()
+                                        ({ const __S: &[u8; 16] = b"PATH_TRANSLATED\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 16]>()
                                             as usize)
                                             .wrapping_sub(1 as usize)
                                             .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                                             << 4 as ::core::ffi::c_int,
                                     )
                                     .wrapping_add(
-                                        (::core::mem::transmute::<
-                                            [u8; 16],
-                                            [::core::ffi::c_char; 16],
-                                        >(
-                                            *b"PATH_TRANSLATED\0",
-                                        )[(::core::mem::size_of::<[::core::ffi::c_char; 16]>()
+                                        ({ const __S: &[u8; 16] = b"PATH_TRANSLATED\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 16]>()
                                             as usize)
                                             .wrapping_sub(1 as usize)
                                             .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
@@ -5287,24 +4857,14 @@ unsafe fn init_request_info() {
                                 ((({ const __S: &[u8; 17] = b"ORIG_SCRIPT_NAME\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                                     as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                                     .wrapping_add(
-                                        (::core::mem::transmute::<
-                                            [u8; 17],
-                                            [::core::ffi::c_char; 17],
-                                        >(
-                                            *b"ORIG_SCRIPT_NAME\0",
-                                        )[(::core::mem::size_of::<[::core::ffi::c_char; 17]>()
+                                        ({ const __S: &[u8; 17] = b"ORIG_SCRIPT_NAME\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 17]>()
                                             as usize)
                                             .wrapping_sub(1 as usize)
                                             .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                                             << 4 as ::core::ffi::c_int,
                                     )
                                     .wrapping_add(
-                                        (::core::mem::transmute::<
-                                            [u8; 17],
-                                            [::core::ffi::c_char; 17],
-                                        >(
-                                            *b"ORIG_SCRIPT_NAME\0",
-                                        )[(::core::mem::size_of::<[::core::ffi::c_char; 17]>()
+                                        ({ const __S: &[u8; 17] = b"ORIG_SCRIPT_NAME\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 17]>()
                                             as usize)
                                             .wrapping_sub(1 as usize)
                                             .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
@@ -5336,24 +4896,14 @@ unsafe fn init_request_info() {
                             ((({ const __S: &[u8; 12] = b"SCRIPT_NAME\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                                 as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                                 .wrapping_add(
-                                    (::core::mem::transmute::<
-                                        [u8; 12],
-                                        [::core::ffi::c_char; 12],
-                                    >(
-                                        *b"SCRIPT_NAME\0",
-                                    )[(::core::mem::size_of::<[::core::ffi::c_char; 12]>()
+                                    ({ const __S: &[u8; 12] = b"SCRIPT_NAME\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 12]>()
                                         as usize)
                                         .wrapping_sub(1 as usize)
                                         .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                                         << 4 as ::core::ffi::c_int,
                                 )
                                 .wrapping_add(
-                                    (::core::mem::transmute::<
-                                        [u8; 12],
-                                        [::core::ffi::c_char; 12],
-                                    >(
-                                        *b"SCRIPT_NAME\0",
-                                    )[(::core::mem::size_of::<[::core::ffi::c_char; 12]>()
+                                    ({ const __S: &[u8; 12] = b"SCRIPT_NAME\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 12]>()
                                         as usize)
                                         .wrapping_sub(1 as usize)
                                         .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
@@ -5400,23 +4950,13 @@ unsafe fn init_request_info() {
                 ((({ const __S: &[u8; 13] = b"QUERY_STRING\0"; let mut __a = [0 as ::core::ffi::c_char; 13]; let mut __i = 0usize; while __i < 13 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                     as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                     .wrapping_add(
-                        (::core::mem::transmute::<
-                            [u8; 13],
-                            [::core::ffi::c_char; 13],
-                        >(
-                            *b"QUERY_STRING\0",
-                        )[(::core::mem::size_of::<[::core::ffi::c_char; 13]>() as usize)
+                        ({ const __S: &[u8; 13] = b"QUERY_STRING\0"; let mut __a = [0 as ::core::ffi::c_char; 13]; let mut __i = 0usize; while __i < 13 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 13]>() as usize)
                             .wrapping_sub(1 as usize)
                             .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                             << 4 as ::core::ffi::c_int,
                     )
                     .wrapping_add(
-                        (::core::mem::transmute::<
-                            [u8; 13],
-                            [::core::ffi::c_char; 13],
-                        >(
-                            *b"QUERY_STRING\0",
-                        )[(::core::mem::size_of::<[::core::ffi::c_char; 13]>() as usize)
+                        ({ const __S: &[u8; 13] = b"QUERY_STRING\0"; let mut __a = [0 as ::core::ffi::c_char; 13]; let mut __i = 0usize; while __i < 13 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 13]>() as usize)
                             .wrapping_sub(1 as usize)
                             .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
                             << 2 as ::core::ffi::c_int,
@@ -5453,23 +4993,13 @@ unsafe fn init_request_info() {
                 ((({ const __S: &[u8; 19] = b"HTTP_AUTHORIZATION\0"; let mut __a = [0 as ::core::ffi::c_char; 19]; let mut __i = 0usize; while __i < 19 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                     as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                     .wrapping_add(
-                        (::core::mem::transmute::<
-                            [u8; 19],
-                            [::core::ffi::c_char; 19],
-                        >(
-                            *b"HTTP_AUTHORIZATION\0",
-                        )[(::core::mem::size_of::<[::core::ffi::c_char; 19]>() as usize)
+                        ({ const __S: &[u8; 19] = b"HTTP_AUTHORIZATION\0"; let mut __a = [0 as ::core::ffi::c_char; 19]; let mut __i = 0usize; while __i < 19 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 19]>() as usize)
                             .wrapping_sub(1 as usize)
                             .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                             << 4 as ::core::ffi::c_int,
                     )
                     .wrapping_add(
-                        (::core::mem::transmute::<
-                            [u8; 19],
-                            [::core::ffi::c_char; 19],
-                        >(
-                            *b"HTTP_AUTHORIZATION\0",
-                        )[(::core::mem::size_of::<[::core::ffi::c_char; 19]>() as usize)
+                        ({ const __S: &[u8; 19] = b"HTTP_AUTHORIZATION\0"; let mut __a = [0 as ::core::ffi::c_char; 19]; let mut __i = 0usize; while __i < 19 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 19]>() as usize)
                             .wrapping_sub(1 as usize)
                             .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
                             << 2 as ::core::ffi::c_int,
@@ -5497,23 +5027,13 @@ unsafe fn init_request_info() {
             ((({ const __S: &[u8; 10] = b"PHP_VALUE\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint)
                 << 2 as ::core::ffi::c_int)
                 .wrapping_add(
-                    (::core::mem::transmute::<
-                        [u8; 10],
-                        [::core::ffi::c_char; 10],
-                    >(
-                        *b"PHP_VALUE\0",
-                    )[(::core::mem::size_of::<[::core::ffi::c_char; 10]>() as usize)
+                    ({ const __S: &[u8; 10] = b"PHP_VALUE\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 10]>() as usize)
                         .wrapping_sub(1 as usize)
                         .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                         << 4 as ::core::ffi::c_int,
                 )
                 .wrapping_add(
-                    (::core::mem::transmute::<
-                        [u8; 10],
-                        [::core::ffi::c_char; 10],
-                    >(
-                        *b"PHP_VALUE\0",
-                    )[(::core::mem::size_of::<[::core::ffi::c_char; 10]>() as usize)
+                    ({ const __S: &[u8; 10] = b"PHP_VALUE\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 10]>() as usize)
                         .wrapping_sub(1 as usize)
                         .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
                         << 2 as ::core::ffi::c_int,
@@ -5567,23 +5087,13 @@ unsafe fn init_request_info() {
             ((({ const __S: &[u8; 16] = b"PHP_ADMIN_VALUE\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                 as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                 .wrapping_add(
-                    (::core::mem::transmute::<
-                        [u8; 16],
-                        [::core::ffi::c_char; 16],
-                    >(
-                        *b"PHP_ADMIN_VALUE\0",
-                    )[(::core::mem::size_of::<[::core::ffi::c_char; 16]>() as usize)
+                    ({ const __S: &[u8; 16] = b"PHP_ADMIN_VALUE\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 16]>() as usize)
                         .wrapping_sub(1 as usize)
                         .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                         << 4 as ::core::ffi::c_int,
                 )
                 .wrapping_add(
-                    (::core::mem::transmute::<
-                        [u8; 16],
-                        [::core::ffi::c_char; 16],
-                    >(
-                        *b"PHP_ADMIN_VALUE\0",
-                    )[(::core::mem::size_of::<[::core::ffi::c_char; 16]>() as usize)
+                    ({ const __S: &[u8; 16] = b"PHP_ADMIN_VALUE\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 16]>() as usize)
                         .wrapping_sub(1 as usize)
                         .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
                         << 2 as ::core::ffi::c_int,

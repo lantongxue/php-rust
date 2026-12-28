@@ -3179,14 +3179,10 @@ unsafe fn lxb_url_parse_basic_h(
                                 inside_bracket = false_0 != 0;
                             }
                             37 => {
-                                opt = ::core::mem::transmute::<
-                                    ::core::ffi::c_uint,
-                                    lxb_url_host_opt_t,
-                                >(
+                                opt = (
                                     opt as ::core::ffi::c_uint
                                         | LXB_URL_HOST_OPT_DECODE as ::core::ffi::c_int
-                                            as ::core::ffi::c_uint,
-                                );
+                                            as ::core::ffi::c_uint);
                             }
                             88 | 120 => {
                                 if p.offset(4 as ::core::ffi::c_int as isize) <= end
@@ -3199,27 +3195,19 @@ unsafe fn lxb_url_parse_basic_h(
                                     && *p.offset(3 as ::core::ffi::c_int as isize)
                                         as ::core::ffi::c_int == '-' as i32
                                 {
-                                    opt = ::core::mem::transmute::<
-                                        ::core::ffi::c_uint,
-                                        lxb_url_host_opt_t,
-                                    >(
+                                    opt = (
                                         opt as ::core::ffi::c_uint
                                             | LXB_URL_HOST_OPT_IDNA as ::core::ffi::c_int
-                                                as ::core::ffi::c_uint,
-                                    );
+                                                as ::core::ffi::c_uint);
                                     p = p.offset(3 as ::core::ffi::c_int as isize);
                                 }
                             }
                             _ => {
                                 if c as ::core::ffi::c_int >= 0x80 as ::core::ffi::c_int {
-                                    opt = ::core::mem::transmute::<
-                                        ::core::ffi::c_uint,
-                                        lxb_url_host_opt_t,
-                                    >(
+                                    opt = (
                                         opt as ::core::ffi::c_uint
                                             | LXB_URL_HOST_OPT_IDNA as ::core::ffi::c_int
-                                                as ::core::ffi::c_uint,
-                                    );
+                                                as ::core::ffi::c_uint);
                                 }
                             }
                         }
@@ -3603,14 +3591,10 @@ unsafe fn lxb_url_parse_basic_h(
                                 match current_block {
                                     13589160046733451419 => {
                                         p = p.offset(1 as ::core::ffi::c_int as isize);
-                                        opt = ::core::mem::transmute::<
-                                            ::core::ffi::c_uint,
-                                            lxb_url_host_opt_t,
-                                        >(
+                                        opt = (
                                             opt as ::core::ffi::c_uint
                                                 | LXB_URL_HOST_OPT_DECODE as ::core::ffi::c_int
-                                                    as ::core::ffi::c_uint,
-                                        );
+                                                    as ::core::ffi::c_uint);
                                         continue;
                                     }
                                     17098077273159837533 => {
@@ -3624,14 +3608,10 @@ unsafe fn lxb_url_parse_basic_h(
                                             && *p.offset(3 as ::core::ffi::c_int as isize)
                                                 as ::core::ffi::c_int == '-' as i32
                                         {
-                                            opt = ::core::mem::transmute::<
-                                                ::core::ffi::c_uint,
-                                                lxb_url_host_opt_t,
-                                            >(
+                                            opt = (
                                                 opt as ::core::ffi::c_uint
                                                     | LXB_URL_HOST_OPT_IDNA as ::core::ffi::c_int
-                                                        as ::core::ffi::c_uint,
-                                            );
+                                                        as ::core::ffi::c_uint);
                                             p = p.offset(3 as ::core::ffi::c_int as isize);
                                         }
                                         p = p.offset(1 as ::core::ffi::c_int as isize);
@@ -3639,14 +3619,10 @@ unsafe fn lxb_url_parse_basic_h(
                                     }
                                     _ => {
                                         if *p as ::core::ffi::c_int >= 0x80 as ::core::ffi::c_int {
-                                            opt = ::core::mem::transmute::<
-                                                ::core::ffi::c_uint,
-                                                lxb_url_host_opt_t,
-                                            >(
+                                            opt = (
                                                 opt as ::core::ffi::c_uint
                                                     | LXB_URL_HOST_OPT_IDNA as ::core::ffi::c_int
-                                                        as ::core::ffi::c_uint,
-                                            );
+                                                        as ::core::ffi::c_uint);
                                         }
                                         p = p.offset(1 as ::core::ffi::c_int as isize);
                                         continue;
@@ -3658,14 +3634,10 @@ unsafe fn lxb_url_parse_basic_h(
                                 match current_block {
                                     13589160046733451419 => {
                                         p = p.offset(1 as ::core::ffi::c_int as isize);
-                                        opt = ::core::mem::transmute::<
-                                            ::core::ffi::c_uint,
-                                            lxb_url_host_opt_t,
-                                        >(
+                                        opt = (
                                             opt as ::core::ffi::c_uint
                                                 | LXB_URL_HOST_OPT_DECODE as ::core::ffi::c_int
-                                                    as ::core::ffi::c_uint,
-                                        );
+                                                    as ::core::ffi::c_uint);
                                         continue;
                                     }
                                     17098077273159837533 => {
@@ -3679,14 +3651,10 @@ unsafe fn lxb_url_parse_basic_h(
                                             && *p.offset(3 as ::core::ffi::c_int as isize)
                                                 as ::core::ffi::c_int == '-' as i32
                                         {
-                                            opt = ::core::mem::transmute::<
-                                                ::core::ffi::c_uint,
-                                                lxb_url_host_opt_t,
-                                            >(
+                                            opt = (
                                                 opt as ::core::ffi::c_uint
                                                     | LXB_URL_HOST_OPT_IDNA as ::core::ffi::c_int
-                                                        as ::core::ffi::c_uint,
-                                            );
+                                                        as ::core::ffi::c_uint);
                                             p = p.offset(3 as ::core::ffi::c_int as isize);
                                         }
                                         p = p.offset(1 as ::core::ffi::c_int as isize);
@@ -3694,14 +3662,10 @@ unsafe fn lxb_url_parse_basic_h(
                                     }
                                     _ => {
                                         if *p as ::core::ffi::c_int >= 0x80 as ::core::ffi::c_int {
-                                            opt = ::core::mem::transmute::<
-                                                ::core::ffi::c_uint,
-                                                lxb_url_host_opt_t,
-                                            >(
+                                            opt = (
                                                 opt as ::core::ffi::c_uint
                                                     | LXB_URL_HOST_OPT_IDNA as ::core::ffi::c_int
-                                                        as ::core::ffi::c_uint,
-                                            );
+                                                        as ::core::ffi::c_uint);
                                         }
                                         p = p.offset(1 as ::core::ffi::c_int as isize);
                                         continue;
@@ -3713,14 +3677,10 @@ unsafe fn lxb_url_parse_basic_h(
                                 match current_block {
                                     13589160046733451419 => {
                                         p = p.offset(1 as ::core::ffi::c_int as isize);
-                                        opt = ::core::mem::transmute::<
-                                            ::core::ffi::c_uint,
-                                            lxb_url_host_opt_t,
-                                        >(
+                                        opt = (
                                             opt as ::core::ffi::c_uint
                                                 | LXB_URL_HOST_OPT_DECODE as ::core::ffi::c_int
-                                                    as ::core::ffi::c_uint,
-                                        );
+                                                    as ::core::ffi::c_uint);
                                         continue;
                                     }
                                     17098077273159837533 => {
@@ -3734,14 +3694,10 @@ unsafe fn lxb_url_parse_basic_h(
                                             && *p.offset(3 as ::core::ffi::c_int as isize)
                                                 as ::core::ffi::c_int == '-' as i32
                                         {
-                                            opt = ::core::mem::transmute::<
-                                                ::core::ffi::c_uint,
-                                                lxb_url_host_opt_t,
-                                            >(
+                                            opt = (
                                                 opt as ::core::ffi::c_uint
                                                     | LXB_URL_HOST_OPT_IDNA as ::core::ffi::c_int
-                                                        as ::core::ffi::c_uint,
-                                            );
+                                                        as ::core::ffi::c_uint);
                                             p = p.offset(3 as ::core::ffi::c_int as isize);
                                         }
                                         p = p.offset(1 as ::core::ffi::c_int as isize);
@@ -3749,14 +3705,10 @@ unsafe fn lxb_url_parse_basic_h(
                                     }
                                     _ => {
                                         if *p as ::core::ffi::c_int >= 0x80 as ::core::ffi::c_int {
-                                            opt = ::core::mem::transmute::<
-                                                ::core::ffi::c_uint,
-                                                lxb_url_host_opt_t,
-                                            >(
+                                            opt = (
                                                 opt as ::core::ffi::c_uint
                                                     | LXB_URL_HOST_OPT_IDNA as ::core::ffi::c_int
-                                                        as ::core::ffi::c_uint,
-                                            );
+                                                        as ::core::ffi::c_uint);
                                         }
                                         p = p.offset(1 as ::core::ffi::c_int as isize);
                                         continue;
@@ -6572,14 +6524,10 @@ unsafe fn lxb_url_percent_decode(
                         as usize] as ::core::ffi::c_int) as lxb_char_t;
                 p = p.offset(2 as ::core::ffi::c_int as isize);
                 if c as ::core::ffi::c_int >= 0x80 as ::core::ffi::c_int {
-                    *opt = ::core::mem::transmute::<
-                        ::core::ffi::c_uint,
-                        lxb_url_host_opt_t,
-                    >(
+                    *opt = (
                         *opt as ::core::ffi::c_uint
                             | LXB_URL_HOST_OPT_IDNA as ::core::ffi::c_int
-                                as ::core::ffi::c_uint,
-                    );
+                                as ::core::ffi::c_uint);
                 }
             }
             let fresh26 = dp;
@@ -6731,10 +6679,7 @@ pub unsafe extern "C" fn lxb_url_api_href_set(
         idna: ::core::ptr::null_mut::<lxb_unicode_idna_t>(),
         buffer: ::core::ptr::null_mut::<lxb_char_t>(),
     };
-    let tmp: [lxb_char_t; 1] = ::core::mem::transmute::<
-        [u8; 1],
-        [lxb_char_t; 1],
-    >(*b"\0");
+    let tmp: [lxb_char_t; 1] = (*b"\0");
     if php_zend_type_core::ptr_is_absent(href.is_null()) {
         href = &raw const tmp as *const lxb_char_t;
         length = 0 as size_t;
@@ -6783,10 +6728,7 @@ pub unsafe extern "C" fn lxb_url_api_protocol_set(
         idna: ::core::ptr::null_mut::<lxb_unicode_idna_t>(),
         buffer: ::core::ptr::null_mut::<lxb_char_t>(),
     };
-    let tmp: [lxb_char_t; 1] = ::core::mem::transmute::<
-        [u8; 1],
-        [lxb_char_t; 1],
-    >(*b"\0");
+    let tmp: [lxb_char_t; 1] = (*b"\0");
     if php_zend_type_core::ptr_is_absent(protocol.is_null()) {
         protocol = &raw const tmp as *const lxb_char_t;
         length = 0 as size_t;
@@ -6900,10 +6842,7 @@ unsafe fn lxb_url_host_set_h(
         idna: ::core::ptr::null_mut::<lxb_unicode_idna_t>(),
         buffer: ::core::ptr::null_mut::<lxb_char_t>(),
     };
-    let tmp: [lxb_char_t; 1] = ::core::mem::transmute::<
-        [u8; 1],
-        [lxb_char_t; 1],
-    >(*b"\0");
+    let tmp: [lxb_char_t; 1] = (*b"\0");
     if (*url).path.opaque {
         return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
@@ -7007,10 +6946,7 @@ pub unsafe extern "C" fn lxb_url_api_pathname_set(
         idna: ::core::ptr::null_mut::<lxb_unicode_idna_t>(),
         buffer: ::core::ptr::null_mut::<lxb_char_t>(),
     };
-    let tmp: [lxb_char_t; 1] = ::core::mem::transmute::<
-        [u8; 1],
-        [lxb_char_t; 1],
-    >(*b"\0");
+    let tmp: [lxb_char_t; 1] = (*b"\0");
     if (*url).path.opaque {
         return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }

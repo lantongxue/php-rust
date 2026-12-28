@@ -85,10 +85,7 @@ static mut lxb_ns_res_data: [lxb_ns_data_t; 8] = unsafe {
         lxb_ns_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 0 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -101,10 +98,7 @@ static mut lxb_ns_res_data: [lxb_ns_data_t; 8] = unsafe {
         lxb_ns_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 0 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -205,10 +199,7 @@ static mut lxb_ns_prefix_res_data: [lxb_ns_prefix_data_t; 8] = unsafe {
         lxb_ns_prefix_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"#undef\0\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"#undef\0\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 6 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -221,10 +212,7 @@ static mut lxb_ns_prefix_res_data: [lxb_ns_prefix_data_t; 8] = unsafe {
         lxb_ns_prefix_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"#any\0\0\0\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"#any\0\0\0\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 4 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -237,10 +225,7 @@ static mut lxb_ns_prefix_res_data: [lxb_ns_prefix_data_t; 8] = unsafe {
         lxb_ns_prefix_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"html\0\0\0\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"html\0\0\0\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 4 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -253,10 +238,7 @@ static mut lxb_ns_prefix_res_data: [lxb_ns_prefix_data_t; 8] = unsafe {
         lxb_ns_prefix_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"math\0\0\0\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"math\0\0\0\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 4 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -269,10 +251,7 @@ static mut lxb_ns_prefix_res_data: [lxb_ns_prefix_data_t; 8] = unsafe {
         lxb_ns_prefix_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"svg\0\0\0\0\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"svg\0\0\0\0\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 3 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -285,10 +264,7 @@ static mut lxb_ns_prefix_res_data: [lxb_ns_prefix_data_t; 8] = unsafe {
         lxb_ns_prefix_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"xlink\0\0\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"xlink\0\0\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 5 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -301,10 +277,7 @@ static mut lxb_ns_prefix_res_data: [lxb_ns_prefix_data_t; 8] = unsafe {
         lxb_ns_prefix_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"xml\0\0\0\0\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"xml\0\0\0\0\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 3 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -317,10 +290,7 @@ static mut lxb_ns_prefix_res_data: [lxb_ns_prefix_data_t; 8] = unsafe {
         lxb_ns_prefix_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"xmlns\0\0\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"xmlns\0\0\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 5 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()

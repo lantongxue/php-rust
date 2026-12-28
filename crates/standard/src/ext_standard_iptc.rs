@@ -589,9 +589,7 @@ pub unsafe extern "C" fn zif_iptcembed(
 ) {
     let mut current_block: u64;
     let mut psheader: [::core::ffi::c_char; 29] =
-        ::core::mem::transmute::<[u8; 29], [::core::ffi::c_char; 29]>(
-            *b"\xFF\xED\0\0Photoshop 3.0\08BIM\x04\x04\0\0\0\0\0",
-        );
+        { const __S: &[u8; 29] = b"\xFF\xED\0\0Photoshop 3.0\08BIM\x04\x04\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 29]; let mut __i = 0usize; while __i < 29 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     let mut iptcdata: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut jpeg_file: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut iptcdata_len: size_t = 0;

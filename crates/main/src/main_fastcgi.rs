@@ -1715,24 +1715,14 @@ unsafe fn fcgi_read_request(
                         ((({ const __S: &[u8; 10] = b"FCGI_ROLE\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                             as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                             .wrapping_add(
-                                (::core::mem::transmute::<
-                                    [u8; 10],
-                                    [::core::ffi::c_char; 10],
-                                >(
-                                    *b"FCGI_ROLE\0",
-                                )[(::core::mem::size_of::<[::core::ffi::c_char; 10]>()
+                                ({ const __S: &[u8; 10] = b"FCGI_ROLE\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 10]>()
                                     as usize)
                                     .wrapping_sub(1 as usize)
                                     .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                                     << 4 as ::core::ffi::c_int,
                             )
                             .wrapping_add(
-                                (::core::mem::transmute::<
-                                    [u8; 10],
-                                    [::core::ffi::c_char; 10],
-                                >(
-                                    *b"FCGI_ROLE\0",
-                                )[(::core::mem::size_of::<[::core::ffi::c_char; 10]>()
+                                ({ const __S: &[u8; 10] = b"FCGI_ROLE\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 10]>()
                                     as usize)
                                     .wrapping_sub(1 as usize)
                                     .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
@@ -1767,24 +1757,14 @@ unsafe fn fcgi_read_request(
                         ((({ const __S: &[u8; 10] = b"FCGI_ROLE\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                             as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                             .wrapping_add(
-                                (::core::mem::transmute::<
-                                    [u8; 10],
-                                    [::core::ffi::c_char; 10],
-                                >(
-                                    *b"FCGI_ROLE\0",
-                                )[(::core::mem::size_of::<[::core::ffi::c_char; 10]>()
+                                ({ const __S: &[u8; 10] = b"FCGI_ROLE\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 10]>()
                                     as usize)
                                     .wrapping_sub(1 as usize)
                                     .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                                     << 4 as ::core::ffi::c_int,
                             )
                             .wrapping_add(
-                                (::core::mem::transmute::<
-                                    [u8; 10],
-                                    [::core::ffi::c_char; 10],
-                                >(
-                                    *b"FCGI_ROLE\0",
-                                )[(::core::mem::size_of::<[::core::ffi::c_char; 10]>()
+                                ({ const __S: &[u8; 10] = b"FCGI_ROLE\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 10]>()
                                     as usize)
                                     .wrapping_sub(1 as usize)
                                     .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)
@@ -1819,24 +1799,14 @@ unsafe fn fcgi_read_request(
                         ((({ const __S: &[u8; 10] = b"FCGI_ROLE\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize]
                             as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int)
                             .wrapping_add(
-                                (::core::mem::transmute::<
-                                    [u8; 10],
-                                    [::core::ffi::c_char; 10],
-                                >(
-                                    *b"FCGI_ROLE\0",
-                                )[(::core::mem::size_of::<[::core::ffi::c_char; 10]>()
+                                ({ const __S: &[u8; 10] = b"FCGI_ROLE\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 10]>()
                                     as usize)
                                     .wrapping_sub(1 as usize)
                                     .wrapping_sub(2 as usize) as usize] as ::core::ffi::c_uint)
                                     << 4 as ::core::ffi::c_int,
                             )
                             .wrapping_add(
-                                (::core::mem::transmute::<
-                                    [u8; 10],
-                                    [::core::ffi::c_char; 10],
-                                >(
-                                    *b"FCGI_ROLE\0",
-                                )[(::core::mem::size_of::<[::core::ffi::c_char; 10]>()
+                                ({ const __S: &[u8; 10] = b"FCGI_ROLE\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(::core::mem::size_of::<[::core::ffi::c_char; 10]>()
                                     as usize)
                                     .wrapping_sub(1 as usize)
                                     .wrapping_sub(1 as usize) as usize] as ::core::ffi::c_uint)

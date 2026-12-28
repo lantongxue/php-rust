@@ -11770,18 +11770,14 @@ unsafe fn html_numeric_entity_encode(
                     if hex {
                         while php_zend_type_core::value_is_positive(w) {
                             p = p.offset(-1);
-                            *p = ::core::mem::transmute::<[u8; 17], [::core::ffi::c_char; 17]>(
-                                *b"0123456789ABCDEF\0",
-                            )[(w & 0xf as uint32_t) as usize]
+                            *p = { const __S: &[u8; 17] = b"0123456789ABCDEF\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(w & 0xf as uint32_t) as usize]
                                 as ::core::ffi::c_uchar;
                             w >>= 4 as ::core::ffi::c_int;
                         }
                     } else {
                         while php_zend_type_core::value_is_positive(w) {
                             p = p.offset(-1);
-                            *p = ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(
-                                *b"0123456789\0",
-                            )[w.wrapping_rem(10 as uint32_t) as usize]
+                            *p = { const __S: &[u8; 11] = b"0123456789\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[w.wrapping_rem(10 as uint32_t) as usize]
                                 as ::core::ffi::c_uchar;
                             w = w.wrapping_div(10 as uint32_t);
                         }
@@ -15555,13 +15551,9 @@ unsafe fn transfer_encode_mime_bytes(
                 out = mb_convert_buf_add3(
                     out,
                     '=' as i32 as ::core::ffi::c_char,
-                    ::core::mem::transmute::<[u8; 17], [::core::ffi::c_char; 17]>(
-                        *b"0123456789ABCDEF\0",
-                    )[(c_0 as ::core::ffi::c_int >> 4 as ::core::ffi::c_int
+                    { const __S: &[u8; 17] = b"0123456789ABCDEF\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(c_0 as ::core::ffi::c_int >> 4 as ::core::ffi::c_int
                         & 0xf as ::core::ffi::c_int) as usize],
-                    ::core::mem::transmute::<[u8; 17], [::core::ffi::c_char; 17]>(
-                        *b"0123456789ABCDEF\0",
-                    )[(c_0 as ::core::ffi::c_int & 0xf as ::core::ffi::c_int) as usize],
+                    { const __S: &[u8; 17] = b"0123456789ABCDEF\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(c_0 as ::core::ffi::c_int & 0xf as ::core::ffi::c_int) as usize],
                 );
             } else {
                 out = mb_convert_buf_add(out, c_0 as ::core::ffi::c_char);

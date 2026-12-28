@@ -629,9 +629,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_html_enc(
                 *p_0 = '\0' as i32;
                 loop {
                     p_0 = p_0.offset(-1);
-                    *p_0 = ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(
-                        *b"0123456789\0",
-                    )[uc.wrapping_rem(10 as ::core::ffi::c_uint) as usize]
+                    *p_0 = { const __S: &[u8; 11] = b"0123456789\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[uc.wrapping_rem(10 as ::core::ffi::c_uint) as usize]
                         as ::core::ffi::c_int;
                     uc = uc.wrapping_div(10 as ::core::ffi::c_uint);
                     if !(php_zend_type_core::value_is_nonzero(uc)) {
@@ -1367,9 +1365,7 @@ unsafe extern "C" fn mb_wchar_to_htmlent(
                                     as usize as isize);
                         while php_zend_type_core::value_is_nonzero(w) {
                             converted = converted.offset(-1);
-                            *converted = ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(
-                                *b"0123456789\0",
-                            )[w.wrapping_rem(10 as uint32_t) as usize]
+                            *converted = { const __S: &[u8; 11] = b"0123456789\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[w.wrapping_rem(10 as uint32_t) as usize]
                                 as ::core::ffi::c_uchar;
                             w = w.wrapping_div(10 as uint32_t);
                         }

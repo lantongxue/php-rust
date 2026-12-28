@@ -117,12 +117,7 @@ pub unsafe extern "C" fn uriParseIpSixAddressMmA(
             _ => {}
         }
     }
-    let mut candidate: [::core::ffi::c_char; 44] = ::core::mem::transmute::<
-        [u8; 44],
-        [::core::ffi::c_char; 44],
-    >(
-        *b"//[\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0",
-    );
+    let mut candidate: [::core::ffi::c_char; 44] = { const __S: &[u8; 44] = b"//[\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 44]; let mut __i = 0usize; while __i < 44 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     let inputLenChars: size_t = afterLast.offset_from(first) as ::core::ffi::c_long
         as size_t;
     if inputLenChars > URI_MAX_IP6_LEN as size_t {

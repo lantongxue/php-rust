@@ -299,10 +299,7 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
         lxb_dom_attr_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"#undef\0\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"#undef\0\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 6 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -315,10 +312,7 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
         lxb_dom_attr_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"active\0\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"active\0\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 6 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -331,10 +325,7 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
         lxb_dom_attr_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"alt\0\0\0\0\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"alt\0\0\0\0\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 3 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -347,10 +338,7 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
         lxb_dom_attr_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"charset\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"charset\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 7 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -363,10 +351,7 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
         lxb_dom_attr_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"checked\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"checked\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 7 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -379,10 +364,7 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
         lxb_dom_attr_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"class\0\0\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"class\0\0\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 5 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -395,10 +377,7 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
         lxb_dom_attr_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"color\0\0\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"color\0\0\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 5 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -411,10 +390,7 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
         lxb_dom_attr_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"content\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"content\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 7 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -427,10 +403,7 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
         lxb_dom_attr_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"dir\0\0\0\0\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"dir\0\0\0\0\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 3 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -443,10 +416,7 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
         lxb_dom_attr_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"disabled\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"disabled\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 8 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -459,10 +429,7 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
         lxb_dom_attr_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"face\0\0\0\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"face\0\0\0\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 4 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -475,10 +442,7 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
         lxb_dom_attr_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"focus\0\0\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"focus\0\0\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 5 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -491,10 +455,7 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
         lxb_dom_attr_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"for\0\0\0\0\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"for\0\0\0\0\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 3 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -507,10 +468,7 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
         lxb_dom_attr_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"height\0\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"height\0\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 6 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -523,10 +481,7 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
         lxb_dom_attr_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"hover\0\0\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"hover\0\0\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 5 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -539,10 +494,7 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
         lxb_dom_attr_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"href\0\0\0\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"href\0\0\0\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 4 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -555,10 +507,7 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
         lxb_dom_attr_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"html\0\0\0\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"html\0\0\0\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 4 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -571,10 +520,7 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
         lxb_dom_attr_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"http-equiv\0\0\0\0\0\0\0"),
+                    short_str: (*b"http-equiv\0\0\0\0\0\0\0"),
                 },
                 length: 10 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -587,10 +533,7 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
         lxb_dom_attr_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"id\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"id\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 2 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -603,10 +546,7 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
         lxb_dom_attr_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"is\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"is\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 2 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -619,10 +559,7 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
         lxb_dom_attr_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"maxlength\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"maxlength\0\0\0\0\0\0\0\0"),
                 },
                 length: 9 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -635,10 +572,7 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
         lxb_dom_attr_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"multiple\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"multiple\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 8 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -651,10 +585,7 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
         lxb_dom_attr_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"placeholder\0\0\0\0\0\0"),
+                    short_str: (*b"placeholder\0\0\0\0\0\0"),
                 },
                 length: 11 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -667,10 +598,7 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
         lxb_dom_attr_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"pool\0\0\0\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"pool\0\0\0\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 4 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -683,10 +611,7 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
         lxb_dom_attr_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"public\0\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"public\0\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 6 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -699,10 +624,7 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
         lxb_dom_attr_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"readonly\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"readonly\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 8 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -715,10 +637,7 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
         lxb_dom_attr_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"required\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"required\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 8 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -731,10 +650,7 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
         lxb_dom_attr_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"scheme\0\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"scheme\0\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 6 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -747,10 +663,7 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
         lxb_dom_attr_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"selected\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"selected\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 8 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -763,10 +676,7 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
         lxb_dom_attr_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"size\0\0\0\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"size\0\0\0\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 4 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -779,10 +689,7 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
         lxb_dom_attr_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"slot\0\0\0\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"slot\0\0\0\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 4 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -795,10 +702,7 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
         lxb_dom_attr_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"src\0\0\0\0\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"src\0\0\0\0\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 3 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -811,10 +715,7 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
         lxb_dom_attr_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"style\0\0\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"style\0\0\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 5 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -827,10 +728,7 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
         lxb_dom_attr_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"system\0\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"system\0\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 6 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -843,10 +741,7 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
         lxb_dom_attr_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"title\0\0\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"title\0\0\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 5 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -859,10 +754,7 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
         lxb_dom_attr_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"type\0\0\0\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"type\0\0\0\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 4 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()
@@ -875,10 +767,7 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
         lxb_dom_attr_data_t {
             entry: lexbor_hash_entry {
                 u: php_lexbor_layout::LexborHashEntryU {
-                    short_str: ::core::mem::transmute::<
-                        [u8; 17],
-                        [lxb_char_t; 17],
-                    >(*b"width\0\0\0\0\0\0\0\0\0\0\0\0"),
+                    short_str: (*b"width\0\0\0\0\0\0\0\0\0\0\0\0"),
                 },
                 length: 5 as size_t,
                 next: ::core::ptr::null::<lexbor_hash_entry_t>()

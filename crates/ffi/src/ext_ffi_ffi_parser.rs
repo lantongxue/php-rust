@@ -10353,12 +10353,7 @@ unsafe extern "C" fn synpred_6(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_in
 unsafe extern "C" fn parse_declarations(
     mut sym: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    while ::core::mem::transmute::<
-        [u8; 14],
-        [::core::ffi::c_char; 14],
-    >(
-        *b"\x82\xFF\xFF\xFF\xFFG\xF0\x0F\0\0\0\x02\0\0",
-    )[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
+    while { const __S: &[u8; 14] = b"\x82\xFF\xFF\xFF\xFFG\xF0\x0F\0\0\0\x02\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
         & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
     {
         let mut common_dcl: zend_ffi_dcl = _zend_ffi_dcl {
@@ -10415,12 +10410,7 @@ unsafe extern "C" fn parse_declarations(
                 }
                 sym = get_sym();
             }
-            if ::core::mem::transmute::<
-                [u8; 14],
-                [::core::ffi::c_char; 14],
-            >(
-                *b"\0\0\0\0\0\0\xF0\x0F\0\0\0\0\0\0",
-            )[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
+            if { const __S: &[u8; 14] = b"\0\0\0\0\0\0\xF0\x0F\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
                 & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
             {
                 sym = parse_attributes(sym, &raw mut dcl);
@@ -10438,12 +10428,7 @@ unsafe extern "C" fn parse_declarations(
                     &raw mut name,
                     &raw mut name_len,
                 );
-                if ::core::mem::transmute::<
-                    [u8; 14],
-                    [::core::ffi::c_char; 14],
-                >(
-                    *b"\0\0\0\0\0\0\xF0\x0F\0\0\0\0\0\0",
-                )[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
+                if { const __S: &[u8; 14] = b"\0\0\0\0\0\0\xF0\x0F\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
                     & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
                 {
                     sym = parse_attributes(sym, &raw mut dcl);
@@ -10550,12 +10535,7 @@ unsafe extern "C" fn parse_declaration_specifiers(
                     );
                 }
                 sym = get_sym();
-                if ::core::mem::transmute::<
-                    [u8; 14],
-                    [::core::ffi::c_char; 14],
-                >(
-                    *b"\x02\0\xFE\xFF\xFFG\xF0\x0F\0\0\0\x02\0\0",
-                )[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
+                if { const __S: &[u8; 14] = b"\x02\0\xFE\xFF\xFFG\xF0\x0F\0\0\0\x02\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
                     & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
                     && synpred_1(sym) != 0
                 {
@@ -10568,12 +10548,7 @@ unsafe extern "C" fn parse_declaration_specifiers(
                     };
                     sym = parse_type_name(sym, &raw mut align_dcl);
                     zend_ffi_align_as_type(dcl, &raw mut align_dcl);
-                } else if ::core::mem::transmute::<
-                    [u8; 14],
-                    [::core::ffi::c_char; 14],
-                >(
-                    *b"\x08\0\0\0\0\0\x01\0\x04\x18\xFF\xFE\0\0",
-                )[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
+                } else if { const __S: &[u8; 14] = b"\x08\0\0\0\0\0\x01\0\x04\x18\xFF\xFE\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
                     & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
                 {
                     let mut align_val: zend_ffi_val = _zend_ffi_val {
@@ -10646,12 +10621,7 @@ unsafe extern "C" fn parse_declaration_specifiers(
                 );
             }
         }
-        if !(::core::mem::transmute::<
-            [u8; 14],
-            [::core::ffi::c_char; 14],
-        >(
-            *b"\x80\xFF\xFF\xFF\xFFG\xF0\x0F\0\0\0\x02\0\0",
-        )[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
+        if !({ const __S: &[u8; 14] = b"\x80\xFF\xFF\xFF\xFFG\xF0\x0F\0\0\0\x02\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
             & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
             && (sym != YY_ID
                 || php_zend_type_core::flags_are_clear((*dcl).flags, ZEND_FFI_DCL_TYPE_SPECIFIERS as uint32_t)))
@@ -10669,30 +10639,15 @@ unsafe extern "C" fn parse_specifier_qualifier_list(
         sym = get_sym();
     }
     loop {
-        if ::core::mem::transmute::<
-            [u8; 14],
-            [::core::ffi::c_char; 14],
-        >(
-            *b"\0\0\0\xF8\xFFG\0\0\0\0\0\x02\0\0",
-        )[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
+        if { const __S: &[u8; 14] = b"\0\0\0\xF8\xFFG\0\0\0\0\0\x02\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
             & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
         {
             sym = parse_type_specifier(sym, dcl);
-        } else if ::core::mem::transmute::<
-            [u8; 14],
-            [::core::ffi::c_char; 14],
-        >(
-            *b"\0\0\xFE\x07\0\0\0\0\0\0\0\0\0\0",
-        )[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
+        } else if { const __S: &[u8; 14] = b"\0\0\xFE\x07\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
             & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
         {
             sym = parse_type_qualifier(sym, dcl);
-        } else if ::core::mem::transmute::<
-            [u8; 14],
-            [::core::ffi::c_char; 14],
-        >(
-            *b"\0\0\0\0\0\0\xF0\x0F\0\0\0\0\0\0",
-        )[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
+        } else if { const __S: &[u8; 14] = b"\0\0\0\0\0\0\xF0\x0F\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
             & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
         {
             sym = parse_attributes(sym, dcl);
@@ -10702,12 +10657,7 @@ unsafe extern "C" fn parse_specifier_qualifier_list(
                 sym,
             );
         }
-        if !(::core::mem::transmute::<
-            [u8; 14],
-            [::core::ffi::c_char; 14],
-        >(
-            *b"\0\0\xFE\xFF\xFFG\xF0\x0F\0\0\0\x02\0\0",
-        )[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
+        if !({ const __S: &[u8; 14] = b"\0\0\xFE\xFF\xFFG\xF0\x0F\0\0\0\x02\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
             & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
             && (sym != YY_ID
                 || zend_ffi_is_typedef_name(
@@ -10727,21 +10677,11 @@ unsafe extern "C" fn parse_type_qualifier_list(
     mut dcl: *mut zend_ffi_dcl,
 ) -> ::core::ffi::c_int {
     loop {
-        if ::core::mem::transmute::<
-            [u8; 14],
-            [::core::ffi::c_char; 14],
-        >(
-            *b"\0\0\xFE\x07\0\0\0\0\0\0\0\0\0\0",
-        )[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
+        if { const __S: &[u8; 14] = b"\0\0\xFE\x07\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
             & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
         {
             sym = parse_type_qualifier(sym, dcl);
-        } else if ::core::mem::transmute::<
-            [u8; 14],
-            [::core::ffi::c_char; 14],
-        >(
-            *b"\0\0\0\0\0\0\xF0\x0F\0\0\0\0\0\0",
-        )[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
+        } else if { const __S: &[u8; 14] = b"\0\0\0\0\0\0\xF0\x0F\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
             & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
         {
             sym = parse_attributes(sym, dcl);
@@ -10751,12 +10691,7 @@ unsafe extern "C" fn parse_type_qualifier_list(
                 sym,
             );
         }
-        if !(::core::mem::transmute::<
-            [u8; 14],
-            [::core::ffi::c_char; 14],
-        >(
-            *b"\0\0\xFE\x07\0\0\xF0\x0F\0\0\0\0\0\0",
-        )[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
+        if !({ const __S: &[u8; 14] = b"\0\0\xFE\x07\0\0\xF0\x0F\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
             & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0)
         {
             break;
@@ -11053,12 +10988,7 @@ unsafe extern "C" fn parse_struct_contents(
         );
     }
     sym = get_sym();
-    if ::core::mem::transmute::<
-        [u8; 14],
-        [::core::ffi::c_char; 14],
-    >(
-        *b"\x02\0\xFE\xFF\xFFG\xF0\x0F\0\0\0\x02\0\0",
-    )[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
+    if { const __S: &[u8; 14] = b"\x02\0\xFE\xFF\xFFG\xF0\x0F\0\0\0\x02\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
         & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
     {
         sym = parse_struct_declaration(sym, dcl);
@@ -11083,12 +11013,7 @@ unsafe extern "C" fn parse_struct_contents(
             }
             match current_block {
                 5290605667564693645 => {
-                    if ::core::mem::transmute::<
-                        [u8; 14],
-                        [::core::ffi::c_char; 14],
-                    >(
-                        *b"\x02\0\xFE\xFF\xFFG\xF0\x0F\0\0\0\x02\0\0",
-                    )[(sym2 >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
+                    if { const __S: &[u8; 14] = b"\x02\0\xFE\xFF\xFFG\xF0\x0F\0\0\0\x02\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym2 >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
                         & (1 as ::core::ffi::c_int) << (sym2 & 0x7 as ::core::ffi::c_int)
                         != 0
                     {
@@ -11160,12 +11085,7 @@ unsafe extern "C" fn parse_struct_declaration(
         while sym == YY__COMMA {
             sym = get_sym();
             let mut field_dcl: zend_ffi_dcl = base_field_dcl;
-            if ::core::mem::transmute::<
-                [u8; 14],
-                [::core::ffi::c_char; 14],
-            >(
-                *b"\0\0\0\0\0\0\xF0\x0F\0\0\0\0\0\0",
-            )[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
+            if { const __S: &[u8; 14] = b"\0\0\0\0\0\0\xF0\x0F\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
                 & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
             {
                 sym = parse_attributes(sym, &raw mut field_dcl);
@@ -11195,31 +11115,16 @@ unsafe extern "C" fn parse_struct_declarator(
         if sym == YY__COLON {
             sym = get_sym();
             sym = parse_constant_expression(sym, &raw mut bits);
-            if ::core::mem::transmute::<
-                [u8; 14],
-                [::core::ffi::c_char; 14],
-            >(
-                *b"\0\0\0\0\0\0\xF0\x0F\0\0\0\0\0\0",
-            )[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
+            if { const __S: &[u8; 14] = b"\0\0\0\0\0\0\xF0\x0F\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
                 & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
             {
                 sym = parse_attributes(sym, field_dcl);
             }
             zend_ffi_add_bit_field(struct_dcl, name, name_len, field_dcl, &raw mut bits);
-        } else if ::core::mem::transmute::<
-            [u8; 14],
-            [::core::ffi::c_char; 14],
-        >(
-            *b"`\0\0\0\0\x10\xF0\x0F\0\0\0\0\0\0",
-        )[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
+        } else if { const __S: &[u8; 14] = b"`\0\0\0\0\x10\xF0\x0F\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
             & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
         {
-            if ::core::mem::transmute::<
-                [u8; 14],
-                [::core::ffi::c_char; 14],
-            >(
-                *b"\0\0\0\0\0\0\xF0\x0F\0\0\0\0\0\0",
-            )[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
+            if { const __S: &[u8; 14] = b"\0\0\0\0\0\0\xF0\x0F\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
                 & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
             {
                 sym = parse_attributes(sym, field_dcl);
@@ -11281,22 +11186,12 @@ unsafe extern "C" fn parse_enum_specifier(
                 );
             }
             sym = get_sym();
-            if ::core::mem::transmute::<
-                [u8; 14],
-                [::core::ffi::c_char; 14],
-            >(
-                *b"\0\0\0\0\0\0\xF0\x0F\0\0\0\0\0\0",
-            )[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
+            if { const __S: &[u8; 14] = b"\0\0\0\0\0\0\xF0\x0F\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
                 & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
             {
                 sym = parse_attributes(sym, dcl);
             }
-        } else if ::core::mem::transmute::<
-            [u8; 14],
-            [::core::ffi::c_char; 14],
-        >(
-            *b"\xF9\xFF\xFF\xFF\xFFw\xF3\x0F\0\0\0\x02\0\0",
-        )[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
+        } else if { const __S: &[u8; 14] = b"\xF9\xFF\xFF\xFF\xFFw\xF3\x0F\0\0\0\x02\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
             & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
         {
             zend_ffi_declare_tag(name, name_len, dcl, true);
@@ -11317,12 +11212,7 @@ unsafe extern "C" fn parse_enum_specifier(
             );
         }
         sym = get_sym();
-        if ::core::mem::transmute::<
-            [u8; 14],
-            [::core::ffi::c_char; 14],
-        >(
-            *b"\0\0\0\0\0\0\xF0\x0F\0\0\0\0\0\0",
-        )[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
+        if { const __S: &[u8; 14] = b"\0\0\0\0\0\0\xF0\x0F\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
             & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
         {
             sym = parse_attributes(sym, dcl);
@@ -11442,12 +11332,7 @@ unsafe extern "C" fn parse_declarator(
         sym = parse_ID(sym, name, name_len);
     } else if sym == YY__LPAREN {
         sym = get_sym();
-        if ::core::mem::transmute::<
-            [u8; 14],
-            [::core::ffi::c_char; 14],
-        >(
-            *b"\0\0\0\0\0\0\xF0\x0F\0\0\0\0\0\0",
-        )[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
+        if { const __S: &[u8; 14] = b"\0\0\0\0\0\0\xF0\x0F\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
             & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
         {
             sym = parse_attributes(sym, &raw mut nested_dcl);
@@ -11489,12 +11374,7 @@ unsafe extern "C" fn parse_abstract_declarator(
     }
     if sym == YY__LPAREN && synpred_2(sym) != 0 {
         sym = get_sym();
-        if ::core::mem::transmute::<
-            [u8; 14],
-            [::core::ffi::c_char; 14],
-        >(
-            *b"\0\0\0\0\0\0\xF0\x0F\0\0\0\0\0\0",
-        )[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
+        if { const __S: &[u8; 14] = b"\0\0\0\0\0\0\xF0\x0F\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
             & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
         {
             sym = parse_attributes(sym, &raw mut nested_dcl);
@@ -11536,12 +11416,7 @@ unsafe extern "C" fn parse_parameter_declarator(
     }
     if sym == YY__LPAREN && synpred_3(sym) != 0 {
         sym = get_sym();
-        if ::core::mem::transmute::<
-            [u8; 14],
-            [::core::ffi::c_char; 14],
-        >(
-            *b"\0\0\0\0\0\0\xF0\x0F\0\0\0\0\0\0",
-        )[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
+        if { const __S: &[u8; 14] = b"\0\0\0\0\0\0\xF0\x0F\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
             & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
         {
             sym = parse_attributes(sym, &raw mut nested_dcl);
@@ -11583,12 +11458,7 @@ unsafe extern "C" fn parse_pointer(
     loop {
         sym = get_sym();
         zend_ffi_make_pointer_type(dcl);
-        if ::core::mem::transmute::<
-            [u8; 14],
-            [::core::ffi::c_char; 14],
-        >(
-            *b"\0\0\xFE\x07\0\0\xF0\x0F\0\0\0\0\0\0",
-        )[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
+        if { const __S: &[u8; 14] = b"\0\0\xFE\x07\0\0\xF0\x0F\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
             & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
         {
             sym = parse_type_qualifier_list(sym, dcl);
@@ -11638,12 +11508,7 @@ unsafe extern "C" fn parse_array_or_function_declarators(
         sym2 = sym;
         if sym2 == YY_STATIC {
             alt105 = 106 as ::core::ffi::c_int;
-        } else if ::core::mem::transmute::<
-            [u8; 14],
-            [::core::ffi::c_char; 14],
-        >(
-            *b"\0\0\xFE\x07\0\0\xF0\x0F\0\0\0\0\0\0",
-        )[(sym2 >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
+        } else if { const __S: &[u8; 14] = b"\0\0\xFE\x07\0\0\xF0\x0F\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym2 >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
             & (1 as ::core::ffi::c_int) << (sym2 & 0x7 as ::core::ffi::c_int) != 0
         {
             alt105 = 109 as ::core::ffi::c_int;
@@ -11651,12 +11516,7 @@ unsafe extern "C" fn parse_array_or_function_declarators(
             if sym2 == YY__STAR {
                 sym2 = get_sym();
                 current_block = 5914980851521728325;
-            } else if ::core::mem::transmute::<
-                [u8; 14],
-                [::core::ffi::c_char; 14],
-            >(
-                *b"\x08\0\0\0\0\0\0\0\x04\x18\xFF\xFE\0\0",
-            )[(sym2 >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
+            } else if { const __S: &[u8; 14] = b"\x08\0\0\0\0\0\0\0\x04\x18\xFF\xFE\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym2 >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
                 & (1 as ::core::ffi::c_int) << (sym2 & 0x7 as ::core::ffi::c_int) != 0
             {
                 alt105 = 115 as ::core::ffi::c_int;
@@ -11676,12 +11536,7 @@ unsafe extern "C" fn parse_array_or_function_declarators(
                 _ => {
                     if sym2 == YY__RBRACK {
                         alt105 = 114 as ::core::ffi::c_int;
-                    } else if ::core::mem::transmute::<
-                        [u8; 14],
-                        [::core::ffi::c_char; 14],
-                    >(
-                        *b"\x08\0\0\0\0\0\x01\0\x04\x18\xFF\xFE\0\0",
-                    )[(sym2 >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
+                    } else if { const __S: &[u8; 14] = b"\x08\0\0\0\0\0\x01\0\x04\x18\xFF\xFE\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym2 >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
                         & (1 as ::core::ffi::c_int) << (sym2 & 0x7 as ::core::ffi::c_int)
                         != 0
                     {
@@ -11700,12 +11555,7 @@ unsafe extern "C" fn parse_array_or_function_declarators(
         ffi_globals.line = save_line;
         if alt105 == 106 as ::core::ffi::c_int {
             sym = get_sym();
-            if ::core::mem::transmute::<
-                [u8; 14],
-                [::core::ffi::c_char; 14],
-            >(
-                *b"\0\0\xFE\x07\0\0\xF0\x0F\0\0\0\0\0\0",
-            )[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
+            if { const __S: &[u8; 14] = b"\0\0\xFE\x07\0\0\xF0\x0F\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
                 & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
             {
                 sym = parse_type_qualifier_list(sym, &raw mut dummy);
@@ -11724,12 +11574,7 @@ unsafe extern "C" fn parse_array_or_function_declarators(
                 if sym2 == YY__STAR {
                     sym2 = get_sym();
                     current_block = 6293731701300409828;
-                } else if ::core::mem::transmute::<
-                    [u8; 14],
-                    [::core::ffi::c_char; 14],
-                >(
-                    *b"\x08\0\0\0\0\0\0\0\x04\x18\xFF\xFE\0\0",
-                )[(sym2 >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
+                } else if { const __S: &[u8; 14] = b"\x08\0\0\0\0\0\0\0\x04\x18\xFF\xFE\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym2 >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
                     & (1 as ::core::ffi::c_int) << (sym2 & 0x7 as ::core::ffi::c_int)
                     != 0
                 {
@@ -11750,12 +11595,7 @@ unsafe extern "C" fn parse_array_or_function_declarators(
                     _ => {
                         if sym2 == YY__RBRACK {
                             alt109 = 112 as ::core::ffi::c_int;
-                        } else if ::core::mem::transmute::<
-                            [u8; 14],
-                            [::core::ffi::c_char; 14],
-                        >(
-                            *b"\x08\0\0\0\0\0\x01\0\x04\x18\xFF\xFE\0\0",
-                        )[(sym2 >> 3 as ::core::ffi::c_int) as usize]
+                        } else if { const __S: &[u8; 14] = b"\x08\0\0\0\0\0\x01\0\x04\x18\xFF\xFE\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym2 >> 3 as ::core::ffi::c_int) as usize]
                             as ::core::ffi::c_int
                             & (1 as ::core::ffi::c_int)
                                 << (sym2 & 0x7 as ::core::ffi::c_int) != 0
@@ -11820,20 +11660,10 @@ unsafe extern "C" fn parse_array_or_function_declarators(
         zend_ffi_make_array_type(dcl, &raw mut len);
     } else if sym == YY__LPAREN {
         sym = get_sym();
-        if ::core::mem::transmute::<
-            [u8; 14],
-            [::core::ffi::c_char; 14],
-        >(
-            *b"\x02\0\xFE\xFF\xFFG\xF8\x0F\0\0\0\x02\0\0",
-        )[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
+        if { const __S: &[u8; 14] = b"\x02\0\xFE\xFF\xFFG\xF8\x0F\0\0\0\x02\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
             & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
         {
-            if ::core::mem::transmute::<
-                [u8; 14],
-                [::core::ffi::c_char; 14],
-            >(
-                *b"\x02\0\xFE\xFF\xFFG\xF0\x0F\0\0\0\x02\0\0",
-            )[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
+            if { const __S: &[u8; 14] = b"\x02\0\xFE\xFF\xFFG\xF0\x0F\0\0\0\x02\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
                 & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
             {
                 sym = parse_parameter_declaration(sym, &raw mut args);
@@ -11858,12 +11688,7 @@ unsafe extern "C" fn parse_array_or_function_declarators(
                     }
                     match current_block {
                         9196298568915834989 => {
-                            if ::core::mem::transmute::<
-                                [u8; 14],
-                                [::core::ffi::c_char; 14],
-                            >(
-                                *b"\x02\0\xFE\xFF\xFFG\xF0\x0F\0\0\0\x02\0\0",
-                            )[(sym2 >> 3 as ::core::ffi::c_int) as usize]
+                            if { const __S: &[u8; 14] = b"\x02\0\xFE\xFF\xFFG\xF0\x0F\0\0\0\x02\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym2 >> 3 as ::core::ffi::c_int) as usize]
                                 as ::core::ffi::c_int
                                 & (1 as ::core::ffi::c_int)
                                     << (sym2 & 0x7 as ::core::ffi::c_int) != 0
@@ -12083,12 +11908,7 @@ unsafe extern "C" fn parse_attributes(
                 );
             }
         }
-        if !(::core::mem::transmute::<
-            [u8; 14],
-            [::core::ffi::c_char; 14],
-        >(
-            *b"\0\0\0\0\0\0\xF0\x0F\0\0\0\0\0\0",
-        )[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
+        if !({ const __S: &[u8; 14] = b"\0\0\0\0\0\0\xF0\x0F\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
             & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0)
         {
             break;
@@ -12183,12 +12003,7 @@ unsafe extern "C" fn parse_initializer(
         );
     }
     sym = get_sym();
-    if ::core::mem::transmute::<
-        [u8; 14],
-        [::core::ffi::c_char; 14],
-    >(
-        *b"\x08\0\0\0\0\0\x01\0\x04\x18\xFF\xFE\0\0",
-    )[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
+    if { const __S: &[u8; 14] = b"\x08\0\0\0\0\0\x01\0\x04\x18\xFF\xFE\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
         & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
     {
         sym = parse_assignment_expression(sym, &raw mut dummy);
@@ -12621,12 +12436,7 @@ unsafe extern "C" fn parse_unary_expression(
         YY_ID => {
             sym = parse_ID(sym, &raw mut name, &raw mut name_len);
             zend_ffi_resolve_const(name, name_len, val);
-            while ::core::mem::transmute::<
-                [u8; 14],
-                [::core::ffi::c_char; 14],
-            >(
-                *b"\x08\0\0\0\0\0\x02\x10\0\x80\x03\0\0\0",
-            )[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
+            while { const __S: &[u8; 14] = b"\x08\0\0\0\0\0\x02\x10\0\x80\x03\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
                 & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
             {
                 match sym {
@@ -12644,12 +12454,7 @@ unsafe extern "C" fn parse_unary_expression(
                     }
                     YY__LPAREN => {
                         sym = get_sym();
-                        if ::core::mem::transmute::<
-                            [u8; 14],
-                            [::core::ffi::c_char; 14],
-                        >(
-                            *b"\x08\0\0\0\0\0\x01\0\x04\x18\xFF\xFE\0\0",
-                        )[(sym >> 3 as ::core::ffi::c_int) as usize]
+                        if { const __S: &[u8; 14] = b"\x08\0\0\0\0\0\x01\0\x04\x18\xFF\xFE\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize]
                             as ::core::ffi::c_int
                             & (1 as ::core::ffi::c_int)
                                 << (sym & 0x7 as ::core::ffi::c_int) != 0
@@ -12766,12 +12571,7 @@ unsafe extern "C" fn parse_unary_expression(
                 }
                 sym = get_sym();
                 zend_ffi_expr_sizeof_type(val, &raw mut dcl);
-            } else if ::core::mem::transmute::<
-                [u8; 14],
-                [::core::ffi::c_char; 14],
-            >(
-                *b"\x08\0\0\0\0\0\x01\0\x04\x18\xFF\xFE\0\0",
-            )[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
+            } else if { const __S: &[u8; 14] = b"\x08\0\0\0\0\0\x01\0\x04\x18\xFF\xFE\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
                 & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
             {
                 sym = parse_unary_expression(sym, val);
@@ -12816,12 +12616,7 @@ unsafe extern "C" fn parse_unary_expression(
                 }
                 sym = get_sym();
                 zend_ffi_expr_alignof_type(val, &raw mut dcl);
-            } else if ::core::mem::transmute::<
-                [u8; 14],
-                [::core::ffi::c_char; 14],
-            >(
-                *b"\x08\0\0\0\0\0\x01\0\x04\x18\xFF\xFE\0\0",
-            )[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
+            } else if { const __S: &[u8; 14] = b"\x08\0\0\0\0\0\x01\0\x04\x18\xFF\xFE\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
                 & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
             {
                 sym = parse_unary_expression(sym, val);
