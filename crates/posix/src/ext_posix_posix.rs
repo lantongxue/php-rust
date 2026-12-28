@@ -3734,9 +3734,7 @@ pub unsafe extern "C" fn zif_posix_getpwuid(
     (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
     php_posix_passwd_to_array(pw, return_value);
 }
-pub const UNLIMITED_STRING: [::core::ffi::c_char; 10] = unsafe {
-    ::core::mem::transmute::<[u8; 10], [::core::ffi::c_char; 10]>(*b"unlimited\0")
-};
+pub const UNLIMITED_STRING: [::core::ffi::c_char; 10] = { const __S: &[u8; 10] = b"unlimited\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe extern "C" fn posix_addlimit(
     mut limit: ::core::ffi::c_int,
     mut name: *const ::core::ffi::c_char,
@@ -5397,9 +5395,7 @@ unsafe extern "C" fn register_posix_symbols(mut module_number: ::core::ffi::c_in
     );
 }
 pub const __INT_MAX__: ::core::ffi::c_int = 2147483647 as ::core::ffi::c_int;
-pub const PHP_VERSION: [::core::ffi::c_char; 11] = unsafe {
-    ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(*b"8.5.15-dev\0")
-};
+pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe extern "C" fn run_static_initializers() {
     ext_functions = [
         _zend_function_entry {

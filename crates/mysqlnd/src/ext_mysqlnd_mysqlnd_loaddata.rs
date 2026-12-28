@@ -1024,7 +1024,7 @@ pub const CR_UNKNOWN_ERROR: ::core::ffi::c_int = 2000 as ::core::ffi::c_int;
 pub const CR_SERVER_LOST: ::core::ffi::c_int = 2013 as ::core::ffi::c_int;
 pub const MYSQLND_EE_FILENOTFOUND: ::core::ffi::c_int = 7890 as ::core::ffi::c_int;
 pub const UNKNOWN_SQLSTATE: [::core::ffi::c_char; 6] =
-    unsafe { ::core::mem::transmute::<[u8; 6], [::core::ffi::c_char; 6]>(*b"HY000\0") };
+    { const __S: &[u8; 6] = b"HY000\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const MYSQLND_HEADER_SIZE: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 use php_zend_helpers::DBG_INF_FMT;
 

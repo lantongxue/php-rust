@@ -1064,9 +1064,7 @@ pub const PHPDBG_BREAK_FUNCTION_OPLINE: ::core::ffi::c_int = 7 as ::core::ffi::c
 pub const PHPDBG_BREAK_METHOD_OPLINE: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const PHPDBG_BREAK_FILE_OPLINE: ::core::ffi::c_int = 9 as ::core::ffi::c_int;
 pub const PHPDBG_BREAK_MAP: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
-pub const PHPDBG_NAME: [::core::ffi::c_char; 7] = unsafe {
-    ::core::mem::transmute::<[u8; 7], [::core::ffi::c_char; 7]>(*b"phpdbg\0")
-};
+pub const PHPDBG_NAME: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"phpdbg\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const PHPDBG_ISSUES: [::core::ffi::c_char; 38] = unsafe {
     ::core::mem::transmute::<
         [u8; 38],
@@ -1074,9 +1072,7 @@ pub const PHPDBG_ISSUES: [::core::ffi::c_char; 38] = unsafe {
     >(*b"https://github.com/php/php-src/issues\0")
 };
 pub const PHPDBG_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
-pub const PHPDBG_DEFAULT_PROMPT: [::core::ffi::c_char; 8] = unsafe {
-    ::core::mem::transmute::<[u8; 8], [::core::ffi::c_char; 8]>(*b"prompt>\0")
-};
+pub const PHPDBG_DEFAULT_PROMPT: [::core::ffi::c_char; 8] = { const __S: &[u8; 8] = b"prompt>\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const PHPDBG_NEXT: ::core::ffi::c_int = 2;
 pub const PHPDBG_UNTIL: ::core::ffi::c_int = 3;
 pub const PHPDBG_FINISH: ::core::ffi::c_int = 4;
@@ -4961,9 +4957,7 @@ unsafe extern "C" fn php_ini_builder_finish(
     }
     return (*b).value;
 }
-pub const PHP_VERSION: [::core::ffi::c_char; 11] = unsafe {
-    ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(*b"8.5.15-dev\0")
-};
+pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

@@ -1433,7 +1433,7 @@ pub const ACCEL_LOG_WARNING: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const ACCEL_LOG_INFO: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const ACCEL_LOG_DEBUG: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const ACCELERATOR_PRODUCT_NAME: [::core::ffi::c_char; 13] =
-    unsafe { ::core::mem::transmute::<[u8; 13], [::core::ffi::c_char; 13]>(*b"Zend OPcache\0") };
+    { const __S: &[u8; 13] = b"Zend OPcache\0"; let mut __a = [0 as ::core::ffi::c_char; 13]; let mut __i = 0usize; while __i < 13 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const ZEND_STRING_TABLE_POS_ALIGNMENT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 #[no_mangle]
 pub static mut accel_globals: zend_accel_globals = _zend_accel_globals {
@@ -9758,7 +9758,7 @@ pub const ZEND_COMPILE_IGNORE_OBSERVER: ::core::ffi::c_int =
 pub const __ATOMIC_ACQUIRE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const __ATOMIC_RELEASE: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const PHP_VERSION: [::core::ffi::c_char; 11] =
-    unsafe { ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(*b"8.5.14-dev\0") };
+    { const __S: &[u8; 11] = b"8.5.14-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent

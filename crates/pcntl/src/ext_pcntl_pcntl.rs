@@ -965,9 +965,7 @@ pub const __NR_waitid: ::core::ffi::c_int = 247 as ::core::ffi::c_int;
 pub const __NR_pidfd_open: ::core::ffi::c_int = 434 as ::core::ffi::c_int;
 pub const SYS_pidfd_open: ::core::ffi::c_int = __NR_pidfd_open;
 pub const SYS_waitid: ::core::ffi::c_int = __NR_waitid;
-pub const PHP_VERSION: [::core::ffi::c_char; 11] = unsafe {
-    ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(*b"8.5.15-dev\0")
-};
+pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline(always)]
 unsafe extern "C" fn zend_atomic_bool_store_ex(
     mut obj: *mut zend_atomic_bool,

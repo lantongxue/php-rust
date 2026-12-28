@@ -1953,8 +1953,8 @@ pub const ZEND_MM_MAX_LARGE_SIZE: size_t =
 pub const __S_IFMT: ::core::ffi::c_int = 0o170000 as ::core::ffi::c_int;
 pub const __S_IFDIR: ::core::ffi::c_int = 0o40000 as ::core::ffi::c_int;
 pub const PHP_CONFIG_FILE_PATH: [::core::ffi::c_char; 15] =
-    unsafe { ::core::mem::transmute::<[u8; 15], [::core::ffi::c_char; 15]>(*b"/usr/local/lib\0") };
+    { const __S: &[u8; 15] = b"/usr/local/lib\0"; let mut __a = [0 as ::core::ffi::c_char; 15]; let mut __i = 0usize; while __i < 15 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const PHP_CONFIG_FILE_SCAN_DIR: [::core::ffi::c_char; 1] =
-    unsafe { ::core::mem::transmute::<[u8; 1], [::core::ffi::c_char; 1]>(*b"\0") };
+    { const __S: &[u8; 1] = b"\0"; let mut __a = [0 as ::core::ffi::c_char; 1]; let mut __i = 0usize; while __i < 1 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const MAXPATHLEN: ::core::ffi::c_int = PATH_MAX;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

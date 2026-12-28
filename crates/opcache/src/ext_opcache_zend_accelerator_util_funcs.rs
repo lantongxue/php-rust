@@ -1423,11 +1423,7 @@ pub unsafe extern "C" fn zend_accel_load_script(
             && php_zend_type_core::ptr_is_present((*persistent_script).script.filename.is_null())
         {
             let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-            static mut haltoff: [::core::ffi::c_char; 25] = unsafe {
-                ::core::mem::transmute::<[u8; 25], [::core::ffi::c_char; 25]>(
-                    *b"__COMPILER_HALT_OFFSET__\0",
-                )
-            };
+            static mut haltoff: [::core::ffi::c_char; 25] = { const __S: &[u8; 25] = b"__COMPILER_HALT_OFFSET__\0"; let mut __a = [0 as ::core::ffi::c_char; 25]; let mut __i = 0usize; while __i < 25 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
             name = zend_mangle_property_name(
                 &raw const haltoff as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)

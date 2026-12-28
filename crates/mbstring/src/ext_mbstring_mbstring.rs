@@ -1180,7 +1180,7 @@ pub const MBFL_ZEN2HAN_HIRAGANA: ::core::ffi::c_int = 0x2000 as ::core::ffi::c_i
 pub const MBFL_ZENKAKU_KATA2HIRA: ::core::ffi::c_int = 0x8000 as ::core::ffi::c_int;
 pub const MBFL_HAN2ZEN_GLUE: ::core::ffi::c_int = 0x10000 as ::core::ffi::c_int;
 pub const PHP_VERSION: [::core::ffi::c_char; 11] =
-    unsafe { ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(*b"8.5.14-dev\0") };
+    { const __S: &[u8; 11] = b"8.5.14-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const INT64_MIN: ::core::ffi::c_long =
     -(9223372036854775807 as ::core::ffi::c_long) - 1 as ::core::ffi::c_long;
 pub const INT64_MAX: ::core::ffi::c_long = 9223372036854775807 as ::core::ffi::c_long;
@@ -1454,7 +1454,7 @@ pub const PHP_OUTPUT_HANDLER_START: ::core::ffi::c_int = 0x1 as ::core::ffi::c_i
 pub const PHP_OUTPUT_HANDLER_FINAL: ::core::ffi::c_int = 0x8 as ::core::ffi::c_int;
 pub const PHP_OUTPUT_HANDLER_END: ::core::ffi::c_int = PHP_OUTPUT_HANDLER_FINAL;
 pub const SAPI_DEFAULT_MIMETYPE: [::core::ffi::c_char; 10] =
-    unsafe { ::core::mem::transmute::<[u8; 10], [::core::ffi::c_char; 10]>(*b"text/html\0") };
+    { const __S: &[u8; 10] = b"text/html\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const PARSE_STRING: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const MBSTRING_MIN_WCHAR_BUFSIZE: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
 #[inline]
@@ -12494,7 +12494,7 @@ pub unsafe extern "C" fn zif_mb_decode_numericentity(
     _efree(convmap as *mut ::core::ffi::c_void);
 }
 pub const CRLF: [::core::ffi::c_char; 3] =
-    unsafe { ::core::mem::transmute::<[u8; 3], [::core::ffi::c_char; 3]>(*b"\r\n\0") };
+    { const __S: &[u8; 3] = b"\r\n\0"; let mut __a = [0 as ::core::ffi::c_char; 3]; let mut __i = 0usize; while __i < 3 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe extern "C" fn _php_mbstr_parse_mail_headers(
     mut ht: *mut HashTable,
     mut str: *const ::core::ffi::c_char,
@@ -13339,17 +13339,11 @@ pub unsafe extern "C" fn zif_mb_send_mail(
         );
     }
 }
-pub const PHP_MBSTR_MAIL_MIME_HEADER1: [::core::ffi::c_char; 18] = unsafe {
-    ::core::mem::transmute::<[u8; 18], [::core::ffi::c_char; 18]>(*b"MIME-Version: 1.0\0")
-};
-pub const PHP_MBSTR_MAIL_MIME_HEADER2: [::core::ffi::c_char; 25] = unsafe {
-    ::core::mem::transmute::<[u8; 25], [::core::ffi::c_char; 25]>(*b"Content-Type: text/plain\0")
-};
+pub const PHP_MBSTR_MAIL_MIME_HEADER1: [::core::ffi::c_char; 18] = { const __S: &[u8; 18] = b"MIME-Version: 1.0\0"; let mut __a = [0 as ::core::ffi::c_char; 18]; let mut __i = 0usize; while __i < 18 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const PHP_MBSTR_MAIL_MIME_HEADER2: [::core::ffi::c_char; 25] = { const __S: &[u8; 25] = b"Content-Type: text/plain\0"; let mut __a = [0 as ::core::ffi::c_char; 25]; let mut __i = 0usize; while __i < 25 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const PHP_MBSTR_MAIL_MIME_HEADER3: [::core::ffi::c_char; 11] =
-    unsafe { ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(*b"; charset=\0") };
-pub const PHP_MBSTR_MAIL_MIME_HEADER4: [::core::ffi::c_char; 28] = unsafe {
-    ::core::mem::transmute::<[u8; 28], [::core::ffi::c_char; 28]>(*b"Content-Transfer-Encoding: \0")
-};
+    { const __S: &[u8; 11] = b"; charset=\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const PHP_MBSTR_MAIL_MIME_HEADER4: [::core::ffi::c_char; 28] = { const __S: &[u8; 28] = b"Content-Transfer-Encoding: \0"; let mut __a = [0 as ::core::ffi::c_char; 28]; let mut __i = 0usize; while __i < 28 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
 pub unsafe extern "C" fn zif_mb_get_info(
     mut execute_data: *mut zend_execute_data,
@@ -17825,14 +17819,8 @@ static mut mime_char_needs_qencode: [::core::ffi::c_uchar; 128] = [
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
 ];
-pub const MULTIPART_CONTENT_TYPE: [::core::ffi::c_char; 20] = unsafe {
-    ::core::mem::transmute::<[u8; 20], [::core::ffi::c_char; 20]>(*b"multipart/form-data\0")
-};
-pub const DEFAULT_POST_CONTENT_TYPE: [::core::ffi::c_char; 34] = unsafe {
-    ::core::mem::transmute::<[u8; 34], [::core::ffi::c_char; 34]>(
-        *b"application/x-www-form-urlencoded\0",
-    )
-};
+pub const MULTIPART_CONTENT_TYPE: [::core::ffi::c_char; 20] = { const __S: &[u8; 20] = b"multipart/form-data\0"; let mut __a = [0 as ::core::ffi::c_char; 20]; let mut __i = 0usize; while __i < 20 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const DEFAULT_POST_CONTENT_TYPE: [::core::ffi::c_char; 34] = { const __S: &[u8; 34] = b"application/x-www-form-urlencoded\0"; let mut __a = [0 as ::core::ffi::c_char; 34]; let mut __i = 0usize; while __i < 34 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 use php_zend_helpers::smart_str_falloc;
 
 use php_zend_helpers::smart_str_alloc;

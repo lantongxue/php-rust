@@ -2373,9 +2373,7 @@ pub unsafe extern "C" fn lxb_css_selector_serialize_anb_of(
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
     let mut status: lxb_status_t = 0;
-    static mut of: [lxb_char_t; 5] = unsafe {
-        ::core::mem::transmute::<[u8; 5], [lxb_char_t; 5]>(*b" of \0")
-    };
+    static mut of: [lxb_char_t; 5] = { const __S: &[u8; 5] = b" of \0"; let mut __a = [0 as lxb_char_t; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
     status = lxb_css_syntax_anb_serialize(&raw mut (*anbof).anb, cb, ctx);
     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
         return status;

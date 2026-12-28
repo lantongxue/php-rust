@@ -475,9 +475,7 @@ unsafe extern "C" fn lxb_css_syntax_anb_fail(
 ) -> *mut lxb_css_log_message_t {
     (*parser).status = LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int
         as lxb_status_t;
-    static mut anb: [::core::ffi::c_char; 5] = unsafe {
-        ::core::mem::transmute::<[u8; 5], [::core::ffi::c_char; 5]>(*b"An+B\0")
-    };
+    static mut anb: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"An+B\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     return lxb_css_syntax_token_error(
         parser,
         token,
@@ -580,12 +578,8 @@ unsafe extern "C" fn lxb_css_syntax_anb_state_ident(
     let mut ident: *mut lxb_css_syntax_token_ident_t = ::core::ptr::null_mut::<
         lxb_css_syntax_token_ident_t,
     >();
-    static mut odd: [lxb_char_t; 4] = unsafe {
-        ::core::mem::transmute::<[u8; 4], [lxb_char_t; 4]>(*b"odd\0")
-    };
-    static mut even: [lxb_char_t; 5] = unsafe {
-        ::core::mem::transmute::<[u8; 5], [lxb_char_t; 5]>(*b"even\0")
-    };
+    static mut odd: [lxb_char_t; 4] = { const __S: &[u8; 4] = b"odd\0"; let mut __a = [0 as lxb_char_t; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
+    static mut even: [lxb_char_t; 5] = { const __S: &[u8; 5] = b"even\0"; let mut __a = [0 as lxb_char_t; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
     ident = token as *mut lxb_css_syntax_token_ident_t;
     length = (*ident).length;
     data = (*ident).data;
@@ -797,12 +791,8 @@ pub unsafe extern "C" fn lxb_css_syntax_anb_serialize(
     if php_zend_type_core::ptr_is_absent(anb.is_null()) {
         return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
-    static mut odd: [lxb_char_t; 4] = unsafe {
-        ::core::mem::transmute::<[u8; 4], [lxb_char_t; 4]>(*b"odd\0")
-    };
-    static mut even: [lxb_char_t; 5] = unsafe {
-        ::core::mem::transmute::<[u8; 5], [lxb_char_t; 5]>(*b"even\0")
-    };
+    static mut odd: [lxb_char_t; 4] = { const __S: &[u8; 4] = b"odd\0"; let mut __a = [0 as lxb_char_t; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
+    static mut even: [lxb_char_t; 5] = { const __S: &[u8; 5] = b"even\0"; let mut __a = [0 as lxb_char_t; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
     if (*anb).a == 2 as ::core::ffi::c_long {
         if (*anb).b == 1 as ::core::ffi::c_long {
             return cb

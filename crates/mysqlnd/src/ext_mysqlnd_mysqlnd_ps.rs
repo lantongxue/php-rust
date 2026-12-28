@@ -1236,7 +1236,7 @@ use php_zend_helpers::zval_ptr_dtor_nogc;
 pub const TRUE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const FALSE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const MYSQLND_SQLSTATE_NULL: [::core::ffi::c_char; 6] =
-    unsafe { ::core::mem::transmute::<[u8; 6], [::core::ffi::c_char; 6]>(*b"00000\0") };
+    { const __S: &[u8; 6] = b"00000\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const MYSQLND_STMT_ID_LENGTH: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const SERVER_MORE_RESULTS_EXISTS: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const SERVER_STATUS_CURSOR_EXISTS: ::core::ffi::c_int = 64 as ::core::ffi::c_int;

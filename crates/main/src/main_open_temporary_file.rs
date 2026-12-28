@@ -268,7 +268,7 @@ pub type _cwd_state = php_zend_layout::CwdState;
 pub type cwd_state = _cwd_state;
 pub type verify_path_func = php_zend_layout::VerifyPathFunc<cwd_state>;
 pub const P_tmpdir: [::core::ffi::c_char; 5] =
-    unsafe { ::core::mem::transmute::<[u8; 5], [::core::ffi::c_char; 5]>(*b"/tmp\0") };
+    { const __S: &[u8; 5] = b"/tmp\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const GC_NOT_COLLECTABLE: ::core::ffi::c_int =
@@ -288,11 +288,7 @@ use php_zend_helpers::zend_mempcpy;
 
 pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
 pub const CWD_REALPATH: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-static mut base32alphabet: [::core::ffi::c_char; 33] = unsafe {
-    ::core::mem::transmute::<[u8; 33], [::core::ffi::c_char; 33]>(
-        *b"0123456789abcdefghijklmnopqrstuv\0",
-    )
-};
+static mut base32alphabet: [::core::ffi::c_char; 33] = { const __S: &[u8; 33] = b"0123456789abcdefghijklmnopqrstuv\0"; let mut __a = [0 as ::core::ffi::c_char; 33]; let mut __i = 0usize; while __i < 33 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe extern "C" fn php_do_open_temporary_file(
     mut path: *const ::core::ffi::c_char,
     mut pfx: *const ::core::ffi::c_char,

@@ -1384,7 +1384,7 @@ pub const MYSQLND_ASSEMBLED_PACKET_MAX_SIZE: ::core::ffi::c_ulong = (3 as ::core
     .wrapping_mul(1024 as ::core::ffi::c_ulong)
     .wrapping_mul(1024 as ::core::ffi::c_ulong);
 pub const MYSQLND_SQLSTATE_NULL: [::core::ffi::c_char; 6] =
-    unsafe { ::core::mem::transmute::<[u8; 6], [::core::ffi::c_char; 6]>(*b"00000\0") };
+    { const __S: &[u8; 6] = b"00000\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const SERVER_STATUS_NO_BACKSLASH_ESCAPES: ::core::ffi::c_int = 512 as ::core::ffi::c_int;
 pub const CLIENT_LONG_PASSWORD: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const CLIENT_LONG_FLAG: ::core::ffi::c_int = 4 as ::core::ffi::c_int;

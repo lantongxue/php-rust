@@ -573,9 +573,7 @@ unsafe extern "C" fn lxb_css_parser_states_current(
 ) -> *mut lxb_css_parser_state_t {
     return (*parser).states;
 }
-static mut lxb_css_selectors_module_name: [::core::ffi::c_char; 10] = unsafe {
-    ::core::mem::transmute::<[u8; 10], [::core::ffi::c_char; 10]>(*b"Selectors\0")
-};
+static mut lxb_css_selectors_module_name: [::core::ffi::c_char; 10] = { const __S: &[u8; 10] = b"Selectors\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline]
 unsafe extern "C" fn lxb_css_selectors_done(mut parser: *mut lxb_css_parser_t) -> bool {
     lxb_css_parser_states_pop(parser);

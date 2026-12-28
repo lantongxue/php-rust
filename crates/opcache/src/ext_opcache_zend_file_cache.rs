@@ -737,7 +737,7 @@ pub const ACCEL_LOG_INFO: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const ACCEL_LOG_DEBUG: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const O_BINARY: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const SUFFIX: [::core::ffi::c_char; 5] =
-    unsafe { ::core::mem::transmute::<[u8; 5], [::core::ffi::c_char; 5]>(*b".bin\0") };
+    { const __S: &[u8; 5] = b".bin\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const HOOKED_ITERATOR_PLACEHOLDER: *mut ::core::ffi::c_void =
     1 as ::core::ffi::c_int as *mut ::core::ffi::c_void;
 static mut uninitialized_bucket: [uint32_t; 2] = [HT_INVALID_IDX, HT_INVALID_IDX];

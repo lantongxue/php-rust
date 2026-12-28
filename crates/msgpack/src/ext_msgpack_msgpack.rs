@@ -598,9 +598,7 @@ pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 2 as ::core::ffi::c_int;
 use php_zend_helpers::zval_ptr_dtor_nogc;
 
-pub const APC_SERIALIZER_ABI: [::core::ffi::c_char; 2] = unsafe {
-    ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"0\0")
-};
+pub const APC_SERIALIZER_ABI: [::core::ffi::c_char; 2] = { const __S: &[u8; 2] = b"0\0"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe extern "C" fn apc_register_serializer(
     mut name: *const ::core::ffi::c_char,
     mut serialize: apc_serialize_t,
@@ -1375,9 +1373,7 @@ unsafe extern "C" fn msgpack_apc_unserializer(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub const PHP_MSGPACK_VERSION: [::core::ffi::c_char; 6] = unsafe {
-    ::core::mem::transmute::<[u8; 6], [::core::ffi::c_char; 6]>(*b"3.0.1\0")
-};
+pub const PHP_MSGPACK_VERSION: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"3.0.1\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const MSGPACK_EMBED_STACK_SIZE: ::core::ffi::c_int = 1024 as ::core::ffi::c_int;
 #[inline]
 unsafe extern "C" fn msgpack_unserialize_root(

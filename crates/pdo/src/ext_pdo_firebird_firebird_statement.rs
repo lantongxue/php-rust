@@ -1018,12 +1018,8 @@ pub const isc_info_sql_stmt_exec_procedure: ::core::ffi::c_int = 8 as ::core::ff
 pub const isc_segment: ::core::ffi::c_long = 335544366 as ::core::ffi::c_long;
 pub const isc_segstr_eof: ::core::ffi::c_long = 335544367 as ::core::ffi::c_long;
 pub const PDO_FB_SQLDA_VERSION: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub const PDO_FB_DEF_DATE_FMT: [::core::ffi::c_char; 9] = unsafe {
-    ::core::mem::transmute::<[u8; 9], [::core::ffi::c_char; 9]>(*b"%Y-%m-%d\0")
-};
-pub const PDO_FB_DEF_TIME_FMT: [::core::ffi::c_char; 9] = unsafe {
-    ::core::mem::transmute::<[u8; 9], [::core::ffi::c_char; 9]>(*b"%H:%M:%S\0")
-};
+pub const PDO_FB_DEF_DATE_FMT: [::core::ffi::c_char; 9] = { const __S: &[u8; 9] = b"%Y-%m-%d\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const PDO_FB_DEF_TIME_FMT: [::core::ffi::c_char; 9] = { const __S: &[u8; 9] = b"%H:%M:%S\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const PDO_FIREBIRD_HANDLE_INITIALIZER: ::core::ffi::c_uint = 0
     as ::core::ffi::c_uint;
 #[inline(always)]

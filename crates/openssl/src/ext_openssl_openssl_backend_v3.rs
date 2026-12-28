@@ -868,9 +868,7 @@ pub const CONF_MFLAGS_IGNORE_MISSING_FILE: ::core::ffi::c_int = 0x10
     as ::core::ffi::c_int;
 pub const CONF_MFLAGS_DEFAULT_SECTION: ::core::ffi::c_int = 0x20 as ::core::ffi::c_int;
 pub const OPENSSL_INIT_LOAD_CONFIG: ::core::ffi::c_long = 0x40 as ::core::ffi::c_long;
-pub const PEM_STRING_X509: [::core::ffi::c_char; 12] = unsafe {
-    ::core::mem::transmute::<[u8; 12], [::core::ffi::c_char; 12]>(*b"CERTIFICATE\0")
-};
+pub const PEM_STRING_X509: [::core::ffi::c_char; 12] = { const __S: &[u8; 12] = b"CERTIFICATE\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const OSSL_KEYMGMT_SELECT_PRIVATE_KEY: ::core::ffi::c_int = 0x1
     as ::core::ffi::c_int;
 pub const OSSL_KEYMGMT_SELECT_PUBLIC_KEY: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
@@ -3044,9 +3042,7 @@ pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
     .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
 pub const NID_undef: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NID_dsa: ::core::ffi::c_int = 116 as ::core::ffi::c_int;
-pub const SN_X9_62_prime_field: [::core::ffi::c_char; 12] = unsafe {
-    ::core::mem::transmute::<[u8; 12], [::core::ffi::c_char; 12]>(*b"prime-field\0")
-};
+pub const SN_X9_62_prime_field: [::core::ffi::c_char; 12] = { const __S: &[u8; 12] = b"prime-field\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const NID_X9_62_id_ecPublicKey: ::core::ffi::c_int = 408 as ::core::ffi::c_int;
 pub const NID_rsaEncryption: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const NID_dhKeyAgreement: ::core::ffi::c_int = 28 as ::core::ffi::c_int;
@@ -3055,60 +3051,22 @@ pub const NID_X25519: ::core::ffi::c_int = 1034;
 pub const NID_X448: ::core::ffi::c_int = 1035;
 pub const NID_ED25519: ::core::ffi::c_int = 1087;
 pub const NID_ED448: ::core::ffi::c_int = 1088;
-pub const OSSL_PKEY_PARAM_GROUP_NAME: [::core::ffi::c_char; 6] = unsafe {
-    ::core::mem::transmute::<[u8; 6], [::core::ffi::c_char; 6]>(*b"group\0")
-};
-pub const OSSL_PKEY_PARAM_PUB_KEY: [::core::ffi::c_char; 4] = unsafe {
-    ::core::mem::transmute::<[u8; 4], [::core::ffi::c_char; 4]>(*b"pub\0")
-};
-pub const OSSL_PKEY_PARAM_PRIV_KEY: [::core::ffi::c_char; 5] = unsafe {
-    ::core::mem::transmute::<[u8; 5], [::core::ffi::c_char; 5]>(*b"priv\0")
-};
-pub const OSSL_PKEY_PARAM_FFC_P: [::core::ffi::c_char; 2] = unsafe {
-    ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"p\0")
-};
-pub const OSSL_PKEY_PARAM_FFC_G: [::core::ffi::c_char; 2] = unsafe {
-    ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"g\0")
-};
-pub const OSSL_PKEY_PARAM_FFC_Q: [::core::ffi::c_char; 2] = unsafe {
-    ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"q\0")
-};
-pub const OSSL_PKEY_PARAM_EC_PUB_X: [::core::ffi::c_char; 3] = unsafe {
-    ::core::mem::transmute::<[u8; 3], [::core::ffi::c_char; 3]>(*b"qx\0")
-};
-pub const OSSL_PKEY_PARAM_EC_PUB_Y: [::core::ffi::c_char; 3] = unsafe {
-    ::core::mem::transmute::<[u8; 3], [::core::ffi::c_char; 3]>(*b"qy\0")
-};
-pub const OSSL_PKEY_PARAM_EC_FIELD_TYPE: [::core::ffi::c_char; 11] = unsafe {
-    ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(*b"field-type\0")
-};
-pub const OSSL_PKEY_PARAM_EC_P: [::core::ffi::c_char; 2] = unsafe {
-    ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"p\0")
-};
-pub const OSSL_PKEY_PARAM_EC_A: [::core::ffi::c_char; 2] = unsafe {
-    ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"a\0")
-};
-pub const OSSL_PKEY_PARAM_EC_B: [::core::ffi::c_char; 2] = unsafe {
-    ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"b\0")
-};
-pub const OSSL_PKEY_PARAM_EC_GENERATOR: [::core::ffi::c_char; 10] = unsafe {
-    ::core::mem::transmute::<[u8; 10], [::core::ffi::c_char; 10]>(*b"generator\0")
-};
-pub const OSSL_PKEY_PARAM_EC_ORDER: [::core::ffi::c_char; 6] = unsafe {
-    ::core::mem::transmute::<[u8; 6], [::core::ffi::c_char; 6]>(*b"order\0")
-};
-pub const OSSL_PKEY_PARAM_EC_COFACTOR: [::core::ffi::c_char; 9] = unsafe {
-    ::core::mem::transmute::<[u8; 9], [::core::ffi::c_char; 9]>(*b"cofactor\0")
-};
-pub const OSSL_PKEY_PARAM_EC_SEED: [::core::ffi::c_char; 5] = unsafe {
-    ::core::mem::transmute::<[u8; 5], [::core::ffi::c_char; 5]>(*b"seed\0")
-};
-pub const OSSL_PKEY_PARAM_RSA_N: [::core::ffi::c_char; 2] = unsafe {
-    ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"n\0")
-};
-pub const OSSL_PKEY_PARAM_RSA_E: [::core::ffi::c_char; 2] = unsafe {
-    ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"e\0")
-};
-pub const OSSL_PKEY_PARAM_RSA_D: [::core::ffi::c_char; 2] = unsafe {
-    ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"d\0")
-};
+pub const OSSL_PKEY_PARAM_GROUP_NAME: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"group\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const OSSL_PKEY_PARAM_PUB_KEY: [::core::ffi::c_char; 4] = { const __S: &[u8; 4] = b"pub\0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const OSSL_PKEY_PARAM_PRIV_KEY: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"priv\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const OSSL_PKEY_PARAM_FFC_P: [::core::ffi::c_char; 2] = { const __S: &[u8; 2] = b"p\0"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const OSSL_PKEY_PARAM_FFC_G: [::core::ffi::c_char; 2] = { const __S: &[u8; 2] = b"g\0"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const OSSL_PKEY_PARAM_FFC_Q: [::core::ffi::c_char; 2] = { const __S: &[u8; 2] = b"q\0"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const OSSL_PKEY_PARAM_EC_PUB_X: [::core::ffi::c_char; 3] = { const __S: &[u8; 3] = b"qx\0"; let mut __a = [0 as ::core::ffi::c_char; 3]; let mut __i = 0usize; while __i < 3 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const OSSL_PKEY_PARAM_EC_PUB_Y: [::core::ffi::c_char; 3] = { const __S: &[u8; 3] = b"qy\0"; let mut __a = [0 as ::core::ffi::c_char; 3]; let mut __i = 0usize; while __i < 3 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const OSSL_PKEY_PARAM_EC_FIELD_TYPE: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"field-type\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const OSSL_PKEY_PARAM_EC_P: [::core::ffi::c_char; 2] = { const __S: &[u8; 2] = b"p\0"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const OSSL_PKEY_PARAM_EC_A: [::core::ffi::c_char; 2] = { const __S: &[u8; 2] = b"a\0"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const OSSL_PKEY_PARAM_EC_B: [::core::ffi::c_char; 2] = { const __S: &[u8; 2] = b"b\0"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const OSSL_PKEY_PARAM_EC_GENERATOR: [::core::ffi::c_char; 10] = { const __S: &[u8; 10] = b"generator\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const OSSL_PKEY_PARAM_EC_ORDER: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"order\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const OSSL_PKEY_PARAM_EC_COFACTOR: [::core::ffi::c_char; 9] = { const __S: &[u8; 9] = b"cofactor\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const OSSL_PKEY_PARAM_EC_SEED: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"seed\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const OSSL_PKEY_PARAM_RSA_N: [::core::ffi::c_char; 2] = { const __S: &[u8; 2] = b"n\0"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const OSSL_PKEY_PARAM_RSA_E: [::core::ffi::c_char; 2] = { const __S: &[u8; 2] = b"e\0"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const OSSL_PKEY_PARAM_RSA_D: [::core::ffi::c_char; 2] = { const __S: &[u8; 2] = b"d\0"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };

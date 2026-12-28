@@ -796,9 +796,7 @@ pub unsafe extern "C" fn lxb_css_rule_serialize_chain(
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
     let mut status: lxb_status_t = 0;
-    static mut ws_str: [lxb_char_t; 2] = unsafe {
-        ::core::mem::transmute::<[u8; 2], [lxb_char_t; 2]>(*b"\n\0")
-    };
+    static mut ws_str: [lxb_char_t; 2] = { const __S: &[u8; 2] = b"\n\0"; let mut __a = [0 as lxb_char_t; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
     status = lxb_css_rule_serialize(rule, cb, ctx);
     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
         return status;
@@ -962,9 +960,7 @@ pub unsafe extern "C" fn lxb_css_rule_list_serialize(
 ) -> lxb_status_t {
     let mut status: lxb_status_t = 0;
     let mut rule: *mut lxb_css_rule_t = ::core::ptr::null_mut::<lxb_css_rule_t>();
-    static mut nl_str: [lxb_char_t; 2] = unsafe {
-        ::core::mem::transmute::<[u8; 2], [lxb_char_t; 2]>(*b"\n\0")
-    };
+    static mut nl_str: [lxb_char_t; 2] = { const __S: &[u8; 2] = b"\n\0"; let mut __a = [0 as lxb_char_t; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
     rule = (*list).first;
     if php_zend_type_core::ptr_is_absent(rule.is_null()) {
         return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
@@ -1050,9 +1046,7 @@ pub unsafe extern "C" fn lxb_css_rule_at_serialize(
     let mut undata: *const lxb_css_entry_at_rule_data_t = ::core::ptr::null::<
         lxb_css_entry_at_rule_data_t,
     >();
-    static mut at_str: [lxb_char_t; 2] = unsafe {
-        ::core::mem::transmute::<[u8; 2], [lxb_char_t; 2]>(*b"@\0")
-    };
+    static mut at_str: [lxb_char_t; 2] = { const __S: &[u8; 2] = b"@\0"; let mut __a = [0 as lxb_char_t; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
     data = lxb_css_at_rule_by_id((*at).type_0);
     if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return LXB_STATUS_ERROR_NOT_EXISTS as ::core::ffi::c_int as lxb_status_t;
@@ -1136,15 +1130,9 @@ pub unsafe extern "C" fn lxb_css_rule_style_serialize(
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
     let mut status: lxb_status_t = 0;
-    static mut lc_str: [lxb_char_t; 3] = unsafe {
-        ::core::mem::transmute::<[u8; 3], [lxb_char_t; 3]>(*b" {\0")
-    };
-    static mut rc_str: [lxb_char_t; 2] = unsafe {
-        ::core::mem::transmute::<[u8; 2], [lxb_char_t; 2]>(*b"}\0")
-    };
-    static mut cm_str: [lxb_char_t; 3] = unsafe {
-        ::core::mem::transmute::<[u8; 3], [lxb_char_t; 3]>(*b"; \0")
-    };
+    static mut lc_str: [lxb_char_t; 3] = { const __S: &[u8; 3] = b" {\0"; let mut __a = [0 as lxb_char_t; 3]; let mut __i = 0usize; while __i < 3 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
+    static mut rc_str: [lxb_char_t; 2] = { const __S: &[u8; 2] = b"}\0"; let mut __a = [0 as lxb_char_t; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
+    static mut cm_str: [lxb_char_t; 3] = { const __S: &[u8; 3] = b"; \0"; let mut __a = [0 as lxb_char_t; 3]; let mut __i = 0usize; while __i < 3 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
     status = lxb_css_selector_serialize_list_chain((*style).selector, cb, ctx);
     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
         return status;
@@ -1240,12 +1228,8 @@ pub unsafe extern "C" fn lxb_css_rule_bad_style_serialize(
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
     let mut status: lxb_status_t = 0;
-    static mut lc_str: [lxb_char_t; 2] = unsafe {
-        ::core::mem::transmute::<[u8; 2], [lxb_char_t; 2]>(*b"{\0")
-    };
-    static mut rc_str: [lxb_char_t; 2] = unsafe {
-        ::core::mem::transmute::<[u8; 2], [lxb_char_t; 2]>(*b"}\0")
-    };
+    static mut lc_str: [lxb_char_t; 2] = { const __S: &[u8; 2] = b"{\0"; let mut __a = [0 as lxb_char_t; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
+    static mut rc_str: [lxb_char_t; 2] = { const __S: &[u8; 2] = b"}\0"; let mut __a = [0 as lxb_char_t; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
     if php_zend_type_core::ptr_is_present((*bad).selectors.data.is_null()) {
         status = cb
             .expect(
@@ -1318,9 +1302,7 @@ pub unsafe extern "C" fn lxb_css_rule_declaration_list_serialize(
 ) -> lxb_status_t {
     let mut status: lxb_status_t = 0;
     let mut declr: *const lxb_css_rule_t = ::core::ptr::null::<lxb_css_rule_t>();
-    static mut sm_str: [lxb_char_t; 3] = unsafe {
-        ::core::mem::transmute::<[u8; 3], [lxb_char_t; 3]>(*b"; \0")
-    };
+    static mut sm_str: [lxb_char_t; 3] = { const __S: &[u8; 3] = b"; \0"; let mut __a = [0 as lxb_char_t; 3]; let mut __i = 0usize; while __i < 3 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
     declr = (*list).first;
     if php_zend_type_core::ptr_is_absent(declr.is_null()) {
         return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
@@ -1390,12 +1372,8 @@ pub unsafe extern "C" fn lxb_css_rule_declaration_serialize(
     let mut custom: *const lxb_css_property__custom_t = ::core::ptr::null::<
         lxb_css_property__custom_t,
     >();
-    static mut cl_str: [lxb_char_t; 3] = unsafe {
-        ::core::mem::transmute::<[u8; 3], [lxb_char_t; 3]>(*b": \0")
-    };
-    static mut imp_str: [lxb_char_t; 12] = unsafe {
-        ::core::mem::transmute::<[u8; 12], [lxb_char_t; 12]>(*b" !important\0")
-    };
+    static mut cl_str: [lxb_char_t; 3] = { const __S: &[u8; 3] = b": \0"; let mut __a = [0 as lxb_char_t; 3]; let mut __i = 0usize; while __i < 3 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
+    static mut imp_str: [lxb_char_t; 12] = { const __S: &[u8; 12] = b" !important\0"; let mut __a = [0 as lxb_char_t; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
     data = lxb_css_property_by_id((*declaration).type_0);
     if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return LXB_STATUS_ERROR_NOT_EXISTS as ::core::ffi::c_int as lxb_status_t;

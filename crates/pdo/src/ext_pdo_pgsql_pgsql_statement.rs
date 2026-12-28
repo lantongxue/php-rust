@@ -902,50 +902,28 @@ use php_zend_helpers::zend_hash_find_ptr;
 
 pub const PDO_PARAM_FLAGS: ::core::ffi::c_uint = 0xffff0000 as ::core::ffi::c_uint;
 pub const PG_DIAG_SQLSTATE: ::core::ffi::c_int = 'C' as i32;
-pub const BOOLLABEL: [::core::ffi::c_char; 5] = unsafe {
-    ::core::mem::transmute::<[u8; 5], [::core::ffi::c_char; 5]>(*b"bool\0")
-};
+pub const BOOLLABEL: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"bool\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const BOOLOID: Oid = 16 as Oid;
-pub const BYTEALABEL: [::core::ffi::c_char; 6] = unsafe {
-    ::core::mem::transmute::<[u8; 6], [::core::ffi::c_char; 6]>(*b"bytea\0")
-};
+pub const BYTEALABEL: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"bytea\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const BYTEAOID: Oid = 17 as Oid;
-pub const DATELABEL: [::core::ffi::c_char; 5] = unsafe {
-    ::core::mem::transmute::<[u8; 5], [::core::ffi::c_char; 5]>(*b"date\0")
-};
+pub const DATELABEL: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"date\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const DATEOID: Oid = 1082 as Oid;
-pub const INT2LABEL: [::core::ffi::c_char; 5] = unsafe {
-    ::core::mem::transmute::<[u8; 5], [::core::ffi::c_char; 5]>(*b"int2\0")
-};
+pub const INT2LABEL: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"int2\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const INT2OID: Oid = 21 as Oid;
-pub const INT4LABEL: [::core::ffi::c_char; 5] = unsafe {
-    ::core::mem::transmute::<[u8; 5], [::core::ffi::c_char; 5]>(*b"int4\0")
-};
+pub const INT4LABEL: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"int4\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const INT4OID: Oid = 23 as Oid;
-pub const INT8LABEL: [::core::ffi::c_char; 5] = unsafe {
-    ::core::mem::transmute::<[u8; 5], [::core::ffi::c_char; 5]>(*b"int8\0")
-};
+pub const INT8LABEL: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"int8\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const INT8OID: Oid = 20 as Oid;
 pub const OIDOID: ::core::ffi::c_int = 26 as ::core::ffi::c_int;
-pub const TEXTLABEL: [::core::ffi::c_char; 5] = unsafe {
-    ::core::mem::transmute::<[u8; 5], [::core::ffi::c_char; 5]>(*b"text\0")
-};
+pub const TEXTLABEL: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"text\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const TEXTOID: Oid = 25 as Oid;
-pub const TIMESTAMPLABEL: [::core::ffi::c_char; 10] = unsafe {
-    ::core::mem::transmute::<[u8; 10], [::core::ffi::c_char; 10]>(*b"timestamp\0")
-};
+pub const TIMESTAMPLABEL: [::core::ffi::c_char; 10] = { const __S: &[u8; 10] = b"timestamp\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const TIMESTAMPOID: Oid = 1114 as Oid;
-pub const VARCHARLABEL: [::core::ffi::c_char; 8] = unsafe {
-    ::core::mem::transmute::<[u8; 8], [::core::ffi::c_char; 8]>(*b"varchar\0")
-};
+pub const VARCHARLABEL: [::core::ffi::c_char; 8] = { const __S: &[u8; 8] = b"varchar\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const VARCHAROID: Oid = 1043 as Oid;
-pub const FLOAT4LABEL: [::core::ffi::c_char; 7] = unsafe {
-    ::core::mem::transmute::<[u8; 7], [::core::ffi::c_char; 7]>(*b"float4\0")
-};
+pub const FLOAT4LABEL: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"float4\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const FLOAT4OID: Oid = 700 as Oid;
-pub const FLOAT8LABEL: [::core::ffi::c_char; 7] = unsafe {
-    ::core::mem::transmute::<[u8; 7], [::core::ffi::c_char; 7]>(*b"float8\0")
-};
+pub const FLOAT8LABEL: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"float8\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const FLOAT8OID: Oid = 701 as Oid;
 pub const FIN_DISCARD: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const FIN_CLOSE: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;

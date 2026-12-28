@@ -1351,7 +1351,7 @@ pub const CR_UNKNOWN_ERROR: ::core::ffi::c_int = 2000 as ::core::ffi::c_int;
 pub const CR_SERVER_GONE_ERROR: ::core::ffi::c_int = 2006 as ::core::ffi::c_int;
 pub const CR_MALFORMED_PACKET: ::core::ffi::c_int = 2027 as ::core::ffi::c_int;
 pub const UNKNOWN_SQLSTATE: [::core::ffi::c_char; 6] =
-    unsafe { ::core::mem::transmute::<[u8; 6], [::core::ffi::c_char; 6]>(*b"HY000\0") };
+    { const __S: &[u8; 6] = b"HY000\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const UNSIGNED_FLAG: ::core::ffi::c_int = 32 as ::core::ffi::c_int;
 pub const ZEROFILL_FLAG: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
 pub const NUM_FLAG: ::core::ffi::c_int = 32768 as ::core::ffi::c_int;
@@ -1374,17 +1374,13 @@ static mut unknown_sqlstate: *const ::core::ffi::c_char =
 pub static mut mysqlnd_empty_string: *const ::core::ffi::c_char =
     b"\0" as *const u8 as *const ::core::ffi::c_char;
 #[no_mangle]
-pub static mut mysqlnd_read_header_name: [::core::ffi::c_char; 20] = unsafe {
-    ::core::mem::transmute::<[u8; 20], [::core::ffi::c_char; 20]>(*b"mysqlnd_read_header\0")
-};
+pub static mut mysqlnd_read_header_name: [::core::ffi::c_char; 20] = { const __S: &[u8; 20] = b"mysqlnd_read_header\0"; let mut __a = [0 as ::core::ffi::c_char; 20]; let mut __i = 0usize; while __i < 20 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
-pub static mut mysqlnd_read_body_name: [::core::ffi::c_char; 18] = unsafe {
-    ::core::mem::transmute::<[u8; 18], [::core::ffi::c_char; 18]>(*b"mysqlnd_read_body\0")
-};
+pub static mut mysqlnd_read_body_name: [::core::ffi::c_char; 18] = { const __S: &[u8; 18] = b"mysqlnd_read_body\0"; let mut __a = [0 as ::core::ffi::c_char; 18]; let mut __i = 0usize; while __i < 18 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const ERROR_MARKER: ::core::ffi::c_int = 0xff as ::core::ffi::c_int;
 pub const EODATA_MARKER: ::core::ffi::c_int = 0xfe as ::core::ffi::c_int;
 pub const MARIADB_RPL_VERSION_HACK: [::core::ffi::c_char; 7] =
-    unsafe { ::core::mem::transmute::<[u8; 7], [::core::ffi::c_char; 7]>(*b"5.5.5-\0") };
+    { const __S: &[u8; 7] = b"5.5.5-\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
 pub static mut mysqlnd_command_to_text: [*const ::core::ffi::c_char; 33] = [
     b"SLEEP\0" as *const u8 as *const ::core::ffi::c_char,

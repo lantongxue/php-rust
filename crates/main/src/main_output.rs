@@ -629,13 +629,9 @@ pub static mut output_globals: zend_output_globals = _zend_output_globals {
     flags: 0,
 };
 #[no_mangle]
-pub static mut php_output_default_handler_name: [::core::ffi::c_char; 23] = unsafe {
-    ::core::mem::transmute::<[u8; 23], [::core::ffi::c_char; 23]>(*b"default output handler\0")
-};
+pub static mut php_output_default_handler_name: [::core::ffi::c_char; 23] = { const __S: &[u8; 23] = b"default output handler\0"; let mut __a = [0 as ::core::ffi::c_char; 23]; let mut __i = 0usize; while __i < 23 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
-pub static mut php_output_devnull_handler_name: [::core::ffi::c_char; 20] = unsafe {
-    ::core::mem::transmute::<[u8; 20], [::core::ffi::c_char; 20]>(*b"null output handler\0")
-};
+pub static mut php_output_devnull_handler_name: [::core::ffi::c_char; 20] = { const __S: &[u8; 20] = b"null output handler\0"; let mut __a = [0 as ::core::ffi::c_char; 20]; let mut __i = 0usize; while __i < 20 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 static mut php_output_handler_aliases: HashTable = _zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,

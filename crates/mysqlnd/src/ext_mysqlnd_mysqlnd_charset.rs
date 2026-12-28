@@ -731,9 +731,9 @@ unsafe extern "C" fn my_ismbchar_gb18030(
     return 0 as ::core::ffi::c_uint;
 }
 pub const UTF8_MB4: [::core::ffi::c_char; 8] =
-    unsafe { ::core::mem::transmute::<[u8; 8], [::core::ffi::c_char; 8]>(*b"utf8mb4\0") };
+    { const __S: &[u8; 8] = b"utf8mb4\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const UTF8_MB3: [::core::ffi::c_char; 5] =
-    unsafe { ::core::mem::transmute::<[u8; 5], [::core::ffi::c_char; 5]>(*b"utf8\0") };
+    { const __S: &[u8; 5] = b"utf8\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline(always)]
 unsafe extern "C" fn mysqlnd_mbcharlen_null(c: ::core::ffi::c_uint) -> ::core::ffi::c_uint {
     unreachable!();

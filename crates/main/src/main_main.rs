@@ -1132,7 +1132,7 @@ pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V19;
 use php_zend_helpers::atoll;
 
 pub const PHP_VERSION: [::core::ffi::c_char; 11] =
-    unsafe { ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(*b"8.5.14-dev\0") };
+    { const __S: &[u8; 11] = b"8.5.14-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const PHP_VERSION_ID: ::core::ffi::c_int = 80514 as ::core::ffi::c_int;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
@@ -1224,7 +1224,7 @@ unsafe extern "C" fn zend_arena_destroy(mut arena: *mut zend_arena) {
     }
 }
 pub const PHP_EOL: [::core::ffi::c_char; 2] =
-    unsafe { ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"\n\0") };
+    { const __S: &[u8; 2] = b"\n\0"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const PHP_CONNECTION_NORMAL: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const PHP_CONNECTION_ABORTED: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PHP_CONNECTION_TIMEOUT: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

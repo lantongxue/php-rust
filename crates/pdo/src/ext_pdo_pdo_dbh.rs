@@ -4903,7 +4903,7 @@ pub unsafe extern "C" fn php_pdo_pdbh_dtor(mut res: *mut zend_resource) {
     }
 }
 pub const PDO_ERR_NONE: [::core::ffi::c_char; 6] =
-    unsafe { ::core::mem::transmute::<[u8; 6], [::core::ffi::c_char; 6]>(*b"00000\0") };
+    { const __S: &[u8; 6] = b"00000\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 use php_zend_helpers::pdo_attr_lval;
 
 #[inline]

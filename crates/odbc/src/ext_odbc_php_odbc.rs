@@ -8456,9 +8456,7 @@ pub const SQL_PARAM_INPUT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const SQL_WCHAR: SQLLEN = -8 as SQLLEN;
 pub const SQL_WVARCHAR: ::core::ffi::c_int = -(9 as ::core::ffi::c_int);
 pub const SQL_WLONGVARCHAR: ::core::ffi::c_int = -(10 as ::core::ffi::c_int);
-pub const ODBC_TYPE: [::core::ffi::c_char; 9] = unsafe {
-    ::core::mem::transmute::<[u8; 9], [::core::ffi::c_char; 9]>(*b"unixODBC\0")
-};
+pub const ODBC_TYPE: [::core::ffi::c_char; 9] = { const __S: &[u8; 9] = b"unixODBC\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const O_RDONLY: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 static mut arginfo_odbc_close_all: [zend_internal_arg_info; 1] = [_zend_internal_arg_info {
     name: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -9610,12 +9608,8 @@ pub const PHP_ODBC_LFLAGS: [::core::ffi::c_char; 55] = unsafe {
         [::core::ffi::c_char; 55],
     >(*b"-L/home/hatch/workspace/php-rust/tmp/r536/root/usr/lib\0")
 };
-pub const PHP_ODBC_LIBS: [::core::ffi::c_char; 7] = unsafe {
-    ::core::mem::transmute::<[u8; 7], [::core::ffi::c_char; 7]>(*b"-lodbc\0")
-};
-pub const PHP_ODBC_TYPE: [::core::ffi::c_char; 9] = unsafe {
-    ::core::mem::transmute::<[u8; 9], [::core::ffi::c_char; 9]>(*b"unixODBC\0")
-};
+pub const PHP_ODBC_LIBS: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"-lodbc\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const PHP_ODBC_TYPE: [::core::ffi::c_char; 9] = { const __S: &[u8; 9] = b"unixODBC\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
@@ -9637,9 +9631,7 @@ pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
     .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
 pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 1 as ::core::ffi::c_long;
-pub const PHP_VERSION: [::core::ffi::c_char; 11] = unsafe {
-    ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(*b"8.5.15-dev\0")
-};
+pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe extern "C" fn run_static_initializers() {
     ini_entries = [
         _zend_ini_entry_def {

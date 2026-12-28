@@ -285,7 +285,7 @@ use php_zend_helpers::zend_tmp_string_release;
 
 pub const NUL: ::core::ffi::c_int = '\0' as i32;
 pub const S_NULL: [::core::ffi::c_char; 7] =
-    unsafe { ::core::mem::transmute::<[u8; 7], [::core::ffi::c_char; 7]>(*b"(null)\0") };
+    { const __S: &[u8; 7] = b"(null)\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const S_NULL_LEN: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const FLOAT_DIGITS: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const NUM_BUF_SIZE: ::core::ffi::c_int = ZEND_DOUBLE_MAX_LENGTH;

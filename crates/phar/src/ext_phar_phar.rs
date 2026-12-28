@@ -957,9 +957,7 @@ use php_zend_helpers::zend_hash_str_find_ptr;
 
 pub const S_IFDIR: ::core::ffi::c_int = __S_IFDIR;
 pub const DEFAULT_DIR_SEPARATOR: ::core::ffi::c_int = ':' as i32;
-pub const PHP_PHAR_API_VERSION: [::core::ffi::c_char; 6] = unsafe {
-    ::core::mem::transmute::<[u8; 6], [::core::ffi::c_char; 6]>(*b"1.1.1\0")
-};
+pub const PHP_PHAR_API_VERSION: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"1.1.1\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const PHAR_API_VERSION: ::core::ffi::c_int = 0x1110 as ::core::ffi::c_int;
 pub const PHAR_API_VERSION_NODIR: ::core::ffi::c_int = 0x1100 as ::core::ffi::c_int;
 pub const PHAR_API_MIN_DIR: ::core::ffi::c_int = 0x1110 as ::core::ffi::c_int;
@@ -4453,15 +4451,9 @@ unsafe extern "C" fn phar_open_from_fp(
             [::core::ffi::c_char; 19],
         >(*b"__HALT_COMPILER();\0")
     };
-    static mut zip_magic: [::core::ffi::c_char; 5] = unsafe {
-        ::core::mem::transmute::<[u8; 5], [::core::ffi::c_char; 5]>(*b"PK\x03\x04\0")
-    };
-    static mut gz_magic: [::core::ffi::c_char; 4] = unsafe {
-        ::core::mem::transmute::<[u8; 4], [::core::ffi::c_char; 4]>(*b"\x1F\x8B\x08\0")
-    };
-    static mut bz_magic: [::core::ffi::c_char; 4] = unsafe {
-        ::core::mem::transmute::<[u8; 4], [::core::ffi::c_char; 4]>(*b"BZh\0")
-    };
+    static mut zip_magic: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"PK\x03\x04\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+    static mut gz_magic: [::core::ffi::c_char; 4] = { const __S: &[u8; 4] = b"\x1F\x8B\x08\0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+    static mut bz_magic: [::core::ffi::c_char; 4] = { const __S: &[u8; 4] = b"BZh\0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     let mut pos: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut test: ::core::ffi::c_char = '\0' as i32 as ::core::ffi::c_char;
     let mut recursion_count: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
@@ -8808,9 +8800,7 @@ unsafe extern "C" fn phar_get_stub(
         &raw const newstub3_1 as *const ::core::ffi::c_char,
     );
 }
-pub const PHP_VERSION: [::core::ffi::c_char; 11] = unsafe {
-    ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(*b"8.5.15-dev\0")
-};
+pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

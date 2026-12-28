@@ -1220,7 +1220,7 @@ pub const PDO_FETCH_SERIALIZE: ::core::ffi::c_uint =
 pub const PDO_FIRST_INVALID_FLAG: ::core::ffi::c_uint =
     (1 as ::core::ffi::c_uint) << 10 as ::core::ffi::c_uint;
 pub const PDO_ERR_NONE: [::core::ffi::c_char; 6] =
-    unsafe { ::core::mem::transmute::<[u8; 6], [::core::ffi::c_char; 6]>(*b"00000\0") };
+    { const __S: &[u8; 6] = b"00000\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline]
 unsafe extern "C" fn php_pdo_dbh_fetch_object(mut obj: *mut zend_object) -> *mut pdo_dbh_object_t {
     return (obj as *mut ::core::ffi::c_char).offset(-(8 as ::core::ffi::c_ulong as isize))

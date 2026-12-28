@@ -320,14 +320,8 @@ pub unsafe extern "C" fn php_setup_sapi_content_types() -> ::core::ffi::c_int {
     sapi_register_post_entries(&raw const php_post_entries as *const sapi_post_entry);
     return SUCCESS as ::core::ffi::c_int;
 }
-pub const MULTIPART_CONTENT_TYPE: [::core::ffi::c_char; 20] = unsafe {
-    ::core::mem::transmute::<[u8; 20], [::core::ffi::c_char; 20]>(*b"multipart/form-data\0")
-};
-pub const DEFAULT_POST_CONTENT_TYPE: [::core::ffi::c_char; 34] = unsafe {
-    ::core::mem::transmute::<[u8; 34], [::core::ffi::c_char; 34]>(
-        *b"application/x-www-form-urlencoded\0",
-    )
-};
+pub const MULTIPART_CONTENT_TYPE: [::core::ffi::c_char; 20] = { const __S: &[u8; 20] = b"multipart/form-data\0"; let mut __a = [0 as ::core::ffi::c_char; 20]; let mut __i = 0usize; while __i < 20 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const DEFAULT_POST_CONTENT_TYPE: [::core::ffi::c_char; 34] = { const __S: &[u8; 34] = b"application/x-www-form-urlencoded\0"; let mut __a = [0 as ::core::ffi::c_char; 34]; let mut __i = 0usize; while __i < 34 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 unsafe extern "C" fn run_static_initializers() {
     php_post_entries = [

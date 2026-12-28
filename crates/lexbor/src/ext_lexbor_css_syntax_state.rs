@@ -1994,9 +1994,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_ident_like(
     let mut str: *mut lxb_css_syntax_token_string_t = ::core::ptr::null_mut::<
         lxb_css_syntax_token_string_t,
     >();
-    static mut url: [lxb_char_t; 4] = unsafe {
-        ::core::mem::transmute::<[u8; 4], [lxb_char_t; 4]>(*b"url\0")
-    };
+    static mut url: [lxb_char_t; 4] = { const __S: &[u8; 4] = b"url\0"; let mut __a = [0 as lxb_char_t; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
     if php_zend_type_core::value_is_nonzero((*tkz).with_unicode_range as ::core::ffi::c_int)
         && data.offset(3 as ::core::ffi::c_int as isize) <= end
         && *data.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
