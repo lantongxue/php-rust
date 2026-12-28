@@ -699,8 +699,7 @@ pub const ZEND_STR_CLASS: _zend_known_string_id = 3;
 pub const ZEND_STR_FUNCTION: _zend_known_string_id = 2;
 pub const ZEND_STR_LINE: _zend_known_string_id = 1;
 pub const ZEND_STR_FILE: _zend_known_string_id = 0;
-pub type bucket_compare_func_t =
-    Option<unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int>;
+pub type bucket_compare_func_t = php_zend_layout::BucketCompareFuncT<Bucket>;
 pub type stat = php_zend_layout::Stat;
 pub type zend_stat_t = stat;
 pub type smart_str = php_zend_layout::SmartStr<zend_string>;

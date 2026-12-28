@@ -1028,8 +1028,7 @@ pub struct _zend_utility_functions {
 pub type zend_utility_functions = _zend_utility_functions;
 pub type _zend_utility_values = php_zend_layout::ZendUtilityValues;
 pub type zend_utility_values = _zend_utility_values;
-pub type zend_write_func_t =
-    Option<unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> size_t>;
+pub type zend_write_func_t = php_zend_layout::ZendWriteFuncT;
 pub type zend_executor_globals = _zend_executor_globals;
 pub type _zend_executor_globals = php_zend_layout::ZendExecutorGlobals<zval, zend_array, HashTable, _zend_execute_data, zend_class_entry, zend_object, zend_op, _zend_module_entry, zend_ini_entry, zend_string, zend_error_info, zend_fiber_context, zend_fiber, zend_function, zend_strtod_bigint>;
 pub type zend_strtod_state = _zend_strtod_state;
@@ -1085,14 +1084,7 @@ pub type zend_php_scanner_event = ::core::ffi::c_uint;
 pub const ON_STOP: zend_php_scanner_event = 2;
 pub const ON_FEEDBACK: zend_php_scanner_event = 1;
 pub const ON_TOKEN: zend_php_scanner_event = 0;
-pub type zend_encoding_filter = Option<
-    unsafe extern "C" fn(
-        *mut *mut ::core::ffi::c_uchar,
-        *mut size_t,
-        *const ::core::ffi::c_uchar,
-        size_t,
-    ) -> size_t,
->;
+pub type zend_encoding_filter = php_zend_layout::ZendEncodingFilter;
 pub type zend_ptr_stack = _zend_ptr_stack;
 pub type _zend_ptr_stack = php_zend_layout::ZendPtrStack;
 pub type zend_ini_scanner_globals = _zend_ini_scanner_globals;

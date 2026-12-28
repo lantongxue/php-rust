@@ -873,16 +873,8 @@ pub type UChar = uint16_t;
 pub type iconv_t = *mut ::core::ffi::c_void;
 pub type xmlCharEncodingOutputFunc = php_zend_layout::XmlCharEncodingOutputFunc;
 pub type xmlCharEncodingInputFunc = php_zend_layout::XmlCharEncodingInputFunc;
-pub type xmlInputCloseCallback = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ::core::ffi::c_int,
->;
-pub type xmlInputReadCallback = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *mut ::core::ffi::c_char,
-        ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int,
->;
+pub type xmlInputCloseCallback = php_zend_layout::XmlInputCloseCallback;
+pub type xmlInputReadCallback = php_zend_layout::XmlInputReadCallback;
 pub const XML_PARSER_SUBST_ENTITIES: C2RustUnnamed_15 = 4;
 pub const XML_PARSER_VALIDATE: C2RustUnnamed_15 = 3;
 pub const XML_PARSER_DEFAULTATTRS: C2RustUnnamed_15 = 2;

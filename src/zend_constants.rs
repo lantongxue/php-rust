@@ -360,8 +360,7 @@ pub type llist_dtor_func_t = php_zend_layout::LlistDtorFuncT;
 pub type _zend_llist = php_zend_layout::ZendLlist;
 pub type zend_llist = _zend_llist;
 pub type zend_get_gc_buffer = php_zend_layout::ZendGetGcBuffer<zval>;
-pub type zend_new_interned_string_func_t =
-    Option<unsafe extern "C" fn(*mut zend_string) -> *mut zend_string>;
+pub type zend_new_interned_string_func_t = php_zend_layout::ZendNewInternedStringFuncT<zend_string>;
 pub type zend_string_init_interned_func_t = php_zend_layout::ZendStringInitInternedFuncT<zend_string>;
 pub type _zend_known_string_id = ::core::ffi::c_uint;
 pub const ZEND_STR_LAST_KNOWN: _zend_known_string_id = 88;

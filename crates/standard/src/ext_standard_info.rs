@@ -408,8 +408,7 @@ pub type _zend_llist = php_zend_layout::ZendLlist;
 pub type zend_llist = _zend_llist;
 pub type tm = php_zend_layout::Tm;
 pub type zend_get_gc_buffer = php_zend_layout::ZendGetGcBuffer<zval>;
-pub type bucket_compare_func_t =
-    Option<unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int>;
+pub type bucket_compare_func_t = php_zend_layout::BucketCompareFuncT<Bucket>;
 pub type stat = php_zend_layout::Stat;
 pub type zend_stat_t = stat;
 pub type zend_error_handling_t = ::core::ffi::c_uint;

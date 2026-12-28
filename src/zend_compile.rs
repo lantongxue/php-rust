@@ -885,8 +885,7 @@ pub type zend_oparray_context = _zend_oparray_context;
 pub type _zend_oparray_context = php_zend_layout::ZendOparrayContext<zend_op_array, HashTable, zend_string>;
 pub type zend_brk_cont_element = _zend_brk_cont_element;
 pub type _zend_brk_cont_element = php_zend_layout::ZendBrkContElement;
-pub type zend_new_interned_string_func_t =
-    Option<unsafe extern "C" fn(*mut zend_string) -> *mut zend_string>;
+pub type zend_new_interned_string_func_t = php_zend_layout::ZendNewInternedStringFuncT<zend_string>;
 pub const ZEND_STR_STATIC: _zend_known_string_id = 20;
 pub const ZEND_STR_PARENT: _zend_known_string_id = 65;
 pub const ZEND_STR_SELF: _zend_known_string_id = 64;
@@ -1052,14 +1051,7 @@ pub type zend_php_scanner_event = ::core::ffi::c_uint;
 pub const ON_STOP: zend_php_scanner_event = 2;
 pub const ON_FEEDBACK: zend_php_scanner_event = 1;
 pub const ON_TOKEN: zend_php_scanner_event = 0;
-pub type zend_encoding_filter = Option<
-    unsafe extern "C" fn(
-        *mut *mut ::core::ffi::c_uchar,
-        *mut size_t,
-        *const ::core::ffi::c_uchar,
-        size_t,
-    ) -> size_t,
->;
+pub type zend_encoding_filter = php_zend_layout::ZendEncodingFilter;
 pub type zend_ptr_stack = _zend_ptr_stack;
 pub type _zend_ptr_stack = php_zend_layout::ZendPtrStack;
 pub type zend_file_handle = _zend_file_handle;

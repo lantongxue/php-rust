@@ -641,16 +641,8 @@ pub type UChar = uint16_t;
 pub type iconv_t = *mut ::core::ffi::c_void;
 pub type xmlCharEncodingOutputFunc = php_zend_layout::XmlCharEncodingOutputFunc;
 pub type xmlCharEncodingInputFunc = php_zend_layout::XmlCharEncodingInputFunc;
-pub type xmlOutputCloseCallback = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ::core::ffi::c_int,
->;
-pub type xmlOutputWriteCallback = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *const ::core::ffi::c_char,
-        ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int,
->;
+pub type xmlOutputCloseCallback = php_zend_layout::XmlOutputCloseCallback;
+pub type xmlOutputWriteCallback = php_zend_layout::XmlOutputWriteCallback;
 pub type xmlURI = _xmlURI;
 pub type _xmlURI = php_zend_layout::Xmluri;
 pub type xmlURIPtr = *mut xmlURI;

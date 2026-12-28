@@ -354,17 +354,14 @@ pub type zend_oom_state = _zend_oom_state;
 pub type _zend_oom_info = php_zend_layout::ZendOomInfo<zend_string>;
 pub type zend_oom_info = _zend_oom_info;
 pub type zend_get_gc_buffer = php_zend_layout::ZendGetGcBuffer<zval>;
-pub type zend_new_interned_string_func_t =
-    Option<unsafe extern "C" fn(*mut zend_string) -> *mut zend_string>;
+pub type zend_new_interned_string_func_t = php_zend_layout::ZendNewInternedStringFuncT<zend_string>;
 pub type zend_string_init_interned_func_t = php_zend_layout::ZendStringInitInternedFuncT<zend_string>;
 pub type apply_func_arg_t = php_zend_layout::ApplyFuncArgT<zval>;
-pub type bucket_compare_func_t =
-    Option<unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int>;
+pub type bucket_compare_func_t = php_zend_layout::BucketCompareFuncT<Bucket>;
 pub type smart_str = php_zend_layout::SmartStr<zend_string>;
 pub type _zend_utility_values = php_zend_layout::ZendUtilityValues;
 pub type zend_utility_values = _zend_utility_values;
-pub type zend_write_func_t =
-    Option<unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> size_t>;
+pub type zend_write_func_t = php_zend_layout::ZendWriteFuncT;
 pub type zend_error_handling_t = ::core::ffi::c_uint;
 pub const EH_THROW: zend_error_handling_t = 1;
 pub const EH_NORMAL: zend_error_handling_t = 0;

@@ -286,14 +286,7 @@ pub type zend_php_scanner_event = ::core::ffi::c_uint;
 pub const ON_STOP: zend_php_scanner_event = 2;
 pub const ON_FEEDBACK: zend_php_scanner_event = 1;
 pub const ON_TOKEN: zend_php_scanner_event = 0;
-pub type zend_encoding_filter = Option<
-    unsafe extern "C" fn(
-        *mut *mut ::core::ffi::c_uchar,
-        *mut size_t,
-        *const ::core::ffi::c_uchar,
-        size_t,
-    ) -> size_t,
->;
+pub type zend_encoding_filter = php_zend_layout::ZendEncodingFilter;
 pub type zend_ptr_stack = _zend_ptr_stack;
 pub type _zend_ptr_stack = php_zend_layout::ZendPtrStack;
 pub type zend_php_scanner_globals = _zend_php_scanner_globals;

@@ -610,8 +610,7 @@ pub const ZEND_STR_FILE: _zend_known_string_id = 0;
 pub type stat = php_zend_layout::Stat;
 pub type zend_stat_t = stat;
 pub type smart_str = php_zend_layout::SmartStr<zend_string>;
-pub type zend_write_func_t =
-    Option<unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> size_t>;
+pub type zend_write_func_t = php_zend_layout::ZendWriteFuncT;
 pub type zend_error_handling_t = ::core::ffi::c_uint;
 pub const EH_THROW: zend_error_handling_t = 1;
 pub const EH_NORMAL: zend_error_handling_t = 0;
