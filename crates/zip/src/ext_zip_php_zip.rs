@@ -4995,7 +4995,7 @@ pub unsafe extern "C" fn zim_ZipArchive_setArchiveComment(
     ) {
         return;
     }
-    if comment_len > 0xffff as size_t {
+    if !crate::zip_core::comment_len_valid(comment_len) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be less than 65535 bytes\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5195,7 +5195,7 @@ pub unsafe extern "C" fn zim_ZipArchive_setCommentName(
     ) {
         return;
     }
-    if comment_len > 0xffff as size_t {
+    if !crate::zip_core::comment_len_valid(comment_len) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be less than 65535 bytes\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5270,7 +5270,7 @@ pub unsafe extern "C" fn zim_ZipArchive_setCommentIndex(
     ) {
         return;
     }
-    if comment_len > 0xffff as size_t {
+    if !crate::zip_core::comment_len_valid(comment_len) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be less than 65535 bytes\0" as *const u8 as *const ::core::ffi::c_char,

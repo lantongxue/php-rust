@@ -37,6 +37,13 @@ pub fn relative_path_offset(path: &[u8]) -> Option<usize> {
     }
 }
 
+/// Zip comment length limit: upstream rejects only above
+/// 0xffff bytes (the error text says "less than 65535",
+/// but exactly 65535 bytes is accepted).
+pub fn comment_len_valid(len: usize) -> bool {
+    len <= 0xffff
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -53,5 +60,8 @@ mod tests {
         assert_eq!(relative_path_offset(b"a/.hidden/b"), Some(0));
         assert_eq!(relative_path_offset(b"a/b/."), Some(0));
         assert_eq!(relative_path_offset(b"../a"), Some(3));
+        assert!(comment_len_valid(0));
+        assert!(comment_len_valid(65535));
+        assert!(!comment_len_valid(65536));
     }
 }
