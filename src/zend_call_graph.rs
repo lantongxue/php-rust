@@ -325,17 +325,8 @@ pub const ZEND_FUNC_RECURSIVE_DIRECTLY: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int;
 pub const ZEND_FUNC_RECURSIVE_INDIRECTLY: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn zend_bitset_len(mut n: uint32_t) -> uint32_t {
-    return (n as usize)
-        .wrapping_add(
-            (::core::mem::size_of::<zend_long>() as usize)
-                .wrapping_mul(8 as usize)
-                .wrapping_sub(1 as usize),
-        )
-        .wrapping_div((::core::mem::size_of::<zend_long>() as usize).wrapping_mul(8 as usize))
-        as uint32_t;
-}
+use php_zend_helpers::zend_bitset_len;
+
 use php_zend_helpers::zend_bitset_in;
 
 #[inline]

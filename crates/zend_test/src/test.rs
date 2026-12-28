@@ -1472,28 +1472,8 @@ use php_zend_helpers::zend_parse_arg_array;
 
 use php_zend_helpers::zend_parse_arg_array_ht;
 
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_obj(
-    mut arg: *const zval,
-    mut dest: *mut *mut zend_object,
-    mut ce: *mut zend_class_entry,
-    mut check_null: bool,
-) -> bool {
-    if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-        && (php_zend_type_core::ptr_is_absent(ce.is_null())
-            || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
-                != 0 as ::core::ffi::c_int))
-    {
-        *dest = (*arg).value.obj as *mut zend_object;
-    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-    {
-        *dest = ::core::ptr::null_mut::<zend_object>();
-    } else {
-        return false
-    }
-    return true;
-}
+use php_zend_helpers::zend_parse_arg_obj;
+
 use php_zend_helpers::zend_parse_arg_resource;
 
 use php_zend_helpers::zend_parse_arg_func;
@@ -9537,27 +9517,8 @@ unsafe extern "C" fn zend_add_property_attribute(
         0 as uint32_t,
     );
 }
-#[inline(always)]
-unsafe extern "C" fn zend_add_class_constant_attribute(
-    mut ce: *mut zend_class_entry,
-    mut c: *mut zend_class_constant,
-    mut name: *mut zend_string,
-    mut argc: uint32_t,
-) -> *mut zend_attribute {
-    let mut flags: uint32_t = (if (*ce).type_0 as ::core::ffi::c_int != ZEND_USER_CLASS {
-        ZEND_ATTRIBUTE_PERSISTENT
-    } else {
-        0 as ::core::ffi::c_int
-    }) as uint32_t;
-    return zend_add_attribute(
-        &raw mut (*c).attributes,
-        name,
-        argc,
-        flags,
-        0 as uint32_t,
-        0 as uint32_t,
-    );
-}
+use php_zend_helpers::zend_add_class_constant_attribute;
+
 use php_zend_helpers::zend_add_global_constant_attribute;
 
 pub const TRACK_VARS_POST: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

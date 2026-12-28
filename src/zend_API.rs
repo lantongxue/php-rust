@@ -889,13 +889,8 @@ pub const UINT32_MAX: ::core::ffi::c_uint = 4294967295 as ::core::ffi::c_uint;
 pub const ZEND_LONG_MAX: ::core::ffi::c_long = INT64_MAX;
 pub const ZEND_LONG_MIN: ::core::ffi::c_long = INT64_MIN;
 pub const ZEND_MAX_RESERVED_RESOURCES: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_atomic_load_acquire_32(mut ptr: *const uint32_t) -> uint32_t {
-    // Stable equivalent of the atomic_load_acquire intrinsic
-    // (nightly-only); AtomicU32::from_ptr is stable since 1.83.
-    return ::core::sync::atomic::AtomicU32::from_ptr(ptr as *mut u32)
-        .load(::core::sync::atomic::Ordering::Acquire);
-}
+use php_zend_helpers::zend_atomic_load_acquire_32;
+
 pub const _ZEND_TYPE_EXTRA_FLAGS_SHIFT: ::core::ffi::c_int = 25 as ::core::ffi::c_int;
 pub const _ZEND_TYPE_MASK: ::core::ffi::c_uint =
     ((1 as ::core::ffi::c_uint) << 25 as ::core::ffi::c_int).wrapping_sub(1 as ::core::ffi::c_uint);
@@ -975,11 +970,8 @@ pub const IS_OBJ_LAZY_UNINITIALIZED: ::core::ffi::c_uint =
     (1 as ::core::ffi::c_uint) << 31 as ::core::ffi::c_int;
 pub const IS_OBJ_LAZY_PROXY: ::core::ffi::c_uint =
     (1 as ::core::ffi::c_uint) << 30 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zstr_has_ce_cache(mut s: *const zend_string) -> bool {
-    let mut type_info: uint32_t = zend_atomic_load_acquire_32(&raw const (*s).gc.u.type_info);
-    return type_info & (IS_STR_CLASS_NAME_MAP_PTR << GC_FLAGS_SHIFT) as uint32_t != 0 as uint32_t;
-}
+use php_zend_helpers::zstr_has_ce_cache;
+
 use php_zend_helpers::zend_gc_refcount;
 
 use php_zend_helpers::zend_gc_set_refcount;
@@ -1405,17 +1397,8 @@ unsafe extern "C" fn _zend_hash_append_ptr(
 ) -> *mut zval {
     return _zend_hash_append_ptr_ex(ht, key, ptr, false);
 }
-#[inline(always)]
-unsafe extern "C" fn i_zval_ptr_dtor(mut zval_ptr: *mut zval) {
-    if crate::zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero() {
-        let mut ref_0: *mut zend_refcounted = (*zval_ptr).value.counted;
-        if zend_gc_delref(&raw mut (*ref_0).gc) == 0 {
-            rc_dtor_func(ref_0);
-        } else {
-            gc_check_possible_root(ref_0);
-        }
-    }
-}
+use php_zend_helpers::i_zval_ptr_dtor;
+
 use php_zend_helpers::zval_ptr_dtor_str;
 
 use php_zend_helpers::gc_check_possible_root;

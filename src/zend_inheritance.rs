@@ -775,13 +775,8 @@ pub struct _zend_abstract_info {
     pub afn: [*const zend_function; 4],
     pub cnt: ::core::ffi::c_int,
 }
-#[inline(always)]
-unsafe extern "C" fn zend_atomic_load_acquire_32(mut ptr: *const uint32_t) -> uint32_t {
-        // Stable equivalent of the atomic_load_acquire intrinsic
-    // (nightly-only); AtomicU32::from_ptr is stable since 1.83.
-    return ::core::sync::atomic::AtomicU32::from_ptr(ptr as *mut u32)
-        .load(::core::sync::atomic::Ordering::Acquire);
-}
+use php_zend_helpers::zend_atomic_load_acquire_32;
+
 pub const _ZEND_TYPE_EXTRA_FLAGS_SHIFT: ::core::ffi::c_int = 25 as ::core::ffi::c_int;
 pub const _ZEND_TYPE_MASK: ::core::ffi::c_uint =
     ((1 as ::core::ffi::c_uint) << 25 as ::core::ffi::c_int).wrapping_sub(1 as ::core::ffi::c_uint);
@@ -831,11 +826,8 @@ pub const GC_IMMUTABLE: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 6 as :
 pub const IS_STR_CLASS_NAME_MAP_PTR: ::core::ffi::c_int = GC_PROTECTED;
 pub const IS_STR_INTERNED: ::core::ffi::c_int = GC_IMMUTABLE;
 pub const IS_ARRAY_IMMUTABLE: ::core::ffi::c_int = GC_IMMUTABLE;
-#[inline(always)]
-unsafe extern "C" fn zstr_has_ce_cache(mut s: *const zend_string) -> bool {
-    let mut type_info: uint32_t = zend_atomic_load_acquire_32(&raw const (*s).gc.u.type_info);
-    return type_info & (IS_STR_CLASS_NAME_MAP_PTR << GC_FLAGS_SHIFT) as uint32_t != 0 as uint32_t;
-}
+use php_zend_helpers::zstr_has_ce_cache;
+
 use php_zend_helpers::zend_gc_refcount;
 
 use php_zend_helpers::zend_gc_addref;

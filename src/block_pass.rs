@@ -597,14 +597,8 @@ use php_zend_helpers::zend_string_alloc;
 
 use php_zend_helpers::zend_string_fextend;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_extend(
-    mut s: *mut zend_string,
-    mut len: size_t,
-    mut persistent: bool,
-) -> *mut zend_string {
-    return zend_string_fextend(s, len, persistent, false_0 != 0);
-}
+use php_zend_helpers::zend_string_extend;
+
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
 use php_zend_helpers::zend_hash_find_ptr;
@@ -680,17 +674,8 @@ pub const ZEND_DUMP_HIDE_UNREACHABLE: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 pub const ZEND_DUMP_CFG: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
 pub const ZEND_BITSET_ELM_SIZE: ::core::ffi::c_ulong = ::core::mem::size_of::<zend_ulong>() as ::core::ffi::c_ulong;
-#[inline]
-unsafe extern "C" fn zend_bitset_len(mut n: uint32_t) -> uint32_t {
-    return (n as usize)
-        .wrapping_add(
-            (::core::mem::size_of::<zend_long>() as usize)
-                .wrapping_mul(8 as usize)
-                .wrapping_sub(1 as usize),
-        )
-        .wrapping_div((::core::mem::size_of::<zend_long>() as usize).wrapping_mul(8 as usize))
-        as uint32_t;
-}
+use php_zend_helpers::zend_bitset_len;
+
 use php_zend_helpers::zend_bitset_in;
 
 #[inline]

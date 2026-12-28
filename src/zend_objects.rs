@@ -466,17 +466,8 @@ unsafe extern "C" fn _zend_hash_append(
 ) -> *mut zval {
     return _zend_hash_append_ex(ht, key, zv, false);
 }
-#[inline(always)]
-unsafe extern "C" fn i_zval_ptr_dtor(mut zval_ptr: *mut zval) {
-    if crate::zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero() {
-        let mut ref_0: *mut zend_refcounted = (*zval_ptr).value.counted;
-        if zend_gc_delref(&raw mut (*ref_0).gc) == 0 {
-            rc_dtor_func(ref_0);
-        } else {
-            gc_check_possible_root(ref_0);
-        }
-    }
-}
+use php_zend_helpers::i_zval_ptr_dtor;
+
 use php_zend_helpers::zval_ptr_dtor_str;
 
 use php_zend_helpers::gc_check_possible_root;

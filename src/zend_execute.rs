@@ -1066,11 +1066,8 @@ unsafe extern "C" fn zend_atomic_bool_store_ex(mut obj: *mut zend_atomic_bool, m
     ::core::sync::atomic::AtomicBool::from_ptr(&raw mut (*obj).value as *mut bool)
         .store(desired, ::core::sync::atomic::Ordering::SeqCst);
 }
-#[inline(always)]
-unsafe extern "C" fn zend_atomic_load_acquire_32(mut ptr: *const uint32_t) -> uint32_t {
-    return ::core::sync::atomic::AtomicU32::from_ptr(ptr as *mut u32)
-        .load(::core::sync::atomic::Ordering::Acquire);
-}
+use php_zend_helpers::zend_atomic_load_acquire_32;
+
 pub const _ZEND_TYPE_EXTRA_FLAGS_SHIFT: ::core::ffi::c_int = 25 as ::core::ffi::c_int;
 pub const _ZEND_TYPE_MASK: ::core::ffi::c_uint =
     ((1 as ::core::ffi::c_uint) << 25 as ::core::ffi::c_int).wrapping_sub(1 as ::core::ffi::c_uint);
@@ -1150,23 +1147,16 @@ pub const IS_OBJ_LAZY_UNINITIALIZED: ::core::ffi::c_uint =
     (1 as ::core::ffi::c_uint) << 31 as ::core::ffi::c_int;
 pub const IS_OBJ_LAZY_PROXY: ::core::ffi::c_uint =
     (1 as ::core::ffi::c_uint) << 30 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zstr_has_ce_cache(mut s: *const zend_string) -> bool {
-    let mut type_info: uint32_t = zend_atomic_load_acquire_32(&raw const (*s).gc.u.type_info);
-    return type_info & (IS_STR_CLASS_NAME_MAP_PTR << GC_FLAGS_SHIFT) as uint32_t != 0 as uint32_t;
-}
+use php_zend_helpers::zstr_has_ce_cache;
+
 use php_zend_helpers::zend_gc_refcount;
 
 use php_zend_helpers::zend_gc_set_refcount;
 
 use php_zend_helpers::zend_gc_addref;
 
-#[inline(always)]
-unsafe extern "C" fn zend_gc_try_addref(mut p: *mut zend_refcounted_h) {
-    if crate::zend_type_core::gc_type_not_immutable((*p).u.type_info) {
-        (*p).refcount = (*p).refcount.wrapping_add(1);
-    }
-}
+use php_zend_helpers::zend_gc_try_addref;
+
 use php_zend_helpers::zend_gc_try_delref;
 
 use php_zend_helpers::zend_gc_delref;
@@ -12473,14 +12463,8 @@ use php_zend_helpers::zend_string_copy;
 
 use php_zend_helpers::zend_string_fextend;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_extend(
-    mut s: *mut zend_string,
-    mut len: size_t,
-    mut persistent: bool,
-) -> *mut zend_string {
-    return zend_string_fextend(s, len, persistent, crate::zend_type_core::c_bool_is_true(false_0));
-}
+use php_zend_helpers::zend_string_extend;
+
 use php_zend_helpers::zend_string_efree;
 
 use php_zend_helpers::zend_string_release;
@@ -178681,17 +178665,8 @@ unsafe extern "C" fn zend_observer_fcall_end(
 }
 use php_zend_helpers::zval_ptr_dtor_nogc;
 
-#[inline(always)]
-unsafe extern "C" fn i_zval_ptr_dtor(mut zval_ptr: *mut zval) {
-    if crate::zend_type_core::zval_type_flags_present((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int) {
-        let mut ref_0: *mut zend_refcounted = (*zval_ptr).value.counted;
-        if crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc)) {
-            rc_dtor_func(ref_0);
-        } else {
-            gc_check_possible_root(ref_0);
-        }
-    }
-}
+use php_zend_helpers::i_zval_ptr_dtor;
+
 use php_zend_helpers::zval_ptr_dtor_str;
 
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int =

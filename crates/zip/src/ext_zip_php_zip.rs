@@ -1338,27 +1338,8 @@ use php_zend_helpers::zend_add_function_attribute;
 
 use php_zend_helpers::zend_add_parameter_attribute;
 
-#[inline(always)]
-unsafe extern "C" fn zend_add_class_constant_attribute(
-    mut ce: *mut zend_class_entry,
-    mut c: *mut zend_class_constant,
-    mut name: *mut zend_string,
-    mut argc: uint32_t,
-) -> *mut zend_attribute {
-    let mut flags: uint32_t = (if (*ce).type_0 as ::core::ffi::c_int != ZEND_USER_CLASS {
-        ZEND_ATTRIBUTE_PERSISTENT
-    } else {
-        0 as ::core::ffi::c_int
-    }) as uint32_t;
-    return zend_add_attribute(
-        &raw mut (*c).attributes,
-        name,
-        argc,
-        flags,
-        0 as uint32_t,
-        0 as uint32_t,
-    );
-}
+use php_zend_helpers::zend_add_class_constant_attribute;
+
 static mut le_zip_dir: ::core::ffi::c_int = 0;
 pub const le_zip_dir_name: [::core::ffi::c_char; 14] = unsafe {
     ::core::mem::transmute::<[u8; 14], [::core::ffi::c_char; 14]>(*b"Zip Directory\0")

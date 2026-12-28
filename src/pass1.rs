@@ -538,63 +538,8 @@ use php_zend_helpers::zend_string_equals_cstr;
 
 use php_zend_helpers::zval_ptr_dtor_nogc;
 
-#[inline(always)]
-unsafe extern "C" fn zend_memnstr(
-    mut haystack: *const ::core::ffi::c_char,
-    mut needle: *const ::core::ffi::c_char,
-    mut needle_len: size_t,
-    mut end: *const ::core::ffi::c_char,
-) -> *const ::core::ffi::c_char {
-    let mut p: *const ::core::ffi::c_char = haystack;
-    let mut off_s: size_t = 0;
-    if crate::zend_type_core::value_is_one(needle_len) {
-        return memchr(
-            p as *const ::core::ffi::c_void,
-            *needle as ::core::ffi::c_int,
-            end.offset_from(p) as ::core::ffi::c_long as size_t,
-        ) as *const ::core::ffi::c_char;
-    } else if (crate::zend_type_core::value_is_zero(needle_len)) {
-        return p;
-    }
-    off_s = end.offset_from(p) as ::core::ffi::c_long as size_t;
-    if needle_len > off_s {
-        return ::core::ptr::null::<::core::ffi::c_char>();
-    }
-    if (off_s < 1024 as size_t || needle_len < 9 as size_t) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
-        let ne: ::core::ffi::c_char = *needle.offset(needle_len.wrapping_sub(1 as size_t) as isize);
-        end = end.offset(-(needle_len as isize));
-        while p <= end {
-            p = memchr(
-                p as *const ::core::ffi::c_void,
-                *needle as ::core::ffi::c_int,
-                (end.offset_from(p) as ::core::ffi::c_long + 1 as ::core::ffi::c_long) as size_t,
-            ) as *const ::core::ffi::c_char;
-            if crate::zend_type_core::ptr_is_present(p.is_null()) {
-                if ne as ::core::ffi::c_int
-                    == *p.offset(needle_len.wrapping_sub(1 as size_t) as isize)
-                        as ::core::ffi::c_int
-                    && memcmp(
-                        needle.offset(1 as ::core::ffi::c_int as isize)
-                            as *const ::core::ffi::c_void,
-                        p.offset(1 as ::core::ffi::c_int as isize) as *const ::core::ffi::c_void,
-                        needle_len.wrapping_sub(2 as size_t),
-                    ) == 0
-                {
-                    return p;
-                }
-            } else {
-                return ::core::ptr::null::<::core::ffi::c_char>();
-            }
-            p = p.offset(1);
-        }
-        return ::core::ptr::null::<::core::ffi::c_char>();
-    } else {
-        return zend_memnstr_ex(haystack, needle, needle_len, end);
-    };
-}
+use php_zend_helpers::zend_memnstr;
+
 pub const ZEND_OPTIMIZER_PASS_15: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 14 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

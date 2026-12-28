@@ -2947,11 +2947,8 @@ pub unsafe extern "C" fn zend_enum_get_case_cstr(
             as *mut zend_class_constant;
     return zend_enum_case_from_class_constant(c);
 }
-#[inline(always)]
-unsafe extern "C" fn zend_enum_fetch_case_name(mut zobj: *mut zend_object) -> *mut zval {
-    return (&raw mut (*zobj).properties_table as *mut zval).offset(0 as ::core::ffi::c_int as isize)
-        as *mut zval;
-}
+use php_zend_helpers::zend_enum_fetch_case_name;
+
 #[inline(always)]
 unsafe extern "C" fn zend_enum_fetch_case_value(mut zobj: *mut zend_object) -> *mut zval {
     return (&raw mut (*zobj).properties_table as *mut zval).offset(1 as ::core::ffi::c_int as isize)

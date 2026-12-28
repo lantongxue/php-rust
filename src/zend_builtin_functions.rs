@@ -829,12 +829,8 @@ pub type deactivate_func_t = php_zend_layout::DeactivateFuncT;
 pub type activate_func_t = php_zend_layout::ActivateFuncT;
 pub type shutdown_func_t = php_zend_layout::ShutdownFuncT<zend_extension>;
 pub type startup_func_t = php_zend_layout::StartupFuncT<zend_extension>;
-#[inline(always)]
-unsafe extern "C" fn zend_atomic_load_acquire_32(mut ptr: *const uint32_t) -> uint32_t {
-        // (nightly-only); AtomicU32::from_ptr is stable since 1.83.
-    return ::std::sync::atomic::AtomicU32::from_ptr(ptr as *mut u32)
-        .load(::std::sync::atomic::Ordering::Acquire);
-}
+use php_zend_helpers::zend_atomic_load_acquire_32;
+
 pub const HT_MIN_SIZE: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
@@ -881,11 +877,8 @@ pub const IS_STR_CLASS_NAME_MAP_PTR: ::core::ffi::c_int = GC_PROTECTED;
 pub const IS_STR_INTERNED: ::core::ffi::c_int = GC_IMMUTABLE;
 pub const IS_STR_PERSISTENT: ::core::ffi::c_int = GC_PERSISTENT;
 pub const IS_ARRAY_IMMUTABLE: ::core::ffi::c_int = GC_IMMUTABLE;
-#[inline(always)]
-unsafe extern "C" fn zstr_has_ce_cache(mut s: *const zend_string) -> bool {
-    let mut type_info: uint32_t = zend_atomic_load_acquire_32(&raw const (*s).gc.u.type_info);
-    return type_info & (IS_STR_CLASS_NAME_MAP_PTR << GC_FLAGS_SHIFT) as uint32_t != 0 as uint32_t;
-}
+use php_zend_helpers::zstr_has_ce_cache;
+
 use php_zend_helpers::zend_gc_refcount;
 
 use php_zend_helpers::zend_gc_set_refcount;
@@ -1067,32 +1060,8 @@ use php_zend_helpers::zend_parse_arg_str;
 
 use php_zend_helpers::zend_parse_arg_array_ht;
 
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_obj(
-    mut arg: *const zval,
-    mut dest: *mut *mut zend_object,
-    mut ce: *mut zend_class_entry,
-    mut check_null: bool,
-) -> bool {
-    if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-        && (crate::zend_type_core::ptr_is_absent(ce.is_null())
-            || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
-                != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
-                as ::core::ffi::c_long
-                != 0)
-    {
-        *dest = (*arg).value.obj as *mut zend_object;
-    } else if crate::zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && (crate::zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-    {
-        *dest = ::core::ptr::null_mut::<zend_object>();
-    } else {
-        return false;
-    }
-    return true;
-}
+use php_zend_helpers::zend_parse_arg_obj;
+
 use php_zend_helpers::zend_parse_arg_resource;
 
 use php_zend_helpers::zend_parse_arg_func;
@@ -1243,63 +1212,8 @@ unsafe extern "C" fn _zend_hash_append_ex(
 }
 use php_zend_helpers::instanceof_function;
 
-#[inline(always)]
-unsafe extern "C" fn zend_memnstr(
-    mut haystack: *const ::core::ffi::c_char,
-    mut needle: *const ::core::ffi::c_char,
-    mut needle_len: size_t,
-    mut end: *const ::core::ffi::c_char,
-) -> *const ::core::ffi::c_char {
-    let mut p: *const ::core::ffi::c_char = haystack;
-    let mut off_s: size_t = 0;
-    if crate::zend_type_core::value_is_one(needle_len) {
-        return memchr(
-            p as *const ::core::ffi::c_void,
-            *needle as ::core::ffi::c_int,
-            end.offset_from(p) as ::core::ffi::c_long as size_t,
-        ) as *const ::core::ffi::c_char;
-    } else if (crate::zend_type_core::value_is_zero(needle_len)) {
-        return p;
-    }
-    off_s = end.offset_from(p) as ::core::ffi::c_long as size_t;
-    if needle_len > off_s {
-        return ::core::ptr::null::<::core::ffi::c_char>();
-    }
-    if (off_s < 1024 as size_t || needle_len < 9 as size_t) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
-        let ne: ::core::ffi::c_char = *needle.offset(needle_len.wrapping_sub(1 as size_t) as isize);
-        end = end.offset(-(needle_len as isize));
-        while p <= end {
-            p = memchr(
-                p as *const ::core::ffi::c_void,
-                *needle as ::core::ffi::c_int,
-                (end.offset_from(p) as ::core::ffi::c_long + 1 as ::core::ffi::c_long) as size_t,
-            ) as *const ::core::ffi::c_char;
-            if crate::zend_type_core::ptr_is_present(p.is_null()) {
-                if ne as ::core::ffi::c_int
-                    == *p.offset(needle_len.wrapping_sub(1 as size_t) as isize)
-                        as ::core::ffi::c_int
-                    && memcmp(
-                        needle.offset(1 as ::core::ffi::c_int as isize)
-                            as *const ::core::ffi::c_void,
-                        p.offset(1 as ::core::ffi::c_int as isize) as *const ::core::ffi::c_void,
-                        needle_len.wrapping_sub(2 as size_t),
-                    ) == 0
-                {
-                    return p;
-                }
-            } else {
-                return ::core::ptr::null::<::core::ffi::c_char>();
-            }
-            p = p.offset(1);
-        }
-        return ::core::ptr::null::<::core::ffi::c_char>();
-    } else {
-        return zend_memnstr_ex(haystack, needle, needle_len, end);
-    };
-}
+use php_zend_helpers::zend_memnstr;
+
 use php_zend_helpers::zend_string_tolower;
 
 #[inline(always)]

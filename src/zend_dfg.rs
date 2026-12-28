@@ -944,17 +944,8 @@ pub unsafe extern "C" fn zend_build_dfg(
     }
 }
 pub const ZEND_BITSET_ELM_SIZE: ::core::ffi::c_ulong = ::core::mem::size_of::<zend_ulong>() as ::core::ffi::c_ulong;
-#[inline]
-unsafe extern "C" fn zend_bitset_len(mut n: uint32_t) -> uint32_t {
-    return (n as usize)
-        .wrapping_add(
-            (::core::mem::size_of::<zend_long>() as usize)
-                .wrapping_mul(8 as usize)
-                .wrapping_sub(1 as usize),
-        )
-        .wrapping_div((::core::mem::size_of::<zend_long>() as usize).wrapping_mul(8 as usize))
-        as uint32_t;
-}
+use php_zend_helpers::zend_bitset_len;
+
 use php_zend_helpers::zend_bitset_in;
 
 #[inline]

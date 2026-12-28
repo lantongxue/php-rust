@@ -425,10 +425,8 @@ use php_zend_helpers::zend_hash_has_more_elements_ex;
 unsafe extern "C" fn zend_hash_has_more_elements(mut ht: *const HashTable) -> zend_result {
     return zend_hash_has_more_elements_ex(ht, &raw const (*ht).nInternalPointer);
 }
-#[inline(always)]
-unsafe extern "C" fn zend_hash_move_forward(mut ht: *mut HashTable) -> zend_result {
-    return zend_hash_move_forward_ex(ht, &raw mut (*ht).nInternalPointer);
-}
+use php_zend_helpers::zend_hash_move_forward;
+
 #[inline(always)]
 unsafe extern "C" fn zend_hash_get_current_data(mut ht: *const HashTable) -> *mut zval {
     return zend_hash_get_current_data_ex(ht, &raw const (*ht).nInternalPointer);

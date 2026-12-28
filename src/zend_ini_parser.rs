@@ -507,14 +507,8 @@ use php_zend_helpers::zend_string_init;
 
 use php_zend_helpers::zend_string_fextend;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_extend(
-    mut s: *mut zend_string,
-    mut len: size_t,
-    mut persistent: bool,
-) -> *mut zend_string {
-    return zend_string_fextend(s, len, persistent, false_0 != 0);
-}
+use php_zend_helpers::zend_string_extend;
+
 use php_zend_helpers::zend_string_free;
 
 use php_zend_helpers::zend_string_release;
