@@ -576,18 +576,7 @@ extern "C" fn zend_accel_hash_indirect_target(
 /* An entry returned by find_entry() can become indirect before
  * the caller uses it. Resolve each atomically loaded value,
  * including newly formed chains. */
-#[inline(always)]
-unsafe extern "C" fn zend_accel_hash_entry_data(
-    mut entry: *const zend_accel_hash_entry,
-) -> *mut ::core::ffi::c_void {
-    loop {
-        let data: uintptr_t = zend_accel_hash_load_data(entry);
-        if php_zend_type_core::flags_are_clear(data, ZEND_ACCEL_HASH_INDIRECT) {
-            return data as *mut ::core::ffi::c_void;
-        }
-        entry = zend_accel_hash_indirect_target(data);
-    }
-}
+use crate::ext_opcache_zend_accelerator::zend_accel_hash_entry_data as zend_accel_hash_entry_data;
 pub type accel_time_t = time_t;
 pub type _zend_accel_restart_reason = ::core::ffi::c_uint;
 pub const ACCEL_RESTART_USER: _zend_accel_restart_reason = 2;
@@ -724,14 +713,7 @@ use php_zend_helpers::zend_arena_checkpoint;
 
 use php_zend_helpers::zend_arena_release;
 
-#[inline]
-unsafe extern "C" fn zend_accel_hash_is_full(mut accel_hash: *mut zend_accel_hash) -> bool {
-    if (*accel_hash).num_entries == (*accel_hash).max_num_entries {
-        return true;
-    } else {
-        return false;
-    };
-}
+use crate::ext_opcache_zend_accelerator::zend_accel_hash_is_full as zend_accel_hash_is_full;
 pub const ACCEL_LOG_WARNING: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const ACCEL_LOG_INFO: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const ACCEL_LOG_DEBUG: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
@@ -6291,12 +6273,7 @@ pub unsafe extern "C" fn zend_file_cache_invalidate(mut full_path: *mut zend_str
     unlink(filename);
     _efree(filename as *mut ::core::ffi::c_void);
 }
-#[inline]
-unsafe extern "C" fn zend_shared_alloc_aligned(mut size: size_t) -> *mut ::core::ffi::c_void {
-    let mut p: *mut ::core::ffi::c_void = zend_shared_alloc(size.wrapping_add(64 as size_t));
-    return ((p as uintptr_t).wrapping_add(63 as ::core::ffi::c_long as uintptr_t)
-        & !(63 as ::core::ffi::c_long) as uintptr_t) as *mut ::core::ffi::c_void;
-}
+use crate::ext_opcache_zend_accelerator::zend_shared_alloc_aligned as zend_shared_alloc_aligned;
 pub const ADLER32_INIT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const O_RDONLY: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const O_RDWR: ::core::ffi::c_int = 0o2 as ::core::ffi::c_int;

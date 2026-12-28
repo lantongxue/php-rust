@@ -326,18 +326,7 @@ pub struct _xdebug_trace_flamegraph_context {
     pub functions: *mut xdebug_hash,
 }
 pub type xdebug_trace_flamegraph_context = _xdebug_trace_flamegraph_context;
-#[inline]
-unsafe extern "C" fn xdebug_vector_element_get(
-    mut v: *mut xdebug_vector,
-    mut index: size_t,
-) -> *mut ::core::ffi::c_void {
-    if v.is_null() || index >= (*v).count {
-        return NULL;
-    }
-    return ((*v).data as *mut ::core::ffi::c_char)
-        .offset(index.wrapping_mul((*v).element_size) as isize)
-        as *mut ::core::ffi::c_void;
-}
+use crate::ext_xdebug_coverage_branch_info::xdebug_vector_element_get as xdebug_vector_element_get;
 pub const XDEBUG_TRACE_OPTION_FLAMEGRAPH_COST: ::core::ffi::c_int = 16;
 pub const XDEBUG_TRACE_OPTION_FLAMEGRAPH_MEM: ::core::ffi::c_int = 32;
 unsafe fn fg_function_ctor() -> *mut flamegraph_function {

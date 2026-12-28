@@ -265,7 +265,7 @@ pub const ZEND_INTERNAL_CLASS: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 use php_zend_helpers::zend_object_is_lazy;
 
 #[inline(always)]
-unsafe extern "C" fn zend_lazy_object_initialized(mut obj: *const zend_object) -> bool {
+pub(crate) unsafe extern "C" fn zend_lazy_object_initialized(mut obj: *const zend_object) -> bool {
     return php_zend_type_core::flags_are_clear((*obj).extra_flags, IS_OBJ_LAZY_UNINITIALIZED as uint32_t);
 }
 use php_zend_helpers::zend_string_release;
@@ -276,13 +276,7 @@ use php_zend_helpers::zend_array_release;
 
 use php_zend_helpers::zend_enum_fetch_case_name;
 
-#[inline(always)]
-unsafe extern "C" fn zend_enum_fetch_case_value(
-    mut zobj: *mut zend_object,
-) -> *mut zval {
-    return (&raw mut (*zobj).properties_table as *mut zval)
-        .offset(1 as ::core::ffi::c_int as isize) as *mut zval;
-}
+use crate::ext_xdebug_lib_var_export_html::zend_enum_fetch_case_value as zend_enum_fetch_case_value;
 pub const XDEBUG_INT_FMT: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"%lld\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XDEBUG_VAR_OBJDEBUG_USE_DEBUGINFO: ::core::ffi::c_int = 0x1
     as ::core::ffi::c_int;

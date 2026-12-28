@@ -452,7 +452,7 @@ pub unsafe extern "C" fn xdebug_trace_computerized_get_filename(
         as *mut xdebug_trace_computerized_context;
     return (*(*context).trace_file).name;
 }
-unsafe extern "C" fn add_single_value(mut str: *mut xdebug_str, mut zv: *mut zval) {
+pub(crate) unsafe extern "C" fn add_single_value(mut str: *mut xdebug_str, mut zv: *mut zval) {
     let mut tmp_value: *mut xdebug_str = ::core::ptr::null_mut::<xdebug_str>();
     tmp_value = xdebug_get_zval_value_line(
         zv,

@@ -769,7 +769,7 @@ unsafe fn zval_copy_ctor(mut zvalue: *mut zval) {
 }
 use php_zend_helpers::instanceof_function;
 
-unsafe extern "C" fn __xdebug_grow_vector_if_needed(mut v: *mut xdebug_vector) {
+pub(crate) unsafe extern "C" fn __xdebug_grow_vector_if_needed(mut v: *mut xdebug_vector) {
     if (*v).count.wrapping_add(1 as size_t) > (*v).capacity {
         if php_zend_type_core::value_is_zero((*v).capacity) {
             (*v).capacity = 32 as size_t;
@@ -797,7 +797,7 @@ unsafe extern "C" fn xdebug_vector_push(
     return tmp_top;
 }
 #[inline]
-unsafe extern "C" fn xdebug_vector_pop(mut v: *mut xdebug_vector) {
+pub(crate) unsafe extern "C" fn xdebug_vector_pop(mut v: *mut xdebug_vector) {
     (*v)
         .dtor
         .expect(
@@ -841,7 +841,7 @@ unsafe extern "C" fn xdebug_vector_alloc(
     return tmp;
 }
 #[inline]
-unsafe extern "C" fn xdebug_vector_destroy(mut v: *mut xdebug_vector) {
+pub(crate) unsafe extern "C" fn xdebug_vector_destroy(mut v: *mut xdebug_vector) {
     while php_zend_type_core::value_is_nonzero((*v).count) {
         xdebug_vector_pop(v);
     }

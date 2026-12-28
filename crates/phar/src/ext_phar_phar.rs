@@ -981,15 +981,7 @@ pub const PHAR_ENT_COMPRESSION_MASK: ::core::ffi::c_int = 0xf000 as ::core::ffi:
 pub const PHAR_ENT_COMPRESSED_GZ: ::core::ffi::c_int = 0x1000 as ::core::ffi::c_int;
 pub const PHAR_ENT_COMPRESSED_BZ2: uint32_t = 8192 as uint32_t;
 pub const PHAR_ENT_PERM_DEF_DIR: ::core::ffi::c_int = 0x1ff as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn phar_get_entrypfp(
-    mut entry: *const phar_entry_info,
-) -> *mut php_stream {
-    if (*entry).is_persistent() == 0 {
-        return (*(*entry).phar).fp;
-    }
-    return (*phar_globals.cached_fp.offset((*(*entry).phar).phar_pos as isize)).fp;
-}
+use crate::ext_phar_util::phar_get_entrypfp as phar_get_entrypfp;
 use php_zend_helpers::phar_get_pharfp;
 
 use php_zend_helpers::phar_validate_alias;

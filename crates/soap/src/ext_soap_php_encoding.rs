@@ -965,7 +965,7 @@ pub const SOAP_MAX_XML_DEPTH: ::core::ffi::c_int = 2048 as ::core::ffi::c_int;
 pub const SOAP_MAX_DECODE_DEPTH: ::core::ffi::c_int = SOAP_MAX_XML_DEPTH
     * 2 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn php_soap_deref(mut zv: *mut zval) -> *mut zval {
+pub(crate) unsafe extern "C" fn php_soap_deref(mut zv: *mut zval) -> *mut zval {
     if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
     {
         return &raw mut (*(*zv).value.ref_0).val;

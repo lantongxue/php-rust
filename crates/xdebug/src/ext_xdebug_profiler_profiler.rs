@@ -563,18 +563,7 @@ use php_zend_helpers::zend_string_copy;
 use php_zend_helpers::zend_string_release;
 
 pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
-#[inline]
-unsafe extern "C" fn xdebug_vector_element_get(
-    mut v: *mut xdebug_vector,
-    mut index: size_t,
-) -> *mut ::core::ffi::c_void {
-    if v.is_null() || index >= (*v).count {
-        return NULL;
-    }
-    return ((*v).data as *mut ::core::ffi::c_char)
-        .offset(index.wrapping_mul((*v).element_size) as isize)
-        as *mut ::core::ffi::c_void;
-}
+use crate::ext_xdebug_coverage_branch_info::xdebug_vector_element_get as xdebug_vector_element_get;
 use php_zend_helpers::xdebug_vector_element_is_valid;
 
 pub const XFUNC_INCLUDE: ::core::ffi::c_int = 17;

@@ -15206,7 +15206,7 @@ pub const RSA_PKCS1_PADDING: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const RSA_PKCS1_OAEP_PADDING: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const RSA_PKCS1_PSS_PADDING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn ossl_check_X509_freefunc_type(
+pub(crate) unsafe extern "C" fn ossl_check_X509_freefunc_type(
     mut fr: sk_X509_freefunc,
 ) -> OPENSSL_sk_freefunc {
     return ::core::mem::transmute::<sk_X509_freefunc, OPENSSL_sk_freefunc>(fr);
@@ -15267,7 +15267,7 @@ use php_zend_helpers::zend_add_parameter_attribute;
 pub const PHP_OPENSSL_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 pub const PHP_OPENSSL_ERR_BUFFER_SIZE: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn php_openssl_check_path(
+pub(crate) unsafe extern "C" fn php_openssl_check_path(
     mut file_path: *const ::core::ffi::c_char,
     mut file_path_len: size_t,
     mut real_path: *mut ::core::ffi::c_char,
@@ -15284,7 +15284,7 @@ unsafe extern "C" fn php_openssl_check_path(
     );
 }
 #[inline]
-unsafe extern "C" fn php_openssl_certificate_from_obj(
+pub(crate) unsafe extern "C" fn php_openssl_certificate_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut php_openssl_certificate_object {
     return (obj as *mut ::core::ffi::c_char)
@@ -15292,7 +15292,7 @@ unsafe extern "C" fn php_openssl_certificate_from_obj(
         as *mut php_openssl_certificate_object;
 }
 #[inline]
-unsafe extern "C" fn php_openssl_request_from_obj(
+pub(crate) unsafe extern "C" fn php_openssl_request_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut php_openssl_request_object {
     return (obj as *mut ::core::ffi::c_char)
@@ -15300,7 +15300,7 @@ unsafe extern "C" fn php_openssl_request_from_obj(
         as *mut php_openssl_request_object;
 }
 #[inline]
-unsafe extern "C" fn php_openssl_pkey_from_obj(
+pub(crate) unsafe extern "C" fn php_openssl_pkey_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut php_openssl_pkey_object {
     return (obj as *mut ::core::ffi::c_char)

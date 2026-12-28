@@ -801,7 +801,7 @@ use php_zend_helpers::zend_hash_str_find_ptr;
 use php_zend_helpers::zend_hash_index_find_ptr;
 
 #[inline(always)]
-unsafe extern "C" fn zend_hash_get_current_data_ptr_ex(
+pub(crate) unsafe extern "C" fn zend_hash_get_current_data_ptr_ex(
     mut ht: *const HashTable,
     mut pos: *const HashPosition,
 ) -> *mut ::core::ffi::c_void {

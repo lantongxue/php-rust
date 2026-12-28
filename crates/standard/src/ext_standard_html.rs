@@ -598,28 +598,7 @@ use php_zend_helpers::zend_inline_hash_func;
 
 use php_zend_helpers::zend_safe_address;
 
-#[inline(always)]
-unsafe extern "C" fn zend_safe_addmult(
-    mut nmemb: size_t,
-    mut size: size_t,
-    mut offset: size_t,
-    mut message: *const ::core::ffi::c_char,
-) -> size_t {
-    let mut overflow: bool = false;
-    let mut ret: size_t = zend_safe_address(nmemb, size, offset, &raw mut overflow);
-    if overflow {
-        zend_error_noreturn(
-            E_ERROR,
-            b"Possible integer overflow in %s (%zu * %zu + %zu)\0" as *const u8
-                as *const ::core::ffi::c_char,
-            message,
-            nmemb,
-            size,
-            offset,
-        );
-    }
-    return ret;
-}
+use crate::ext_standard_math::zend_safe_addmult as zend_safe_addmult;
 unsafe fn get_default_charset() -> *mut ::core::ffi::c_char {
     if php_zend_type_core::ptr_is_present(core_globals.internal_encoding.is_null())
         && *core_globals

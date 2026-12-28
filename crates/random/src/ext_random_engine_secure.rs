@@ -191,7 +191,7 @@ pub type php_random_algo = _php_random_algo;
 use php_zend_helpers::php_random_bytes_throw;
 
 #[inline]
-unsafe extern "C" fn php_random_int_throw(
+pub(crate) unsafe extern "C" fn php_random_int_throw(
     mut min: zend_long,
     mut max: zend_long,
     mut result: *mut zend_long,

@@ -815,18 +815,7 @@ use php_zend_helpers::instanceof_function;
 
 pub const LOG_NOTICE: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
 pub const PHP_DISPLAY_ERRORS_STDERR: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn xdebug_vector_element_get(
-    mut v: *mut xdebug_vector,
-    mut index: size_t,
-) -> *mut ::core::ffi::c_void {
-    if v.is_null() || index >= (*v).count {
-        return NULL_0;
-    }
-    return ((*v).data as *mut ::core::ffi::c_char)
-        .offset(index.wrapping_mul((*v).element_size) as isize)
-        as *mut ::core::ffi::c_void;
-}
+use crate::ext_xdebug_debugger_handler_dbgp::xdebug_vector_element_get as xdebug_vector_element_get;
 use php_zend_helpers::xdebug_vector_element_is_valid;
 
 pub const XFUNC_STATIC_MEMBER: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;

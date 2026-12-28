@@ -642,7 +642,7 @@ pub const ZEND_ACCEL_HASH_INDIRECT: uintptr_t = 1;
 use php_zend_helpers::zend_atomic_load_acquire_uintptr;
 
 #[inline(always)]
-unsafe extern "C" fn zend_accel_hash_load_entry(
+pub(crate) unsafe extern "C" fn zend_accel_hash_load_entry(
     mut ptr: *const uintptr_t,
 ) -> *mut zend_accel_hash_entry {
     return zend_atomic_load_acquire_uintptr(ptr) as *mut zend_accel_hash_entry;

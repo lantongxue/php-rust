@@ -62,21 +62,7 @@ pub type xdebug_path_mapping = php_zend_layout::XdebugPathMapping<C2RustUnnamed>
 pub type C2RustUnnamed = php_zend_layout::C2rustunnamedV13;
 pub type xdebug_path_maps = php_zend_layout::XdebugPathMaps<xdebug_hash>;
 pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
-#[inline]
-unsafe extern "C" fn xdebug_vector_pop(mut v: *mut xdebug_vector) {
-    (*v)
-        .dtor
-        .expect(
-            "non-null function pointer",
-        )(
-        ((*v).data as *mut ::core::ffi::c_char)
-            .offset(
-                (*v).count.wrapping_sub(1 as size_t).wrapping_mul((*v).element_size)
-                    as isize,
-            ) as *mut ::core::ffi::c_void,
-    );
-    (*v).count = (*v).count.wrapping_sub(1);
-}
+use crate::ext_xdebug_base_base::xdebug_vector_pop as xdebug_vector_pop;
 use php_zend_helpers::xdebug_vector_element_get;
 
 #[inline]
@@ -94,14 +80,7 @@ unsafe extern "C" fn xdebug_vector_alloc(
     (*tmp).element_size = element_size;
     return tmp;
 }
-#[inline]
-unsafe extern "C" fn xdebug_vector_destroy(mut v: *mut xdebug_vector) {
-    while php_zend_type_core::value_is_nonzero((*v).count) {
-        xdebug_vector_pop(v);
-    }
-    free((*v).data);
-    free(v as *mut ::core::ffi::c_void);
-}
+use crate::ext_xdebug_base_base::xdebug_vector_destroy as xdebug_vector_destroy;
 pub const XDEBUG_PATH_MAP_TYPE_UNKNOWN: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XDEBUG_PATH_MAP_TYPE_DIRECTORY: ::core::ffi::c_int = 1;
 pub const XDEBUG_PATH_MAP_TYPE_FILE: ::core::ffi::c_int = 2;

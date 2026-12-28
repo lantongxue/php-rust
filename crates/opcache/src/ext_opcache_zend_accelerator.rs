@@ -1018,7 +1018,7 @@ extern "C" fn zend_accel_hash_indirect_target(
  * the caller uses it. Resolve each atomically loaded value,
  * including newly formed chains. */
 #[inline(always)]
-unsafe extern "C" fn zend_accel_hash_entry_data(
+pub(crate) unsafe extern "C" fn zend_accel_hash_entry_data(
     mut entry: *const zend_accel_hash_entry,
 ) -> *mut ::core::ffi::c_void {
     loop {
@@ -1420,7 +1420,7 @@ use php_zend_helpers::zend_arena_checkpoint;
 use php_zend_helpers::zend_arena_release;
 
 #[inline]
-unsafe extern "C" fn zend_accel_hash_is_full(mut accel_hash: *mut zend_accel_hash) -> bool {
+pub(crate) unsafe extern "C" fn zend_accel_hash_is_full(mut accel_hash: *mut zend_accel_hash) -> bool {
     if (*accel_hash).num_entries == (*accel_hash).max_num_entries {
         return true;
     } else {
@@ -9605,7 +9605,7 @@ pub const FAILED_REATTACHED: ::core::ffi::c_int = 2;
 pub const SUCCESSFULLY_REATTACHED: ::core::ffi::c_int = 4;
 pub const NO_SHM_BACKEND: ::core::ffi::c_int = 10;
 #[inline]
-unsafe extern "C" fn zend_shared_alloc_aligned(mut size: size_t) -> *mut ::core::ffi::c_void {
+pub(crate) unsafe extern "C" fn zend_shared_alloc_aligned(mut size: size_t) -> *mut ::core::ffi::c_void {
     let mut p: *mut ::core::ffi::c_void = zend_shared_alloc(size.wrapping_add(64 as size_t));
     return ((p as uintptr_t).wrapping_add(63 as ::core::ffi::c_long as uintptr_t)
         & !(63 as ::core::ffi::c_long) as uintptr_t) as *mut ::core::ffi::c_void;

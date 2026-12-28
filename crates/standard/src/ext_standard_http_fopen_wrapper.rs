@@ -730,7 +730,7 @@ use php_zend_helpers::smart_str_appendl_ex;
 use php_zend_helpers::smart_str_append_ex;
 
 #[inline(always)]
-unsafe extern "C" fn smart_str_append_unsigned_ex(
+pub(crate) unsafe extern "C" fn smart_str_append_unsigned_ex(
     mut dest: *mut smart_str,
     mut num: zend_ulong,
     mut persistent: bool,
@@ -753,7 +753,7 @@ unsafe extern "C" fn smart_str_append_unsigned_ex(
     );
 }
 #[inline(always)]
-unsafe extern "C" fn smart_str_append_unsigned(mut dest: *mut smart_str, mut num: zend_ulong) {
+pub(crate) unsafe extern "C" fn smart_str_append_unsigned(mut dest: *mut smart_str, mut num: zend_ulong) {
     smart_str_append_unsigned_ex(dest, num, php_zend_type_core::value_is_nonzero(false_0));
 }
 use php_zend_helpers::smart_str_appendl;

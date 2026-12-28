@@ -740,18 +740,7 @@ use php_zend_helpers::zval_ptr_dtor_nogc;
 
 use php_zend_helpers::zval_get_string;
 
-#[inline]
-unsafe extern "C" fn xdebug_vector_element_get(
-    mut v: *mut xdebug_vector,
-    mut index: size_t,
-) -> *mut ::core::ffi::c_void {
-    if v.is_null() || index >= (*v).count {
-        return NULL;
-    }
-    return ((*v).data as *mut ::core::ffi::c_char)
-        .offset(index.wrapping_mul((*v).element_size) as isize)
-        as *mut ::core::ffi::c_void;
-}
+use crate::ext_xdebug_coverage_branch_info::xdebug_vector_element_get as xdebug_vector_element_get;
 pub const XDEBUG_PATH_MAP_TYPE_UNKNOWN: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XDEBUG_PATH_MAP_FLAGS_SKIP: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
 pub const XDEBUG_PATH_MAP_RESULT_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

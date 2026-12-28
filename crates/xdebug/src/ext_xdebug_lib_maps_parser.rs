@@ -163,19 +163,7 @@ pub struct path_maps_parser_state {
 pub type map_element = ::core::ffi::c_uint;
 pub const LOCAL: map_element = 1;
 pub const REMOTE: map_element = 0;
-unsafe extern "C" fn __xdebug_grow_vector_if_needed(mut v: *mut xdebug_vector) {
-    if (*v).count.wrapping_add(1 as size_t) > (*v).capacity {
-        if php_zend_type_core::value_is_zero((*v).capacity) {
-            (*v).capacity = 32 as size_t;
-        } else {
-            (*v).capacity = (*v)
-                .capacity
-                .wrapping_mul(3 as size_t)
-                .wrapping_div(2 as size_t);
-        }
-        (*v).data = realloc((*v).data, (*v).capacity.wrapping_mul((*v).element_size));
-    }
-}
+use crate::ext_xdebug_base_base::__xdebug_grow_vector_if_needed as __xdebug_grow_vector_if_needed;
 #[inline]
 unsafe extern "C" fn xdebug_vector_push(
     mut v: *mut xdebug_vector,

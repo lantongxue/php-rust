@@ -974,28 +974,7 @@ use php_zend_helpers::zend_call_method_with_0_params;
 
 use php_zend_helpers::zend_call_method_with_1_params;
 
-#[inline(always)]
-unsafe extern "C" fn zend_call_method_with_2_params(
-    mut object: *mut zend_object,
-    mut obj_ce: *mut zend_class_entry,
-    mut fn_proxy: *mut *mut zend_function,
-    mut function_name: *const ::core::ffi::c_char,
-    mut retval: *mut zval,
-    mut arg1: *mut zval,
-    mut arg2: *mut zval,
-) -> *mut zval {
-    return zend_call_method(
-        object,
-        obj_ce,
-        fn_proxy,
-        function_name,
-        strlen(function_name),
-        retval,
-        2 as uint32_t,
-        arg1,
-        arg2,
-    );
-}
+use crate::ext_spl_array::zend_call_method_with_2_params as zend_call_method_with_2_params;
 static mut spl_filesystem_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,

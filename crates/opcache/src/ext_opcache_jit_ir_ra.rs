@@ -370,10 +370,7 @@ pub struct ir_reg_alloc_data {
 
 pub type emit_copy_t = php_zend_layout::OptExternFn5<*mut ir_ctx, u8, ir_ref, ir_ref, *mut c_void, c_int>;
 
-// Small accessors mirroring C array indexing.
-unsafe fn base(ctx: *const ir_ctx, ref_: ir_ref) -> *mut ir_insn {
-    (*ctx).ir_base.offset(ref_ as isize)
-}
+use crate::ext_opcache_jit_ir::base_insn as base;
 unsafe fn bb_at(ctx: *const ir_ctx, b: u32) -> *mut ir_block {
     (*ctx).cfg_blocks.add(b as usize)
 }

@@ -877,7 +877,7 @@ use php_zend_helpers::zend_call_method_with_0_params;
 use php_zend_helpers::zend_call_method_with_1_params;
 
 #[inline(always)]
-unsafe extern "C" fn zend_call_method_with_2_params(
+pub(crate) unsafe extern "C" fn zend_call_method_with_2_params(
     mut object: *mut zend_object,
     mut obj_ce: *mut zend_class_entry,
     mut fn_proxy: *mut *mut zend_function,
@@ -3658,7 +3658,7 @@ unsafe fn spl_array_next(mut intern: *mut spl_array_object) -> zend_result {
     let mut aht: *mut HashTable = spl_array_get_hash_table(intern);
     return spl_array_next_ex(intern, aht);
 }
-unsafe extern "C" fn spl_array_it_dtor(mut iter: *mut zend_object_iterator) {
+pub(crate) unsafe extern "C" fn spl_array_it_dtor(mut iter: *mut zend_object_iterator) {
     zval_ptr_dtor(&raw mut (*iter).data);
 }
 unsafe extern "C" fn spl_array_it_valid(mut iter: *mut zend_object_iterator) -> zend_result {

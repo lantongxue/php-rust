@@ -896,7 +896,7 @@ pub const RAND_MAX: ::core::ffi::c_int = 2147483647 as ::core::ffi::c_int;
 use php_zend_helpers::atoi;
 
 #[inline]
-unsafe extern "C" fn atof(
+pub(crate) unsafe extern "C" fn atof(
     mut __nptr: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_double {
     return strtod(__nptr, NULL as *mut *mut ::core::ffi::c_char);
@@ -1037,12 +1037,12 @@ use php_zend_helpers::redis_strncmp;
 
 pub const RESP_MULTI_CMD: [::core::ffi::c_char; 16] = { const __S: &[u8; 16] = b"*1\r\n$5\r\nMULTI\r\n\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline]
-unsafe extern "C" fn redis_cmd_free(mut cmd: *mut RedisCmd) {
+pub(crate) unsafe extern "C" fn redis_cmd_free(mut cmd: *mut RedisCmd) {
     redis_cmd_free_ex(cmd, 0 as ::core::ffi::c_int);
 }
 
 #[inline(always)]
-unsafe extern "C" fn redis_zval_long_long(
+pub(crate) unsafe extern "C" fn redis_zval_long_long(
     mut zv: *mut zval,
     mut value: ::core::ffi::c_longlong,
 ) {
@@ -1052,7 +1052,7 @@ unsafe extern "C" fn redis_zval_long_long(
 }
 pub const REDIS_REPLY_MAX_DEPTH: ::core::ffi::c_int = 1024 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn redis_array_init_reply(
+pub(crate) unsafe extern "C" fn redis_array_init_reply(
     mut z: *mut zval,
     mut count: ::core::ffi::c_longlong,
 ) {
@@ -1099,7 +1099,7 @@ unsafe extern "C" fn redis_array_init_reply(
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
 }
 #[inline]
-unsafe extern "C" fn redis_sock_getc(
+pub(crate) unsafe extern "C" fn redis_sock_getc(
     mut redis_sock: *mut RedisSock,
 ) -> ::core::ffi::c_int {
     let res: ::core::ffi::c_int = _php_stream_getc((*redis_sock).stream)
@@ -1110,7 +1110,7 @@ unsafe extern "C" fn redis_sock_getc(
     return res;
 }
 #[inline]
-unsafe extern "C" fn redis_sock_write_raw(
+pub(crate) unsafe extern "C" fn redis_sock_write_raw(
     mut redis_sock: *mut RedisSock,
     mut buf: *const ::core::ffi::c_char,
     mut buf_size: size_t,
@@ -1194,14 +1194,14 @@ unsafe fn cluster_clear_reply(mut c: *mut redisCluster) {
     (*c).reply_len = 0 as ::core::ffi::c_longlong;
 }
 #[inline(always)]
-unsafe extern "C" fn cluster_slot(
+pub(crate) unsafe extern "C" fn cluster_slot(
     mut c: *const redisCluster,
     mut slot: ::core::ffi::c_ushort,
 ) -> *mut redisClusterNode {
     return (*c).master[slot as usize];
 }
 #[inline(always)]
-unsafe extern "C" fn cluster_slot_master_sock(
+pub(crate) unsafe extern "C" fn cluster_slot_master_sock(
     mut c: *const redisCluster,
     mut slot: ::core::ffi::c_ushort,
 ) -> *mut RedisSock {
@@ -1215,7 +1215,7 @@ unsafe fn cluster_slot_slaves(
     return (*cluster_slot(c, slot)).slaves;
 }
 #[inline(always)]
-unsafe extern "C" fn cluster_node_is_master(
+pub(crate) unsafe extern "C" fn cluster_node_is_master(
     mut c: *const redisCluster,
     mut node: *const redisClusterNode,
 ) -> zend_bool {
@@ -1223,7 +1223,7 @@ unsafe extern "C" fn cluster_node_is_master(
         || (*c).master[(*node).slot as usize] == node as *mut redisClusterNode;
 }
 #[inline(always)]
-unsafe extern "C" fn cluster_is_atomic(mut c: *const redisCluster) -> zend_bool {
+pub(crate) unsafe extern "C" fn cluster_is_atomic(mut c: *const redisCluster) -> zend_bool {
     return (*(*c).flags).mode as ::core::ffi::c_int != MULTI;
 }
 #[no_mangle]
@@ -2705,13 +2705,13 @@ unsafe fn cluster_get_asking_sock(
 ) -> *mut RedisSock {
     return (*cluster_get_asking_node(c)).sock;
 }
-unsafe extern "C" fn ht_free_seed(mut data: *mut zval) {
+pub(crate) unsafe extern "C" fn ht_free_seed(mut data: *mut zval) {
     let mut redis_sock: *mut RedisSock = (*data).value.ptr as *mut RedisSock;
     if php_zend_type_core::ptr_is_present(redis_sock.is_null()) {
         redis_free_socket(redis_sock);
     }
 }
-unsafe extern "C" fn ht_free_node(mut data: *mut zval) {
+pub(crate) unsafe extern "C" fn ht_free_node(mut data: *mut zval) {
     let mut node: *mut redisClusterNode = (*data).value.ptr as *mut redisClusterNode;
     cluster_free_node(node);
 }

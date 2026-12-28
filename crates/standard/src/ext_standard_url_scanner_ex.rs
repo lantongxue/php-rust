@@ -4104,33 +4104,8 @@ use php_zend_helpers::smart_str_append_ex;
 
 use php_zend_helpers::smart_str_append_smart_str_ex;
 
-#[inline(always)]
-unsafe extern "C" fn smart_str_append_unsigned_ex(
-    mut dest: *mut smart_str,
-    mut num: zend_ulong,
-    mut persistent: bool,
-) {
-    let mut buf: [::core::ffi::c_char; 32] = [0; 32];
-    let mut result: *mut ::core::ffi::c_char = zend_print_ulong_to_buf(
-        (&raw mut buf as *mut ::core::ffi::c_char)
-            .offset(::core::mem::size_of::<[::core::ffi::c_char; 32]>() as usize as isize)
-            .offset(-(1 as ::core::ffi::c_int as isize)),
-        num,
-    );
-    smart_str_appendl_ex(
-        dest,
-        result,
-        (&raw mut buf as *mut ::core::ffi::c_char)
-            .offset(::core::mem::size_of::<[::core::ffi::c_char; 32]>() as usize as isize)
-            .offset(-(1 as ::core::ffi::c_int as isize))
-            .offset_from(result) as ::core::ffi::c_long as size_t,
-        persistent,
-    );
-}
-#[inline(always)]
-unsafe extern "C" fn smart_str_append_unsigned(mut dest: *mut smart_str, mut num: zend_ulong) {
-    smart_str_append_unsigned_ex(dest, num, php_zend_type_core::value_is_nonzero(false_0));
-}
+use crate::ext_standard_http_fopen_wrapper::smart_str_append_unsigned_ex as smart_str_append_unsigned_ex;
+use crate::ext_standard_http_fopen_wrapper::smart_str_append_unsigned as smart_str_append_unsigned;
 use php_zend_helpers::smart_str_appendl;
 
 use php_zend_helpers::smart_str_appends;

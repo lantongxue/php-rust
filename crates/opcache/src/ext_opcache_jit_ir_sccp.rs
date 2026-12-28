@@ -35,9 +35,7 @@ const IR_BOTTOM: u8 = IR_LAST_OP as u8;
 
 type ir_sccp_val = ir_insn;
 
-unsafe fn base(ctx: *const ir_ctx, ref_: ir_ref) -> *mut ir_insn {
-    (*ctx).ir_base.offset(ref_ as isize)
-}
+use crate::ext_opcache_jit_ir::base_insn as base;
 unsafe fn val_at(values: *const ir_sccp_val, ref_: ir_ref) -> *mut ir_sccp_val {
     values.offset(ref_ as isize) as *mut ir_sccp_val
 }
@@ -49,11 +47,7 @@ unsafe fn set_opt(insn: *mut ir_insn, opt: u32) {
     (*insn).op = opt as u8;
     (*insn).type_ = (opt >> 8) as u8;
 }
-unsafe fn set_optx(insn: *mut ir_insn, optx: u32) {
-    (*insn).op = optx as u8;
-    (*insn).type_ = (optx >> 8) as u8;
-    (*insn).inputs_count = (optx >> 16) as u16;
-}
+use crate::ext_opcache_jit_ir::set_optx as set_optx;
 unsafe fn set_val_u64(insn: *mut ir_insn, v: u64) {
     (*insn).op2 = v as u32 as ir_ref;
     (*insn).op3 = (v >> 32) as u32 as ir_ref;

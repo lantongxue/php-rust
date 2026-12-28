@@ -536,7 +536,7 @@ pub const PHP_RANDOM_RANGE_ATTEMPTS: ::core::ffi::c_int = 50 as ::core::ffi::c_i
 use php_zend_helpers::php_random_engine_from_obj;
 
 #[inline]
-unsafe extern "C" fn php_random_randomizer_from_obj(
+pub(crate) unsafe extern "C" fn php_random_randomizer_from_obj(
     mut object: *mut zend_object,
 ) -> *mut php_random_randomizer {
     return (object as *mut ::core::ffi::c_char).offset(-(24 as ::core::ffi::c_ulong as isize))

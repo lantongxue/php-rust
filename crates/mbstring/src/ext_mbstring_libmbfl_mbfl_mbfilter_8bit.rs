@@ -221,7 +221,7 @@ pub static mut vtbl_wchar_8bit: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-unsafe extern "C" fn mbfl_filt_conv_8bit_wchar(
+pub(crate) unsafe extern "C" fn mbfl_filt_conv_8bit_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {

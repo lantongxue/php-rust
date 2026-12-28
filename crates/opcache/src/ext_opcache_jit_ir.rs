@@ -1959,7 +1959,7 @@ pub fn ir_ntzl(num: u64) -> u32 {
     num.trailing_zeros()
 }
 
-unsafe fn set_optx(insn: *mut ir_insn, optx: u32) {
+pub(crate) unsafe fn set_optx(insn: *mut ir_insn, optx: u32) {
     (*insn).op = optx as u8;
     (*insn).type_ = (optx >> 8) as u8;
     (*insn).inputs_count = (optx >> 16) as u16;
@@ -1968,7 +1968,7 @@ unsafe fn set_val_u64(insn: *mut ir_insn, val: u64) {
     (*insn).op2 = val as u32 as ir_ref;
     (*insn).op3 = (val >> 32) as u32 as ir_ref;
 }
-unsafe fn base_insn(ctx: *const ir_ctx, ref_: ir_ref) -> *mut ir_insn {
+pub(crate) unsafe fn base_insn(ctx: *const ir_ctx, ref_: ir_ref) -> *mut ir_insn {
     (*ctx).ir_base.offset(ref_ as isize)
 }
 

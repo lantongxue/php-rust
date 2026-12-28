@@ -164,13 +164,13 @@ pub struct VmRegs {
 
 // ---- raw field access at measured offsets ----
 
-unsafe fn eg_read_ptr(offset: usize) -> *mut c_void {
+pub(crate) unsafe fn eg_read_ptr(offset: usize) -> *mut c_void {
     *((&raw const executor_globals as *const u8).add(offset) as *const *mut c_void)
 }
-unsafe fn eg_write_ptr(offset: usize, value: *mut c_void) {
+pub(crate) unsafe fn eg_write_ptr(offset: usize, value: *mut c_void) {
     *((&raw mut executor_globals as *mut u8).add(offset) as *mut *mut c_void) = value;
 }
-unsafe fn ex_read_ptr(execute_data: *mut zend_execute_data, offset: usize) -> *mut c_void {
+pub(crate) unsafe fn ex_read_ptr(execute_data: *mut zend_execute_data, offset: usize) -> *mut c_void {
     *((execute_data as *const u8).add(offset) as *const *mut c_void)
 }
 unsafe fn ex_read_u32(execute_data: *mut zend_execute_data, offset: usize) -> u32 {
@@ -183,7 +183,7 @@ unsafe fn ex_opline(execute_data: *mut zend_execute_data) -> *const zend_op {
 }
 
 /// EX_VAR(n) (zend_compile.h:735): (zval*)((char*)ex + n).
-unsafe fn ex_var(execute_data: *mut zend_execute_data, n: u32) -> *mut zval {
+pub(crate) unsafe fn ex_var(execute_data: *mut zend_execute_data, n: u32) -> *mut zval {
     (execute_data as *mut u8).offset(n as i32 as isize) as *mut zval
 }
 
@@ -199,14 +199,14 @@ unsafe fn ex_var_num(execute_data: *mut zend_execute_data, n: i32) -> *mut zval 
 /// RT_CONSTANT(opline, node) (zend_compile.h:820,
 /// non-abs form): (zval*)((char*)opline +
 /// (int32_t)node.constant).
-unsafe fn rt_constant(opline: *const zend_op, node: znode_op) -> *mut zval {
+pub(crate) unsafe fn rt_constant(opline: *const zend_op, node: znode_op) -> *mut zval {
     (opline as *const u8).offset(node.constant as i32 as isize) as *mut zval
 }
 
 /// ZVAL_UNDEF(z) / ZVAL_NULL(z): Z_TYPE_INFO_P(z) = type
 /// (zend_types.h:1099-1106). The value word is left
 /// untouched, exactly as upstream.
-unsafe fn zval_set_type_info(z: *mut zval, type_info: u32) {
+pub(crate) unsafe fn zval_set_type_info(z: *mut zval, type_info: u32) {
     (*z).u1.type_info = type_info;
 }
 
@@ -214,7 +214,7 @@ unsafe fn zval_set_type_info(z: *mut zval, type_info: u32) {
 
 /// GC_DELREF(obj) (zend_types.h:743,1401-1405):
 /// --refcount, return the new value.
-unsafe fn gc_delref(p: *mut c_void) -> u32 {
+pub(crate) unsafe fn gc_delref(p: *mut c_void) -> u32 {
     let refcount = p as *mut u32;
     debug_assert!(*refcount > 0);
     *refcount -= 1;
@@ -1123,12 +1123,12 @@ unsafe fn vmh_trace_rec_ptr_slot(
 
 // EX(func) / EX(opline) / EX(prev_execute_data) raw reads
 // at the existing measured offsets.
-unsafe fn vmh_ex_func(
+pub(crate) unsafe fn vmh_ex_func(
     execute_data: *mut zend_execute_data,
 ) -> *mut zend_function {
     *((execute_data as *const u8).add(EX_FUNC_OFFSET) as *const *mut zend_function)
 }
-unsafe fn vmh_ex_opline(
+pub(crate) unsafe fn vmh_ex_opline(
     execute_data: *mut zend_execute_data,
 ) -> *const zend_op {
     *((execute_data as *const u8).add(EX_OPLINE_OFFSET) as *const *const zend_op)
@@ -1570,7 +1570,7 @@ unsafe fn vmh_set_ex_opline(
     *((execute_data as *mut u8).add(EX_OPLINE_OFFSET)
         as *mut *const zend_op) = opline;
 }
-unsafe fn vmh_ex_call(
+pub(crate) unsafe fn vmh_ex_call(
     execute_data: *mut zend_execute_data,
 ) -> *mut zend_execute_data {
     *((execute_data as *const u8).add(EX_CALL_OFFSET)
@@ -1656,7 +1656,7 @@ unsafe fn vmh_func_info_flags(
 }
 // ZEND_OP_TRACE_INFO(opline, offset)
 // (zend_jit_internal.h:360-361).
-unsafe fn vmh_op_trace_info(
+pub(crate) unsafe fn vmh_op_trace_info(
     opline: *const zend_op,
     offset: usize,
 ) -> *mut zend_op_trace_info {
@@ -1669,7 +1669,7 @@ unsafe fn vmh_z_objce_p(zv: *const zval) -> *mut zend_class_entry {
         as *const *mut zend_class_entry)
 }
 // HT_IS_PACKED(ht): (ht->u.flags & HASH_FLAG_PACKED)
-unsafe fn vmh_ht_is_packed(ht: *const HashTable) -> bool {
+pub(crate) unsafe fn vmh_ht_is_packed(ht: *const HashTable) -> bool {
     *((ht as *const u8).add(HASH_TABLE_U_FLAGS_OFFSET)
         as *const u32) & HASH_FLAG_PACKED != 0
 }

@@ -204,7 +204,7 @@ pub const GC_STRING: ::core::ffi::c_int = IS_STRING | GC_NOT_COLLECTABLE << GC_F
 use php_zend_helpers::zend_gc_set_refcount;
 
 #[inline]
-unsafe extern "C" fn mb_convert_buf_init(
+pub(crate) unsafe extern "C" fn mb_convert_buf_init(
     mut buf: *mut mb_convert_buf,
     mut initsize: size_t,
     mut repl_char: uint32_t,
@@ -429,7 +429,7 @@ use php_zend_helpers::mb_convert_buf_ensure;
 use php_zend_helpers::mb_convert_buf_add;
 
 #[inline]
-unsafe extern "C" fn mb_convert_buf_result_raw(mut buf: *mut mb_convert_buf) -> *mut zend_string {
+pub(crate) unsafe extern "C" fn mb_convert_buf_result_raw(mut buf: *mut mb_convert_buf) -> *mut zend_string {
     let mut ret: *mut zend_string = (*buf).str_0;
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = GC_STRING as uint32_t;
@@ -443,7 +443,7 @@ unsafe extern "C" fn mb_convert_buf_result_raw(mut buf: *mut mb_convert_buf) -> 
 }
 
 #[inline]
-unsafe extern "C" fn mb_convert_buf_result(
+pub(crate) unsafe extern "C" fn mb_convert_buf_result(
     mut buf: *mut mb_convert_buf,
     mut enc: *const mbfl_encoding,
 ) -> *mut zend_string {

@@ -888,7 +888,7 @@ use php_zend_helpers::zend_string_equal_content;
 use php_zend_helpers::zend_string_equals;
 
 #[inline]
-unsafe extern "C" fn xdebug_vector_element_get(
+pub(crate) unsafe extern "C" fn xdebug_vector_element_get(
     mut v: *mut xdebug_vector,
     mut index: size_t,
 ) -> *mut ::core::ffi::c_void {

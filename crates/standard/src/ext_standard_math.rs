@@ -490,7 +490,7 @@ use php_zend_helpers::zend_string_release_ex;
 use php_zend_helpers::zend_safe_address;
 
 #[inline(always)]
-unsafe extern "C" fn zend_safe_addmult(
+pub(crate) unsafe extern "C" fn zend_safe_addmult(
     mut nmemb: size_t,
     mut size: size_t,
     mut offset: size_t,

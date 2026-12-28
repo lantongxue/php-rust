@@ -5210,29 +5210,7 @@ pub unsafe extern "C" fn mysqlnd_connection_init(
 }
 use php_zend_helpers::mysqlnd_set_string;
 
-#[inline]
-unsafe extern "C" fn mysqlnd_set_persistent_string(
-    mut buf: *mut MYSQLND_STRING,
-    mut string: *const ::core::ffi::c_char,
-    mut len: size_t,
-    mut persistent: bool,
-) {
-    if php_zend_type_core::ptr_is_present((*buf).s.is_null()) {
-        mysqlnd_allocator
-            .m_pefree
-            .expect("non-null function pointer")(
-            (*buf).s as *mut ::core::ffi::c_void, persistent
-        );
-        (*buf).s = ::core::ptr::null_mut::<::core::ffi::c_char>();
-        (*buf).l = 0 as size_t;
-    }
-    if php_zend_type_core::ptr_is_present(string.is_null()) {
-        (*buf).s = mysqlnd_allocator
-            .m_pestrndup
-            .expect("non-null function pointer")(string, len, persistent);
-        (*buf).l = len;
-    }
-}
+use crate::ext_mysqlnd_mysqlnd_auth::mysqlnd_set_persistent_string as mysqlnd_set_persistent_string;
 use php_zend_helpers::smart_str_falloc;
 
 use php_zend_helpers::smart_str_free_ex;

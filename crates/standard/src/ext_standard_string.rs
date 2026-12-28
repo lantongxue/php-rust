@@ -1263,38 +1263,7 @@ use php_zend_helpers::zend_parse_arg_array;
 
 use php_zend_helpers::zend_parse_arg_array_ht;
 
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_array_ht_or_long(
-    mut arg: *mut zval,
-    mut dest_ht: *mut *mut HashTable,
-    mut dest_long: *mut zend_long,
-    mut is_null: *mut bool,
-    mut allow_null: bool,
-    mut arg_num: uint32_t,
-) -> bool {
-    if allow_null {
-        *is_null = false;
-    }
-    if (zval_get_type(arg) as ::core::ffi::c_int == 7 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
-        *dest_ht = (*arg).value.arr as *mut HashTable;
-    } else if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-    {
-        *dest_ht = ::core::ptr::null_mut::<HashTable>();
-        *dest_long = (*arg).value.lval;
-    } else if php_zend_type_core::value_is_nonzero(allow_null as ::core::ffi::c_int)
-        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-    {
-        *dest_ht = ::core::ptr::null_mut::<HashTable>();
-        *is_null = true;
-    } else {
-        *dest_ht = ::core::ptr::null_mut::<HashTable>();
-        return zend_parse_arg_long_slow(arg, dest_long, arg_num);
-    }
-    return true;
-}
+use crate::ext_standard_head::zend_parse_arg_array_ht_or_long as zend_parse_arg_array_ht_or_long;
 use php_zend_helpers::zend_parse_arg_zval_deref;
 
 use php_zend_helpers::zend_parse_arg_array_ht_or_str;
@@ -1457,10 +1426,7 @@ use php_zend_helpers::zval_try_get_tmp_string;
 
 use php_zend_helpers::zend_string_tolower;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_toupper(mut str: *mut zend_string) -> *mut zend_string {
-    return zend_string_toupper_ex(str, php_zend_type_core::value_is_nonzero(false_0));
-}
+use crate::ext_standard_array::zend_string_toupper as zend_string_toupper;
 use php_zend_helpers::zend_print_ulong_to_buf;
 
 use php_zend_helpers::zend_print_long_to_buf;
@@ -1573,16 +1539,7 @@ unsafe fn zend_memnistr(
     }
     return ::core::ptr::null::<::core::ffi::c_char>();
 }
-#[inline]
-unsafe extern "C" fn php_random_default_engine() -> php_random_algo_with_state {
-    let mut raws: php_random_algo_with_state = _php_random_algo_with_state {
-        algo: ::core::ptr::null::<php_random_algo>(),
-        state: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    };
-    raws.algo = php_random_default_algo();
-    raws.state = php_random_default_status();
-    return raws;
-}
+use crate::ext_standard_array::php_random_default_engine as php_random_default_engine;
 unsafe fn php_bin2hex(
     old: *const ::core::ffi::c_uchar,
     oldlen: size_t,

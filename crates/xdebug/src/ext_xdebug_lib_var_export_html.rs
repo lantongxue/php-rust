@@ -1378,7 +1378,7 @@ pub unsafe extern "C" fn xdebug_get_zval_synopsis_html(
 use php_zend_helpers::zend_enum_fetch_case_name;
 
 #[inline(always)]
-unsafe extern "C" fn zend_enum_fetch_case_value(
+pub(crate) unsafe extern "C" fn zend_enum_fetch_case_value(
     mut zobj: *mut zend_object,
 ) -> *mut zval {
     return (&raw mut (*zobj).properties_table as *mut zval)

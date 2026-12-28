@@ -2367,7 +2367,7 @@ pub unsafe extern "C" fn mysqlnd_register_builtin_authentication_plugins() {
 use php_zend_helpers::mysqlnd_set_string;
 
 #[inline]
-unsafe extern "C" fn mysqlnd_set_persistent_string(
+pub(crate) unsafe extern "C" fn mysqlnd_set_persistent_string(
     mut buf: *mut MYSQLND_STRING,
     mut string: *const ::core::ffi::c_char,
     mut len: size_t,

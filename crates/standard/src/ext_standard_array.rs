@@ -1195,7 +1195,7 @@ pub const ZEND_UNCOMPARABLE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 use php_zend_helpers::zend_string_tolower;
 
 #[inline(always)]
-unsafe extern "C" fn zend_string_toupper(mut str: *mut zend_string) -> *mut zend_string {
+pub(crate) unsafe extern "C" fn zend_string_toupper(mut str: *mut zend_string) -> *mut zend_string {
     return zend_string_toupper_ex(str, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
@@ -1299,7 +1299,7 @@ use php_zend_helpers::zend_call_stack_overflowed;
 
 pub const PHP_RANDOM_RANGE_ATTEMPTS: ::core::ffi::c_int = 50 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn php_random_default_engine() -> php_random_algo_with_state {
+pub(crate) unsafe extern "C" fn php_random_default_engine() -> php_random_algo_with_state {
     let mut raws: php_random_algo_with_state = _php_random_algo_with_state {
         algo: ::core::ptr::null::<php_random_algo>(),
         state: ::core::ptr::null_mut::<::core::ffi::c_void>(),

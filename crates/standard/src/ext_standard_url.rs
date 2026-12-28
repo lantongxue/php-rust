@@ -689,7 +689,7 @@ pub const PHP_URL_FRAGMENT: zend_long = 7 as zend_long;
 use php_zend_helpers::smart_str_falloc;
 
 #[inline(always)]
-unsafe extern "C" fn smart_str_fextend_ex(
+pub(crate) unsafe extern "C" fn smart_str_fextend_ex(
     mut dest: *mut smart_str,
     mut len: size_t,
     mut persistent: bool,
@@ -711,7 +711,7 @@ unsafe extern "C" fn smart_str_fextend_ex(
     return ret;
 }
 #[inline(always)]
-unsafe extern "C" fn smart_str_extend_ex(
+pub(crate) unsafe extern "C" fn smart_str_extend_ex(
     mut dest: *mut smart_str,
     mut len: size_t,
     mut persistent: bool,
@@ -719,7 +719,7 @@ unsafe extern "C" fn smart_str_extend_ex(
     return smart_str_fextend_ex(dest, len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
-unsafe extern "C" fn smart_str_extend(
+pub(crate) unsafe extern "C" fn smart_str_extend(
     mut dest: *mut smart_str,
     mut length: size_t,
 ) -> *mut ::core::ffi::c_char {

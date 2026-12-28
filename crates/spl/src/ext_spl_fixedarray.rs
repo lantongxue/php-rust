@@ -2500,9 +2500,7 @@ pub unsafe extern "C" fn zim_SplFixedArray_getIterator(
     }
     zend_create_internal_iterator_zval(return_value, &raw mut (*execute_data).This);
 }
-unsafe extern "C" fn spl_fixedarray_it_dtor(mut iter: *mut zend_object_iterator) {
-    zval_ptr_dtor(&raw mut (*iter).data);
-}
+use crate::ext_spl_array::spl_array_it_dtor as spl_fixedarray_it_dtor;
 unsafe extern "C" fn spl_fixedarray_it_rewind(mut iter: *mut zend_object_iterator) {
     (*(iter as *mut spl_fixedarray_it)).current = 0 as zend_long;
 }

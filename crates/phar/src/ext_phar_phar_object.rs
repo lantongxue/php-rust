@@ -1259,7 +1259,7 @@ pub const PHAR_MUNG_SCRIPT_NAME: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
 pub const PHAR_MUNG_SCRIPT_FILENAME: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 3 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn phar_get_fp_type(
+pub(crate) unsafe extern "C" fn phar_get_fp_type(
     mut entry: *const phar_entry_info,
 ) -> phar_fp_type {
     if (*entry).is_persistent() == 0 {
@@ -1277,13 +1277,7 @@ use php_zend_helpers::phar_validate_alias;
 
 use php_zend_helpers::phar_path_is_magic_phar_ex;
 
-#[inline]
-unsafe extern "C" fn phar_is_magic_phar(mut path: *const zend_string) -> bool {
-    return phar_path_is_magic_phar_ex(
-        &raw const (*path).val as *const ::core::ffi::c_char,
-        (*path).len,
-    );
-}
+use crate::ext_phar_dirstream::phar_is_magic_phar as phar_is_magic_phar;
 use php_zend_helpers::phar_set_inode;
 
 static mut phar_ce_archive: *mut zend_class_entry = ::core::ptr::null::<

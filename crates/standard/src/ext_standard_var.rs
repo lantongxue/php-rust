@@ -4886,43 +4886,9 @@ use php_zend_helpers::smart_str_falloc;
 
 use php_zend_helpers::smart_str_alloc;
 
-#[inline(always)]
-unsafe extern "C" fn smart_str_fextend_ex(
-    mut dest: *mut smart_str,
-    mut len: size_t,
-    mut persistent: bool,
-    mut fallible: bool,
-) -> *mut ::core::ffi::c_char {
-    let mut new_len: size_t = smart_str_falloc(dest, len, persistent, fallible);
-    if (if false {
-        fallible as ::core::ffi::c_int
-    } else {
-        1 as ::core::ffi::c_int
-    }) != 0
-        && new_len == -(1 as ::core::ffi::c_int) as size_t
-    {
-        return ::core::ptr::null_mut::<::core::ffi::c_char>();
-    }
-    let mut ret: *mut ::core::ffi::c_char =
-        (&raw mut (*(*dest).s).val as *mut ::core::ffi::c_char).offset((*(*dest).s).len as isize);
-    (*(*dest).s).len = new_len;
-    return ret;
-}
-#[inline(always)]
-unsafe extern "C" fn smart_str_extend_ex(
-    mut dest: *mut smart_str,
-    mut len: size_t,
-    mut persistent: bool,
-) -> *mut ::core::ffi::c_char {
-    return smart_str_fextend_ex(dest, len, persistent, php_zend_type_core::value_is_nonzero(false_0));
-}
-#[inline(always)]
-unsafe extern "C" fn smart_str_extend(
-    mut dest: *mut smart_str,
-    mut length: size_t,
-) -> *mut ::core::ffi::c_char {
-    return smart_str_extend_ex(dest, length, php_zend_type_core::value_is_nonzero(false_0));
-}
+use crate::ext_standard_url::smart_str_fextend_ex as smart_str_fextend_ex;
+use crate::ext_standard_url::smart_str_extend_ex as smart_str_extend_ex;
+use crate::ext_standard_url::smart_str_extend as smart_str_extend;
 use php_zend_helpers::smart_str_free_ex;
 
 use php_zend_helpers::smart_str_free;
@@ -4947,33 +4913,8 @@ use php_zend_helpers::smart_str_append_long_ex;
 
 use php_zend_helpers::smart_str_append_long;
 
-#[inline(always)]
-unsafe extern "C" fn smart_str_append_unsigned_ex(
-    mut dest: *mut smart_str,
-    mut num: zend_ulong,
-    mut persistent: bool,
-) {
-    let mut buf: [::core::ffi::c_char; 32] = [0; 32];
-    let mut result: *mut ::core::ffi::c_char = zend_print_ulong_to_buf(
-        (&raw mut buf as *mut ::core::ffi::c_char)
-            .offset(::core::mem::size_of::<[::core::ffi::c_char; 32]>() as usize as isize)
-            .offset(-(1 as ::core::ffi::c_int as isize)),
-        num,
-    );
-    smart_str_appendl_ex(
-        dest,
-        result,
-        (&raw mut buf as *mut ::core::ffi::c_char)
-            .offset(::core::mem::size_of::<[::core::ffi::c_char; 32]>() as usize as isize)
-            .offset(-(1 as ::core::ffi::c_int as isize))
-            .offset_from(result) as ::core::ffi::c_long as size_t,
-        persistent,
-    );
-}
-#[inline(always)]
-unsafe extern "C" fn smart_str_append_unsigned(mut dest: *mut smart_str, mut num: zend_ulong) {
-    smart_str_append_unsigned_ex(dest, num, php_zend_type_core::value_is_nonzero(false_0));
-}
+use crate::ext_standard_http_fopen_wrapper::smart_str_append_unsigned_ex as smart_str_append_unsigned_ex;
+use crate::ext_standard_http_fopen_wrapper::smart_str_append_unsigned as smart_str_append_unsigned;
 use php_zend_helpers::smart_str_appendl;
 
 use php_zend_helpers::smart_str_appends;

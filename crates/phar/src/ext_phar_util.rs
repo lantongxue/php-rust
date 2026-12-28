@@ -724,7 +724,7 @@ pub const PHAR_ENT_PERM_DEF_DIR: ::core::ffi::c_int = 0x1ff as ::core::ffi::c_in
 pub const TAR_FILE: ::core::ffi::c_int = '0' as i32;
 pub const TAR_DIR: ::core::ffi::c_int = '5' as i32;
 #[inline]
-unsafe extern "C" fn phar_get_entrypfp(
+pub(crate) unsafe extern "C" fn phar_get_entrypfp(
     mut entry: *const phar_entry_info,
 ) -> *mut php_stream {
     if (*entry).is_persistent() == 0 {
@@ -734,18 +734,7 @@ unsafe extern "C" fn phar_get_entrypfp(
 }
 use php_zend_helpers::phar_get_pharfp;
 
-#[inline]
-unsafe extern "C" fn phar_get_fp_type(
-    mut entry: *const phar_entry_info,
-) -> phar_fp_type {
-    if (*entry).is_persistent() == 0 {
-        return (*entry).fp_type;
-    }
-    return (*(*phar_globals.cached_fp.offset((*(*entry).phar).phar_pos as isize))
-        .manifest
-        .offset((*entry).manifest_pos as isize))
-        .fp_type;
-}
+use crate::ext_phar_phar_object::phar_get_fp_type as phar_get_fp_type;
 use php_zend_helpers::phar_path_is_magic_phar_ex;
 
 unsafe fn phar_get_link_location(

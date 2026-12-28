@@ -263,15 +263,9 @@ extern "C" {
 // (helpa_ prefix so nothing collides with a part
 // B/C helper of the same shape in this module.)
 
-unsafe fn helpa_eg_read_ptr(offset: usize) -> *mut c_void {
-    *((&raw const executor_globals as *const u8).add(offset) as *const *mut c_void)
-}
-unsafe fn helpa_eg_write_ptr(offset: usize, value: *mut c_void) {
-    *((&raw mut executor_globals as *mut u8).add(offset) as *mut *mut c_void) = value;
-}
-unsafe fn helpa_ex_read_ptr(execute_data: *mut zend_execute_data, offset: usize) -> *mut c_void {
-    *((execute_data as *const u8).add(offset) as *const *mut c_void)
-}
+use crate::ext_opcache_jit_zend_jit_vm_helpers::eg_read_ptr as helpa_eg_read_ptr;
+use crate::ext_opcache_jit_zend_jit_vm_helpers::eg_write_ptr as helpa_eg_write_ptr;
+use crate::ext_opcache_jit_zend_jit_vm_helpers::ex_read_ptr as helpa_ex_read_ptr;
 
 /// EG(current_execute_data).
 unsafe fn helpa_eg_current_execute_data() -> *mut zend_execute_data {
@@ -300,12 +294,7 @@ fn helpa_ex_var_to_num(n: u32) -> u32 {
     (n / 16).wrapping_sub(ZEND_CALL_FRAME_SLOT)
 }
 
-/// RT_CONSTANT(opline, node) (zend_compile.h:820,
-/// non-abs form): (zval*)((char*)opline +
-/// (int32_t)node.constant).
-unsafe fn helpa_rt_constant(opline: *const zend_op, node: znode_op) -> *mut zval {
-    (opline as *const u8).offset(node.constant as i32 as isize) as *mut zval
-}
+use crate::ext_opcache_jit_zend_jit_vm_helpers::rt_constant as helpa_rt_constant;
 
 /// Z_TYPE_P(zv) (zend_types.h:682,693).
 unsafe fn helpa_z_type_p(zv: *const zval) -> u8 {
@@ -348,12 +337,7 @@ unsafe fn helpa_gc_addref(p: *mut c_void) -> u32 {
     *refcount += 1;
     *refcount
 }
-unsafe fn helpa_gc_delref(p: *mut c_void) -> u32 {
-    let refcount = p as *mut u32;
-    debug_assert!(*refcount > 0);
-    *refcount -= 1;
-    *refcount
-}
+use crate::ext_opcache_jit_zend_jit_vm_helpers::gc_delref as helpa_gc_delref;
 unsafe fn helpa_gc_refcount(p: *const c_void) -> u32 {
     *(p as *const u32)
 }
@@ -588,12 +572,7 @@ unsafe fn helpa_zend_vm_init_call_frame(
     *((call as *mut u8).add(EX_THIS_NUM_ARGS_OFFSET) as *mut u32) = num_args;
 }
 
-/// HT_IS_PACKED(ht) (zend_hash.h:63-64):
-/// (HT_FLAGS(ht) & HASH_FLAG_PACKED) != 0, flags at
-/// HashTable.u.flags (HASH_TABLE_U_FLAGS_OFFSET).
-unsafe fn helpa_ht_is_packed(ht: *const HashTable) -> bool {
-    *((ht as *const u8).add(HASH_TABLE_U_FLAGS_OFFSET) as *const u32) & HASH_FLAG_PACKED != 0
-}
+use crate::ext_opcache_jit_zend_jit_vm_helpers::vmh_ht_is_packed as helpa_ht_is_packed;
 
 // ============================================================
 // undef_result_after_exception (23-30, static)
@@ -1456,11 +1435,7 @@ unsafe fn helpb_ex_opline(execute_data: *mut zend_execute_data) -> *const zend_o
     *((execute_data as *const u8).add(EX_OPLINE_OFFSET) as *const *const zend_op)
 }
 
-/// EX_VAR(n) (zend_compile.h:735): (zval*)((char*)ex + n),
-/// n is the byte offset in opline->result.var etc.
-unsafe fn helpb_ex_var(execute_data: *mut zend_execute_data, n: u32) -> *mut zval {
-    (execute_data as *mut u8).offset(n as i32 as isize) as *mut zval
-}
+use crate::ext_opcache_jit_zend_jit_vm_helpers::ex_var as helpb_ex_var;
 
 /// Z_REFVAL_P(zv) (zend_types.h:1077): &Z_REF_P(zv)->val,
 /// zend_reference.val@8.
@@ -1484,12 +1459,7 @@ unsafe fn helpb_z_res_handle_p(zv: *mut zval) -> zend_long {
     *(((*zv).value.ptr as *const u8).add(HELPB_RES_HANDLE_OFFSET) as *const zend_long)
 }
 
-/// ZVAL_UNDEF(z) / ZVAL_NULL(z): Z_TYPE_INFO_P(z) = type
-/// (zend_types.h:1099-1106). The value word is left
-/// untouched, exactly as upstream.
-unsafe fn helpb_zval_set_type_info(z: *mut zval, type_info: u32) {
-    (*z).u1.type_info = type_info;
-}
+use crate::ext_opcache_jit_zend_jit_vm_helpers::zval_set_type_info as helpb_zval_set_type_info;
 
 // ---- static-inline expansions (no upstream symbol) ----
 
@@ -3899,10 +3869,10 @@ unsafe fn help603a_zval_deref(zv: *mut zval) -> *mut zval {
 
 /// ZSTR_LEN(s) / ZSTR_VAL(s) / ZSTR_H(s)
 /// (zend_string.h:70-72; len@16, val@24, h@8 measured).
-unsafe fn help603a_zstr_len(s: *const zend_string) -> usize {
+pub(crate) unsafe fn help603a_zstr_len(s: *const zend_string) -> usize {
     *((s as *const u8).add(ZEND_STRING_LEN_OFFSET) as *const usize)
 }
-unsafe fn help603a_zstr_val(s: *const zend_string) -> *const c_char {
+pub(crate) unsafe fn help603a_zstr_val(s: *const zend_string) -> *const c_char {
     (s as *const u8).add(ZEND_STRING_VAL_OFFSET) as *const c_char
 }
 unsafe fn help603a_zstr_val_mut(s: *mut zend_string) -> *mut c_char {
@@ -7350,7 +7320,7 @@ unsafe fn help603c_ex_uses_strict_types(execute_data: *mut zend_execute_data) ->
 }
 
 use self::helpa_zval_undef as help603c_zval_undef;
-unsafe fn help603c_zval_null(z: *mut zval) {
+pub(crate) unsafe fn help603c_zval_null(z: *mut zval) {
     (*z).u1.type_info = IS_NULL as u32;
 }
 use self::help603b_zval_long as help603c_zval_long;

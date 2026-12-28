@@ -31033,12 +31033,7 @@ pub const ZEND_FETCH_STATIC_PROP_UNSET: u8 = 178;
 // (zend_type view) = 48 (measured, chunk 12 header).
 pub const PROP_INFO_TYPE_TYPE_MASK_OFFSET: usize = 48;
 
-/// HT_IS_PACKED(ht) (zend_hash.h:63-64):
-/// (HT_FLAGS(ht) & HASH_FLAG_PACKED) != 0, with
-/// HT_FLAGS at HASH_TABLE_U_FLAGS_OFFSET.
-unsafe fn ht_is_packed(ht: *const HashTable) -> bool {
-    *((ht as *const u8).add(HASH_TABLE_U_FLAGS_OFFSET) as *const u32) & HASH_FLAG_PACKED != 0
-}
+use crate::ext_opcache_jit_zend_jit_vm_helpers::vmh_ht_is_packed as ht_is_packed;
 
 extern "C" {
     // zend_fetch_static_property (zend_execute.h:513,
@@ -35978,14 +35973,8 @@ pub unsafe fn zend_jit_find_trace(addr: *const c_void) -> u32 {
     0
 }
 
-// ZSTR_LEN / ZSTR_VAL raw reads (zend_string.h; the
-// module view names only val@24).
-unsafe fn zend_string_len(s: *const zend_string) -> usize {
-    *((s as *const u8).add(ZEND_STRING_LEN_OFFSET) as *const usize)
-}
-unsafe fn zend_string_val(s: *const zend_string) -> *const c_char {
-    (s as *const u8).add(ZEND_STRING_VAL_OFFSET) as *const c_char
-}
+use crate::ext_opcache_jit_zend_jit_helpers::help603a_zstr_len as zend_string_len;
+use crate::ext_opcache_jit_zend_jit_helpers::help603a_zstr_val as zend_string_val;
 unsafe fn zend_string_set_len(s: *mut zend_string, len: usize) {
     *((s as *mut u8).add(ZEND_STRING_LEN_OFFSET) as *mut usize) = len;
 }
@@ -57125,14 +57114,7 @@ unsafe fn shm_protect() {
     }
 }
 
-// ZEND_OP_TRACE_INFO(opline, offset)
-// (zend_jit_internal.h:360).
-unsafe fn op_trace_info(
-    opline: *const zend_op,
-    offset: usize,
-) -> *mut zend_op_trace_info {
-    (opline as *const u8).add(offset) as *mut zend_op_trace_info
-}
+use crate::ext_opcache_jit_zend_jit_vm_helpers::vmh_op_trace_info as op_trace_info;
 
 // trace->level raw read at the probed offset
 // (the zend_jit_trace_rec view is opaque),
@@ -58798,26 +58780,9 @@ extern "C" {
 
 // shm_protect/shm_unprotect: part A above.
 
-// EX(opline) / EX(func) / EX(call) raw accesses at
-// the existing measured offsets.
-unsafe fn hot_ex_opline(
-    execute_data: *mut zend_execute_data,
-) -> *const zend_op {
-    *((execute_data as *const u8).add(EX_OPLINE_OFFSET)
-        as *const *const zend_op)
-}
-unsafe fn hot_ex_func(
-    execute_data: *mut zend_execute_data,
-) -> *mut zend_function {
-    *((execute_data as *const u8).add(EX_FUNC_OFFSET)
-        as *const *mut zend_function)
-}
-unsafe fn hot_ex_call(
-    execute_data: *mut zend_execute_data,
-) -> *mut zend_execute_data {
-    *((execute_data as *const u8).add(EX_CALL_OFFSET)
-        as *const *mut zend_execute_data)
-}
+use crate::ext_opcache_jit_zend_jit_vm_helpers::vmh_ex_opline as hot_ex_opline;
+use crate::ext_opcache_jit_zend_jit_vm_helpers::vmh_ex_func as hot_ex_func;
+use crate::ext_opcache_jit_zend_jit_vm_helpers::vmh_ex_call as hot_ex_call;
 
 // EG(current_execute_data): executor_globals + 512.
 unsafe fn hot_eg_current_execute_data() -> *mut zend_execute_data {
@@ -60578,13 +60543,7 @@ unsafe fn z_try_addref_p(pz: *mut zval) {
     }
 }
 
-// ZVAL_NULL(z) / ZVAL_DOUBLE(z, d) / ZVAL_OBJ(z, o)
-// (zend_types.h:1103-1106, 1130-1135, 1184-1189):
-// type_info only for NULL, value + type_info otherwise
-// (u2 untouched, as in C).
-unsafe fn zval_set_null(z: *mut zval) {
-    (*z).u1.type_info = IS_NULL as u32;
-}
+use crate::ext_opcache_jit_zend_jit_helpers::help603c_zval_null as zval_set_null;
 unsafe fn zval_set_double(z: *mut zval, d: f64) {
     (*z).value.dval = d;
     (*z).u1.type_info = IS_DOUBLE as u32;

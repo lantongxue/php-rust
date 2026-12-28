@@ -324,13 +324,7 @@ use php_zend_helpers::zend_array_release;
 
 use php_zend_helpers::zend_enum_fetch_case_name;
 
-#[inline(always)]
-unsafe extern "C" fn zend_enum_fetch_case_value(
-    mut zobj: *mut zend_object,
-) -> *mut zval {
-    return (&raw mut (*zobj).properties_table as *mut zval)
-        .offset(1 as ::core::ffi::c_int as isize) as *mut zval;
-}
+use crate::ext_xdebug_lib_var_export_html::zend_enum_fetch_case_value as zend_enum_fetch_case_value;
 pub const XDEBUG_VAR_OBJDEBUG_USE_DEBUGINFO: ::core::ffi::c_int = 0x1
     as ::core::ffi::c_int;
 pub const XDEBUG_VAR_ATTR_TEXT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

@@ -198,12 +198,7 @@ unsafe extern "C" fn zend_atomic_store_release_uintptr(
     ::core::sync::atomic::AtomicUsize::from_ptr(ptr as *mut usize)
         .store(value, ::core::sync::atomic::Ordering::Release);
 }
-#[inline(always)]
-unsafe extern "C" fn zend_accel_hash_load_entry(
-    mut ptr: *const uintptr_t,
-) -> *mut zend_accel_hash_entry {
-    return zend_atomic_load_acquire_uintptr(ptr) as *mut zend_accel_hash_entry;
-}
+use crate::ext_opcache_zend_accelerator_module::zend_accel_hash_load_entry as zend_accel_hash_load_entry;
 #[inline(always)]
 unsafe extern "C" fn zend_accel_hash_store_entry(
     mut ptr: *mut uintptr_t,

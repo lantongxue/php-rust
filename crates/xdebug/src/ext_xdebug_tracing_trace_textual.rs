@@ -449,26 +449,7 @@ pub unsafe extern "C" fn xdebug_trace_textual_get_filename(
         as *mut xdebug_trace_textual_context;
     return (*(*context).trace_file).name;
 }
-unsafe extern "C" fn add_single_value(mut str: *mut xdebug_str, mut zv: *mut zval) {
-    let mut tmp_value: *mut xdebug_str = ::core::ptr::null_mut::<xdebug_str>();
-    tmp_value = xdebug_get_zval_value_line(
-        zv,
-        0 as ::core::ffi::c_int,
-        ::core::ptr::null_mut::<xdebug_var_export_options>(),
-    );
-    if !tmp_value.is_null() {
-        xdebug_str_add_str(str, tmp_value);
-        xdebug_str_free(tmp_value);
-    } else {
-        xdebug_str_addl(
-            str,
-            b"???\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
-                .wrapping_sub(1 as usize) as ::core::ffi::c_int,
-            0 as ::core::ffi::c_int,
-        );
-    };
-}
+use crate::ext_xdebug_tracing_trace_computerized::add_single_value as add_single_value;
 unsafe extern "C" fn add_arguments(
     mut line_entry: *mut xdebug_str,
     mut fse: *mut function_stack_entry,
