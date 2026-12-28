@@ -1101,20 +1101,8 @@ pub const ZEND_CALL_FRAME_SLOT: ::core::ffi::c_int = (::core::mem::size_of::<zen
 pub const IS_CONST: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 pub const IS_TMP_VAR: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
 pub const IS_CV: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_get_unmangled_property_name(
-    mut mangled_prop: *const zend_string,
-) -> *const ::core::ffi::c_char {
-    let mut class_name: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    let mut prop_name: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    zend_unmangle_property_name_ex(
-        mangled_prop,
-        &raw mut class_name,
-        &raw mut prop_name,
-        ::core::ptr::null_mut::<size_t>(),
-    );
-    return prop_name;
-}
+use php_zend_helpers::zend_get_unmangled_property_name;
+
 pub const BP_VAR_R: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const BP_VAR_W: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const BP_VAR_IS: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
@@ -12169,15 +12157,8 @@ use php_zend_helpers::zend_dval_to_lval;
 
 use php_zend_helpers::zend_is_long_compatible;
 
-#[inline(always)]
-unsafe extern "C" fn zend_dval_to_lval_safe(mut d: ::core::ffi::c_double) -> zend_long {
-    let mut l: zend_long = zend_dval_to_lval(d);
-    // pure-Rust line: warning condition in forbid php-zend-numeric-core.
-    if php_zend_numeric_core::dval_incompatible(d, l) {
-        zend_incompatible_double_to_long_error(d);
-    }
-    return l;
-}
+use php_zend_helpers::zend_dval_to_lval_safe;
+
 use php_zend_helpers::zend_memrchr;
 
 use php_zend_helpers::zval_get_tmp_string;
@@ -12194,29 +12175,8 @@ unsafe extern "C" fn zend_object_store_ctor_failed(mut obj: *mut zend_object) {
 }
 use php_zend_helpers::zend_object_release;
 
-#[inline(always)]
-unsafe extern "C" fn zend_check_method_accessible(
-    mut fn_0: *const zend_function,
-    mut scope: *const zend_class_entry,
-) -> bool {
-    if crate::zend_type_core::flags_are_clear((*fn_0).common.fn_flags, ZEND_ACC_PUBLIC as uint32_t)
-        && (*fn_0).common.scope != scope as *mut zend_class_entry
-        && (((*fn_0).common.fn_flags
-            & ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint32_t
-            != 0)
-            || !zend_check_protected(
-                (if crate::zend_type_core::ptr_is_present((*fn_0).common.prototype.is_null()) {
-                    (*(*fn_0).common.prototype).common.scope
-                } else {
-                    (*fn_0).common.scope
-                }),
-                scope,
-            ))
-    {
-        return false_0 != 0;
-    }
-    return true_0 != 0;
-}
+use php_zend_helpers::zend_check_method_accessible;
+
 #[inline(always)]
 unsafe extern "C" fn zend_do_inheritance(
     mut ce: *mut zend_class_entry,

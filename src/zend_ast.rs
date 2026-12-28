@@ -993,10 +993,8 @@ pub const ZEND_SYMBOL_CONST: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
 use php_zend_helpers::zend_object_is_lazy_proxy;
 
-#[inline(always)]
-unsafe extern "C" fn zend_lazy_object_initialized(mut obj: *const zend_object) -> bool {
-    return crate::zend_type_core::flags_are_clear((*obj).extra_flags, IS_OBJ_LAZY_UNINITIALIZED as uint32_t);
-}
+use php_zend_helpers::zend_lazy_object_initialized;
+
 pub const ZEND_AST_SPECIAL_SHIFT: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const ZEND_AST_IS_LIST_SHIFT: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const ZEND_AST_NUM_CHILDREN_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
@@ -1017,42 +1015,29 @@ unsafe extern "C" fn zend_ast_size(mut children: uint32_t) -> size_t {
         (::core::mem::size_of::<*mut zend_ast>() as size_t).wrapping_mul(children as size_t),
     );
 }
-#[inline(always)]
-unsafe extern "C" fn zend_ast_is_special(mut ast: *const zend_ast) -> bool {
-    return (*ast).kind as ::core::ffi::c_int >> ZEND_AST_SPECIAL_SHIFT & 1 as ::core::ffi::c_int
-        != 0;
-}
+use php_zend_helpers::zend_ast_is_special;
+
 #[inline(always)]
 unsafe extern "C" fn zend_ast_is_decl(mut ast: *const zend_ast) -> bool {
     return crate::zend_type_core::value_is_nonzero(zend_ast_is_special(ast) as ::core::ffi::c_int)
         && (*ast).kind as ::core::ffi::c_int >= ZEND_AST_FUNC_DECL as ::core::ffi::c_int;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_ast_is_list(mut ast: *const zend_ast) -> bool {
-    return (*ast).kind as ::core::ffi::c_int >> ZEND_AST_IS_LIST_SHIFT & 1 as ::core::ffi::c_int
-        != 0;
-}
+use php_zend_helpers::zend_ast_is_list;
+
 use php_zend_helpers::zend_ast_get_list;
 
 use php_zend_helpers::zend_ast_get_zval;
 
-#[inline(always)]
-unsafe extern "C" fn zend_ast_get_str(mut ast: *mut zend_ast) -> *mut zend_string {
-    let mut zv: *const zval = zend_ast_get_zval(ast);
-    return (*zv).value.str_0 as *mut zend_string;
-}
+use php_zend_helpers::zend_ast_get_str;
+
 #[inline(always)]
 unsafe extern "C" fn zend_ast_get_op_array(mut ast: *mut zend_ast) -> *mut zend_ast_op_array {
     return ast as *mut zend_ast_op_array;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_ast_get_constant_name(mut ast: *mut zend_ast) -> *mut zend_string {
-    return (*(ast as *mut zend_ast_zval)).val.value.str_0 as *mut zend_string;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_ast_get_num_children(mut ast: *const zend_ast) -> uint32_t {
-    return ((*ast).kind as ::core::ffi::c_int >> ZEND_AST_NUM_CHILDREN_SHIFT) as uint32_t;
-}
+use php_zend_helpers::zend_ast_get_constant_name;
+
+use php_zend_helpers::zend_ast_get_num_children;
+
 #[inline(always)]
 unsafe extern "C" fn zend_ast_get_lineno(mut ast: *mut zend_ast) -> uint32_t {
     if (*ast).kind as ::core::ffi::c_int == ZEND_AST_ZVAL as ::core::ffi::c_int {
@@ -7442,29 +7427,8 @@ unsafe extern "C" fn zend_cast_zval_to_array(
 unsafe extern "C" fn zend_object_store_ctor_failed(mut obj: *mut zend_object) {
     (*obj).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*obj).gc.u.type_info).with_gc_flags_set(1 << 8).bits();
 }
-#[inline(always)]
-unsafe extern "C" fn zend_check_method_accessible(
-    mut fn_0: *const zend_function,
-    mut scope: *const zend_class_entry,
-) -> bool {
-    if crate::zend_type_core::flags_are_clear((*fn_0).common.fn_flags, ZEND_ACC_PUBLIC as uint32_t)
-        && (*fn_0).common.scope != scope as *mut zend_class_entry
-        && (((*fn_0).common.fn_flags
-            & ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint32_t
-            != 0)
-            || !zend_check_protected(
-                (if crate::zend_type_core::ptr_is_present((*fn_0).common.prototype.is_null()) {
-                    (*(*fn_0).common.prototype).common.scope
-                } else {
-                    (*fn_0).common.scope
-                }),
-                scope,
-            ))
-    {
-        return false_0 != 0;
-    }
-    return true_0 != 0;
-}
+use php_zend_helpers::zend_check_method_accessible;
+
 use php_zend_helpers::smart_str_falloc;
 
 use php_zend_helpers::smart_str_alloc;

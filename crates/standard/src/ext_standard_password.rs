@@ -2153,13 +2153,8 @@ unsafe extern "C" fn php_password_algo_identify(
 ) -> *const php_password_algo {
     return php_password_algo_identify_ex(hash, php_password_algo_default());
 }
-#[inline]
-unsafe extern "C" fn php_base64_encode(
-    mut str: *const ::core::ffi::c_uchar,
-    mut len: size_t,
-) -> *mut zend_string {
-    return php_base64_encode_ex(str, len, 0 as zend_long);
-}
+use php_zend_helpers::php_base64_encode;
+
 #[inline]
 unsafe extern "C" fn php_random_bytes_throw(
     mut bytes: *mut ::core::ffi::c_void,

@@ -1322,20 +1322,10 @@ pub const PARSE_COOKIE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const PHP_INI_USER: ::core::ffi::c_int = ZEND_INI_USER;
 pub const PHP_INI_STAGE_RUNTIME: ::core::ffi::c_int = ZEND_INI_STAGE_RUNTIME;
 pub const PHP_INI_STAGE_HTACCESS: ::core::ffi::c_int = ZEND_INI_STAGE_HTACCESS;
-#[inline]
-unsafe extern "C" fn php_random_bytes_throw(
-    mut bytes: *mut ::core::ffi::c_void,
-    mut size: size_t,
-) -> zend_result {
-    return php_random_bytes(bytes, size, true_0 != 0);
-}
-#[inline]
-unsafe extern "C" fn php_random_bytes_silent(
-    mut bytes: *mut ::core::ffi::c_void,
-    mut size: size_t,
-) -> zend_result {
-    return php_random_bytes(bytes, size, false_0 != 0);
-}
+use php_zend_helpers::php_random_bytes_throw;
+
+use php_zend_helpers::php_random_bytes_silent;
+
 #[inline]
 unsafe extern "C" fn php_random_uint128_constant(
     mut hi: uint64_t,

@@ -1101,10 +1101,8 @@ unsafe extern "C" fn zend_hash_move_backwards(mut ht: *mut HashTable) -> zend_re
 unsafe extern "C" fn zend_hash_get_current_key_zval(mut ht: *const HashTable, mut key: *mut zval) {
     zend_hash_get_current_key_zval_ex(ht, key, &raw const (*ht).nInternalPointer);
 }
-#[inline(always)]
-unsafe extern "C" fn zend_hash_get_current_data(mut ht: *const HashTable) -> *mut zval {
-    return zend_hash_get_current_data_ex(ht, &raw const (*ht).nInternalPointer);
-}
+use php_zend_helpers::zend_hash_get_current_data;
+
 use php_zend_helpers::zend_hash_internal_pointer_reset;
 
 #[inline(always)]
@@ -1238,22 +1236,12 @@ use php_zend_helpers::instanceof_function;
 
 use php_zend_helpers::zend_dval_to_lval;
 
-#[inline(always)]
-unsafe extern "C" fn zend_dval_to_lval_silent(mut d: ::core::ffi::c_double) -> zend_long {
-    // pure-Rust line: logic in forbid php-zend-numeric-core.
-    php_zend_numeric_core::dval_to_lval_silent(d)
-}
+use php_zend_helpers::zend_dval_to_lval_silent;
+
 use php_zend_helpers::zend_is_long_compatible;
 
-#[inline(always)]
-unsafe extern "C" fn zend_dval_to_lval_safe(mut d: ::core::ffi::c_double) -> zend_long {
-    let mut l: zend_long = zend_dval_to_lval(d);
-    // pure-Rust line: warning condition in forbid php-zend-numeric-core.
-    if php_zend_numeric_core::dval_incompatible(d, l) {
-        zend_incompatible_double_to_long_error(d);
-    }
-    return l;
-}
+use php_zend_helpers::zend_dval_to_lval_safe;
+
 use php_zend_helpers::zval_get_tmp_string;
 
 use php_zend_helpers::zend_tmp_string_release;
@@ -1356,25 +1344,8 @@ use php_zend_helpers::zend_print_long_to_buf;
 
 use php_zend_helpers::zend_unwrap_reference;
 
-#[inline]
-unsafe extern "C" fn zend_get_property_info_for_slot(
-    mut obj: *mut zend_object,
-    mut slot: *mut zval,
-) -> *mut zend_property_info {
-    if zend_object_is_lazy_proxy(obj) {
-        return zend_lazy_object_get_property_info_for_slot(obj, slot as *mut zval)
-            as *mut zend_property_info;
-    }
-    let mut table: *mut *mut zend_property_info =
-        (*(*obj).ce).properties_info_table as *mut *mut zend_property_info;
-    let mut prop_num: intptr_t =
-        slot.offset_from(&raw mut (*obj).properties_table as *mut zval) as intptr_t;
-    if !(*table.offset(prop_num as isize)).is_null() {
-        return *table.offset(prop_num as isize);
-    } else {
-        return zend_get_property_info_for_slot_slow(obj, slot);
-    };
-}
+use php_zend_helpers::zend_get_property_info_for_slot;
+
 #[inline]
 unsafe extern "C" fn zend_get_typed_property_info_for_slot(
     mut obj: *mut zend_object,
@@ -25034,14 +25005,8 @@ unsafe extern "C" fn zend_bitset_incl(mut set: zend_bitset, mut n: uint32_t) {
         | (1 as ::core::ffi::c_ulong) << (n as zend_ulong & 0x3f as zend_ulong))
         as zend_ulong;
 }
-#[inline]
-unsafe extern "C" fn zend_bitset_clear(mut set: zend_bitset, mut len: uint32_t) {
-    memset(
-        set as *mut ::core::ffi::c_void,
-        0 as ::core::ffi::c_int,
-        (len as size_t).wrapping_mul(ZEND_BITSET_ELM_SIZE as size_t),
-    );
-}
+use php_zend_helpers::zend_bitset_clear;
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

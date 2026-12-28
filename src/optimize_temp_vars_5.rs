@@ -487,12 +487,6 @@ unsafe extern "C" fn zend_bitset_excl(mut set: zend_bitset, mut n: uint32_t) {
         & !((1 as ::core::ffi::c_ulong) << (n as zend_ulong & 0x3f as zend_ulong)))
         as zend_ulong;
 }
-#[inline]
-unsafe extern "C" fn zend_bitset_clear(mut set: zend_bitset, mut len: uint32_t) {
-    memset(
-        set as *mut ::core::ffi::c_void,
-        0 as ::core::ffi::c_int,
-        (len as size_t).wrapping_mul(ZEND_BITSET_ELM_SIZE as size_t),
-    );
-}
+use php_zend_helpers::zend_bitset_clear;
+
 pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;

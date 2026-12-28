@@ -777,11 +777,8 @@ use php_zend_helpers::zval_ptr_dtor_nogc;
 
 use php_zend_helpers::zend_safe_address;
 
-#[inline(always)]
-unsafe extern "C" fn zend_dval_to_lval_silent(mut d: ::core::ffi::c_double) -> zend_long {
-    // pure-Rust line: logic in forbid php-zend-numeric-core.
-    php_zend_numeric_core::dval_to_lval_silent(d)
-}
+use php_zend_helpers::zend_dval_to_lval_silent;
+
 use php_zend_helpers::zend_is_long_compatible;
 
 use php_zend_helpers::is_numeric_string_ex;
@@ -4885,13 +4882,8 @@ unsafe extern "C" fn scdf_is_edge_feasible(
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 use php_zend_helpers::zend_bitset_in;
 
-#[inline]
-unsafe extern "C" fn zend_bitset_incl(mut set: zend_bitset, mut n: uint32_t) {
-    let ref mut fresh6 = *set.offset((n >> 6 as ::core::ffi::c_int) as isize);
-    *fresh6 = (*fresh6 as ::core::ffi::c_ulong
-        | (1 as ::core::ffi::c_ulong) << (n as zend_ulong & 0x3f as zend_ulong))
-        as zend_ulong;
-}
+use php_zend_helpers::zend_bitset_incl;
+
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZEND_MM_CHUNK_SIZE: size_t =

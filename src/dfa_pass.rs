@@ -7833,28 +7833,8 @@ pub unsafe extern "C" fn zend_optimize_dfa(
 }
 pub const ZEND_DUMP_CFG: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
 pub const ZEND_DUMP_SSA: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn _const_op_type(mut zv: *const zval) -> uint32_t {
-    if zval_get_type(zv) as ::core::ffi::c_int == IS_CONSTANT_AST {
-        return MAY_BE_RC1 as uint32_t
-            | MAY_BE_RCN as uint32_t
-            | MAY_BE_ANY as uint32_t
-            | MAY_BE_ARRAY_KEY_ANY as uint32_t
-            | MAY_BE_ARRAY_OF_ANY as uint32_t;
-    } else if zval_get_type(zv) as ::core::ffi::c_int == IS_ARRAY {
-        return zend_array_type_info(zv);
-    } else {
-        let mut tmp: uint32_t =
-            ((1 as ::core::ffi::c_int) << zval_get_type(zv) as ::core::ffi::c_int) as uint32_t;
-        if crate::zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_nonzero() {
-            tmp = (tmp as ::core::ffi::c_uint | (MAY_BE_RC1 as ::core::ffi::c_uint | MAY_BE_RCN))
-                as uint32_t;
-        } else if zval_get_type(zv) as ::core::ffi::c_int == IS_STRING {
-            tmp = (tmp as ::core::ffi::c_uint | MAY_BE_RCN) as uint32_t;
-        }
-        return tmp;
-    };
-}
+use php_zend_helpers::_const_op_type;
+
 #[inline(always)]
 unsafe extern "C" fn get_ssa_var_info(
     mut ssa: *const zend_ssa,

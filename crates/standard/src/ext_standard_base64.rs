@@ -1759,13 +1759,8 @@ pub unsafe extern "C" fn zif_base64_decode(
     };
 }
 pub const PHP_BASE64_NO_PADDING: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn php_base64_encode(
-    mut str: *const ::core::ffi::c_uchar,
-    mut len: size_t,
-) -> *mut zend_string {
-    return php_base64_encode_ex(str, len, 0 as zend_long);
-}
+use php_zend_helpers::php_base64_encode;
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

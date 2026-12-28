@@ -407,10 +407,8 @@ use php_zend_helpers::zend_string_init;
 
 use php_zend_helpers::zend_hash_move_forward;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_get_current_data(mut ht: *const HashTable) -> *mut zval {
-    return zend_hash_get_current_data_ex(ht, &raw const (*ht).nInternalPointer);
-}
+use php_zend_helpers::zend_hash_get_current_data;
+
 use php_zend_helpers::zend_hash_internal_pointer_reset;
 
 use php_zend_helpers::zend_hash_num_elements;

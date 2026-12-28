@@ -1272,20 +1272,8 @@ pub const IS_SMART_BRANCH_JMPZ: ::core::ffi::c_int =
 pub const IS_SMART_BRANCH_JMPNZ: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int;
 pub const ZEND_EXTRA_VALUE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_get_unmangled_property_name(
-    mut mangled_prop: *const zend_string,
-) -> *const ::core::ffi::c_char {
-    let mut class_name: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    let mut prop_name: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    zend_unmangle_property_name_ex(
-        mangled_prop,
-        &raw mut class_name,
-        &raw mut prop_name,
-        ::core::ptr::null_mut::<size_t>(),
-    );
-    return prop_name;
-}
+use php_zend_helpers::zend_get_unmangled_property_name;
+
 pub const ZEND_FETCH_CLASS_DEFAULT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZEND_FETCH_CLASS_SELF: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_FETCH_CLASS_PARENT: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
@@ -1369,10 +1357,8 @@ use php_zend_helpers::zend_object_is_lazy;
 
 use php_zend_helpers::zend_object_is_lazy_proxy;
 
-#[inline(always)]
-unsafe extern "C" fn zend_lazy_object_initialized(mut obj: *const zend_object) -> bool {
-    return crate::zend_type_core::flags_are_clear((*obj).extra_flags, IS_OBJ_LAZY_UNINITIALIZED as uint32_t);
-}
+use php_zend_helpers::zend_lazy_object_initialized;
+
 use php_zend_helpers::zend_lazy_object_must_init;
 
 pub const ZEND_VM_KIND_CALL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
@@ -1484,22 +1470,12 @@ use php_zend_helpers::instanceof_function;
 
 use php_zend_helpers::zend_dval_to_lval;
 
-#[inline(always)]
-unsafe extern "C" fn zend_dval_to_lval_silent(mut d: ::core::ffi::c_double) -> zend_long {
-    // pure-Rust line: logic in forbid php-zend-numeric-core.
-    php_zend_numeric_core::dval_to_lval_silent(d)
-}
+use php_zend_helpers::zend_dval_to_lval_silent;
+
 use php_zend_helpers::zend_is_long_compatible;
 
-#[inline(always)]
-unsafe extern "C" fn zend_dval_to_lval_safe(mut d: ::core::ffi::c_double) -> zend_long {
-    let mut l: zend_long = zend_dval_to_lval(d);
-    // pure-Rust line: warning condition in forbid php-zend-numeric-core.
-    if php_zend_numeric_core::dval_incompatible(d, l) {
-        zend_incompatible_double_to_long_error(d);
-    }
-    return l;
-}
+use php_zend_helpers::zend_dval_to_lval_safe;
+
 use php_zend_helpers::is_numeric_string_ex;
 
 use php_zend_helpers::is_numeric_string;
@@ -1542,53 +1518,8 @@ unsafe extern "C" fn zval_try_get_tmp_string(
         return *tmp;
     };
 }
-#[inline(always)]
-unsafe extern "C" fn i_zend_is_true(mut op: *const zval) -> bool {
-    // pure-Rust line: truthiness logic in forbid php-zend-type-core.
-    use crate::zend_type_core::{IsTrueDecision, IsTrueInput};
-    loop {
-        let input = match zval_get_type(op) as ::core::ffi::c_int {
-            IS_TRUE => IsTrueInput::True,
-            IS_LONG => IsTrueInput::Long((*op).value.lval),
-            IS_DOUBLE => IsTrueInput::Double((*op).value.dval),
-            IS_STRING => IsTrueInput::Str {
-                len: (*(*op).value.str_0).len as usize,
-                first: if (*(*op).value.str_0).len == 0 {
-                    0
-                } else {
-                    *(&raw mut (*(*op).value.str_0).val as *mut u8)
-                },
-            },
-            IS_ARRAY => IsTrueInput::Array(zend_hash_num_elements((*op).value.arr)),
-            IS_OBJECT => IsTrueInput::Object,
-            IS_RESOURCE => IsTrueInput::Resource((*(*op).value.res).handle),
-            IS_REFERENCE => IsTrueInput::Reference,
-            _ => IsTrueInput::Other,
-        };
-        match crate::zend_type_core::is_true_value(input) {
-            IsTrueDecision::Bool(b) => return b,
-            IsTrueDecision::NanBool(b) => {
-                zend_nan_coerced_to_type_warning(_IS_BOOL as uint8_t);
-                return b;
-            }
-            IsTrueDecision::Object => {
-                if ((*(*(*op).value.obj).handlers).cast_object
-                    == Some(
-                        zend_std_cast_object_tostring
-                           ,
-                    ))
-                {
-                    return true;
-                } else {
-                    return zend_object_is_true(op);
-                }
-            }
-            IsTrueDecision::Reference => {
-                op = &raw mut (*(*op).value.ref_0).val;
-            }
-        }
-    }
-}
+use php_zend_helpers::i_zend_is_true;
+
 use php_zend_helpers::zend_string_tolower;
 
 #[inline(always)]
@@ -2377,25 +2308,8 @@ unsafe extern "C" fn zend_object_store_ctor_failed(mut obj: *mut zend_object) {
 }
 use php_zend_helpers::zend_object_release;
 
-#[inline]
-unsafe extern "C" fn zend_get_property_info_for_slot(
-    mut obj: *mut zend_object,
-    mut slot: *mut zval,
-) -> *mut zend_property_info {
-    if zend_object_is_lazy_proxy(obj) {
-        return zend_lazy_object_get_property_info_for_slot(obj, slot as *mut zval)
-            as *mut zend_property_info;
-    }
-    let mut table: *mut *mut zend_property_info =
-        (*(*obj).ce).properties_info_table as *mut *mut zend_property_info;
-    let mut prop_num: intptr_t =
-        slot.offset_from(&raw mut (*obj).properties_table as *mut zval) as intptr_t;
-    if !(*table.offset(prop_num as isize)).is_null() {
-        return *table.offset(prop_num as isize);
-    } else {
-        return zend_get_property_info_for_slot_slow(obj, slot);
-    };
-}
+use php_zend_helpers::zend_get_property_info_for_slot;
+
 #[inline(always)]
 unsafe extern "C" fn zend_check_method_accessible(
     mut fn_0: *const zend_function,
@@ -178566,6 +178480,7 @@ unsafe extern "C" fn zend_rethrow_exception(mut execute_data: *mut zend_execute_
         (*execute_data).opline = &raw mut executor_globals.exception_op as *mut zend_op;
     }
 }
+
 static mut ZEND_GENERATOR_FORCED_CLOSE: uint8_t = 0x2 as uint8_t;
 #[inline(always)]
 unsafe extern "C" fn zend_generator_get_current(

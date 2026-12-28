@@ -936,20 +936,8 @@ pub const ZEND_CALL_FRAME_SLOT: ::core::ffi::c_int = (::core::mem::size_of::<zen
     .wrapping_sub(1 as ::core::ffi::c_ulong)
     .wrapping_div(::core::mem::size_of::<zval>() as ::core::ffi::c_ulong)
     as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_get_unmangled_property_name(
-    mut mangled_prop: *const zend_string,
-) -> *const ::core::ffi::c_char {
-    let mut class_name: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    let mut prop_name: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    zend_unmangle_property_name_ex(
-        mangled_prop,
-        &raw mut class_name,
-        &raw mut prop_name,
-        ::core::ptr::null_mut::<size_t>(),
-    );
-    return prop_name;
-}
+use php_zend_helpers::zend_get_unmangled_property_name;
+
 pub const ZEND_FETCH_CLASS_NO_AUTOLOAD: ::core::ffi::c_int = 0x80 as ::core::ffi::c_int;
 pub const ZEND_FETCH_CLASS_SILENT: ::core::ffi::c_int = 0x100 as ::core::ffi::c_int;
 pub const ZEND_INTERNAL_FUNCTION: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
@@ -1216,29 +1204,8 @@ use php_zend_helpers::zend_memnstr;
 
 use php_zend_helpers::zend_string_tolower;
 
-#[inline(always)]
-unsafe extern "C" fn zend_check_method_accessible(
-    mut fn_0: *const zend_function,
-    mut scope: *const zend_class_entry,
-) -> bool {
-    if crate::zend_type_core::flags_are_clear((*fn_0).common.fn_flags, ZEND_ACC_PUBLIC as uint32_t)
-        && (*fn_0).common.scope != scope as *mut zend_class_entry
-        && (((*fn_0).common.fn_flags
-            & ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint32_t
-            != 0)
-            || !zend_check_protected(
-                (if crate::zend_type_core::ptr_is_present((*fn_0).common.prototype.is_null()) {
-                    (*(*fn_0).common.prototype).common.scope
-                } else {
-                    (*fn_0).common.scope
-                }),
-                scope,
-            ))
-    {
-        return false_0 != 0;
-    }
-    return true_0 != 0;
-}
+use php_zend_helpers::zend_check_method_accessible;
+
 pub const PHP_USER_CONSTANT: ::core::ffi::c_int = 0x7fffff as ::core::ffi::c_int;
 pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;

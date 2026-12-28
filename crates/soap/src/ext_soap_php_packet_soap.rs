@@ -503,10 +503,8 @@ use php_zend_helpers::zend_string_release_ex;
 
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 2 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_hash_get_current_data(mut ht: *const HashTable) -> *mut zval {
-    return zend_hash_get_current_data_ex(ht, &raw const (*ht).nInternalPointer);
-}
+use php_zend_helpers::zend_hash_get_current_data;
+
 use php_zend_helpers::zend_hash_internal_pointer_reset;
 
 use php_zend_helpers::zend_hash_num_elements;

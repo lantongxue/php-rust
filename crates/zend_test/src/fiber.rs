@@ -1597,13 +1597,8 @@ unsafe extern "C" fn register_class__ZendTestFiber() -> *mut zend_class_entry {
     );
     return class_entry;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_rethrow_exception(mut execute_data: *mut zend_execute_data) {
-    if (*(*execute_data).opline).opcode as ::core::ffi::c_int != ZEND_HANDLE_EXCEPTION {
-        executor_globals.opline_before_exception = (*execute_data).opline;
-        (*execute_data).opline = &raw mut executor_globals.exception_op as *mut zend_op;
-    }
-}
+use php_zend_helpers::zend_rethrow_exception;
+
 pub const E_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 0 as ::core::ffi::c_long;
 pub const ZEND_MM_CHUNK_SIZE: size_t = (2 as ::core::ffi::c_int

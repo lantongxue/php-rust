@@ -1400,15 +1400,10 @@ pub const ZEND_INVOKE_FUNC_NAME: [::core::ffi::c_char; 9] =
     unsafe { ::core::mem::transmute::<[u8; 9], [::core::ffi::c_char; 9]>(*b"__invoke\0") };
 use php_zend_helpers::zend_ast_get_zval;
 
-#[inline(always)]
-unsafe extern "C" fn zend_ast_get_str(mut ast: *mut zend_ast) -> *mut zend_string {
-    let mut zv: *const zval = zend_ast_get_zval(ast);
-    return (*zv).value.str_0 as *mut zend_string;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_ast_get_constant_name(mut ast: *mut zend_ast) -> *mut zend_string {
-    return (*(ast as *mut zend_ast_zval)).val.value.str_0 as *mut zend_string;
-}
+use php_zend_helpers::zend_ast_get_str;
+
+use php_zend_helpers::zend_ast_get_constant_name;
+
 pub const ZEND_RECV: ::core::ffi::c_int = 63 as ::core::ffi::c_int;
 pub const ZEND_RECV_INIT: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
 pub const ZEND_RECV_VARIADIC: ::core::ffi::c_int = 164 as ::core::ffi::c_int;
@@ -21244,13 +21239,8 @@ pub static mut reflection_module_entry: zend_module_entry = unsafe {
     }
 };
 pub const PHP_REFLECTION_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
-#[inline]
-unsafe extern "C" fn php_random_bytes_throw(
-    mut bytes: *mut ::core::ffi::c_void,
-    mut size: size_t,
-) -> zend_result {
-    return php_random_bytes(bytes, size, true_0 != 0);
-}
+use php_zend_helpers::php_random_bytes_throw;
+
 pub const ZEND_ATTRIBUTE_TARGET_CLASS: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 pub const ZEND_ATTRIBUTE_TARGET_FUNCTION: ::core::ffi::c_int =

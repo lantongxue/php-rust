@@ -804,13 +804,8 @@ unsafe extern "C" fn zend_vm_stack_free_call_frame(mut call: *mut zend_execute_d
 }
 use php_zend_helpers::zend_object_release;
 
-#[inline(always)]
-unsafe extern "C" fn zend_rethrow_exception(mut execute_data: *mut zend_execute_data) {
-    if (*(*execute_data).opline).opcode as ::core::ffi::c_int != ZEND_HANDLE_EXCEPTION {
-        executor_globals.opline_before_exception = (*execute_data).opline;
-        (*execute_data).opline = &raw mut executor_globals.exception_op as *mut zend_op;
-    }
-}
+use php_zend_helpers::zend_rethrow_exception;
+
 #[no_mangle]
 pub static mut zend_ce_generator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;

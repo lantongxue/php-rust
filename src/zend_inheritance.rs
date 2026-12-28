@@ -946,20 +946,8 @@ pub const ZEND_PROPERTY_HOOK_STRUCT_SIZE: usize = (::core::mem::size_of::<*mut z
     .wrapping_mul(ZEND_PROPERTY_HOOK_COUNT as usize);
 pub const ZEND_VIRTUAL_PROPERTY_OFFSET: uint32_t = -(1 as ::core::ffi::c_int) as uint32_t;
 pub const IS_UNUSED: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_get_unmangled_property_name(
-    mut mangled_prop: *const zend_string,
-) -> *const ::core::ffi::c_char {
-    let mut class_name: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    let mut prop_name: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    zend_unmangle_property_name_ex(
-        mangled_prop,
-        &raw mut class_name,
-        &raw mut prop_name,
-        ::core::ptr::null_mut::<size_t>(),
-    );
-    return prop_name;
-}
+use php_zend_helpers::zend_get_unmangled_property_name;
+
 pub const ZEND_FETCH_CLASS_INTERFACE: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
 pub const ZEND_FETCH_CLASS_TRAIT: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const ZEND_FETCH_CLASS_NO_AUTOLOAD: ::core::ffi::c_int = 0x80 as ::core::ffi::c_int;
@@ -983,15 +971,10 @@ pub const ZEND_COMPILE_PRELOAD: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 15 as ::core::ffi::c_int;
 use php_zend_helpers::zend_ast_get_zval;
 
-#[inline(always)]
-unsafe extern "C" fn zend_ast_get_str(mut ast: *mut zend_ast) -> *mut zend_string {
-    let mut zv: *const zval = zend_ast_get_zval(ast);
-    return (*zv).value.str_0 as *mut zend_string;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_ast_get_constant_name(mut ast: *mut zend_ast) -> *mut zend_string {
-    return (*(ast as *mut zend_ast_zval)).val.value.str_0 as *mut zend_string;
-}
+use php_zend_helpers::zend_ast_get_str;
+
+use php_zend_helpers::zend_ast_get_constant_name;
+
 pub const ZEND_RECV: ::core::ffi::c_int = 63 as ::core::ffi::c_int;
 pub const ZEND_RECV_INIT: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
 pub const MODULE_PERSISTENT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

@@ -2224,13 +2224,8 @@ pub unsafe extern "C" fn zend_fiber_shutdown() {
     _efree(executor_globals.main_fiber_context as *mut ::core::ffi::c_void);
     zend_fiber_switch_block();
 }
-#[inline(always)]
-unsafe extern "C" fn zend_rethrow_exception(mut execute_data: *mut zend_execute_data) {
-    if (*(*execute_data).opline).opcode as ::core::ffi::c_int != ZEND_HANDLE_EXCEPTION {
-        executor_globals.opline_before_exception = (*execute_data).opline;
-        (*execute_data).opline = &raw mut executor_globals.exception_op as *mut zend_op;
-    }
-}
+use php_zend_helpers::zend_rethrow_exception;
+
 pub const MAP_FAILED: *mut ::core::ffi::c_void =
     -(1 as ::core::ffi::c_int) as *mut ::core::ffi::c_void;
 pub const PR_SET_VMA: ::core::ffi::c_int = 0x53564d41 as ::core::ffi::c_int;

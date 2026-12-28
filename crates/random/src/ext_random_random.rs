@@ -765,20 +765,10 @@ use php_zend_helpers::zend_add_function_attribute;
 
 use php_zend_helpers::zend_add_global_constant_attribute;
 
-#[inline]
-unsafe extern "C" fn php_random_bytes_throw(
-    mut bytes: *mut ::core::ffi::c_void,
-    mut size: size_t,
-) -> zend_result {
-    return php_random_bytes(bytes, size, true_0 != 0);
-}
-#[inline]
-unsafe extern "C" fn php_random_bytes_silent(
-    mut bytes: *mut ::core::ffi::c_void,
-    mut size: size_t,
-) -> zend_result {
-    return php_random_bytes(bytes, size, false_0 != 0);
-}
+use php_zend_helpers::php_random_bytes_throw;
+
+use php_zend_helpers::php_random_bytes_silent;
+
 #[inline]
 unsafe extern "C" fn php_random_int_throw(
     mut min: zend_long,

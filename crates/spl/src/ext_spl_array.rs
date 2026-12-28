@@ -779,16 +779,8 @@ use php_zend_helpers::zval_refcount_p;
 use php_zend_helpers::zval_addref_p;
 
 pub const ZEND_PROPERTY_EXISTS: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_std_get_properties_ex(mut object: *mut zend_object) -> *mut HashTable {
-    if zend_lazy_object_must_init(object) {
-        return zend_lazy_object_get_properties(object);
-    }
-    if php_zend_type_core::ptr_is_absent((*object).properties.is_null()) {
-        return rebuild_object_properties_internal(object);
-    }
-    return (*object).properties;
-}
+use php_zend_helpers::zend_std_get_properties_ex;
+
 pub const ZEND_ACC_PUBLIC: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 pub const ZEND_ACC_READONLY: ::core::ffi::c_int =
@@ -850,15 +842,8 @@ use php_zend_helpers::zend_dval_to_lval;
 
 use php_zend_helpers::zend_is_long_compatible;
 
-#[inline(always)]
-unsafe extern "C" fn zend_dval_to_lval_safe(mut d: ::core::ffi::c_double) -> zend_long {
-    let mut l: zend_long = zend_dval_to_lval(d);
-    // pure-Rust line: warning condition in forbid php-zend-numeric-core.
-    if php_zend_numeric_core::dval_incompatible(d, l) {
-        zend_incompatible_double_to_long_error(d);
-    }
-    return l;
-}
+use php_zend_helpers::zend_dval_to_lval_safe;
+
 use php_zend_helpers::zval_get_long;
 
 use php_zend_helpers::zend_object_properties_size;

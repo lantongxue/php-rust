@@ -3625,21 +3625,8 @@ unsafe extern "C" fn smart_string_0(mut str: *mut smart_string) {
         *(*str).c.offset((*str).len as isize) = '\0' as i32 as ::core::ffi::c_char;
     }
 }
-#[inline(always)]
-unsafe extern "C" fn smart_string_appendl_ex(
-    mut dest: *mut smart_string,
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-    mut persistent: bool,
-) {
-    let mut new_len: size_t = smart_string_alloc(dest, len, persistent);
-    memcpy(
-        (*dest).c.offset((*dest).len as isize) as *mut ::core::ffi::c_void,
-        str as *const ::core::ffi::c_void,
-        len,
-    );
-    (*dest).len = new_len;
-}
+use php_zend_helpers::smart_string_appendl_ex;
+
 pub const XDEBUG_FILTER_STACK: ::core::ffi::c_int = 0x200 as ::core::ffi::c_int;
 pub const XDEBUG_SHOW_FNAME_DEFAULT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XDEBUG_SHOW_FNAME_ALLOW_HTML: ::core::ffi::c_int = (1 as ::core::ffi::c_int)

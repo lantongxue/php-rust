@@ -731,20 +731,8 @@ pub const ZEND_ACC_HAS_AST_CONSTANTS: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 24 as ::core::ffi::c_int;
 pub const ZEND_ACC_NOT_SERIALIZABLE: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 29 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_get_unmangled_property_name(
-    mut mangled_prop: *const zend_string,
-) -> *const ::core::ffi::c_char {
-    let mut class_name: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    let mut prop_name: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    zend_unmangle_property_name_ex(
-        mangled_prop,
-        &raw mut class_name,
-        &raw mut prop_name,
-        ::core::ptr::null_mut::<size_t>(),
-    );
-    return prop_name;
-}
+use php_zend_helpers::zend_get_unmangled_property_name;
+
 use php_zend_helpers::zend_object_is_lazy_proxy;
 
 #[inline(always)]
@@ -868,25 +856,8 @@ use php_zend_helpers::gc_check_possible_root;
 unsafe extern "C" fn zend_string_ftolower(mut str: *mut zend_string) -> *mut zend_string {
     return zend_string_ftolower_ex(str, php_zend_type_core::value_is_nonzero(false_0));
 }
-#[inline]
-unsafe extern "C" fn zend_get_property_info_for_slot(
-    mut obj: *mut zend_object,
-    mut slot: *mut zval,
-) -> *mut zend_property_info {
-    if zend_object_is_lazy_proxy(obj) {
-        return zend_lazy_object_get_property_info_for_slot(obj, slot as *mut zval)
-            as *mut zend_property_info;
-    }
-    let mut table: *mut *mut zend_property_info =
-        (*(*obj).ce).properties_info_table as *mut *mut zend_property_info;
-    let mut prop_num: intptr_t =
-        slot.offset_from(&raw mut (*obj).properties_table as *mut zval) as intptr_t;
-    if !(*table.offset(prop_num as isize)).is_null() {
-        return *table.offset(prop_num as isize);
-    } else {
-        return zend_get_property_info_for_slot_slow(obj, slot);
-    };
-}
+use php_zend_helpers::zend_get_property_info_for_slot;
+
 #[inline]
 unsafe extern "C" fn zend_get_typed_property_info_for_slot(
     mut obj: *mut zend_object,

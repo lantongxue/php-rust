@@ -864,20 +864,10 @@ pub const PHP_STREAM_FREE_RELEASE_STREAM: ::core::ffi::c_int = 2 as ::core::ffi:
 pub const PHP_STREAM_FREE_CLOSE: ::core::ffi::c_int = PHP_STREAM_FREE_CALL_DTOR
     | PHP_STREAM_FREE_RELEASE_STREAM;
 pub const STREAM_LOCATE_WRAPPERS_ONLY: ::core::ffi::c_int = 0x40 as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn php_random_bytes_throw(
-    mut bytes: *mut ::core::ffi::c_void,
-    mut size: size_t,
-) -> zend_result {
-    return php_random_bytes(bytes, size, true_0 != 0);
-}
-#[inline]
-unsafe extern "C" fn php_base64_encode(
-    mut str: *const ::core::ffi::c_uchar,
-    mut len: size_t,
-) -> *mut zend_string {
-    return php_base64_encode_ex(str, len, 0 as zend_long);
-}
+use php_zend_helpers::php_random_bytes_throw;
+
+use php_zend_helpers::php_base64_encode;
+
 use php_zend_helpers::smart_str_falloc;
 
 use php_zend_helpers::smart_str_alloc;
@@ -910,33 +900,8 @@ use php_zend_helpers::smart_str_append_long_ex;
 
 use php_zend_helpers::smart_str_append_long;
 
-#[inline(always)]
-unsafe extern "C" fn smart_str_append_unsigned_ex(
-    mut dest: *mut smart_str,
-    mut num: zend_ulong,
-    mut persistent: bool,
-) {
-    let mut buf: [::core::ffi::c_char; 32] = [0; 32];
-    let mut result: *mut ::core::ffi::c_char = zend_print_ulong_to_buf(
-        (&raw mut buf as *mut ::core::ffi::c_char)
-            .offset(
-                ::core::mem::size_of::<[::core::ffi::c_char; 32]>() as usize as isize,
-            )
-            .offset(-(1 as ::core::ffi::c_int as isize)),
-        num,
-    );
-    smart_str_appendl_ex(
-        dest,
-        result,
-        (&raw mut buf as *mut ::core::ffi::c_char)
-            .offset(
-                ::core::mem::size_of::<[::core::ffi::c_char; 32]>() as usize as isize,
-            )
-            .offset(-(1 as ::core::ffi::c_int as isize))
-            .offset_from(result) as ::core::ffi::c_long as size_t,
-        persistent,
-    );
-}
+use php_zend_helpers::smart_str_append_unsigned_ex;
+
 #[inline(always)]
 unsafe extern "C" fn smart_str_append_unsigned(
     mut dest: *mut smart_str,
@@ -4679,30 +4644,8 @@ unsafe extern "C" fn get_http_headers(mut stream: *mut php_stream) -> *mut zend_
     smart_str_free(&raw mut tmp_response);
     return ::core::ptr::null_mut::<zend_string>();
 }
-#[inline]
-unsafe extern "C" fn php_hash_bin2hex(
-    mut out: *mut ::core::ffi::c_char,
-    mut in_0: *const ::core::ffi::c_uchar,
-    mut in_len: size_t,
-) {
-    static mut hexits: [::core::ffi::c_char; 17] = unsafe {
-        ::core::mem::transmute::<
-            [u8; 17],
-            [::core::ffi::c_char; 17],
-        >(*b"0123456789abcdef\0")
-    };
-    let mut i: size_t = 0;
-    i = 0 as size_t;
-    while i < in_len {
-        *out.offset(i.wrapping_mul(2 as size_t) as isize) = hexits[(*in_0
-            .offset(i as isize) as ::core::ffi::c_int >> 4 as ::core::ffi::c_int)
-            as usize];
-        *out.offset(i.wrapping_mul(2 as size_t).wrapping_add(1 as size_t) as isize) = hexits[(*in_0
-            .offset(i as isize) as ::core::ffi::c_int & 0xf as ::core::ffi::c_int)
-            as usize];
-        i = i.wrapping_add(1);
-    }
-}
+use php_zend_helpers::php_hash_bin2hex;
+
 pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

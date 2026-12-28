@@ -188,13 +188,8 @@ pub type _php_random_result = php_zend_layout::PhpRandomResult;
 pub type php_random_result = _php_random_result;
 pub type _php_random_algo = php_zend_layout::PhpRandomAlgo<HashTable, php_random_result>;
 pub type php_random_algo = _php_random_algo;
-#[inline]
-unsafe extern "C" fn php_random_bytes_throw(
-    mut bytes: *mut ::core::ffi::c_void,
-    mut size: size_t,
-) -> zend_result {
-    return php_random_bytes(bytes, size, true_0 != 0);
-}
+use php_zend_helpers::php_random_bytes_throw;
+
 #[inline]
 unsafe extern "C" fn php_random_int_throw(
     mut min: zend_long,

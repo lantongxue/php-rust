@@ -948,10 +948,8 @@ unsafe extern "C" fn zend_check_arg_send_type(
         != 0 as uint32_t);
 }
 pub const ZEND_COMPILE_DEFAULT_FOR_EVAL: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_ast_get_constant_name(mut ast: *mut zend_ast) -> *mut zend_string {
-    return (*(ast as *mut zend_ast_zval)).val.value.str_0 as *mut zend_string;
-}
+use php_zend_helpers::zend_ast_get_constant_name;
+
 pub const ZEND_HANDLE_EXCEPTION: ::core::ffi::c_int = 149 as ::core::ffi::c_int;
 pub const ZEND_FRAMELESS_ICALL_0: ::core::ffi::c_int = 204 as ::core::ffi::c_int;
 pub const ZEND_FRAMELESS_ICALL_3: ::core::ffi::c_int = 207 as ::core::ffi::c_int;

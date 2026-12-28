@@ -1003,13 +1003,8 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
 }
 use php_zend_helpers::zval_ptr_dtor_str;
 
-#[inline]
-unsafe extern "C" fn php_base64_encode(
-    mut str: *const ::core::ffi::c_uchar,
-    mut len: size_t,
-) -> *mut zend_string {
-    return php_base64_encode_ex(str, len, 0 as zend_long);
-}
+use php_zend_helpers::php_base64_encode;
+
 #[inline]
 unsafe extern "C" fn php_base64_decode(
     mut str: *const ::core::ffi::c_uchar,

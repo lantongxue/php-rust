@@ -2143,30 +2143,8 @@ use php_zend_helpers::zend_object_properties_size;
 
 use php_zend_helpers::zend_object_alloc;
 
-#[inline]
-unsafe extern "C" fn php_hash_bin2hex(
-    mut out: *mut ::core::ffi::c_char,
-    mut in_0: *const ::core::ffi::c_uchar,
-    mut in_len: size_t,
-) {
-    static mut hexits: [::core::ffi::c_char; 17] = unsafe {
-        ::core::mem::transmute::<
-            [u8; 17],
-            [::core::ffi::c_char; 17],
-        >(*b"0123456789abcdef\0")
-    };
-    let mut i: size_t = 0;
-    i = 0 as size_t;
-    while i < in_len {
-        *out.offset(i.wrapping_mul(2 as size_t) as isize) = hexits[(*in_0
-            .offset(i as isize) as ::core::ffi::c_int >> 4 as ::core::ffi::c_int)
-            as usize];
-        *out.offset(i.wrapping_mul(2 as size_t).wrapping_add(1 as size_t) as isize) = hexits[(*in_0
-            .offset(i as isize) as ::core::ffi::c_int & 0xf as ::core::ffi::c_int)
-            as usize];
-        i = i.wrapping_add(1);
-    }
-}
+use php_zend_helpers::php_hash_bin2hex;
+
 #[inline]
 unsafe extern "C" fn php_random_bytes_silent(
     mut bytes: *mut ::core::ffi::c_void,
@@ -2224,21 +2202,8 @@ unsafe extern "C" fn smart_string_free_ex(
     (*str).len = 0 as size_t;
     (*str).a = (*str).len;
 }
-#[inline(always)]
-unsafe extern "C" fn smart_string_appendl_ex(
-    mut dest: *mut smart_string,
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-    mut persistent: bool,
-) {
-    let mut new_len: size_t = smart_string_alloc(dest, len, persistent);
-    memcpy(
-        (*dest).c.offset((*dest).len as isize) as *mut ::core::ffi::c_void,
-        str as *const ::core::ffi::c_void,
-        len,
-    );
-    (*dest).len = new_len;
-}
+use php_zend_helpers::smart_string_appendl_ex;
+
 #[inline(always)]
 unsafe extern "C" fn phpredis_zval_object(mut zv: *mut zval) -> *mut zend_object {
     return (*zv).value.obj as *mut zend_object;

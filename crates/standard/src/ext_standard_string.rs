@@ -1394,10 +1394,8 @@ unsafe extern "C" fn zend_string_starts_with(
 }
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_hash_get_current_data(mut ht: *const HashTable) -> *mut zval {
-    return zend_hash_get_current_data_ex(ht, &raw const (*ht).nInternalPointer);
-}
+use php_zend_helpers::zend_hash_get_current_data;
+
 use php_zend_helpers::zend_hash_num_elements;
 
 use php_zend_helpers::_zend_handle_numeric_str;
@@ -1486,23 +1484,8 @@ use php_zend_helpers::zval_get_tmp_string;
 
 use php_zend_helpers::zend_tmp_string_release;
 
-#[inline(always)]
-unsafe extern "C" fn zval_try_get_tmp_string(
-    mut op: *mut zval,
-    mut tmp: *mut *mut zend_string,
-) -> *mut zend_string {
-    if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
-        let mut ret: *mut zend_string = (*op).value.str_0 as *mut zend_string;
-        *tmp = ::core::ptr::null_mut::<zend_string>();
-        return ret;
-    } else {
-        *tmp = zval_try_get_string_func(op);
-        return *tmp;
-    };
-}
+use php_zend_helpers::zval_try_get_tmp_string;
+
 use php_zend_helpers::zend_string_tolower;
 
 #[inline(always)]
@@ -15992,10 +15975,8 @@ use php_zend_helpers::smart_str_append;
 use php_zend_helpers::smart_str_appendc;
 
 pub const PHP_CSV_ESCAPE_ERROR: ::core::ffi::c_int = -(500 as ::core::ffi::c_int);
-#[inline(always)]
-unsafe extern "C" fn zend_ulong_ntz(mut num: zend_ulong) -> ::core::ffi::c_int {
-    return num.trailing_zeros() as i32;
-}
+use php_zend_helpers::zend_ulong_ntz;
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

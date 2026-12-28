@@ -469,10 +469,8 @@ use php_zend_helpers::zval_delref_p;
 
 pub const IS_UNUSED: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_CONST: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_ast_get_constant_name(mut ast: *mut zend_ast) -> *mut zend_string {
-    return (*(ast as *mut zend_ast_zval)).val.value.str_0 as *mut zend_string;
-}
+use php_zend_helpers::zend_ast_get_constant_name;
+
 pub const ZEND_NOP: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZEND_ADD: ::core::ffi::c_int = 1;
 pub const ZEND_SUB: ::core::ffi::c_int = 2;

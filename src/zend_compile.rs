@@ -1495,20 +1495,8 @@ pub const IS_SMART_BRANCH_JMPNZ: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int;
 pub const ZEND_EXTRA_VALUE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const INITIAL_OP_ARRAY_SIZE: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_get_unmangled_property_name(
-    mut mangled_prop: *const zend_string,
-) -> *const ::core::ffi::c_char {
-    let mut class_name: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    let mut prop_name: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    zend_unmangle_property_name_ex(
-        mangled_prop,
-        &raw mut class_name,
-        &raw mut prop_name,
-        ::core::ptr::null_mut::<size_t>(),
-    );
-    return prop_name;
-}
+use php_zend_helpers::zend_get_unmangled_property_name;
+
 pub const ZEND_FETCH_CLASS_DEFAULT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZEND_FETCH_CLASS_SELF: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_FETCH_CLASS_PARENT: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
@@ -1668,29 +1656,18 @@ unsafe extern "C" fn zend_ast_create_ex_1(
     (*ast).attr = attr;
     return ast;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_ast_is_special(mut ast: *const zend_ast) -> bool {
-    return (*ast).kind as ::core::ffi::c_int >> ZEND_AST_SPECIAL_SHIFT & 1 as ::core::ffi::c_int
-        != 0;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_ast_is_list(mut ast: *const zend_ast) -> bool {
-    return (*ast).kind as ::core::ffi::c_int >> ZEND_AST_IS_LIST_SHIFT & 1 as ::core::ffi::c_int
-        != 0;
-}
+use php_zend_helpers::zend_ast_is_special;
+
+use php_zend_helpers::zend_ast_is_list;
+
 use php_zend_helpers::zend_ast_get_list;
 
 use php_zend_helpers::zend_ast_get_zval;
 
-#[inline(always)]
-unsafe extern "C" fn zend_ast_get_str(mut ast: *mut zend_ast) -> *mut zend_string {
-    let mut zv: *const zval = zend_ast_get_zval(ast);
-    return (*zv).value.str_0 as *mut zend_string;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_ast_get_num_children(mut ast: *const zend_ast) -> uint32_t {
-    return ((*ast).kind as ::core::ffi::c_int >> ZEND_AST_NUM_CHILDREN_SHIFT) as uint32_t;
-}
+use php_zend_helpers::zend_ast_get_str;
+
+use php_zend_helpers::zend_ast_get_num_children;
+
 #[inline(always)]
 unsafe extern "C" fn zend_ast_get_lineno(mut ast: *mut zend_ast) -> uint32_t {
     if (*ast).kind as ::core::ffi::c_int == ZEND_AST_ZVAL as ::core::ffi::c_int {
@@ -23554,102 +23531,16 @@ use php_zend_helpers::zend_hash_index_fupdate_ptr;
 
 use php_zend_helpers::zend_hash_index_update_ptr;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_index_update_mem(
-    mut ht: *mut HashTable,
-    mut h: zend_ulong,
-    mut pData: *mut ::core::ffi::c_void,
-    mut size: size_t,
-) -> *mut ::core::ffi::c_void {
-    let mut p: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-    p = if zval_gc_flags((*ht).gc.u.type_info)
-        & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
-        != 0
-    {
-        __zend_malloc(size)
-    } else if false {
-        if size <= 8 as size_t {
-            _emalloc_8()
-        } else if size <= 16 as size_t {
-            _emalloc_16()
-        } else if size <= 24 as size_t {
-            _emalloc_24()
-        } else if size <= 32 as size_t {
-            _emalloc_32()
-        } else if size <= 40 as size_t {
-            _emalloc_40()
-        } else if size <= 48 as size_t {
-            _emalloc_48()
-        } else if size <= 56 as size_t {
-            _emalloc_56()
-        } else if size <= 64 as size_t {
-            _emalloc_64()
-        } else if size <= 80 as size_t {
-            _emalloc_80()
-        } else if size <= 96 as size_t {
-            _emalloc_96()
-        } else if size <= 112 as size_t {
-            _emalloc_112()
-        } else if size <= 128 as size_t {
-            _emalloc_128()
-        } else if size <= 160 as size_t {
-            _emalloc_160()
-        } else if size <= 192 as size_t {
-            _emalloc_192()
-        } else if size <= 224 as size_t {
-            _emalloc_224()
-        } else if size <= 256 as size_t {
-            _emalloc_256()
-        } else if size <= 320 as size_t {
-            _emalloc_320()
-        } else if size <= 384 as size_t {
-            _emalloc_384()
-        } else if size <= 448 as size_t {
-            _emalloc_448()
-        } else if size <= 512 as size_t {
-            _emalloc_512()
-        } else if size <= 640 as size_t {
-            _emalloc_640()
-        } else if size <= 768 as size_t {
-            _emalloc_768()
-        } else if size <= 896 as size_t {
-            _emalloc_896()
-        } else if size <= 1024 as size_t {
-            _emalloc_1024()
-        } else if size <= 1280 as size_t {
-            _emalloc_1280()
-        } else if size <= 1536 as size_t {
-            _emalloc_1536()
-        } else if size <= 1792 as size_t {
-            _emalloc_1792()
-        } else if size <= 2048 as size_t {
-            _emalloc_2048()
-        } else if size <= 2560 as size_t {
-            _emalloc_2560()
-        } else if size <= 3072 as size_t {
-            _emalloc_3072()
-        } else if size <= ZEND_MM_MAX_LARGE_SIZE {
-            _emalloc_large(size)
-        } else {
-            _emalloc_huge(size)
-        }
-    } else {
-        _emalloc(size)
-    };
-    memcpy(p, pData, size);
-    return zend_hash_index_update_ptr(ht, h, p);
-}
+use php_zend_helpers::zend_hash_index_update_mem;
+
 use php_zend_helpers::zend_hash_find_ptr;
 
 use php_zend_helpers::zend_hash_str_find_ptr;
 
 use php_zend_helpers::zend_hash_index_find_ptr;
 
-#[inline(always)]
-unsafe extern "C" fn zend_dval_to_lval_silent(mut d: ::core::ffi::c_double) -> zend_long {
-    // pure-Rust line: logic in forbid php-zend-numeric-core.
-    php_zend_numeric_core::dval_to_lval_silent(d)
-}
+use php_zend_helpers::zend_dval_to_lval_silent;
+
 use php_zend_helpers::zend_is_long_compatible;
 
 use php_zend_helpers::is_numeric_string_ex;

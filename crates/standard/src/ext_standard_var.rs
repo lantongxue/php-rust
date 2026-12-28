@@ -776,20 +776,8 @@ pub const ZEND_CALL_FRAME_SLOT: ::core::ffi::c_int = (::core::mem::size_of::<zen
     .wrapping_sub(1 as ::core::ffi::c_ulong)
     .wrapping_div(::core::mem::size_of::<zval>() as ::core::ffi::c_ulong)
     as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_get_unmangled_property_name(
-    mut mangled_prop: *const zend_string,
-) -> *const ::core::ffi::c_char {
-    let mut class_name: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    let mut prop_name: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    zend_unmangle_property_name_ex(
-        mangled_prop,
-        &raw mut class_name,
-        &raw mut prop_name,
-        ::core::ptr::null_mut::<size_t>(),
-    );
-    return prop_name;
-}
+use php_zend_helpers::zend_get_unmangled_property_name;
+
 pub const ZEND_INTERNAL_CLASS: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 use php_zend_helpers::zend_object_is_lazy;
 
@@ -859,23 +847,8 @@ use php_zend_helpers::zval_get_tmp_string;
 
 use php_zend_helpers::zend_tmp_string_release;
 
-#[inline(always)]
-unsafe extern "C" fn zval_try_get_tmp_string(
-    mut op: *mut zval,
-    mut tmp: *mut *mut zend_string,
-) -> *mut zend_string {
-    if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
-        let mut ret: *mut zend_string = (*op).value.str_0 as *mut zend_string;
-        *tmp = ::core::ptr::null_mut::<zend_string>();
-        return ret;
-    } else {
-        *tmp = zval_try_get_string_func(op);
-        return *tmp;
-    };
-}
+use php_zend_helpers::zval_try_get_tmp_string;
+
 use php_zend_helpers::zend_string_tolower;
 
 use php_zend_helpers::zend_print_ulong_to_buf;
@@ -886,25 +859,8 @@ use php_zend_helpers::zend_unwrap_reference;
 
 use php_zend_helpers::zend_object_release;
 
-#[inline]
-unsafe extern "C" fn zend_get_property_info_for_slot(
-    mut obj: *mut zend_object,
-    mut slot: *mut zval,
-) -> *mut zend_property_info {
-    if zend_object_is_lazy_proxy(obj) {
-        return zend_lazy_object_get_property_info_for_slot(obj, slot as *mut zval)
-            as *mut zend_property_info;
-    }
-    let mut table: *mut *mut zend_property_info =
-        (*(*obj).ce).properties_info_table as *mut *mut zend_property_info;
-    let mut prop_num: intptr_t =
-        slot.offset_from(&raw mut (*obj).properties_table as *mut zval) as intptr_t;
-    if !(*table.offset(prop_num as isize)).is_null() {
-        return *table.offset(prop_num as isize);
-    } else {
-        return zend_get_property_info_for_slot_slow(obj, slot);
-    };
-}
+use php_zend_helpers::zend_get_property_info_for_slot;
+
 #[inline]
 unsafe extern "C" fn zend_get_typed_property_info_for_slot(
     mut obj: *mut zend_object,

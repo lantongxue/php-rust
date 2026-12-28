@@ -764,13 +764,8 @@ use php_zend_helpers::smart_str_append;
 
 use php_zend_helpers::smart_str_appendc;
 
-#[inline]
-unsafe extern "C" fn php_base64_encode(
-    mut str: *const ::core::ffi::c_uchar,
-    mut len: size_t,
-) -> *mut zend_string {
-    return php_base64_encode_ex(str, len, 0 as zend_long);
-}
+use php_zend_helpers::php_base64_encode;
+
 pub const PHP_TIMEOUT_ULL_MAX: ::core::ffi::c_ulonglong = ULLONG_MAX;
 pub const HTTP_HEADER_MAX_LOCATION_SIZE: ::core::ffi::c_int = 8182 as ::core::ffi::c_int;
 pub const PHP_URL_REDIRECT_MAX: ::core::ffi::c_int = 20 as ::core::ffi::c_int;
