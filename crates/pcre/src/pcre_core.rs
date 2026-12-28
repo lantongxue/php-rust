@@ -78,6 +78,35 @@ pub fn write_quoted(input: &[u8], delim: u8, out: &mut [u8]) -> usize {
     q
 }
 
+/// Pattern modifier byte to (compile options, extra options)
+/// bit masks, upstream php_pcre_compile_impl switch. PCRE2 bit
+/// values embedded: CASELESS 0x8, MULTILINE 0x400,
+/// NO_AUTO_CAPTURE 0x2000, DOTALL 0x20, EXTENDED 0x80,
+/// ANCHORED 0x80000000, DOLLAR_ENDONLY 0x10,
+/// EXTRA_CASELESS_RESTRICT 0x80 (extra), UNGREEDY 0x40000,
+/// UTF 0x80000 | UCP 0x20000 | NEVER_BACKSLASH_C 0x100000
+/// for 'u', DUPNAMES 0x40. 'S', 'X', space, LF and CR are
+/// accepted and ignored; 'e' and everything else (including
+/// NUL and negative signed-char values) is unknown (None),
+/// which the adapter reports as an unknown-modifier warning.
+pub fn modifier_options(c: i32) -> Option<(u32, u32)> {
+    Some(match c {
+        105 => (0x8, 0),
+        109 => (0x400, 0),
+        110 => (0x2000, 0),
+        115 => (0x20, 0),
+        120 => (0x80, 0),
+        65 => (0x8000_0000, 0),
+        68 => (0x10, 0),
+        114 => (0, 0x80),
+        85 => (0x4_0000, 0),
+        117 => (0x8_0000 | 0x2_0000 | 0x10_0000, 0),
+        74 => (0x40, 0),
+        83 | 88 | 32 | 10 | 13 => (0, 0),
+        _ => return None,
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -100,5 +129,24 @@ mod tests {
         assert_eq!(quote_extra_len(b"a\0b", 0), 3);
         assert_eq!(quoted(&[0xff, b'.'], 0), vec![0xff, b'\\', b'.']);
         assert_eq!(quoted(b"", b'/'), b"");
+        assert_eq!(modifier_options(b'i' as i32), Some((0x8, 0)));
+        assert_eq!(modifier_options(b'm' as i32), Some((0x400, 0)));
+        assert_eq!(modifier_options(b'n' as i32), Some((0x2000, 0)));
+        assert_eq!(modifier_options(b's' as i32), Some((0x20, 0)));
+        assert_eq!(modifier_options(b'x' as i32), Some((0x80, 0)));
+        assert_eq!(modifier_options(b'A' as i32), Some((0x8000_0000, 0)));
+        assert_eq!(modifier_options(b'D' as i32), Some((0x10, 0)));
+        assert_eq!(modifier_options(b'r' as i32), Some((0, 0x80)));
+        assert_eq!(modifier_options(b'U' as i32), Some((0x4_0000, 0)));
+        assert_eq!(modifier_options(b'u' as i32), Some((0x1a_0000, 0)));
+        assert_eq!(modifier_options(b'J' as i32), Some((0x40, 0)));
+        assert_eq!(modifier_options(b'S' as i32), Some((0, 0)));
+        assert_eq!(modifier_options(b'X' as i32), Some((0, 0)));
+        assert_eq!(modifier_options(b' ' as i32), Some((0, 0)));
+        assert_eq!(modifier_options(10), Some((0, 0)));
+        assert_eq!(modifier_options(13), Some((0, 0)));
+        assert_eq!(modifier_options(b'e' as i32), None);
+        assert_eq!(modifier_options(0), None);
+        assert_eq!(modifier_options(-1), None);
     }
 }

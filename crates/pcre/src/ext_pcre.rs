@@ -1968,45 +1968,12 @@ pub unsafe extern "C" fn pcre_get_compiled_regex_cache_ex(
     while pp < end_p as *mut ::core::ffi::c_char {
         let fresh10 = pp;
         pp = pp.offset(1);
-        match *fresh10 as ::core::ffi::c_int {
-            105 => {
-                coptions = (coptions as ::core::ffi::c_uint | PCRE2_CASELESS) as uint32_t;
+        match crate::pcre_core::modifier_options(*fresh10 as ::core::ffi::c_int) {
+            Some((copt, eopt)) => {
+                coptions = (coptions as ::core::ffi::c_uint | copt) as uint32_t;
+                eoptions = (eoptions as ::core::ffi::c_uint | eopt) as uint32_t;
             }
-            109 => {
-                coptions = (coptions as ::core::ffi::c_uint | PCRE2_MULTILINE) as uint32_t;
-            }
-            110 => {
-                coptions = (coptions as ::core::ffi::c_uint | PCRE2_NO_AUTO_CAPTURE) as uint32_t;
-            }
-            115 => {
-                coptions = (coptions as ::core::ffi::c_uint | PCRE2_DOTALL) as uint32_t;
-            }
-            120 => {
-                coptions = (coptions as ::core::ffi::c_uint | PCRE2_EXTENDED) as uint32_t;
-            }
-            65 => {
-                coptions = (coptions as ::core::ffi::c_uint | PCRE2_ANCHORED) as uint32_t;
-            }
-            68 => {
-                coptions = (coptions as ::core::ffi::c_uint | PCRE2_DOLLAR_ENDONLY) as uint32_t;
-            }
-            114 => {
-                eoptions =
-                    (eoptions as ::core::ffi::c_uint | PCRE2_EXTRA_CASELESS_RESTRICT) as uint32_t;
-            }
-            85 => {
-                coptions = (coptions as ::core::ffi::c_uint | PCRE2_UNGREEDY) as uint32_t;
-            }
-            117 => {
-                coptions = (coptions as ::core::ffi::c_uint | PCRE2_UTF) as uint32_t;
-                coptions = (coptions as ::core::ffi::c_uint | PCRE2_UCP) as uint32_t;
-                coptions = (coptions as ::core::ffi::c_uint | PCRE2_NEVER_BACKSLASH_C) as uint32_t;
-            }
-            74 => {
-                coptions = (coptions as ::core::ffi::c_uint | PCRE2_DUPNAMES) as uint32_t;
-            }
-            83 | 88 | 32 | 10 | 13 => {}
-            101 | _ => {
+            None => {
                 if *pp.offset(-(1 as ::core::ffi::c_int) as isize) != 0 {
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),
