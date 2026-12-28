@@ -3313,7 +3313,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"offsetGet\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_WeakMap_offsetGet
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_WeakMap_offsetGet as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -3327,7 +3327,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"offsetSet\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_WeakMap_offsetSet
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_WeakMap_offsetSet as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -3341,7 +3341,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"offsetExists\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_WeakMap_offsetExists
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_WeakMap_offsetExists
                 as *const _zend_internal_arg_info,
@@ -3356,7 +3356,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"offsetUnset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_WeakMap_offsetUnset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_WeakMap_offsetUnset
                 as *const _zend_internal_arg_info,
@@ -3370,7 +3370,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"count\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zim_WeakMap_count as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zim_WeakMap_count,
             ),
             arg_info: &raw const arginfo_class_WeakMap_count as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -3384,7 +3384,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getIterator\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_WeakMap_getIterator
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_WeakMap_getIterator
                 as *const _zend_internal_arg_info,
@@ -3799,7 +3799,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_WeakReference___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_WeakReference___construct
                 as *const _zend_internal_arg_info,
@@ -3814,7 +3814,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"create\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_WeakReference_create
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_WeakReference_create
                 as *const _zend_internal_arg_info,
@@ -3831,7 +3831,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"get\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_WeakReference_get
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_WeakReference_get as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)

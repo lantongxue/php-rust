@@ -1663,7 +1663,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"shm_attach\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_shm_attach
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_shm_attach as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -1679,7 +1679,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"shm_detach\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_shm_detach
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_shm_detach as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -1695,7 +1695,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"shm_has_var\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_shm_has_var
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_shm_has_var as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -1711,7 +1711,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"shm_remove\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_shm_remove
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_shm_remove as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -1727,7 +1727,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"shm_put_var\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_shm_put_var
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_shm_put_var as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -1743,7 +1743,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"shm_get_var\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_shm_get_var
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_shm_get_var as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -1759,7 +1759,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"shm_remove_var\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_shm_remove_var
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_shm_has_var as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)

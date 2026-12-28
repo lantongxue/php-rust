@@ -18996,7 +18996,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_x509_export_to_file
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_x509_export_to_file
                 as *const _zend_internal_arg_info,
@@ -19013,7 +19013,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openssl_x509_export\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_x509_export
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_x509_export
                 as *const _zend_internal_arg_info,
@@ -19031,7 +19031,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_x509_fingerprint
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_x509_fingerprint
                 as *const _zend_internal_arg_info,
@@ -19049,7 +19049,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_x509_check_private_key
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_x509_check_private_key
                 as *const _zend_internal_arg_info,
@@ -19066,7 +19066,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openssl_x509_verify\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_x509_verify
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_x509_verify
                 as *const _zend_internal_arg_info,
@@ -19083,7 +19083,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openssl_x509_parse\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_x509_parse
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_x509_parse
                 as *const _zend_internal_arg_info,
@@ -19101,7 +19101,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_x509_checkpurpose
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_x509_checkpurpose
                 as *const _zend_internal_arg_info,
@@ -19118,7 +19118,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openssl_x509_read\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_x509_read
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_x509_read
                 as *const _zend_internal_arg_info,
@@ -19135,7 +19135,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openssl_x509_free\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_x509_free
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_x509_free
                 as *const _zend_internal_arg_info,
@@ -19153,7 +19153,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_pkcs12_export_to_file
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_pkcs12_export_to_file
                 as *const _zend_internal_arg_info,
@@ -19170,7 +19170,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openssl_pkcs12_export\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_pkcs12_export
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_pkcs12_export
                 as *const _zend_internal_arg_info,
@@ -19187,7 +19187,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openssl_pkcs12_read\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_pkcs12_read
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_pkcs12_read
                 as *const _zend_internal_arg_info,
@@ -19205,7 +19205,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_csr_export_to_file
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_csr_export_to_file
                 as *const _zend_internal_arg_info,
@@ -19222,7 +19222,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openssl_csr_export\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_csr_export
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_csr_export
                 as *const _zend_internal_arg_info,
@@ -19239,7 +19239,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openssl_csr_sign\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_csr_sign
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_csr_sign
                 as *const _zend_internal_arg_info,
@@ -19256,7 +19256,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openssl_csr_new\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_csr_new
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_csr_new
                 as *const _zend_internal_arg_info,
@@ -19274,7 +19274,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_csr_get_subject
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_csr_get_subject
                 as *const _zend_internal_arg_info,
@@ -19292,7 +19292,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_csr_get_public_key
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_csr_get_public_key
                 as *const _zend_internal_arg_info,
@@ -19309,7 +19309,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openssl_pkey_new\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_pkey_new
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_pkey_new
                 as *const _zend_internal_arg_info,
@@ -19327,7 +19327,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_pkey_export_to_file
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_pkey_export_to_file
                 as *const _zend_internal_arg_info,
@@ -19344,7 +19344,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openssl_pkey_export\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_pkey_export
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_pkey_export
                 as *const _zend_internal_arg_info,
@@ -19362,7 +19362,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_pkey_get_public
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_pkey_get_public
                 as *const _zend_internal_arg_info,
@@ -19379,7 +19379,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openssl_get_publickey\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_pkey_get_public
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_pkey_get_public
                 as *const _zend_internal_arg_info,
@@ -19396,7 +19396,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openssl_pkey_free\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_pkey_free
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_pkey_free
                 as *const _zend_internal_arg_info,
@@ -19413,7 +19413,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openssl_free_key\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_pkey_free
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_pkey_free
                 as *const _zend_internal_arg_info,
@@ -19431,7 +19431,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_pkey_get_private
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_pkey_get_private
                 as *const _zend_internal_arg_info,
@@ -19449,7 +19449,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_pkey_get_private
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_pkey_get_private
                 as *const _zend_internal_arg_info,
@@ -19467,7 +19467,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_pkey_get_details
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_pkey_get_details
                 as *const _zend_internal_arg_info,
@@ -19484,7 +19484,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openssl_pbkdf2\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_pbkdf2
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_pbkdf2
                 as *const _zend_internal_arg_info,
@@ -19501,7 +19501,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openssl_pkcs7_verify\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_pkcs7_verify
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_pkcs7_verify
                 as *const _zend_internal_arg_info,
@@ -19518,7 +19518,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openssl_pkcs7_encrypt\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_pkcs7_encrypt
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_pkcs7_encrypt
                 as *const _zend_internal_arg_info,
@@ -19535,7 +19535,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openssl_pkcs7_sign\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_pkcs7_sign
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_pkcs7_sign
                 as *const _zend_internal_arg_info,
@@ -19552,7 +19552,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openssl_pkcs7_decrypt\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_pkcs7_decrypt
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_pkcs7_decrypt
                 as *const _zend_internal_arg_info,
@@ -19569,7 +19569,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openssl_pkcs7_read\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_pkcs7_read
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_pkcs7_read
                 as *const _zend_internal_arg_info,
@@ -19586,7 +19586,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openssl_cms_verify\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_cms_verify
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_cms_verify
                 as *const _zend_internal_arg_info,
@@ -19603,7 +19603,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openssl_cms_encrypt\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_cms_encrypt
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_cms_encrypt
                 as *const _zend_internal_arg_info,
@@ -19620,7 +19620,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openssl_cms_sign\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_cms_sign
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_cms_sign
                 as *const _zend_internal_arg_info,
@@ -19637,7 +19637,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openssl_cms_decrypt\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_cms_decrypt
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_cms_decrypt
                 as *const _zend_internal_arg_info,
@@ -19654,7 +19654,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openssl_cms_read\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_cms_read
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_cms_read
                 as *const _zend_internal_arg_info,
@@ -19672,7 +19672,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_private_encrypt
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_private_encrypt
                 as *const _zend_internal_arg_info,
@@ -19690,7 +19690,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_private_decrypt
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_private_decrypt
                 as *const _zend_internal_arg_info,
@@ -19708,7 +19708,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_public_encrypt
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_public_encrypt
                 as *const _zend_internal_arg_info,
@@ -19726,7 +19726,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_public_decrypt
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_public_decrypt
                 as *const _zend_internal_arg_info,
@@ -19743,7 +19743,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openssl_error_string\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_error_string
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_error_string
                 as *const _zend_internal_arg_info,
@@ -19760,7 +19760,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openssl_sign\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_sign
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_sign as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
@@ -19776,7 +19776,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openssl_verify\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_verify
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_verify
                 as *const _zend_internal_arg_info,
@@ -19793,7 +19793,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openssl_seal\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_seal
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_seal as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 7]>() as usize)
@@ -19809,7 +19809,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openssl_open\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_open
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_open as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 7]>() as usize)
@@ -19826,7 +19826,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_get_md_methods
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_get_md_methods
                 as *const _zend_internal_arg_info,
@@ -19844,7 +19844,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_get_cipher_methods
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_get_md_methods
                 as *const _zend_internal_arg_info,
@@ -19862,7 +19862,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_get_curve_names
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_get_curve_names
                 as *const _zend_internal_arg_info,
@@ -19879,7 +19879,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openssl_digest\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_digest
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_digest
                 as *const _zend_internal_arg_info,
@@ -19896,7 +19896,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openssl_encrypt\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_encrypt
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_encrypt
                 as *const _zend_internal_arg_info,
@@ -19913,7 +19913,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openssl_decrypt\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_decrypt
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_decrypt
                 as *const _zend_internal_arg_info,
@@ -19931,7 +19931,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_cipher_iv_length
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_cipher_iv_length
                 as *const _zend_internal_arg_info,
@@ -19949,7 +19949,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_cipher_key_length
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_cipher_iv_length
                 as *const _zend_internal_arg_info,
@@ -19967,7 +19967,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_dh_compute_key
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_dh_compute_key
                 as *const _zend_internal_arg_info,
@@ -19984,7 +19984,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openssl_pkey_derive\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_pkey_derive
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_pkey_derive
                 as *const _zend_internal_arg_info,
@@ -20002,7 +20002,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_random_pseudo_bytes
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_random_pseudo_bytes
                 as *const _zend_internal_arg_info,
@@ -20019,7 +20019,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openssl_spki_new\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_spki_new
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_spki_new
                 as *const _zend_internal_arg_info,
@@ -20036,7 +20036,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openssl_spki_verify\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_spki_verify
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_spki_verify
                 as *const _zend_internal_arg_info,
@@ -20053,7 +20053,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openssl_spki_export\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_spki_export
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_spki_export
                 as *const _zend_internal_arg_info,
@@ -20071,7 +20071,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_spki_export_challenge
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_spki_export
                 as *const _zend_internal_arg_info,
@@ -20089,7 +20089,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_openssl_get_cert_locations
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_openssl_get_cert_locations
                 as *const _zend_internal_arg_info,

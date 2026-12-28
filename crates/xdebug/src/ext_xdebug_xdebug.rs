@@ -5375,7 +5375,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xdebug_break\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_break
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_break as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -5391,7 +5391,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xdebug_call_class\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_call_class
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_call_class
                 as *const _zend_internal_arg_info,
@@ -5408,7 +5408,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xdebug_call_file\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_call_file
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_call_class
                 as *const _zend_internal_arg_info,
@@ -5425,7 +5425,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xdebug_call_function\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_call_function
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_call_class
                 as *const _zend_internal_arg_info,
@@ -5442,7 +5442,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xdebug_call_line\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_call_line
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_call_class
                 as *const _zend_internal_arg_info,
@@ -5460,7 +5460,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_code_coverage_started
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_break as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -5477,7 +5477,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_connect_to_client
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_break as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -5493,7 +5493,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xdebug_debug_zval\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_debug_zval
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_debug_zval
                 as *const _zend_internal_arg_info,
@@ -5511,7 +5511,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_debug_zval_stdout
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_debug_zval
                 as *const _zend_internal_arg_info,
@@ -5529,7 +5529,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_dump_superglobals
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_dump_superglobals
                 as *const _zend_internal_arg_info,
@@ -5547,7 +5547,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_get_code_coverage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_get_code_coverage
                 as *const _zend_internal_arg_info,
@@ -5565,7 +5565,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_get_collected_errors
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_get_collected_errors
                 as *const _zend_internal_arg_info,
@@ -5583,7 +5583,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_get_function_count
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_get_function_count
                 as *const _zend_internal_arg_info,
@@ -5601,7 +5601,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_get_function_stack
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_get_function_stack
                 as *const _zend_internal_arg_info,
@@ -5619,7 +5619,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_get_gc_run_count
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_get_function_count
                 as *const _zend_internal_arg_info,
@@ -5637,7 +5637,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_get_gc_total_collected_roots
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_get_function_count
                 as *const _zend_internal_arg_info,
@@ -5655,7 +5655,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_get_gcstats_filename
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_dump_superglobals
                 as *const _zend_internal_arg_info,
@@ -5672,7 +5672,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xdebug_get_headers\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_get_headers
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_get_code_coverage
                 as *const _zend_internal_arg_info,
@@ -5690,7 +5690,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_get_monitored_functions
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_get_code_coverage
                 as *const _zend_internal_arg_info,
@@ -5708,7 +5708,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_get_profiler_filename
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_dump_superglobals
                 as *const _zend_internal_arg_info,
@@ -5726,7 +5726,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_get_stack_depth
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_get_function_count
                 as *const _zend_internal_arg_info,
@@ -5744,7 +5744,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_get_tracefile_name
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_dump_superglobals
                 as *const _zend_internal_arg_info,
@@ -5761,7 +5761,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xdebug_info\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_info
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_info as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -5778,7 +5778,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_is_debugger_active
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_break as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -5794,7 +5794,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xdebug_memory_usage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_memory_usage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_get_function_count
                 as *const _zend_internal_arg_info,
@@ -5811,7 +5811,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xdebug_notify\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_notify
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_notify as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -5828,7 +5828,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_peak_memory_usage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_get_function_count
                 as *const _zend_internal_arg_info,
@@ -5846,7 +5846,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_print_function_stack
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_print_function_stack
                 as *const _zend_internal_arg_info,
@@ -5863,7 +5863,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xdebug_set_filter\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_set_filter
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_set_filter
                 as *const _zend_internal_arg_info,
@@ -5881,7 +5881,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_start_code_coverage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_start_code_coverage
                 as *const _zend_internal_arg_info,
@@ -5899,7 +5899,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_start_error_collection
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_dump_superglobals
                 as *const _zend_internal_arg_info,
@@ -5917,7 +5917,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_start_function_monitor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_start_function_monitor
                 as *const _zend_internal_arg_info,
@@ -5934,7 +5934,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xdebug_start_gcstats\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_start_gcstats
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_start_gcstats
                 as *const _zend_internal_arg_info,
@@ -5951,7 +5951,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xdebug_start_trace\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_start_trace
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_start_trace
                 as *const _zend_internal_arg_info,
@@ -5969,7 +5969,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_stop_code_coverage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_stop_code_coverage
                 as *const _zend_internal_arg_info,
@@ -5987,7 +5987,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_stop_error_collection
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_dump_superglobals
                 as *const _zend_internal_arg_info,
@@ -6005,7 +6005,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_stop_function_monitor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_dump_superglobals
                 as *const _zend_internal_arg_info,
@@ -6022,7 +6022,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xdebug_stop_gcstats\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_stop_gcstats
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_dump_superglobals
                 as *const _zend_internal_arg_info,
@@ -6039,7 +6039,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xdebug_stop_trace\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_stop_trace
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_dump_superglobals
                 as *const _zend_internal_arg_info,
@@ -6056,7 +6056,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xdebug_time_index\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_time_index
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_time_index
                 as *const _zend_internal_arg_info,
@@ -6073,7 +6073,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xdebug_var_dump\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xdebug_var_dump
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xdebug_var_dump
                 as *const _zend_internal_arg_info,

@@ -4721,7 +4721,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"compare\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplPriorityQueue_compare
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplPriorityQueue_compare
                 as *const _zend_internal_arg_info,
@@ -4736,7 +4736,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"insert\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplPriorityQueue_insert
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplPriorityQueue_insert
                 as *const _zend_internal_arg_info,
@@ -4751,7 +4751,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setExtractFlags\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplPriorityQueue_setExtractFlags
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplPriorityQueue_setExtractFlags
                 as *const _zend_internal_arg_info,
@@ -4766,7 +4766,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"top\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplPriorityQueue_top
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplPriorityQueue_top
                 as *const _zend_internal_arg_info,
@@ -4781,7 +4781,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"extract\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplPriorityQueue_extract
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplPriorityQueue_top
                 as *const _zend_internal_arg_info,
@@ -4795,7 +4795,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"count\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zim_SplHeap_count as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zim_SplHeap_count,
             ),
             arg_info: &raw const arginfo_class_SplPriorityQueue_count
                 as *const _zend_internal_arg_info,
@@ -4810,7 +4810,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isEmpty\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplHeap_isEmpty
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplPriorityQueue_isEmpty
                 as *const _zend_internal_arg_info,
@@ -4824,7 +4824,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"rewind\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zim_SplHeap_rewind as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zim_SplHeap_rewind,
             ),
             arg_info: &raw const arginfo_class_SplPriorityQueue_rewind
                 as *const _zend_internal_arg_info,
@@ -4839,7 +4839,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"current\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplPriorityQueue_current
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplPriorityQueue_top
                 as *const _zend_internal_arg_info,
@@ -4853,7 +4853,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"key\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zim_SplHeap_key as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zim_SplHeap_key,
             ),
             arg_info: &raw const arginfo_class_SplPriorityQueue_count
                 as *const _zend_internal_arg_info,
@@ -4867,7 +4867,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"next\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zim_SplHeap_next as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zim_SplHeap_next,
             ),
             arg_info: &raw const arginfo_class_SplPriorityQueue_rewind
                 as *const _zend_internal_arg_info,
@@ -4881,7 +4881,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"valid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zim_SplHeap_valid as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zim_SplHeap_valid,
             ),
             arg_info: &raw const arginfo_class_SplPriorityQueue_isEmpty
                 as *const _zend_internal_arg_info,
@@ -4896,7 +4896,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"recoverFromCorruption\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplHeap_recoverFromCorruption
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplPriorityQueue_recoverFromCorruption
                 as *const _zend_internal_arg_info,
@@ -4911,7 +4911,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isCorrupted\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplHeap_isCorrupted
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplPriorityQueue_isEmpty
                 as *const _zend_internal_arg_info,
@@ -4926,7 +4926,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getExtractFlags\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplPriorityQueue_getExtractFlags
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplPriorityQueue_count
                 as *const _zend_internal_arg_info,
@@ -4941,7 +4941,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__debugInfo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplPriorityQueue___debugInfo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplPriorityQueue___debugInfo
                 as *const _zend_internal_arg_info,
@@ -4956,7 +4956,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__serialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplPriorityQueue___serialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplPriorityQueue___debugInfo
                 as *const _zend_internal_arg_info,
@@ -4971,7 +4971,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__unserialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplPriorityQueue___unserialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplPriorityQueue___unserialize
                 as *const _zend_internal_arg_info,
@@ -5729,7 +5729,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"compare\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplMaxHeap_compare
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplHeap_compare as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -5894,7 +5894,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"compare\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplMinHeap_compare
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplHeap_compare as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -5919,7 +5919,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"extract\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplHeap_extract
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplPriorityQueue_top
                 as *const _zend_internal_arg_info,
@@ -5933,7 +5933,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"insert\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zim_SplHeap_insert as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zim_SplHeap_insert,
             ),
             arg_info: &raw const arginfo_class_SplHeap_insert as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -5946,7 +5946,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"top\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zim_SplHeap_top as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zim_SplHeap_top,
             ),
             arg_info: &raw const arginfo_class_SplPriorityQueue_top
                 as *const _zend_internal_arg_info,
@@ -5960,7 +5960,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"count\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zim_SplHeap_count as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zim_SplHeap_count,
             ),
             arg_info: &raw const arginfo_class_SplPriorityQueue_count
                 as *const _zend_internal_arg_info,
@@ -5975,7 +5975,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isEmpty\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplHeap_isEmpty
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplPriorityQueue_isEmpty
                 as *const _zend_internal_arg_info,
@@ -5989,7 +5989,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"rewind\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zim_SplHeap_rewind as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zim_SplHeap_rewind,
             ),
             arg_info: &raw const arginfo_class_SplPriorityQueue_rewind
                 as *const _zend_internal_arg_info,
@@ -6004,7 +6004,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"current\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplHeap_current
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplPriorityQueue_top
                 as *const _zend_internal_arg_info,
@@ -6018,7 +6018,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"key\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zim_SplHeap_key as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zim_SplHeap_key,
             ),
             arg_info: &raw const arginfo_class_SplPriorityQueue_count
                 as *const _zend_internal_arg_info,
@@ -6032,7 +6032,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"next\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zim_SplHeap_next as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zim_SplHeap_next,
             ),
             arg_info: &raw const arginfo_class_SplPriorityQueue_rewind
                 as *const _zend_internal_arg_info,
@@ -6046,7 +6046,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"valid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zim_SplHeap_valid as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zim_SplHeap_valid,
             ),
             arg_info: &raw const arginfo_class_SplPriorityQueue_isEmpty
                 as *const _zend_internal_arg_info,
@@ -6061,7 +6061,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"recoverFromCorruption\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplHeap_recoverFromCorruption
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplPriorityQueue_recoverFromCorruption
                 as *const _zend_internal_arg_info,
@@ -6089,7 +6089,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isCorrupted\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplHeap_isCorrupted
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplPriorityQueue_isEmpty
                 as *const _zend_internal_arg_info,
@@ -6104,7 +6104,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__debugInfo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplHeap___debugInfo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplPriorityQueue___debugInfo
                 as *const _zend_internal_arg_info,
@@ -6119,7 +6119,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__serialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplHeap___serialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplPriorityQueue___debugInfo
                 as *const _zend_internal_arg_info,
@@ -6134,7 +6134,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__unserialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplHeap___unserialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplPriorityQueue___unserialize
                 as *const _zend_internal_arg_info,

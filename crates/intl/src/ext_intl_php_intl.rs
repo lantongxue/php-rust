@@ -2695,7 +2695,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_create_instance\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_create_instance
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_CREATE_INSTANCE
                 as *const _zend_internal_arg_info,
@@ -2710,7 +2710,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_get_keyword_values_for_locale\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_get_keyword_values_for_locale
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_KEYWORD_VALUES_FOR_LOCALE
                 as *const _zend_internal_arg_info,
@@ -2725,7 +2725,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_get_now\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_get_now
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_NOW
                 as *const _zend_internal_arg_info,
@@ -2740,7 +2740,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_get_available_locales\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_get_available_locales
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_AVAILABLE_LOCALES
                 as *const _zend_internal_arg_info,
@@ -2755,7 +2755,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_get\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_get
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET
                 as *const _zend_internal_arg_info,
@@ -2770,7 +2770,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_get_time\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_get_time
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_TIME
                 as *const _zend_internal_arg_info,
@@ -2785,7 +2785,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_set_time\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_set_time
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_SET_TIME
                 as *const _zend_internal_arg_info,
@@ -2800,7 +2800,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_add\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_add
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_ADD
                 as *const _zend_internal_arg_info,
@@ -2815,7 +2815,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_set_time_zone\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_set_time_zone
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_SET_TIME_ZONE
                 as *const _zend_internal_arg_info,
@@ -2830,7 +2830,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_after\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_after
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_AFTER
                 as *const _zend_internal_arg_info,
@@ -2845,7 +2845,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_before\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_before
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_BEFORE
                 as *const _zend_internal_arg_info,
@@ -2860,7 +2860,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_set\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_set
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_SET
                 as *const _zend_internal_arg_info,
@@ -2875,7 +2875,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_roll\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_roll
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_ROLL
                 as *const _zend_internal_arg_info,
@@ -2890,7 +2890,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_clear\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_clear
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_CLEAR
                 as *const _zend_internal_arg_info,
@@ -2905,7 +2905,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_field_difference\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_field_difference
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_FIELD_DIFFERENCE
                 as *const _zend_internal_arg_info,
@@ -2920,7 +2920,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_get_actual_maximum\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_get_actual_maximum
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_ACTUAL_MAXIMUM
                 as *const _zend_internal_arg_info,
@@ -2935,7 +2935,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_get_actual_minimum\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_get_actual_minimum
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_ACTUAL_MINIMUM
                 as *const _zend_internal_arg_info,
@@ -2950,7 +2950,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_get_day_of_week_type\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_get_day_of_week_type
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_DAY_OF_WEEK_TYPE
                 as *const _zend_internal_arg_info,
@@ -2965,7 +2965,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_get_first_day_of_week\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_get_first_day_of_week
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_FIRST_DAY_OF_WEEK
                 as *const _zend_internal_arg_info,
@@ -2980,7 +2980,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_get_least_maximum\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_get_least_maximum
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_LEAST_MAXIMUM
                 as *const _zend_internal_arg_info,
@@ -2995,7 +2995,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_get_greatest_minimum\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_get_greatest_minimum
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_GREATEST_MINIMUM
                 as *const _zend_internal_arg_info,
@@ -3010,7 +3010,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_get_locale\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_get_locale
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_LOCALE
                 as *const _zend_internal_arg_info,
@@ -3025,7 +3025,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_get_maximum\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_get_maximum
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_MAXIMUM
                 as *const _zend_internal_arg_info,
@@ -3040,7 +3040,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_get_minimal_days_in_first_week\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_get_minimal_days_in_first_week
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_MINIMAL_DAYS_IN_FIRST_WEEK
                 as *const _zend_internal_arg_info,
@@ -3055,7 +3055,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_set_minimal_days_in_first_week\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_set_minimal_days_in_first_week
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_SET_MINIMAL_DAYS_IN_FIRST_WEEK
                 as *const _zend_internal_arg_info,
@@ -3070,7 +3070,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_get_minimum\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_get_minimum
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_MINIMUM
                 as *const _zend_internal_arg_info,
@@ -3085,7 +3085,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_get_time_zone\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_get_time_zone
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_TIME_ZONE
                 as *const _zend_internal_arg_info,
@@ -3100,7 +3100,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_get_type\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_get_type
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_TYPE
                 as *const _zend_internal_arg_info,
@@ -3115,7 +3115,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_get_weekend_transition\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_get_weekend_transition
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_WEEKEND_TRANSITION
                 as *const _zend_internal_arg_info,
@@ -3130,7 +3130,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_in_daylight_time\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_in_daylight_time
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_IN_DAYLIGHT_TIME
                 as *const _zend_internal_arg_info,
@@ -3145,7 +3145,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_is_lenient\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_is_lenient
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_IS_LENIENT
                 as *const _zend_internal_arg_info,
@@ -3160,7 +3160,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_is_set\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_is_set
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_IS_SET
                 as *const _zend_internal_arg_info,
@@ -3175,7 +3175,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_is_equivalent_to\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_is_equivalent_to
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_IS_EQUIVALENT_TO
                 as *const _zend_internal_arg_info,
@@ -3190,7 +3190,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_is_weekend\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_is_weekend
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_IS_WEEKEND
                 as *const _zend_internal_arg_info,
@@ -3205,7 +3205,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_set_first_day_of_week\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_set_first_day_of_week
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_SET_FIRST_DAY_OF_WEEK
                 as *const _zend_internal_arg_info,
@@ -3220,7 +3220,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_set_lenient\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_set_lenient
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_SET_LENIENT
                 as *const _zend_internal_arg_info,
@@ -3235,7 +3235,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_get_repeated_wall_time_option\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_get_repeated_wall_time_option
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_REPEATED_WALL_TIME_OPTION
                 as *const _zend_internal_arg_info,
@@ -3250,7 +3250,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_equals\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_equals
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_EQUALS
                 as *const _zend_internal_arg_info,
@@ -3265,7 +3265,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_get_skipped_wall_time_option\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_get_skipped_wall_time_option
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_SKIPPED_WALL_TIME_OPTION
                 as *const _zend_internal_arg_info,
@@ -3280,7 +3280,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_set_repeated_wall_time_option\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_set_repeated_wall_time_option
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_SET_REPEATED_WALL_TIME_OPTION
                 as *const _zend_internal_arg_info,
@@ -3295,7 +3295,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_set_skipped_wall_time_option\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_set_skipped_wall_time_option
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_SET_SKIPPED_WALL_TIME_OPTION
                 as *const _zend_internal_arg_info,
@@ -3310,7 +3310,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_from_date_time\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_from_date_time
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_FROM_DATE_TIME
                 as *const _zend_internal_arg_info,
@@ -3325,7 +3325,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_to_date_time\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_to_date_time
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_TO_DATE_TIME
                 as *const _zend_internal_arg_info,
@@ -3340,7 +3340,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_get_error_code\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_get_error_code
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_ERROR_CODE
                 as *const _zend_internal_arg_info,
@@ -3355,7 +3355,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlcal_get_error_message\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlcal_get_error_message
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_ERROR_MESSAGE
                 as *const _zend_internal_arg_info,
@@ -3370,7 +3370,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlgregcal_create_instance\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlgregcal_create_instance
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLGREGCAL_CREATE_INSTANCE
                 as *const _zend_internal_arg_info,
@@ -3385,7 +3385,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlgregcal_set_gregorian_change\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlgregcal_set_gregorian_change
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLGREGCAL_SET_GREGORIAN_CHANGE
                 as *const _zend_internal_arg_info,
@@ -3400,7 +3400,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlgregcal_get_gregorian_change\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlgregcal_get_gregorian_change
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLGREGCAL_GET_GREGORIAN_CHANGE
                 as *const _zend_internal_arg_info,
@@ -3415,7 +3415,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intlgregcal_is_leap_year\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intlgregcal_is_leap_year
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLGREGCAL_IS_LEAP_YEAR
                 as *const _zend_internal_arg_info,
@@ -3430,7 +3430,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"collator_create\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_collator_create
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_CREATE
                 as *const _zend_internal_arg_info,
@@ -3445,7 +3445,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"collator_compare\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_collator_compare
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_COMPARE
                 as *const _zend_internal_arg_info,
@@ -3460,7 +3460,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"collator_get_attribute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_collator_get_attribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_GET_ATTRIBUTE
                 as *const _zend_internal_arg_info,
@@ -3475,7 +3475,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"collator_set_attribute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_collator_set_attribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_SET_ATTRIBUTE
                 as *const _zend_internal_arg_info,
@@ -3490,7 +3490,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"collator_get_strength\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_collator_get_strength
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_GET_STRENGTH
                 as *const _zend_internal_arg_info,
@@ -3505,7 +3505,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"collator_set_strength\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_collator_set_strength
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_SET_STRENGTH
                 as *const _zend_internal_arg_info,
@@ -3520,7 +3520,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"collator_sort\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_collator_sort
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_SORT
                 as *const _zend_internal_arg_info,
@@ -3535,7 +3535,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"collator_sort_with_sort_keys\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_collator_sort_with_sort_keys
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_SORT_WITH_SORT_KEYS
                 as *const _zend_internal_arg_info,
@@ -3550,7 +3550,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"collator_asort\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_collator_asort
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_SORT
                 as *const _zend_internal_arg_info,
@@ -3565,7 +3565,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"collator_get_locale\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_collator_get_locale
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_GET_LOCALE
                 as *const _zend_internal_arg_info,
@@ -3580,7 +3580,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"collator_get_error_code\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_collator_get_error_code
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_GET_ERROR_CODE
                 as *const _zend_internal_arg_info,
@@ -3595,7 +3595,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"collator_get_error_message\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_collator_get_error_message
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_GET_ERROR_MESSAGE
                 as *const _zend_internal_arg_info,
@@ -3610,7 +3610,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"collator_get_sort_key\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_collator_get_sort_key
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_GET_SORT_KEY
                 as *const _zend_internal_arg_info,
@@ -3625,7 +3625,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intl_get_error_code\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intl_get_error_code
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_intl_get_error_code
                 as *const _zend_internal_arg_info,
@@ -3643,7 +3643,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intl_get_error_message
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_intl_get_error_message
                 as *const _zend_internal_arg_info,
@@ -3660,7 +3660,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intl_is_failure\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intl_is_failure
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_intl_is_failure
                 as *const _zend_internal_arg_info,
@@ -3677,7 +3677,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intl_error_name\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intl_error_name
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_intl_error_name
                 as *const _zend_internal_arg_info,
@@ -3694,7 +3694,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"datefmt_create\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_datefmt_create
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_CREATE
                 as *const _zend_internal_arg_info,
@@ -3709,7 +3709,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"datefmt_get_datetype\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_datefmt_get_datetype
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_DATETYPE
                 as *const _zend_internal_arg_info,
@@ -3724,7 +3724,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"datefmt_get_timetype\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_datefmt_get_timetype
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_TIMETYPE
                 as *const _zend_internal_arg_info,
@@ -3739,7 +3739,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"datefmt_get_calendar\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_datefmt_get_calendar
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_CALENDAR
                 as *const _zend_internal_arg_info,
@@ -3754,7 +3754,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"datefmt_set_calendar\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_datefmt_set_calendar
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_SET_CALENDAR
                 as *const _zend_internal_arg_info,
@@ -3769,7 +3769,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"datefmt_get_timezone_id\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_datefmt_get_timezone_id
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_TIMEZONE_ID
                 as *const _zend_internal_arg_info,
@@ -3784,7 +3784,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"datefmt_get_calendar_object\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_datefmt_get_calendar_object
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_CALENDAR_OBJECT
                 as *const _zend_internal_arg_info,
@@ -3799,7 +3799,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"datefmt_get_timezone\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_datefmt_get_timezone
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_TIMEZONE
                 as *const _zend_internal_arg_info,
@@ -3814,7 +3814,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"datefmt_set_timezone\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_datefmt_set_timezone
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_SET_TIMEZONE
                 as *const _zend_internal_arg_info,
@@ -3829,7 +3829,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"datefmt_set_pattern\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_datefmt_set_pattern
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_SET_PATTERN
                 as *const _zend_internal_arg_info,
@@ -3844,7 +3844,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"datefmt_get_pattern\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_datefmt_get_pattern
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_PATTERN
                 as *const _zend_internal_arg_info,
@@ -3859,7 +3859,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"datefmt_get_locale\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_datefmt_get_locale
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_LOCALE
                 as *const _zend_internal_arg_info,
@@ -3874,7 +3874,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"datefmt_set_lenient\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_datefmt_set_lenient
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_SET_LENIENT
                 as *const _zend_internal_arg_info,
@@ -3889,7 +3889,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"datefmt_is_lenient\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_datefmt_is_lenient
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_IS_LENIENT
                 as *const _zend_internal_arg_info,
@@ -3904,7 +3904,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"datefmt_format\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_datefmt_format
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_FORMAT
                 as *const _zend_internal_arg_info,
@@ -3919,7 +3919,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"datefmt_format_object\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_datefmt_format_object
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_FORMAT_OBJECT
                 as *const _zend_internal_arg_info,
@@ -3934,7 +3934,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"datefmt_parse\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_datefmt_parse
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_PARSE
                 as *const _zend_internal_arg_info,
@@ -3949,7 +3949,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"datefmt_localtime\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_datefmt_localtime
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_LOCALTIME
                 as *const _zend_internal_arg_info,
@@ -3964,7 +3964,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"datefmt_get_error_code\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_datefmt_get_error_code
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_ERROR_CODE
                 as *const _zend_internal_arg_info,
@@ -3979,7 +3979,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"datefmt_get_error_message\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_datefmt_get_error_message
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_ERROR_MESSAGE
                 as *const _zend_internal_arg_info,
@@ -3994,7 +3994,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"numfmt_create\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_numfmt_create
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_CREATE
                 as *const _zend_internal_arg_info,
@@ -4009,7 +4009,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"numfmt_format\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_numfmt_format
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_FORMAT
                 as *const _zend_internal_arg_info,
@@ -4024,7 +4024,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"numfmt_parse\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_numfmt_parse
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_PARSE
                 as *const _zend_internal_arg_info,
@@ -4039,7 +4039,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"numfmt_format_currency\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_numfmt_format_currency
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_FORMAT_CURRENCY
                 as *const _zend_internal_arg_info,
@@ -4054,7 +4054,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"numfmt_parse_currency\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_numfmt_parse_currency
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_PARSE_CURRENCY
                 as *const _zend_internal_arg_info,
@@ -4069,7 +4069,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"numfmt_set_attribute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_numfmt_set_attribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_SET_ATTRIBUTE
                 as *const _zend_internal_arg_info,
@@ -4084,7 +4084,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"numfmt_get_attribute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_numfmt_get_attribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_GET_ATTRIBUTE
                 as *const _zend_internal_arg_info,
@@ -4099,7 +4099,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"numfmt_set_text_attribute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_numfmt_set_text_attribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_SET_TEXT_ATTRIBUTE
                 as *const _zend_internal_arg_info,
@@ -4114,7 +4114,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"numfmt_get_text_attribute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_numfmt_get_text_attribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_GET_TEXT_ATTRIBUTE
                 as *const _zend_internal_arg_info,
@@ -4129,7 +4129,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"numfmt_set_symbol\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_numfmt_set_symbol
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_SET_SYMBOL
                 as *const _zend_internal_arg_info,
@@ -4144,7 +4144,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"numfmt_get_symbol\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_numfmt_get_symbol
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_GET_SYMBOL
                 as *const _zend_internal_arg_info,
@@ -4159,7 +4159,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"numfmt_set_pattern\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_numfmt_set_pattern
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_SET_PATTERN
                 as *const _zend_internal_arg_info,
@@ -4174,7 +4174,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"numfmt_get_pattern\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_numfmt_get_pattern
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_GET_PATTERN
                 as *const _zend_internal_arg_info,
@@ -4189,7 +4189,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"numfmt_get_locale\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_numfmt_get_locale
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_GET_LOCALE
                 as *const _zend_internal_arg_info,
@@ -4204,7 +4204,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"numfmt_get_error_code\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_numfmt_get_error_code
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_GET_ERROR_CODE
                 as *const _zend_internal_arg_info,
@@ -4219,7 +4219,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"numfmt_get_error_message\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_numfmt_get_error_message
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_GET_ERROR_MESSAGE
                 as *const _zend_internal_arg_info,
@@ -4234,7 +4234,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"grapheme_strlen\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_grapheme_strlen
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_STRLEN
                 as *const _zend_internal_arg_info,
@@ -4249,7 +4249,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"grapheme_strpos\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_grapheme_strpos
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_STRPOS
                 as *const _zend_internal_arg_info,
@@ -4264,7 +4264,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"grapheme_stripos\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_grapheme_stripos
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_STRIPOS
                 as *const _zend_internal_arg_info,
@@ -4279,7 +4279,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"grapheme_strrpos\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_grapheme_strrpos
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_STRRPOS
                 as *const _zend_internal_arg_info,
@@ -4294,7 +4294,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"grapheme_strripos\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_grapheme_strripos
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_STRRIPOS
                 as *const _zend_internal_arg_info,
@@ -4309,7 +4309,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"grapheme_substr\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_grapheme_substr
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_SUBSTR
                 as *const _zend_internal_arg_info,
@@ -4324,7 +4324,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"grapheme_strstr\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_grapheme_strstr
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_STRSTR
                 as *const _zend_internal_arg_info,
@@ -4339,7 +4339,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"grapheme_stristr\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_grapheme_stristr
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_STRISTR
                 as *const _zend_internal_arg_info,
@@ -4354,7 +4354,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"grapheme_str_split\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_grapheme_str_split
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_STR_SPLIT
                 as *const _zend_internal_arg_info,
@@ -4369,7 +4369,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"grapheme_levenshtein\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_grapheme_levenshtein
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_LEVENSHTEIN
                 as *const _zend_internal_arg_info,
@@ -4384,7 +4384,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"grapheme_extract\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_grapheme_extract
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_EXTRACT
                 as *const _zend_internal_arg_info,
@@ -4399,7 +4399,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"idn_to_ascii\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_idn_to_ascii
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_IDN_TO_ASCII
                 as *const _zend_internal_arg_info,
@@ -4414,7 +4414,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"idn_to_utf8\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_idn_to_utf8
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_IDN_TO_UTF8
                 as *const _zend_internal_arg_info,
@@ -4429,7 +4429,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"locale_get_default\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_locale_get_default
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_DEFAULT
                 as *const _zend_internal_arg_info,
@@ -4444,7 +4444,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"locale_set_default\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_locale_set_default
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_SET_DEFAULT
                 as *const _zend_internal_arg_info,
@@ -4459,7 +4459,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"locale_get_primary_language\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_locale_get_primary_language
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_PRIMARY_LANGUAGE
                 as *const _zend_internal_arg_info,
@@ -4474,7 +4474,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"locale_get_script\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_locale_get_script
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_SCRIPT
                 as *const _zend_internal_arg_info,
@@ -4489,7 +4489,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"locale_get_region\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_locale_get_region
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_REGION
                 as *const _zend_internal_arg_info,
@@ -4504,7 +4504,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"locale_get_keywords\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_locale_get_keywords
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_KEYWORDS
                 as *const _zend_internal_arg_info,
@@ -4519,7 +4519,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"locale_get_display_script\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_locale_get_display_script
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_DISPLAY_SCRIPT
                 as *const _zend_internal_arg_info,
@@ -4534,7 +4534,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"locale_get_display_region\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_locale_get_display_region
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_DISPLAY_REGION
                 as *const _zend_internal_arg_info,
@@ -4549,7 +4549,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"locale_get_display_name\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_locale_get_display_name
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_DISPLAY_NAME
                 as *const _zend_internal_arg_info,
@@ -4564,7 +4564,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"locale_get_display_language\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_locale_get_display_language
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_DISPLAY_LANGUAGE
                 as *const _zend_internal_arg_info,
@@ -4579,7 +4579,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"locale_get_display_variant\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_locale_get_display_variant
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_DISPLAY_VARIANT
                 as *const _zend_internal_arg_info,
@@ -4594,7 +4594,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"locale_compose\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_locale_compose
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_COMPOSE
                 as *const _zend_internal_arg_info,
@@ -4609,7 +4609,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"locale_parse\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_locale_parse
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_PARSE
                 as *const _zend_internal_arg_info,
@@ -4624,7 +4624,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"locale_get_all_variants\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_locale_get_all_variants
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_ALL_VARIANTS
                 as *const _zend_internal_arg_info,
@@ -4639,7 +4639,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"locale_filter_matches\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_locale_filter_matches
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_FILTER_MATCHES
                 as *const _zend_internal_arg_info,
@@ -4654,7 +4654,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"locale_canonicalize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_locale_canonicalize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_CANONICALIZE
                 as *const _zend_internal_arg_info,
@@ -4669,7 +4669,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"locale_lookup\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_locale_lookup
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_LOOKUP
                 as *const _zend_internal_arg_info,
@@ -4684,7 +4684,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"locale_accept_from_http\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_locale_accept_from_http
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_ACCEPT_FROM_HTTP
                 as *const _zend_internal_arg_info,
@@ -4699,7 +4699,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"locale_is_right_to_left\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_locale_is_right_to_left
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_IS_RIGHT_TO_LEFT
                 as *const _zend_internal_arg_info,
@@ -4714,7 +4714,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"locale_add_likely_subtags\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_locale_add_likely_subtags
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_ADD_LIKELY_SUBTAGS
                 as *const _zend_internal_arg_info,
@@ -4729,7 +4729,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"locale_minimize_subtags\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_locale_minimize_subtags
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_MINIMIZE_SUBTAGS
                 as *const _zend_internal_arg_info,
@@ -4744,7 +4744,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"msgfmt_create\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_msgfmt_create
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_CREATE
                 as *const _zend_internal_arg_info,
@@ -4759,7 +4759,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"msgfmt_format\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_msgfmt_format
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_FORMAT
                 as *const _zend_internal_arg_info,
@@ -4774,7 +4774,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"msgfmt_format_message\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_msgfmt_format_message
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_FORMAT_MESSAGE
                 as *const _zend_internal_arg_info,
@@ -4789,7 +4789,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"msgfmt_parse\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_msgfmt_parse
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_PARSE
                 as *const _zend_internal_arg_info,
@@ -4804,7 +4804,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"msgfmt_parse_message\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_msgfmt_parse_message
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_PARSE_MESSAGE
                 as *const _zend_internal_arg_info,
@@ -4819,7 +4819,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"msgfmt_set_pattern\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_msgfmt_set_pattern
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_SET_PATTERN
                 as *const _zend_internal_arg_info,
@@ -4834,7 +4834,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"msgfmt_get_pattern\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_msgfmt_get_pattern
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_GET_PATTERN
                 as *const _zend_internal_arg_info,
@@ -4849,7 +4849,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"msgfmt_get_locale\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_msgfmt_get_locale
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_GET_LOCALE
                 as *const _zend_internal_arg_info,
@@ -4864,7 +4864,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"msgfmt_get_error_code\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_msgfmt_get_error_code
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_GET_ERROR_CODE
                 as *const _zend_internal_arg_info,
@@ -4879,7 +4879,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"msgfmt_get_error_message\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_msgfmt_get_error_message
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_GET_ERROR_MESSAGE
                 as *const _zend_internal_arg_info,
@@ -4894,7 +4894,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"normalizer_normalize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_normalizer_normalize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_normalizer_normalize
                 as *const _zend_internal_arg_info,
@@ -4912,7 +4912,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_normalizer_is_normalized
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_normalizer_is_normalized
                 as *const _zend_internal_arg_info,
@@ -4930,7 +4930,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_normalizer_get_raw_decomposition
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_normalizer_get_raw_decomposition
                 as *const _zend_internal_arg_info,
@@ -5031,7 +5031,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intltz_count_equivalent_ids\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intltz_count_equivalent_ids
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_COUNT_EQUIVALENT_IDS
                 as *const _zend_internal_arg_info,
@@ -5046,7 +5046,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intltz_create_default\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intltz_create_default
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_CREATE_DEFAULT
                 as *const _zend_internal_arg_info,
@@ -5061,7 +5061,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intltz_create_enumeration\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intltz_create_enumeration
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_CREATE_ENUMERATION
                 as *const _zend_internal_arg_info,
@@ -5076,7 +5076,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intltz_create_time_zone\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intltz_create_time_zone
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_CREATE_TIME_ZONE
                 as *const _zend_internal_arg_info,
@@ -5091,7 +5091,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intltz_create_time_zone_id_enumeration\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intltz_create_time_zone_id_enumeration
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_CREATE_TIME_ZONE_ID_ENUMERATION
                 as *const _zend_internal_arg_info,
@@ -5106,7 +5106,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intltz_from_date_time_zone\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intltz_from_date_time_zone
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_FROM_DATE_TIME_ZONE
                 as *const _zend_internal_arg_info,
@@ -5121,7 +5121,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intltz_get_canonical_id\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intltz_get_canonical_id
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_CANONICAL_ID
                 as *const _zend_internal_arg_info,
@@ -5136,7 +5136,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intltz_get_display_name\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intltz_get_display_name
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_DISPLAY_NAME
                 as *const _zend_internal_arg_info,
@@ -5151,7 +5151,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intltz_get_dst_savings\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intltz_get_dst_savings
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_DST_SAVINGS
                 as *const _zend_internal_arg_info,
@@ -5166,7 +5166,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intltz_get_equivalent_id\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intltz_get_equivalent_id
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_EQUIVALENT_ID
                 as *const _zend_internal_arg_info,
@@ -5181,7 +5181,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intltz_get_error_code\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intltz_get_error_code
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_ERROR_CODE
                 as *const _zend_internal_arg_info,
@@ -5196,7 +5196,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intltz_get_error_message\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intltz_get_error_message
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_ERROR_MESSAGE
                 as *const _zend_internal_arg_info,
@@ -5211,7 +5211,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intltz_get_gmt\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intltz_get_gmt
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_GMT
                 as *const _zend_internal_arg_info,
@@ -5226,7 +5226,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intltz_get_id\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intltz_get_id
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_ID
                 as *const _zend_internal_arg_info,
@@ -5241,7 +5241,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intltz_get_offset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intltz_get_offset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_OFFSET
                 as *const _zend_internal_arg_info,
@@ -5256,7 +5256,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intltz_get_raw_offset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intltz_get_raw_offset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_RAW_OFFSET
                 as *const _zend_internal_arg_info,
@@ -5271,7 +5271,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intltz_get_region\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intltz_get_region
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_REGION
                 as *const _zend_internal_arg_info,
@@ -5286,7 +5286,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intltz_get_tz_data_version\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intltz_get_tz_data_version
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_TZ_DATA_VERSION
                 as *const _zend_internal_arg_info,
@@ -5301,7 +5301,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intltz_get_unknown\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intltz_get_unknown
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_UNKNOWN
                 as *const _zend_internal_arg_info,
@@ -5316,7 +5316,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intltz_get_windows_id\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intltz_get_windows_id
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_WINDOWS_ID
                 as *const _zend_internal_arg_info,
@@ -5331,7 +5331,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intltz_get_id_for_windows_id\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intltz_get_id_for_windows_id
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_ID_FOR_WINDOWS_ID
                 as *const _zend_internal_arg_info,
@@ -5346,7 +5346,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intltz_has_same_rules\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intltz_has_same_rules
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_HAS_SAME_RULES
                 as *const _zend_internal_arg_info,
@@ -5361,7 +5361,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intltz_to_date_time_zone\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intltz_to_date_time_zone
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_TO_DATE_TIME_ZONE
                 as *const _zend_internal_arg_info,
@@ -5376,7 +5376,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intltz_use_daylight_time\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intltz_use_daylight_time
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_USE_DAYLIGHT_TIME
                 as *const _zend_internal_arg_info,
@@ -5391,7 +5391,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"intltz_get_iana_id\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_intltz_get_iana_id
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_IANA_ID
                 as *const _zend_internal_arg_info,
@@ -5406,7 +5406,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"transliterator_create\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_transliterator_create
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_transliterator::ARGINFO_TRANSLITERATOR_CREATE
                 as *const _zend_internal_arg_info,
@@ -5421,7 +5421,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"transliterator_create_from_rules\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_transliterator_create_from_rules
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_transliterator::ARGINFO_TRANSLITERATOR_CREATE_FROM_RULES
                 as *const _zend_internal_arg_info,
@@ -5436,7 +5436,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"transliterator_list_ids\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_transliterator_list_ids
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_transliterator::ARGINFO_TRANSLITERATOR_LIST_IDS
                 as *const _zend_internal_arg_info,
@@ -5451,7 +5451,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"transliterator_create_inverse\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_transliterator_create_inverse
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_transliterator::ARGINFO_TRANSLITERATOR_CREATE_INVERSE
                 as *const _zend_internal_arg_info,
@@ -5466,7 +5466,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"transliterator_transliterate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_transliterator_transliterate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_transliterator::ARGINFO_TRANSLITERATOR_TRANSLITERATE
                 as *const _zend_internal_arg_info,
@@ -5481,7 +5481,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"transliterator_get_error_code\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_transliterator_get_error_code
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_transliterator::ARGINFO_TRANSLITERATOR_GET_ERROR_CODE
                 as *const _zend_internal_arg_info,
@@ -5496,7 +5496,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"transliterator_get_error_message\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_transliterator_get_error_message
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const crate::ext_intl_transliterator::ARGINFO_TRANSLITERATOR_GET_ERROR_MESSAGE
                 as *const _zend_internal_arg_info,

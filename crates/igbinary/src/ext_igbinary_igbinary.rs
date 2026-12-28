@@ -9924,7 +9924,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"igbinary_serialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_igbinary_serialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_igbinary_serialize
                 as *const _zend_internal_arg_info,
@@ -9941,7 +9941,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"igbinary_unserialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_igbinary_unserialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_igbinary_unserialize
                 as *const _zend_internal_arg_info,

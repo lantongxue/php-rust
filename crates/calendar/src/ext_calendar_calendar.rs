@@ -2083,7 +2083,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"cal_days_in_month\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_cal_days_in_month
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_cal_days_in_month
                 as *const _zend_internal_arg_info,
@@ -2100,7 +2100,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"cal_from_jd\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_cal_from_jd
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_cal_from_jd as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -2116,7 +2116,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"cal_info\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_cal_info
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_cal_info as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -2132,7 +2132,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"cal_to_jd\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_cal_to_jd
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_cal_to_jd as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -2148,7 +2148,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"easter_date\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_easter_date
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_easter_date as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -2164,7 +2164,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"easter_days\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_easter_days
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_easter_date as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -2180,7 +2180,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"frenchtojd\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_frenchtojd
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_frenchtojd as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -2196,7 +2196,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gregoriantojd\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gregoriantojd
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_frenchtojd as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -2212,7 +2212,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"jddayofweek\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_jddayofweek
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_jddayofweek as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -2228,7 +2228,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"jdmonthname\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_jdmonthname
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_jdmonthname as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -2244,7 +2244,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"jdtofrench\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_jdtofrench
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_jdtofrench as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -2260,7 +2260,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"jdtogregorian\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_jdtogregorian
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_jdtofrench as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -2276,7 +2276,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"jdtojewish\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_jdtojewish
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_jdtojewish as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -2292,7 +2292,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"jdtojulian\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_jdtojulian
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_jdtofrench as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -2308,7 +2308,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"jdtounix\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_jdtounix
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_jdtounix as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -2324,7 +2324,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"jewishtojd\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_jewishtojd
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_frenchtojd as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -2340,7 +2340,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"juliantojd\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_juliantojd
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_frenchtojd as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -2356,7 +2356,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"unixtojd\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_unixtojd
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_unixtojd as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)

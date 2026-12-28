@@ -7612,7 +7612,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"addKernel\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickKernel_addKernel
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickKernel_addKernel
                 as *const _zend_internal_arg_info,
@@ -7629,7 +7629,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"addUnityKernel\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickKernel_addUnityKernel
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickKernel_addUnityKernel
                 as *const _zend_internal_arg_info,
@@ -7646,7 +7646,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fromBuiltin\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickKernel_fromBuiltin
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickKernel_fromBuiltin
                 as *const _zend_internal_arg_info,
@@ -7664,7 +7664,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fromMatrix\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickKernel_fromMatrix
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickKernel_fromMatrix
                 as *const _zend_internal_arg_info,
@@ -7682,7 +7682,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getMatrix\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickKernel_getMatrix
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickKernel_getMatrix
                 as *const _zend_internal_arg_info,
@@ -7699,7 +7699,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"scale\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickKernel_scale
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickKernel_scale
                 as *const _zend_internal_arg_info,
@@ -7716,7 +7716,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"separate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickKernel_separate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickKernel_getMatrix
                 as *const _zend_internal_arg_info,
@@ -8367,7 +8367,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixel___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixel___construct
                 as *const _zend_internal_arg_info,
@@ -8384,7 +8384,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"clear\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixel_clear
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixel_clear
                 as *const _zend_internal_arg_info,
@@ -8401,7 +8401,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"destroy\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixel_clear
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixel_clear
                 as *const _zend_internal_arg_info,
@@ -8418,7 +8418,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getColor\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixel_getColor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixel_getColor
                 as *const _zend_internal_arg_info,
@@ -8435,7 +8435,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getColorAsString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixel_getColorAsString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixel_getColorAsString
                 as *const _zend_internal_arg_info,
@@ -8452,7 +8452,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getColorCount\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixel_getColorCount
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixel_getColorCount
                 as *const _zend_internal_arg_info,
@@ -8469,7 +8469,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getColorQuantum\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixel_getColorQuantum
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixel_getColorQuantum
                 as *const _zend_internal_arg_info,
@@ -8486,7 +8486,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getColorValue\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixel_getColorValue
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixel_getColorValue
                 as *const _zend_internal_arg_info,
@@ -8503,7 +8503,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getColorValueQuantum\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixel_getColorValueQuantum
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixel_getColorValueQuantum
                 as *const _zend_internal_arg_info,
@@ -8520,7 +8520,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getHSL\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixel_getHSL
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixel_getColorQuantum
                 as *const _zend_internal_arg_info,
@@ -8537,7 +8537,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getIndex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixel_getIndex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixel_getColorCount
                 as *const _zend_internal_arg_info,
@@ -8554,7 +8554,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isPixelSimilar\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixel_isPixelSimilar
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixel_isPixelSimilar
                 as *const _zend_internal_arg_info,
@@ -8571,7 +8571,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isPixelSimilarQuantum\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixel_isPixelSimilarQuantum
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixel_isPixelSimilarQuantum
                 as *const _zend_internal_arg_info,
@@ -8588,7 +8588,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isSimilar\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixel_isPixelSimilarQuantum
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixel_isPixelSimilarQuantum
                 as *const _zend_internal_arg_info,
@@ -8605,7 +8605,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setColor\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixel_setColor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixel_setColor
                 as *const _zend_internal_arg_info,
@@ -8622,7 +8622,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setColorCount\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixel_setColorCount
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixel_setColorCount
                 as *const _zend_internal_arg_info,
@@ -8639,7 +8639,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setColorValue\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixel_setColorValue
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixel_setColorValue
                 as *const _zend_internal_arg_info,
@@ -8656,7 +8656,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setColorValueQuantum\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixel_setColorValueQuantum
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixel_setColorValueQuantum
                 as *const _zend_internal_arg_info,
@@ -8673,7 +8673,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setHSL\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixel_setHSL
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixel_setHSL
                 as *const _zend_internal_arg_info,
@@ -8690,7 +8690,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setIndex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixel_setIndex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixel_setIndex
                 as *const _zend_internal_arg_info,
@@ -8707,7 +8707,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setColorFromPixel\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixel_setColorFromPixel
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixel_setColorFromPixel
                 as *const _zend_internal_arg_info,
@@ -10401,7 +10401,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixelIterator___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixelIterator___construct
                 as *const _zend_internal_arg_info,
@@ -10418,7 +10418,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"clear\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixelIterator_clear
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixelIterator_clear
                 as *const _zend_internal_arg_info,
@@ -10435,7 +10435,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getPixelIterator\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixelIterator_getPixelIterator
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixelIterator_getPixelIterator
                 as *const _zend_internal_arg_info,
@@ -10454,7 +10454,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixelIterator_getPixelRegionIterator
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixelIterator_getPixelRegionIterator
                 as *const _zend_internal_arg_info,
@@ -10472,7 +10472,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"destroy\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixelIterator_clear
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixelIterator_clear
                 as *const _zend_internal_arg_info,
@@ -10489,7 +10489,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getCurrentIteratorRow\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixelIterator_getCurrentIteratorRow
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixelIterator_getCurrentIteratorRow
                 as *const _zend_internal_arg_info,
@@ -10506,7 +10506,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getIteratorRow\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixelIterator_getIteratorRow
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixelIterator_getIteratorRow
                 as *const _zend_internal_arg_info,
@@ -10523,7 +10523,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getNextIteratorRow\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixelIterator_getNextIteratorRow
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixelIterator_getCurrentIteratorRow
                 as *const _zend_internal_arg_info,
@@ -10541,7 +10541,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixelIterator_getPreviousIteratorRow
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixelIterator_getPreviousIteratorRow
                 as *const _zend_internal_arg_info,
@@ -10558,7 +10558,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"key\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixelIterator_getIteratorRow
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixelIterator_getIteratorRow
                 as *const _zend_internal_arg_info,
@@ -10575,7 +10575,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"next\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixelIterator_next
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixelIterator_next
                 as *const _zend_internal_arg_info,
@@ -10592,7 +10592,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rewind\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixelIterator_rewind
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixelIterator_next
                 as *const _zend_internal_arg_info,
@@ -10609,7 +10609,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"current\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixelIterator_getCurrentIteratorRow
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixelIterator_getCurrentIteratorRow
                 as *const _zend_internal_arg_info,
@@ -10626,7 +10626,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"newPixelIterator\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixelIterator_newPixelIterator
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixelIterator_newPixelIterator
                 as *const _zend_internal_arg_info,
@@ -10644,7 +10644,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixelIterator_newPixelRegionIterator
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixelIterator_newPixelRegionIterator
                 as *const _zend_internal_arg_info,
@@ -10661,7 +10661,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"resetIterator\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixelIterator_resetIterator
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixelIterator_clear
                 as *const _zend_internal_arg_info,
@@ -10678,7 +10678,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setIteratorFirstRow\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixelIterator_setIteratorFirstRow
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixelIterator_clear
                 as *const _zend_internal_arg_info,
@@ -10695,7 +10695,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setIteratorLastRow\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixelIterator_setIteratorLastRow
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixelIterator_clear
                 as *const _zend_internal_arg_info,
@@ -10712,7 +10712,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setIteratorRow\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixelIterator_setIteratorRow
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixelIterator_setIteratorRow
                 as *const _zend_internal_arg_info,
@@ -10729,7 +10729,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"syncIterator\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixelIterator_syncIterator
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixelIterator_clear
                 as *const _zend_internal_arg_info,
@@ -10746,7 +10746,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"valid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickPixelIterator_valid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickPixelIterator_clear
                 as *const _zend_internal_arg_info,
@@ -11823,7 +11823,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"resetVectorGraphics\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_resetVectorGraphics
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_resetVectorGraphics
                 as *const _zend_internal_arg_info,
@@ -11840,7 +11840,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getTextKerning\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_getTextKerning
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_getTextKerning
                 as *const _zend_internal_arg_info,
@@ -11857,7 +11857,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setTextKerning\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setTextKerning
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setTextKerning
                 as *const _zend_internal_arg_info,
@@ -11875,7 +11875,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_getTextInterwordSpacing
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_getTextKerning
                 as *const _zend_internal_arg_info,
@@ -11893,7 +11893,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setTextInterwordSpacing
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setTextInterwordSpacing
                 as *const _zend_internal_arg_info,
@@ -11911,7 +11911,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_getTextInterlineSpacing
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_getTextInterlineSpacing
                 as *const _zend_internal_arg_info,
@@ -11929,7 +11929,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setTextInterlineSpacing
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setTextInterlineSpacing
                 as *const _zend_internal_arg_info,
@@ -11946,7 +11946,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw___construct
                 as *const _zend_internal_arg_info,
@@ -11963,7 +11963,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setFillColor\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setFillColor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setFillColor
                 as *const _zend_internal_arg_info,
@@ -11980,7 +11980,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setFillAlpha\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setFillAlpha
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setFillAlpha
                 as *const _zend_internal_arg_info,
@@ -11997,7 +11997,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setResolution\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setResolution
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setResolution
                 as *const _zend_internal_arg_info,
@@ -12014,7 +12014,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setStrokeColor\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setStrokeColor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setStrokeColor
                 as *const _zend_internal_arg_info,
@@ -12031,7 +12031,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setStrokeAlpha\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setStrokeAlpha
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setFillAlpha
                 as *const _zend_internal_arg_info,
@@ -12048,7 +12048,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setStrokeWidth\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setStrokeWidth
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setStrokeWidth
                 as *const _zend_internal_arg_info,
@@ -12065,7 +12065,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"clear\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_clear
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_clear
                 as *const _zend_internal_arg_info,
@@ -12082,7 +12082,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"circle\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_circle
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_circle
                 as *const _zend_internal_arg_info,
@@ -12099,7 +12099,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"annotation\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_annotation
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_annotation
                 as *const _zend_internal_arg_info,
@@ -12116,7 +12116,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setTextAntialias\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setTextAntialias
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setTextAntialias
                 as *const _zend_internal_arg_info,
@@ -12133,7 +12133,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setTextEncoding\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setTextEncoding
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setTextEncoding
                 as *const _zend_internal_arg_info,
@@ -12150,7 +12150,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setFont\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setFont
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setFont
                 as *const _zend_internal_arg_info,
@@ -12167,7 +12167,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setFontFamily\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setFontFamily
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setFontFamily
                 as *const _zend_internal_arg_info,
@@ -12184,7 +12184,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setFontSize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setFontSize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setFontSize
                 as *const _zend_internal_arg_info,
@@ -12201,7 +12201,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setFontStyle\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setFontStyle
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setFontStyle
                 as *const _zend_internal_arg_info,
@@ -12218,7 +12218,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setFontWeight\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setFontWeight
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setFontWeight
                 as *const _zend_internal_arg_info,
@@ -12235,7 +12235,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFont\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_getFont
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_getFont
                 as *const _zend_internal_arg_info,
@@ -12252,7 +12252,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFontFamily\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_getFontFamily
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_getFont
                 as *const _zend_internal_arg_info,
@@ -12269,7 +12269,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFontSize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_getFontSize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_getFontSize
                 as *const _zend_internal_arg_info,
@@ -12286,7 +12286,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFontStyle\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_getFontStyle
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_getFontStyle
                 as *const _zend_internal_arg_info,
@@ -12303,7 +12303,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFontWeight\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_getFontWeight
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_getFontStyle
                 as *const _zend_internal_arg_info,
@@ -12320,7 +12320,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"destroy\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_clear
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_clear
                 as *const _zend_internal_arg_info,
@@ -12337,7 +12337,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rectangle\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_rectangle
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_rectangle
                 as *const _zend_internal_arg_info,
@@ -12354,7 +12354,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"roundRectangle\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_roundRectangle
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_roundRectangle
                 as *const _zend_internal_arg_info,
@@ -12371,7 +12371,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ellipse\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_ellipse
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_ellipse
                 as *const _zend_internal_arg_info,
@@ -12388,7 +12388,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"skewX\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_skewX
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_skewX
                 as *const _zend_internal_arg_info,
@@ -12405,7 +12405,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"skewY\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_skewY
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_skewX
                 as *const _zend_internal_arg_info,
@@ -12422,7 +12422,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"translate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_translate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_translate
                 as *const _zend_internal_arg_info,
@@ -12439,7 +12439,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"line\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_line
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_line
                 as *const _zend_internal_arg_info,
@@ -12456,7 +12456,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"arc\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_arc
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_arc
                 as *const _zend_internal_arg_info,
@@ -12473,7 +12473,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"matte\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_matte
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_matte
                 as *const _zend_internal_arg_info,
@@ -12491,7 +12491,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"polygon\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_polygon
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_polygon
                 as *const _zend_internal_arg_info,
@@ -12508,7 +12508,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"point\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_point
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_translate
                 as *const _zend_internal_arg_info,
@@ -12525,7 +12525,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getTextDecoration\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_getTextDecoration
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_getFontStyle
                 as *const _zend_internal_arg_info,
@@ -12542,7 +12542,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getTextEncoding\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_getTextEncoding
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_getTextEncoding
                 as *const _zend_internal_arg_info,
@@ -12559,7 +12559,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFontStretch\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_getFontStretch
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_getFontStyle
                 as *const _zend_internal_arg_info,
@@ -12576,7 +12576,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setFontStretch\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setFontStretch
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setFontStretch
                 as *const _zend_internal_arg_info,
@@ -12593,7 +12593,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setStrokeAntialias\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setStrokeAntialias
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setStrokeAntialias
                 as *const _zend_internal_arg_info,
@@ -12610,7 +12610,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setTextAlignment\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setTextAlignment
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setTextAlignment
                 as *const _zend_internal_arg_info,
@@ -12627,7 +12627,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setTextDecoration\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setTextDecoration
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setTextDecoration
                 as *const _zend_internal_arg_info,
@@ -12644,7 +12644,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setTextUnderColor\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setTextUnderColor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setTextUnderColor
                 as *const _zend_internal_arg_info,
@@ -12661,7 +12661,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setViewbox\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setViewbox
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setViewbox
                 as *const _zend_internal_arg_info,
@@ -12678,7 +12678,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"clone\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_clone
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_clone
                 as *const _zend_internal_arg_info,
@@ -12695,7 +12695,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"affine\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_affine
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_affine
                 as *const _zend_internal_arg_info,
@@ -12712,7 +12712,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bezier\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_bezier
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_polygon
                 as *const _zend_internal_arg_info,
@@ -12729,7 +12729,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"composite\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_composite
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_composite
                 as *const _zend_internal_arg_info,
@@ -12746,7 +12746,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"color\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_color
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_color
                 as *const _zend_internal_arg_info,
@@ -12763,7 +12763,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"comment\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_comment
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_comment
                 as *const _zend_internal_arg_info,
@@ -12780,7 +12780,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getClipPath\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_getClipPath
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_getTextEncoding
                 as *const _zend_internal_arg_info,
@@ -12797,7 +12797,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getClipRule\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_getClipRule
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_getFontStyle
                 as *const _zend_internal_arg_info,
@@ -12814,7 +12814,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getClipUnits\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_getClipUnits
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_getFontStyle
                 as *const _zend_internal_arg_info,
@@ -12831,7 +12831,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFillColor\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_getFillColor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_getFillColor
                 as *const _zend_internal_arg_info,
@@ -12848,7 +12848,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFillOpacity\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_getFillOpacity
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_getFontSize
                 as *const _zend_internal_arg_info,
@@ -12865,7 +12865,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFillRule\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_getFillRule
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_getFontStyle
                 as *const _zend_internal_arg_info,
@@ -12882,7 +12882,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getGravity\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_getGravity
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_getFontStyle
                 as *const _zend_internal_arg_info,
@@ -12899,7 +12899,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getStrokeAntialias\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_getStrokeAntialias
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_clear
                 as *const _zend_internal_arg_info,
@@ -12916,7 +12916,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getStrokeColor\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_getStrokeColor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_getFillColor
                 as *const _zend_internal_arg_info,
@@ -12933,7 +12933,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getStrokeDashArray\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_getStrokeDashArray
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_getStrokeDashArray
                 as *const _zend_internal_arg_info,
@@ -12950,7 +12950,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getStrokeDashOffset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_getStrokeDashOffset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_getFontSize
                 as *const _zend_internal_arg_info,
@@ -12967,7 +12967,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getStrokeLineCap\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_getStrokeLineCap
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_getFontStyle
                 as *const _zend_internal_arg_info,
@@ -12984,7 +12984,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getStrokeLineJoin\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_getStrokeLineJoin
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_getFontStyle
                 as *const _zend_internal_arg_info,
@@ -13001,7 +13001,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getStrokeMiterLimit\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_getStrokeMiterLimit
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_getFontStyle
                 as *const _zend_internal_arg_info,
@@ -13018,7 +13018,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getStrokeOpacity\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_getStrokeOpacity
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_getFontSize
                 as *const _zend_internal_arg_info,
@@ -13035,7 +13035,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getStrokeWidth\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_getStrokeWidth
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_getFontSize
                 as *const _zend_internal_arg_info,
@@ -13052,7 +13052,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getTextAlignment\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_getTextAlignment
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_getFontStyle
                 as *const _zend_internal_arg_info,
@@ -13069,7 +13069,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getTextAntialias\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_getTextAntialias
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_clear
                 as *const _zend_internal_arg_info,
@@ -13086,7 +13086,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getVectorGraphics\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_getVectorGraphics
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_getFont
                 as *const _zend_internal_arg_info,
@@ -13103,7 +13103,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getTextUnderColor\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_getTextUnderColor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_getFillColor
                 as *const _zend_internal_arg_info,
@@ -13120,7 +13120,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pathClose\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_pathClose
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_clear
                 as *const _zend_internal_arg_info,
@@ -13137,7 +13137,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pathCurveToAbsolute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_pathCurveToAbsolute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_pathCurveToAbsolute
                 as *const _zend_internal_arg_info,
@@ -13154,7 +13154,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pathCurveToRelative\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_pathCurveToRelative
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_pathCurveToAbsolute
                 as *const _zend_internal_arg_info,
@@ -13172,7 +13172,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_pathCurveToQuadraticBezierAbsolute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_pathCurveToQuadraticBezierAbsolute
                 as *const _zend_internal_arg_info,
@@ -13190,7 +13190,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_pathCurveToQuadraticBezierRelative
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_pathCurveToQuadraticBezierAbsolute
                 as *const _zend_internal_arg_info,
@@ -13208,7 +13208,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_pathCurveToQuadraticBezierSmoothAbsolute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_translate
                 as *const _zend_internal_arg_info,
@@ -13226,7 +13226,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_pathCurveToQuadraticBezierSmoothRelative
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_translate
                 as *const _zend_internal_arg_info,
@@ -13244,7 +13244,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_pathCurveToSmoothAbsolute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_pathCurveToSmoothAbsolute
                 as *const _zend_internal_arg_info,
@@ -13262,7 +13262,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_pathCurveToSmoothRelative
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_pathCurveToSmoothAbsolute
                 as *const _zend_internal_arg_info,
@@ -13280,7 +13280,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_pathEllipticArcAbsolute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_pathEllipticArcAbsolute
                 as *const _zend_internal_arg_info,
@@ -13298,7 +13298,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_pathEllipticArcRelative
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_pathEllipticArcAbsolute
                 as *const _zend_internal_arg_info,
@@ -13315,7 +13315,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pathFinish\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_pathFinish
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_clear
                 as *const _zend_internal_arg_info,
@@ -13332,7 +13332,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pathLineToAbsolute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_pathLineToAbsolute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_translate
                 as *const _zend_internal_arg_info,
@@ -13349,7 +13349,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pathLineToRelative\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_pathLineToRelative
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_translate
                 as *const _zend_internal_arg_info,
@@ -13367,7 +13367,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_pathLineToHorizontalAbsolute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_pathLineToHorizontalAbsolute
                 as *const _zend_internal_arg_info,
@@ -13385,7 +13385,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_pathLineToHorizontalRelative
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_pathLineToHorizontalAbsolute
                 as *const _zend_internal_arg_info,
@@ -13403,7 +13403,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_pathLineToVerticalAbsolute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_pathLineToVerticalAbsolute
                 as *const _zend_internal_arg_info,
@@ -13421,7 +13421,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_pathLineToVerticalRelative
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_pathLineToVerticalAbsolute
                 as *const _zend_internal_arg_info,
@@ -13438,7 +13438,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pathMoveToAbsolute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_pathMoveToAbsolute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_translate
                 as *const _zend_internal_arg_info,
@@ -13455,7 +13455,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pathMoveToRelative\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_pathMoveToRelative
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_translate
                 as *const _zend_internal_arg_info,
@@ -13472,7 +13472,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pathStart\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_pathStart
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_clear
                 as *const _zend_internal_arg_info,
@@ -13489,7 +13489,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"polyline\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_polyline
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_polygon
                 as *const _zend_internal_arg_info,
@@ -13506,7 +13506,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"popClipPath\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_popClipPath
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_clear
                 as *const _zend_internal_arg_info,
@@ -13523,7 +13523,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"popDefs\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_popDefs
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_clear
                 as *const _zend_internal_arg_info,
@@ -13540,7 +13540,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"popPattern\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_popPattern
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_clear
                 as *const _zend_internal_arg_info,
@@ -13557,7 +13557,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pushClipPath\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_pushClipPath
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_pushClipPath
                 as *const _zend_internal_arg_info,
@@ -13574,7 +13574,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pushDefs\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_pushDefs
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_clear
                 as *const _zend_internal_arg_info,
@@ -13591,7 +13591,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pushPattern\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_pushPattern
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_pushPattern
                 as *const _zend_internal_arg_info,
@@ -13608,7 +13608,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"render\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_render
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_clear
                 as *const _zend_internal_arg_info,
@@ -13625,7 +13625,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rotate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_rotate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_skewX
                 as *const _zend_internal_arg_info,
@@ -13642,7 +13642,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"scale\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_scale
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_translate
                 as *const _zend_internal_arg_info,
@@ -13659,7 +13659,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setClipPath\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setClipPath
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setClipPath
                 as *const _zend_internal_arg_info,
@@ -13676,7 +13676,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setClipRule\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setClipRule
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setClipRule
                 as *const _zend_internal_arg_info,
@@ -13693,7 +13693,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setClipUnits\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setClipUnits
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setClipUnits
                 as *const _zend_internal_arg_info,
@@ -13710,7 +13710,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setFillOpacity\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setFillOpacity
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setFillOpacity
                 as *const _zend_internal_arg_info,
@@ -13727,7 +13727,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setFillPatternUrl\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setFillPatternUrl
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setFillPatternUrl
                 as *const _zend_internal_arg_info,
@@ -13744,7 +13744,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setFillRule\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setFillRule
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setClipRule
                 as *const _zend_internal_arg_info,
@@ -13761,7 +13761,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setGravity\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setGravity
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setGravity
                 as *const _zend_internal_arg_info,
@@ -13778,7 +13778,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setStrokePatternUrl\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setStrokePatternUrl
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setStrokePatternUrl
                 as *const _zend_internal_arg_info,
@@ -13795,7 +13795,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setStrokeDashOffset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setStrokeDashOffset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setStrokeDashOffset
                 as *const _zend_internal_arg_info,
@@ -13812,7 +13812,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setStrokeLineCap\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setStrokeLineCap
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setStrokeLineCap
                 as *const _zend_internal_arg_info,
@@ -13829,7 +13829,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setStrokeLineJoin\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setStrokeLineJoin
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setStrokeLineJoin
                 as *const _zend_internal_arg_info,
@@ -13846,7 +13846,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setStrokeMiterLimit\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setStrokeMiterLimit
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setStrokeMiterLimit
                 as *const _zend_internal_arg_info,
@@ -13863,7 +13863,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setStrokeOpacity\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setStrokeOpacity
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setFillOpacity
                 as *const _zend_internal_arg_info,
@@ -13880,7 +13880,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setVectorGraphics\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setVectorGraphics
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setVectorGraphics
                 as *const _zend_internal_arg_info,
@@ -13897,7 +13897,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pop\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_pop
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_clear
                 as *const _zend_internal_arg_info,
@@ -13914,7 +13914,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"push\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_push
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_clear
                 as *const _zend_internal_arg_info,
@@ -13931,7 +13931,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setStrokeDashArray\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setStrokeDashArray
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setStrokeDashArray
                 as *const _zend_internal_arg_info,
@@ -13948,7 +13948,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getOpacity\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_getOpacity
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_getOpacity
                 as *const _zend_internal_arg_info,
@@ -13965,7 +13965,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setOpacity\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setOpacity
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setOpacity
                 as *const _zend_internal_arg_info,
@@ -13982,7 +13982,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFontResolution\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_getFontResolution
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_getFontResolution
                 as *const _zend_internal_arg_info,
@@ -13999,7 +13999,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setFontResolution\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setFontResolution
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setFontResolution
                 as *const _zend_internal_arg_info,
@@ -14016,7 +14016,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getBorderColor\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_getBorderColor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_getBorderColor
                 as *const _zend_internal_arg_info,
@@ -14033,7 +14033,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setBorderColor\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setBorderColor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setBorderColor
                 as *const _zend_internal_arg_info,
@@ -14050,7 +14050,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setDensity\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setDensity
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setDensity
                 as *const _zend_internal_arg_info,
@@ -14067,7 +14067,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getDensity\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_getDensity
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_getDensity
                 as *const _zend_internal_arg_info,
@@ -14084,7 +14084,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getTextDirection\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_getTextDirection
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_getTextDirection
                 as *const _zend_internal_arg_info,
@@ -14101,7 +14101,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setTextDirection\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ImagickDraw_setTextDirection
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ImagickDraw_setTextDirection
                 as *const _zend_internal_arg_info,
@@ -23795,7 +23795,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"optimizeImageLayers\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_optimizeImageLayers
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_optimizeImageLayers
                 as *const _zend_internal_arg_info,
@@ -23812,7 +23812,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"compareImageLayers\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_compareImageLayers
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_compareImageLayers
                 as *const _zend_internal_arg_info,
@@ -23829,7 +23829,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pingImageBlob\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_pingImageBlob
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_pingImageBlob
                 as *const _zend_internal_arg_info,
@@ -23846,7 +23846,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pingImageFile\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_pingImageFile
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_pingImageFile
                 as *const _zend_internal_arg_info,
@@ -23863,7 +23863,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"transposeImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_transposeImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_transposeImage
                 as *const _zend_internal_arg_info,
@@ -23880,7 +23880,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"transverseImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_transverseImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_transposeImage
                 as *const _zend_internal_arg_info,
@@ -23897,7 +23897,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"trimImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_trimImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_trimImage
                 as *const _zend_internal_arg_info,
@@ -23914,7 +23914,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"waveImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_waveImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_waveImage
                 as *const _zend_internal_arg_info,
@@ -23931,7 +23931,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"vignetteImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_vignetteImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_vignetteImage
                 as *const _zend_internal_arg_info,
@@ -23948,7 +23948,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"uniqueImageColors\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_uniqueImageColors
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_transposeImage
                 as *const _zend_internal_arg_info,
@@ -23965,7 +23965,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageMatte\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageMatte
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageMatte
                 as *const _zend_internal_arg_info,
@@ -23983,7 +23983,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setImageMatte\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageMatte
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageMatte
                 as *const _zend_internal_arg_info,
@@ -24000,7 +24000,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"adaptiveResizeImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_adaptiveResizeImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_adaptiveResizeImage
                 as *const _zend_internal_arg_info,
@@ -24017,7 +24017,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sketchImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_sketchImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_sketchImage
                 as *const _zend_internal_arg_info,
@@ -24034,7 +24034,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"shadeImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_shadeImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_shadeImage
                 as *const _zend_internal_arg_info,
@@ -24051,7 +24051,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getSizeOffset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getSizeOffset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getSizeOffset
                 as *const _zend_internal_arg_info,
@@ -24068,7 +24068,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setSizeOffset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setSizeOffset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setSizeOffset
                 as *const _zend_internal_arg_info,
@@ -24085,7 +24085,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"adaptiveBlurImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_adaptiveBlurImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_adaptiveBlurImage
                 as *const _zend_internal_arg_info,
@@ -24102,7 +24102,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"contrastStretchImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_contrastStretchImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_contrastStretchImage
                 as *const _zend_internal_arg_info,
@@ -24119,7 +24119,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"adaptiveSharpenImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_adaptiveSharpenImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_adaptiveBlurImage
                 as *const _zend_internal_arg_info,
@@ -24136,7 +24136,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"randomThresholdImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_randomThresholdImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_randomThresholdImage
                 as *const _zend_internal_arg_info,
@@ -24153,7 +24153,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"roundCornersImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_roundCornersImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_roundCornersImage
                 as *const _zend_internal_arg_info,
@@ -24170,7 +24170,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"roundCorners\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_roundCornersImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_roundCornersImage
                 as *const _zend_internal_arg_info,
@@ -24187,7 +24187,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setIteratorIndex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setIteratorIndex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setIteratorIndex
                 as *const _zend_internal_arg_info,
@@ -24204,7 +24204,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getIteratorIndex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getIteratorIndex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getSizeOffset
                 as *const _zend_internal_arg_info,
@@ -24221,7 +24221,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"transformImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_transformImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_transformImage
                 as *const _zend_internal_arg_info,
@@ -24239,7 +24239,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setImageOpacity\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageOpacity
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageOpacity
                 as *const _zend_internal_arg_info,
@@ -24257,7 +24257,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"orderedPosterizeImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_orderedPosterizeImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_orderedPosterizeImage
                 as *const _zend_internal_arg_info,
@@ -24275,7 +24275,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"polaroidImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_polaroidImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_polaroidImage
                 as *const _zend_internal_arg_info,
@@ -24292,7 +24292,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageProperty\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageProperty
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageProperty
                 as *const _zend_internal_arg_info,
@@ -24309,7 +24309,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setImageProperty\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageProperty
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageProperty
                 as *const _zend_internal_arg_info,
@@ -24326,7 +24326,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"deleteImageProperty\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_deleteImageProperty
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_deleteImageProperty
                 as *const _zend_internal_arg_info,
@@ -24343,7 +24343,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"identifyFormat\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_identifyFormat
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_identifyFormat
                 as *const _zend_internal_arg_info,
@@ -24361,7 +24361,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageInterpolateMethod
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageInterpolateMethod
                 as *const _zend_internal_arg_info,
@@ -24379,7 +24379,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageInterpolateMethod
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getSizeOffset
                 as *const _zend_internal_arg_info,
@@ -24396,7 +24396,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"linearStretchImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_linearStretchImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_linearStretchImage
                 as *const _zend_internal_arg_info,
@@ -24413,7 +24413,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageLength\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageLength
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getSizeOffset
                 as *const _zend_internal_arg_info,
@@ -24430,7 +24430,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"extentImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_extentImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_extentImage
                 as *const _zend_internal_arg_info,
@@ -24447,7 +24447,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageOrientation\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageOrientation
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageOrientation
                 as *const _zend_internal_arg_info,
@@ -24464,7 +24464,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setImageOrientation\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageOrientation
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageOrientation
                 as *const _zend_internal_arg_info,
@@ -24481,7 +24481,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"paintFloodfillImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_paintFloodfillImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_paintFloodfillImage
                 as *const _zend_internal_arg_info,
@@ -24499,7 +24499,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"clutImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_clutImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_clutImage
                 as *const _zend_internal_arg_info,
@@ -24516,7 +24516,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageProperties\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageProperties
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageProperties
                 as *const _zend_internal_arg_info,
@@ -24533,7 +24533,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageProfiles\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageProfiles
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageProperties
                 as *const _zend_internal_arg_info,
@@ -24550,7 +24550,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"distortImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_distortImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_distortImage
                 as *const _zend_internal_arg_info,
@@ -24567,7 +24567,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"writeImageFile\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_writeImageFile
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_writeImageFile
                 as *const _zend_internal_arg_info,
@@ -24584,7 +24584,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"writeImagesFile\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_writeImagesFile
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_writeImageFile
                 as *const _zend_internal_arg_info,
@@ -24601,7 +24601,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"resetImagePage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_resetImagePage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_resetImagePage
                 as *const _zend_internal_arg_info,
@@ -24618,7 +24618,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setImageClipMask\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageClipMask
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageClipMask
                 as *const _zend_internal_arg_info,
@@ -24636,7 +24636,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageClipMask\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageClipMask
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageClipMask
                 as *const _zend_internal_arg_info,
@@ -24654,7 +24654,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"animateImages\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_animateImages
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_animateImages
                 as *const _zend_internal_arg_info,
@@ -24671,7 +24671,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"recolorImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_recolorImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_recolorImage
                 as *const _zend_internal_arg_info,
@@ -24689,7 +24689,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setFont\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setFont
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setFont
                 as *const _zend_internal_arg_info,
@@ -24706,7 +24706,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFont\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getFont
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getFont
                 as *const _zend_internal_arg_info,
@@ -24723,7 +24723,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setPointSize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setPointSize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setPointSize
                 as *const _zend_internal_arg_info,
@@ -24740,7 +24740,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getPointSize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getPointSize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getPointSize
                 as *const _zend_internal_arg_info,
@@ -24757,7 +24757,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mergeImageLayers\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_mergeImageLayers
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_mergeImageLayers
                 as *const _zend_internal_arg_info,
@@ -24774,7 +24774,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setImageAlphaChannel\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageAlphaChannel
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageAlphaChannel
                 as *const _zend_internal_arg_info,
@@ -24791,7 +24791,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"floodfillPaintImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_floodfillPaintImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_floodfillPaintImage
                 as *const _zend_internal_arg_info,
@@ -24808,7 +24808,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"opaquePaintImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_opaquePaintImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_opaquePaintImage
                 as *const _zend_internal_arg_info,
@@ -24825,7 +24825,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"transparentPaintImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_transparentPaintImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_transparentPaintImage
                 as *const _zend_internal_arg_info,
@@ -24842,7 +24842,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"liquidRescaleImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_liquidRescaleImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_liquidRescaleImage
                 as *const _zend_internal_arg_info,
@@ -24859,7 +24859,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"encipherImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_encipherImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_encipherImage
                 as *const _zend_internal_arg_info,
@@ -24876,7 +24876,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"decipherImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_decipherImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_encipherImage
                 as *const _zend_internal_arg_info,
@@ -24893,7 +24893,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setGravity\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setGravity
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setGravity
                 as *const _zend_internal_arg_info,
@@ -24910,7 +24910,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getGravity\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getGravity
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getGravity
                 as *const _zend_internal_arg_info,
@@ -24927,7 +24927,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageChannelRange\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageChannelRange
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageChannelRange
                 as *const _zend_internal_arg_info,
@@ -24944,7 +24944,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageAlphaChannel\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageAlphaChannel
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageAlphaChannel
                 as *const _zend_internal_arg_info,
@@ -24962,7 +24962,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageChannelDistortions
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageChannelDistortions
                 as *const _zend_internal_arg_info,
@@ -24979,7 +24979,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setImageGravity\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageGravity
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageGravity
                 as *const _zend_internal_arg_info,
@@ -24996,7 +24996,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageGravity\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageGravity
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageGravity
                 as *const _zend_internal_arg_info,
@@ -25013,7 +25013,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"importImagePixels\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_importImagePixels
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_importImagePixels
                 as *const _zend_internal_arg_info,
@@ -25030,7 +25030,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"deskewImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_deskewImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_deskewImage
                 as *const _zend_internal_arg_info,
@@ -25047,7 +25047,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"segmentImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_segmentImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_segmentImage
                 as *const _zend_internal_arg_info,
@@ -25064,7 +25064,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sparseColorImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_sparseColorImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_sparseColorImage
                 as *const _zend_internal_arg_info,
@@ -25081,7 +25081,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"remapImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_remapImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_remapImage
                 as *const _zend_internal_arg_info,
@@ -25098,7 +25098,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"exportImagePixels\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_exportImagePixels
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_exportImagePixels
                 as *const _zend_internal_arg_info,
@@ -25116,7 +25116,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageChannelKurtosis
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageChannelKurtosis
                 as *const _zend_internal_arg_info,
@@ -25133,7 +25133,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"functionImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_functionImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_functionImage
                 as *const _zend_internal_arg_info,
@@ -25151,7 +25151,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_transformImageColorspace
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_transformImageColorspace
                 as *const _zend_internal_arg_info,
@@ -25168,7 +25168,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"haldClutImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_haldClutImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_haldClutImage
                 as *const _zend_internal_arg_info,
@@ -25185,7 +25185,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"autoLevelImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_autoLevelImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_autoLevelImage
                 as *const _zend_internal_arg_info,
@@ -25202,7 +25202,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"blueShiftImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_blueShiftImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_blueShiftImage
                 as *const _zend_internal_arg_info,
@@ -25219,7 +25219,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageArtifact\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageArtifact
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageArtifact
                 as *const _zend_internal_arg_info,
@@ -25236,7 +25236,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setImageArtifact\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageArtifact
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageArtifact
                 as *const _zend_internal_arg_info,
@@ -25253,7 +25253,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"deleteImageArtifact\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_deleteImageArtifact
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_deleteImageArtifact
                 as *const _zend_internal_arg_info,
@@ -25270,7 +25270,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getColorspace\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getColorspace
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getColorspace
                 as *const _zend_internal_arg_info,
@@ -25287,7 +25287,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setColorspace\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setColorspace
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setColorspace
                 as *const _zend_internal_arg_info,
@@ -25304,7 +25304,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"clampImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_clampImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_clampImage
                 as *const _zend_internal_arg_info,
@@ -25321,7 +25321,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"smushImages\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_smushImages
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_smushImages
                 as *const _zend_internal_arg_info,
@@ -25338,7 +25338,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick___construct
                 as *const _zend_internal_arg_info,
@@ -25355,7 +25355,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__toString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick___toString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick___toString
                 as *const _zend_internal_arg_info,
@@ -25372,7 +25372,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"count\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_count
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_count
                 as *const _zend_internal_arg_info,
@@ -25389,7 +25389,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getPixelIterator\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getPixelIterator
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getPixelIterator
                 as *const _zend_internal_arg_info,
@@ -25407,7 +25407,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getPixelRegionIterator
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getPixelRegionIterator
                 as *const _zend_internal_arg_info,
@@ -25424,7 +25424,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"readImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_readImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_readImage
                 as *const _zend_internal_arg_info,
@@ -25441,7 +25441,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"readImages\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_readImages
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_readImages
                 as *const _zend_internal_arg_info,
@@ -25458,7 +25458,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"readImageBlob\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_readImageBlob
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_readImageBlob
                 as *const _zend_internal_arg_info,
@@ -25475,7 +25475,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setImageFormat\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageFormat
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageFormat
                 as *const _zend_internal_arg_info,
@@ -25492,7 +25492,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"scaleImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_scaleImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_adaptiveResizeImage
                 as *const _zend_internal_arg_info,
@@ -25509,7 +25509,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"writeImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_writeImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_writeImage
                 as *const _zend_internal_arg_info,
@@ -25526,7 +25526,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"writeImages\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_writeImages
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_writeImages
                 as *const _zend_internal_arg_info,
@@ -25543,7 +25543,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"blurImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_blurImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_adaptiveBlurImage
                 as *const _zend_internal_arg_info,
@@ -25560,7 +25560,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"thumbnailImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_thumbnailImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_thumbnailImage
                 as *const _zend_internal_arg_info,
@@ -25577,7 +25577,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"cropThumbnailImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_cropThumbnailImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_cropThumbnailImage
                 as *const _zend_internal_arg_info,
@@ -25594,7 +25594,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageFilename\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageFilename
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick___toString
                 as *const _zend_internal_arg_info,
@@ -25611,7 +25611,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setImageFilename\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageFilename
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_readImage
                 as *const _zend_internal_arg_info,
@@ -25628,7 +25628,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageFormat\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageFormat
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick___toString
                 as *const _zend_internal_arg_info,
@@ -25645,7 +25645,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageMimeType\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageMimeType
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick___toString
                 as *const _zend_internal_arg_info,
@@ -25662,7 +25662,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"removeImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_removeImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_transposeImage
                 as *const _zend_internal_arg_info,
@@ -25679,7 +25679,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"destroy\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_clear
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_transposeImage
                 as *const _zend_internal_arg_info,
@@ -25696,7 +25696,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"clear\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_clear
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_transposeImage
                 as *const _zend_internal_arg_info,
@@ -25713,7 +25713,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"clone\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_clone
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_optimizeImageLayers
                 as *const _zend_internal_arg_info,
@@ -25730,7 +25730,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageSize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageSize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getSizeOffset
                 as *const _zend_internal_arg_info,
@@ -25747,7 +25747,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageBlob\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageBlob
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick___toString
                 as *const _zend_internal_arg_info,
@@ -25764,7 +25764,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImagesBlob\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImagesBlob
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick___toString
                 as *const _zend_internal_arg_info,
@@ -25781,7 +25781,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setFirstIterator\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setFirstIterator
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_transposeImage
                 as *const _zend_internal_arg_info,
@@ -25798,7 +25798,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setLastIterator\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setLastIterator
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_transposeImage
                 as *const _zend_internal_arg_info,
@@ -25815,7 +25815,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"resetIterator\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_resetIterator
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_resetIterator
                 as *const _zend_internal_arg_info,
@@ -25832,7 +25832,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"previousImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_previousImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_transposeImage
                 as *const _zend_internal_arg_info,
@@ -25849,7 +25849,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"nextImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_nextImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_transposeImage
                 as *const _zend_internal_arg_info,
@@ -25866,7 +25866,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasPreviousImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_hasPreviousImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_transposeImage
                 as *const _zend_internal_arg_info,
@@ -25883,7 +25883,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasNextImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_hasNextImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_transposeImage
                 as *const _zend_internal_arg_info,
@@ -25900,7 +25900,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setImageIndex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageIndex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setIteratorIndex
                 as *const _zend_internal_arg_info,
@@ -25917,7 +25917,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageIndex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageIndex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getSizeOffset
                 as *const _zend_internal_arg_info,
@@ -25934,7 +25934,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"commentImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_commentImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_commentImage
                 as *const _zend_internal_arg_info,
@@ -25951,7 +25951,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"cropImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_cropImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_extentImage
                 as *const _zend_internal_arg_info,
@@ -25968,7 +25968,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"labelImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_labelImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_labelImage
                 as *const _zend_internal_arg_info,
@@ -25985,7 +25985,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageGeometry\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageGeometry
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageGeometry
                 as *const _zend_internal_arg_info,
@@ -26002,7 +26002,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"drawImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_drawImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_drawImage
                 as *const _zend_internal_arg_info,
@@ -26020,7 +26020,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageCompressionQuality
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageCompressionQuality
                 as *const _zend_internal_arg_info,
@@ -26038,7 +26038,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageCompressionQuality
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getSizeOffset
                 as *const _zend_internal_arg_info,
@@ -26055,7 +26055,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setImageCompression\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageCompression
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageCompression
                 as *const _zend_internal_arg_info,
@@ -26072,7 +26072,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageCompression\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageCompression
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getSizeOffset
                 as *const _zend_internal_arg_info,
@@ -26089,7 +26089,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"annotateImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_annotateImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_annotateImage
                 as *const _zend_internal_arg_info,
@@ -26106,7 +26106,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"compositeImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_compositeImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_compositeImage
                 as *const _zend_internal_arg_info,
@@ -26123,7 +26123,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"modulateImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_modulateImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_modulateImage
                 as *const _zend_internal_arg_info,
@@ -26140,7 +26140,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageColors\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageColors
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getSizeOffset
                 as *const _zend_internal_arg_info,
@@ -26157,7 +26157,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"montageImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_montageImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_montageImage
                 as *const _zend_internal_arg_info,
@@ -26174,7 +26174,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"identifyImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_identifyImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_identifyImage
                 as *const _zend_internal_arg_info,
@@ -26191,7 +26191,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"thresholdImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_thresholdImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_thresholdImage
                 as *const _zend_internal_arg_info,
@@ -26209,7 +26209,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_adaptiveThresholdImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_adaptiveThresholdImage
                 as *const _zend_internal_arg_info,
@@ -26226,7 +26226,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"blackThresholdImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_blackThresholdImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_blackThresholdImage
                 as *const _zend_internal_arg_info,
@@ -26243,7 +26243,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"whiteThresholdImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_whiteThresholdImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_blackThresholdImage
                 as *const _zend_internal_arg_info,
@@ -26260,7 +26260,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"appendImages\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_appendImages
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_appendImages
                 as *const _zend_internal_arg_info,
@@ -26277,7 +26277,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"charcoalImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_charcoalImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_charcoalImage
                 as *const _zend_internal_arg_info,
@@ -26294,7 +26294,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"normalizeImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_normalizeImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_normalizeImage
                 as *const _zend_internal_arg_info,
@@ -26311,7 +26311,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"oilPaintImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_oilPaintImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_oilPaintImage
                 as *const _zend_internal_arg_info,
@@ -26328,7 +26328,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posterizeImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_posterizeImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_posterizeImage
                 as *const _zend_internal_arg_info,
@@ -26345,7 +26345,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"radialBlurImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_radialBlurImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_radialBlurImage
                 as *const _zend_internal_arg_info,
@@ -26363,7 +26363,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"raiseImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_raiseImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_raiseImage
                 as *const _zend_internal_arg_info,
@@ -26380,7 +26380,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"resampleImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_resampleImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_resampleImage
                 as *const _zend_internal_arg_info,
@@ -26397,7 +26397,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"resizeImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_resizeImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_resizeImage
                 as *const _zend_internal_arg_info,
@@ -26414,7 +26414,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rollImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_rollImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_rollImage
                 as *const _zend_internal_arg_info,
@@ -26431,7 +26431,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rotateImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_rotateImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_rotateImage
                 as *const _zend_internal_arg_info,
@@ -26448,7 +26448,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sampleImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_sampleImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_sampleImage
                 as *const _zend_internal_arg_info,
@@ -26465,7 +26465,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"solarizeImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_solarizeImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_solarizeImage
                 as *const _zend_internal_arg_info,
@@ -26482,7 +26482,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"shadowImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_shadowImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_shadowImage
                 as *const _zend_internal_arg_info,
@@ -26499,7 +26499,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setImageAttribute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageAttribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageAttribute
                 as *const _zend_internal_arg_info,
@@ -26518,7 +26518,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageBackgroundColor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageBackgroundColor
                 as *const _zend_internal_arg_info,
@@ -26535,7 +26535,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setImageCompose\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageCompose
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageCompose
                 as *const _zend_internal_arg_info,
@@ -26552,7 +26552,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setImageDelay\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageDelay
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageDelay
                 as *const _zend_internal_arg_info,
@@ -26569,7 +26569,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setImageDepth\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageDepth
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageDepth
                 as *const _zend_internal_arg_info,
@@ -26586,7 +26586,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setImageGamma\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageGamma
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageGamma
                 as *const _zend_internal_arg_info,
@@ -26603,7 +26603,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setImageIterations\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageIterations
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageIterations
                 as *const _zend_internal_arg_info,
@@ -26620,7 +26620,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setImageMatteColor\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageMatteColor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageMatteColor
                 as *const _zend_internal_arg_info,
@@ -26637,7 +26637,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setImagePage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImagePage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_extentImage
                 as *const _zend_internal_arg_info,
@@ -26655,7 +26655,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageProgressMonitor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_readImage
                 as *const _zend_internal_arg_info,
@@ -26672,7 +26672,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setProgressMonitor\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setProgressMonitor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setProgressMonitor
                 as *const _zend_internal_arg_info,
@@ -26689,7 +26689,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setImageResolution\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageResolution
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageResolution
                 as *const _zend_internal_arg_info,
@@ -26706,7 +26706,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setImageScene\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageScene
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageScene
                 as *const _zend_internal_arg_info,
@@ -26724,7 +26724,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageTicksPerSecond
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageTicksPerSecond
                 as *const _zend_internal_arg_info,
@@ -26741,7 +26741,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setImageType\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageType
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageType
                 as *const _zend_internal_arg_info,
@@ -26758,7 +26758,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setImageUnits\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageUnits
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageUnits
                 as *const _zend_internal_arg_info,
@@ -26775,7 +26775,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sharpenImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_sharpenImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_adaptiveBlurImage
                 as *const _zend_internal_arg_info,
@@ -26792,7 +26792,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"shaveImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_shaveImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_sampleImage
                 as *const _zend_internal_arg_info,
@@ -26809,7 +26809,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"shearImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_shearImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_shearImage
                 as *const _zend_internal_arg_info,
@@ -26826,7 +26826,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"spliceImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_spliceImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_extentImage
                 as *const _zend_internal_arg_info,
@@ -26843,7 +26843,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pingImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_pingImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_readImage
                 as *const _zend_internal_arg_info,
@@ -26860,7 +26860,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"readImageFile\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_readImageFile
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_pingImageFile
                 as *const _zend_internal_arg_info,
@@ -26877,7 +26877,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"displayImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_displayImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_displayImage
                 as *const _zend_internal_arg_info,
@@ -26894,7 +26894,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"displayImages\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_displayImages
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_displayImage
                 as *const _zend_internal_arg_info,
@@ -26911,7 +26911,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"spreadImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_spreadImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_oilPaintImage
                 as *const _zend_internal_arg_info,
@@ -26928,7 +26928,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"swirlImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_swirlImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_swirlImage
                 as *const _zend_internal_arg_info,
@@ -26945,7 +26945,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"stripImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_stripImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_transposeImage
                 as *const _zend_internal_arg_info,
@@ -26962,7 +26962,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"queryFormats\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_queryFormats
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_queryFormats
                 as *const _zend_internal_arg_info,
@@ -26980,7 +26980,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"queryFonts\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_queryFonts
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_queryFormats
                 as *const _zend_internal_arg_info,
@@ -26998,7 +26998,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"queryFontMetrics\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_queryFontMetrics
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_queryFontMetrics
                 as *const _zend_internal_arg_info,
@@ -27015,7 +27015,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"steganoImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_steganoImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_steganoImage
                 as *const _zend_internal_arg_info,
@@ -27032,7 +27032,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"addNoiseImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_addNoiseImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_addNoiseImage
                 as *const _zend_internal_arg_info,
@@ -27049,7 +27049,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"motionBlurImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_motionBlurImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_motionBlurImage
                 as *const _zend_internal_arg_info,
@@ -27066,7 +27066,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mosaicImages\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_mosaicImages
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_mosaicImages
                 as *const _zend_internal_arg_info,
@@ -27084,7 +27084,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"morphImages\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_morphImages
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_morphImages
                 as *const _zend_internal_arg_info,
@@ -27101,7 +27101,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"minifyImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_minifyImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_transposeImage
                 as *const _zend_internal_arg_info,
@@ -27118,7 +27118,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"affineTransformImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_affineTransformImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_affineTransformImage
                 as *const _zend_internal_arg_info,
@@ -27135,7 +27135,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"averageImages\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_averageImages
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_optimizeImageLayers
                 as *const _zend_internal_arg_info,
@@ -27152,7 +27152,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"borderImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_borderImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_borderImage
                 as *const _zend_internal_arg_info,
@@ -27169,7 +27169,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"calculateCrop\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_calculateCrop
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_calculateCrop
                 as *const _zend_internal_arg_info,
@@ -27187,7 +27187,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"chopImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_chopImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_extentImage
                 as *const _zend_internal_arg_info,
@@ -27204,7 +27204,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"clipImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_clipImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_transposeImage
                 as *const _zend_internal_arg_info,
@@ -27221,7 +27221,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"clipPathImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_clipPathImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_clipPathImage
                 as *const _zend_internal_arg_info,
@@ -27238,7 +27238,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"clipImagePath\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_clipPathImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_clipImagePath
                 as *const _zend_internal_arg_info,
@@ -27255,7 +27255,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"coalesceImages\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_coalesceImages
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_optimizeImageLayers
                 as *const _zend_internal_arg_info,
@@ -27272,7 +27272,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"colorFloodfillImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_colorFloodfillImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_colorFloodfillImage
                 as *const _zend_internal_arg_info,
@@ -27290,7 +27290,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"colorizeImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_colorizeImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_colorizeImage
                 as *const _zend_internal_arg_info,
@@ -27307,7 +27307,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"compareImageChannels\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_compareImageChannels
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_compareImageChannels
                 as *const _zend_internal_arg_info,
@@ -27324,7 +27324,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"compareImages\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_compareImages
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_compareImages
                 as *const _zend_internal_arg_info,
@@ -27341,7 +27341,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"contrastImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_contrastImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_contrastImage
                 as *const _zend_internal_arg_info,
@@ -27358,7 +27358,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"combineImages\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_combineImages
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_combineImages
                 as *const _zend_internal_arg_info,
@@ -27375,7 +27375,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"convolveImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_convolveImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_convolveImage
                 as *const _zend_internal_arg_info,
@@ -27392,7 +27392,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"cycleColormapImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_cycleColormapImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_cycleColormapImage
                 as *const _zend_internal_arg_info,
@@ -27409,7 +27409,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"deconstructImages\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_deconstructImages
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_optimizeImageLayers
                 as *const _zend_internal_arg_info,
@@ -27426,7 +27426,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"despeckleImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_despeckleImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_transposeImage
                 as *const _zend_internal_arg_info,
@@ -27443,7 +27443,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"edgeImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_edgeImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_oilPaintImage
                 as *const _zend_internal_arg_info,
@@ -27460,7 +27460,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"embossImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_embossImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_charcoalImage
                 as *const _zend_internal_arg_info,
@@ -27477,7 +27477,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"enhanceImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_enhanceImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_transposeImage
                 as *const _zend_internal_arg_info,
@@ -27494,7 +27494,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"equalizeImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_equalizeImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_transposeImage
                 as *const _zend_internal_arg_info,
@@ -27511,7 +27511,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"evaluateImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_evaluateImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_evaluateImage
                 as *const _zend_internal_arg_info,
@@ -27528,7 +27528,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"evaluateImages\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_evaluateImages
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_evaluateImages
                 as *const _zend_internal_arg_info,
@@ -27545,7 +27545,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"flattenImages\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_flattenImages
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_optimizeImageLayers
                 as *const _zend_internal_arg_info,
@@ -27562,7 +27562,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"flipImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_flipImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_transposeImage
                 as *const _zend_internal_arg_info,
@@ -27579,7 +27579,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"flopImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_flopImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_transposeImage
                 as *const _zend_internal_arg_info,
@@ -27597,7 +27597,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_forwardFourierTransformImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_forwardFourierTransformImage
                 as *const _zend_internal_arg_info,
@@ -27614,7 +27614,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"frameImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_frameImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_frameImage
                 as *const _zend_internal_arg_info,
@@ -27631,7 +27631,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fxImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_fxImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_fxImage
                 as *const _zend_internal_arg_info,
@@ -27648,7 +27648,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gammaImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_gammaImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_gammaImage
                 as *const _zend_internal_arg_info,
@@ -27665,7 +27665,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gaussianBlurImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_gaussianBlurImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_adaptiveBlurImage
                 as *const _zend_internal_arg_info,
@@ -27682,7 +27682,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageAttribute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageAttribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageAttribute
                 as *const _zend_internal_arg_info,
@@ -27701,7 +27701,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageBackgroundColor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageBackgroundColor
                 as *const _zend_internal_arg_info,
@@ -27718,7 +27718,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageBluePrimary\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageBluePrimary
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageGeometry
                 as *const _zend_internal_arg_info,
@@ -27735,7 +27735,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageBorderColor\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageBorderColor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageBackgroundColor
                 as *const _zend_internal_arg_info,
@@ -27752,7 +27752,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageChannelDepth\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageChannelDepth
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageChannelDepth
                 as *const _zend_internal_arg_info,
@@ -27770,7 +27770,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageChannelDistortion
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageChannelDistortion
                 as *const _zend_internal_arg_info,
@@ -27788,7 +27788,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageChannelExtrema
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageChannelExtrema
                 as *const _zend_internal_arg_info,
@@ -27806,7 +27806,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageChannelMean\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageChannelMean
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageChannelMean
                 as *const _zend_internal_arg_info,
@@ -27824,7 +27824,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageChannelStatistics
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageGeometry
                 as *const _zend_internal_arg_info,
@@ -27841,7 +27841,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageColormapColor\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageColormapColor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageColormapColor
                 as *const _zend_internal_arg_info,
@@ -27858,7 +27858,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageColorspace\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageColorspace
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getSizeOffset
                 as *const _zend_internal_arg_info,
@@ -27875,7 +27875,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageCompose\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageCompose
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getSizeOffset
                 as *const _zend_internal_arg_info,
@@ -27892,7 +27892,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageDelay\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageDelay
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getSizeOffset
                 as *const _zend_internal_arg_info,
@@ -27909,7 +27909,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageDepth\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageDepth
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getSizeOffset
                 as *const _zend_internal_arg_info,
@@ -27926,7 +27926,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageDistortion\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageDistortion
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageDistortion
                 as *const _zend_internal_arg_info,
@@ -27943,7 +27943,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageExtrema\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageExtrema
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageExtrema
                 as *const _zend_internal_arg_info,
@@ -27961,7 +27961,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageDispose\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageDispose
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getSizeOffset
                 as *const _zend_internal_arg_info,
@@ -27978,7 +27978,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageGamma\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageGamma
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageGamma
                 as *const _zend_internal_arg_info,
@@ -27995,7 +27995,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageGreenPrimary\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageGreenPrimary
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageGeometry
                 as *const _zend_internal_arg_info,
@@ -28012,7 +28012,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageHeight\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageHeight
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getSizeOffset
                 as *const _zend_internal_arg_info,
@@ -28029,7 +28029,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageHistogram\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageHistogram
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageGeometry
                 as *const _zend_internal_arg_info,
@@ -28047,7 +28047,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageInterlaceScheme
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getSizeOffset
                 as *const _zend_internal_arg_info,
@@ -28064,7 +28064,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageIterations\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageIterations
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getSizeOffset
                 as *const _zend_internal_arg_info,
@@ -28081,7 +28081,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageMatteColor\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageMatteColor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageMatteColor
                 as *const _zend_internal_arg_info,
@@ -28099,7 +28099,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImagePage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImagePage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageGeometry
                 as *const _zend_internal_arg_info,
@@ -28116,7 +28116,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImagePixelColor\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImagePixelColor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImagePixelColor
                 as *const _zend_internal_arg_info,
@@ -28133,7 +28133,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageProfile\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageProfile
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageProperty
                 as *const _zend_internal_arg_info,
@@ -28150,7 +28150,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageRedPrimary\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageRedPrimary
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageGeometry
                 as *const _zend_internal_arg_info,
@@ -28168,7 +28168,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageRenderingIntent
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getSizeOffset
                 as *const _zend_internal_arg_info,
@@ -28185,7 +28185,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageResolution\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageResolution
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageGeometry
                 as *const _zend_internal_arg_info,
@@ -28202,7 +28202,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageScene\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageScene
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getSizeOffset
                 as *const _zend_internal_arg_info,
@@ -28219,7 +28219,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageSignature\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageSignature
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick___toString
                 as *const _zend_internal_arg_info,
@@ -28237,7 +28237,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageTicksPerSecond
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getSizeOffset
                 as *const _zend_internal_arg_info,
@@ -28254,7 +28254,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageType\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageType
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getSizeOffset
                 as *const _zend_internal_arg_info,
@@ -28271,7 +28271,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageUnits\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageUnits
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getSizeOffset
                 as *const _zend_internal_arg_info,
@@ -28289,7 +28289,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageVirtualPixelMethod
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getSizeOffset
                 as *const _zend_internal_arg_info,
@@ -28306,7 +28306,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageWhitePoint\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageWhitePoint
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageGeometry
                 as *const _zend_internal_arg_info,
@@ -28323,7 +28323,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageWidth\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageWidth
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getSizeOffset
                 as *const _zend_internal_arg_info,
@@ -28340,7 +28340,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getNumberImages\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getNumberImages
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getSizeOffset
                 as *const _zend_internal_arg_info,
@@ -28358,7 +28358,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageTotalInkDensity
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageGamma
                 as *const _zend_internal_arg_info,
@@ -28375,7 +28375,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImageRegion\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImageRegion
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageRegion
                 as *const _zend_internal_arg_info,
@@ -28392,7 +28392,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"implodeImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_implodeImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_oilPaintImage
                 as *const _zend_internal_arg_info,
@@ -28410,7 +28410,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_inverseFourierTransformImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_inverseFourierTransformImage
                 as *const _zend_internal_arg_info,
@@ -28427,7 +28427,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"levelImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_levelImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_levelImage
                 as *const _zend_internal_arg_info,
@@ -28444,7 +28444,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"magnifyImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_magnifyImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_transposeImage
                 as *const _zend_internal_arg_info,
@@ -28461,7 +28461,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mapImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_mapImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_mapImage
                 as *const _zend_internal_arg_info,
@@ -28479,7 +28479,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"matteFloodfillImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_matteFloodfillImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_matteFloodfillImage
                 as *const _zend_internal_arg_info,
@@ -28497,7 +28497,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"medianFilterImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_medianFilterImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_medianFilterImage
                 as *const _zend_internal_arg_info,
@@ -28515,7 +28515,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"negateImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_negateImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_negateImage
                 as *const _zend_internal_arg_info,
@@ -28532,7 +28532,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"paintOpaqueImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_paintOpaqueImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_paintOpaqueImage
                 as *const _zend_internal_arg_info,
@@ -28550,7 +28550,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"paintTransparentImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_paintTransparentImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_paintTransparentImage
                 as *const _zend_internal_arg_info,
@@ -28568,7 +28568,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"previewImages\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_previewImages
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_previewImages
                 as *const _zend_internal_arg_info,
@@ -28585,7 +28585,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"profileImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_profileImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_profileImage
                 as *const _zend_internal_arg_info,
@@ -28602,7 +28602,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"quantizeImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_quantizeImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_quantizeImage
                 as *const _zend_internal_arg_info,
@@ -28619,7 +28619,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"quantizeImages\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_quantizeImages
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_quantizeImage
                 as *const _zend_internal_arg_info,
@@ -28636,7 +28636,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"reduceNoiseImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_reduceNoiseImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_reduceNoiseImage
                 as *const _zend_internal_arg_info,
@@ -28654,7 +28654,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"removeImageProfile\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_removeImageProfile
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageProperty
                 as *const _zend_internal_arg_info,
@@ -28671,7 +28671,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"separateImageChannel\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_separateImageChannel
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_separateImageChannel
                 as *const _zend_internal_arg_info,
@@ -28688,7 +28688,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sepiaToneImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_sepiaToneImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_sepiaToneImage
                 as *const _zend_internal_arg_info,
@@ -28705,7 +28705,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setImageBias\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageBias
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageBias
                 as *const _zend_internal_arg_info,
@@ -28723,7 +28723,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setImageBiasQuantum\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageBiasQuantum
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageBiasQuantum
                 as *const _zend_internal_arg_info,
@@ -28741,7 +28741,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setImageBluePrimary\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageBluePrimary
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageBluePrimary
                 as *const _zend_internal_arg_info,
@@ -28758,7 +28758,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setImageBorderColor\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageBorderColor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageBorderColor
                 as *const _zend_internal_arg_info,
@@ -28775,7 +28775,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setImageChannelDepth\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageChannelDepth
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageChannelDepth
                 as *const _zend_internal_arg_info,
@@ -28792,7 +28792,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setImageColormapColor\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageColormapColor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageColormapColor
                 as *const _zend_internal_arg_info,
@@ -28809,7 +28809,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setImageColorspace\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageColorspace
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageColorspace
                 as *const _zend_internal_arg_info,
@@ -28826,7 +28826,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setImageDispose\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageDispose
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageDispose
                 as *const _zend_internal_arg_info,
@@ -28843,7 +28843,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setImageExtent\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageExtent
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_sampleImage
                 as *const _zend_internal_arg_info,
@@ -28860,7 +28860,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setImageGreenPrimary\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageGreenPrimary
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageBluePrimary
                 as *const _zend_internal_arg_info,
@@ -28878,7 +28878,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageInterlaceScheme
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageInterlaceScheme
                 as *const _zend_internal_arg_info,
@@ -28895,7 +28895,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setImageProfile\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageProfile
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageProfile
                 as *const _zend_internal_arg_info,
@@ -28912,7 +28912,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setImageRedPrimary\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageRedPrimary
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageBluePrimary
                 as *const _zend_internal_arg_info,
@@ -28930,7 +28930,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageRenderingIntent
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageRenderingIntent
                 as *const _zend_internal_arg_info,
@@ -28948,7 +28948,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageVirtualPixelMethod
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageVirtualPixelMethod
                 as *const _zend_internal_arg_info,
@@ -28965,7 +28965,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setImageWhitePoint\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImageWhitePoint
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageBluePrimary
                 as *const _zend_internal_arg_info,
@@ -28983,7 +28983,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_sigmoidalContrastImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_sigmoidalContrastImage
                 as *const _zend_internal_arg_info,
@@ -29000,7 +29000,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"stereoImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_stereoImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_stereoImage
                 as *const _zend_internal_arg_info,
@@ -29017,7 +29017,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"textureImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_textureImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_textureImage
                 as *const _zend_internal_arg_info,
@@ -29034,7 +29034,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"tintImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_tintImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_tintImage
                 as *const _zend_internal_arg_info,
@@ -29051,7 +29051,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"unsharpMaskImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_unsharpMaskImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_unsharpMaskImage
                 as *const _zend_internal_arg_info,
@@ -29068,7 +29068,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_optimizeImageLayers
                 as *const _zend_internal_arg_info,
@@ -29085,7 +29085,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"addImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_addImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_addImage
                 as *const _zend_internal_arg_info,
@@ -29102,7 +29102,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_addImage
                 as *const _zend_internal_arg_info,
@@ -29119,7 +29119,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"newImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_newImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_newImage
                 as *const _zend_internal_arg_info,
@@ -29136,7 +29136,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"newPseudoImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_newPseudoImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_newPseudoImage
                 as *const _zend_internal_arg_info,
@@ -29153,7 +29153,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getCompression\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getCompression
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getSizeOffset
                 as *const _zend_internal_arg_info,
@@ -29170,7 +29170,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getCompressionQuality\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getCompressionQuality
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getSizeOffset
                 as *const _zend_internal_arg_info,
@@ -29187,7 +29187,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getCopyright\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getCopyright
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick___toString
                 as *const _zend_internal_arg_info,
@@ -29205,7 +29205,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getConfigureOptions\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getConfigureOptions
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_queryFormats
                 as *const _zend_internal_arg_info,
@@ -29223,7 +29223,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFeatures\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getFeatures
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getFeatures
                 as *const _zend_internal_arg_info,
@@ -29241,7 +29241,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFilename\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getFilename
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick___toString
                 as *const _zend_internal_arg_info,
@@ -29258,7 +29258,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFormat\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getFormat
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick___toString
                 as *const _zend_internal_arg_info,
@@ -29275,7 +29275,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getHomeURL\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getHomeURL
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick___toString
                 as *const _zend_internal_arg_info,
@@ -29293,7 +29293,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getInterlaceScheme\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getInterlaceScheme
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getSizeOffset
                 as *const _zend_internal_arg_info,
@@ -29310,7 +29310,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getOption\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getOption
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getOption
                 as *const _zend_internal_arg_info,
@@ -29327,7 +29327,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getPackageName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getPackageName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick___toString
                 as *const _zend_internal_arg_info,
@@ -29345,7 +29345,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getPage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getPage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageGeometry
                 as *const _zend_internal_arg_info,
@@ -29362,7 +29362,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getQuantum\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getQuantum
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getSizeOffset
                 as *const _zend_internal_arg_info,
@@ -29380,7 +29380,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getHdriEnabled\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getHdriEnabled
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_transposeImage
                 as *const _zend_internal_arg_info,
@@ -29398,7 +29398,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getQuantumDepth\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getQuantumDepth
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageGeometry
                 as *const _zend_internal_arg_info,
@@ -29416,7 +29416,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getQuantumRange\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getQuantumRange
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageGeometry
                 as *const _zend_internal_arg_info,
@@ -29434,7 +29434,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getReleaseDate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getReleaseDate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick___toString
                 as *const _zend_internal_arg_info,
@@ -29452,7 +29452,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getResource\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getResource
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getResource
                 as *const _zend_internal_arg_info,
@@ -29470,7 +29470,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getResourceLimit\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getResourceLimit
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getResourceLimit
                 as *const _zend_internal_arg_info,
@@ -29488,7 +29488,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getSamplingFactors\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getSamplingFactors
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageGeometry
                 as *const _zend_internal_arg_info,
@@ -29505,7 +29505,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getSize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getSize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageGeometry
                 as *const _zend_internal_arg_info,
@@ -29522,7 +29522,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getVersion\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getVersion
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageGeometry
                 as *const _zend_internal_arg_info,
@@ -29540,7 +29540,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setBackgroundColor\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setBackgroundColor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageBackgroundColor
                 as *const _zend_internal_arg_info,
@@ -29557,7 +29557,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setCompression\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setCompression
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageCompression
                 as *const _zend_internal_arg_info,
@@ -29574,7 +29574,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setCompressionQuality\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setCompressionQuality
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageCompressionQuality
                 as *const _zend_internal_arg_info,
@@ -29591,7 +29591,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setFilename\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setFilename
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_readImage
                 as *const _zend_internal_arg_info,
@@ -29608,7 +29608,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setFormat\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setFormat
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageFormat
                 as *const _zend_internal_arg_info,
@@ -29625,7 +29625,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setInterlaceScheme\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setInterlaceScheme
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageInterlaceScheme
                 as *const _zend_internal_arg_info,
@@ -29642,7 +29642,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setOption\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setOption
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setOption
                 as *const _zend_internal_arg_info,
@@ -29659,7 +29659,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setPage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setPage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_extentImage
                 as *const _zend_internal_arg_info,
@@ -29676,7 +29676,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setResourceLimit\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setResourceLimit
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setResourceLimit
                 as *const _zend_internal_arg_info,
@@ -29694,7 +29694,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setResolution\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setResolution
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setImageResolution
                 as *const _zend_internal_arg_info,
@@ -29711,7 +29711,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setSamplingFactors\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setSamplingFactors
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setSamplingFactors
                 as *const _zend_internal_arg_info,
@@ -29728,7 +29728,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setSize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setSize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_sampleImage
                 as *const _zend_internal_arg_info,
@@ -29745,7 +29745,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setType\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setType
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setType
                 as *const _zend_internal_arg_info,
@@ -29762,7 +29762,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"key\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getIteratorIndex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_key
                 as *const _zend_internal_arg_info,
@@ -29779,7 +29779,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"next\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_next
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_resetIterator
                 as *const _zend_internal_arg_info,
@@ -29796,7 +29796,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rewind\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_rewind
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_resetIterator
                 as *const _zend_internal_arg_info,
@@ -29813,7 +29813,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"valid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_valid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_transposeImage
                 as *const _zend_internal_arg_info,
@@ -29830,7 +29830,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"current\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_current
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_optimizeImageLayers
                 as *const _zend_internal_arg_info,
@@ -29848,7 +29848,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_brightnessContrastImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_brightnessContrastImage
                 as *const _zend_internal_arg_info,
@@ -29865,7 +29865,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"colorMatrixImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_colorMatrixImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_colorMatrixImage
                 as *const _zend_internal_arg_info,
@@ -29882,7 +29882,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"selectiveBlurImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_selectiveBlurImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_selectiveBlurImage
                 as *const _zend_internal_arg_info,
@@ -29899,7 +29899,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rotationalBlurImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_rotationalBlurImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_rotationalBlurImage
                 as *const _zend_internal_arg_info,
@@ -29916,7 +29916,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"statisticImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_statisticImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_statisticImage
                 as *const _zend_internal_arg_info,
@@ -29933,7 +29933,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"subimageMatch\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_subimageMatch
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_subimageMatch
                 as *const _zend_internal_arg_info,
@@ -29950,7 +29950,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"similarityImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_subimageMatch
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_subimageMatch
                 as *const _zend_internal_arg_info,
@@ -29967,7 +29967,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setRegistry\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setRegistry
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setOption
                 as *const _zend_internal_arg_info,
@@ -29985,7 +29985,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getRegistry\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getRegistry
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getRegistry
                 as *const _zend_internal_arg_info,
@@ -30003,7 +30003,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"listRegistry\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_listRegistry
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_getImageGeometry
                 as *const _zend_internal_arg_info,
@@ -30021,7 +30021,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"morphology\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_morphology
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_morphology
                 as *const _zend_internal_arg_info,
@@ -30038,7 +30038,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"filter\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_filter
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_filter
                 as *const _zend_internal_arg_info,
@@ -30056,7 +30056,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setAntialias\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_setAntialias
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_setAntialias
                 as *const _zend_internal_arg_info,
@@ -30073,7 +30073,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getAntialias\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_getAntialias
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_transposeImage
                 as *const _zend_internal_arg_info,
@@ -30091,7 +30091,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_colorDecisionListImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_colorDecisionListImage
                 as *const _zend_internal_arg_info,
@@ -30109,7 +30109,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_optimizeImageTransparency
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_optimizeImageTransparency
                 as *const _zend_internal_arg_info,
@@ -30126,7 +30126,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"autoGammaImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_autoGammaImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_autoGammaImage
                 as *const _zend_internal_arg_info,
@@ -30143,7 +30143,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"autoOrient\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_autoOrient
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_autoOrient
                 as *const _zend_internal_arg_info,
@@ -30160,7 +30160,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"autoOrientate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_autoOrient
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_autoOrient
                 as *const _zend_internal_arg_info,
@@ -30177,7 +30177,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"compositeImageGravity\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_compositeImageGravity
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_compositeImageGravity
                 as *const _zend_internal_arg_info,
@@ -30194,7 +30194,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"localContrastImage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Imagick_localContrastImage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Imagick_localContrastImage
                 as *const _zend_internal_arg_info,

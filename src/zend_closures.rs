@@ -3067,7 +3067,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Closure___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Closure___construct
                 as *const _zend_internal_arg_info,
@@ -3081,7 +3081,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"bind\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zim_Closure_bind as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zim_Closure_bind,
             ),
             arg_info: &raw const arginfo_class_Closure_bind as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -3096,7 +3096,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"bindTo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zim_Closure_bindTo as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zim_Closure_bindTo,
             ),
             arg_info: &raw const arginfo_class_Closure_bindTo as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -3109,7 +3109,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"call\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zim_Closure_call as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zim_Closure_call,
             ),
             arg_info: &raw const arginfo_class_Closure_call as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -3123,7 +3123,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fromCallable\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Closure_fromCallable
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Closure_fromCallable
                 as *const _zend_internal_arg_info,
@@ -3140,7 +3140,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getCurrent\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Closure_getCurrent
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Closure_getCurrent as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)

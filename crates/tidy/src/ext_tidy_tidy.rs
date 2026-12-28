@@ -8329,7 +8329,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_tidyNode___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_tidyNode___construct
                 as *const _zend_internal_arg_info,
@@ -8346,7 +8346,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasChildren\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_tidyNode_hasChildren
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_tidyNode_hasChildren
                 as *const _zend_internal_arg_info,
@@ -8363,7 +8363,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasSiblings\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_tidyNode_hasSiblings
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_tidyNode_hasChildren
                 as *const _zend_internal_arg_info,
@@ -8380,7 +8380,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isComment\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_tidyNode_isComment
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_tidyNode_hasChildren
                 as *const _zend_internal_arg_info,
@@ -8397,7 +8397,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isHtml\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_tidyNode_isHtml
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_tidyNode_hasChildren
                 as *const _zend_internal_arg_info,
@@ -8414,7 +8414,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isText\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_tidyNode_isText
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_tidyNode_hasChildren
                 as *const _zend_internal_arg_info,
@@ -8431,7 +8431,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isJste\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_tidyNode_isJste
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_tidyNode_hasChildren
                 as *const _zend_internal_arg_info,
@@ -8448,7 +8448,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isAsp\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_tidyNode_isAsp
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_tidyNode_hasChildren
                 as *const _zend_internal_arg_info,
@@ -8465,7 +8465,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isPhp\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_tidyNode_isPhp
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_tidyNode_hasChildren
                 as *const _zend_internal_arg_info,
@@ -8482,7 +8482,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getParent\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_tidyNode_getParent
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_tidyNode_getParent
                 as *const _zend_internal_arg_info,
@@ -8499,7 +8499,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getPreviousSibling\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_tidyNode_getPreviousSibling
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_tidyNode_getParent
                 as *const _zend_internal_arg_info,
@@ -8516,7 +8516,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getNextSibling\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_tidyNode_getNextSibling
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_tidyNode_getParent
                 as *const _zend_internal_arg_info,
@@ -8647,7 +8647,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_tidy___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_tidy___construct
                 as *const _zend_internal_arg_info,
@@ -8664,7 +8664,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getOpt\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_getopt
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_tidy_getOpt
                 as *const _zend_internal_arg_info,
@@ -8681,7 +8681,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"cleanRepair\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_clean_repair
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_tidy_cleanRepair
                 as *const _zend_internal_arg_info,
@@ -8698,7 +8698,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"parseFile\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_tidy_parseFile
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_tidy_parseFile
                 as *const _zend_internal_arg_info,
@@ -8715,7 +8715,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"parseString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_tidy_parseString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_tidy_parseString
                 as *const _zend_internal_arg_info,
@@ -8732,7 +8732,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"repairString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_repair_string
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_tidy_repairString
                 as *const _zend_internal_arg_info,
@@ -8750,7 +8750,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"repairFile\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_repair_file
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_tidy_repairFile
                 as *const _zend_internal_arg_info,
@@ -8768,7 +8768,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"diagnose\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_diagnose
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_tidy_cleanRepair
                 as *const _zend_internal_arg_info,
@@ -8785,7 +8785,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getRelease\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_get_release
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_tidy_getRelease
                 as *const _zend_internal_arg_info,
@@ -8802,7 +8802,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getConfig\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_get_config
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_tidy_getConfig
                 as *const _zend_internal_arg_info,
@@ -8819,7 +8819,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getStatus\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_get_status
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_tidy_getStatus
                 as *const _zend_internal_arg_info,
@@ -8836,7 +8836,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getHtmlVer\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_get_html_ver
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_tidy_getStatus
                 as *const _zend_internal_arg_info,
@@ -8853,7 +8853,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getOptDoc\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_get_opt_doc
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_tidy_getOptDoc
                 as *const _zend_internal_arg_info,
@@ -8870,7 +8870,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isXhtml\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_is_xhtml
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_tidy_cleanRepair
                 as *const _zend_internal_arg_info,
@@ -8887,7 +8887,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isXml\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_is_xml
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_tidy_cleanRepair
                 as *const _zend_internal_arg_info,
@@ -8904,7 +8904,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"root\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_get_root
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_tidy_root
                 as *const _zend_internal_arg_info,
@@ -8921,7 +8921,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"head\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_get_head
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_tidy_root
                 as *const _zend_internal_arg_info,
@@ -8938,7 +8938,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"html\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_get_html
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_tidy_root
                 as *const _zend_internal_arg_info,
@@ -8955,7 +8955,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"body\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_get_body
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_tidy_root
                 as *const _zend_internal_arg_info,
@@ -10337,7 +10337,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"tidy_parse_string\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_parse_string
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_tidy_parse_string
                 as *const _zend_internal_arg_info,
@@ -10354,7 +10354,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"tidy_get_error_buffer\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_get_error_buffer
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_tidy_get_error_buffer
                 as *const _zend_internal_arg_info,
@@ -10371,7 +10371,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"tidy_get_output\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_get_output
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_tidy_get_output
                 as *const _zend_internal_arg_info,
@@ -10388,7 +10388,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"tidy_parse_file\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_parse_file
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_tidy_parse_file
                 as *const _zend_internal_arg_info,
@@ -10405,7 +10405,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"tidy_clean_repair\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_clean_repair
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_tidy_clean_repair
                 as *const _zend_internal_arg_info,
@@ -10422,7 +10422,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"tidy_repair_string\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_repair_string
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_tidy_repair_string
                 as *const _zend_internal_arg_info,
@@ -10439,7 +10439,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"tidy_repair_file\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_repair_file
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_tidy_repair_file
                 as *const _zend_internal_arg_info,
@@ -10456,7 +10456,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"tidy_diagnose\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_diagnose
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_tidy_clean_repair
                 as *const _zend_internal_arg_info,
@@ -10473,7 +10473,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"tidy_get_release\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_get_release
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_tidy_get_release
                 as *const _zend_internal_arg_info,
@@ -10490,7 +10490,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"tidy_get_opt_doc\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_get_opt_doc
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_tidy_get_opt_doc
                 as *const _zend_internal_arg_info,
@@ -10507,7 +10507,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"tidy_get_config\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_get_config
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_tidy_get_config
                 as *const _zend_internal_arg_info,
@@ -10524,7 +10524,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"tidy_get_status\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_get_status
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_tidy_get_status
                 as *const _zend_internal_arg_info,
@@ -10541,7 +10541,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"tidy_get_html_ver\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_get_html_ver
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_tidy_get_status
                 as *const _zend_internal_arg_info,
@@ -10558,7 +10558,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"tidy_is_xhtml\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_is_xhtml
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_tidy_clean_repair
                 as *const _zend_internal_arg_info,
@@ -10575,7 +10575,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"tidy_is_xml\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_is_xml
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_tidy_clean_repair
                 as *const _zend_internal_arg_info,
@@ -10592,7 +10592,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"tidy_error_count\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_error_count
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_tidy_get_status
                 as *const _zend_internal_arg_info,
@@ -10609,7 +10609,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"tidy_warning_count\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_warning_count
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_tidy_get_status
                 as *const _zend_internal_arg_info,
@@ -10626,7 +10626,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"tidy_access_count\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_access_count
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_tidy_get_status
                 as *const _zend_internal_arg_info,
@@ -10643,7 +10643,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"tidy_config_count\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_config_count
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_tidy_get_status
                 as *const _zend_internal_arg_info,
@@ -10660,7 +10660,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"tidy_getopt\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_getopt
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_tidy_getopt as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -10676,7 +10676,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"tidy_get_root\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_get_root
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_tidy_get_root as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -10692,7 +10692,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"tidy_get_html\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_get_html
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_tidy_get_root as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -10708,7 +10708,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"tidy_get_head\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_get_head
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_tidy_get_root as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -10724,7 +10724,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"tidy_get_body\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_tidy_get_body
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_tidy_get_root as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)

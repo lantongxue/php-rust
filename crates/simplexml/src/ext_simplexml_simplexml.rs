@@ -7206,7 +7206,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xpath\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SimpleXMLElement_xpath
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SimpleXMLElement_xpath
                 as *const _zend_internal_arg_info,
@@ -7224,7 +7224,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SimpleXMLElement_registerXPathNamespace
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SimpleXMLElement_registerXPathNamespace
                 as *const _zend_internal_arg_info,
@@ -7241,7 +7241,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"asXML\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SimpleXMLElement_asXML
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SimpleXMLElement_asXML
                 as *const _zend_internal_arg_info,
@@ -7258,7 +7258,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"saveXML\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SimpleXMLElement_asXML
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SimpleXMLElement_asXML
                 as *const _zend_internal_arg_info,
@@ -7275,7 +7275,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getNamespaces\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SimpleXMLElement_getNamespaces
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SimpleXMLElement_getNamespaces
                 as *const _zend_internal_arg_info,
@@ -7292,7 +7292,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getDocNamespaces\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SimpleXMLElement_getDocNamespaces
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SimpleXMLElement_getDocNamespaces
                 as *const _zend_internal_arg_info,
@@ -7309,7 +7309,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"children\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SimpleXMLElement_children
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SimpleXMLElement_children
                 as *const _zend_internal_arg_info,
@@ -7326,7 +7326,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"attributes\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SimpleXMLElement_attributes
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SimpleXMLElement_children
                 as *const _zend_internal_arg_info,
@@ -7343,7 +7343,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SimpleXMLElement___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SimpleXMLElement___construct
                 as *const _zend_internal_arg_info,
@@ -7360,7 +7360,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"addChild\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SimpleXMLElement_addChild
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SimpleXMLElement_addChild
                 as *const _zend_internal_arg_info,
@@ -7377,7 +7377,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"addAttribute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SimpleXMLElement_addAttribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SimpleXMLElement_addAttribute
                 as *const _zend_internal_arg_info,
@@ -7394,7 +7394,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SimpleXMLElement_getName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SimpleXMLElement_getName
                 as *const _zend_internal_arg_info,
@@ -7411,7 +7411,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__toString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SimpleXMLElement___toString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SimpleXMLElement___toString
                 as *const _zend_internal_arg_info,
@@ -7428,7 +7428,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__debugInfo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SimpleXMLElement___debugInfo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SimpleXMLElement___debugInfo
                 as *const _zend_internal_arg_info,
@@ -7445,7 +7445,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"count\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SimpleXMLElement_count
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SimpleXMLElement_count
                 as *const _zend_internal_arg_info,
@@ -7462,7 +7462,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rewind\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SimpleXMLElement_rewind
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SimpleXMLElement_rewind
                 as *const _zend_internal_arg_info,
@@ -7479,7 +7479,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"valid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SimpleXMLElement_valid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SimpleXMLElement_valid
                 as *const _zend_internal_arg_info,
@@ -7496,7 +7496,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"current\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SimpleXMLElement_current
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SimpleXMLElement_current
                 as *const _zend_internal_arg_info,
@@ -7513,7 +7513,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"key\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SimpleXMLElement_key
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SimpleXMLElement_getName
                 as *const _zend_internal_arg_info,
@@ -7530,7 +7530,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"next\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SimpleXMLElement_next
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SimpleXMLElement_rewind
                 as *const _zend_internal_arg_info,
@@ -7547,7 +7547,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasChildren\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SimpleXMLElement_hasChildren
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SimpleXMLElement_valid
                 as *const _zend_internal_arg_info,
@@ -7564,7 +7564,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getChildren\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SimpleXMLElement_getChildren
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SimpleXMLElement_getChildren
                 as *const _zend_internal_arg_info,
@@ -9216,7 +9216,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"simplexml_load_file\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_simplexml_load_file
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_simplexml_load_file
                 as *const _zend_internal_arg_info,
@@ -9233,7 +9233,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"simplexml_load_string\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_simplexml_load_string
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_simplexml_load_string
                 as *const _zend_internal_arg_info,
@@ -9250,7 +9250,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"simplexml_import_dom\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_simplexml_import_dom
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_simplexml_import_dom
                 as *const _zend_internal_arg_info,

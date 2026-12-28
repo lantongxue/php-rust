@@ -27813,7 +27813,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Node___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMDocumentFragment___construct
                 as *const _zend_internal_arg_info,
@@ -27830,7 +27830,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"item\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_TokenList_item
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_TokenList_item
                 as *const _zend_internal_arg_info,
@@ -27847,7 +27847,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"contains\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_TokenList_contains
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_TokenList_contains
                 as *const _zend_internal_arg_info,
@@ -27864,7 +27864,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"add\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_TokenList_add
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_TokenList_add
                 as *const _zend_internal_arg_info,
@@ -27881,7 +27881,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"remove\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_TokenList_remove
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_TokenList_add
                 as *const _zend_internal_arg_info,
@@ -27898,7 +27898,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"toggle\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_TokenList_toggle
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_TokenList_toggle
                 as *const _zend_internal_arg_info,
@@ -27915,7 +27915,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"replace\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_TokenList_replace
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_TokenList_replace
                 as *const _zend_internal_arg_info,
@@ -27932,7 +27932,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"supports\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_TokenList_supports
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_TokenList_contains
                 as *const _zend_internal_arg_info,
@@ -27949,7 +27949,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"count\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_TokenList_count
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Node_getLineNo
                 as *const _zend_internal_arg_info,
@@ -27966,7 +27966,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getIterator\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_TokenList_getIterator
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNodeList_getIterator
                 as *const _zend_internal_arg_info,
@@ -28683,7 +28683,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_XPath___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_XPath___construct
                 as *const _zend_internal_arg_info,
@@ -28700,7 +28700,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"evaluate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_XPath_evaluate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_XPath_evaluate
                 as *const _zend_internal_arg_info,
@@ -28717,7 +28717,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"query\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_XPath_query
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_XPath_query
                 as *const _zend_internal_arg_info,
@@ -28734,7 +28734,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"registerNamespace\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMXPath_registerNamespace
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_XPath_registerNamespace
                 as *const _zend_internal_arg_info,
@@ -28751,7 +28751,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"registerPhpFunctions\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMXPath_registerPhpFunctions
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_XPath_registerPhpFunctions
                 as *const _zend_internal_arg_info,
@@ -28768,7 +28768,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"registerPhpFunctionNS\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMXPath_registerPhpFunctionNS
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMXPath_registerPhpFunctionNS
                 as *const _zend_internal_arg_info,
@@ -28785,7 +28785,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"quote\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMXPath_quote
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMXPath_quote
                 as *const _zend_internal_arg_info,
@@ -29728,7 +29728,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMXPath___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMXPath___construct
                 as *const _zend_internal_arg_info,
@@ -29745,7 +29745,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"evaluate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMXPath_evaluate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMXPath_evaluate
                 as *const _zend_internal_arg_info,
@@ -29762,7 +29762,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"query\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMXPath_query
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMXPath_evaluate
                 as *const _zend_internal_arg_info,
@@ -29779,7 +29779,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"registerNamespace\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMXPath_registerNamespace
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMXPath_registerNamespace
                 as *const _zend_internal_arg_info,
@@ -29796,7 +29796,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"registerPhpFunctions\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMXPath_registerPhpFunctions
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMXPath_registerPhpFunctions
                 as *const _zend_internal_arg_info,
@@ -29813,7 +29813,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"registerPhpFunctionNS\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMXPath_registerPhpFunctionNS
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMXPath_registerPhpFunctionNS
                 as *const _zend_internal_arg_info,
@@ -29830,7 +29830,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"quote\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMXPath_quote
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMXPath_quote
                 as *const _zend_internal_arg_info,
@@ -30350,7 +30350,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMProcessingInstruction___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMAttr___construct
                 as *const _zend_internal_arg_info,
@@ -30498,7 +30498,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMEntityReference___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMDocument_createEntityReference
                 as *const _zend_internal_arg_info,
@@ -30598,7 +30598,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"remove\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_remove
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMChildNode_remove
                 as *const _zend_internal_arg_info,
@@ -30615,7 +30615,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"before\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_before
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_ParentNode_append
                 as *const _zend_internal_arg_info,
@@ -30632,7 +30632,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"after\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_after
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_ParentNode_append
                 as *const _zend_internal_arg_info,
@@ -30649,7 +30649,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"replaceWith\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_replaceWith
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_ParentNode_append
                 as *const _zend_internal_arg_info,
@@ -30802,7 +30802,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMCdataSection___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMCdataSection___construct
                 as *const _zend_internal_arg_info,
@@ -30902,7 +30902,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMComment___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMComment___construct
                 as *const _zend_internal_arg_info,
@@ -31002,7 +31002,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"splitText\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMText_splitText
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Text_splitText
                 as *const _zend_internal_arg_info,
@@ -31109,7 +31109,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMText___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMComment___construct
                 as *const _zend_internal_arg_info,
@@ -31127,7 +31127,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMText_isWhitespaceInElementContent
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNode_hasAttributes
                 as *const _zend_internal_arg_info,
@@ -31145,7 +31145,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMText_isWhitespaceInElementContent
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNode_hasAttributes
                 as *const _zend_internal_arg_info,
@@ -31162,7 +31162,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"splitText\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMText_splitText
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMText_splitText
                 as *const _zend_internal_arg_info,
@@ -31312,7 +31312,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasAttributes\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNode_hasAttributes
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Node_hasChildNodes
                 as *const _zend_internal_arg_info,
@@ -31329,7 +31329,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getAttributeNames\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_getAttributeNames
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNode___sleep
                 as *const _zend_internal_arg_info,
@@ -31346,7 +31346,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getAttribute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_getAttribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Element_getAttribute
                 as *const _zend_internal_arg_info,
@@ -31363,7 +31363,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getAttributeNS\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_getAttributeNS
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Element_getAttributeNS
                 as *const _zend_internal_arg_info,
@@ -31380,7 +31380,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setAttribute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_setAttribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Element_setAttribute
                 as *const _zend_internal_arg_info,
@@ -31397,7 +31397,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setAttributeNS\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_setAttributeNS
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Element_setAttributeNS
                 as *const _zend_internal_arg_info,
@@ -31414,7 +31414,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"removeAttribute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Element_removeAttribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Element_removeAttribute
                 as *const _zend_internal_arg_info,
@@ -31431,7 +31431,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"removeAttributeNS\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_removeAttributeNS
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Element_removeAttributeNS
                 as *const _zend_internal_arg_info,
@@ -31448,7 +31448,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"toggleAttribute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_toggleAttribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMElement_toggleAttribute
                 as *const _zend_internal_arg_info,
@@ -31465,7 +31465,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasAttribute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_hasAttribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Element_hasAttribute
                 as *const _zend_internal_arg_info,
@@ -31482,7 +31482,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasAttributeNS\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_hasAttributeNS
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Element_hasAttributeNS
                 as *const _zend_internal_arg_info,
@@ -31499,7 +31499,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getAttributeNode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_getAttributeNode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_NamedNodeMap_getNamedItem
                 as *const _zend_internal_arg_info,
@@ -31516,7 +31516,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getAttributeNodeNS\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_getAttributeNodeNS
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_NamedNodeMap_getNamedItemNS
                 as *const _zend_internal_arg_info,
@@ -31533,7 +31533,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setAttributeNode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Element_setAttributeNodeNS
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Element_setAttributeNode
                 as *const _zend_internal_arg_info,
@@ -31550,7 +31550,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setAttributeNodeNS\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Element_setAttributeNodeNS
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Element_setAttributeNode
                 as *const _zend_internal_arg_info,
@@ -31567,7 +31567,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"removeAttributeNode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Element_removeAttributeNode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Element_removeAttributeNode
                 as *const _zend_internal_arg_info,
@@ -31584,7 +31584,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getElementsByTagName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Element_getElementsByTagName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Element_getElementsByTagName
                 as *const _zend_internal_arg_info,
@@ -31602,7 +31602,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Element_getElementsByTagNameNS
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Element_getElementsByTagNameNS
                 as *const _zend_internal_arg_info,
@@ -31620,7 +31620,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Element_getElementsByClassName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Element_getElementsByClassName
                 as *const _zend_internal_arg_info,
@@ -31637,7 +31637,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"insertAdjacentElement\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Element_insertAdjacentElement
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Element_insertAdjacentElement
                 as *const _zend_internal_arg_info,
@@ -31654,7 +31654,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"insertAdjacentText\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Element_insertAdjacentText
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Element_insertAdjacentText
                 as *const _zend_internal_arg_info,
@@ -31671,7 +31671,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"insertAdjacentHTML\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Element_insertAdjacentHTML
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Element_insertAdjacentHTML
                 as *const _zend_internal_arg_info,
@@ -31688,7 +31688,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setIdAttribute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_setIdAttribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Element_setIdAttribute
                 as *const _zend_internal_arg_info,
@@ -31705,7 +31705,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setIdAttributeNS\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Element_setIdAttributeNS
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Element_setIdAttributeNS
                 as *const _zend_internal_arg_info,
@@ -31722,7 +31722,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setIdAttributeNode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Element_setIdAttributeNode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Element_setIdAttributeNode
                 as *const _zend_internal_arg_info,
@@ -31739,7 +31739,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"remove\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_remove
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMChildNode_remove
                 as *const _zend_internal_arg_info,
@@ -31756,7 +31756,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"before\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_before
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_ParentNode_append
                 as *const _zend_internal_arg_info,
@@ -31773,7 +31773,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"after\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_after
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_ParentNode_append
                 as *const _zend_internal_arg_info,
@@ -31790,7 +31790,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"replaceWith\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_replaceWith
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_ParentNode_append
                 as *const _zend_internal_arg_info,
@@ -31807,7 +31807,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"append\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_append
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_ParentNode_append
                 as *const _zend_internal_arg_info,
@@ -31824,7 +31824,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"prepend\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_prepend
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_ParentNode_append
                 as *const _zend_internal_arg_info,
@@ -31841,7 +31841,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"replaceChildren\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_replaceChildren
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_ParentNode_append
                 as *const _zend_internal_arg_info,
@@ -31858,7 +31858,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"querySelector\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Element_querySelector
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_ParentNode_querySelector
                 as *const _zend_internal_arg_info,
@@ -31875,7 +31875,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"querySelectorAll\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Element_querySelectorAll
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_ParentNode_querySelectorAll
                 as *const _zend_internal_arg_info,
@@ -31892,7 +31892,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"closest\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Element_closest
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_ParentNode_querySelector
                 as *const _zend_internal_arg_info,
@@ -31909,7 +31909,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"matches\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Element_matches
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Element_matches
                 as *const _zend_internal_arg_info,
@@ -31926,7 +31926,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getInScopeNamespaces\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Element_getInScopeNamespaces
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNode___sleep
                 as *const _zend_internal_arg_info,
@@ -31944,7 +31944,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Element_getDescendantNamespaces
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNode___sleep
                 as *const _zend_internal_arg_info,
@@ -31961,7 +31961,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rename\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Element_rename
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Element_rename
                 as *const _zend_internal_arg_info,
@@ -35098,7 +35098,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMElement___construct
                 as *const _zend_internal_arg_info,
@@ -35115,7 +35115,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getAttribute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_getAttribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMElement_getAttribute
                 as *const _zend_internal_arg_info,
@@ -35132,7 +35132,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getAttributeNames\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_getAttributeNames
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNode___sleep
                 as *const _zend_internal_arg_info,
@@ -35149,7 +35149,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getAttributeNS\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_getAttributeNS
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMElement_getAttributeNS
                 as *const _zend_internal_arg_info,
@@ -35166,7 +35166,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getAttributeNode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_getAttributeNode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMElement_getAttributeNode
                 as *const _zend_internal_arg_info,
@@ -35183,7 +35183,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getAttributeNodeNS\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_getAttributeNodeNS
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMElement_getAttributeNodeNS
                 as *const _zend_internal_arg_info,
@@ -35200,7 +35200,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getElementsByTagName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_getElementsByTagName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMElement_getElementsByTagName
                 as *const _zend_internal_arg_info,
@@ -35218,7 +35218,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_getElementsByTagNameNS
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMElement_getElementsByTagNameNS
                 as *const _zend_internal_arg_info,
@@ -35235,7 +35235,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasAttribute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_hasAttribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMElement_hasAttribute
                 as *const _zend_internal_arg_info,
@@ -35252,7 +35252,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasAttributeNS\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_hasAttributeNS
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMElement_hasAttributeNS
                 as *const _zend_internal_arg_info,
@@ -35269,7 +35269,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"removeAttribute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_removeAttribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMElement_hasAttribute
                 as *const _zend_internal_arg_info,
@@ -35286,7 +35286,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"removeAttributeNS\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_removeAttributeNS
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMElement_removeAttributeNS
                 as *const _zend_internal_arg_info,
@@ -35303,7 +35303,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"removeAttributeNode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_removeAttributeNode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMElement_removeAttributeNode
                 as *const _zend_internal_arg_info,
@@ -35320,7 +35320,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setAttribute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_setAttribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMElement_setAttribute
                 as *const _zend_internal_arg_info,
@@ -35337,7 +35337,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setAttributeNS\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_setAttributeNS
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMElement_setAttributeNS
                 as *const _zend_internal_arg_info,
@@ -35354,7 +35354,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setAttributeNode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_setAttributeNode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMElement_removeAttributeNode
                 as *const _zend_internal_arg_info,
@@ -35371,7 +35371,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setAttributeNodeNS\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_setAttributeNodeNS
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMElement_removeAttributeNode
                 as *const _zend_internal_arg_info,
@@ -35388,7 +35388,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setIdAttribute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_setIdAttribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMElement_setIdAttribute
                 as *const _zend_internal_arg_info,
@@ -35405,7 +35405,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setIdAttributeNS\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_setIdAttributeNS
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMElement_setIdAttributeNS
                 as *const _zend_internal_arg_info,
@@ -35422,7 +35422,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setIdAttributeNode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_setIdAttributeNode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMElement_setIdAttributeNode
                 as *const _zend_internal_arg_info,
@@ -35439,7 +35439,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"toggleAttribute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_toggleAttribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMElement_toggleAttribute
                 as *const _zend_internal_arg_info,
@@ -35456,7 +35456,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"remove\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_remove
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMChildNode_remove
                 as *const _zend_internal_arg_info,
@@ -35473,7 +35473,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"before\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_before
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMParentNode_append
                 as *const _zend_internal_arg_info,
@@ -35490,7 +35490,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"after\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_after
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMParentNode_append
                 as *const _zend_internal_arg_info,
@@ -35507,7 +35507,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"replaceWith\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_replaceWith
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMParentNode_append
                 as *const _zend_internal_arg_info,
@@ -35524,7 +35524,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"append\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_append
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMParentNode_append
                 as *const _zend_internal_arg_info,
@@ -35541,7 +35541,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"prepend\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_prepend
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMParentNode_append
                 as *const _zend_internal_arg_info,
@@ -35558,7 +35558,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"replaceChildren\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_replaceChildren
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMParentNode_append
                 as *const _zend_internal_arg_info,
@@ -35575,7 +35575,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"insertAdjacentElement\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_insertAdjacentElement
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMElement_insertAdjacentElement
                 as *const _zend_internal_arg_info,
@@ -35592,7 +35592,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"insertAdjacentText\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_insertAdjacentText
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMElement_insertAdjacentText
                 as *const _zend_internal_arg_info,
@@ -37958,7 +37958,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isId\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMAttr_isId
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Node_hasChildNodes
                 as *const _zend_internal_arg_info,
@@ -37975,7 +37975,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rename\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Element_rename
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Element_rename
                 as *const _zend_internal_arg_info,
@@ -38005,7 +38005,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMAttr___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMAttr___construct
                 as *const _zend_internal_arg_info,
@@ -38022,7 +38022,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isId\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMAttr_isId
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNode_hasAttributes
                 as *const _zend_internal_arg_info,
@@ -38052,7 +38052,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"substringData\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMCharacterData_substringData
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_CharacterData_substringData
                 as *const _zend_internal_arg_info,
@@ -38069,7 +38069,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"appendData\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_CharacterData_appendData
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_CharacterData_appendData
                 as *const _zend_internal_arg_info,
@@ -38086,7 +38086,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"insertData\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_CharacterData_insertData
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_CharacterData_insertData
                 as *const _zend_internal_arg_info,
@@ -38103,7 +38103,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"deleteData\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_CharacterData_deleteData
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_CharacterData_deleteData
                 as *const _zend_internal_arg_info,
@@ -38120,7 +38120,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"replaceData\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_CharacterData_replaceData
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_CharacterData_replaceData
                 as *const _zend_internal_arg_info,
@@ -38137,7 +38137,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"remove\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_remove
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMChildNode_remove
                 as *const _zend_internal_arg_info,
@@ -38154,7 +38154,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"before\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_before
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_ParentNode_append
                 as *const _zend_internal_arg_info,
@@ -38171,7 +38171,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"after\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_after
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_ParentNode_append
                 as *const _zend_internal_arg_info,
@@ -38188,7 +38188,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"replaceWith\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_replaceWith
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_ParentNode_append
                 as *const _zend_internal_arg_info,
@@ -38948,7 +38948,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"appendData\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMCharacterData_appendData
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMCharacterData_appendData
                 as *const _zend_internal_arg_info,
@@ -38965,7 +38965,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"substringData\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMCharacterData_substringData
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMCharacterData_substringData
                 as *const _zend_internal_arg_info,
@@ -38982,7 +38982,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"insertData\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMCharacterData_insertData
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMCharacterData_insertData
                 as *const _zend_internal_arg_info,
@@ -38999,7 +38999,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"deleteData\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMCharacterData_deleteData
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMCharacterData_deleteData
                 as *const _zend_internal_arg_info,
@@ -39016,7 +39016,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"replaceData\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMCharacterData_replaceData
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMCharacterData_replaceData
                 as *const _zend_internal_arg_info,
@@ -39033,7 +39033,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"replaceWith\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_replaceWith
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMParentNode_append
                 as *const _zend_internal_arg_info,
@@ -39050,7 +39050,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"remove\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_remove
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMChildNode_remove
                 as *const _zend_internal_arg_info,
@@ -39067,7 +39067,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"before\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_before
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMParentNode_append
                 as *const _zend_internal_arg_info,
@@ -39084,7 +39084,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"after\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_after
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMParentNode_append
                 as *const _zend_internal_arg_info,
@@ -39816,7 +39816,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"item\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNodeList_item
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_HTMLCollection_item
                 as *const _zend_internal_arg_info,
@@ -39833,7 +39833,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"namedItem\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_HTMLCollection_namedItem
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_HTMLCollection_namedItem
                 as *const _zend_internal_arg_info,
@@ -39850,7 +39850,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"count\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNodeList_count
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Node_getLineNo
                 as *const _zend_internal_arg_info,
@@ -39867,7 +39867,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getIterator\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNodeList_getIterator
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNodeList_getIterator
                 as *const _zend_internal_arg_info,
@@ -40051,7 +40051,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"item\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNamedNodeMap_item
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_DtdNamedNodeMap_item
                 as *const _zend_internal_arg_info,
@@ -40068,7 +40068,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getNamedItem\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNamedNodeMap_getNamedItem
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_DtdNamedNodeMap_getNamedItem
                 as *const _zend_internal_arg_info,
@@ -40085,7 +40085,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getNamedItemNS\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNamedNodeMap_getNamedItemNS
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_DtdNamedNodeMap_getNamedItemNS
                 as *const _zend_internal_arg_info,
@@ -40102,7 +40102,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"count\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNamedNodeMap_count
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Node_getLineNo
                 as *const _zend_internal_arg_info,
@@ -40119,7 +40119,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getIterator\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNamedNodeMap_getIterator
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNodeList_getIterator
                 as *const _zend_internal_arg_info,
@@ -40416,7 +40416,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"item\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNamedNodeMap_item
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_NamedNodeMap_item
                 as *const _zend_internal_arg_info,
@@ -40433,7 +40433,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getNamedItem\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNamedNodeMap_getNamedItem
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_NamedNodeMap_getNamedItem
                 as *const _zend_internal_arg_info,
@@ -40450,7 +40450,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getNamedItemNS\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNamedNodeMap_getNamedItemNS
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_NamedNodeMap_getNamedItemNS
                 as *const _zend_internal_arg_info,
@@ -40467,7 +40467,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"count\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNamedNodeMap_count
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Node_getLineNo
                 as *const _zend_internal_arg_info,
@@ -40484,7 +40484,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getIterator\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNamedNodeMap_getIterator
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNodeList_getIterator
                 as *const _zend_internal_arg_info,
@@ -40591,7 +40591,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getNamedItem\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNamedNodeMap_getNamedItem
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNamedNodeMap_getNamedItem
                 as *const _zend_internal_arg_info,
@@ -40608,7 +40608,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getNamedItemNS\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNamedNodeMap_getNamedItemNS
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNamedNodeMap_getNamedItemNS
                 as *const _zend_internal_arg_info,
@@ -40625,7 +40625,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"item\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNamedNodeMap_item
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNamedNodeMap_item
                 as *const _zend_internal_arg_info,
@@ -40642,7 +40642,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"count\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNamedNodeMap_count
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNode_getLineNo
                 as *const _zend_internal_arg_info,
@@ -40659,7 +40659,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getIterator\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNamedNodeMap_getIterator
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNodeList_getIterator
                 as *const _zend_internal_arg_info,
@@ -41018,7 +41018,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"count\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNodeList_count
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Node_getLineNo
                 as *const _zend_internal_arg_info,
@@ -41035,7 +41035,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getIterator\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNodeList_getIterator
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNodeList_getIterator
                 as *const _zend_internal_arg_info,
@@ -41052,7 +41052,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"item\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNodeList_item
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_NodeList_item
                 as *const _zend_internal_arg_info,
@@ -41159,7 +41159,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"count\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNodeList_count
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNode_getLineNo
                 as *const _zend_internal_arg_info,
@@ -41176,7 +41176,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getIterator\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNodeList_getIterator
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNodeList_getIterator
                 as *const _zend_internal_arg_info,
@@ -41193,7 +41193,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"item\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNodeList_item
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNodeList_item
                 as *const _zend_internal_arg_info,
@@ -41293,7 +41293,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createEmpty\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_XMLDocument_createEmpty
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_XMLDocument_createEmpty
                 as *const _zend_internal_arg_info,
@@ -41311,7 +41311,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createFromFile\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_XMLDocument_createFromFile
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_XMLDocument_createFromFile
                 as *const _zend_internal_arg_info,
@@ -41329,7 +41329,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createFromString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_XMLDocument_createFromString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_XMLDocument_createFromString
                 as *const _zend_internal_arg_info,
@@ -41347,7 +41347,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createEntityReference\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_createEntityReference
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_XMLDocument_createEntityReference
                 as *const _zend_internal_arg_info,
@@ -41364,7 +41364,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"validate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_validate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Node_hasChildNodes
                 as *const _zend_internal_arg_info,
@@ -41381,7 +41381,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xinclude\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_XMLDocument_xinclude
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_XMLDocument_xinclude
                 as *const _zend_internal_arg_info,
@@ -41398,7 +41398,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"saveXml\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_XMLDocument_saveXml
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_HTMLDocument_saveXml
                 as *const _zend_internal_arg_info,
@@ -41415,7 +41415,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"saveXmlFile\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_save
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_HTMLDocument_saveXmlFile
                 as *const _zend_internal_arg_info,
@@ -42310,7 +42310,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createEmpty\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_HTMLDocument_createEmpty
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_HTMLDocument_createEmpty
                 as *const _zend_internal_arg_info,
@@ -42328,7 +42328,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createFromFile\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_HTMLDocument_createFromFile
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_HTMLDocument_createFromFile
                 as *const _zend_internal_arg_info,
@@ -42346,7 +42346,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createFromString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_HTMLDocument_createFromString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_HTMLDocument_createFromString
                 as *const _zend_internal_arg_info,
@@ -42364,7 +42364,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"saveXml\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_XMLDocument_saveXml
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_HTMLDocument_saveXml
                 as *const _zend_internal_arg_info,
@@ -42381,7 +42381,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"saveXmlFile\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_save
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_HTMLDocument_saveXmlFile
                 as *const _zend_internal_arg_info,
@@ -42398,7 +42398,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"saveHtml\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_HTMLDocument_saveHtml
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_HTMLDocument_saveHtml
                 as *const _zend_internal_arg_info,
@@ -42415,7 +42415,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"saveHtmlFile\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_HTMLDocument_saveHtmlFile
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_HTMLDocument_saveHtmlFile
                 as *const _zend_internal_arg_info,
@@ -43017,7 +43017,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMDocument___construct
                 as *const _zend_internal_arg_info,
@@ -43034,7 +43034,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createAttribute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_createAttribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMDocument_createAttribute
                 as *const _zend_internal_arg_info,
@@ -43051,7 +43051,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createAttributeNS\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_createAttributeNS
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMDocument_createAttributeNS
                 as *const _zend_internal_arg_info,
@@ -43068,7 +43068,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createCDATASection\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_createCDATASection
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMCdataSection___construct
                 as *const _zend_internal_arg_info,
@@ -43085,7 +43085,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createComment\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_createComment
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMDocument_createComment
                 as *const _zend_internal_arg_info,
@@ -43103,7 +43103,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_createDocumentFragment
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMDocument_createDocumentFragment
                 as *const _zend_internal_arg_info,
@@ -43120,7 +43120,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createElement\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_createElement
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMDocument_createElement
                 as *const _zend_internal_arg_info,
@@ -43137,7 +43137,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createElementNS\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_createElementNS
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMDocument_createElementNS
                 as *const _zend_internal_arg_info,
@@ -43154,7 +43154,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createEntityReference\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_createEntityReference
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMDocument_createEntityReference
                 as *const _zend_internal_arg_info,
@@ -43172,7 +43172,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_createProcessingInstruction
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMDocument_createProcessingInstruction
                 as *const _zend_internal_arg_info,
@@ -43189,7 +43189,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createTextNode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_createTextNode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMDocument_createTextNode
                 as *const _zend_internal_arg_info,
@@ -43206,7 +43206,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getElementById\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_getElementById
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMDocument_getElementById
                 as *const _zend_internal_arg_info,
@@ -43223,7 +43223,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getElementsByTagName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_getElementsByTagName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMElement_getElementsByTagName
                 as *const _zend_internal_arg_info,
@@ -43241,7 +43241,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_getElementsByTagNameNS
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMElement_getElementsByTagNameNS
                 as *const _zend_internal_arg_info,
@@ -43258,7 +43258,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"importNode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_importNode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMDocument_importNode
                 as *const _zend_internal_arg_info,
@@ -43275,7 +43275,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"load\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_load
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMDocument_load
                 as *const _zend_internal_arg_info,
@@ -43292,7 +43292,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"loadXML\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_loadXML
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMDocument_loadXML
                 as *const _zend_internal_arg_info,
@@ -43309,7 +43309,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"normalizeDocument\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_normalizeDocument
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNode_normalize
                 as *const _zend_internal_arg_info,
@@ -43326,7 +43326,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"registerNodeClass\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_registerNodeClass
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMDocument_registerNodeClass
                 as *const _zend_internal_arg_info,
@@ -43343,7 +43343,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"save\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_save
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMDocument_save
                 as *const _zend_internal_arg_info,
@@ -43360,7 +43360,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"loadHTML\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_loadHTML
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMDocument_loadHTML
                 as *const _zend_internal_arg_info,
@@ -43377,7 +43377,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"loadHTMLFile\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_loadHTMLFile
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMDocument_loadHTMLFile
                 as *const _zend_internal_arg_info,
@@ -43394,7 +43394,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"saveHTML\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_saveHTML
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMDocument_saveHTML
                 as *const _zend_internal_arg_info,
@@ -43411,7 +43411,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"saveHTMLFile\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_saveHTMLFile
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMDocument_saveHTMLFile
                 as *const _zend_internal_arg_info,
@@ -43428,7 +43428,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"saveXML\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_saveXML
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMDocument_saveXML
                 as *const _zend_internal_arg_info,
@@ -43445,7 +43445,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"schemaValidate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_schemaValidate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMDocument_schemaValidate
                 as *const _zend_internal_arg_info,
@@ -43462,7 +43462,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"schemaValidateSource\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_schemaValidateSource
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMDocument_schemaValidateSource
                 as *const _zend_internal_arg_info,
@@ -43479,7 +43479,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"relaxNGValidate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_relaxNGValidate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMDocument_relaxNGValidate
                 as *const _zend_internal_arg_info,
@@ -43496,7 +43496,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"relaxNGValidateSource\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_relaxNGValidateSource
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMDocument_relaxNGValidateSource
                 as *const _zend_internal_arg_info,
@@ -43513,7 +43513,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"validate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_validate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNode_hasAttributes
                 as *const _zend_internal_arg_info,
@@ -43530,7 +43530,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xinclude\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_xinclude
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMDocument_xinclude
                 as *const _zend_internal_arg_info,
@@ -43547,7 +43547,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"adoptNode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_adoptNode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMDocument_adoptNode
                 as *const _zend_internal_arg_info,
@@ -43564,7 +43564,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"append\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_append
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMParentNode_append
                 as *const _zend_internal_arg_info,
@@ -43581,7 +43581,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"prepend\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_prepend
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMParentNode_append
                 as *const _zend_internal_arg_info,
@@ -43598,7 +43598,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"replaceChildren\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_replaceChildren
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMParentNode_append
                 as *const _zend_internal_arg_info,
@@ -46427,7 +46427,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getElementsByTagName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Element_getElementsByTagName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Element_getElementsByTagName
                 as *const _zend_internal_arg_info,
@@ -46445,7 +46445,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Element_getElementsByTagNameNS
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Element_getElementsByTagNameNS
                 as *const _zend_internal_arg_info,
@@ -46463,7 +46463,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Element_getElementsByClassName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Element_getElementsByClassName
                 as *const _zend_internal_arg_info,
@@ -46480,7 +46480,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createElement\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Document_createElement
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Document_createElement
                 as *const _zend_internal_arg_info,
@@ -46497,7 +46497,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createElementNS\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Document_createElementNS
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Document_createElementNS
                 as *const _zend_internal_arg_info,
@@ -46515,7 +46515,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_createDocumentFragment
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Document_createDocumentFragment
                 as *const _zend_internal_arg_info,
@@ -46532,7 +46532,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createTextNode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_createTextNode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Document_createTextNode
                 as *const _zend_internal_arg_info,
@@ -46549,7 +46549,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createCDATASection\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_createCDATASection
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Document_createCDATASection
                 as *const _zend_internal_arg_info,
@@ -46566,7 +46566,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createComment\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_createComment
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Document_createComment
                 as *const _zend_internal_arg_info,
@@ -46584,7 +46584,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Document_createProcessingInstruction
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Document_createProcessingInstruction
                 as *const _zend_internal_arg_info,
@@ -46601,7 +46601,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"importNode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Document_importNode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Document_importNode
                 as *const _zend_internal_arg_info,
@@ -46618,7 +46618,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"adoptNode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Document_adoptNode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Node_appendChild
                 as *const _zend_internal_arg_info,
@@ -46635,7 +46635,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createAttribute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_createAttribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Document_createAttribute
                 as *const _zend_internal_arg_info,
@@ -46652,7 +46652,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createAttributeNS\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_createAttributeNS
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Document_createAttributeNS
                 as *const _zend_internal_arg_info,
@@ -46669,7 +46669,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getElementById\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_getElementById
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Document_getElementById
                 as *const _zend_internal_arg_info,
@@ -46686,7 +46686,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"registerNodeClass\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Document_registerNodeClass
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Document_registerNodeClass
                 as *const _zend_internal_arg_info,
@@ -46703,7 +46703,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"schemaValidate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_schemaValidate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Document_schemaValidate
                 as *const _zend_internal_arg_info,
@@ -46720,7 +46720,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"schemaValidateSource\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_schemaValidateSource
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Document_schemaValidateSource
                 as *const _zend_internal_arg_info,
@@ -46737,7 +46737,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"relaxNgValidate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_relaxNGValidate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Document_relaxNgValidate
                 as *const _zend_internal_arg_info,
@@ -46754,7 +46754,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"relaxNgValidateSource\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_relaxNGValidateSource
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Document_relaxNgValidateSource
                 as *const _zend_internal_arg_info,
@@ -46771,7 +46771,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"append\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_append
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_ParentNode_append
                 as *const _zend_internal_arg_info,
@@ -46788,7 +46788,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"prepend\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_prepend
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_ParentNode_append
                 as *const _zend_internal_arg_info,
@@ -46805,7 +46805,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"replaceChildren\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_replaceChildren
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_ParentNode_append
                 as *const _zend_internal_arg_info,
@@ -46822,7 +46822,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"importLegacyNode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Document_importLegacyNode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Document_importLegacyNode
                 as *const _zend_internal_arg_info,
@@ -46839,7 +46839,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"querySelector\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Element_querySelector
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_ParentNode_querySelector
                 as *const _zend_internal_arg_info,
@@ -46856,7 +46856,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"querySelectorAll\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Element_querySelectorAll
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_ParentNode_querySelectorAll
                 as *const _zend_internal_arg_info,
@@ -48650,7 +48650,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"appendXml\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocumentFragment_appendXML
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_DocumentFragment_appendXml
                 as *const _zend_internal_arg_info,
@@ -48667,7 +48667,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"append\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_append
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_ParentNode_append
                 as *const _zend_internal_arg_info,
@@ -48684,7 +48684,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"prepend\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_prepend
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_ParentNode_append
                 as *const _zend_internal_arg_info,
@@ -48701,7 +48701,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"replaceChildren\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_replaceChildren
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_ParentNode_append
                 as *const _zend_internal_arg_info,
@@ -48718,7 +48718,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"querySelector\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Element_querySelector
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_ParentNode_querySelector
                 as *const _zend_internal_arg_info,
@@ -48735,7 +48735,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"querySelectorAll\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Element_querySelectorAll
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_ParentNode_querySelectorAll
                 as *const _zend_internal_arg_info,
@@ -48863,7 +48863,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocumentFragment___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMDocumentFragment___construct
                 as *const _zend_internal_arg_info,
@@ -48880,7 +48880,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"appendXML\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocumentFragment_appendXML
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMDocumentFragment_appendXML
                 as *const _zend_internal_arg_info,
@@ -48897,7 +48897,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"append\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_append
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMParentNode_append
                 as *const _zend_internal_arg_info,
@@ -48914,7 +48914,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"prepend\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMElement_prepend
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMParentNode_append
                 as *const _zend_internal_arg_info,
@@ -48931,7 +48931,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"replaceChildren\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMDocument_replaceChildren
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMParentNode_append
                 as *const _zend_internal_arg_info,
@@ -49059,7 +49059,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Node___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMDocumentFragment___construct
                 as *const _zend_internal_arg_info,
@@ -49089,7 +49089,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__sleep\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNode___sleep
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNode___sleep
                 as *const _zend_internal_arg_info,
@@ -49106,7 +49106,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__wakeup\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNode___wakeup
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMChildNode_remove
                 as *const _zend_internal_arg_info,
@@ -49136,7 +49136,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Node___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMDocumentFragment___construct
                 as *const _zend_internal_arg_info,
@@ -49154,7 +49154,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getRootNode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNode_getRootNode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Node_getRootNode
                 as *const _zend_internal_arg_info,
@@ -49171,7 +49171,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasChildNodes\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNode_hasChildNodes
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Node_hasChildNodes
                 as *const _zend_internal_arg_info,
@@ -49188,7 +49188,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"normalize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNode_normalize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMChildNode_remove
                 as *const _zend_internal_arg_info,
@@ -49205,7 +49205,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"cloneNode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNode_cloneNode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Node_cloneNode
                 as *const _zend_internal_arg_info,
@@ -49222,7 +49222,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isEqualNode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Node_isEqualNode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Node_isEqualNode
                 as *const _zend_internal_arg_info,
@@ -49239,7 +49239,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isSameNode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Node_isSameNode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Node_isEqualNode
                 as *const _zend_internal_arg_info,
@@ -49257,7 +49257,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Node_compareDocumentPosition
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Node_compareDocumentPosition
                 as *const _zend_internal_arg_info,
@@ -49274,7 +49274,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"contains\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Node_contains
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Node_contains
                 as *const _zend_internal_arg_info,
@@ -49291,7 +49291,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lookupPrefix\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Node_lookupPrefix
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Node_lookupPrefix
                 as *const _zend_internal_arg_info,
@@ -49308,7 +49308,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lookupNamespaceURI\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNode_lookupNamespaceURI
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Node_lookupNamespaceURI
                 as *const _zend_internal_arg_info,
@@ -49325,7 +49325,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isDefaultNamespace\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Node_isDefaultNamespace
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Node_isDefaultNamespace
                 as *const _zend_internal_arg_info,
@@ -49342,7 +49342,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"insertBefore\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Node_insertBefore
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Node_insertBefore
                 as *const _zend_internal_arg_info,
@@ -49359,7 +49359,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"appendChild\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Node_appendChild
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Node_appendChild
                 as *const _zend_internal_arg_info,
@@ -49376,7 +49376,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"replaceChild\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Node_replaceChild
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Node_replaceChild
                 as *const _zend_internal_arg_info,
@@ -49393,7 +49393,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"removeChild\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Node_removeChild
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Node_removeChild
                 as *const _zend_internal_arg_info,
@@ -49410,7 +49410,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getLineNo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNode_getLineNo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Node_getLineNo
                 as *const _zend_internal_arg_info,
@@ -49427,7 +49427,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getNodePath\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Node_getNodePath
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Node_getNodePath
                 as *const _zend_internal_arg_info,
@@ -49444,7 +49444,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"C14N\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNode_C14N
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Node_C14N
                 as *const _zend_internal_arg_info,
@@ -49461,7 +49461,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"C14NFile\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNode_C14NFile
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Node_C14NFile
                 as *const _zend_internal_arg_info,
@@ -49478,7 +49478,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__sleep\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNode___sleep
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNode___sleep
                 as *const _zend_internal_arg_info,
@@ -49495,7 +49495,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__wakeup\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNode___wakeup
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMChildNode_remove
                 as *const _zend_internal_arg_info,
@@ -50956,7 +50956,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"appendChild\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNode_appendChild
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNode_appendChild
                 as *const _zend_internal_arg_info,
@@ -50973,7 +50973,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"C14N\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNode_C14N
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNode_C14N
                 as *const _zend_internal_arg_info,
@@ -50990,7 +50990,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"C14NFile\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNode_C14NFile
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNode_C14NFile
                 as *const _zend_internal_arg_info,
@@ -51007,7 +51007,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"cloneNode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNode_cloneNode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNode_cloneNode
                 as *const _zend_internal_arg_info,
@@ -51024,7 +51024,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getLineNo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNode_getLineNo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNode_getLineNo
                 as *const _zend_internal_arg_info,
@@ -51041,7 +51041,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getNodePath\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNode_getNodePath
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNode_getNodePath
                 as *const _zend_internal_arg_info,
@@ -51058,7 +51058,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasAttributes\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNode_hasAttributes
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNode_hasAttributes
                 as *const _zend_internal_arg_info,
@@ -51075,7 +51075,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasChildNodes\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNode_hasChildNodes
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNode_hasAttributes
                 as *const _zend_internal_arg_info,
@@ -51092,7 +51092,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"insertBefore\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNode_insertBefore
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNode_insertBefore
                 as *const _zend_internal_arg_info,
@@ -51109,7 +51109,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isDefaultNamespace\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNode_isDefaultNamespace
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNode_isDefaultNamespace
                 as *const _zend_internal_arg_info,
@@ -51126,7 +51126,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isSameNode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNode_isSameNode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNode_isSameNode
                 as *const _zend_internal_arg_info,
@@ -51143,7 +51143,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isEqualNode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNode_isEqualNode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNode_isEqualNode
                 as *const _zend_internal_arg_info,
@@ -51160,7 +51160,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isSupported\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNode_isSupported
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNode_isSupported
                 as *const _zend_internal_arg_info,
@@ -51177,7 +51177,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lookupNamespaceURI\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNode_lookupNamespaceURI
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNode_lookupNamespaceURI
                 as *const _zend_internal_arg_info,
@@ -51194,7 +51194,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lookupPrefix\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNode_lookupPrefix
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNode_lookupPrefix
                 as *const _zend_internal_arg_info,
@@ -51211,7 +51211,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"normalize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNode_normalize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNode_normalize
                 as *const _zend_internal_arg_info,
@@ -51228,7 +51228,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"removeChild\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNode_removeChild
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNode_removeChild
                 as *const _zend_internal_arg_info,
@@ -51245,7 +51245,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"replaceChild\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNode_replaceChild
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNode_replaceChild
                 as *const _zend_internal_arg_info,
@@ -51262,7 +51262,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"contains\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNode_contains
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNode_contains
                 as *const _zend_internal_arg_info,
@@ -51279,7 +51279,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getRootNode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNode_getRootNode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNode_getRootNode
                 as *const _zend_internal_arg_info,
@@ -51297,7 +51297,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNode_compareDocumentPosition
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNode_compareDocumentPosition
                 as *const _zend_internal_arg_info,
@@ -51314,7 +51314,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__sleep\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNode___sleep
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNode___sleep
                 as *const _zend_internal_arg_info,
@@ -51331,7 +51331,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__wakeup\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMNode___wakeup
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMChildNode_remove
                 as *const _zend_internal_arg_info,
@@ -53032,7 +53032,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createDocumentType\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Implementation_createDocumentType
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Implementation_createDocumentType
                 as *const _zend_internal_arg_info,
@@ -53049,7 +53049,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createDocument\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Implementation_createDocument
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Implementation_createDocument
                 as *const _zend_internal_arg_info,
@@ -53066,7 +53066,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createHTMLDocument\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Dom_Implementation_createHTMLDocument
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Dom_Implementation_createHTMLDocument
                 as *const _zend_internal_arg_info,
@@ -53498,7 +53498,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasFeature\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMImplementation_hasFeature
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMNode_isSupported
                 as *const _zend_internal_arg_info,
@@ -53515,7 +53515,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createDocumentType\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMImplementation_createDocumentType
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMImplementation_createDocumentType
                 as *const _zend_internal_arg_info,
@@ -53532,7 +53532,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createDocument\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DOMImplementation_createDocument
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DOMImplementation_createDocument
                 as *const _zend_internal_arg_info,
@@ -54172,7 +54172,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"dom_import_simplexml\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_dom_import_simplexml
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_dom_import_simplexml
                 as *const _zend_internal_arg_info,
@@ -54189,7 +54189,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"Dom\\import_simplexml\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_Dom_import_simplexml
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_Dom_import_simplexml
                 as *const _zend_internal_arg_info,

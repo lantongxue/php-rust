@@ -4288,7 +4288,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFixedArray___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFixedArray___construct
                 as *const _zend_internal_arg_info,
@@ -4303,7 +4303,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__wakeup\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFixedArray___wakeup
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFixedArray___wakeup
                 as *const _zend_internal_arg_info,
@@ -4320,7 +4320,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__serialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFixedArray___serialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFixedArray___serialize
                 as *const _zend_internal_arg_info,
@@ -4335,7 +4335,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__unserialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFixedArray___unserialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFixedArray___unserialize
                 as *const _zend_internal_arg_info,
@@ -4350,7 +4350,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"count\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFixedArray_count
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFixedArray_count
                 as *const _zend_internal_arg_info,
@@ -4365,7 +4365,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"toArray\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFixedArray_toArray
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFixedArray_toArray
                 as *const _zend_internal_arg_info,
@@ -4380,7 +4380,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fromArray\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFixedArray_fromArray
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFixedArray_fromArray
                 as *const _zend_internal_arg_info,
@@ -4397,7 +4397,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getSize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFixedArray_getSize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFixedArray_count
                 as *const _zend_internal_arg_info,
@@ -4412,7 +4412,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setSize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFixedArray_setSize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFixedArray_setSize
                 as *const _zend_internal_arg_info,
@@ -4427,7 +4427,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"offsetExists\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFixedArray_offsetExists
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFixedArray_offsetExists
                 as *const _zend_internal_arg_info,
@@ -4442,7 +4442,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"offsetGet\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFixedArray_offsetGet
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFixedArray_offsetGet
                 as *const _zend_internal_arg_info,
@@ -4457,7 +4457,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"offsetSet\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFixedArray_offsetSet
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFixedArray_offsetSet
                 as *const _zend_internal_arg_info,
@@ -4472,7 +4472,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"offsetUnset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFixedArray_offsetUnset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFixedArray_offsetUnset
                 as *const _zend_internal_arg_info,
@@ -4487,7 +4487,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getIterator\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFixedArray_getIterator
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFixedArray_getIterator
                 as *const _zend_internal_arg_info,
@@ -4502,7 +4502,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"jsonSerialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFixedArray_toArray
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFixedArray___serialize
                 as *const _zend_internal_arg_info,

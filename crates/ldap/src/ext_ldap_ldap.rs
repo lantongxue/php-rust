@@ -13507,7 +13507,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_connect\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_connect
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_connect as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -13523,7 +13523,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_unbind\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_unbind
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_unbind as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -13539,7 +13539,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_close\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_unbind
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_unbind as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -13555,7 +13555,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_bind\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_bind
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_bind as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -13571,7 +13571,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_bind_ext\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_bind_ext
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_bind_ext as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -13587,7 +13587,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_sasl_bind\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_sasl_bind
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_sasl_bind
                 as *const _zend_internal_arg_info,
@@ -13604,7 +13604,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_read\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_read
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_read as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 10]>() as usize)
@@ -13620,7 +13620,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_list\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_list
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_read as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 10]>() as usize)
@@ -13636,7 +13636,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_search\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_search
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_read as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 10]>() as usize)
@@ -13652,7 +13652,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_free_result\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_free_result
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_free_result
                 as *const _zend_internal_arg_info,
@@ -13669,7 +13669,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_count_entries\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_count_entries
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_count_entries
                 as *const _zend_internal_arg_info,
@@ -13686,7 +13686,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_first_entry\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_first_entry
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_first_entry
                 as *const _zend_internal_arg_info,
@@ -13703,7 +13703,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_next_entry\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_next_entry
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_next_entry
                 as *const _zend_internal_arg_info,
@@ -13720,7 +13720,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_get_entries\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_get_entries
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_get_entries
                 as *const _zend_internal_arg_info,
@@ -13737,7 +13737,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_first_attribute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_first_attribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_first_attribute
                 as *const _zend_internal_arg_info,
@@ -13754,7 +13754,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_next_attribute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_next_attribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_first_attribute
                 as *const _zend_internal_arg_info,
@@ -13771,7 +13771,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_get_attributes\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_get_attributes
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_get_attributes
                 as *const _zend_internal_arg_info,
@@ -13788,7 +13788,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_get_values_len\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_get_values_len
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_get_values_len
                 as *const _zend_internal_arg_info,
@@ -13805,7 +13805,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_get_values\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_get_values_len
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_get_values_len
                 as *const _zend_internal_arg_info,
@@ -13822,7 +13822,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_get_dn\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_get_dn
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_first_attribute
                 as *const _zend_internal_arg_info,
@@ -13839,7 +13839,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_explode_dn\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_explode_dn
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_explode_dn
                 as *const _zend_internal_arg_info,
@@ -13856,7 +13856,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_dn2ufn\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_dn2ufn
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_dn2ufn as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -13872,7 +13872,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_add\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_add
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_add as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -13888,7 +13888,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_add_ext\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_add_ext
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_add_ext as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -13904,7 +13904,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_delete\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_delete
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_delete as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -13920,7 +13920,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_delete_ext\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_delete_ext
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_delete_ext
                 as *const _zend_internal_arg_info,
@@ -13937,7 +13937,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_modify_batch\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_modify_batch
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_modify_batch
                 as *const _zend_internal_arg_info,
@@ -13954,7 +13954,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_mod_add\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_mod_add
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_add as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -13970,7 +13970,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_mod_add_ext\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_mod_add_ext
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_add_ext as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -13986,7 +13986,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_mod_replace\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_mod_replace
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_add as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -14002,7 +14002,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_modify\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_mod_replace
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_add as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -14018,7 +14018,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_mod_replace_ext\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_mod_replace_ext
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_add_ext as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -14034,7 +14034,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_mod_del\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_mod_del
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_add as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -14050,7 +14050,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_mod_del_ext\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_mod_del_ext
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_add_ext as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -14066,7 +14066,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_errno\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_errno
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_errno as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -14082,7 +14082,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_error\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_error
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_error as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -14098,7 +14098,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_err2str\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_err2str
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_err2str as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -14114,7 +14114,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_compare\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_compare
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_compare as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
@@ -14130,7 +14130,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_rename\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_rename
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_rename as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 7]>() as usize)
@@ -14146,7 +14146,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_rename_ext\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_rename_ext
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_rename_ext
                 as *const _zend_internal_arg_info,
@@ -14163,7 +14163,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_get_option\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_get_option
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_get_option
                 as *const _zend_internal_arg_info,
@@ -14180,7 +14180,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_set_option\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_set_option
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_set_option
                 as *const _zend_internal_arg_info,
@@ -14197,7 +14197,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_count_references\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_count_references
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_count_references
                 as *const _zend_internal_arg_info,
@@ -14214,7 +14214,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_first_reference\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_first_reference
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_first_reference
                 as *const _zend_internal_arg_info,
@@ -14231,7 +14231,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_next_reference\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_next_reference
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_next_reference
                 as *const _zend_internal_arg_info,
@@ -14248,7 +14248,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_parse_reference\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_parse_reference
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_parse_reference
                 as *const _zend_internal_arg_info,
@@ -14265,7 +14265,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_parse_result\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_parse_result
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_parse_result
                 as *const _zend_internal_arg_info,
@@ -14282,7 +14282,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_set_rebind_proc\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_set_rebind_proc
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_set_rebind_proc
                 as *const _zend_internal_arg_info,
@@ -14299,7 +14299,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_start_tls\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_start_tls
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_start_tls
                 as *const _zend_internal_arg_info,
@@ -14316,7 +14316,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_escape\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_escape
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_escape as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -14332,7 +14332,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_exop\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_exop
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_exop as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 7]>() as usize)
@@ -14348,7 +14348,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_exop_sync\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_exop_sync
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_exop_sync
                 as *const _zend_internal_arg_info,
@@ -14365,7 +14365,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_exop_passwd\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_exop_passwd
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_exop_passwd
                 as *const _zend_internal_arg_info,
@@ -14382,7 +14382,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_exop_whoami\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_exop_whoami
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_exop_whoami
                 as *const _zend_internal_arg_info,
@@ -14399,7 +14399,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_exop_refresh\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_exop_refresh
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_exop_refresh
                 as *const _zend_internal_arg_info,
@@ -14416,7 +14416,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ldap_parse_exop\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ldap_parse_exop
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ldap_parse_exop
                 as *const _zend_internal_arg_info,

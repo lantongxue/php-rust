@@ -6805,7 +6805,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"iconv_strlen\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_iconv_strlen
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_iconv_strlen as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -6821,7 +6821,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"iconv_substr\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_iconv_substr
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_iconv_substr as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -6837,7 +6837,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"iconv_strpos\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_iconv_strpos
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_iconv_strpos as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -6853,7 +6853,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"iconv_strrpos\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_iconv_strrpos
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_iconv_strrpos as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -6869,7 +6869,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"iconv_mime_encode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_iconv_mime_encode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_iconv_mime_encode
                 as *const _zend_internal_arg_info,
@@ -6886,7 +6886,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"iconv_mime_decode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_iconv_mime_decode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_iconv_mime_decode
                 as *const _zend_internal_arg_info,
@@ -6904,7 +6904,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_iconv_mime_decode_headers
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_iconv_mime_decode_headers
                 as *const _zend_internal_arg_info,
@@ -6921,7 +6921,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"iconv\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_iconv
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_iconv as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -6937,7 +6937,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"iconv_set_encoding\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_iconv_set_encoding
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_iconv_set_encoding
                 as *const _zend_internal_arg_info,
@@ -6954,7 +6954,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"iconv_get_encoding\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_iconv_get_encoding
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_iconv_get_encoding
                 as *const _zend_internal_arg_info,

@@ -5621,7 +5621,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"dba_popen\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_dba_popen
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_dba_popen as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 7]>() as usize)
@@ -5637,7 +5637,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"dba_open\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_dba_open
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_dba_popen as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 7]>() as usize)
@@ -5653,7 +5653,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"dba_close\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_dba_close
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_dba_close as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -5669,7 +5669,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"dba_exists\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_dba_exists
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_dba_exists as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -5685,7 +5685,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"dba_fetch\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_dba_fetch
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_dba_fetch as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -5701,7 +5701,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"dba_key_split\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_dba_key_split
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_dba_key_split as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -5717,7 +5717,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"dba_firstkey\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_dba_firstkey
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_dba_firstkey as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -5733,7 +5733,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"dba_nextkey\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_dba_nextkey
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_dba_firstkey as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -5749,7 +5749,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"dba_delete\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_dba_delete
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_dba_exists as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -5765,7 +5765,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"dba_insert\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_dba_insert
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_dba_insert as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -5781,7 +5781,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"dba_replace\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_dba_replace
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_dba_insert as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -5797,7 +5797,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"dba_optimize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_dba_optimize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_dba_optimize as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -5813,7 +5813,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"dba_sync\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_dba_sync
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_dba_optimize as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -5829,7 +5829,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"dba_handlers\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_dba_handlers
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_dba_handlers as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -5845,7 +5845,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"dba_list\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_dba_list
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_dba_list as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)

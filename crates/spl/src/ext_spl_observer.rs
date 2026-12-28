@@ -6429,7 +6429,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_MultipleIterator___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_MultipleIterator___construct
                 as *const _zend_internal_arg_info,
@@ -6444,7 +6444,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFlags\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_MultipleIterator_getFlags
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplObjectStorage_key
                 as *const _zend_internal_arg_info,
@@ -6459,7 +6459,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setFlags\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_MultipleIterator_setFlags
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_MultipleIterator_setFlags
                 as *const _zend_internal_arg_info,
@@ -6474,7 +6474,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"attachIterator\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_MultipleIterator_attachIterator
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_MultipleIterator_attachIterator
                 as *const _zend_internal_arg_info,
@@ -6489,7 +6489,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"detachIterator\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_MultipleIterator_detachIterator
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_MultipleIterator_detachIterator
                 as *const _zend_internal_arg_info,
@@ -6504,7 +6504,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"containsIterator\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_MultipleIterator_containsIterator
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_MultipleIterator_containsIterator
                 as *const _zend_internal_arg_info,
@@ -6519,7 +6519,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"countIterators\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_MultipleIterator_countIterators
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplObjectStorage_key
                 as *const _zend_internal_arg_info,
@@ -6534,7 +6534,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rewind\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_MultipleIterator_rewind
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplSubject_notify as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -6548,7 +6548,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"valid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_MultipleIterator_valid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplObjectStorage_valid
                 as *const _zend_internal_arg_info,
@@ -6563,7 +6563,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"key\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_MultipleIterator_key
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplObjectStorage___serialize
                 as *const _zend_internal_arg_info,
@@ -6578,7 +6578,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"current\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_MultipleIterator_current
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplObjectStorage___serialize
                 as *const _zend_internal_arg_info,
@@ -6593,7 +6593,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"next\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_MultipleIterator_next
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplSubject_notify as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -6607,7 +6607,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__debugInfo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplObjectStorage___debugInfo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplObjectStorage___serialize
                 as *const _zend_internal_arg_info,
@@ -7220,7 +7220,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"attach\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplObjectStorage_attach
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplObjectStorage_attach
                 as *const _zend_internal_arg_info,
@@ -7237,7 +7237,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"detach\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplObjectStorage_detach
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplObjectStorage_detach
                 as *const _zend_internal_arg_info,
@@ -7254,7 +7254,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"contains\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplObjectStorage_contains
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplObjectStorage_contains
                 as *const _zend_internal_arg_info,
@@ -7271,7 +7271,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"addAll\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplObjectStorage_addAll
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplObjectStorage_addAll
                 as *const _zend_internal_arg_info,
@@ -7286,7 +7286,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"removeAll\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplObjectStorage_removeAll
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplObjectStorage_addAll
                 as *const _zend_internal_arg_info,
@@ -7301,7 +7301,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"removeAllExcept\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplObjectStorage_removeAllExcept
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplObjectStorage_addAll
                 as *const _zend_internal_arg_info,
@@ -7316,7 +7316,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getInfo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplObjectStorage_getInfo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplObjectStorage_getInfo
                 as *const _zend_internal_arg_info,
@@ -7331,7 +7331,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setInfo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplObjectStorage_setInfo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplObjectStorage_setInfo
                 as *const _zend_internal_arg_info,
@@ -7346,7 +7346,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"count\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplObjectStorage_count
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplObjectStorage_count
                 as *const _zend_internal_arg_info,
@@ -7361,7 +7361,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rewind\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplObjectStorage_rewind
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplSubject_notify as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -7375,7 +7375,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"valid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplObjectStorage_valid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplObjectStorage_valid
                 as *const _zend_internal_arg_info,
@@ -7390,7 +7390,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"key\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplObjectStorage_key
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplObjectStorage_key
                 as *const _zend_internal_arg_info,
@@ -7405,7 +7405,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"current\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplObjectStorage_current
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplObjectStorage_current
                 as *const _zend_internal_arg_info,
@@ -7420,7 +7420,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"next\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplObjectStorage_next
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplSubject_notify as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -7434,7 +7434,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"seek\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplObjectStorage_seek
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplObjectStorage_seek
                 as *const _zend_internal_arg_info,
@@ -7449,7 +7449,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"unserialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplObjectStorage_unserialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplObjectStorage_unserialize
                 as *const _zend_internal_arg_info,
@@ -7464,7 +7464,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"serialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplObjectStorage_serialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplObjectStorage_serialize
                 as *const _zend_internal_arg_info,
@@ -7479,7 +7479,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"offsetExists\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplObjectStorage_contains
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplObjectStorage_offsetExists
                 as *const _zend_internal_arg_info,
@@ -7494,7 +7494,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"offsetGet\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplObjectStorage_offsetGet
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplObjectStorage_offsetGet
                 as *const _zend_internal_arg_info,
@@ -7509,7 +7509,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"offsetSet\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplObjectStorage_attach
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplObjectStorage_offsetSet
                 as *const _zend_internal_arg_info,
@@ -7524,7 +7524,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"offsetUnset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplObjectStorage_detach
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplObjectStorage_offsetUnset
                 as *const _zend_internal_arg_info,
@@ -7539,7 +7539,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getHash\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplObjectStorage_getHash
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplObjectStorage_getHash
                 as *const _zend_internal_arg_info,
@@ -7554,7 +7554,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__serialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplObjectStorage___serialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplObjectStorage___serialize
                 as *const _zend_internal_arg_info,
@@ -7569,7 +7569,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__unserialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplObjectStorage___unserialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplObjectStorage___unserialize
                 as *const _zend_internal_arg_info,
@@ -7584,7 +7584,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__debugInfo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplObjectStorage___debugInfo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplObjectStorage___serialize
                 as *const _zend_internal_arg_info,

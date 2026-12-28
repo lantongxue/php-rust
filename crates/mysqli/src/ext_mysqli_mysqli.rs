@@ -10113,7 +10113,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_mysqli_stmt___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_stmt___construct
                 as *const _zend_internal_arg_info,
@@ -10128,7 +10128,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"attr_get\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_attr_get
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_stmt_attr_get
                 as *const _zend_internal_arg_info,
@@ -10143,7 +10143,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"attr_set\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_attr_set
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_stmt_attr_set
                 as *const _zend_internal_arg_info,
@@ -10158,7 +10158,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bind_param\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_bind_param
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_stmt_bind_param
                 as *const _zend_internal_arg_info,
@@ -10173,7 +10173,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bind_result\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_bind_result
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_stmt_bind_result
                 as *const _zend_internal_arg_info,
@@ -10188,7 +10188,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"close\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_close
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_close as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -10202,7 +10202,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"data_seek\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_data_seek
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_stmt_data_seek
                 as *const _zend_internal_arg_info,
@@ -10217,7 +10217,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"execute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_execute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_stmt_execute
                 as *const _zend_internal_arg_info,
@@ -10232,7 +10232,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fetch\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_fetch
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_stmt_fetch as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -10246,7 +10246,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"get_warnings\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_get_warnings
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_get_warnings
                 as *const _zend_internal_arg_info,
@@ -10261,7 +10261,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"result_metadata\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_result_metadata
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_use_result as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -10275,7 +10275,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"more_results\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_more_results
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_dump_debug_info
                 as *const _zend_internal_arg_info,
@@ -10290,7 +10290,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"next_result\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_next_result
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_dump_debug_info
                 as *const _zend_internal_arg_info,
@@ -10305,7 +10305,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"num_rows\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_num_rows
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_stmt_num_rows
                 as *const _zend_internal_arg_info,
@@ -10320,7 +10320,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"send_long_data\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_send_long_data
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_stmt_send_long_data
                 as *const _zend_internal_arg_info,
@@ -10335,7 +10335,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"free_result\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_free_result
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_result_close
                 as *const _zend_internal_arg_info,
@@ -10350,7 +10350,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"reset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_reset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_dump_debug_info
                 as *const _zend_internal_arg_info,
@@ -10365,7 +10365,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"prepare\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_prepare
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_multi_query as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -10379,7 +10379,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"store_result\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_store_result
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_dump_debug_info
                 as *const _zend_internal_arg_info,
@@ -10394,7 +10394,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"get_result\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_get_result
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_use_result as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -11648,7 +11648,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_mysqli_result___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_result___construct
                 as *const _zend_internal_arg_info,
@@ -11663,7 +11663,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"close\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_free_result
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_result_close
                 as *const _zend_internal_arg_info,
@@ -11678,7 +11678,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"free\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_free_result
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_result_close
                 as *const _zend_internal_arg_info,
@@ -11693,7 +11693,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"data_seek\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_data_seek
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_result_data_seek
                 as *const _zend_internal_arg_info,
@@ -11708,7 +11708,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fetch_field\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_fetch_field
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_result_fetch_field
                 as *const _zend_internal_arg_info,
@@ -11723,7 +11723,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fetch_fields\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_fetch_fields
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_get_connection_stats
                 as *const _zend_internal_arg_info,
@@ -11738,7 +11738,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fetch_field_direct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_fetch_field_direct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_result_fetch_field_direct
                 as *const _zend_internal_arg_info,
@@ -11753,7 +11753,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fetch_all\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_fetch_all
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_result_fetch_all
                 as *const _zend_internal_arg_info,
@@ -11768,7 +11768,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fetch_array\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_fetch_array
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_result_fetch_array
                 as *const _zend_internal_arg_info,
@@ -11783,7 +11783,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fetch_assoc\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_fetch_assoc
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_result_fetch_assoc
                 as *const _zend_internal_arg_info,
@@ -11798,7 +11798,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fetch_object\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_fetch_object
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_result_fetch_object
                 as *const _zend_internal_arg_info,
@@ -11813,7 +11813,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fetch_row\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_fetch_row
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_result_fetch_assoc
                 as *const _zend_internal_arg_info,
@@ -11828,7 +11828,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fetch_column\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_fetch_column
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_result_fetch_column
                 as *const _zend_internal_arg_info,
@@ -11843,7 +11843,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"field_seek\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_field_seek
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_result_field_seek
                 as *const _zend_internal_arg_info,
@@ -11858,7 +11858,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"free_result\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_free_result
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_result_close
                 as *const _zend_internal_arg_info,
@@ -11873,7 +11873,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getIterator\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_mysqli_result_getIterator
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_result_getIterator
                 as *const _zend_internal_arg_info,
@@ -12723,7 +12723,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_mysqli_warning___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_init as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -12737,7 +12737,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"next\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_mysqli_warning_next
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_thread_safe as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -12824,7 +12824,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_mysqli___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli___construct as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 7]>() as usize)
@@ -12838,7 +12838,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"autocommit\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_autocommit
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_autocommit as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -12852,7 +12852,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"begin_transaction\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_begin_transaction
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_begin_transaction
                 as *const _zend_internal_arg_info,
@@ -12867,7 +12867,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"change_user\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_change_user
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_change_user as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -12881,7 +12881,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"character_set_name\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_character_set_name
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_character_set_name
                 as *const _zend_internal_arg_info,
@@ -12895,7 +12895,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"close\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mysqli_close as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mysqli_close,
             ),
             arg_info: &raw const arginfo_class_mysqli_close as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -12908,7 +12908,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"commit\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mysqli_commit as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mysqli_commit,
             ),
             arg_info: &raw const arginfo_class_mysqli_begin_transaction
                 as *const _zend_internal_arg_info,
@@ -12922,7 +12922,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"connect\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mysqli_connect as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mysqli_connect,
             ),
             arg_info: &raw const arginfo_class_mysqli_connect as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 7]>() as usize)
@@ -12936,7 +12936,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"dump_debug_info\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_dump_debug_info
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_dump_debug_info
                 as *const _zend_internal_arg_info,
@@ -12950,7 +12950,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"debug\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mysqli_debug as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mysqli_debug,
             ),
             arg_info: &raw const arginfo_class_mysqli_debug as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -12964,7 +12964,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"get_charset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_get_charset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_get_charset as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -12978,7 +12978,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"execute_query\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_execute_query
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_execute_query
                 as *const _zend_internal_arg_info,
@@ -12993,7 +12993,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"get_client_info\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_get_client_info
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_character_set_name
                 as *const _zend_internal_arg_info,
@@ -13010,7 +13010,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"get_connection_stats\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_get_connection_stats
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_get_connection_stats
                 as *const _zend_internal_arg_info,
@@ -13025,7 +13025,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"get_server_info\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_get_server_info
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_character_set_name
                 as *const _zend_internal_arg_info,
@@ -13040,7 +13040,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"get_warnings\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_get_warnings
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_get_warnings
                 as *const _zend_internal_arg_info,
@@ -13054,7 +13054,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"init\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zim_mysqli_init as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zim_mysqli_init,
             ),
             arg_info: &raw const arginfo_class_mysqli_init as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -13069,7 +13069,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"kill\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mysqli_kill as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mysqli_kill,
             ),
             arg_info: &raw const arginfo_class_mysqli_kill as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -13085,7 +13085,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"multi_query\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_multi_query
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_multi_query as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -13099,7 +13099,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"more_results\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_more_results
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_dump_debug_info
                 as *const _zend_internal_arg_info,
@@ -13114,7 +13114,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"next_result\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_next_result
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_dump_debug_info
                 as *const _zend_internal_arg_info,
@@ -13128,7 +13128,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"ping\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mysqli_ping as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mysqli_ping,
             ),
             arg_info: &raw const arginfo_class_mysqli_dump_debug_info
                 as *const _zend_internal_arg_info,
@@ -13144,7 +13144,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"poll\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mysqli_poll as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mysqli_poll,
             ),
             arg_info: &raw const arginfo_class_mysqli_poll as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
@@ -13159,7 +13159,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"prepare\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mysqli_prepare as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mysqli_prepare,
             ),
             arg_info: &raw const arginfo_class_mysqli_prepare as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -13172,7 +13172,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"query\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mysqli_query as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mysqli_query,
             ),
             arg_info: &raw const arginfo_class_mysqli_query as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -13186,7 +13186,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"real_connect\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_real_connect
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_real_connect
                 as *const _zend_internal_arg_info,
@@ -13201,7 +13201,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"real_escape_string\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_real_escape_string
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_real_escape_string
                 as *const _zend_internal_arg_info,
@@ -13216,7 +13216,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"reap_async_query\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_reap_async_query
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_reap_async_query
                 as *const _zend_internal_arg_info,
@@ -13231,7 +13231,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"escape_string\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_real_escape_string
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_real_escape_string
                 as *const _zend_internal_arg_info,
@@ -13246,7 +13246,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"real_query\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_real_query
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_multi_query as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -13260,7 +13260,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"release_savepoint\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_release_savepoint
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_release_savepoint
                 as *const _zend_internal_arg_info,
@@ -13275,7 +13275,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rollback\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_rollback
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_begin_transaction
                 as *const _zend_internal_arg_info,
@@ -13290,7 +13290,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"savepoint\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_savepoint
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_release_savepoint
                 as *const _zend_internal_arg_info,
@@ -13305,7 +13305,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"select_db\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_select_db
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_select_db as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -13319,7 +13319,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"set_charset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_set_charset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_set_charset as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -13332,7 +13332,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"options\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mysqli_options as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mysqli_options,
             ),
             arg_info: &raw const arginfo_class_mysqli_options as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -13345,7 +13345,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"set_opt\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mysqli_options as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mysqli_options,
             ),
             arg_info: &raw const arginfo_class_mysqli_options as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -13358,7 +13358,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"ssl_set\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mysqli_ssl_set as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mysqli_ssl_set,
             ),
             arg_info: &raw const arginfo_class_mysqli_ssl_set as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
@@ -13371,7 +13371,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"stat\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mysqli_stat as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mysqli_stat,
             ),
             arg_info: &raw const arginfo_class_mysqli_stat as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -13385,7 +13385,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"stmt_init\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_init
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_stmt_init as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -13399,7 +13399,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"store_result\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_store_result
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_store_result
                 as *const _zend_internal_arg_info,
@@ -13414,7 +13414,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"thread_safe\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_thread_safe
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_dump_debug_info
                 as *const _zend_internal_arg_info,
@@ -13429,7 +13429,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"use_result\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_use_result
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_use_result as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -13442,7 +13442,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"refresh\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mysqli_refresh as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mysqli_refresh,
             ),
             arg_info: &raw const arginfo_class_mysqli_refresh as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -16720,7 +16720,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getSqlState\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_mysqli_sql_exception_getSqlState
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_mysqli_sql_exception_getSqlState
                 as *const _zend_internal_arg_info,
@@ -17098,7 +17098,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_affected_rows\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_affected_rows
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_affected_rows as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -17112,7 +17112,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_autocommit\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_autocommit
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_autocommit as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -17126,7 +17126,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_begin_transaction\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_begin_transaction
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_begin_transaction as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -17140,7 +17140,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_change_user\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_change_user
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_change_user as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -17154,7 +17154,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_character_set_name\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_character_set_name
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_character_set_name
                 as *const _zend_internal_arg_info,
@@ -17168,7 +17168,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"mysqli_close\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mysqli_close as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mysqli_close,
             ),
             arg_info: &raw const arginfo_mysqli_close as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -17181,7 +17181,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"mysqli_commit\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mysqli_commit as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mysqli_commit,
             ),
             arg_info: &raw const arginfo_mysqli_begin_transaction as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -17194,7 +17194,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"mysqli_connect\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mysqli_connect as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mysqli_connect,
             ),
             arg_info: &raw const arginfo_mysqli_connect as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 7]>() as usize)
@@ -17208,7 +17208,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_connect_errno\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_connect_errno
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_connect_errno as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -17222,7 +17222,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_connect_error\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_connect_error
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_connect_error as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -17236,7 +17236,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_data_seek\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_data_seek
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_data_seek as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -17250,7 +17250,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_dump_debug_info\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_dump_debug_info
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_dump_debug_info as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -17263,7 +17263,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"mysqli_debug\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mysqli_debug as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mysqli_debug,
             ),
             arg_info: &raw const arginfo_mysqli_debug as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -17276,7 +17276,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"mysqli_errno\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mysqli_errno as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mysqli_errno,
             ),
             arg_info: &raw const arginfo_mysqli_errno as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -17289,7 +17289,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"mysqli_error\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mysqli_error as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mysqli_error,
             ),
             arg_info: &raw const arginfo_mysqli_character_set_name
                 as *const _zend_internal_arg_info,
@@ -17304,7 +17304,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_error_list\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_error_list
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_error_list as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -17318,7 +17318,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_stmt_execute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_execute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_stmt_execute as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -17332,7 +17332,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_execute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_execute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_stmt_execute as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -17346,7 +17346,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_execute_query\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_execute_query
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_execute_query as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -17360,7 +17360,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_fetch_field\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_fetch_field
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_fetch_field as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -17374,7 +17374,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_fetch_fields\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_fetch_fields
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_fetch_fields as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -17388,7 +17388,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_fetch_field_direct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_fetch_field_direct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_fetch_field_direct
                 as *const _zend_internal_arg_info,
@@ -17403,7 +17403,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_fetch_lengths\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_fetch_lengths
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_fetch_lengths as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -17417,7 +17417,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_fetch_all\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_fetch_all
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_fetch_all as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -17431,7 +17431,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_fetch_array\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_fetch_array
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_fetch_array as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -17445,7 +17445,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_fetch_assoc\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_fetch_assoc
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_fetch_assoc as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -17459,7 +17459,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_fetch_object\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_fetch_object
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_fetch_object as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -17473,7 +17473,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_fetch_row\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_fetch_row
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_fetch_assoc as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -17487,7 +17487,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_fetch_column\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_fetch_column
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_fetch_column as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -17501,7 +17501,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_field_count\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_field_count
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_errno as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -17515,7 +17515,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_field_seek\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_field_seek
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_field_seek as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -17529,7 +17529,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_field_tell\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_field_tell
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_field_tell as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -17543,7 +17543,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_free_result\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_free_result
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_free_result as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -17557,7 +17557,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_get_connection_stats\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_get_connection_stats
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_error_list as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -17571,7 +17571,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_get_client_stats\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_get_client_stats
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_get_client_stats as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -17585,7 +17585,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_get_charset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_get_charset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_get_charset as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -17599,7 +17599,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_get_client_info\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_get_client_info
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_get_client_info as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -17613,7 +17613,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_get_client_version\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_get_client_version
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_connect_errno as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -17627,7 +17627,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_get_links_stats\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_get_links_stats
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_get_client_stats as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -17641,7 +17641,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_get_host_info\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_get_host_info
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_character_set_name
                 as *const _zend_internal_arg_info,
@@ -17656,7 +17656,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_get_proto_info\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_get_proto_info
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_errno as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -17670,7 +17670,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_get_server_info\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_get_server_info
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_character_set_name
                 as *const _zend_internal_arg_info,
@@ -17685,7 +17685,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_get_server_version\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_get_server_version
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_errno as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -17699,7 +17699,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_get_warnings\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_get_warnings
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_get_warnings as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -17712,7 +17712,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"mysqli_init\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mysqli_init as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mysqli_init,
             ),
             arg_info: &raw const arginfo_mysqli_init as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -17725,7 +17725,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"mysqli_info\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mysqli_info as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mysqli_info,
             ),
             arg_info: &raw const arginfo_mysqli_info as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -17739,7 +17739,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_insert_id\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_insert_id
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_affected_rows as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -17752,7 +17752,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"mysqli_kill\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mysqli_kill as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mysqli_kill,
             ),
             arg_info: &raw const arginfo_mysqli_kill as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -17766,7 +17766,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_more_results\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_more_results
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_dump_debug_info as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -17780,7 +17780,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_multi_query\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_multi_query
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_multi_query as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -17794,7 +17794,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_next_result\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_next_result
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_dump_debug_info as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -17808,7 +17808,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_num_fields\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_num_fields
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_field_tell as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -17822,7 +17822,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_num_rows\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_num_rows
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_num_rows as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -17835,7 +17835,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"mysqli_options\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mysqli_options as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mysqli_options,
             ),
             arg_info: &raw const arginfo_mysqli_options as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -17848,7 +17848,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"mysqli_set_opt\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mysqli_options as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mysqli_options,
             ),
             arg_info: &raw const arginfo_mysqli_options as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -17861,7 +17861,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"mysqli_ping\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mysqli_ping as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mysqli_ping,
             ),
             arg_info: &raw const arginfo_mysqli_dump_debug_info as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -17874,7 +17874,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"mysqli_poll\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mysqli_poll as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mysqli_poll,
             ),
             arg_info: &raw const arginfo_mysqli_poll as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
@@ -17887,7 +17887,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"mysqli_prepare\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mysqli_prepare as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mysqli_prepare,
             ),
             arg_info: &raw const arginfo_mysqli_prepare as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -17900,7 +17900,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"mysqli_report\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mysqli_report as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mysqli_report,
             ),
             arg_info: &raw const arginfo_mysqli_report as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -17913,7 +17913,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"mysqli_query\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mysqli_query as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mysqli_query,
             ),
             arg_info: &raw const arginfo_mysqli_query as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -17927,7 +17927,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_real_connect\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_real_connect
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_real_connect as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 9]>() as usize)
@@ -17941,7 +17941,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_real_escape_string\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_real_escape_string
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_real_escape_string
                 as *const _zend_internal_arg_info,
@@ -17956,7 +17956,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_escape_string\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_real_escape_string
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_real_escape_string
                 as *const _zend_internal_arg_info,
@@ -17971,7 +17971,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_real_query\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_real_query
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_multi_query as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -17985,7 +17985,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_reap_async_query\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_reap_async_query
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_reap_async_query as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -17999,7 +17999,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_release_savepoint\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_release_savepoint
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_release_savepoint as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -18013,7 +18013,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_rollback\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_rollback
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_begin_transaction as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -18027,7 +18027,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_savepoint\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_savepoint
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_release_savepoint as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -18041,7 +18041,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_select_db\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_select_db
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_select_db as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -18055,7 +18055,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_set_charset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_set_charset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_set_charset as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -18069,7 +18069,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_stmt_affected_rows\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_affected_rows
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_stmt_affected_rows
                 as *const _zend_internal_arg_info,
@@ -18084,7 +18084,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_stmt_attr_get\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_attr_get
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_stmt_attr_get as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -18098,7 +18098,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_stmt_attr_set\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_attr_set
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_stmt_attr_set as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -18112,7 +18112,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_stmt_bind_param\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_bind_param
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_stmt_bind_param as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -18126,7 +18126,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_stmt_bind_result\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_bind_result
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_stmt_bind_result as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -18140,7 +18140,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_stmt_close\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_close
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_stmt_close as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -18154,7 +18154,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_stmt_data_seek\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_data_seek
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_stmt_data_seek as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -18168,7 +18168,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_stmt_errno\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_errno
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_stmt_errno as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -18182,7 +18182,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_stmt_error\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_error
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_stmt_error as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -18196,7 +18196,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_stmt_error_list\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_error_list
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_stmt_error_list as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -18210,7 +18210,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_stmt_fetch\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_fetch
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_stmt_fetch as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -18224,7 +18224,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_stmt_field_count\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_field_count
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_stmt_errno as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -18238,7 +18238,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_stmt_free_result\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_free_result
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_stmt_free_result as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -18252,7 +18252,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_stmt_get_result\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_get_result
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_stmt_get_result as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -18266,7 +18266,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_stmt_get_warnings\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_get_warnings
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_stmt_get_warnings as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -18280,7 +18280,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_stmt_init\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_init
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_stmt_init as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -18294,7 +18294,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_stmt_insert_id\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_insert_id
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_stmt_affected_rows
                 as *const _zend_internal_arg_info,
@@ -18309,7 +18309,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_stmt_more_results\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_more_results
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_stmt_more_results as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -18323,7 +18323,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_stmt_next_result\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_next_result
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_stmt_more_results as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -18337,7 +18337,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_stmt_num_rows\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_num_rows
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_stmt_affected_rows
                 as *const _zend_internal_arg_info,
@@ -18352,7 +18352,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_stmt_param_count\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_param_count
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_stmt_errno as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -18366,7 +18366,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_stmt_prepare\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_prepare
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_stmt_prepare as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -18380,7 +18380,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_stmt_reset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_reset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_stmt_more_results as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -18394,7 +18394,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_stmt_result_metadata\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_result_metadata
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_stmt_get_result as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -18408,7 +18408,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_stmt_send_long_data\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_send_long_data
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_stmt_send_long_data
                 as *const _zend_internal_arg_info,
@@ -18423,7 +18423,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_stmt_store_result\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_store_result
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_stmt_more_results as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -18437,7 +18437,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_stmt_sqlstate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_stmt_sqlstate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_stmt_error as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -18451,7 +18451,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_sqlstate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_sqlstate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_character_set_name
                 as *const _zend_internal_arg_info,
@@ -18465,7 +18465,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"mysqli_ssl_set\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mysqli_ssl_set as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mysqli_ssl_set,
             ),
             arg_info: &raw const arginfo_mysqli_ssl_set as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 7]>() as usize)
@@ -18478,7 +18478,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"mysqli_stat\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mysqli_stat as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mysqli_stat,
             ),
             arg_info: &raw const arginfo_mysqli_stat as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -18492,7 +18492,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_store_result\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_store_result
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_store_result as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -18506,7 +18506,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_thread_id\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_thread_id
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_errno as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -18520,7 +18520,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_thread_safe\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_thread_safe
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_thread_safe as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -18534,7 +18534,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_use_result\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_use_result
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_use_result as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -18548,7 +18548,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mysqli_warning_count\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_mysqli_warning_count
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mysqli_errno as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -18561,7 +18561,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"mysqli_refresh\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mysqli_refresh as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mysqli_refresh,
             ),
             arg_info: &raw const arginfo_mysqli_refresh as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)

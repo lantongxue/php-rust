@@ -12421,7 +12421,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"exif_tagname\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_exif_tagname
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_exif_tagname as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -12437,7 +12437,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"exif_read_data\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_exif_read_data
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_exif_read_data
                 as *const _zend_internal_arg_info,
@@ -12454,7 +12454,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"exif_thumbnail\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_exif_thumbnail
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_exif_thumbnail
                 as *const _zend_internal_arg_info,
@@ -12471,7 +12471,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"exif_imagetype\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_exif_imagetype
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_exif_imagetype
                 as *const _zend_internal_arg_info,

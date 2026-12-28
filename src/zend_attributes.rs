@@ -5655,7 +5655,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_NoDiscard___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_NoDiscard___construct
                 as *const _zend_internal_arg_info,
@@ -5749,7 +5749,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Deprecated___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Deprecated___construct
                 as *const _zend_internal_arg_info,
@@ -5889,7 +5889,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Override___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReturnTypeWillChange___construct
                 as *const _zend_internal_arg_info,
@@ -5933,7 +5933,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SensitiveParameterValue___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SensitiveParameterValue___construct
                 as *const _zend_internal_arg_info,
@@ -5948,7 +5948,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getValue\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SensitiveParameterValue_getValue
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SensitiveParameterValue_getValue
                 as *const _zend_internal_arg_info,
@@ -5963,7 +5963,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__debugInfo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SensitiveParameterValue___debugInfo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SensitiveParameterValue___debugInfo
                 as *const _zend_internal_arg_info,
@@ -6145,7 +6145,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SensitiveParameter___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReturnTypeWillChange___construct
                 as *const _zend_internal_arg_info,
@@ -6171,7 +6171,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_AllowDynamicProperties___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReturnTypeWillChange___construct
                 as *const _zend_internal_arg_info,
@@ -6197,7 +6197,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReturnTypeWillChange___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReturnTypeWillChange___construct
                 as *const _zend_internal_arg_info,
@@ -6223,7 +6223,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Attribute___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Attribute___construct
                 as *const _zend_internal_arg_info,

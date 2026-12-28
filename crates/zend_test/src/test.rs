@@ -7762,7 +7762,7 @@ unsafe extern "C" fn zend_test_class_method_get(
             as *mut zend_string;
         (*fptr).handler = Some(
             zif_zend_test_func
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+               ,
         ) as zif_handler;
         (*fptr).doc_comment = ::core::ptr::null_mut::<zend_string>();
         return fptr as *mut zend_function;
@@ -7940,7 +7940,7 @@ unsafe extern "C" fn zend_test_class_static_method_get(
             as *mut zend_string;
         (*fptr).handler = Some(
             zif_zend_test_func
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+               ,
         ) as zif_handler;
         (*fptr).doc_comment = ::core::ptr::null_mut::<zend_string>();
         return fptr as *mut zend_function;
@@ -9359,7 +9359,7 @@ static mut dynamic_function_entries: [zend_function_entry; 2] = unsafe {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zend_test_internal_dnf_arguments
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_internal_dnf_arguments
                 as *mut zend_internal_arg_info,
@@ -16965,7 +16965,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zend_iterable_legacy\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_iterable_legacy
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_iterable_legacy
                 as *const _zend_internal_arg_info,
@@ -17141,7 +17141,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__call\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim__ZendTestMagicCallForward___call
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class__ZendTestMagicCall___call
                 as *const _zend_internal_arg_info,
@@ -17317,7 +17317,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__call\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim__ZendTestMagicCall___call
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class__ZendTestMagicCall___call
                 as *const _zend_internal_arg_info,
@@ -17347,7 +17347,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"method\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZendTestNS2_ZendSubNS_Foo_method
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_void_return
                 as *const _zend_internal_arg_info,
@@ -17427,7 +17427,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"method\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZendTestNS2_Foo_method
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_void_return
                 as *const _zend_internal_arg_info,
@@ -17457,7 +17457,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"method\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZendTestNS_NotUnlikelyCompileError_method
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZendTestNS_NotUnlikelyCompileError_method
                 as *const _zend_internal_arg_info,
@@ -17516,7 +17516,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"method\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZendTestNS_UnlikelyCompileError_method
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZendTestNS_UnlikelyCompileError_method
                 as *const _zend_internal_arg_info,
@@ -17575,7 +17575,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"method\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZendTestNS_Foo_method
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZendTestNS_Foo_method
                 as *const _zend_internal_arg_info,
@@ -17655,7 +17655,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"call\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZendTestForbidDynamicCall_call
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_void_return
                 as *const _zend_internal_arg_info,
@@ -17672,7 +17672,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"callStatic\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZendTestForbidDynamicCall_callStatic
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_void_return
                 as *const _zend_internal_arg_info,
@@ -17703,7 +17703,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"override\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZendTestChildClassWithMethodWithParameterAttribute_override
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_parameter_with_attribute
                 as *const _zend_internal_arg_info,
@@ -17831,7 +17831,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"no_override\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZendTestClassWithMethodWithParameterAttribute_no_override
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_parameter_with_attribute
                 as *const _zend_internal_arg_info,
@@ -17849,7 +17849,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"override\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZendTestClassWithMethodWithParameterAttribute_override
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_parameter_with_attribute
                 as *const _zend_internal_arg_info,
@@ -17879,7 +17879,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZendTestAttributeWithArguments___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZendTestAttributeWithArguments___construct
                 as *const _zend_internal_arg_info,
@@ -17979,7 +17979,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZendTestPropertyAttribute___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZendTestParameterAttribute___construct
                 as *const _zend_internal_arg_info,
@@ -18079,7 +18079,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZendTestParameterAttribute___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZendTestParameterAttribute___construct
                 as *const _zend_internal_arg_info,
@@ -18109,7 +18109,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"testMethod\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim__ZendTestTrait_testMethod
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_is_pcre_bundled
                 as *const _zend_internal_arg_info,
@@ -18189,7 +18189,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"testMethod\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZendAttributeTest_testMethod
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_is_pcre_bundled
                 as *const _zend_internal_arg_info,
@@ -18219,7 +18219,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"returnsThrowable\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim__ZendTestChildClass_returnsThrowable
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class__ZendTestChildClass_returnsThrowable
                 as *const _zend_internal_arg_info,
@@ -18278,7 +18278,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"is_object\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim__ZendTestClass_is_object
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_nodiscard
                 as *const _zend_internal_arg_info,
@@ -18296,7 +18296,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__toString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim__ZendTestClass___toString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_get_current_func_name
                 as *const _zend_internal_arg_info,
@@ -18314,7 +18314,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"returnsStatic\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim__ZendTestClass_returnsStatic
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class__ZendTestClass_returnsStatic
                 as *const _zend_internal_arg_info,
@@ -18331,7 +18331,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"returnsThrowable\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim__ZendTestClass_returnsThrowable
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class__ZendTestClass_returnsThrowable
                 as *const _zend_internal_arg_info,
@@ -18348,7 +18348,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"variadicTest\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim__ZendTestClass_variadicTest
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class__ZendTestClass_variadicTest
                 as *const _zend_internal_arg_info,
@@ -18366,7 +18366,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"takesUnionType\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim__ZendTestClass_takesUnionType
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class__ZendTestClass_takesUnionType
                 as *const _zend_internal_arg_info,
@@ -18721,7 +18721,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zend_trigger_bailout\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_trigger_bailout
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_trigger_bailout
                 as *const _zend_internal_arg_info,
@@ -18739,7 +18739,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_array_return
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_array_return
                 as *const _zend_internal_arg_info,
@@ -18757,7 +18757,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_nullable_array_return
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_nullable_array_return
                 as *const _zend_internal_arg_info,
@@ -18775,7 +18775,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zend_test_void_return\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_void_return
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_void_return
                 as *const _zend_internal_arg_info,
@@ -18793,7 +18793,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_compile_string
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_compile_string
                 as *const _zend_internal_arg_info,
@@ -18810,7 +18810,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zend_test_deprecated\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_deprecated
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_deprecated
                 as *const _zend_internal_arg_info,
@@ -18828,7 +18828,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_deprecated_attr
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_void_return
                 as *const _zend_internal_arg_info,
@@ -18845,7 +18845,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zend_test_nodiscard\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_nodiscard
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_nodiscard
                 as *const _zend_internal_arg_info,
@@ -18863,7 +18863,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_deprecated_nodiscard
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_nodiscard
                 as *const _zend_internal_arg_info,
@@ -18881,7 +18881,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zend_test_aliased\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_void_return
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_void_return
                 as *const _zend_internal_arg_info,
@@ -18899,7 +18899,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_void_return
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_void_return
                 as *const _zend_internal_arg_info,
@@ -18917,7 +18917,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_create_unterminated_string
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_create_unterminated_string
                 as *const _zend_internal_arg_info,
@@ -18934,7 +18934,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zend_terminate_string\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_terminate_string
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_terminate_string
                 as *const _zend_internal_arg_info,
@@ -18951,7 +18951,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zend_leak_variable\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_leak_variable
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_leak_variable
                 as *const _zend_internal_arg_info,
@@ -18968,7 +18968,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zend_leak_bytes\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_leak_bytes
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_leak_bytes
                 as *const _zend_internal_arg_info,
@@ -18985,7 +18985,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zend_delref\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_delref
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_leak_variable
                 as *const _zend_internal_arg_info,
@@ -19003,7 +19003,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_erealloc_block_size
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_erealloc_block_size
                 as *const _zend_internal_arg_info,
@@ -19020,7 +19020,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zend_test_emalloc\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_emalloc
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_emalloc
                 as *const _zend_internal_arg_info,
@@ -19037,7 +19037,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zend_test_callback\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_callback
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_callback
                 as *const _zend_internal_arg_info,
@@ -19054,7 +19054,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zend_string_or_object\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_string_or_object
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_string_or_object
                 as *const _zend_internal_arg_info,
@@ -19072,7 +19072,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_string_or_object_or_null
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_string_or_object_or_null
                 as *const _zend_internal_arg_info,
@@ -19090,7 +19090,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_string_or_stdclass
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_string_or_stdclass
                 as *const _zend_internal_arg_info,
@@ -19108,7 +19108,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_string_or_stdclass_or_null
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_string_or_stdclass_or_null
                 as *const _zend_internal_arg_info,
@@ -19125,7 +19125,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zend_number_or_string\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_number_or_string
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_number_or_string
                 as *const _zend_internal_arg_info,
@@ -19143,7 +19143,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_number_or_string_or_null
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_number_or_string_or_null
                 as *const _zend_internal_arg_info,
@@ -19160,7 +19160,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zend_iterable\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_iterable
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_iterable as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -19176,7 +19176,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zend_weakmap_attach\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_weakmap_attach
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_weakmap_attach
                 as *const _zend_internal_arg_info,
@@ -19193,7 +19193,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zend_weakmap_remove\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_weakmap_remove
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_weakmap_remove
                 as *const _zend_internal_arg_info,
@@ -19210,7 +19210,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zend_weakmap_dump\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_weakmap_dump
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_array_return
                 as *const _zend_internal_arg_info,
@@ -19227,7 +19227,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zend_get_unit_enum\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_get_unit_enum
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_get_unit_enum
                 as *const _zend_internal_arg_info,
@@ -19245,7 +19245,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_parameter_with_attribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_parameter_with_attribute
                 as *const _zend_internal_arg_info,
@@ -19263,7 +19263,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_attribute_with_named_argument
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_void_return
                 as *const _zend_internal_arg_info,
@@ -19281,7 +19281,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_get_current_func_name
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_get_current_func_name
                 as *const _zend_internal_arg_info,
@@ -19298,7 +19298,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zend_call_method\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_call_method
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_call_method
                 as *const _zend_internal_arg_info,
@@ -19316,7 +19316,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_object_init_with_constructor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_object_init_with_constructor
                 as *const _zend_internal_arg_info,
@@ -19334,7 +19334,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_object_init_with_constructor_array
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_object_init_with_constructor_array
                 as *const _zend_internal_arg_info,
@@ -19352,7 +19352,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_call_method_if_exists
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_call_method_if_exists
                 as *const _zend_internal_arg_info,
@@ -19370,7 +19370,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_zend_ini_parse_quantity
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_zend_ini_parse_quantity
                 as *const _zend_internal_arg_info,
@@ -19388,7 +19388,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_zend_ini_parse_uquantity
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_zend_ini_parse_quantity
                 as *const _zend_internal_arg_info,
@@ -19406,7 +19406,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_zend_ini_str
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_get_current_func_name
                 as *const _zend_internal_arg_info,
@@ -19424,7 +19424,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_zend_call_stack_get
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_zend_call_stack_get
                 as *const _zend_internal_arg_info,
@@ -19442,7 +19442,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_zend_call_stack_use_all
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_zend_call_stack_use_all
                 as *const _zend_internal_arg_info,
@@ -19460,7 +19460,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_is_string_marked_as_valid_utf8
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_is_string_marked_as_valid_utf8
                 as *const _zend_internal_arg_info,
@@ -19477,7 +19477,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zend_get_map_ptr_last\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_get_map_ptr_last
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_nodiscard
                 as *const _zend_internal_arg_info,
@@ -19494,7 +19494,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zend_test_crash\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_crash
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_crash
                 as *const _zend_internal_arg_info,
@@ -19512,7 +19512,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_raise_and_throw
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_raise_and_throw
                 as *const _zend_internal_arg_info,
@@ -19530,7 +19530,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_fill_packed_array
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_fill_packed_array
                 as *const _zend_internal_arg_info,
@@ -19548,7 +19548,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_create_throwing_resource
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_create_throwing_resource
                 as *const _zend_internal_arg_info,
@@ -19565,7 +19565,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"get_open_basedir\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_get_open_basedir
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_get_open_basedir
                 as *const _zend_internal_arg_info,
@@ -19583,7 +19583,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_override_libxml_global_state
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_override_libxml_global_state
                 as *const _zend_internal_arg_info,
@@ -19601,7 +19601,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_is_pcre_bundled
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_is_pcre_bundled
                 as *const _zend_internal_arg_info,
@@ -19618,7 +19618,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zend_test_cast_fread\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_cast_fread
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_cast_fread
                 as *const _zend_internal_arg_info,
@@ -19635,7 +19635,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zend_test_is_zend_ptr\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_is_zend_ptr
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_is_zend_ptr
                 as *const _zend_internal_arg_info,
@@ -19653,7 +19653,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_log_err_debug
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_log_err_debug
                 as *const _zend_internal_arg_info,
@@ -19671,7 +19671,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_compile_to_ast
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_create_unterminated_string
                 as *const _zend_internal_arg_info,
@@ -19688,7 +19688,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zend_test_gh18756\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_gh18756
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_void_return
                 as *const _zend_internal_arg_info,
@@ -19706,7 +19706,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_opcache_preloading
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_is_pcre_bundled
                 as *const _zend_internal_arg_info,
@@ -19723,7 +19723,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zend_test_uri_parser\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_uri_parser
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_uri_parser
                 as *const _zend_internal_arg_info,
@@ -19740,7 +19740,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zend_test_gh19792\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_gh19792
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_void_return
                 as *const _zend_internal_arg_info,
@@ -19758,7 +19758,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_handle_post_data
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_handle_post_data
                 as *const _zend_internal_arg_info,
@@ -19776,7 +19776,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_new_singleton_array
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_array_return
                 as *const _zend_internal_arg_info,
@@ -19794,7 +19794,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_set_local_var
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_set_local_var
                 as *const _zend_internal_arg_info,
@@ -19812,7 +19812,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ZendTestNS2_namespaced_func
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_is_pcre_bundled
                 as *const _zend_internal_arg_info,
@@ -19830,7 +19830,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ZendTestNS2_namespaced_deprecated_func
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_void_return
                 as *const _zend_internal_arg_info,
@@ -19848,7 +19848,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_void_return
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_void_return
                 as *const _zend_internal_arg_info,
@@ -19866,7 +19866,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_void_return
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_void_return
                 as *const _zend_internal_arg_info,
@@ -19884,7 +19884,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ZendTestNS2_ZendSubNS_namespaced_func
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_is_pcre_bundled
                 as *const _zend_internal_arg_info,
@@ -19902,7 +19902,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ZendTestNS2_ZendSubNS_namespaced_deprecated_func
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_void_return
                 as *const _zend_internal_arg_info,
@@ -19920,7 +19920,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_void_return
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_void_return
                 as *const _zend_internal_arg_info,
@@ -19938,7 +19938,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zend_test_void_return
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_test_void_return
                 as *const _zend_internal_arg_info,

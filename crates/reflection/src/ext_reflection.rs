@@ -29258,7 +29258,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionConstant___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionExtension___construct
                 as *const _zend_internal_arg_info,
@@ -29273,7 +29273,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionConstant_getName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunction___toString
                 as *const _zend_internal_arg_info,
@@ -29288,7 +29288,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getNamespaceName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionConstant_getNamespaceName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunction___toString
                 as *const _zend_internal_arg_info,
@@ -29303,7 +29303,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getShortName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionConstant_getShortName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunction___toString
                 as *const _zend_internal_arg_info,
@@ -29318,7 +29318,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getValue\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionConstant_getValue
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionConstant_getValue
                 as *const _zend_internal_arg_info,
@@ -29333,7 +29333,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isDeprecated\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionConstant_isDeprecated
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_hasTentativeReturnType
                 as *const _zend_internal_arg_info,
@@ -29348,7 +29348,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFileName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionConstant_getFileName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionConstant_getFileName
                 as *const _zend_internal_arg_info,
@@ -29363,7 +29363,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getExtension\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionConstant_getExtension
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionConstant_getExtension
                 as *const _zend_internal_arg_info,
@@ -29378,7 +29378,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getExtensionName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionConstant_getExtensionName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionConstant_getFileName
                 as *const _zend_internal_arg_info,
@@ -29393,7 +29393,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__toString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionConstant___toString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunction___toString
                 as *const _zend_internal_arg_info,
@@ -29408,7 +29408,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getAttributes\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionConstant_getAttributes
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getAttributes
                 as *const _zend_internal_arg_info,
@@ -29823,7 +29823,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFiber___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFiber___construct
                 as *const _zend_internal_arg_info,
@@ -29838,7 +29838,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFiber\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFiber_getFiber
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFiber_getFiber
                 as *const _zend_internal_arg_info,
@@ -29853,7 +29853,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getExecutingFile\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFiber_getExecutingFile
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFiber_getExecutingFile
                 as *const _zend_internal_arg_info,
@@ -29868,7 +29868,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getExecutingLine\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFiber_getExecutingLine
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFiber_getExecutingLine
                 as *const _zend_internal_arg_info,
@@ -29883,7 +29883,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getCallable\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFiber_getCallable
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFiber_getCallable
                 as *const _zend_internal_arg_info,
@@ -29898,7 +29898,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getTrace\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFiber_getTrace
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionGenerator_getTrace
                 as *const _zend_internal_arg_info,
@@ -30226,7 +30226,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionEnumBackedCase___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionClassConstant___construct
                 as *const _zend_internal_arg_info,
@@ -30241,7 +30241,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getBackingValue\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionEnumBackedCase_getBackingValue
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionEnumBackedCase_getBackingValue
                 as *const _zend_internal_arg_info,
@@ -30379,7 +30379,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionEnumUnitCase___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionClassConstant___construct
                 as *const _zend_internal_arg_info,
@@ -30394,7 +30394,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getEnum\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionEnumUnitCase_getEnum
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionEnumUnitCase_getEnum
                 as *const _zend_internal_arg_info,
@@ -30409,7 +30409,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getValue\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClassConstant_getValue
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionEnumUnitCase_getValue
                 as *const _zend_internal_arg_info,
@@ -30489,7 +30489,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionEnum___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionClass___construct
                 as *const _zend_internal_arg_info,
@@ -30504,7 +30504,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasCase\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionEnum_hasCase
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionEnum_hasCase
                 as *const _zend_internal_arg_info,
@@ -30519,7 +30519,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getCase\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionEnum_getCase
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionEnum_getCase
                 as *const _zend_internal_arg_info,
@@ -30534,7 +30534,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getCases\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionEnum_getCases
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getClosureUsedVariables
                 as *const _zend_internal_arg_info,
@@ -30549,7 +30549,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isBacked\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionEnum_isBacked
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_hasTentativeReturnType
                 as *const _zend_internal_arg_info,
@@ -30564,7 +30564,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getBackingType\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionEnum_getBackingType
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionEnum_getBackingType
                 as *const _zend_internal_arg_info,
@@ -30874,7 +30874,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionAttribute_getName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunction___toString
                 as *const _zend_internal_arg_info,
@@ -30889,7 +30889,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getTarget\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionAttribute_getTarget
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionGenerator_getExecutingLine
                 as *const _zend_internal_arg_info,
@@ -30904,7 +30904,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isRepeated\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionAttribute_isRepeated
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_hasTentativeReturnType
                 as *const _zend_internal_arg_info,
@@ -30919,7 +30919,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getArguments\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionAttribute_getArguments
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getClosureUsedVariables
                 as *const _zend_internal_arg_info,
@@ -30934,7 +30934,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"newInstance\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionAttribute_newInstance
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionAttribute_newInstance
                 as *const _zend_internal_arg_info,
@@ -30949,7 +30949,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__toString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionAttribute___toString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunction___toString
                 as *const _zend_internal_arg_info,
@@ -30964,7 +30964,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__clone\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionAttribute___clone
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract___clone
                 as *const _zend_internal_arg_info,
@@ -30979,7 +30979,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionAttribute___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionReference___construct
                 as *const _zend_internal_arg_info,
@@ -31155,7 +31155,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fromArrayElement\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionReference_fromArrayElement
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionReference_fromArrayElement
                 as *const _zend_internal_arg_info,
@@ -31172,7 +31172,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getId\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionReference_getId
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunction___toString
                 as *const _zend_internal_arg_info,
@@ -31187,7 +31187,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__clone\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass___clone
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract___clone
                 as *const _zend_internal_arg_info,
@@ -31202,7 +31202,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionReference___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionReference___construct
                 as *const _zend_internal_arg_info,
@@ -31325,7 +31325,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__clone\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass___clone
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract___clone
                 as *const _zend_internal_arg_info,
@@ -31340,7 +31340,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionZendExtension___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionExtension___construct
                 as *const _zend_internal_arg_info,
@@ -31355,7 +31355,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__toString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionZendExtension___toString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunction___toString
                 as *const _zend_internal_arg_info,
@@ -31370,7 +31370,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionZendExtension_getName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getName
                 as *const _zend_internal_arg_info,
@@ -31385,7 +31385,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getVersion\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionZendExtension_getVersion
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getName
                 as *const _zend_internal_arg_info,
@@ -31400,7 +31400,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getAuthor\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionZendExtension_getAuthor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getName
                 as *const _zend_internal_arg_info,
@@ -31415,7 +31415,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getURL\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionZendExtension_getURL
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getName
                 as *const _zend_internal_arg_info,
@@ -31430,7 +31430,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getCopyright\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionZendExtension_getCopyright
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getName
                 as *const _zend_internal_arg_info,
@@ -31500,7 +31500,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__clone\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass___clone
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract___clone
                 as *const _zend_internal_arg_info,
@@ -31515,7 +31515,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionExtension___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionExtension___construct
                 as *const _zend_internal_arg_info,
@@ -31530,7 +31530,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__toString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionExtension___toString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunction___toString
                 as *const _zend_internal_arg_info,
@@ -31545,7 +31545,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionExtension_getName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getName
                 as *const _zend_internal_arg_info,
@@ -31560,7 +31560,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getVersion\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionExtension_getVersion
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionParameter_getDefaultValueConstantName
                 as *const _zend_internal_arg_info,
@@ -31575,7 +31575,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFunctions\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionExtension_getFunctions
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getParameters
                 as *const _zend_internal_arg_info,
@@ -31590,7 +31590,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getConstants\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionExtension_getConstants
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getParameters
                 as *const _zend_internal_arg_info,
@@ -31605,7 +31605,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getINIEntries\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionExtension_getINIEntries
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getParameters
                 as *const _zend_internal_arg_info,
@@ -31620,7 +31620,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getClasses\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionExtension_getClasses
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getParameters
                 as *const _zend_internal_arg_info,
@@ -31635,7 +31635,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getClassNames\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionExtension_getClassNames
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getParameters
                 as *const _zend_internal_arg_info,
@@ -31650,7 +31650,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getDependencies\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionExtension_getDependencies
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getParameters
                 as *const _zend_internal_arg_info,
@@ -31665,7 +31665,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"info\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionExtension_info
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionExtension_info
                 as *const _zend_internal_arg_info,
@@ -31680,7 +31680,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isPersistent\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionExtension_isPersistent
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -31695,7 +31695,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isTemporary\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionExtension_isTemporary
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -31897,7 +31897,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__clone\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass___clone
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract___clone
                 as *const _zend_internal_arg_info,
@@ -31912,7 +31912,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClassConstant___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionClassConstant___construct
                 as *const _zend_internal_arg_info,
@@ -31927,7 +31927,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__toString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClassConstant___toString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunction___toString
                 as *const _zend_internal_arg_info,
@@ -31942,7 +31942,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClassConstant_getName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getName
                 as *const _zend_internal_arg_info,
@@ -31957,7 +31957,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getValue\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClassConstant_getValue
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionProperty_getDefaultValue
                 as *const _zend_internal_arg_info,
@@ -31972,7 +31972,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isPublic\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClassConstant_isPublic
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -31987,7 +31987,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isPrivate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClassConstant_isPrivate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -32002,7 +32002,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isProtected\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClassConstant_isProtected
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -32017,7 +32017,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isFinal\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClassConstant_isFinal
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_hasTentativeReturnType
                 as *const _zend_internal_arg_info,
@@ -32032,7 +32032,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getModifiers\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClassConstant_getModifiers
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getNumberOfParameters
                 as *const _zend_internal_arg_info,
@@ -32047,7 +32047,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getDeclaringClass\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClassConstant_getDeclaringClass
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionMethod_getDeclaringClass
                 as *const _zend_internal_arg_info,
@@ -32062,7 +32062,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getDocComment\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClassConstant_getDocComment
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getDocComment
                 as *const _zend_internal_arg_info,
@@ -32077,7 +32077,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getAttributes\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClassConstant_getAttributes
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getAttributes
                 as *const _zend_internal_arg_info,
@@ -32092,7 +32092,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isEnumCase\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClassConstant_isEnumCase
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_hasTentativeReturnType
                 as *const _zend_internal_arg_info,
@@ -32107,7 +32107,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isDeprecated\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClassConstant_isDeprecated
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_hasTentativeReturnType
                 as *const _zend_internal_arg_info,
@@ -32122,7 +32122,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasType\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClassConstant_hasType
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_hasTentativeReturnType
                 as *const _zend_internal_arg_info,
@@ -32137,7 +32137,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getType\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClassConstant_getType
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getTentativeReturnType
                 as *const _zend_internal_arg_info,
@@ -32327,7 +32327,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__clone\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass___clone
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract___clone
                 as *const _zend_internal_arg_info,
@@ -32342,7 +32342,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionProperty___construct
                 as *const _zend_internal_arg_info,
@@ -32357,7 +32357,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__toString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty___toString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunction___toString
                 as *const _zend_internal_arg_info,
@@ -32372,7 +32372,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty_getName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getName
                 as *const _zend_internal_arg_info,
@@ -32387,7 +32387,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getMangledName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty_getMangledName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunction___toString
                 as *const _zend_internal_arg_info,
@@ -32402,7 +32402,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getValue\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty_getValue
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionProperty_getValue
                 as *const _zend_internal_arg_info,
@@ -32417,7 +32417,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setValue\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty_setValue
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionProperty_setValue
                 as *const _zend_internal_arg_info,
@@ -32432,7 +32432,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getRawValue\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty_getRawValue
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionProperty_getRawValue
                 as *const _zend_internal_arg_info,
@@ -32447,7 +32447,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setRawValue\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty_setRawValue
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionProperty_setRawValue
                 as *const _zend_internal_arg_info,
@@ -32463,7 +32463,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty_setRawValueWithoutLazyInitialization
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionProperty_setRawValue
                 as *const _zend_internal_arg_info,
@@ -32478,7 +32478,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"skipLazyInitialization\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty_skipLazyInitialization
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionProperty_skipLazyInitialization
                 as *const _zend_internal_arg_info,
@@ -32493,7 +32493,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isLazy\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty_isLazy
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionClass_isUninitializedLazyObject
                 as *const _zend_internal_arg_info,
@@ -32508,7 +32508,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isInitialized\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty_isInitialized
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionProperty_isInitialized
                 as *const _zend_internal_arg_info,
@@ -32523,7 +32523,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isPublic\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty_isPublic
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -32538,7 +32538,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isPrivate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty_isPrivate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -32553,7 +32553,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isProtected\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty_isProtected
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -32568,7 +32568,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isPrivateSet\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty_isPrivateSet
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_hasTentativeReturnType
                 as *const _zend_internal_arg_info,
@@ -32583,7 +32583,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isProtectedSet\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty_isProtectedSet
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_hasTentativeReturnType
                 as *const _zend_internal_arg_info,
@@ -32598,7 +32598,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isStatic\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty_isStatic
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -32613,7 +32613,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isReadOnly\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty_isReadOnly
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_hasTentativeReturnType
                 as *const _zend_internal_arg_info,
@@ -32628,7 +32628,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isDefault\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty_isDefault
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -32643,7 +32643,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isDynamic\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty_isDynamic
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_hasTentativeReturnType
                 as *const _zend_internal_arg_info,
@@ -32658,7 +32658,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isAbstract\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty_isAbstract
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_hasTentativeReturnType
                 as *const _zend_internal_arg_info,
@@ -32673,7 +32673,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isVirtual\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty_isVirtual
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_hasTentativeReturnType
                 as *const _zend_internal_arg_info,
@@ -32688,7 +32688,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isPromoted\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty_isPromoted
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_hasTentativeReturnType
                 as *const _zend_internal_arg_info,
@@ -32703,7 +32703,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getModifiers\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty_getModifiers
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getNumberOfParameters
                 as *const _zend_internal_arg_info,
@@ -32718,7 +32718,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getDeclaringClass\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty_getDeclaringClass
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionMethod_getDeclaringClass
                 as *const _zend_internal_arg_info,
@@ -32733,7 +32733,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getDocComment\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty_getDocComment
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getDocComment
                 as *const _zend_internal_arg_info,
@@ -32748,7 +32748,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setAccessible\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty_setAccessible
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionMethod_setAccessible
                 as *const _zend_internal_arg_info,
@@ -32765,7 +32765,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getType\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty_getType
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getReturnType
                 as *const _zend_internal_arg_info,
@@ -32780,7 +32780,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getSettableType\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty_getSettableType
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getTentativeReturnType
                 as *const _zend_internal_arg_info,
@@ -32795,7 +32795,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasType\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty_hasType
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -32810,7 +32810,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasDefaultValue\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty_hasDefaultValue
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_hasTentativeReturnType
                 as *const _zend_internal_arg_info,
@@ -32825,7 +32825,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getDefaultValue\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty_getDefaultValue
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionProperty_getDefaultValue
                 as *const _zend_internal_arg_info,
@@ -32840,7 +32840,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getAttributes\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty_getAttributes
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getAttributes
                 as *const _zend_internal_arg_info,
@@ -32855,7 +32855,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasHooks\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty_hasHooks
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_hasTentativeReturnType
                 as *const _zend_internal_arg_info,
@@ -32870,7 +32870,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getHooks\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty_getHooks
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getClosureUsedVariables
                 as *const _zend_internal_arg_info,
@@ -32885,7 +32885,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasHook\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty_hasHook
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionProperty_hasHook
                 as *const _zend_internal_arg_info,
@@ -32900,7 +32900,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getHook\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty_getHook
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionProperty_getHook
                 as *const _zend_internal_arg_info,
@@ -32915,7 +32915,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isFinal\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionProperty_isFinal
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_hasTentativeReturnType
                 as *const _zend_internal_arg_info,
@@ -34033,7 +34033,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionObject___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionObject___construct
                 as *const _zend_internal_arg_info,
@@ -34127,7 +34127,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__clone\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass___clone
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract___clone
                 as *const _zend_internal_arg_info,
@@ -34142,7 +34142,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionClass___construct
                 as *const _zend_internal_arg_info,
@@ -34157,7 +34157,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__toString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass___toString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunction___toString
                 as *const _zend_internal_arg_info,
@@ -34172,7 +34172,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_getName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getName
                 as *const _zend_internal_arg_info,
@@ -34187,7 +34187,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isInternal\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_isInternal
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -34202,7 +34202,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isUserDefined\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_isUserDefined
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -34217,7 +34217,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isAnonymous\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_isAnonymous
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -34232,7 +34232,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isInstantiable\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_isInstantiable
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -34247,7 +34247,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isCloneable\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_isCloneable
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -34262,7 +34262,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFileName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_getFileName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getDocComment
                 as *const _zend_internal_arg_info,
@@ -34277,7 +34277,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getStartLine\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_getStartLine
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getEndLine
                 as *const _zend_internal_arg_info,
@@ -34292,7 +34292,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getEndLine\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_getEndLine
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getEndLine
                 as *const _zend_internal_arg_info,
@@ -34307,7 +34307,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getDocComment\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_getDocComment
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getDocComment
                 as *const _zend_internal_arg_info,
@@ -34322,7 +34322,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getConstructor\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_getConstructor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionClass_getConstructor
                 as *const _zend_internal_arg_info,
@@ -34337,7 +34337,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasMethod\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_hasMethod
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionClass_hasMethod
                 as *const _zend_internal_arg_info,
@@ -34352,7 +34352,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getMethod\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_getMethod
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionClass_getMethod
                 as *const _zend_internal_arg_info,
@@ -34367,7 +34367,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getMethods\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_getMethods
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionClass_getMethods
                 as *const _zend_internal_arg_info,
@@ -34382,7 +34382,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasProperty\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_hasProperty
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionClass_hasMethod
                 as *const _zend_internal_arg_info,
@@ -34397,7 +34397,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getProperty\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_getProperty
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionClass_getProperty
                 as *const _zend_internal_arg_info,
@@ -34412,7 +34412,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getProperties\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_getProperties
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionClass_getMethods
                 as *const _zend_internal_arg_info,
@@ -34427,7 +34427,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasConstant\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_hasConstant
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionClass_hasMethod
                 as *const _zend_internal_arg_info,
@@ -34442,7 +34442,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getConstants\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_getConstants
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionClass_getMethods
                 as *const _zend_internal_arg_info,
@@ -34457,7 +34457,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getReflectionConstants\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_getReflectionConstants
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionClass_getMethods
                 as *const _zend_internal_arg_info,
@@ -34472,7 +34472,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getConstant\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_getConstant
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionClass_getConstant
                 as *const _zend_internal_arg_info,
@@ -34487,7 +34487,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getReflectionConstant\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_getReflectionConstant
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionClass_getReflectionConstant
                 as *const _zend_internal_arg_info,
@@ -34502,7 +34502,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getInterfaces\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_getInterfaces
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getParameters
                 as *const _zend_internal_arg_info,
@@ -34517,7 +34517,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getInterfaceNames\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_getInterfaceNames
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getParameters
                 as *const _zend_internal_arg_info,
@@ -34532,7 +34532,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isInterface\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_isInterface
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -34547,7 +34547,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getTraits\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_getTraits
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getParameters
                 as *const _zend_internal_arg_info,
@@ -34562,7 +34562,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getTraitNames\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_getTraitNames
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getParameters
                 as *const _zend_internal_arg_info,
@@ -34577,7 +34577,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getTraitAliases\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_getTraitAliases
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getParameters
                 as *const _zend_internal_arg_info,
@@ -34592,7 +34592,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isTrait\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_isTrait
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -34607,7 +34607,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isEnum\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_isEnum
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_hasTentativeReturnType
                 as *const _zend_internal_arg_info,
@@ -34622,7 +34622,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isAbstract\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_isAbstract
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -34637,7 +34637,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isFinal\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_isFinal
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -34652,7 +34652,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isReadOnly\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_isReadOnly
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_hasTentativeReturnType
                 as *const _zend_internal_arg_info,
@@ -34667,7 +34667,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getModifiers\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_getModifiers
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getNumberOfParameters
                 as *const _zend_internal_arg_info,
@@ -34682,7 +34682,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isInstance\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_isInstance
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionClass_isInstance
                 as *const _zend_internal_arg_info,
@@ -34697,7 +34697,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"newInstance\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_newInstance
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionClass_newInstance
                 as *const _zend_internal_arg_info,
@@ -34712,7 +34712,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"newInstanceWithoutConstructor\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_newInstanceWithoutConstructor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionClass_newInstanceWithoutConstructor
                 as *const _zend_internal_arg_info,
@@ -34727,7 +34727,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"newInstanceArgs\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_newInstanceArgs
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionClass_newInstanceArgs
                 as *const _zend_internal_arg_info,
@@ -34742,7 +34742,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"newLazyGhost\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_newLazyGhost
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionClass_newLazyGhost
                 as *const _zend_internal_arg_info,
@@ -34757,7 +34757,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"newLazyProxy\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_newLazyProxy
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionClass_newLazyProxy
                 as *const _zend_internal_arg_info,
@@ -34772,7 +34772,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"resetAsLazyGhost\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_resetAsLazyGhost
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionClass_resetAsLazyGhost
                 as *const _zend_internal_arg_info,
@@ -34787,7 +34787,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"resetAsLazyProxy\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_resetAsLazyProxy
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionClass_resetAsLazyProxy
                 as *const _zend_internal_arg_info,
@@ -34802,7 +34802,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"initializeLazyObject\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_initializeLazyObject
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionClass_initializeLazyObject
                 as *const _zend_internal_arg_info,
@@ -34817,7 +34817,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isUninitializedLazyObject\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_isUninitializedLazyObject
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionClass_isUninitializedLazyObject
                 as *const _zend_internal_arg_info,
@@ -34832,7 +34832,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"markLazyObjectAsInitialized\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_markLazyObjectAsInitialized
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionClass_initializeLazyObject
                 as *const _zend_internal_arg_info,
@@ -34847,7 +34847,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getLazyInitializer\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_getLazyInitializer
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionClass_getLazyInitializer
                 as *const _zend_internal_arg_info,
@@ -34862,7 +34862,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getParentClass\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_getParentClass
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionClass_getParentClass
                 as *const _zend_internal_arg_info,
@@ -34877,7 +34877,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isSubclassOf\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_isSubclassOf
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionClass_isSubclassOf
                 as *const _zend_internal_arg_info,
@@ -34892,7 +34892,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getStaticProperties\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_getStaticProperties
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getParameters
                 as *const _zend_internal_arg_info,
@@ -34907,7 +34907,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getStaticPropertyValue\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_getStaticPropertyValue
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionClass_getStaticPropertyValue
                 as *const _zend_internal_arg_info,
@@ -34922,7 +34922,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setStaticPropertyValue\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_setStaticPropertyValue
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionClass_setStaticPropertyValue
                 as *const _zend_internal_arg_info,
@@ -34937,7 +34937,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getDefaultProperties\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_getDefaultProperties
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getParameters
                 as *const _zend_internal_arg_info,
@@ -34952,7 +34952,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isIterable\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_isIterable
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -34967,7 +34967,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isIterateable\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_isIterable
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -34982,7 +34982,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"implementsInterface\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_implementsInterface
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionClass_implementsInterface
                 as *const _zend_internal_arg_info,
@@ -34997,7 +34997,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getExtension\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_getExtension
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getExtension
                 as *const _zend_internal_arg_info,
@@ -35012,7 +35012,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getExtensionName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_getExtensionName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getDocComment
                 as *const _zend_internal_arg_info,
@@ -35027,7 +35027,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"inNamespace\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_inNamespace
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -35042,7 +35042,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getNamespaceName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_getNamespaceName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getName
                 as *const _zend_internal_arg_info,
@@ -35057,7 +35057,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getShortName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_getShortName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getName
                 as *const _zend_internal_arg_info,
@@ -35072,7 +35072,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getAttributes\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass_getAttributes
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getAttributes
                 as *const _zend_internal_arg_info,
@@ -37288,7 +37288,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionMethod___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionMethod___construct
                 as *const _zend_internal_arg_info,
@@ -37303,7 +37303,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createFromMethodName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionMethod_createFromMethodName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionMethod_createFromMethodName
                 as *const _zend_internal_arg_info,
@@ -37320,7 +37320,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__toString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionMethod___toString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunction___toString
                 as *const _zend_internal_arg_info,
@@ -37335,7 +37335,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isPublic\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionMethod_isPublic
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -37350,7 +37350,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isPrivate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionMethod_isPrivate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -37365,7 +37365,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isProtected\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionMethod_isProtected
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -37380,7 +37380,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isAbstract\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionMethod_isAbstract
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -37395,7 +37395,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isFinal\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionMethod_isFinal
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -37410,7 +37410,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isConstructor\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionMethod_isConstructor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -37425,7 +37425,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isDestructor\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionMethod_isDestructor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -37440,7 +37440,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getClosure\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionMethod_getClosure
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionMethod_getClosure
                 as *const _zend_internal_arg_info,
@@ -37455,7 +37455,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getModifiers\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionMethod_getModifiers
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getNumberOfParameters
                 as *const _zend_internal_arg_info,
@@ -37470,7 +37470,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"invoke\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionMethod_invoke
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionMethod_invoke
                 as *const _zend_internal_arg_info,
@@ -37485,7 +37485,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"invokeArgs\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionMethod_invokeArgs
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionMethod_invokeArgs
                 as *const _zend_internal_arg_info,
@@ -37500,7 +37500,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getDeclaringClass\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionMethod_getDeclaringClass
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionMethod_getDeclaringClass
                 as *const _zend_internal_arg_info,
@@ -37515,7 +37515,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getPrototype\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionMethod_getPrototype
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionMethod_getPrototype
                 as *const _zend_internal_arg_info,
@@ -37530,7 +37530,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasPrototype\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionMethod_hasPrototype
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_hasTentativeReturnType
                 as *const _zend_internal_arg_info,
@@ -37545,7 +37545,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setAccessible\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionMethod_setAccessible
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionMethod_setAccessible
                 as *const _zend_internal_arg_info,
@@ -38139,7 +38139,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getTypes\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionIntersectionType_getTypes
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getClosureUsedVariables
                 as *const _zend_internal_arg_info,
@@ -38165,7 +38165,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getTypes\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionUnionType_getTypes
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getClosureUsedVariables
                 as *const _zend_internal_arg_info,
@@ -38191,7 +38191,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionNamedType_getName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getName
                 as *const _zend_internal_arg_info,
@@ -38206,7 +38206,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isBuiltin\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionNamedType_isBuiltin
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -38232,7 +38232,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__clone\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass___clone
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract___clone
                 as *const _zend_internal_arg_info,
@@ -38247,7 +38247,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"allowsNull\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionType_allowsNull
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -38262,7 +38262,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__toString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionType___toString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunction___toString
                 as *const _zend_internal_arg_info,
@@ -38288,7 +38288,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__clone\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass___clone
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract___clone
                 as *const _zend_internal_arg_info,
@@ -38303,7 +38303,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionParameter___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionParameter___construct
                 as *const _zend_internal_arg_info,
@@ -38318,7 +38318,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__toString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionParameter___toString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunction___toString
                 as *const _zend_internal_arg_info,
@@ -38333,7 +38333,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionParameter_getName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getName
                 as *const _zend_internal_arg_info,
@@ -38348,7 +38348,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isPassedByReference\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionParameter_isPassedByReference
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -38363,7 +38363,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"canBePassedByValue\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionParameter_canBePassedByValue
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -38378,7 +38378,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getDeclaringFunction\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionParameter_getDeclaringFunction
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionParameter_getDeclaringFunction
                 as *const _zend_internal_arg_info,
@@ -38393,7 +38393,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getDeclaringClass\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionParameter_getDeclaringClass
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getClosureScopeClass
                 as *const _zend_internal_arg_info,
@@ -38408,7 +38408,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getClass\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionParameter_getClass
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getClosureScopeClass
                 as *const _zend_internal_arg_info,
@@ -38425,7 +38425,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasType\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionParameter_hasType
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -38440,7 +38440,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getType\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionParameter_getType
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getReturnType
                 as *const _zend_internal_arg_info,
@@ -38455,7 +38455,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isArray\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionParameter_isArray
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -38472,7 +38472,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isCallable\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionParameter_isCallable
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -38489,7 +38489,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"allowsNull\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionParameter_allowsNull
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -38504,7 +38504,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getPosition\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionParameter_getPosition
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getNumberOfParameters
                 as *const _zend_internal_arg_info,
@@ -38519,7 +38519,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isOptional\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionParameter_isOptional
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -38534,7 +38534,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isDefaultValueAvailable\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionParameter_isDefaultValueAvailable
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -38549,7 +38549,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getDefaultValue\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionParameter_getDefaultValue
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionProperty_getDefaultValue
                 as *const _zend_internal_arg_info,
@@ -38564,7 +38564,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isDefaultValueConstant\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionParameter_isDefaultValueConstant
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -38579,7 +38579,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getDefaultValueConstantName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionParameter_getDefaultValueConstantName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionParameter_getDefaultValueConstantName
                 as *const _zend_internal_arg_info,
@@ -38594,7 +38594,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isVariadic\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionParameter_isVariadic
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -38609,7 +38609,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isPromoted\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionParameter_isPromoted
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_hasTentativeReturnType
                 as *const _zend_internal_arg_info,
@@ -38624,7 +38624,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getAttributes\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionParameter_getAttributes
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getAttributes
                 as *const _zend_internal_arg_info,
@@ -38768,7 +38768,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionGenerator___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionGenerator___construct
                 as *const _zend_internal_arg_info,
@@ -38783,7 +38783,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getExecutingLine\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionGenerator_getExecutingLine
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionGenerator_getExecutingLine
                 as *const _zend_internal_arg_info,
@@ -38798,7 +38798,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getExecutingFile\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionGenerator_getExecutingFile
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunction___toString
                 as *const _zend_internal_arg_info,
@@ -38813,7 +38813,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getTrace\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionGenerator_getTrace
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionGenerator_getTrace
                 as *const _zend_internal_arg_info,
@@ -38828,7 +38828,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFunction\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionGenerator_getFunction
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionGenerator_getFunction
                 as *const _zend_internal_arg_info,
@@ -38843,7 +38843,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getThis\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionGenerator_getThis
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionGenerator_getThis
                 as *const _zend_internal_arg_info,
@@ -38858,7 +38858,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getExecutingGenerator\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionGenerator_getExecutingGenerator
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionGenerator_getExecutingGenerator
                 as *const _zend_internal_arg_info,
@@ -38873,7 +38873,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isClosed\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionGenerator_isClosed
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_hasTentativeReturnType
                 as *const _zend_internal_arg_info,
@@ -39046,7 +39046,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFunction___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunction___construct
                 as *const _zend_internal_arg_info,
@@ -39061,7 +39061,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__toString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFunction___toString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunction___toString
                 as *const _zend_internal_arg_info,
@@ -39076,7 +39076,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isAnonymous\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFunction_isAnonymous
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_hasTentativeReturnType
                 as *const _zend_internal_arg_info,
@@ -39091,7 +39091,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isDisabled\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFunction_isDisabled
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -39108,7 +39108,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"invoke\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFunction_invoke
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunction_invoke
                 as *const _zend_internal_arg_info,
@@ -39123,7 +39123,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"invokeArgs\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFunction_invokeArgs
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunction_invokeArgs
                 as *const _zend_internal_arg_info,
@@ -39138,7 +39138,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getClosure\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFunction_getClosure
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunction_getClosure
                 as *const _zend_internal_arg_info,
@@ -39424,7 +39424,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__clone\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionClass___clone
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract___clone
                 as *const _zend_internal_arg_info,
@@ -39439,7 +39439,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"inNamespace\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFunctionAbstract_inNamespace
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -39454,7 +39454,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isClosure\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFunctionAbstract_isClosure
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -39469,7 +39469,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isDeprecated\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFunctionAbstract_isDeprecated
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -39484,7 +39484,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isInternal\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFunctionAbstract_isInternal
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -39499,7 +39499,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isUserDefined\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFunctionAbstract_isUserDefined
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -39514,7 +39514,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isGenerator\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFunctionAbstract_isGenerator
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -39529,7 +39529,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isVariadic\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFunctionAbstract_isVariadic
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -39544,7 +39544,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isStatic\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFunctionAbstract_isStatic
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -39559,7 +39559,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getClosureThis\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFunctionAbstract_getClosureThis
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getClosureThis
                 as *const _zend_internal_arg_info,
@@ -39574,7 +39574,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getClosureScopeClass\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFunctionAbstract_getClosureScopeClass
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getClosureScopeClass
                 as *const _zend_internal_arg_info,
@@ -39589,7 +39589,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getClosureCalledClass\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFunctionAbstract_getClosureCalledClass
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getClosureScopeClass
                 as *const _zend_internal_arg_info,
@@ -39604,7 +39604,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getClosureUsedVariables\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFunctionAbstract_getClosureUsedVariables
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getClosureUsedVariables
                 as *const _zend_internal_arg_info,
@@ -39619,7 +39619,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getDocComment\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFunctionAbstract_getDocComment
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getDocComment
                 as *const _zend_internal_arg_info,
@@ -39634,7 +39634,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getEndLine\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFunctionAbstract_getEndLine
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getEndLine
                 as *const _zend_internal_arg_info,
@@ -39649,7 +39649,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getExtension\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFunctionAbstract_getExtension
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getExtension
                 as *const _zend_internal_arg_info,
@@ -39664,7 +39664,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getExtensionName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFunctionAbstract_getExtensionName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getDocComment
                 as *const _zend_internal_arg_info,
@@ -39679,7 +39679,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFileName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFunctionAbstract_getFileName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getDocComment
                 as *const _zend_internal_arg_info,
@@ -39694,7 +39694,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFunctionAbstract_getName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getName
                 as *const _zend_internal_arg_info,
@@ -39709,7 +39709,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getNamespaceName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFunctionAbstract_getNamespaceName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getName
                 as *const _zend_internal_arg_info,
@@ -39724,7 +39724,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getNumberOfParameters\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFunctionAbstract_getNumberOfParameters
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getNumberOfParameters
                 as *const _zend_internal_arg_info,
@@ -39739,7 +39739,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getNumberOfRequiredParameters\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFunctionAbstract_getNumberOfRequiredParameters
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getNumberOfParameters
                 as *const _zend_internal_arg_info,
@@ -39754,7 +39754,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getParameters\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFunctionAbstract_getParameters
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getParameters
                 as *const _zend_internal_arg_info,
@@ -39769,7 +39769,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getShortName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFunctionAbstract_getShortName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getName
                 as *const _zend_internal_arg_info,
@@ -39784,7 +39784,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getStartLine\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFunctionAbstract_getStartLine
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getEndLine
                 as *const _zend_internal_arg_info,
@@ -39799,7 +39799,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getStaticVariables\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFunctionAbstract_getStaticVariables
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getParameters
                 as *const _zend_internal_arg_info,
@@ -39814,7 +39814,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"returnsReference\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFunctionAbstract_returnsReference
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -39829,7 +39829,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasReturnType\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFunctionAbstract_hasReturnType
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_inNamespace
                 as *const _zend_internal_arg_info,
@@ -39844,7 +39844,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getReturnType\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFunctionAbstract_getReturnType
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getReturnType
                 as *const _zend_internal_arg_info,
@@ -39859,7 +39859,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasTentativeReturnType\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFunctionAbstract_hasTentativeReturnType
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_hasTentativeReturnType
                 as *const _zend_internal_arg_info,
@@ -39874,7 +39874,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getTentativeReturnType\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFunctionAbstract_getTentativeReturnType
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getTentativeReturnType
                 as *const _zend_internal_arg_info,
@@ -39889,7 +39889,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getAttributes\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ReflectionFunctionAbstract_getAttributes
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ReflectionFunctionAbstract_getAttributes
                 as *const _zend_internal_arg_info,
@@ -39959,7 +39959,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getModifierNames\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Reflection_getModifierNames
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Reflection_getModifierNames
                 as *const _zend_internal_arg_info,

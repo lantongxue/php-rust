@@ -13087,7 +13087,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveTreeIterator___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RecursiveTreeIterator___construct
                 as *const _zend_internal_arg_info,
@@ -13102,7 +13102,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"key\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveTreeIterator_key
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RecursiveIteratorIterator_key
                 as *const _zend_internal_arg_info,
@@ -13117,7 +13117,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"current\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveTreeIterator_current
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RecursiveIteratorIterator_key
                 as *const _zend_internal_arg_info,
@@ -13132,7 +13132,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getPrefix\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveTreeIterator_getPrefix
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RegexIterator_getRegex
                 as *const _zend_internal_arg_info,
@@ -13147,7 +13147,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setPostfix\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveTreeIterator_setPostfix
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RecursiveTreeIterator_setPostfix
                 as *const _zend_internal_arg_info,
@@ -13162,7 +13162,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setPrefixPart\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveTreeIterator_setPrefixPart
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RecursiveTreeIterator_setPrefixPart
                 as *const _zend_internal_arg_info,
@@ -13177,7 +13177,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getEntry\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveTreeIterator_getEntry
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RegexIterator_getRegex
                 as *const _zend_internal_arg_info,
@@ -13192,7 +13192,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getPostfix\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveTreeIterator_getPostfix
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RegexIterator_getRegex
                 as *const _zend_internal_arg_info,
@@ -13726,7 +13726,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"current\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EmptyIterator_current
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EmptyIterator_current
                 as *const _zend_internal_arg_info,
@@ -13741,7 +13741,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"next\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EmptyIterator_next
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -13755,7 +13755,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"key\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EmptyIterator_key
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EmptyIterator_current
                 as *const _zend_internal_arg_info,
@@ -13770,7 +13770,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"valid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EmptyIterator_valid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EmptyIterator_valid
                 as *const _zend_internal_arg_info,
@@ -13785,7 +13785,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rewind\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EmptyIterator_rewind
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -13942,7 +13942,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveRegexIterator___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RecursiveRegexIterator___construct
                 as *const _zend_internal_arg_info,
@@ -13957,7 +13957,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"accept\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveRegexIterator_accept
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_CallbackFilterIterator_accept
                 as *const _zend_internal_arg_info,
@@ -13972,7 +13972,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasChildren\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveFilterIterator_hasChildren
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_CallbackFilterIterator_accept
                 as *const _zend_internal_arg_info,
@@ -13987,7 +13987,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getChildren\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveRegexIterator_getChildren
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RecursiveRegexIterator_getChildren
                 as *const _zend_internal_arg_info,
@@ -14318,7 +14318,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RegexIterator___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RegexIterator___construct
                 as *const _zend_internal_arg_info,
@@ -14333,7 +14333,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"accept\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RegexIterator_accept
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_CallbackFilterIterator_accept
                 as *const _zend_internal_arg_info,
@@ -14348,7 +14348,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getMode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RegexIterator_getMode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RecursiveIteratorIterator_getDepth
                 as *const _zend_internal_arg_info,
@@ -14363,7 +14363,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setMode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RegexIterator_setMode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RegexIterator_setMode
                 as *const _zend_internal_arg_info,
@@ -14378,7 +14378,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFlags\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RegexIterator_getFlags
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RecursiveIteratorIterator_getDepth
                 as *const _zend_internal_arg_info,
@@ -14393,7 +14393,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setFlags\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RegexIterator_setFlags
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_CachingIterator_setFlags
                 as *const _zend_internal_arg_info,
@@ -14408,7 +14408,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getRegex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RegexIterator_getRegex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RegexIterator_getRegex
                 as *const _zend_internal_arg_info,
@@ -14423,7 +14423,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getPregFlags\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RegexIterator_getPregFlags
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RecursiveIteratorIterator_getDepth
                 as *const _zend_internal_arg_info,
@@ -14438,7 +14438,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setPregFlags\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RegexIterator_setPregFlags
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RegexIterator_setPregFlags
                 as *const _zend_internal_arg_info,
@@ -15023,7 +15023,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_InfiniteIterator___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FilterIterator___construct
                 as *const _zend_internal_arg_info,
@@ -15038,7 +15038,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"next\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_InfiniteIterator_next
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -15112,7 +15112,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_AppendIterator___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_AppendIterator___construct
                 as *const _zend_internal_arg_info,
@@ -15127,7 +15127,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"append\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_AppendIterator_append
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_AppendIterator_append
                 as *const _zend_internal_arg_info,
@@ -15142,7 +15142,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rewind\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_AppendIterator_rewind
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -15156,7 +15156,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"valid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_AppendIterator_valid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_CallbackFilterIterator_accept
                 as *const _zend_internal_arg_info,
@@ -15171,7 +15171,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"current\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_AppendIterator_current
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RecursiveIteratorIterator_key
                 as *const _zend_internal_arg_info,
@@ -15186,7 +15186,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"next\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_AppendIterator_next
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -15200,7 +15200,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getIteratorIndex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_AppendIterator_getIteratorIndex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_AppendIterator_getIteratorIndex
                 as *const _zend_internal_arg_info,
@@ -15215,7 +15215,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getArrayIterator\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_AppendIterator_getArrayIterator
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_AppendIterator_getArrayIterator
                 as *const _zend_internal_arg_info,
@@ -15405,7 +15405,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_NoRewindIterator___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FilterIterator___construct
                 as *const _zend_internal_arg_info,
@@ -15420,7 +15420,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rewind\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_NoRewindIterator_rewind
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -15434,7 +15434,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"valid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_NoRewindIterator_valid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_CallbackFilterIterator_accept
                 as *const _zend_internal_arg_info,
@@ -15449,7 +15449,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"key\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_NoRewindIterator_key
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RecursiveIteratorIterator_key
                 as *const _zend_internal_arg_info,
@@ -15464,7 +15464,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"current\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_NoRewindIterator_current
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RecursiveIteratorIterator_key
                 as *const _zend_internal_arg_info,
@@ -15479,7 +15479,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"next\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_NoRewindIterator_next
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -15504,7 +15504,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveCachingIterator___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RecursiveCachingIterator___construct
                 as *const _zend_internal_arg_info,
@@ -15519,7 +15519,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasChildren\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveCachingIterator_hasChildren
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_CallbackFilterIterator_accept
                 as *const _zend_internal_arg_info,
@@ -15534,7 +15534,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getChildren\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveCachingIterator_getChildren
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RecursiveCachingIterator_getChildren
                 as *const _zend_internal_arg_info,
@@ -15683,7 +15683,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_CachingIterator___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_CachingIterator___construct
                 as *const _zend_internal_arg_info,
@@ -15698,7 +15698,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rewind\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_CachingIterator_rewind
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -15712,7 +15712,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"valid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_CachingIterator_valid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_CallbackFilterIterator_accept
                 as *const _zend_internal_arg_info,
@@ -15727,7 +15727,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"next\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_CachingIterator_next
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -15741,7 +15741,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasNext\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_CachingIterator_hasNext
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_CallbackFilterIterator_accept
                 as *const _zend_internal_arg_info,
@@ -15756,7 +15756,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__toString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_CachingIterator___toString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_CachingIterator___toString
                 as *const _zend_internal_arg_info,
@@ -15771,7 +15771,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFlags\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_CachingIterator_getFlags
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RecursiveIteratorIterator_getDepth
                 as *const _zend_internal_arg_info,
@@ -15786,7 +15786,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setFlags\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_CachingIterator_setFlags
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_CachingIterator_setFlags
                 as *const _zend_internal_arg_info,
@@ -15801,7 +15801,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"offsetGet\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_CachingIterator_offsetGet
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_CachingIterator_offsetGet
                 as *const _zend_internal_arg_info,
@@ -15816,7 +15816,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"offsetSet\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_CachingIterator_offsetSet
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_CachingIterator_offsetSet
                 as *const _zend_internal_arg_info,
@@ -15831,7 +15831,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"offsetUnset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_CachingIterator_offsetUnset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_CachingIterator_offsetUnset
                 as *const _zend_internal_arg_info,
@@ -15846,7 +15846,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"offsetExists\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_CachingIterator_offsetExists
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_CachingIterator_offsetExists
                 as *const _zend_internal_arg_info,
@@ -15861,7 +15861,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getCache\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_CachingIterator_getCache
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_CachingIterator_getCache
                 as *const _zend_internal_arg_info,
@@ -15876,7 +15876,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"count\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_CachingIterator_count
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RecursiveIteratorIterator_getDepth
                 as *const _zend_internal_arg_info,
@@ -16404,7 +16404,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_LimitIterator___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_LimitIterator___construct
                 as *const _zend_internal_arg_info,
@@ -16419,7 +16419,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rewind\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_LimitIterator_rewind
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -16433,7 +16433,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"valid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_LimitIterator_valid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_CallbackFilterIterator_accept
                 as *const _zend_internal_arg_info,
@@ -16448,7 +16448,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"next\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_LimitIterator_next
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -16462,7 +16462,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"seek\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_LimitIterator_seek
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_LimitIterator_seek as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -16476,7 +16476,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getPosition\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_LimitIterator_getPosition
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RecursiveIteratorIterator_getDepth
                 as *const _zend_internal_arg_info,
@@ -16856,7 +16856,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ParentIterator___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RecursiveFilterIterator___construct
                 as *const _zend_internal_arg_info,
@@ -16871,7 +16871,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"accept\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveFilterIterator_hasChildren
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_CallbackFilterIterator_accept
                 as *const _zend_internal_arg_info,
@@ -16946,7 +16946,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveCallbackFilterIterator___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RecursiveCallbackFilterIterator___construct
                 as *const _zend_internal_arg_info,
@@ -16961,7 +16961,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasChildren\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveFilterIterator_hasChildren
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_CallbackFilterIterator_accept
                 as *const _zend_internal_arg_info,
@@ -16976,7 +16976,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getChildren\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveCallbackFilterIterator_getChildren
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RecursiveCallbackFilterIterator_getChildren
                 as *const _zend_internal_arg_info,
@@ -17124,7 +17124,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_CallbackFilterIterator___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_CallbackFilterIterator___construct
                 as *const _zend_internal_arg_info,
@@ -17139,7 +17139,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"accept\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_CallbackFilterIterator_accept
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_CallbackFilterIterator_accept
                 as *const _zend_internal_arg_info,
@@ -17260,7 +17260,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveFilterIterator___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RecursiveFilterIterator___construct
                 as *const _zend_internal_arg_info,
@@ -17275,7 +17275,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasChildren\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveFilterIterator_hasChildren
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_CallbackFilterIterator_accept
                 as *const _zend_internal_arg_info,
@@ -17290,7 +17290,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getChildren\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveFilterIterator_getChildren
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RecursiveFilterIterator_getChildren
                 as *const _zend_internal_arg_info,
@@ -17357,7 +17357,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FilterIterator___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FilterIterator___construct
                 as *const _zend_internal_arg_info,
@@ -17372,7 +17372,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rewind\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FilterIterator_rewind
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -17386,7 +17386,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"next\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FilterIterator_next
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -17411,7 +17411,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_IteratorIterator___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_IteratorIterator___construct
                 as *const _zend_internal_arg_info,
@@ -17426,7 +17426,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getInnerIterator\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_IteratorIterator_getInnerIterator
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_OuterIterator_getInnerIterator
                 as *const _zend_internal_arg_info,
@@ -17441,7 +17441,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rewind\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_IteratorIterator_rewind
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -17455,7 +17455,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"valid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_IteratorIterator_valid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_CallbackFilterIterator_accept
                 as *const _zend_internal_arg_info,
@@ -17470,7 +17470,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"key\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_IteratorIterator_key
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RecursiveIteratorIterator_key
                 as *const _zend_internal_arg_info,
@@ -17485,7 +17485,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"current\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_IteratorIterator_current
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RecursiveIteratorIterator_key
                 as *const _zend_internal_arg_info,
@@ -17500,7 +17500,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"next\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_IteratorIterator_next
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -17647,7 +17647,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveIteratorIterator___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RecursiveIteratorIterator___construct
                 as *const _zend_internal_arg_info,
@@ -17662,7 +17662,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rewind\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveIteratorIterator_rewind
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -17676,7 +17676,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"valid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveIteratorIterator_valid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_CallbackFilterIterator_accept
                 as *const _zend_internal_arg_info,
@@ -17691,7 +17691,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"key\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveIteratorIterator_key
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RecursiveIteratorIterator_key
                 as *const _zend_internal_arg_info,
@@ -17706,7 +17706,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"current\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveIteratorIterator_current
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RecursiveIteratorIterator_key
                 as *const _zend_internal_arg_info,
@@ -17721,7 +17721,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"next\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveIteratorIterator_next
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -17735,7 +17735,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getDepth\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveIteratorIterator_getDepth
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RecursiveIteratorIterator_getDepth
                 as *const _zend_internal_arg_info,
@@ -17750,7 +17750,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getSubIterator\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveIteratorIterator_getSubIterator
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RecursiveIteratorIterator_getSubIterator
                 as *const _zend_internal_arg_info,
@@ -17765,7 +17765,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getInnerIterator\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveIteratorIterator_getInnerIterator
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RecursiveIteratorIterator_getInnerIterator
                 as *const _zend_internal_arg_info,
@@ -17780,7 +17780,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"beginIteration\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveIteratorIterator_beginIteration
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -17794,7 +17794,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"endIteration\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveIteratorIterator_endIteration
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -17808,7 +17808,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"callHasChildren\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveIteratorIterator_callHasChildren
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_CallbackFilterIterator_accept
                 as *const _zend_internal_arg_info,
@@ -17823,7 +17823,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"callGetChildren\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveIteratorIterator_callGetChildren
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RecursiveIterator_getChildren
                 as *const _zend_internal_arg_info,
@@ -17838,7 +17838,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"beginChildren\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveIteratorIterator_beginChildren
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -17852,7 +17852,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"endChildren\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveIteratorIterator_endChildren
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -17866,7 +17866,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"nextElement\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveIteratorIterator_nextElement
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -17880,7 +17880,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setMaxDepth\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveIteratorIterator_setMaxDepth
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RecursiveIteratorIterator_setMaxDepth
                 as *const _zend_internal_arg_info,
@@ -17895,7 +17895,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getMaxDepth\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveIteratorIterator_getMaxDepth
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RecursiveIteratorIterator_getMaxDepth
                 as *const _zend_internal_arg_info,

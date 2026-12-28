@@ -20051,7 +20051,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"current\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisBlessScanIterator_current
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_getAuth
                 as *const _zend_internal_arg_info,
@@ -20068,7 +20068,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"key\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisBlessScanIterator_key
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_getAuth
                 as *const _zend_internal_arg_info,
@@ -20085,7 +20085,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"next\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisBlessScanIterator_next
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_clearTransferredBytes
                 as *const _zend_internal_arg_info,
@@ -20102,7 +20102,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rewind\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisBlessScanIterator_rewind
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_clearTransferredBytes
                 as *const _zend_internal_arg_info,
@@ -20119,7 +20119,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"valid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisBlessScanIterator_valid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_clearLastError
                 as *const _zend_internal_arg_info,
@@ -20299,7 +20299,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis___construct
                 as *const _zend_internal_arg_info,
@@ -20316,7 +20316,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__destruct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis___destruct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis___destruct
                 as *const _zend_internal_arg_info,
@@ -20333,7 +20333,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"_compress\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis__compress
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis__compress
                 as *const _zend_internal_arg_info,
@@ -20350,7 +20350,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"_uncompress\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis__uncompress
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis__compress
                 as *const _zend_internal_arg_info,
@@ -20367,7 +20367,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"_prefix\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis__prefix
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis__prefix
                 as *const _zend_internal_arg_info,
@@ -20384,7 +20384,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"_serialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis__serialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis__serialize
                 as *const _zend_internal_arg_info,
@@ -20401,7 +20401,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"_unserialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis__unserialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis__unserialize
                 as *const _zend_internal_arg_info,
@@ -20418,7 +20418,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"_pack\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis__pack
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis__serialize
                 as *const _zend_internal_arg_info,
@@ -20435,7 +20435,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"_digest\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis__digest
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis__serialize
                 as *const _zend_internal_arg_info,
@@ -20452,7 +20452,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"_unpack\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis__unpack
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis__unserialize
                 as *const _zend_internal_arg_info,
@@ -20469,7 +20469,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"acl\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_acl
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_acl
                 as *const _zend_internal_arg_info,
@@ -20486,7 +20486,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"append\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_append
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_append
                 as *const _zend_internal_arg_info,
@@ -20503,7 +20503,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"auth\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_auth
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_auth
                 as *const _zend_internal_arg_info,
@@ -20520,7 +20520,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bgSave\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_bgSave
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_bgSave
                 as *const _zend_internal_arg_info,
@@ -20537,7 +20537,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bgrewriteaof\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_bgrewriteaof
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_bgSave
                 as *const _zend_internal_arg_info,
@@ -20554,7 +20554,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"waitaof\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_waitaof
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_waitaof
                 as *const _zend_internal_arg_info,
@@ -20571,7 +20571,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bitcount\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_bitcount
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_bitcount
                 as *const _zend_internal_arg_info,
@@ -20588,7 +20588,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bitop\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_bitop
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_bitop
                 as *const _zend_internal_arg_info,
@@ -20605,7 +20605,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bitpos\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_bitpos
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_bitpos
                 as *const _zend_internal_arg_info,
@@ -20622,7 +20622,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bitrangeintarray\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_bitrangeintarray
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_bitrangeintarray
                 as *const _zend_internal_arg_info,
@@ -20639,7 +20639,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bless\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_bless
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_bless
                 as *const _zend_internal_arg_info,
@@ -20656,7 +20656,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"blPop\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_blPop
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_blPop
                 as *const _zend_internal_arg_info,
@@ -20673,7 +20673,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"brPop\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_brPop
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_blPop
                 as *const _zend_internal_arg_info,
@@ -20690,7 +20690,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"brpoplpush\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_brpoplpush
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_brpoplpush
                 as *const _zend_internal_arg_info,
@@ -20707,7 +20707,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bzPopMax\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_bzPopMax
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_bzPopMax
                 as *const _zend_internal_arg_info,
@@ -20724,7 +20724,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bzPopMin\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_bzPopMin
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_bzPopMax
                 as *const _zend_internal_arg_info,
@@ -20741,7 +20741,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bzmpop\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_bzmpop
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_bzmpop
                 as *const _zend_internal_arg_info,
@@ -20758,7 +20758,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zmpop\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_zmpop
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_zmpop
                 as *const _zend_internal_arg_info,
@@ -20775,7 +20775,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"blmpop\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_blmpop
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_bzmpop
                 as *const _zend_internal_arg_info,
@@ -20792,7 +20792,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lmpop\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_lmpop
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_zmpop
                 as *const _zend_internal_arg_info,
@@ -20809,7 +20809,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"clearLastError\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_clearLastError
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_clearLastError
                 as *const _zend_internal_arg_info,
@@ -20826,7 +20826,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"client\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_client
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_client
                 as *const _zend_internal_arg_info,
@@ -20843,7 +20843,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"close\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_close
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_clearLastError
                 as *const _zend_internal_arg_info,
@@ -20860,7 +20860,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"reconnect\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_reconnect
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_clearLastError
                 as *const _zend_internal_arg_info,
@@ -20877,7 +20877,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"command\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_command
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_command
                 as *const _zend_internal_arg_info,
@@ -20894,7 +20894,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"config\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_config
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_config
                 as *const _zend_internal_arg_info,
@@ -20911,7 +20911,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"connect\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_connect
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_connect
                 as *const _zend_internal_arg_info,
@@ -20928,7 +20928,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"copy\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_copy
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_copy
                 as *const _zend_internal_arg_info,
@@ -20945,7 +20945,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"dbSize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_dbSize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_dbSize
                 as *const _zend_internal_arg_info,
@@ -20962,7 +20962,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"debug\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_debug
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_debug
                 as *const _zend_internal_arg_info,
@@ -20979,7 +20979,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"decr\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_decr
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_decr
                 as *const _zend_internal_arg_info,
@@ -20996,7 +20996,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"decrBy\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_decrBy
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_decrBy
                 as *const _zend_internal_arg_info,
@@ -21013,7 +21013,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"del\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_del
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_del
                 as *const _zend_internal_arg_info,
@@ -21030,7 +21030,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"delex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_delex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_delex
                 as *const _zend_internal_arg_info,
@@ -21047,7 +21047,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"delifeq\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_delifeq
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_append
                 as *const _zend_internal_arg_info,
@@ -21064,7 +21064,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"delete\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_del
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_del
                 as *const _zend_internal_arg_info,
@@ -21082,7 +21082,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"discard\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_discard
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_bgSave
                 as *const _zend_internal_arg_info,
@@ -21099,7 +21099,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"dump\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_dump
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_dump
                 as *const _zend_internal_arg_info,
@@ -21116,7 +21116,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"echo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_echo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_echo
                 as *const _zend_internal_arg_info,
@@ -21133,7 +21133,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"eval\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_eval
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_eval
                 as *const _zend_internal_arg_info,
@@ -21150,7 +21150,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"eval_ro\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_eval_ro
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_eval_ro
                 as *const _zend_internal_arg_info,
@@ -21167,7 +21167,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"evalsha\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_evalsha
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_evalsha
                 as *const _zend_internal_arg_info,
@@ -21184,7 +21184,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"evalsha_ro\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_evalsha_ro
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_evalsha
                 as *const _zend_internal_arg_info,
@@ -21201,7 +21201,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"exec\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_exec
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_exec
                 as *const _zend_internal_arg_info,
@@ -21218,7 +21218,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"exists\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_exists
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_exists
                 as *const _zend_internal_arg_info,
@@ -21235,7 +21235,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"expire\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_expire
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_expire
                 as *const _zend_internal_arg_info,
@@ -21252,7 +21252,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"expireAt\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_expireAt
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_expireAt
                 as *const _zend_internal_arg_info,
@@ -21269,7 +21269,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"failover\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_failover
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_failover
                 as *const _zend_internal_arg_info,
@@ -21286,7 +21286,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"expiretime\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_expiretime
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_expiretime
                 as *const _zend_internal_arg_info,
@@ -21303,7 +21303,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pexpiretime\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_pexpiretime
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_expiretime
                 as *const _zend_internal_arg_info,
@@ -21320,7 +21320,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fcall\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_fcall
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_fcall
                 as *const _zend_internal_arg_info,
@@ -21337,7 +21337,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fcall_ro\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_fcall_ro
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_fcall
                 as *const _zend_internal_arg_info,
@@ -21354,7 +21354,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"flushAll\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_flushAll
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_flushAll
                 as *const _zend_internal_arg_info,
@@ -21371,7 +21371,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"flushDB\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_flushDB
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_flushAll
                 as *const _zend_internal_arg_info,
@@ -21388,7 +21388,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"function\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_function
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_function
                 as *const _zend_internal_arg_info,
@@ -21405,7 +21405,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"geoadd\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_geoadd
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_geoadd
                 as *const _zend_internal_arg_info,
@@ -21422,7 +21422,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"geodist\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_geodist
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_geodist
                 as *const _zend_internal_arg_info,
@@ -21439,7 +21439,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"geohash\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_geohash
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_geohash
                 as *const _zend_internal_arg_info,
@@ -21456,7 +21456,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"geopos\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_geopos
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_geohash
                 as *const _zend_internal_arg_info,
@@ -21473,7 +21473,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"georadius\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_georadius
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_georadius
                 as *const _zend_internal_arg_info,
@@ -21490,7 +21490,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"georadius_ro\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_georadius_ro
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_georadius
                 as *const _zend_internal_arg_info,
@@ -21507,7 +21507,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"georadiusbymember\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_georadiusbymember
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_georadiusbymember
                 as *const _zend_internal_arg_info,
@@ -21524,7 +21524,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"georadiusbymember_ro\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_georadiusbymember_ro
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_georadiusbymember
                 as *const _zend_internal_arg_info,
@@ -21541,7 +21541,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"geosearch\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_geosearch
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_geosearch
                 as *const _zend_internal_arg_info,
@@ -21558,7 +21558,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"geosearchstore\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_geosearchstore
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_geosearchstore
                 as *const _zend_internal_arg_info,
@@ -21575,7 +21575,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"get\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_get
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_get
                 as *const _zend_internal_arg_info,
@@ -21592,7 +21592,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getWithMeta\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_getWithMeta
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_getWithMeta
                 as *const _zend_internal_arg_info,
@@ -21609,7 +21609,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getAuth\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_getAuth
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_getAuth
                 as *const _zend_internal_arg_info,
@@ -21626,7 +21626,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getBit\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_getBit
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_getBit
                 as *const _zend_internal_arg_info,
@@ -21643,7 +21643,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getEx\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_getEx
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_getEx
                 as *const _zend_internal_arg_info,
@@ -21660,7 +21660,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getDBNum\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_getDBNum
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_getDBNum
                 as *const _zend_internal_arg_info,
@@ -21677,7 +21677,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getDel\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_getDel
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_getDel
                 as *const _zend_internal_arg_info,
@@ -21694,7 +21694,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getHost\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_getHost
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_getHost
                 as *const _zend_internal_arg_info,
@@ -21711,7 +21711,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getLastError\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_getLastError
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_getLastError
                 as *const _zend_internal_arg_info,
@@ -21728,7 +21728,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getMode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_getMode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_getDBNum
                 as *const _zend_internal_arg_info,
@@ -21745,7 +21745,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getOption\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_getOption
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_getOption
                 as *const _zend_internal_arg_info,
@@ -21762,7 +21762,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getPersistentID\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_getPersistentID
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_getLastError
                 as *const _zend_internal_arg_info,
@@ -21779,7 +21779,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getPort\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_getPort
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_getDBNum
                 as *const _zend_internal_arg_info,
@@ -21796,7 +21796,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"serverName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_serverName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_serverName
                 as *const _zend_internal_arg_info,
@@ -21813,7 +21813,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"serverVersion\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_serverVersion
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_serverName
                 as *const _zend_internal_arg_info,
@@ -21830,7 +21830,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getRange\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_getRange
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_getRange
                 as *const _zend_internal_arg_info,
@@ -21847,7 +21847,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lcs\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_lcs
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_lcs
                 as *const _zend_internal_arg_info,
@@ -21864,7 +21864,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getReadTimeout\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_getReadTimeout
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_getReadTimeout
                 as *const _zend_internal_arg_info,
@@ -21881,7 +21881,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_getset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_getset
                 as *const _zend_internal_arg_info,
@@ -21898,7 +21898,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getTimeout\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_getTimeout
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_getTimeout
                 as *const _zend_internal_arg_info,
@@ -21915,7 +21915,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getTransferredBytes\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_getTransferredBytes
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_getTransferredBytes
                 as *const _zend_internal_arg_info,
@@ -21932,7 +21932,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"clearTransferredBytes\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_clearTransferredBytes
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_clearTransferredBytes
                 as *const _zend_internal_arg_info,
@@ -21949,7 +21949,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hDel\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_hDel
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_hDel
                 as *const _zend_internal_arg_info,
@@ -21966,7 +21966,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hExists\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_hExists
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_hExists
                 as *const _zend_internal_arg_info,
@@ -21983,7 +21983,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hGet\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_hGet
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_hGet
                 as *const _zend_internal_arg_info,
@@ -22000,7 +22000,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hGetAll\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_hGetAll
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_getWithMeta
                 as *const _zend_internal_arg_info,
@@ -22017,7 +22017,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hGetWithMeta\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_hGetWithMeta
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_hGet
                 as *const _zend_internal_arg_info,
@@ -22034,7 +22034,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hIncrBy\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_hIncrBy
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_hIncrBy
                 as *const _zend_internal_arg_info,
@@ -22051,7 +22051,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hIncrByFloat\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_hIncrByFloat
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_hIncrByFloat
                 as *const _zend_internal_arg_info,
@@ -22068,7 +22068,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hKeys\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_hKeys
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_getWithMeta
                 as *const _zend_internal_arg_info,
@@ -22085,7 +22085,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hLen\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_hLen
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_expiretime
                 as *const _zend_internal_arg_info,
@@ -22102,7 +22102,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hMget\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_hMget
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_hMget
                 as *const _zend_internal_arg_info,
@@ -22119,7 +22119,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hgetex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_hgetex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_hgetex
                 as *const _zend_internal_arg_info,
@@ -22136,7 +22136,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hsetex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_hsetex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_hsetex
                 as *const _zend_internal_arg_info,
@@ -22153,7 +22153,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hgetdel\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_hgetdel
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_hMget
                 as *const _zend_internal_arg_info,
@@ -22170,7 +22170,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"himport\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_himport
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_himport
                 as *const _zend_internal_arg_info,
@@ -22187,7 +22187,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hMset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_hMset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_hMset
                 as *const _zend_internal_arg_info,
@@ -22204,7 +22204,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hRandField\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_hRandField
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_hRandField
                 as *const _zend_internal_arg_info,
@@ -22221,7 +22221,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hSet\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_hSet
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_hSet
                 as *const _zend_internal_arg_info,
@@ -22238,7 +22238,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hSetNx\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_hSetNx
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_hSetNx
                 as *const _zend_internal_arg_info,
@@ -22255,7 +22255,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hStrLen\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_hStrLen
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_hStrLen
                 as *const _zend_internal_arg_info,
@@ -22272,7 +22272,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hVals\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_hVals
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_getWithMeta
                 as *const _zend_internal_arg_info,
@@ -22289,7 +22289,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hexpire\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_hexpire
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_hexpire
                 as *const _zend_internal_arg_info,
@@ -22306,7 +22306,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hpexpire\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_hpexpire
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_hexpire
                 as *const _zend_internal_arg_info,
@@ -22323,7 +22323,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hexpireat\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_hexpireat
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_hexpireat
                 as *const _zend_internal_arg_info,
@@ -22340,7 +22340,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hpexpireat\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_hpexpireat
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_hpexpireat
                 as *const _zend_internal_arg_info,
@@ -22357,7 +22357,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"httl\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_httl
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_hMget
                 as *const _zend_internal_arg_info,
@@ -22374,7 +22374,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hpttl\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_hpttl
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_hMget
                 as *const _zend_internal_arg_info,
@@ -22391,7 +22391,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hexpiretime\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_hexpiretime
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_hMget
                 as *const _zend_internal_arg_info,
@@ -22408,7 +22408,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hpexpiretime\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_hpexpiretime
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_hMget
                 as *const _zend_internal_arg_info,
@@ -22425,7 +22425,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hpersist\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_hpersist
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_hMget
                 as *const _zend_internal_arg_info,
@@ -22442,7 +22442,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hscan\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_hscan
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_hscan
                 as *const _zend_internal_arg_info,
@@ -22459,7 +22459,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"expiremember\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_expiremember
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_expiremember
                 as *const _zend_internal_arg_info,
@@ -22476,7 +22476,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"expirememberat\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_expirememberat
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_expirememberat
                 as *const _zend_internal_arg_info,
@@ -22493,7 +22493,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"incr\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_incr
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_decr
                 as *const _zend_internal_arg_info,
@@ -22510,7 +22510,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"incrBy\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_incrBy
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_decrBy
                 as *const _zend_internal_arg_info,
@@ -22527,7 +22527,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"incrByFloat\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_incrByFloat
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_incrByFloat
                 as *const _zend_internal_arg_info,
@@ -22544,7 +22544,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"incrEx\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_incrEx
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_incrEx
                 as *const _zend_internal_arg_info,
@@ -22561,7 +22561,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"info\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_info
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_info
                 as *const _zend_internal_arg_info,
@@ -22578,7 +22578,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isConnected\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_isConnected
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_clearLastError
                 as *const _zend_internal_arg_info,
@@ -22595,7 +22595,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"keys\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_keys
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_keys
                 as *const _zend_internal_arg_info,
@@ -22612,7 +22612,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lInsert\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_lInsert
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_lInsert
                 as *const _zend_internal_arg_info,
@@ -22629,7 +22629,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lLen\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_lLen
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_expiretime
                 as *const _zend_internal_arg_info,
@@ -22646,7 +22646,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lMove\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_lMove
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_lMove
                 as *const _zend_internal_arg_info,
@@ -22663,7 +22663,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lmovem\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_lmovem
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_lmovem
                 as *const _zend_internal_arg_info,
@@ -22680,7 +22680,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"blmovem\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_blmovem
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_blmovem
                 as *const _zend_internal_arg_info,
@@ -22697,7 +22697,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"blmove\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_blmove
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_blmove
                 as *const _zend_internal_arg_info,
@@ -22714,7 +22714,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lPop\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_lPop
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_lPop
                 as *const _zend_internal_arg_info,
@@ -22731,7 +22731,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lPos\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_lPos
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_lPos
                 as *const _zend_internal_arg_info,
@@ -22748,7 +22748,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lPush\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_lPush
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_lPush
                 as *const _zend_internal_arg_info,
@@ -22765,7 +22765,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rPush\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_rPush
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_lPush
                 as *const _zend_internal_arg_info,
@@ -22782,7 +22782,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lPushx\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_lPushx
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_append
                 as *const _zend_internal_arg_info,
@@ -22799,7 +22799,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rPushx\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_rPushx
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_append
                 as *const _zend_internal_arg_info,
@@ -22816,7 +22816,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lSet\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_lSet
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_lSet
                 as *const _zend_internal_arg_info,
@@ -22833,7 +22833,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lastSave\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_lastSave
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_getDBNum
                 as *const _zend_internal_arg_info,
@@ -22850,7 +22850,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lindex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_lindex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_lindex
                 as *const _zend_internal_arg_info,
@@ -22867,7 +22867,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lrange\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_lrange
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_lrange
                 as *const _zend_internal_arg_info,
@@ -22884,7 +22884,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lrem\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_lrem
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_lrem
                 as *const _zend_internal_arg_info,
@@ -22901,7 +22901,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ltrim\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_ltrim
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_ltrim
                 as *const _zend_internal_arg_info,
@@ -22918,7 +22918,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mget\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_mget
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_mget
                 as *const _zend_internal_arg_info,
@@ -22935,7 +22935,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"migrate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_migrate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_migrate
                 as *const _zend_internal_arg_info,
@@ -22952,7 +22952,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"move\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_move
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_move
                 as *const _zend_internal_arg_info,
@@ -22969,7 +22969,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_mset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_mset
                 as *const _zend_internal_arg_info,
@@ -22986,7 +22986,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"msetex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_msetex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_msetex
                 as *const _zend_internal_arg_info,
@@ -23003,7 +23003,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"msetnx\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_msetnx
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_mset
                 as *const _zend_internal_arg_info,
@@ -23020,7 +23020,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"multi\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_multi
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_multi
                 as *const _zend_internal_arg_info,
@@ -23037,7 +23037,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"object\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_object
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_object
                 as *const _zend_internal_arg_info,
@@ -23054,7 +23054,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"open\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_connect
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_connect
                 as *const _zend_internal_arg_info,
@@ -23072,7 +23072,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pconnect\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_pconnect
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_connect
                 as *const _zend_internal_arg_info,
@@ -23089,7 +23089,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"persist\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_persist
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_persist
                 as *const _zend_internal_arg_info,
@@ -23106,7 +23106,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pexpire\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_pexpire
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_pexpire
                 as *const _zend_internal_arg_info,
@@ -23123,7 +23123,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pexpireAt\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_pexpireAt
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_expireAt
                 as *const _zend_internal_arg_info,
@@ -23140,7 +23140,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pfadd\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_pfadd
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_pfadd
                 as *const _zend_internal_arg_info,
@@ -23157,7 +23157,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pfcount\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_pfcount
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_pfcount
                 as *const _zend_internal_arg_info,
@@ -23174,7 +23174,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pfmerge\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_pfmerge
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_pfmerge
                 as *const _zend_internal_arg_info,
@@ -23191,7 +23191,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ping\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_ping
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_ping
                 as *const _zend_internal_arg_info,
@@ -23208,7 +23208,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pipeline\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_pipeline
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_pipeline
                 as *const _zend_internal_arg_info,
@@ -23225,7 +23225,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"popen\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_pconnect
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_connect
                 as *const _zend_internal_arg_info,
@@ -23243,7 +23243,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"psetex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_psetex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_psetex
                 as *const _zend_internal_arg_info,
@@ -23260,7 +23260,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"psubscribe\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_psubscribe
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_psubscribe
                 as *const _zend_internal_arg_info,
@@ -23277,7 +23277,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pttl\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_pttl
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_expiretime
                 as *const _zend_internal_arg_info,
@@ -23294,7 +23294,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"publish\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_publish
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_publish
                 as *const _zend_internal_arg_info,
@@ -23311,7 +23311,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pubsub\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_pubsub
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_pubsub
                 as *const _zend_internal_arg_info,
@@ -23328,7 +23328,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"punsubscribe\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_punsubscribe
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_punsubscribe
                 as *const _zend_internal_arg_info,
@@ -23345,7 +23345,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rPop\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_rPop
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_rPop
                 as *const _zend_internal_arg_info,
@@ -23362,7 +23362,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"randomKey\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_randomKey
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_randomKey
                 as *const _zend_internal_arg_info,
@@ -23379,7 +23379,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rawcommand\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_rawcommand
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_rawcommand
                 as *const _zend_internal_arg_info,
@@ -23396,7 +23396,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rename\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_rename
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_rename
                 as *const _zend_internal_arg_info,
@@ -23413,7 +23413,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"renameNx\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_renameNx
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_renameNx
                 as *const _zend_internal_arg_info,
@@ -23430,7 +23430,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"reset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_reset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_bgSave
                 as *const _zend_internal_arg_info,
@@ -23447,7 +23447,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"restore\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_restore
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_restore
                 as *const _zend_internal_arg_info,
@@ -23464,7 +23464,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"role\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_role
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_getAuth
                 as *const _zend_internal_arg_info,
@@ -23481,7 +23481,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rpoplpush\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_rpoplpush
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_rpoplpush
                 as *const _zend_internal_arg_info,
@@ -23498,7 +23498,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sAdd\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_sAdd
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_sAdd
                 as *const _zend_internal_arg_info,
@@ -23515,7 +23515,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sAddArray\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_sAddArray
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_sAddArray
                 as *const _zend_internal_arg_info,
@@ -23532,7 +23532,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sDiff\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_sDiff
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_sDiff
                 as *const _zend_internal_arg_info,
@@ -23549,7 +23549,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sDiffStore\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_sDiffStore
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_sDiffStore
                 as *const _zend_internal_arg_info,
@@ -23566,7 +23566,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sInter\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_sInter
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_sInter
                 as *const _zend_internal_arg_info,
@@ -23583,7 +23583,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sintercard\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_sintercard
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_sintercard
                 as *const _zend_internal_arg_info,
@@ -23600,7 +23600,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sunioncard\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_sunioncard
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_sunioncard
                 as *const _zend_internal_arg_info,
@@ -23617,7 +23617,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sdiffcard\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_sdiffcard
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_sunioncard
                 as *const _zend_internal_arg_info,
@@ -23634,7 +23634,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sInterStore\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_sInterStore
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_del
                 as *const _zend_internal_arg_info,
@@ -23651,7 +23651,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sMembers\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_sMembers
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_getWithMeta
                 as *const _zend_internal_arg_info,
@@ -23668,7 +23668,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sMisMember\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_sMisMember
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_geohash
                 as *const _zend_internal_arg_info,
@@ -23685,7 +23685,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sMove\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_sMove
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_sMove
                 as *const _zend_internal_arg_info,
@@ -23702,7 +23702,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sPop\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_sPop
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_sPop
                 as *const _zend_internal_arg_info,
@@ -23719,7 +23719,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sRandMember\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_sRandMember
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_sRandMember
                 as *const _zend_internal_arg_info,
@@ -23736,7 +23736,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sUnion\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_sUnion
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_sDiff
                 as *const _zend_internal_arg_info,
@@ -23753,7 +23753,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sUnionStore\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_sUnionStore
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_sDiffStore
                 as *const _zend_internal_arg_info,
@@ -23770,7 +23770,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"save\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_save
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_bgSave
                 as *const _zend_internal_arg_info,
@@ -23787,7 +23787,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"scan\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_scan
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_scan
                 as *const _zend_internal_arg_info,
@@ -23804,7 +23804,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"scard\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_scard
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_expiretime
                 as *const _zend_internal_arg_info,
@@ -23821,7 +23821,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"script\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_script
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_rawcommand
                 as *const _zend_internal_arg_info,
@@ -23838,7 +23838,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"select\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_select
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_select
                 as *const _zend_internal_arg_info,
@@ -23855,7 +23855,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"set\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_set
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_set
                 as *const _zend_internal_arg_info,
@@ -23872,7 +23872,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setBit\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_setBit
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_setBit
                 as *const _zend_internal_arg_info,
@@ -23889,7 +23889,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setRange\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_setRange
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_setRange
                 as *const _zend_internal_arg_info,
@@ -23906,7 +23906,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setOption\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_setOption
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_setOption
                 as *const _zend_internal_arg_info,
@@ -23923,7 +23923,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_setex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_setex
                 as *const _zend_internal_arg_info,
@@ -23940,7 +23940,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setnx\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_setnx
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_setnx
                 as *const _zend_internal_arg_info,
@@ -23957,7 +23957,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sismember\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_sismember
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_setnx
                 as *const _zend_internal_arg_info,
@@ -23974,7 +23974,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"slaveof\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_slaveof
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_slaveof
                 as *const _zend_internal_arg_info,
@@ -23992,7 +23992,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"replicaof\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_replicaof
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_slaveof
                 as *const _zend_internal_arg_info,
@@ -24009,7 +24009,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"touch\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_touch
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_touch
                 as *const _zend_internal_arg_info,
@@ -24026,7 +24026,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"slowlog\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_slowlog
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_slowlog
                 as *const _zend_internal_arg_info,
@@ -24043,7 +24043,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sort\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_sort
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_sort
                 as *const _zend_internal_arg_info,
@@ -24060,7 +24060,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sort_ro\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_sort_ro
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_sort
                 as *const _zend_internal_arg_info,
@@ -24077,7 +24077,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sortAsc\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_sortAsc
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_sortAsc
                 as *const _zend_internal_arg_info,
@@ -24095,7 +24095,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sortAscAlpha\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_sortAscAlpha
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_sortAsc
                 as *const _zend_internal_arg_info,
@@ -24113,7 +24113,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sortDesc\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_sortDesc
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_sortAsc
                 as *const _zend_internal_arg_info,
@@ -24131,7 +24131,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sortDescAlpha\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_sortDescAlpha
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_sortAsc
                 as *const _zend_internal_arg_info,
@@ -24149,7 +24149,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"srem\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_srem
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_sAdd
                 as *const _zend_internal_arg_info,
@@ -24166,7 +24166,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sscan\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_sscan
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_sscan
                 as *const _zend_internal_arg_info,
@@ -24183,7 +24183,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ssubscribe\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_ssubscribe
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_ssubscribe
                 as *const _zend_internal_arg_info,
@@ -24200,7 +24200,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"strlen\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_strlen
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_expiretime
                 as *const _zend_internal_arg_info,
@@ -24217,7 +24217,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"subscribe\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_subscribe
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_ssubscribe
                 as *const _zend_internal_arg_info,
@@ -24234,7 +24234,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sunsubscribe\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_sunsubscribe
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_sunsubscribe
                 as *const _zend_internal_arg_info,
@@ -24251,7 +24251,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"swapdb\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_swapdb
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_swapdb
                 as *const _zend_internal_arg_info,
@@ -24268,7 +24268,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"time\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_time
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_time
                 as *const _zend_internal_arg_info,
@@ -24285,7 +24285,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ttl\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_ttl
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_expiretime
                 as *const _zend_internal_arg_info,
@@ -24302,7 +24302,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"type\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_type
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_expiretime
                 as *const _zend_internal_arg_info,
@@ -24319,7 +24319,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"unlink\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_unlink
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_del
                 as *const _zend_internal_arg_info,
@@ -24336,7 +24336,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"unsubscribe\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_unsubscribe
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_sunsubscribe
                 as *const _zend_internal_arg_info,
@@ -24353,7 +24353,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"unwatch\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_unwatch
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_bgSave
                 as *const _zend_internal_arg_info,
@@ -24370,7 +24370,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"watch\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_watch
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_watch
                 as *const _zend_internal_arg_info,
@@ -24387,7 +24387,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"wait\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_wait
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_wait
                 as *const _zend_internal_arg_info,
@@ -24404,7 +24404,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xack\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_xack
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_xack
                 as *const _zend_internal_arg_info,
@@ -24421,7 +24421,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xackdel\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_xackdel
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_xackdel
                 as *const _zend_internal_arg_info,
@@ -24438,7 +24438,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xadd\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_xadd
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_xadd
                 as *const _zend_internal_arg_info,
@@ -24455,7 +24455,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xautoclaim\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_xautoclaim
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_xautoclaim
                 as *const _zend_internal_arg_info,
@@ -24472,7 +24472,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xclaim\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_xclaim
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_xclaim
                 as *const _zend_internal_arg_info,
@@ -24489,7 +24489,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xdel\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_xdel
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_xdel
                 as *const _zend_internal_arg_info,
@@ -24506,7 +24506,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xdelex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_xdelex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_xdelex
                 as *const _zend_internal_arg_info,
@@ -24523,7 +24523,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xgroup\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_xgroup
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_xgroup
                 as *const _zend_internal_arg_info,
@@ -24540,7 +24540,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xinfo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_xinfo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_xinfo
                 as *const _zend_internal_arg_info,
@@ -24557,7 +24557,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xlen\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_xlen
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_expiretime
                 as *const _zend_internal_arg_info,
@@ -24574,7 +24574,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xpending\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_xpending
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_xpending
                 as *const _zend_internal_arg_info,
@@ -24591,7 +24591,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xrange\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_xrange
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_xrange
                 as *const _zend_internal_arg_info,
@@ -24608,7 +24608,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xread\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_xread
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_xread
                 as *const _zend_internal_arg_info,
@@ -24625,7 +24625,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xreadgroup\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_xreadgroup
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_xreadgroup
                 as *const _zend_internal_arg_info,
@@ -24642,7 +24642,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xrevrange\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_xrevrange
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_xrevrange
                 as *const _zend_internal_arg_info,
@@ -24659,7 +24659,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"vadd\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_vadd
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_vadd
                 as *const _zend_internal_arg_info,
@@ -24676,7 +24676,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"vsim\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_vsim
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_vsim
                 as *const _zend_internal_arg_info,
@@ -24693,7 +24693,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"vcard\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_vcard
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_expiretime
                 as *const _zend_internal_arg_info,
@@ -24710,7 +24710,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"vdim\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_vdim
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_expiretime
                 as *const _zend_internal_arg_info,
@@ -24727,7 +24727,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"vinfo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_vinfo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_getWithMeta
                 as *const _zend_internal_arg_info,
@@ -24744,7 +24744,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"vismember\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_vismember
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_vismember
                 as *const _zend_internal_arg_info,
@@ -24761,7 +24761,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"vemb\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_vemb
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_vemb
                 as *const _zend_internal_arg_info,
@@ -24778,7 +24778,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"vrandmember\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_vrandmember
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_vrandmember
                 as *const _zend_internal_arg_info,
@@ -24795,7 +24795,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"vrange\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_vrange
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_vrange
                 as *const _zend_internal_arg_info,
@@ -24812,7 +24812,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"vrem\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_vrem
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_vrem
                 as *const _zend_internal_arg_info,
@@ -24829,7 +24829,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"vsetattr\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_vsetattr
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_vsetattr
                 as *const _zend_internal_arg_info,
@@ -24846,7 +24846,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"vgetattr\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_vgetattr
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_vgetattr
                 as *const _zend_internal_arg_info,
@@ -24863,7 +24863,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"vlinks\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_vlinks
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_vlinks
                 as *const _zend_internal_arg_info,
@@ -24880,7 +24880,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gcra\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_gcra
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_gcra
                 as *const _zend_internal_arg_info,
@@ -24897,7 +24897,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xtrim\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_xtrim
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_xtrim
                 as *const _zend_internal_arg_info,
@@ -24914,7 +24914,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zAdd\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_zAdd
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_zAdd
                 as *const _zend_internal_arg_info,
@@ -24931,7 +24931,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zCard\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_zCard
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_expiretime
                 as *const _zend_internal_arg_info,
@@ -24948,7 +24948,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zCount\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_zCount
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_zCount
                 as *const _zend_internal_arg_info,
@@ -24965,7 +24965,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zIncrBy\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_zIncrBy
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_zIncrBy
                 as *const _zend_internal_arg_info,
@@ -24982,7 +24982,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zLexCount\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_zLexCount
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_zLexCount
                 as *const _zend_internal_arg_info,
@@ -24999,7 +24999,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zMscore\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_zMscore
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_zMscore
                 as *const _zend_internal_arg_info,
@@ -25016,7 +25016,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zPopMax\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_zPopMax
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_zPopMax
                 as *const _zend_internal_arg_info,
@@ -25033,7 +25033,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zPopMin\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_zPopMin
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_zPopMax
                 as *const _zend_internal_arg_info,
@@ -25050,7 +25050,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zRange\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_zRange
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_zRange
                 as *const _zend_internal_arg_info,
@@ -25067,7 +25067,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zRangeByLex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_zRangeByLex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_zRangeByLex
                 as *const _zend_internal_arg_info,
@@ -25084,7 +25084,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zRangeByScore\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_zRangeByScore
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_zRangeByScore
                 as *const _zend_internal_arg_info,
@@ -25101,7 +25101,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zrangestore\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_zrangestore
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_zrangestore
                 as *const _zend_internal_arg_info,
@@ -25118,7 +25118,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zRandMember\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_zRandMember
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_zRandMember
                 as *const _zend_internal_arg_info,
@@ -25135,7 +25135,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zRank\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_zRank
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_vrem
                 as *const _zend_internal_arg_info,
@@ -25152,7 +25152,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zRem\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_zRem
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_zRem
                 as *const _zend_internal_arg_info,
@@ -25169,7 +25169,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zRemRangeByLex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_zRemRangeByLex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_zLexCount
                 as *const _zend_internal_arg_info,
@@ -25186,7 +25186,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zRemRangeByRank\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_zRemRangeByRank
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_zRemRangeByRank
                 as *const _zend_internal_arg_info,
@@ -25203,7 +25203,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zRemRangeByScore\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_zRemRangeByScore
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_zRemRangeByScore
                 as *const _zend_internal_arg_info,
@@ -25220,7 +25220,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zRevRange\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_zRevRange
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_zRevRange
                 as *const _zend_internal_arg_info,
@@ -25237,7 +25237,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zRevRangeByLex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_zRevRangeByLex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_zRevRangeByLex
                 as *const _zend_internal_arg_info,
@@ -25254,7 +25254,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zRevRangeByScore\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_zRevRangeByScore
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_zRevRangeByScore
                 as *const _zend_internal_arg_info,
@@ -25271,7 +25271,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zRevRank\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_zRevRank
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_vrem
                 as *const _zend_internal_arg_info,
@@ -25288,7 +25288,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zScore\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_zScore
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_zScore
                 as *const _zend_internal_arg_info,
@@ -25305,7 +25305,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zdiff\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_zdiff
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_zdiff
                 as *const _zend_internal_arg_info,
@@ -25322,7 +25322,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zdiffstore\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_zdiffstore
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_zdiffstore
                 as *const _zend_internal_arg_info,
@@ -25339,7 +25339,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zinter\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_zinter
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_zinter
                 as *const _zend_internal_arg_info,
@@ -25356,7 +25356,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zintercard\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_zintercard
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_sintercard
                 as *const _zend_internal_arg_info,
@@ -25373,7 +25373,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zinterstore\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_zinterstore
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_zinterstore
                 as *const _zend_internal_arg_info,
@@ -25390,7 +25390,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zscan\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_zscan
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_zscan
                 as *const _zend_internal_arg_info,
@@ -25407,7 +25407,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zunion\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_zunion
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_zinter
                 as *const _zend_internal_arg_info,
@@ -25424,7 +25424,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zunionstore\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_zunionstore
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_zinterstore
                 as *const _zend_internal_arg_info,
@@ -25441,7 +25441,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"digest\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Redis_digest
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Redis_dump
                 as *const _zend_internal_arg_info,

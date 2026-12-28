@@ -3370,7 +3370,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createAggregate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Pdo_Sqlite_createAggregate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Pdo_Sqlite_createAggregate
                 as *const _zend_internal_arg_info,
@@ -3385,7 +3385,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createCollation\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Pdo_Sqlite_createCollation
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Pdo_Sqlite_createCollation
                 as *const _zend_internal_arg_info,
@@ -3400,7 +3400,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createFunction\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Pdo_Sqlite_createFunction
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Pdo_Sqlite_createFunction
                 as *const _zend_internal_arg_info,
@@ -3415,7 +3415,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"loadExtension\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Pdo_Sqlite_loadExtension
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Pdo_Sqlite_loadExtension
                 as *const _zend_internal_arg_info,
@@ -3430,7 +3430,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openBlob\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Pdo_Sqlite_openBlob
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Pdo_Sqlite_openBlob
                 as *const _zend_internal_arg_info,
@@ -3445,7 +3445,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setAuthorizer\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Pdo_Sqlite_setAuthorizer
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Pdo_Sqlite_setAuthorizer
                 as *const _zend_internal_arg_info,

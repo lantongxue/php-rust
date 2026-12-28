@@ -8953,7 +8953,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"preg_match\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_preg_match as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_preg_match,
             ),
             arg_info: &raw const arginfo_preg_match as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
@@ -8967,7 +8967,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"preg_match_all\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_preg_match_all as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_preg_match_all,
             ),
             arg_info: &raw const arginfo_preg_match as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
@@ -8980,7 +8980,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"preg_replace\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_preg_replace as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_preg_replace,
             ),
             arg_info: &raw const arginfo_preg_replace as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
@@ -8994,7 +8994,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"preg_filter\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_preg_filter as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_preg_filter,
             ),
             arg_info: &raw const arginfo_preg_replace as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
@@ -9008,7 +9008,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"preg_replace_callback\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_preg_replace_callback
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_preg_replace_callback as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 7]>() as usize)
@@ -9022,7 +9022,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"preg_replace_callback_array\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_preg_replace_callback_array
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_preg_replace_callback_array
                 as *const _zend_internal_arg_info,
@@ -9036,7 +9036,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"preg_split\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_preg_split as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_preg_split,
             ),
             arg_info: &raw const arginfo_preg_split as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -9049,7 +9049,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"preg_quote\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_preg_quote as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_preg_quote,
             ),
             arg_info: &raw const arginfo_preg_quote as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -9062,7 +9062,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"preg_grep\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_preg_grep as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_preg_grep,
             ),
             arg_info: &raw const arginfo_preg_grep as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -9076,7 +9076,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"preg_last_error\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_preg_last_error
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_preg_last_error as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -9090,7 +9090,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"preg_last_error_msg\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_preg_last_error_msg
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_preg_last_error_msg as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)

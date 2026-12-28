@@ -5896,7 +5896,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_HashContext___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_HashContext___construct
                 as *const _zend_internal_arg_info,
@@ -5911,7 +5911,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__serialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_HashContext___serialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_hash_algos as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -5925,7 +5925,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__unserialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_HashContext___unserialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_HashContext___unserialize
                 as *const _zend_internal_arg_info,
@@ -5940,7 +5940,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__debugInfo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_HashContext___debugInfo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_hash_algos as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -6120,7 +6120,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"hash\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_hash as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_hash,
             ),
             arg_info: &raw const arginfo_hash as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -6133,7 +6133,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"hash_file\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_hash_file as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_hash_file,
             ),
             arg_info: &raw const arginfo_hash_file as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -6146,7 +6146,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"hash_hmac\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_hash_hmac as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_hash_hmac,
             ),
             arg_info: &raw const arginfo_hash_hmac as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -6159,7 +6159,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"hash_hmac_file\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_hash_hmac_file as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_hash_hmac_file,
             ),
             arg_info: &raw const arginfo_hash_hmac_file as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -6172,7 +6172,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"hash_init\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_hash_init as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_hash_init,
             ),
             arg_info: &raw const arginfo_hash_init as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -6185,7 +6185,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"hash_update\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_hash_update as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_hash_update,
             ),
             arg_info: &raw const arginfo_hash_update as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -6199,7 +6199,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hash_update_stream\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_hash_update_stream
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_hash_update_stream as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -6213,7 +6213,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hash_update_file\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_hash_update_file
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_hash_update_file as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -6226,7 +6226,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"hash_final\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_hash_final as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_hash_final,
             ),
             arg_info: &raw const arginfo_hash_final as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -6239,7 +6239,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"hash_copy\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_hash_copy as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_hash_copy,
             ),
             arg_info: &raw const arginfo_hash_copy as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -6252,7 +6252,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"hash_algos\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_hash_algos as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_hash_algos,
             ),
             arg_info: &raw const arginfo_hash_algos as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -6266,7 +6266,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hash_hmac_algos\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_hash_hmac_algos
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_hash_algos as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -6279,7 +6279,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"hash_pbkdf2\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_hash_pbkdf2 as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_hash_pbkdf2,
             ),
             arg_info: &raw const arginfo_hash_pbkdf2 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 8]>() as usize)
@@ -6292,7 +6292,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"hash_equals\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_hash_equals as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_hash_equals,
             ),
             arg_info: &raw const arginfo_hash_equals as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -6305,7 +6305,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"hash_hkdf\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_hash_hkdf as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_hash_hkdf,
             ),
             arg_info: &raw const arginfo_hash_hkdf as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)

@@ -11718,7 +11718,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventSslContext___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventSslContext___construct
                 as *const _zend_internal_arg_info,
@@ -11735,7 +11735,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setMinProtoVersion\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventSslContext_setMinProtoVersion
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventSslContext_setMinProtoVersion
                 as *const _zend_internal_arg_info,
@@ -11752,7 +11752,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setMaxProtoVersion\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventSslContext_setMaxProtoVersion
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventSslContext_setMinProtoVersion
                 as *const _zend_internal_arg_info,
@@ -11998,7 +11998,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventUtil___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventConfig___construct
                 as *const _zend_internal_arg_info,
@@ -12015,7 +12015,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getLastSocketErrno\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventUtil_getLastSocketErrno
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventUtil_getLastSocketErrno
                 as *const _zend_internal_arg_info,
@@ -12033,7 +12033,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getLastSocketError\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventUtil_getLastSocketError
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventUtil_getLastSocketError
                 as *const _zend_internal_arg_info,
@@ -12051,7 +12051,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sslRandPoll\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventUtil_sslRandPoll
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventUtil_sslRandPoll
                 as *const _zend_internal_arg_info,
@@ -12069,7 +12069,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getSocketName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventUtil_getSocketName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventUtil_getSocketName
                 as *const _zend_internal_arg_info,
@@ -12087,7 +12087,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getSocketFd\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventUtil_getSocketFd
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventUtil_getSocketFd
                 as *const _zend_internal_arg_info,
@@ -12105,7 +12105,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setSocketOption\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventUtil_setSocketOption
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventUtil_setSocketOption
                 as *const _zend_internal_arg_info,
@@ -12123,7 +12123,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createSocket\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventUtil_createSocket
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventUtil_createSocket
                 as *const _zend_internal_arg_info,
@@ -12956,7 +12956,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttpRequest___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttpRequest___construct
                 as *const _zend_internal_arg_info,
@@ -12973,7 +12973,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__sleep\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttpRequest___sleep
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttpConnection___sleep
                 as *const _zend_internal_arg_info,
@@ -12991,7 +12991,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__wakeup\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttpRequest___wakeup
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventDnsBase_clearSearch
                 as *const _zend_internal_arg_info,
@@ -13009,7 +13009,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"free\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttpRequest_free
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventDnsBase_clearSearch
                 as *const _zend_internal_arg_info,
@@ -13026,7 +13026,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getCommand\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttpRequest_getCommand
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventDnsBase_countNameservers
                 as *const _zend_internal_arg_info,
@@ -13043,7 +13043,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getHost\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttpRequest_getHost
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttpRequest_getHost
                 as *const _zend_internal_arg_info,
@@ -13060,7 +13060,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getUri\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttpRequest_getUri
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttpRequest_getHost
                 as *const _zend_internal_arg_info,
@@ -13077,7 +13077,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getResponseCode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttpRequest_getResponseCode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventDnsBase_countNameservers
                 as *const _zend_internal_arg_info,
@@ -13094,7 +13094,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getInputHeaders\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttpRequest_getInputHeaders
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttpConnection___sleep
                 as *const _zend_internal_arg_info,
@@ -13111,7 +13111,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getOutputHeaders\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttpRequest_getOutputHeaders
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttpConnection___sleep
                 as *const _zend_internal_arg_info,
@@ -13128,7 +13128,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getInputBuffer\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttpRequest_getInputBuffer
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttpRequest_getInputBuffer
                 as *const _zend_internal_arg_info,
@@ -13145,7 +13145,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getOutputBuffer\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttpRequest_getOutputBuffer
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttpRequest_getInputBuffer
                 as *const _zend_internal_arg_info,
@@ -13162,7 +13162,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getBufferEvent\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttpRequest_getBufferEvent
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttpRequest_getBufferEvent
                 as *const _zend_internal_arg_info,
@@ -13179,7 +13179,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getConnection\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttpRequest_getConnection
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttpRequest_getConnection
                 as *const _zend_internal_arg_info,
@@ -13196,7 +13196,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"closeConnection\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttpRequest_closeConnection
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventDnsBase_clearSearch
                 as *const _zend_internal_arg_info,
@@ -13213,7 +13213,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sendError\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttpRequest_sendError
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttpRequest_sendError
                 as *const _zend_internal_arg_info,
@@ -13230,7 +13230,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sendReply\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttpRequest_sendReply
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttpRequest_sendReply
                 as *const _zend_internal_arg_info,
@@ -13247,7 +13247,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sendReplyChunk\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttpRequest_sendReplyChunk
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttpRequest_sendReplyChunk
                 as *const _zend_internal_arg_info,
@@ -13264,7 +13264,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sendReplyEnd\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttpRequest_sendReplyEnd
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventDnsBase_clearSearch
                 as *const _zend_internal_arg_info,
@@ -13281,7 +13281,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sendReplyStart\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttpRequest_sendReplyStart
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttpRequest_sendReplyStart
                 as *const _zend_internal_arg_info,
@@ -13298,7 +13298,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"cancel\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttpRequest_cancel
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventDnsBase_clearSearch
                 as *const _zend_internal_arg_info,
@@ -13315,7 +13315,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"addHeader\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttpRequest_addHeader
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttpRequest_addHeader
                 as *const _zend_internal_arg_info,
@@ -13332,7 +13332,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"clearHeaders\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttpRequest_clearHeaders
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventDnsBase_clearSearch
                 as *const _zend_internal_arg_info,
@@ -13349,7 +13349,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"removeHeader\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttpRequest_removeHeader
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttpRequest_removeHeader
                 as *const _zend_internal_arg_info,
@@ -13366,7 +13366,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"findHeader\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttpRequest_findHeader
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttpRequest_findHeader
                 as *const _zend_internal_arg_info,
@@ -14829,7 +14829,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttp___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttp___construct
                 as *const _zend_internal_arg_info,
@@ -14846,7 +14846,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__sleep\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttp___sleep
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttpConnection___sleep
                 as *const _zend_internal_arg_info,
@@ -14864,7 +14864,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__wakeup\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttp___wakeup
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventDnsBase_clearSearch
                 as *const _zend_internal_arg_info,
@@ -14882,7 +14882,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"accept\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttp_accept
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttp_accept
                 as *const _zend_internal_arg_info,
@@ -14899,7 +14899,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bind\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttp_bind
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttp_bind
                 as *const _zend_internal_arg_info,
@@ -14916,7 +14916,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setCallback\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttp_setCallback
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttp_setCallback
                 as *const _zend_internal_arg_info,
@@ -14933,7 +14933,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setDefaultCallback\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttp_setDefaultCallback
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttp_setDefaultCallback
                 as *const _zend_internal_arg_info,
@@ -14950,7 +14950,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setAllowedMethods\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttp_setAllowedMethods
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttp_setAllowedMethods
                 as *const _zend_internal_arg_info,
@@ -14967,7 +14967,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setMaxBodySize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttp_setMaxBodySize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttp_setMaxBodySize
                 as *const _zend_internal_arg_info,
@@ -14984,7 +14984,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setMaxHeadersSize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttp_setMaxHeadersSize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttp_setMaxBodySize
                 as *const _zend_internal_arg_info,
@@ -15001,7 +15001,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setTimeout\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttp_setTimeout
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttp_setMaxBodySize
                 as *const _zend_internal_arg_info,
@@ -15018,7 +15018,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"addServerAlias\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttp_addServerAlias
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttp_addServerAlias
                 as *const _zend_internal_arg_info,
@@ -15035,7 +15035,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"removeServerAlias\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttp_removeServerAlias
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttp_addServerAlias
                 as *const _zend_internal_arg_info,
@@ -16019,7 +16019,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttpConnection___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttpConnection___construct
                 as *const _zend_internal_arg_info,
@@ -16036,7 +16036,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__sleep\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttpConnection___sleep
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttpConnection___sleep
                 as *const _zend_internal_arg_info,
@@ -16054,7 +16054,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__wakeup\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttpConnection___wakeup
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventDnsBase_clearSearch
                 as *const _zend_internal_arg_info,
@@ -16072,7 +16072,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getBase\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttpConnection_getBase
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttpConnection_getBase
                 as *const _zend_internal_arg_info,
@@ -16089,7 +16089,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getPeer\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttpConnection_getPeer
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttpConnection_getPeer
                 as *const _zend_internal_arg_info,
@@ -16106,7 +16106,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setLocalAddress\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttpConnection_setLocalAddress
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttpConnection_setLocalAddress
                 as *const _zend_internal_arg_info,
@@ -16123,7 +16123,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setLocalPort\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttpConnection_setLocalPort
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttpConnection_setLocalPort
                 as *const _zend_internal_arg_info,
@@ -16140,7 +16140,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setTimeout\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttpConnection_setTimeout
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttpConnection_setTimeout
                 as *const _zend_internal_arg_info,
@@ -16157,7 +16157,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setMaxHeadersSize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttpConnection_setMaxHeadersSize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttpConnection_setMaxHeadersSize
                 as *const _zend_internal_arg_info,
@@ -16174,7 +16174,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setMaxBodySize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttpConnection_setMaxBodySize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttpConnection_setMaxHeadersSize
                 as *const _zend_internal_arg_info,
@@ -16191,7 +16191,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setRetries\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttpConnection_setRetries
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttpConnection_setRetries
                 as *const _zend_internal_arg_info,
@@ -16208,7 +16208,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"makeRequest\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttpConnection_makeRequest
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttpConnection_makeRequest
                 as *const _zend_internal_arg_info,
@@ -16225,7 +16225,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setCloseCallback\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventHttpConnection_setCloseCallback
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttpConnection_setCloseCallback
                 as *const _zend_internal_arg_info,
@@ -17434,7 +17434,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventListener___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventListener___construct
                 as *const _zend_internal_arg_info,
@@ -17451,7 +17451,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__sleep\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventListener___sleep
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttpConnection___sleep
                 as *const _zend_internal_arg_info,
@@ -17469,7 +17469,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__wakeup\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventListener___wakeup
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventDnsBase_clearSearch
                 as *const _zend_internal_arg_info,
@@ -17487,7 +17487,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"free\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventListener_free
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventDnsBase_clearSearch
                 as *const _zend_internal_arg_info,
@@ -17504,7 +17504,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"enable\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventListener_enable
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventListener_enable
                 as *const _zend_internal_arg_info,
@@ -17521,7 +17521,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"disable\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventListener_disable
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventListener_enable
                 as *const _zend_internal_arg_info,
@@ -17538,7 +17538,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setCallback\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventListener_setCallback
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventHttp_setDefaultCallback
                 as *const _zend_internal_arg_info,
@@ -17555,7 +17555,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setErrorCallback\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventListener_setErrorCallback
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventListener_setErrorCallback
                 as *const _zend_internal_arg_info,
@@ -17572,7 +17572,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getBase\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventListener_getBase
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventListener_getBase
                 as *const _zend_internal_arg_info,
@@ -17589,7 +17589,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getSocketName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventListener_getSocketName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventListener_getSocketName
                 as *const _zend_internal_arg_info,
@@ -18231,7 +18231,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventDnsBase___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventDnsBase___construct
                 as *const _zend_internal_arg_info,
@@ -18248,7 +18248,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"parseResolvConf\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventDnsBase_parseResolvConf
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventDnsBase_parseResolvConf
                 as *const _zend_internal_arg_info,
@@ -18265,7 +18265,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"addNameserverIp\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventDnsBase_addNameserverIp
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventDnsBase_addNameserverIp
                 as *const _zend_internal_arg_info,
@@ -18282,7 +18282,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"loadHosts\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventDnsBase_loadHosts
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventDnsBase_loadHosts
                 as *const _zend_internal_arg_info,
@@ -18299,7 +18299,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"clearSearch\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventDnsBase_clearSearch
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventDnsBase_clearSearch
                 as *const _zend_internal_arg_info,
@@ -18316,7 +18316,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"addSearch\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventDnsBase_addSearch
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventDnsBase_addSearch
                 as *const _zend_internal_arg_info,
@@ -18333,7 +18333,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setSearchNdots\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventDnsBase_setSearchNdots
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventDnsBase_setSearchNdots
                 as *const _zend_internal_arg_info,
@@ -18350,7 +18350,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setOption\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventDnsBase_setOption
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventDnsBase_setOption
                 as *const _zend_internal_arg_info,
@@ -18367,7 +18367,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"countNameservers\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventDnsBase_countNameservers
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventDnsBase_countNameservers
                 as *const _zend_internal_arg_info,
@@ -19178,7 +19178,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBuffer___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventConfig___construct
                 as *const _zend_internal_arg_info,
@@ -19195,7 +19195,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"freeze\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBuffer_freeze
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBuffer_freeze
                 as *const _zend_internal_arg_info,
@@ -19212,7 +19212,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"unfreeze\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBuffer_unfreeze
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBuffer_freeze
                 as *const _zend_internal_arg_info,
@@ -19229,7 +19229,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lock\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBuffer_lock
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBuffer_lock
                 as *const _zend_internal_arg_info,
@@ -19246,7 +19246,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"unlock\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBuffer_unlock
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBuffer_lock
                 as *const _zend_internal_arg_info,
@@ -19263,7 +19263,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"enableLocking\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBuffer_enableLocking
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventConfig___wakeup
                 as *const _zend_internal_arg_info,
@@ -19280,7 +19280,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"add\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBuffer_add
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBuffer_add
                 as *const _zend_internal_arg_info,
@@ -19297,7 +19297,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"read\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBuffer_read
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBuffer_read
                 as *const _zend_internal_arg_info,
@@ -19314,7 +19314,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"addBuffer\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBuffer_addBuffer
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBuffer_addBuffer
                 as *const _zend_internal_arg_info,
@@ -19331,7 +19331,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"appendFrom\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBuffer_appendFrom
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBuffer_appendFrom
                 as *const _zend_internal_arg_info,
@@ -19348,7 +19348,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"expand\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBuffer_expand
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBuffer_expand
                 as *const _zend_internal_arg_info,
@@ -19365,7 +19365,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"prepend\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBuffer_prepend
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBuffer_add
                 as *const _zend_internal_arg_info,
@@ -19382,7 +19382,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"prependBuffer\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBuffer_prependBuffer
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBuffer_addBuffer
                 as *const _zend_internal_arg_info,
@@ -19399,7 +19399,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"drain\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBuffer_drain
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBuffer_expand
                 as *const _zend_internal_arg_info,
@@ -19416,7 +19416,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"copyout\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBuffer_copyout
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBuffer_copyout
                 as *const _zend_internal_arg_info,
@@ -19433,7 +19433,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"readLine\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBuffer_readLine
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBuffer_readLine
                 as *const _zend_internal_arg_info,
@@ -19450,7 +19450,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"search\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBuffer_search
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBuffer_search
                 as *const _zend_internal_arg_info,
@@ -19467,7 +19467,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"searchEol\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBuffer_searchEol
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBuffer_searchEol
                 as *const _zend_internal_arg_info,
@@ -19484,7 +19484,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pullup\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBuffer_pullup
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBuffer_pullup
                 as *const _zend_internal_arg_info,
@@ -19501,7 +19501,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"write\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBuffer_write
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBuffer_write
                 as *const _zend_internal_arg_info,
@@ -19518,7 +19518,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"readFrom\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBuffer_readFrom
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBuffer_write
                 as *const _zend_internal_arg_info,
@@ -19535,7 +19535,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"substr\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBuffer_substr
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBuffer_substr
                 as *const _zend_internal_arg_info,
@@ -21178,7 +21178,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBufferEvent___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBufferEvent___construct
                 as *const _zend_internal_arg_info,
@@ -21195,7 +21195,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"free\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBufferEvent_free
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventConfig___wakeup
                 as *const _zend_internal_arg_info,
@@ -21212,7 +21212,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"close\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBufferEvent_close
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventConfig___wakeup
                 as *const _zend_internal_arg_info,
@@ -21229,7 +21229,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"connect\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBufferEvent_connect
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBufferEvent_connect
                 as *const _zend_internal_arg_info,
@@ -21246,7 +21246,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"connectHost\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBufferEvent_connectHost
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBufferEvent_connectHost
                 as *const _zend_internal_arg_info,
@@ -21263,7 +21263,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getDnsErrorString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBufferEvent_getDnsErrorString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBase_getMethod
                 as *const _zend_internal_arg_info,
@@ -21280,7 +21280,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setCallbacks\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBufferEvent_setCallbacks
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBufferEvent_setCallbacks
                 as *const _zend_internal_arg_info,
@@ -21297,7 +21297,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"enable\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBufferEvent_enable
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBufferEvent_enable
                 as *const _zend_internal_arg_info,
@@ -21314,7 +21314,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"disable\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBufferEvent_disable
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBufferEvent_enable
                 as *const _zend_internal_arg_info,
@@ -21331,7 +21331,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getEnabled\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBufferEvent_getEnabled
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBase_getFeatures
                 as *const _zend_internal_arg_info,
@@ -21348,7 +21348,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getInput\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBufferEvent_getInput
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBufferEvent_getInput
                 as *const _zend_internal_arg_info,
@@ -21365,7 +21365,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getOutput\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBufferEvent_getOutput
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBufferEvent_getInput
                 as *const _zend_internal_arg_info,
@@ -21382,7 +21382,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setWatermark\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBufferEvent_setWatermark
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBufferEvent_setWatermark
                 as *const _zend_internal_arg_info,
@@ -21399,7 +21399,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"write\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBufferEvent_write
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBuffer_add
                 as *const _zend_internal_arg_info,
@@ -21416,7 +21416,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"writeBuffer\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBufferEvent_writeBuffer
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBuffer_addBuffer
                 as *const _zend_internal_arg_info,
@@ -21433,7 +21433,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"read\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBufferEvent_read
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBuffer_pullup
                 as *const _zend_internal_arg_info,
@@ -21450,7 +21450,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"readBuffer\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBufferEvent_readBuffer
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBuffer_addBuffer
                 as *const _zend_internal_arg_info,
@@ -21467,7 +21467,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createPair\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBufferEvent_createPair
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBufferEvent_createPair
                 as *const _zend_internal_arg_info,
@@ -21485,7 +21485,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setPriority\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBufferEvent_setPriority
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Event_setPriority
                 as *const _zend_internal_arg_info,
@@ -21502,7 +21502,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setTimeouts\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBufferEvent_setTimeouts
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBufferEvent_setTimeouts
                 as *const _zend_internal_arg_info,
@@ -21519,7 +21519,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createSslFilter\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBufferEvent_createSslFilter
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBufferEvent_createSslFilter
                 as *const _zend_internal_arg_info,
@@ -21537,7 +21537,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sslSocket\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBufferEvent_sslSocket
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBufferEvent_sslSocket
                 as *const _zend_internal_arg_info,
@@ -21555,7 +21555,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sslError\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBufferEvent_sslError
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBufferEvent_sslError
                 as *const _zend_internal_arg_info,
@@ -21572,7 +21572,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sslRenegotiate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBufferEvent_sslRenegotiate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBufferEvent_sslRenegotiate
                 as *const _zend_internal_arg_info,
@@ -21589,7 +21589,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sslGetCipherInfo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBufferEvent_sslGetCipherInfo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBufferEvent_sslError
                 as *const _zend_internal_arg_info,
@@ -21606,7 +21606,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sslGetCipherName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBufferEvent_sslGetCipherName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBufferEvent_sslError
                 as *const _zend_internal_arg_info,
@@ -21623,7 +21623,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sslGetCipherVersion\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBufferEvent_sslGetCipherVersion
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBufferEvent_sslError
                 as *const _zend_internal_arg_info,
@@ -21640,7 +21640,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sslGetProtocol\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBufferEvent_sslGetProtocol
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBufferEvent_sslError
                 as *const _zend_internal_arg_info,
@@ -23839,7 +23839,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventConfig___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventConfig___construct
                 as *const _zend_internal_arg_info,
@@ -23856,7 +23856,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__sleep\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventConfig___sleep
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventConfig___sleep
                 as *const _zend_internal_arg_info,
@@ -23874,7 +23874,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__wakeup\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventConfig___wakeup
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventConfig___wakeup
                 as *const _zend_internal_arg_info,
@@ -23892,7 +23892,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"avoidMethod\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventConfig_avoidMethod
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventConfig_avoidMethod
                 as *const _zend_internal_arg_info,
@@ -23909,7 +23909,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"requireFeatures\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventConfig_requireFeatures
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventConfig_requireFeatures
                 as *const _zend_internal_arg_info,
@@ -23927,7 +23927,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventConfig_setMaxDispatchInterval
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventConfig_setMaxDispatchInterval
                 as *const _zend_internal_arg_info,
@@ -23944,7 +23944,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setFlags\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventConfig_setFlags
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventConfig_setFlags
                 as *const _zend_internal_arg_info,
@@ -24512,7 +24512,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBase___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBase___construct
                 as *const _zend_internal_arg_info,
@@ -24529,7 +24529,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__sleep\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBase___sleep
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventConfig___sleep
                 as *const _zend_internal_arg_info,
@@ -24547,7 +24547,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__wakeup\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBase___wakeup
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventConfig___wakeup
                 as *const _zend_internal_arg_info,
@@ -24565,7 +24565,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getMethod\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBase_getMethod
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBase_getMethod
                 as *const _zend_internal_arg_info,
@@ -24582,7 +24582,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFeatures\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBase_getFeatures
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBase_getFeatures
                 as *const _zend_internal_arg_info,
@@ -24599,7 +24599,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"priorityInit\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBase_priorityInit
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBase_priorityInit
                 as *const _zend_internal_arg_info,
@@ -24616,7 +24616,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"loop\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBase_loop
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBase_loop
                 as *const _zend_internal_arg_info,
@@ -24633,7 +24633,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"dispatch\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBase_dispatch
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBase_dispatch
                 as *const _zend_internal_arg_info,
@@ -24650,7 +24650,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"exit\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBase_exit
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBase_exit
                 as *const _zend_internal_arg_info,
@@ -24667,7 +24667,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"set\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBase_set
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBase_set
                 as *const _zend_internal_arg_info,
@@ -24684,7 +24684,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"stop\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBase_stop
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBase_dispatch
                 as *const _zend_internal_arg_info,
@@ -24701,7 +24701,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gotStop\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBase_gotStop
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBase_dispatch
                 as *const _zend_internal_arg_info,
@@ -24718,7 +24718,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gotExit\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBase_gotExit
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBase_dispatch
                 as *const _zend_internal_arg_info,
@@ -24735,7 +24735,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getTimeOfDayCached\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBase_getTimeOfDayCached
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBase_getTimeOfDayCached
                 as *const _zend_internal_arg_info,
@@ -24752,7 +24752,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"reInit\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBase_reInit
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBase_dispatch
                 as *const _zend_internal_arg_info,
@@ -24769,7 +24769,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"free\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBase_free
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventConfig___wakeup
                 as *const _zend_internal_arg_info,
@@ -24786,7 +24786,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"updateCacheTime\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBase_updateCacheTime
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBase_updateCacheTime
                 as *const _zend_internal_arg_info,
@@ -24803,7 +24803,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"resume\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_EventBase_resume
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBase_resume
                 as *const _zend_internal_arg_info,
@@ -25453,7 +25453,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Event___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Event___construct
                 as *const _zend_internal_arg_info,
@@ -25470,7 +25470,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"free\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Event_free
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventConfig___wakeup
                 as *const _zend_internal_arg_info,
@@ -25487,7 +25487,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"set\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Event_set
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Event_set
                 as *const _zend_internal_arg_info,
@@ -25504,7 +25504,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getSupportedMethods\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Event_getSupportedMethods
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventConfig___sleep
                 as *const _zend_internal_arg_info,
@@ -25522,7 +25522,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"add\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Event_add
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Event_add
                 as *const _zend_internal_arg_info,
@@ -25539,7 +25539,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"del\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Event_del
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBase_dispatch
                 as *const _zend_internal_arg_info,
@@ -25556,7 +25556,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setPriority\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Event_setPriority
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Event_setPriority
                 as *const _zend_internal_arg_info,
@@ -25573,7 +25573,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pending\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Event_pending
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Event_pending
                 as *const _zend_internal_arg_info,
@@ -25590,7 +25590,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"removeTimer\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Event_removeTimer
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBase_resume
                 as *const _zend_internal_arg_info,
@@ -25607,7 +25607,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"timer\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Event_timer
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Event_timer
                 as *const _zend_internal_arg_info,
@@ -25625,7 +25625,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setTimer\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Event_setTimer
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Event_setTimer
                 as *const _zend_internal_arg_info,
@@ -25642,7 +25642,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"signal\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Event_signal
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Event_signal
                 as *const _zend_internal_arg_info,
@@ -25660,7 +25660,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"addTimer\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Event_add
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Event_add
                 as *const _zend_internal_arg_info,
@@ -25677,7 +25677,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"delTimer\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Event_del
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBase_dispatch
                 as *const _zend_internal_arg_info,
@@ -25694,7 +25694,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"addSignal\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Event_add
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Event_add
                 as *const _zend_internal_arg_info,
@@ -25711,7 +25711,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"delSignal\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Event_del
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_EventBase_dispatch
                 as *const _zend_internal_arg_info,

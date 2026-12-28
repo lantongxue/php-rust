@@ -6999,7 +6999,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_fastcgi_finish_request
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_fastcgi_finish_request
                 as *const _zend_internal_arg_info,
@@ -7017,7 +7017,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_apache_request_headers
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_apache_request_headers
                 as *const _zend_internal_arg_info,
@@ -7034,7 +7034,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getallheaders\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_apache_request_headers
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_apache_request_headers
                 as *const _zend_internal_arg_info,
@@ -7051,7 +7051,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fpm_get_status\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_fpm_get_status
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_fpm_get_status
                 as *const _zend_internal_arg_info,

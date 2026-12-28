@@ -4727,7 +4727,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"tokenize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PhpToken_tokenize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_token_get_all as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -4744,7 +4744,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PhpToken___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PhpToken___construct
                 as *const _zend_internal_arg_info,
@@ -4762,7 +4762,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"is\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PhpToken_is
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PhpToken_is
                 as *const _zend_internal_arg_info,
@@ -4779,7 +4779,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isIgnorable\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PhpToken_isIgnorable
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PhpToken_isIgnorable
                 as *const _zend_internal_arg_info,
@@ -4796,7 +4796,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getTokenName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PhpToken_getTokenName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PhpToken_getTokenName
                 as *const _zend_internal_arg_info,
@@ -4813,7 +4813,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__toString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PhpToken___toString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PhpToken___toString
                 as *const _zend_internal_arg_info,
@@ -5423,7 +5423,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"token_get_all\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_token_get_all
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_token_get_all as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -5439,7 +5439,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"token_name\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_token_name
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_token_name as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)

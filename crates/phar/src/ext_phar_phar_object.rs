@@ -14645,7 +14645,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PharFileInfo___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PharFileInfo___construct
                 as *const _zend_internal_arg_info,
@@ -14662,7 +14662,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__destruct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PharFileInfo___destruct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar___destruct
                 as *const _zend_internal_arg_info,
@@ -14679,7 +14679,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"chmod\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PharFileInfo_chmod
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PharFileInfo_chmod
                 as *const _zend_internal_arg_info,
@@ -14696,7 +14696,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"compress\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PharFileInfo_compress
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PharFileInfo_compress
                 as *const _zend_internal_arg_info,
@@ -14713,7 +14713,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"decompress\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PharFileInfo_decompress
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_decompressFiles
                 as *const _zend_internal_arg_info,
@@ -14730,7 +14730,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"delMetadata\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PharFileInfo_delMetadata
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_decompressFiles
                 as *const _zend_internal_arg_info,
@@ -14747,7 +14747,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getCompressedSize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PharFileInfo_getCompressedSize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PharFileInfo_getCompressedSize
                 as *const _zend_internal_arg_info,
@@ -14764,7 +14764,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getCRC32\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PharFileInfo_getCRC32
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PharFileInfo_getCompressedSize
                 as *const _zend_internal_arg_info,
@@ -14781,7 +14781,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getContent\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PharFileInfo_getContent
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_getPath
                 as *const _zend_internal_arg_info,
@@ -14798,7 +14798,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getMetadata\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PharFileInfo_getMetadata
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_getMetadata
                 as *const _zend_internal_arg_info,
@@ -14815,7 +14815,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getPharFlags\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PharFileInfo_getPharFlags
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PharFileInfo_getCompressedSize
                 as *const _zend_internal_arg_info,
@@ -14832,7 +14832,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasMetadata\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PharFileInfo_hasMetadata
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_getModified
                 as *const _zend_internal_arg_info,
@@ -14849,7 +14849,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isCompressed\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PharFileInfo_isCompressed
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PharFileInfo_isCompressed
                 as *const _zend_internal_arg_info,
@@ -14866,7 +14866,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isCRCChecked\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PharFileInfo_isCRCChecked
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_getModified
                 as *const _zend_internal_arg_info,
@@ -14883,7 +14883,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setMetadata\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PharFileInfo_setMetadata
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_setMetadata
                 as *const _zend_internal_arg_info,
@@ -15695,7 +15695,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PharData___construct
                 as *const _zend_internal_arg_info,
@@ -15712,7 +15712,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__destruct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar___destruct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar___destruct
                 as *const _zend_internal_arg_info,
@@ -15729,7 +15729,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"addEmptyDir\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_addEmptyDir
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_addEmptyDir
                 as *const _zend_internal_arg_info,
@@ -15746,7 +15746,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"addFile\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_addFile
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_addFile
                 as *const _zend_internal_arg_info,
@@ -15763,7 +15763,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"addFromString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_addFromString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_addFromString
                 as *const _zend_internal_arg_info,
@@ -15780,7 +15780,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"buildFromDirectory\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_buildFromDirectory
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_buildFromDirectory
                 as *const _zend_internal_arg_info,
@@ -15797,7 +15797,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"buildFromIterator\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_buildFromIterator
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_buildFromIterator
                 as *const _zend_internal_arg_info,
@@ -15814,7 +15814,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"compressFiles\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_compressFiles
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_compressFiles
                 as *const _zend_internal_arg_info,
@@ -15831,7 +15831,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"decompressFiles\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_decompressFiles
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_decompressFiles
                 as *const _zend_internal_arg_info,
@@ -15848,7 +15848,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"compress\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_compress
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PharData_compress
                 as *const _zend_internal_arg_info,
@@ -15865,7 +15865,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"decompress\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_decompress
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PharData_decompress
                 as *const _zend_internal_arg_info,
@@ -15882,7 +15882,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"convertToExecutable\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_convertToExecutable
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_convertToExecutable
                 as *const _zend_internal_arg_info,
@@ -15899,7 +15899,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"convertToData\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_convertToData
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_convertToData
                 as *const _zend_internal_arg_info,
@@ -15916,7 +15916,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"copy\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_copy
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_copy
                 as *const _zend_internal_arg_info,
@@ -15933,7 +15933,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"count\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_count
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_count
                 as *const _zend_internal_arg_info,
@@ -15950,7 +15950,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"delete\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_delete
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_delete
                 as *const _zend_internal_arg_info,
@@ -15967,7 +15967,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"delMetadata\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_delMetadata
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_decompressFiles
                 as *const _zend_internal_arg_info,
@@ -15984,7 +15984,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"extractTo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_extractTo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_extractTo
                 as *const _zend_internal_arg_info,
@@ -16001,7 +16001,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getAlias\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_getAlias
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_getAlias
                 as *const _zend_internal_arg_info,
@@ -16018,7 +16018,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getPath\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_getPath
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_getPath
                 as *const _zend_internal_arg_info,
@@ -16035,7 +16035,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getMetadata\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_getMetadata
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_getMetadata
                 as *const _zend_internal_arg_info,
@@ -16052,7 +16052,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getModified\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_getModified
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_getModified
                 as *const _zend_internal_arg_info,
@@ -16069,7 +16069,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getSignature\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_getSignature
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_getSignature
                 as *const _zend_internal_arg_info,
@@ -16086,7 +16086,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getStub\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_getStub
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_getPath
                 as *const _zend_internal_arg_info,
@@ -16103,7 +16103,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getVersion\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_getVersion
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_getPath
                 as *const _zend_internal_arg_info,
@@ -16120,7 +16120,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasMetadata\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_hasMetadata
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_getModified
                 as *const _zend_internal_arg_info,
@@ -16137,7 +16137,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isBuffering\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_isBuffering
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_getModified
                 as *const _zend_internal_arg_info,
@@ -16154,7 +16154,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isCompressed\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_isCompressed
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_isCompressed
                 as *const _zend_internal_arg_info,
@@ -16171,7 +16171,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isFileFormat\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_isFileFormat
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_isFileFormat
                 as *const _zend_internal_arg_info,
@@ -16188,7 +16188,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isWritable\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_isWritable
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_getModified
                 as *const _zend_internal_arg_info,
@@ -16205,7 +16205,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"offsetExists\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_offsetExists
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_offsetExists
                 as *const _zend_internal_arg_info,
@@ -16222,7 +16222,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"offsetGet\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_offsetGet
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_offsetGet
                 as *const _zend_internal_arg_info,
@@ -16239,7 +16239,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"offsetSet\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_offsetSet
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_offsetSet
                 as *const _zend_internal_arg_info,
@@ -16256,7 +16256,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"offsetUnset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_offsetUnset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_offsetUnset
                 as *const _zend_internal_arg_info,
@@ -16273,7 +16273,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setAlias\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_setAlias
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PharData_setAlias
                 as *const _zend_internal_arg_info,
@@ -16290,7 +16290,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setDefaultStub\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_setDefaultStub
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PharData_setDefaultStub
                 as *const _zend_internal_arg_info,
@@ -16307,7 +16307,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setMetadata\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_setMetadata
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_setMetadata
                 as *const _zend_internal_arg_info,
@@ -16324,7 +16324,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setSignatureAlgorithm\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_setSignatureAlgorithm
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_setSignatureAlgorithm
                 as *const _zend_internal_arg_info,
@@ -16341,7 +16341,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setStub\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_setStub
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PharData_setStub
                 as *const _zend_internal_arg_info,
@@ -16358,7 +16358,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"startBuffering\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_startBuffering
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_startBuffering
                 as *const _zend_internal_arg_info,
@@ -16375,7 +16375,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"stopBuffering\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_stopBuffering
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_startBuffering
                 as *const _zend_internal_arg_info,
@@ -16392,7 +16392,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"apiVersion\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_apiVersion
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_apiVersion
                 as *const _zend_internal_arg_info,
@@ -16411,7 +16411,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"canCompress\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_canCompress
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_canCompress
                 as *const _zend_internal_arg_info,
@@ -16430,7 +16430,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"canWrite\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_canWrite
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_canWrite
                 as *const _zend_internal_arg_info,
@@ -16449,7 +16449,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createDefaultStub\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_createDefaultStub
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_createDefaultStub
                 as *const _zend_internal_arg_info,
@@ -16469,7 +16469,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_getSupportedCompression
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_getSupportedCompression
                 as *const _zend_internal_arg_info,
@@ -16489,7 +16489,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_getSupportedSignatures
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_getSupportedCompression
                 as *const _zend_internal_arg_info,
@@ -16508,7 +16508,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"interceptFileFuncs\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_interceptFileFuncs
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_interceptFileFuncs
                 as *const _zend_internal_arg_info,
@@ -16527,7 +16527,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isValidPharFilename\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_isValidPharFilename
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_isValidPharFilename
                 as *const _zend_internal_arg_info,
@@ -16546,7 +16546,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"loadPhar\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_loadPhar
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_loadPhar
                 as *const _zend_internal_arg_info,
@@ -16565,7 +16565,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mapPhar\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_mapPhar
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_mapPhar
                 as *const _zend_internal_arg_info,
@@ -16584,7 +16584,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"running\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_running
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_running
                 as *const _zend_internal_arg_info,
@@ -16603,7 +16603,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mount\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_mount
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_mount
                 as *const _zend_internal_arg_info,
@@ -16622,7 +16622,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mungServer\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_mungServer
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_mungServer
                 as *const _zend_internal_arg_info,
@@ -16641,7 +16641,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"unlinkArchive\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_unlinkArchive
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_unlinkArchive
                 as *const _zend_internal_arg_info,
@@ -16660,7 +16660,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"webPhar\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_webPhar
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_webPhar
                 as *const _zend_internal_arg_info,
@@ -21370,7 +21370,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar___construct
                 as *const _zend_internal_arg_info,
@@ -21387,7 +21387,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__destruct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar___destruct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar___destruct
                 as *const _zend_internal_arg_info,
@@ -21404,7 +21404,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"addEmptyDir\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_addEmptyDir
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_addEmptyDir
                 as *const _zend_internal_arg_info,
@@ -21421,7 +21421,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"addFile\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_addFile
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_addFile
                 as *const _zend_internal_arg_info,
@@ -21438,7 +21438,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"addFromString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_addFromString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_addFromString
                 as *const _zend_internal_arg_info,
@@ -21455,7 +21455,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"buildFromDirectory\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_buildFromDirectory
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_buildFromDirectory
                 as *const _zend_internal_arg_info,
@@ -21472,7 +21472,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"buildFromIterator\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_buildFromIterator
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_buildFromIterator
                 as *const _zend_internal_arg_info,
@@ -21489,7 +21489,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"compressFiles\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_compressFiles
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_compressFiles
                 as *const _zend_internal_arg_info,
@@ -21506,7 +21506,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"decompressFiles\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_decompressFiles
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_decompressFiles
                 as *const _zend_internal_arg_info,
@@ -21523,7 +21523,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"compress\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_compress
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_compress
                 as *const _zend_internal_arg_info,
@@ -21540,7 +21540,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"decompress\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_decompress
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_decompress
                 as *const _zend_internal_arg_info,
@@ -21557,7 +21557,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"convertToExecutable\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_convertToExecutable
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_convertToExecutable
                 as *const _zend_internal_arg_info,
@@ -21574,7 +21574,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"convertToData\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_convertToData
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_convertToData
                 as *const _zend_internal_arg_info,
@@ -21591,7 +21591,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"copy\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_copy
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_copy
                 as *const _zend_internal_arg_info,
@@ -21608,7 +21608,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"count\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_count
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_count
                 as *const _zend_internal_arg_info,
@@ -21625,7 +21625,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"delete\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_delete
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_delete
                 as *const _zend_internal_arg_info,
@@ -21642,7 +21642,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"delMetadata\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_delMetadata
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_decompressFiles
                 as *const _zend_internal_arg_info,
@@ -21659,7 +21659,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"extractTo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_extractTo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_extractTo
                 as *const _zend_internal_arg_info,
@@ -21676,7 +21676,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getAlias\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_getAlias
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_getAlias
                 as *const _zend_internal_arg_info,
@@ -21693,7 +21693,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getPath\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_getPath
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_getPath
                 as *const _zend_internal_arg_info,
@@ -21710,7 +21710,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getMetadata\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_getMetadata
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_getMetadata
                 as *const _zend_internal_arg_info,
@@ -21727,7 +21727,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getModified\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_getModified
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_getModified
                 as *const _zend_internal_arg_info,
@@ -21744,7 +21744,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getSignature\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_getSignature
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_getSignature
                 as *const _zend_internal_arg_info,
@@ -21761,7 +21761,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getStub\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_getStub
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_getPath
                 as *const _zend_internal_arg_info,
@@ -21778,7 +21778,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getVersion\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_getVersion
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_getPath
                 as *const _zend_internal_arg_info,
@@ -21795,7 +21795,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasMetadata\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_hasMetadata
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_getModified
                 as *const _zend_internal_arg_info,
@@ -21812,7 +21812,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isBuffering\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_isBuffering
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_getModified
                 as *const _zend_internal_arg_info,
@@ -21829,7 +21829,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isCompressed\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_isCompressed
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_isCompressed
                 as *const _zend_internal_arg_info,
@@ -21846,7 +21846,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isFileFormat\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_isFileFormat
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_isFileFormat
                 as *const _zend_internal_arg_info,
@@ -21863,7 +21863,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isWritable\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_isWritable
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_getModified
                 as *const _zend_internal_arg_info,
@@ -21880,7 +21880,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"offsetExists\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_offsetExists
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_offsetExists
                 as *const _zend_internal_arg_info,
@@ -21897,7 +21897,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"offsetGet\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_offsetGet
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_offsetGet
                 as *const _zend_internal_arg_info,
@@ -21914,7 +21914,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"offsetSet\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_offsetSet
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_offsetSet
                 as *const _zend_internal_arg_info,
@@ -21931,7 +21931,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"offsetUnset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_offsetUnset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_offsetUnset
                 as *const _zend_internal_arg_info,
@@ -21948,7 +21948,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setAlias\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_setAlias
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_setAlias
                 as *const _zend_internal_arg_info,
@@ -21965,7 +21965,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setDefaultStub\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_setDefaultStub
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_setDefaultStub
                 as *const _zend_internal_arg_info,
@@ -21982,7 +21982,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setMetadata\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_setMetadata
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_setMetadata
                 as *const _zend_internal_arg_info,
@@ -21999,7 +21999,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setSignatureAlgorithm\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_setSignatureAlgorithm
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_setSignatureAlgorithm
                 as *const _zend_internal_arg_info,
@@ -22016,7 +22016,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setStub\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_setStub
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_setStub
                 as *const _zend_internal_arg_info,
@@ -22033,7 +22033,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"startBuffering\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_startBuffering
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_startBuffering
                 as *const _zend_internal_arg_info,
@@ -22050,7 +22050,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"stopBuffering\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_stopBuffering
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_startBuffering
                 as *const _zend_internal_arg_info,
@@ -22067,7 +22067,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"apiVersion\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_apiVersion
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_apiVersion
                 as *const _zend_internal_arg_info,
@@ -22086,7 +22086,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"canCompress\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_canCompress
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_canCompress
                 as *const _zend_internal_arg_info,
@@ -22105,7 +22105,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"canWrite\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_canWrite
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_canWrite
                 as *const _zend_internal_arg_info,
@@ -22124,7 +22124,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createDefaultStub\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_createDefaultStub
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_createDefaultStub
                 as *const _zend_internal_arg_info,
@@ -22144,7 +22144,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_getSupportedCompression
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_getSupportedCompression
                 as *const _zend_internal_arg_info,
@@ -22164,7 +22164,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_getSupportedSignatures
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_getSupportedCompression
                 as *const _zend_internal_arg_info,
@@ -22183,7 +22183,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"interceptFileFuncs\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_interceptFileFuncs
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_interceptFileFuncs
                 as *const _zend_internal_arg_info,
@@ -22202,7 +22202,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isValidPharFilename\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_isValidPharFilename
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_isValidPharFilename
                 as *const _zend_internal_arg_info,
@@ -22221,7 +22221,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"loadPhar\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_loadPhar
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_loadPhar
                 as *const _zend_internal_arg_info,
@@ -22240,7 +22240,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mapPhar\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_mapPhar
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_mapPhar
                 as *const _zend_internal_arg_info,
@@ -22259,7 +22259,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"running\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_running
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_running
                 as *const _zend_internal_arg_info,
@@ -22278,7 +22278,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mount\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_mount
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_mount
                 as *const _zend_internal_arg_info,
@@ -22297,7 +22297,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mungServer\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_mungServer
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_mungServer
                 as *const _zend_internal_arg_info,
@@ -22316,7 +22316,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"unlinkArchive\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_unlinkArchive
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_unlinkArchive
                 as *const _zend_internal_arg_info,
@@ -22335,7 +22335,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"webPhar\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Phar_webPhar
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Phar_webPhar
                 as *const _zend_internal_arg_info,

@@ -2872,7 +2872,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_APCUIterator___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_APCUIterator___construct
                 as *const _zend_internal_arg_info,
@@ -2889,7 +2889,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rewind\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_APCUIterator_rewind
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_APCUIterator_rewind
                 as *const _zend_internal_arg_info,
@@ -2906,7 +2906,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"next\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_APCUIterator_next
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_APCUIterator_rewind
                 as *const _zend_internal_arg_info,
@@ -2923,7 +2923,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"valid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_APCUIterator_valid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_APCUIterator_valid
                 as *const _zend_internal_arg_info,
@@ -2940,7 +2940,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"key\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_APCUIterator_key
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_APCUIterator_key
                 as *const _zend_internal_arg_info,
@@ -2957,7 +2957,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"current\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_APCUIterator_current
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_APCUIterator_current
                 as *const _zend_internal_arg_info,
@@ -2974,7 +2974,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getTotalHits\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_APCUIterator_getTotalHits
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_APCUIterator_getTotalHits
                 as *const _zend_internal_arg_info,
@@ -2991,7 +2991,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getTotalSize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_APCUIterator_getTotalSize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_APCUIterator_getTotalHits
                 as *const _zend_internal_arg_info,
@@ -3008,7 +3008,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getTotalCount\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_APCUIterator_getTotalCount
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_APCUIterator_getTotalHits
                 as *const _zend_internal_arg_info,

@@ -1575,7 +1575,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sem_get\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sem_get
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sem_get as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -1591,7 +1591,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sem_acquire\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sem_acquire
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sem_acquire as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -1607,7 +1607,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sem_release\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sem_release
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sem_release as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -1623,7 +1623,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sem_remove\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sem_remove
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sem_release as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)

@@ -2126,9 +2126,9 @@ pub unsafe extern "C" fn zend_accel_override_file_functions() {
             // request accel_post_startup already installed it, and
             // re-saving the accel handler as the original would make
             // it call itself. Skip when already installed.
-            let accel_handler = Some(
-                accel_file_exists as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
-            ) as zif_handler;
+            let accel_handler: zif_handler = Some(
+                accel_file_exists,
+            );
             if (*old_function).internal_function.handler != accel_handler {
                 orig_file_exists = (*old_function).internal_function.handler;
                 (*old_function).internal_function.handler = accel_handler;
@@ -2146,9 +2146,9 @@ pub unsafe extern "C" fn zend_accel_override_file_functions() {
             // request accel_post_startup already installed it, and
             // re-saving the accel handler as the original would make
             // it call itself. Skip when already installed.
-            let accel_handler = Some(
-                accel_is_file as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
-            ) as zif_handler;
+            let accel_handler: zif_handler = Some(
+                accel_is_file,
+            );
             if (*old_function).internal_function.handler != accel_handler {
                 orig_is_file = (*old_function).internal_function.handler;
                 (*old_function).internal_function.handler = accel_handler;
@@ -2166,9 +2166,9 @@ pub unsafe extern "C" fn zend_accel_override_file_functions() {
             // request accel_post_startup already installed it, and
             // re-saving the accel handler as the original would make
             // it call itself. Skip when already installed.
-            let accel_handler = Some(
-                accel_is_readable as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
-            ) as zif_handler;
+            let accel_handler: zif_handler = Some(
+                accel_is_readable,
+            );
             if (*old_function).internal_function.handler != accel_handler {
                 orig_is_readable = (*old_function).internal_function.handler;
                 (*old_function).internal_function.handler = accel_handler;
@@ -4341,7 +4341,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"opcache_reset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_opcache_reset as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_opcache_reset,
             ),
             arg_info: &raw const arginfo_opcache_reset as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -4355,7 +4355,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"opcache_get_status\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_opcache_get_status
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_opcache_get_status as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -4369,7 +4369,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"opcache_compile_file\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_opcache_compile_file
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_opcache_compile_file as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -4383,7 +4383,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"opcache_invalidate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_opcache_invalidate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_opcache_invalidate as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -4397,7 +4397,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"opcache_jit_blacklist\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_opcache_jit_blacklist
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_opcache_jit_blacklist as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -4411,7 +4411,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"opcache_get_configuration\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_opcache_get_configuration
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_opcache_get_configuration
                 as *const _zend_internal_arg_info,
@@ -4426,7 +4426,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"opcache_is_script_cached\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_opcache_is_script_cached
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_opcache_compile_file as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -4441,7 +4441,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_opcache_is_script_cached_in_file_cache
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_opcache_compile_file as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)

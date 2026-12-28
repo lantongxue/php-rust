@@ -6508,7 +6508,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__clone\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Exception___clone
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Exception___clone as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -6522,7 +6522,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Exception___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Exception___construct
                 as *const _zend_internal_arg_info,
@@ -6537,7 +6537,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__wakeup\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Exception___wakeup
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Exception___wakeup as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -6551,7 +6551,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getMessage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Exception_getMessage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Throwable_getMessage
                 as *const _zend_internal_arg_info,
@@ -6568,7 +6568,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getCode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Exception_getCode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Throwable_getCode as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -6584,7 +6584,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFile\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Exception_getFile
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Throwable_getMessage
                 as *const _zend_internal_arg_info,
@@ -6601,7 +6601,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getLine\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Exception_getLine
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Throwable_getLine as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -6617,7 +6617,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getTrace\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Exception_getTrace
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Throwable_getTrace as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -6633,7 +6633,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getPrevious\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Exception_getPrevious
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Throwable_getPrevious
                 as *const _zend_internal_arg_info,
@@ -6650,7 +6650,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getTraceAsString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Exception_getTraceAsString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Throwable_getMessage
                 as *const _zend_internal_arg_info,
@@ -6667,7 +6667,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__toString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Exception___toString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Throwable_getMessage
                 as *const _zend_internal_arg_info,
@@ -7099,7 +7099,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ErrorException___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ErrorException___construct
                 as *const _zend_internal_arg_info,
@@ -7114,7 +7114,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getSeverity\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ErrorException_getSeverity
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Throwable_getLine as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -7420,7 +7420,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__clone\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Exception___clone
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Exception___clone as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -7434,7 +7434,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Exception___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Exception___construct
                 as *const _zend_internal_arg_info,
@@ -7449,7 +7449,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__wakeup\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Exception___wakeup
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Exception___wakeup as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -7463,7 +7463,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getMessage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Exception_getMessage
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Throwable_getMessage
                 as *const _zend_internal_arg_info,
@@ -7480,7 +7480,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getCode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Exception_getCode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Throwable_getCode as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -7496,7 +7496,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFile\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Exception_getFile
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Throwable_getMessage
                 as *const _zend_internal_arg_info,
@@ -7513,7 +7513,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getLine\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Exception_getLine
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Throwable_getLine as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -7529,7 +7529,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getTrace\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Exception_getTrace
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Throwable_getTrace as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -7545,7 +7545,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getPrevious\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Exception_getPrevious
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Throwable_getPrevious
                 as *const _zend_internal_arg_info,
@@ -7562,7 +7562,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getTraceAsString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Exception_getTraceAsString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Throwable_getMessage
                 as *const _zend_internal_arg_info,
@@ -7579,7 +7579,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__toString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Exception___toString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Throwable_getMessage
                 as *const _zend_internal_arg_info,

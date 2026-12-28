@@ -14870,7 +14870,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"socket_select\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_socket_select
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_socket_select as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
@@ -14886,7 +14886,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"socket_create_listen\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_socket_create_listen
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_socket_create_listen
                 as *const _zend_internal_arg_info,
@@ -14903,7 +14903,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"socket_accept\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_socket_accept
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_socket_accept as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -14919,7 +14919,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"socket_set_nonblock\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_socket_set_nonblock
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_socket_set_nonblock
                 as *const _zend_internal_arg_info,
@@ -14936,7 +14936,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"socket_set_block\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_socket_set_block
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_socket_set_nonblock
                 as *const _zend_internal_arg_info,
@@ -14953,7 +14953,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"socket_listen\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_socket_listen
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_socket_listen as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -14969,7 +14969,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"socket_close\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_socket_close
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_socket_close as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -14985,7 +14985,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"socket_write\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_socket_write
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_socket_write as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -15001,7 +15001,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"socket_read\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_socket_read
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_socket_read as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -15017,7 +15017,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"socket_getsockname\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_socket_getsockname
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_socket_getsockname
                 as *const _zend_internal_arg_info,
@@ -15034,7 +15034,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"socket_getpeername\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_socket_getpeername
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_socket_getsockname
                 as *const _zend_internal_arg_info,
@@ -15051,7 +15051,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"socket_create\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_socket_create
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_socket_create as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -15067,7 +15067,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"socket_connect\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_socket_connect
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_socket_connect
                 as *const _zend_internal_arg_info,
@@ -15084,7 +15084,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"socket_strerror\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_socket_strerror
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_socket_strerror
                 as *const _zend_internal_arg_info,
@@ -15101,7 +15101,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"socket_bind\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_socket_bind
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_socket_bind as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -15117,7 +15117,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"socket_recv\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_socket_recv
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_socket_recv as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -15133,7 +15133,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"socket_send\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_socket_send
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_socket_send as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -15149,7 +15149,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"socket_recvfrom\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_socket_recvfrom
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_socket_recvfrom
                 as *const _zend_internal_arg_info,
@@ -15166,7 +15166,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"socket_sendto\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_socket_sendto
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_socket_sendto as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 7]>() as usize)
@@ -15182,7 +15182,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"socket_get_option\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_socket_get_option
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_socket_get_option
                 as *const _zend_internal_arg_info,
@@ -15199,7 +15199,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"socket_getopt\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_socket_get_option
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_socket_get_option
                 as *const _zend_internal_arg_info,
@@ -15216,7 +15216,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"socket_set_option\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_socket_set_option
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_socket_set_option
                 as *const _zend_internal_arg_info,
@@ -15233,7 +15233,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"socket_setopt\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_socket_set_option
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_socket_set_option
                 as *const _zend_internal_arg_info,
@@ -15250,7 +15250,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"socket_create_pair\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_socket_create_pair
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_socket_create_pair
                 as *const _zend_internal_arg_info,
@@ -15267,7 +15267,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"socket_shutdown\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_socket_shutdown
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_socket_shutdown
                 as *const _zend_internal_arg_info,
@@ -15284,7 +15284,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"socket_atmark\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_socket_atmark
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_socket_atmark as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -15300,7 +15300,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"socket_last_error\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_socket_last_error
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_socket_last_error
                 as *const _zend_internal_arg_info,
@@ -15317,7 +15317,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"socket_clear_error\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_socket_clear_error
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_socket_clear_error
                 as *const _zend_internal_arg_info,
@@ -15334,7 +15334,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"socket_import_stream\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_socket_import_stream
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_socket_import_stream
                 as *const _zend_internal_arg_info,
@@ -15351,7 +15351,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"socket_export_stream\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_socket_export_stream
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_socket_export_stream
                 as *const _zend_internal_arg_info,
@@ -15368,7 +15368,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"socket_sendmsg\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_socket_sendmsg
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_socket_sendmsg
                 as *const _zend_internal_arg_info,
@@ -15385,7 +15385,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"socket_recvmsg\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_socket_recvmsg
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_socket_recvmsg
                 as *const _zend_internal_arg_info,
@@ -15402,7 +15402,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"socket_cmsg_space\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_socket_cmsg_space
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_socket_cmsg_space
                 as *const _zend_internal_arg_info,
@@ -15420,7 +15420,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_socket_addrinfo_lookup
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_socket_addrinfo_lookup
                 as *const _zend_internal_arg_info,
@@ -15438,7 +15438,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_socket_addrinfo_connect
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_socket_addrinfo_connect
                 as *const _zend_internal_arg_info,
@@ -15455,7 +15455,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"socket_addrinfo_bind\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_socket_addrinfo_bind
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_socket_addrinfo_connect
                 as *const _zend_internal_arg_info,
@@ -15473,7 +15473,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_socket_addrinfo_explain
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_socket_addrinfo_explain
                 as *const _zend_internal_arg_info,

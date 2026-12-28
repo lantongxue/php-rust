@@ -3790,7 +3790,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sqliteCreateFunction\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDO_SQLite_Ext_sqliteCreateFunction
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDO_SQLite_Ext_sqliteCreateFunction
                 as *const _zend_internal_arg_info,
@@ -3805,7 +3805,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sqliteCreateAggregate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDO_SQLite_Ext_sqliteCreateAggregate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDO_SQLite_Ext_sqliteCreateAggregate
                 as *const _zend_internal_arg_info,
@@ -3820,7 +3820,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sqliteCreateCollation\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDO_SQLite_Ext_sqliteCreateCollation
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDO_SQLite_Ext_sqliteCreateCollation
                 as *const _zend_internal_arg_info,

@@ -2037,7 +2037,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_CURLStringFile___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_CURLStringFile___construct
                 as *const _zend_internal_arg_info,
@@ -2234,7 +2234,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_CURLFile___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_CURLFile___construct
                 as *const _zend_internal_arg_info,
@@ -2251,7 +2251,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFilename\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_CURLFile_getFilename
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_CURLFile_getFilename
                 as *const _zend_internal_arg_info,
@@ -2268,7 +2268,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getMimeType\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_CURLFile_getMimeType
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_CURLFile_getFilename
                 as *const _zend_internal_arg_info,
@@ -2285,7 +2285,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getPostFilename\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_CURLFile_getPostFilename
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_CURLFile_getFilename
                 as *const _zend_internal_arg_info,
@@ -2302,7 +2302,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setMimeType\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_CURLFile_setMimeType
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_CURLFile_setMimeType
                 as *const _zend_internal_arg_info,
@@ -2319,7 +2319,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setPostFilename\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_CURLFile_setPostFilename
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_CURLFile_setPostFilename
                 as *const _zend_internal_arg_info,

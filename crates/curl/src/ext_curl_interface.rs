@@ -16798,7 +16798,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"curl_close\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_curl_close
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_curl_close as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -16814,7 +16814,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"curl_copy_handle\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_curl_copy_handle
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_curl_copy_handle
                 as *const _zend_internal_arg_info,
@@ -16831,7 +16831,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"curl_errno\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_curl_errno
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_curl_errno as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -16847,7 +16847,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"curl_error\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_curl_error
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_curl_error as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -16863,7 +16863,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"curl_escape\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_curl_escape
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_curl_escape as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -16879,7 +16879,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"curl_unescape\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_curl_unescape
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_curl_escape as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -16895,7 +16895,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"curl_multi_setopt\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_curl_multi_setopt
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_curl_multi_setopt
                 as *const _zend_internal_arg_info,
@@ -16912,7 +16912,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"curl_exec\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_curl_exec
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_curl_exec as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -16928,7 +16928,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"curl_file_create\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_curl_file_create
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_curl_file_create
                 as *const _zend_internal_arg_info,
@@ -16945,7 +16945,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"curl_getinfo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_curl_getinfo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_curl_getinfo as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -16961,7 +16961,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"curl_init\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_curl_init
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_curl_init as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -16977,7 +16977,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"curl_upkeep\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_curl_upkeep
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_curl_upkeep as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -16993,7 +16993,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"curl_multi_add_handle\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_curl_multi_add_handle
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_curl_multi_add_handle
                 as *const _zend_internal_arg_info,
@@ -17011,7 +17011,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_curl_multi_get_handles
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_curl_multi_get_handles
                 as *const _zend_internal_arg_info,
@@ -17028,7 +17028,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"curl_multi_close\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_curl_multi_close
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_curl_multi_close
                 as *const _zend_internal_arg_info,
@@ -17045,7 +17045,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"curl_multi_errno\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_curl_multi_errno
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_curl_multi_errno
                 as *const _zend_internal_arg_info,
@@ -17062,7 +17062,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"curl_multi_exec\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_curl_multi_exec
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_curl_multi_exec
                 as *const _zend_internal_arg_info,
@@ -17079,7 +17079,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"curl_multi_getcontent\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_curl_multi_getcontent
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_curl_multi_getcontent
                 as *const _zend_internal_arg_info,
@@ -17096,7 +17096,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"curl_multi_info_read\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_curl_multi_info_read
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_curl_multi_info_read
                 as *const _zend_internal_arg_info,
@@ -17113,7 +17113,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"curl_multi_init\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_curl_multi_init
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_curl_multi_init
                 as *const _zend_internal_arg_info,
@@ -17131,7 +17131,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_curl_multi_remove_handle
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_curl_multi_add_handle
                 as *const _zend_internal_arg_info,
@@ -17148,7 +17148,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"curl_multi_select\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_curl_multi_select
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_curl_multi_select
                 as *const _zend_internal_arg_info,
@@ -17165,7 +17165,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"curl_multi_strerror\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_curl_multi_strerror
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_curl_multi_strerror
                 as *const _zend_internal_arg_info,
@@ -17182,7 +17182,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"curl_pause\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_curl_pause
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_curl_pause as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -17198,7 +17198,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"curl_reset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_curl_reset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_curl_close as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -17214,7 +17214,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"curl_setopt_array\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_curl_setopt_array
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_curl_setopt_array
                 as *const _zend_internal_arg_info,
@@ -17231,7 +17231,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"curl_setopt\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_curl_setopt
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_curl_setopt as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -17247,7 +17247,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"curl_share_close\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_curl_share_close
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_curl_share_close
                 as *const _zend_internal_arg_info,
@@ -17264,7 +17264,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"curl_share_errno\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_curl_share_errno
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_curl_share_errno
                 as *const _zend_internal_arg_info,
@@ -17281,7 +17281,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"curl_share_init\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_curl_share_init
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_curl_share_init
                 as *const _zend_internal_arg_info,
@@ -17298,7 +17298,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"curl_share_setopt\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_curl_share_setopt
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_curl_share_setopt
                 as *const _zend_internal_arg_info,
@@ -17315,7 +17315,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"curl_share_strerror\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_curl_share_strerror
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_curl_multi_strerror
                 as *const _zend_internal_arg_info,
@@ -17333,7 +17333,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_curl_share_init_persistent
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_curl_share_init_persistent
                 as *const _zend_internal_arg_info,
@@ -17350,7 +17350,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"curl_strerror\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_curl_strerror
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_curl_multi_strerror
                 as *const _zend_internal_arg_info,
@@ -17367,7 +17367,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"curl_version\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_curl_version
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_curl_version as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)

@@ -6561,7 +6561,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"phpdbg_break_next\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_phpdbg_break_next
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_phpdbg_break_next
                 as *const _zend_internal_arg_info,
@@ -6578,7 +6578,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"phpdbg_break_file\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_phpdbg_break_file
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_phpdbg_break_file
                 as *const _zend_internal_arg_info,
@@ -6595,7 +6595,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"phpdbg_break_method\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_phpdbg_break_method
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_phpdbg_break_method
                 as *const _zend_internal_arg_info,
@@ -6612,7 +6612,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"phpdbg_break_function\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_phpdbg_break_function
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_phpdbg_break_function
                 as *const _zend_internal_arg_info,
@@ -6629,7 +6629,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"phpdbg_color\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_phpdbg_color
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_phpdbg_color as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -6645,7 +6645,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"phpdbg_prompt\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_phpdbg_prompt
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_phpdbg_prompt as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -6661,7 +6661,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"phpdbg_exec\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_phpdbg_exec
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_phpdbg_exec as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -6677,7 +6677,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"phpdbg_clear\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_phpdbg_clear
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_phpdbg_break_next
                 as *const _zend_internal_arg_info,
@@ -6694,7 +6694,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"phpdbg_start_oplog\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_phpdbg_start_oplog
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_phpdbg_break_next
                 as *const _zend_internal_arg_info,
@@ -6711,7 +6711,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"phpdbg_end_oplog\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_phpdbg_end_oplog
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_phpdbg_end_oplog
                 as *const _zend_internal_arg_info,
@@ -6728,7 +6728,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"phpdbg_get_executable\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_phpdbg_get_executable
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_phpdbg_get_executable
                 as *const _zend_internal_arg_info,

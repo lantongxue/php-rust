@@ -6272,7 +6272,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasChildren\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveArrayIterator_hasChildren
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayIterator_valid
                 as *const _zend_internal_arg_info,
@@ -6287,7 +6287,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getChildren\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveArrayIterator_getChildren
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RecursiveArrayIterator_getChildren
                 as *const _zend_internal_arg_info,
@@ -6384,7 +6384,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayIterator___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayIterator___construct
                 as *const _zend_internal_arg_info,
@@ -6399,7 +6399,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"offsetExists\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject_offsetExists
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_offsetExists
                 as *const _zend_internal_arg_info,
@@ -6414,7 +6414,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"offsetGet\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject_offsetGet
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_offsetGet
                 as *const _zend_internal_arg_info,
@@ -6429,7 +6429,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"offsetSet\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject_offsetSet
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_offsetSet
                 as *const _zend_internal_arg_info,
@@ -6444,7 +6444,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"offsetUnset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject_offsetUnset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_offsetUnset
                 as *const _zend_internal_arg_info,
@@ -6459,7 +6459,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"append\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject_append
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_append as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -6473,7 +6473,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getArrayCopy\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject_getArrayCopy
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_getArrayCopy
                 as *const _zend_internal_arg_info,
@@ -6488,7 +6488,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"count\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject_count
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_count as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -6502,7 +6502,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFlags\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject_getFlags
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_count as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -6516,7 +6516,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setFlags\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject_setFlags
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_setFlags
                 as *const _zend_internal_arg_info,
@@ -6531,7 +6531,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"asort\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject_asort
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_asort as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -6545,7 +6545,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ksort\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject_ksort
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_asort as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -6559,7 +6559,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"uasort\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject_uasort
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_uasort as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -6573,7 +6573,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"uksort\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject_uksort
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_uasort as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -6587,7 +6587,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"natsort\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject_natsort
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_natsort
                 as *const _zend_internal_arg_info,
@@ -6602,7 +6602,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"natcasesort\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject_natcasesort
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_natsort
                 as *const _zend_internal_arg_info,
@@ -6617,7 +6617,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"unserialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject_unserialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_unserialize
                 as *const _zend_internal_arg_info,
@@ -6632,7 +6632,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"serialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject_serialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_serialize
                 as *const _zend_internal_arg_info,
@@ -6647,7 +6647,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__serialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject___serialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_getArrayCopy
                 as *const _zend_internal_arg_info,
@@ -6662,7 +6662,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__unserialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject___unserialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject___unserialize
                 as *const _zend_internal_arg_info,
@@ -6677,7 +6677,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rewind\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayIterator_rewind
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayIterator_rewind
                 as *const _zend_internal_arg_info,
@@ -6692,7 +6692,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"current\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayIterator_current
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayIterator_current
                 as *const _zend_internal_arg_info,
@@ -6707,7 +6707,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"key\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayIterator_key
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayIterator_key as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -6721,7 +6721,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"next\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayIterator_next
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayIterator_rewind
                 as *const _zend_internal_arg_info,
@@ -6736,7 +6736,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"valid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayIterator_valid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayIterator_valid
                 as *const _zend_internal_arg_info,
@@ -6751,7 +6751,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"seek\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayIterator_seek
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayIterator_seek as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -6765,7 +6765,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__debugInfo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject___debugInfo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_getArrayCopy
                 as *const _zend_internal_arg_info,
@@ -8248,7 +8248,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject___construct
                 as *const _zend_internal_arg_info,
@@ -8263,7 +8263,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"offsetExists\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject_offsetExists
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_offsetExists
                 as *const _zend_internal_arg_info,
@@ -8278,7 +8278,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"offsetGet\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject_offsetGet
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_offsetGet
                 as *const _zend_internal_arg_info,
@@ -8293,7 +8293,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"offsetSet\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject_offsetSet
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_offsetSet
                 as *const _zend_internal_arg_info,
@@ -8308,7 +8308,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"offsetUnset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject_offsetUnset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_offsetUnset
                 as *const _zend_internal_arg_info,
@@ -8323,7 +8323,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"append\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject_append
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_append as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -8337,7 +8337,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getArrayCopy\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject_getArrayCopy
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_getArrayCopy
                 as *const _zend_internal_arg_info,
@@ -8352,7 +8352,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"count\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject_count
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_count as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -8366,7 +8366,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFlags\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject_getFlags
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_count as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -8380,7 +8380,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setFlags\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject_setFlags
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_setFlags
                 as *const _zend_internal_arg_info,
@@ -8395,7 +8395,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"asort\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject_asort
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_asort as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -8409,7 +8409,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ksort\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject_ksort
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_asort as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -8423,7 +8423,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"uasort\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject_uasort
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_uasort as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -8437,7 +8437,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"uksort\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject_uksort
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_uasort as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -8451,7 +8451,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"natsort\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject_natsort
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_natsort
                 as *const _zend_internal_arg_info,
@@ -8466,7 +8466,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"natcasesort\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject_natcasesort
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_natsort
                 as *const _zend_internal_arg_info,
@@ -8481,7 +8481,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"unserialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject_unserialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_unserialize
                 as *const _zend_internal_arg_info,
@@ -8496,7 +8496,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"serialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject_serialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_serialize
                 as *const _zend_internal_arg_info,
@@ -8511,7 +8511,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__serialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject___serialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_getArrayCopy
                 as *const _zend_internal_arg_info,
@@ -8526,7 +8526,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__unserialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject___unserialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject___unserialize
                 as *const _zend_internal_arg_info,
@@ -8541,7 +8541,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getIterator\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject_getIterator
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_getIterator
                 as *const _zend_internal_arg_info,
@@ -8556,7 +8556,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"exchangeArray\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject_exchangeArray
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_exchangeArray
                 as *const _zend_internal_arg_info,
@@ -8571,7 +8571,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setIteratorClass\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject_setIteratorClass
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_setIteratorClass
                 as *const _zend_internal_arg_info,
@@ -8586,7 +8586,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getIteratorClass\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject_getIteratorClass
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_serialize
                 as *const _zend_internal_arg_info,
@@ -8601,7 +8601,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__debugInfo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ArrayObject___debugInfo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ArrayObject_getArrayCopy
                 as *const _zend_internal_arg_info,

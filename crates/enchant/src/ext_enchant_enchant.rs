@@ -3480,7 +3480,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"enchant_broker_init\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_enchant_broker_init
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_enchant_broker_init
                 as *const _zend_internal_arg_info,
@@ -3497,7 +3497,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"enchant_broker_free\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_enchant_broker_free
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_enchant_broker_free
                 as *const _zend_internal_arg_info,
@@ -3515,7 +3515,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_enchant_broker_get_error
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_enchant_broker_get_error
                 as *const _zend_internal_arg_info,
@@ -3533,7 +3533,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_enchant_broker_set_dict_path
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_enchant_broker_set_dict_path
                 as *const _zend_internal_arg_info,
@@ -3551,7 +3551,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_enchant_broker_get_dict_path
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_enchant_broker_get_dict_path
                 as *const _zend_internal_arg_info,
@@ -3569,7 +3569,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_enchant_broker_list_dicts
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_enchant_broker_list_dicts
                 as *const _zend_internal_arg_info,
@@ -3587,7 +3587,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_enchant_broker_request_dict
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_enchant_broker_request_dict
                 as *const _zend_internal_arg_info,
@@ -3605,7 +3605,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_enchant_broker_request_pwl_dict
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_enchant_broker_request_pwl_dict
                 as *const _zend_internal_arg_info,
@@ -3623,7 +3623,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_enchant_broker_free_dict
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_enchant_broker_free_dict
                 as *const _zend_internal_arg_info,
@@ -3641,7 +3641,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_enchant_broker_dict_exists
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_enchant_broker_dict_exists
                 as *const _zend_internal_arg_info,
@@ -3659,7 +3659,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_enchant_broker_set_ordering
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_enchant_broker_set_ordering
                 as *const _zend_internal_arg_info,
@@ -3677,7 +3677,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_enchant_broker_describe
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_enchant_broker_list_dicts
                 as *const _zend_internal_arg_info,
@@ -3695,7 +3695,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_enchant_dict_quick_check
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_enchant_dict_quick_check
                 as *const _zend_internal_arg_info,
@@ -3712,7 +3712,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"enchant_dict_check\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_enchant_dict_check
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_enchant_dict_check
                 as *const _zend_internal_arg_info,
@@ -3729,7 +3729,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"enchant_dict_suggest\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_enchant_dict_suggest
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_enchant_dict_suggest
                 as *const _zend_internal_arg_info,
@@ -3746,7 +3746,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"enchant_dict_add\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_enchant_dict_add
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_enchant_dict_add
                 as *const _zend_internal_arg_info,
@@ -3763,7 +3763,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"enchant_dict_remove\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_enchant_dict_remove
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_enchant_dict_add
                 as *const _zend_internal_arg_info,
@@ -3781,7 +3781,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_enchant_dict_add
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_enchant_dict_add
                 as *const _zend_internal_arg_info,
@@ -3799,7 +3799,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_enchant_dict_add_to_session
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_enchant_dict_add
                 as *const _zend_internal_arg_info,
@@ -3817,7 +3817,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_enchant_dict_remove_from_session
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_enchant_dict_add
                 as *const _zend_internal_arg_info,
@@ -3834,7 +3834,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"enchant_dict_is_added\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_enchant_dict_is_added
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_enchant_dict_check
                 as *const _zend_internal_arg_info,
@@ -3852,7 +3852,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_enchant_dict_is_added
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_enchant_dict_check
                 as *const _zend_internal_arg_info,
@@ -3870,7 +3870,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_enchant_dict_store_replacement
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_enchant_dict_store_replacement
                 as *const _zend_internal_arg_info,
@@ -3888,7 +3888,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_enchant_dict_get_error
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_enchant_dict_get_error
                 as *const _zend_internal_arg_info,
@@ -3905,7 +3905,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"enchant_dict_describe\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_enchant_dict_describe
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_enchant_dict_describe
                 as *const _zend_internal_arg_info,

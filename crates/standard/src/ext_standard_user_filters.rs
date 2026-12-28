@@ -3453,7 +3453,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"filter\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_php_user_filter_filter
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_php_user_filter_filter
                 as *const _zend_internal_arg_info,
@@ -3468,7 +3468,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"onCreate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_php_user_filter_onCreate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_php_user_filter_onCreate
                 as *const _zend_internal_arg_info,
@@ -3483,7 +3483,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"onClose\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_php_user_filter_onClose
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_php_user_filter_onClose
                 as *const _zend_internal_arg_info,

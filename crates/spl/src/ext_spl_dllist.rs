@@ -4312,7 +4312,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"enqueue\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplDoublyLinkedList_push
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplDoublyLinkedList_push
                 as *const _zend_internal_arg_info,
@@ -4327,7 +4327,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"dequeue\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplDoublyLinkedList_shift
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplDoublyLinkedList_pop
                 as *const _zend_internal_arg_info,
@@ -4491,7 +4491,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"add\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplDoublyLinkedList_add
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplDoublyLinkedList_add
                 as *const _zend_internal_arg_info,
@@ -4506,7 +4506,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pop\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplDoublyLinkedList_pop
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplDoublyLinkedList_pop
                 as *const _zend_internal_arg_info,
@@ -4521,7 +4521,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"shift\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplDoublyLinkedList_shift
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplDoublyLinkedList_pop
                 as *const _zend_internal_arg_info,
@@ -4536,7 +4536,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"push\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplDoublyLinkedList_push
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplDoublyLinkedList_push
                 as *const _zend_internal_arg_info,
@@ -4551,7 +4551,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"unshift\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplDoublyLinkedList_unshift
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplDoublyLinkedList_push
                 as *const _zend_internal_arg_info,
@@ -4566,7 +4566,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"top\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplDoublyLinkedList_top
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplDoublyLinkedList_pop
                 as *const _zend_internal_arg_info,
@@ -4581,7 +4581,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bottom\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplDoublyLinkedList_bottom
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplDoublyLinkedList_pop
                 as *const _zend_internal_arg_info,
@@ -4596,7 +4596,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__debugInfo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplDoublyLinkedList___debugInfo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplDoublyLinkedList___debugInfo
                 as *const _zend_internal_arg_info,
@@ -4611,7 +4611,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"count\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplDoublyLinkedList_count
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplDoublyLinkedList_count
                 as *const _zend_internal_arg_info,
@@ -4626,7 +4626,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isEmpty\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplDoublyLinkedList_isEmpty
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplDoublyLinkedList_isEmpty
                 as *const _zend_internal_arg_info,
@@ -4641,7 +4641,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setIteratorMode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplDoublyLinkedList_setIteratorMode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplDoublyLinkedList_setIteratorMode
                 as *const _zend_internal_arg_info,
@@ -4656,7 +4656,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getIteratorMode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplDoublyLinkedList_getIteratorMode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplDoublyLinkedList_count
                 as *const _zend_internal_arg_info,
@@ -4671,7 +4671,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"offsetExists\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplDoublyLinkedList_offsetExists
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplDoublyLinkedList_offsetExists
                 as *const _zend_internal_arg_info,
@@ -4686,7 +4686,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"offsetGet\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplDoublyLinkedList_offsetGet
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplDoublyLinkedList_offsetGet
                 as *const _zend_internal_arg_info,
@@ -4701,7 +4701,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"offsetSet\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplDoublyLinkedList_offsetSet
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplDoublyLinkedList_offsetSet
                 as *const _zend_internal_arg_info,
@@ -4716,7 +4716,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"offsetUnset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplDoublyLinkedList_offsetUnset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplDoublyLinkedList_offsetUnset
                 as *const _zend_internal_arg_info,
@@ -4731,7 +4731,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rewind\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplDoublyLinkedList_rewind
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplDoublyLinkedList_rewind
                 as *const _zend_internal_arg_info,
@@ -4746,7 +4746,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"current\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplDoublyLinkedList_current
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplDoublyLinkedList_pop
                 as *const _zend_internal_arg_info,
@@ -4761,7 +4761,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"key\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplDoublyLinkedList_key
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplDoublyLinkedList_count
                 as *const _zend_internal_arg_info,
@@ -4776,7 +4776,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"prev\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplDoublyLinkedList_prev
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplDoublyLinkedList_rewind
                 as *const _zend_internal_arg_info,
@@ -4791,7 +4791,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"next\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplDoublyLinkedList_next
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplDoublyLinkedList_rewind
                 as *const _zend_internal_arg_info,
@@ -4806,7 +4806,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"valid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplDoublyLinkedList_valid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplDoublyLinkedList_isEmpty
                 as *const _zend_internal_arg_info,
@@ -4821,7 +4821,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"unserialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplDoublyLinkedList_unserialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplDoublyLinkedList_unserialize
                 as *const _zend_internal_arg_info,
@@ -4836,7 +4836,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"serialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplDoublyLinkedList_serialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplDoublyLinkedList_serialize
                 as *const _zend_internal_arg_info,
@@ -4851,7 +4851,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__serialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplDoublyLinkedList___serialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplDoublyLinkedList___debugInfo
                 as *const _zend_internal_arg_info,
@@ -4866,7 +4866,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__unserialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplDoublyLinkedList___unserialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplDoublyLinkedList___unserialize
                 as *const _zend_internal_arg_info,

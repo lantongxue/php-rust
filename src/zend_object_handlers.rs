@@ -4807,14 +4807,14 @@ pub unsafe extern "C" fn zend_get_property_hook_trampoline(
     {
         Some(
             zif_zend_parent_hook_get_trampoline
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+               ,
         )
     } else {
         Some(
             zif_zend_parent_hook_set_trampoline
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+               ,
         )
-    }) as zif_handler;
+    });
     (*func).internal_function.module = ::core::ptr::null_mut::<_zend_module_entry>();
     (*func).internal_function.reserved[0 as ::core::ffi::c_int as usize] =
         prop_name as *mut ::core::ffi::c_void;

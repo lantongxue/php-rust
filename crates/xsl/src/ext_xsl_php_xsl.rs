@@ -2825,7 +2825,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"importStylesheet\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XSLTProcessor_importStylesheet
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XSLTProcessor_importStylesheet
                 as *const _zend_internal_arg_info,
@@ -2842,7 +2842,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"transformToDoc\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XSLTProcessor_transformToDoc
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XSLTProcessor_transformToDoc
                 as *const _zend_internal_arg_info,
@@ -2859,7 +2859,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"transformToUri\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XSLTProcessor_transformToUri
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XSLTProcessor_transformToUri
                 as *const _zend_internal_arg_info,
@@ -2876,7 +2876,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"transformToXml\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XSLTProcessor_transformToXml
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XSLTProcessor_transformToXml
                 as *const _zend_internal_arg_info,
@@ -2893,7 +2893,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setParameter\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XSLTProcessor_setParameter
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XSLTProcessor_setParameter
                 as *const _zend_internal_arg_info,
@@ -2910,7 +2910,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getParameter\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XSLTProcessor_getParameter
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XSLTProcessor_getParameter
                 as *const _zend_internal_arg_info,
@@ -2927,7 +2927,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"removeParameter\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XSLTProcessor_removeParameter
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XSLTProcessor_removeParameter
                 as *const _zend_internal_arg_info,
@@ -2944,7 +2944,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasExsltSupport\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XSLTProcessor_hasExsltSupport
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XSLTProcessor_hasExsltSupport
                 as *const _zend_internal_arg_info,
@@ -2961,7 +2961,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"registerPHPFunctions\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XSLTProcessor_registerPHPFunctions
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XSLTProcessor_registerPHPFunctions
                 as *const _zend_internal_arg_info,
@@ -2978,7 +2978,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"registerPHPFunctionNS\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XSLTProcessor_registerPHPFunctionNS
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XSLTProcessor_registerPHPFunctionNS
                 as *const _zend_internal_arg_info,
@@ -2995,7 +2995,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setProfiling\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XSLTProcessor_setProfiling
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XSLTProcessor_setProfiling
                 as *const _zend_internal_arg_info,
@@ -3012,7 +3012,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setSecurityPrefs\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XSLTProcessor_setSecurityPrefs
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XSLTProcessor_setSecurityPrefs
                 as *const _zend_internal_arg_info,
@@ -3029,7 +3029,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getSecurityPrefs\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XSLTProcessor_getSecurityPrefs
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XSLTProcessor_getSecurityPrefs
                 as *const _zend_internal_arg_info,

@@ -9732,7 +9732,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bcadd\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_bcadd
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_bcadd as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -9748,7 +9748,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bcsub\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_bcsub
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_bcadd as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -9764,7 +9764,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bcmul\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_bcmul
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_bcadd as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -9780,7 +9780,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bcdiv\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_bcdiv
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_bcadd as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -9796,7 +9796,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bcmod\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_bcmod
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_bcadd as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -9812,7 +9812,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bcdivmod\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_bcdivmod
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_bcdivmod as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -9828,7 +9828,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bcpowmod\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_bcpowmod
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_bcpowmod as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -9844,7 +9844,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bcpow\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_bcpow
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_bcpow as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -9860,7 +9860,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bcsqrt\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_bcsqrt
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_bcsqrt as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -9876,7 +9876,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bccomp\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_bccomp
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_bccomp as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -9892,7 +9892,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bcscale\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_bcscale
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_bcscale as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -9908,7 +9908,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bcfloor\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_bcfloor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_bcfloor as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -9924,7 +9924,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bcceil\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_bcceil
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_bcfloor as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -9940,7 +9940,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bcround\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_bcround
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_bcround as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -9969,7 +9969,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_BcMath_Number___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_BcMath_Number___construct
                 as *const _zend_internal_arg_info,
@@ -9986,7 +9986,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"add\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_BcMath_Number_add
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_BcMath_Number_add
                 as *const _zend_internal_arg_info,
@@ -10003,7 +10003,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sub\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_BcMath_Number_sub
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_BcMath_Number_add
                 as *const _zend_internal_arg_info,
@@ -10020,7 +10020,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mul\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_BcMath_Number_mul
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_BcMath_Number_add
                 as *const _zend_internal_arg_info,
@@ -10037,7 +10037,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"div\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_BcMath_Number_div
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_BcMath_Number_add
                 as *const _zend_internal_arg_info,
@@ -10054,7 +10054,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mod\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_BcMath_Number_mod
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_BcMath_Number_add
                 as *const _zend_internal_arg_info,
@@ -10071,7 +10071,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"divmod\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_BcMath_Number_divmod
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_BcMath_Number_divmod
                 as *const _zend_internal_arg_info,
@@ -10088,7 +10088,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"powmod\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_BcMath_Number_powmod
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_BcMath_Number_powmod
                 as *const _zend_internal_arg_info,
@@ -10105,7 +10105,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pow\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_BcMath_Number_pow
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_BcMath_Number_pow
                 as *const _zend_internal_arg_info,
@@ -10122,7 +10122,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sqrt\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_BcMath_Number_sqrt
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_BcMath_Number_sqrt
                 as *const _zend_internal_arg_info,
@@ -10139,7 +10139,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"floor\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_BcMath_Number_floor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_BcMath_Number_floor
                 as *const _zend_internal_arg_info,
@@ -10156,7 +10156,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ceil\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_BcMath_Number_ceil
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_BcMath_Number_floor
                 as *const _zend_internal_arg_info,
@@ -10173,7 +10173,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"round\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_BcMath_Number_round
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_BcMath_Number_round
                 as *const _zend_internal_arg_info,
@@ -10190,7 +10190,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"compare\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_BcMath_Number_compare
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_BcMath_Number_compare
                 as *const _zend_internal_arg_info,
@@ -10207,7 +10207,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__toString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_BcMath_Number___toString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_BcMath_Number___toString
                 as *const _zend_internal_arg_info,
@@ -10224,7 +10224,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__serialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_BcMath_Number___serialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_BcMath_Number___serialize
                 as *const _zend_internal_arg_info,
@@ -10241,7 +10241,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__unserialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_BcMath_Number___unserialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_BcMath_Number___unserialize
                 as *const _zend_internal_arg_info,

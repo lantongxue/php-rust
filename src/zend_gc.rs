@@ -3251,7 +3251,7 @@ static mut gc_destructor_fiber: zend_internal_function = unsafe {
         prop_info: ::core::ptr::null::<zend_property_info>(),
         handler: Some(
             zif_gc_destructor_fiber
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+               ,
         ),
         module: ::core::ptr::null::<_zend_module_entry>() as *mut _zend_module_entry,
         frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),

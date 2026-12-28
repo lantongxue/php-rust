@@ -2632,7 +2632,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"msg_get_queue\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_msg_get_queue
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_msg_get_queue as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -2648,7 +2648,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"msg_send\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_msg_send
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_msg_send as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 7]>() as usize)
@@ -2664,7 +2664,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"msg_receive\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_msg_receive
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_msg_receive as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 9]>() as usize)
@@ -2680,7 +2680,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"msg_remove_queue\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_msg_remove_queue
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_msg_remove_queue
                 as *const _zend_internal_arg_info,
@@ -2697,7 +2697,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"msg_stat_queue\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_msg_stat_queue
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_msg_stat_queue
                 as *const _zend_internal_arg_info,
@@ -2714,7 +2714,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"msg_set_queue\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_msg_set_queue
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_msg_set_queue as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -2730,7 +2730,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"msg_queue_exists\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_msg_queue_exists
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_msg_queue_exists
                 as *const _zend_internal_arg_info,

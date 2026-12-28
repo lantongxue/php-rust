@@ -24300,7 +24300,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createFromISO8601String\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DatePeriod_createFromISO8601String
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DatePeriod_createFromISO8601String
                 as *const _zend_internal_arg_info,
@@ -24317,7 +24317,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DatePeriod___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DatePeriod___construct
                 as *const _zend_internal_arg_info,
@@ -24332,7 +24332,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getStartDate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DatePeriod_getStartDate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DatePeriod_getStartDate
                 as *const _zend_internal_arg_info,
@@ -24347,7 +24347,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getEndDate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DatePeriod_getEndDate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DatePeriod_getEndDate
                 as *const _zend_internal_arg_info,
@@ -24362,7 +24362,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getDateInterval\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DatePeriod_getDateInterval
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DatePeriod_getDateInterval
                 as *const _zend_internal_arg_info,
@@ -24377,7 +24377,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getRecurrences\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DatePeriod_getRecurrences
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DatePeriod_getRecurrences
                 as *const _zend_internal_arg_info,
@@ -24392,7 +24392,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__serialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DatePeriod___serialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_timezone_abbreviations_list
                 as *const _zend_internal_arg_info,
@@ -24407,7 +24407,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__unserialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DatePeriod___unserialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTimeInterface___unserialize
                 as *const _zend_internal_arg_info,
@@ -24422,7 +24422,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__wakeup\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DatePeriod___wakeup
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTimeInterface___wakeup
                 as *const _zend_internal_arg_info,
@@ -24439,7 +24439,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__set_state\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DatePeriod___set_state
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DatePeriod___set_state
                 as *const _zend_internal_arg_info,
@@ -24456,7 +24456,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getIterator\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DatePeriod_getIterator
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DatePeriod_getIterator
                 as *const _zend_internal_arg_info,
@@ -25133,7 +25133,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateInterval___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateInterval___construct
                 as *const _zend_internal_arg_info,
@@ -25148,7 +25148,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createFromDateString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateInterval_createFromDateString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateInterval_createFromDateString
                 as *const _zend_internal_arg_info,
@@ -25165,7 +25165,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"format\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_date_interval_format
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTimeInterface_format
                 as *const _zend_internal_arg_info,
@@ -25180,7 +25180,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__serialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateInterval___serialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_timezone_abbreviations_list
                 as *const _zend_internal_arg_info,
@@ -25195,7 +25195,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__unserialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateInterval___unserialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTimeInterface___unserialize
                 as *const _zend_internal_arg_info,
@@ -25210,7 +25210,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__wakeup\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateInterval___wakeup
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTimeInterface___wakeup
                 as *const _zend_internal_arg_info,
@@ -25227,7 +25227,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__set_state\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateInterval___set_state
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateInterval___set_state
                 as *const _zend_internal_arg_info,
@@ -25567,7 +25567,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateTimeZone___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTimeZone___construct
                 as *const _zend_internal_arg_info,
@@ -25582,7 +25582,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_timezone_name_get
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTimeZone_getName
                 as *const _zend_internal_arg_info,
@@ -25597,7 +25597,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getOffset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_timezone_offset_get
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTimeZone_getOffset
                 as *const _zend_internal_arg_info,
@@ -25612,7 +25612,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getTransitions\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_timezone_transitions_get
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTimeZone_getTransitions
                 as *const _zend_internal_arg_info,
@@ -25627,7 +25627,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getLocation\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_timezone_location_get
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTime_getLastErrors
                 as *const _zend_internal_arg_info,
@@ -25642,7 +25642,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"listAbbreviations\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_timezone_abbreviations_list
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTimeZone_listAbbreviations
                 as *const _zend_internal_arg_info,
@@ -25659,7 +25659,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"listIdentifiers\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_timezone_identifiers_list
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTimeZone_listIdentifiers
                 as *const _zend_internal_arg_info,
@@ -25676,7 +25676,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__serialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateTimeZone___serialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_timezone_abbreviations_list
                 as *const _zend_internal_arg_info,
@@ -25691,7 +25691,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__unserialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateTimeZone___unserialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTimeInterface___unserialize
                 as *const _zend_internal_arg_info,
@@ -25706,7 +25706,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__wakeup\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateTimeZone___wakeup
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTimeInterface___wakeup
                 as *const _zend_internal_arg_info,
@@ -25723,7 +25723,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__set_state\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateTimeZone___set_state
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTimeZone___set_state
                 as *const _zend_internal_arg_info,
@@ -26335,7 +26335,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateTimeImmutable___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTime___construct
                 as *const _zend_internal_arg_info,
@@ -26350,7 +26350,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__serialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateTimeImmutable___serialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_timezone_abbreviations_list
                 as *const _zend_internal_arg_info,
@@ -26365,7 +26365,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__unserialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateTimeImmutable___unserialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTimeInterface___unserialize
                 as *const _zend_internal_arg_info,
@@ -26380,7 +26380,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__wakeup\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateTimeImmutable___wakeup
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTimeInterface___wakeup
                 as *const _zend_internal_arg_info,
@@ -26397,7 +26397,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__set_state\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateTimeImmutable___set_state
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTimeImmutable___set_state
                 as *const _zend_internal_arg_info,
@@ -26414,7 +26414,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createFromFormat\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_date_create_immutable_from_format
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTimeImmutable_createFromFormat
                 as *const _zend_internal_arg_info,
@@ -26431,7 +26431,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createFromTimestamp\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateTimeImmutable_createFromTimestamp
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTime_createFromTimestamp
                 as *const _zend_internal_arg_info,
@@ -26448,7 +26448,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getLastErrors\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_date_get_last_errors
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTime_getLastErrors
                 as *const _zend_internal_arg_info,
@@ -26464,7 +26464,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"format\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_date_format as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_date_format,
             ),
             arg_info: &raw const arginfo_class_DateTimeInterface_format
                 as *const _zend_internal_arg_info,
@@ -26479,7 +26479,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getTimezone\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_date_timezone_get
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTimeInterface_getTimezone
                 as *const _zend_internal_arg_info,
@@ -26494,7 +26494,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getOffset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_date_offset_get
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTimeInterface_getOffset
                 as *const _zend_internal_arg_info,
@@ -26509,7 +26509,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getTimestamp\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_date_timestamp_get
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTimeInterface_getOffset
                 as *const _zend_internal_arg_info,
@@ -26524,7 +26524,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getMicrosecond\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateTime_getMicrosecond
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_time as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -26537,7 +26537,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"diff\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_date_diff as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_date_diff,
             ),
             arg_info: &raw const arginfo_class_DateTimeInterface_diff
                 as *const _zend_internal_arg_info,
@@ -26552,7 +26552,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"modify\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateTimeImmutable_modify
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTimeImmutable_modify
                 as *const _zend_internal_arg_info,
@@ -26569,7 +26569,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"add\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateTimeImmutable_add
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTimeImmutable_add
                 as *const _zend_internal_arg_info,
@@ -26586,7 +26586,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sub\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateTimeImmutable_sub
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTimeImmutable_add
                 as *const _zend_internal_arg_info,
@@ -26603,7 +26603,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setTimezone\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateTimeImmutable_setTimezone
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTimeImmutable_setTimezone
                 as *const _zend_internal_arg_info,
@@ -26620,7 +26620,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setTime\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateTimeImmutable_setTime
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTimeImmutable_setTime
                 as *const _zend_internal_arg_info,
@@ -26637,7 +26637,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setDate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateTimeImmutable_setDate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTimeImmutable_setDate
                 as *const _zend_internal_arg_info,
@@ -26654,7 +26654,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setISODate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateTimeImmutable_setISODate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTimeImmutable_setISODate
                 as *const _zend_internal_arg_info,
@@ -26671,7 +26671,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setTimestamp\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateTimeImmutable_setTimestamp
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTimeImmutable_setTimestamp
                 as *const _zend_internal_arg_info,
@@ -26688,7 +26688,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setMicrosecond\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateTimeImmutable_setMicrosecond
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTime_setMicrosecond
                 as *const _zend_internal_arg_info,
@@ -26705,7 +26705,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createFromMutable\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateTimeImmutable_createFromMutable
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTimeImmutable_createFromMutable
                 as *const _zend_internal_arg_info,
@@ -26722,7 +26722,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createFromInterface\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateTimeImmutable_createFromInterface
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTimeImmutable_createFromInterface
                 as *const _zend_internal_arg_info,
@@ -28381,7 +28381,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateTime___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTime___construct
                 as *const _zend_internal_arg_info,
@@ -28396,7 +28396,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__serialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateTime___serialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_timezone_abbreviations_list
                 as *const _zend_internal_arg_info,
@@ -28411,7 +28411,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__unserialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateTime___unserialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTimeInterface___unserialize
                 as *const _zend_internal_arg_info,
@@ -28426,7 +28426,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__wakeup\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateTime___wakeup
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTimeInterface___wakeup
                 as *const _zend_internal_arg_info,
@@ -28443,7 +28443,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__set_state\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateTime___set_state
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTime___set_state
                 as *const _zend_internal_arg_info,
@@ -28460,7 +28460,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createFromImmutable\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateTime_createFromImmutable
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTime_createFromImmutable
                 as *const _zend_internal_arg_info,
@@ -28477,7 +28477,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createFromInterface\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateTime_createFromInterface
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTime_createFromInterface
                 as *const _zend_internal_arg_info,
@@ -28494,7 +28494,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createFromFormat\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_date_create_from_format
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTime_createFromFormat
                 as *const _zend_internal_arg_info,
@@ -28511,7 +28511,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createFromTimestamp\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateTime_createFromTimestamp
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTime_createFromTimestamp
                 as *const _zend_internal_arg_info,
@@ -28528,7 +28528,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getLastErrors\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_date_get_last_errors
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTime_getLastErrors
                 as *const _zend_internal_arg_info,
@@ -28544,7 +28544,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"format\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_date_format as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_date_format,
             ),
             arg_info: &raw const arginfo_class_DateTimeInterface_format
                 as *const _zend_internal_arg_info,
@@ -28559,7 +28559,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"modify\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateTime_modify
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTime_modify as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -28572,7 +28572,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"add\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_date_add as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_date_add,
             ),
             arg_info: &raw const arginfo_class_DateTime_add as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -28585,7 +28585,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"sub\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zim_DateTime_sub as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zim_DateTime_sub,
             ),
             arg_info: &raw const arginfo_class_DateTime_add as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -28599,7 +28599,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getTimezone\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_date_timezone_get
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTimeInterface_getTimezone
                 as *const _zend_internal_arg_info,
@@ -28614,7 +28614,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setTimezone\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_date_timezone_set
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTime_setTimezone
                 as *const _zend_internal_arg_info,
@@ -28629,7 +28629,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getOffset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_date_offset_get
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTimeInterface_getOffset
                 as *const _zend_internal_arg_info,
@@ -28644,7 +28644,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getMicrosecond\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateTime_getMicrosecond
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_time as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -28657,7 +28657,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"setTime\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_date_time_set as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_date_time_set,
             ),
             arg_info: &raw const arginfo_class_DateTime_setTime as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -28670,7 +28670,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"setDate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_date_date_set as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_date_date_set,
             ),
             arg_info: &raw const arginfo_class_DateTime_setDate as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -28684,7 +28684,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setISODate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_date_isodate_set
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTime_setISODate
                 as *const _zend_internal_arg_info,
@@ -28699,7 +28699,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setTimestamp\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_date_timestamp_set
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTime_setTimestamp
                 as *const _zend_internal_arg_info,
@@ -28714,7 +28714,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setMicrosecond\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DateTime_setMicrosecond
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTime_setMicrosecond
                 as *const _zend_internal_arg_info,
@@ -28729,7 +28729,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getTimestamp\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_date_timestamp_get
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DateTimeInterface_getOffset
                 as *const _zend_internal_arg_info,
@@ -28743,7 +28743,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"diff\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_date_diff as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_date_diff,
             ),
             arg_info: &raw const arginfo_class_DateTimeInterface_diff
                 as *const _zend_internal_arg_info,
@@ -30173,7 +30173,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"strtotime\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_strtotime as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_strtotime,
             ),
             arg_info: &raw const arginfo_strtotime as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -30186,7 +30186,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"date\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_date as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_date,
             ),
             arg_info: &raw const arginfo_date as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -30199,7 +30199,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"idate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_idate as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_idate,
             ),
             arg_info: &raw const arginfo_idate as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -30212,7 +30212,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"gmdate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_gmdate as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_gmdate,
             ),
             arg_info: &raw const arginfo_date as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -30225,7 +30225,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"mktime\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mktime as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mktime,
             ),
             arg_info: &raw const arginfo_mktime as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 7]>() as usize)
@@ -30238,7 +30238,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"gmmktime\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_gmmktime as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_gmmktime,
             ),
             arg_info: &raw const arginfo_mktime as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 7]>() as usize)
@@ -30251,7 +30251,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"checkdate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_checkdate as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_checkdate,
             ),
             arg_info: &raw const arginfo_checkdate as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -30264,7 +30264,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"strftime\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_strftime as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_strftime,
             ),
             arg_info: &raw const arginfo_strftime as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -30277,7 +30277,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"gmstrftime\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_gmstrftime as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_gmstrftime,
             ),
             arg_info: &raw const arginfo_strftime as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -30290,7 +30290,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"time\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_time as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_time,
             ),
             arg_info: &raw const arginfo_time as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -30303,7 +30303,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"localtime\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_localtime as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_localtime,
             ),
             arg_info: &raw const arginfo_localtime as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -30316,7 +30316,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"getdate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_getdate as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_getdate,
             ),
             arg_info: &raw const arginfo_getdate as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -30329,7 +30329,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"date_create\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_date_create as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_date_create,
             ),
             arg_info: &raw const arginfo_date_create as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -30343,7 +30343,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"date_create_immutable\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_date_create_immutable
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_date_create_immutable as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -30357,7 +30357,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"date_create_from_format\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_date_create_from_format
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_date_create_from_format as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -30372,7 +30372,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_date_create_immutable_from_format
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_date_create_immutable_from_format
                 as *const _zend_internal_arg_info,
@@ -30386,7 +30386,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"date_parse\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_date_parse as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_date_parse,
             ),
             arg_info: &raw const arginfo_date_parse as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -30400,7 +30400,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"date_parse_from_format\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_date_parse_from_format
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_date_parse_from_format as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -30414,7 +30414,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"date_get_last_errors\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_date_get_last_errors
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_date_get_last_errors as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -30427,7 +30427,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"date_format\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_date_format as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_date_format,
             ),
             arg_info: &raw const arginfo_date_format as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -30440,7 +30440,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"date_modify\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_date_modify as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_date_modify,
             ),
             arg_info: &raw const arginfo_date_modify as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -30453,7 +30453,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"date_add\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_date_add as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_date_add,
             ),
             arg_info: &raw const arginfo_date_add as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -30466,7 +30466,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"date_sub\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_date_sub as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_date_sub,
             ),
             arg_info: &raw const arginfo_date_add as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -30480,7 +30480,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"date_timezone_get\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_date_timezone_get
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_date_timezone_get as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -30494,7 +30494,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"date_timezone_set\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_date_timezone_set
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_date_timezone_set as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -30508,7 +30508,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"date_offset_get\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_date_offset_get
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_date_offset_get as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -30521,7 +30521,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"date_diff\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_date_diff as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_date_diff,
             ),
             arg_info: &raw const arginfo_date_diff as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -30534,7 +30534,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"date_time_set\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_date_time_set as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_date_time_set,
             ),
             arg_info: &raw const arginfo_date_time_set as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
@@ -30547,7 +30547,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"date_date_set\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_date_date_set as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_date_date_set,
             ),
             arg_info: &raw const arginfo_date_date_set as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -30561,7 +30561,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"date_isodate_set\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_date_isodate_set
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_date_isodate_set as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -30575,7 +30575,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"date_timestamp_set\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_date_timestamp_set
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_date_timestamp_set as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -30589,7 +30589,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"date_timestamp_get\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_date_timestamp_get
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_date_offset_get as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -30602,7 +30602,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"timezone_open\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_timezone_open as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_timezone_open,
             ),
             arg_info: &raw const arginfo_timezone_open as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -30616,7 +30616,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"timezone_name_get\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_timezone_name_get
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_timezone_name_get as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -30630,7 +30630,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"timezone_name_from_abbr\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_timezone_name_from_abbr
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_timezone_name_from_abbr as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -30644,7 +30644,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"timezone_offset_get\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_timezone_offset_get
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_timezone_offset_get as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -30658,7 +30658,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"timezone_transitions_get\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_timezone_transitions_get
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_timezone_transitions_get as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -30672,7 +30672,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"timezone_location_get\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_timezone_location_get
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_timezone_location_get as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -30686,7 +30686,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"timezone_identifiers_list\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_timezone_identifiers_list
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_timezone_identifiers_list
                 as *const _zend_internal_arg_info,
@@ -30701,7 +30701,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"timezone_abbreviations_list\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_timezone_abbreviations_list
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_timezone_abbreviations_list
                 as *const _zend_internal_arg_info,
@@ -30716,7 +30716,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"timezone_version_get\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_timezone_version_get
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_timezone_version_get as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -30731,7 +30731,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_date_interval_create_from_date_string
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_date_interval_create_from_date_string
                 as *const _zend_internal_arg_info,
@@ -30746,7 +30746,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"date_interval_format\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_date_interval_format
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_date_interval_format as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -30760,7 +30760,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"date_default_timezone_set\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_date_default_timezone_set
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_date_default_timezone_set
                 as *const _zend_internal_arg_info,
@@ -30775,7 +30775,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"date_default_timezone_get\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_date_default_timezone_get
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_timezone_version_get as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -30788,7 +30788,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"date_sunrise\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_date_sunrise as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_date_sunrise,
             ),
             arg_info: &raw const arginfo_date_sunrise as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 7]>() as usize)
@@ -30801,7 +30801,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"date_sunset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_date_sunset as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_date_sunset,
             ),
             arg_info: &raw const arginfo_date_sunrise as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 7]>() as usize)
@@ -30814,7 +30814,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"date_sun_info\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_date_sun_info as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_date_sun_info,
             ),
             arg_info: &raw const arginfo_date_sun_info as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)

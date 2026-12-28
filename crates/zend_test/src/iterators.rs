@@ -746,7 +746,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZendTest_Iterators_TraversableTest___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZendTest_Iterators_TraversableTest___construct
                 as *const _zend_internal_arg_info,
@@ -763,7 +763,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getIterator\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZendTest_Iterators_TraversableTest_getIterator
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZendTest_Iterators_TraversableTest_getIterator
                 as *const _zend_internal_arg_info,

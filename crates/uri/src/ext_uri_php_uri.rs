@@ -6572,7 +6572,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_WhatWg_UrlValidationError___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_WhatWg_UrlValidationError___construct
                 as *const _zend_internal_arg_info,
@@ -6739,7 +6739,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_WhatWg_InvalidUrlException___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_WhatWg_InvalidUrlException___construct
                 as *const _zend_internal_arg_info,
@@ -6952,7 +6952,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"parse\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_WhatWg_Url_parse
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_WhatWg_Url_parse
                 as *const _zend_internal_arg_info,
@@ -6969,7 +6969,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_WhatWg_Url___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_WhatWg_Url___construct
                 as *const _zend_internal_arg_info,
@@ -6984,7 +6984,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getScheme\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_WhatWg_Url_getScheme
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getPath
                 as *const _zend_internal_arg_info,
@@ -6999,7 +6999,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"withScheme\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_WhatWg_Url_withScheme
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_WhatWg_Url_withScheme
                 as *const _zend_internal_arg_info,
@@ -7014,7 +7014,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getUsername\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_getUsername
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme
                 as *const _zend_internal_arg_info,
@@ -7029,7 +7029,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"withUsername\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_WhatWg_Url_withUsername
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_WhatWg_Url_withUsername
                 as *const _zend_internal_arg_info,
@@ -7044,7 +7044,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getPassword\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_getPassword
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme
                 as *const _zend_internal_arg_info,
@@ -7059,7 +7059,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"withPassword\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_WhatWg_Url_withPassword
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_WhatWg_Url_withPassword
                 as *const _zend_internal_arg_info,
@@ -7074,7 +7074,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getAsciiHost\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_WhatWg_Url_getAsciiHost
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme
                 as *const _zend_internal_arg_info,
@@ -7089,7 +7089,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getUnicodeHost\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_WhatWg_Url_getUnicodeHost
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme
                 as *const _zend_internal_arg_info,
@@ -7104,7 +7104,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"withHost\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_withHost
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_withHost
                 as *const _zend_internal_arg_info,
@@ -7119,7 +7119,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getPort\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_getPort
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getPort
                 as *const _zend_internal_arg_info,
@@ -7134,7 +7134,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"withPort\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_withPort
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_withPort
                 as *const _zend_internal_arg_info,
@@ -7149,7 +7149,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getPath\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_getPath
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getPath
                 as *const _zend_internal_arg_info,
@@ -7164,7 +7164,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"withPath\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_withPath
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_withPath
                 as *const _zend_internal_arg_info,
@@ -7179,7 +7179,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getQuery\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_getQuery
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme
                 as *const _zend_internal_arg_info,
@@ -7194,7 +7194,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"withQuery\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_withQuery
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_withQuery
                 as *const _zend_internal_arg_info,
@@ -7209,7 +7209,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFragment\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_getFragment
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme
                 as *const _zend_internal_arg_info,
@@ -7224,7 +7224,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"withFragment\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_withFragment
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_withFragment
                 as *const _zend_internal_arg_info,
@@ -7239,7 +7239,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"equals\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_WhatWg_Url_equals
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_WhatWg_Url_equals
                 as *const _zend_internal_arg_info,
@@ -7254,7 +7254,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"toAsciiString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_WhatWg_Url_toAsciiString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getPath
                 as *const _zend_internal_arg_info,
@@ -7269,7 +7269,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"toUnicodeString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_WhatWg_Url_toUnicodeString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getPath
                 as *const _zend_internal_arg_info,
@@ -7284,7 +7284,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"resolve\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_WhatWg_Url_resolve
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_WhatWg_Url_resolve
                 as *const _zend_internal_arg_info,
@@ -7299,7 +7299,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__serialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_WhatWg_Url___serialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri___serialize
                 as *const _zend_internal_arg_info,
@@ -7314,7 +7314,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__unserialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_WhatWg_Url___unserialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri___unserialize
                 as *const _zend_internal_arg_info,
@@ -7329,7 +7329,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__debugInfo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_WhatWg_Url___debugInfo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri___serialize
                 as *const _zend_internal_arg_info,
@@ -8850,7 +8850,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"parse\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_parse
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_parse
                 as *const _zend_internal_arg_info,
@@ -8867,7 +8867,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri___construct
                 as *const _zend_internal_arg_info,
@@ -8882,7 +8882,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getScheme\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_getScheme
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme
                 as *const _zend_internal_arg_info,
@@ -8897,7 +8897,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getRawScheme\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_getRawScheme
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme
                 as *const _zend_internal_arg_info,
@@ -8912,7 +8912,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"withScheme\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_withScheme
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_withScheme
                 as *const _zend_internal_arg_info,
@@ -8927,7 +8927,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getUserInfo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_getUserInfo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme
                 as *const _zend_internal_arg_info,
@@ -8942,7 +8942,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getRawUserInfo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_getRawUserInfo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme
                 as *const _zend_internal_arg_info,
@@ -8957,7 +8957,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"withUserInfo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_withUserInfo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_withUserInfo
                 as *const _zend_internal_arg_info,
@@ -8972,7 +8972,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getUsername\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_getUsername
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme
                 as *const _zend_internal_arg_info,
@@ -8987,7 +8987,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getRawUsername\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_getRawUsername
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme
                 as *const _zend_internal_arg_info,
@@ -9002,7 +9002,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getPassword\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_getPassword
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme
                 as *const _zend_internal_arg_info,
@@ -9017,7 +9017,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getRawPassword\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_getRawPassword
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme
                 as *const _zend_internal_arg_info,
@@ -9032,7 +9032,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getHost\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_getHost
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme
                 as *const _zend_internal_arg_info,
@@ -9047,7 +9047,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getRawHost\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_getRawHost
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme
                 as *const _zend_internal_arg_info,
@@ -9062,7 +9062,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"withHost\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_withHost
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_withHost
                 as *const _zend_internal_arg_info,
@@ -9077,7 +9077,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getPort\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_getPort
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getPort
                 as *const _zend_internal_arg_info,
@@ -9092,7 +9092,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"withPort\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_withPort
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_withPort
                 as *const _zend_internal_arg_info,
@@ -9107,7 +9107,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getPath\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_getPath
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getPath
                 as *const _zend_internal_arg_info,
@@ -9122,7 +9122,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getRawPath\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_getRawPath
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getPath
                 as *const _zend_internal_arg_info,
@@ -9137,7 +9137,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"withPath\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_withPath
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_withPath
                 as *const _zend_internal_arg_info,
@@ -9152,7 +9152,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getQuery\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_getQuery
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme
                 as *const _zend_internal_arg_info,
@@ -9167,7 +9167,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getRawQuery\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_getRawQuery
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme
                 as *const _zend_internal_arg_info,
@@ -9182,7 +9182,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"withQuery\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_withQuery
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_withQuery
                 as *const _zend_internal_arg_info,
@@ -9197,7 +9197,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFragment\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_getFragment
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme
                 as *const _zend_internal_arg_info,
@@ -9212,7 +9212,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getRawFragment\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_getRawFragment
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme
                 as *const _zend_internal_arg_info,
@@ -9227,7 +9227,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"withFragment\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_withFragment
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_withFragment
                 as *const _zend_internal_arg_info,
@@ -9242,7 +9242,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"equals\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_equals
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_equals
                 as *const _zend_internal_arg_info,
@@ -9257,7 +9257,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"toString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_toString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getPath
                 as *const _zend_internal_arg_info,
@@ -9272,7 +9272,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"toRawString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_toRawString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getPath
                 as *const _zend_internal_arg_info,
@@ -9287,7 +9287,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"resolve\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri_resolve
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_resolve
                 as *const _zend_internal_arg_info,
@@ -9302,7 +9302,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__serialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri___serialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri___serialize
                 as *const _zend_internal_arg_info,
@@ -9317,7 +9317,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__unserialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri___unserialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri___unserialize
                 as *const _zend_internal_arg_info,
@@ -9332,7 +9332,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__debugInfo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Uri_Rfc3986_Uri___debugInfo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri___serialize
                 as *const _zend_internal_arg_info,

@@ -28291,7 +28291,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_connect\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_connect
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_connect as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -28307,7 +28307,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_pconnect\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_pconnect
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_connect as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -28323,7 +28323,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_connect_poll\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_connect_poll
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_connect_poll
                 as *const _zend_internal_arg_info,
@@ -28340,7 +28340,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_close\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_close
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_close as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -28356,7 +28356,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_dbname\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_dbname
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_dbname as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -28372,7 +28372,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_last_error\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_last_error
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_dbname as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -28388,7 +28388,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_errormessage\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_last_error
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_dbname as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -28404,7 +28404,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_options\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_options
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_dbname as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -28420,7 +28420,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_port\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_port
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_dbname as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -28436,7 +28436,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_tty\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_tty
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_dbname as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -28452,7 +28452,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_host\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_host
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_dbname as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -28468,7 +28468,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_version\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_version
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_version as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -28484,7 +28484,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_jit\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_jit
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_version as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -28500,7 +28500,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_parameter_status\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_parameter_status
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_parameter_status
                 as *const _zend_internal_arg_info,
@@ -28517,7 +28517,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_ping\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_ping
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_ping as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -28533,7 +28533,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_query\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_query
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_query as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -28549,7 +28549,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_exec\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_query
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_query as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -28565,7 +28565,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_query_params\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_query_params
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_query_params
                 as *const _zend_internal_arg_info,
@@ -28582,7 +28582,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_prepare\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_prepare
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_prepare as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -28598,7 +28598,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_execute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_execute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_execute as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -28614,7 +28614,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_num_rows\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_num_rows
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_num_rows as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -28630,7 +28630,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_numrows\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_num_rows
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_num_rows as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -28646,7 +28646,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_num_fields\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_num_fields
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_num_rows as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -28662,7 +28662,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_numfields\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_num_fields
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_num_rows as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -28678,7 +28678,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_affected_rows\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_affected_rows
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_num_rows as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -28694,7 +28694,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_cmdtuples\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_affected_rows
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_num_rows as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -28710,7 +28710,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_last_notice\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_last_notice
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_last_notice
                 as *const _zend_internal_arg_info,
@@ -28727,7 +28727,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_field_table\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_field_table
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_field_table
                 as *const _zend_internal_arg_info,
@@ -28744,7 +28744,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_field_name\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_field_name
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_field_name as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -28760,7 +28760,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_fieldname\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_field_name
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_field_name as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -28776,7 +28776,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_field_size\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_field_size
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_field_size as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -28792,7 +28792,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_fieldsize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_field_size
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_field_size as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -28808,7 +28808,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_field_type\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_field_type
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_field_name as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -28824,7 +28824,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_fieldtype\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_field_type
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_field_name as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -28840,7 +28840,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_field_type_oid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_field_type_oid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_field_type_oid
                 as *const _zend_internal_arg_info,
@@ -28857,7 +28857,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_field_num\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_field_num
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_field_num as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -28873,7 +28873,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_fieldnum\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_field_num
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_field_num as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -28889,7 +28889,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_fetch_result\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_fetch_result
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_fetch_result
                 as *const _zend_internal_arg_info,
@@ -28906,7 +28906,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_result\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_fetch_result
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_fetch_result
                 as *const _zend_internal_arg_info,
@@ -28923,7 +28923,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_fetch_row\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_fetch_row
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_fetch_row as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -28939,7 +28939,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_fetch_assoc\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_fetch_assoc
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_fetch_assoc
                 as *const _zend_internal_arg_info,
@@ -28956,7 +28956,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_fetch_array\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_fetch_array
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_fetch_array
                 as *const _zend_internal_arg_info,
@@ -28973,7 +28973,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_fetch_object\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_fetch_object
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_fetch_object
                 as *const _zend_internal_arg_info,
@@ -28990,7 +28990,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_fetch_all\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_fetch_all
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_fetch_all as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -29006,7 +29006,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_fetch_all_columns\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_fetch_all_columns
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_fetch_all_columns
                 as *const _zend_internal_arg_info,
@@ -29023,7 +29023,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_result_seek\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_result_seek
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_result_seek
                 as *const _zend_internal_arg_info,
@@ -29040,7 +29040,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_field_prtlen\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_field_prtlen
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_field_prtlen
                 as *const _zend_internal_arg_info,
@@ -29057,7 +29057,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_fieldprtlen\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_fieldprtlen
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_field_prtlen
                 as *const _zend_internal_arg_info,
@@ -29074,7 +29074,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_field_is_null\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_field_is_null
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_field_prtlen
                 as *const _zend_internal_arg_info,
@@ -29091,7 +29091,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_fieldisnull\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_fieldisnull
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_field_prtlen
                 as *const _zend_internal_arg_info,
@@ -29108,7 +29108,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_free_result\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_free_result
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_free_result
                 as *const _zend_internal_arg_info,
@@ -29125,7 +29125,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_freeresult\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_free_result
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_free_result
                 as *const _zend_internal_arg_info,
@@ -29142,7 +29142,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_last_oid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_last_oid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_last_oid as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -29158,7 +29158,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_getlastoid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_last_oid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_last_oid as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -29174,7 +29174,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_trace\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_trace
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_trace as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -29190,7 +29190,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_untrace\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_untrace
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_close as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -29206,7 +29206,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_lo_create\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_lo_create
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_lo_create as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -29222,7 +29222,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_locreate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_lo_create
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_lo_create as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -29238,7 +29238,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_lo_unlink\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_lo_unlink
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_lo_unlink as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -29254,7 +29254,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_lounlink\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_lo_unlink
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_lo_unlink as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -29270,7 +29270,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_lo_open\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_lo_open
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_lo_open as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -29286,7 +29286,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_loopen\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_lo_open
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_lo_open as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -29302,7 +29302,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_lo_close\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_lo_close
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_lo_close as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -29318,7 +29318,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_loclose\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_lo_close
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_lo_close as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -29334,7 +29334,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_lo_read\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_lo_read
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_lo_read as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -29350,7 +29350,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_loread\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_lo_read
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_lo_read as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -29366,7 +29366,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_lo_write\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_lo_write
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_lo_write as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -29382,7 +29382,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_lowrite\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_lo_write
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_lo_write as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -29398,7 +29398,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_lo_read_all\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_lo_read_all
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_lo_read_all
                 as *const _zend_internal_arg_info,
@@ -29415,7 +29415,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_loreadall\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_lo_read_all
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_lo_read_all
                 as *const _zend_internal_arg_info,
@@ -29432,7 +29432,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_lo_import\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_lo_import
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_lo_import as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -29448,7 +29448,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_loimport\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_lo_import
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_lo_import as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -29464,7 +29464,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_lo_export\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_lo_export
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_lo_export as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -29480,7 +29480,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_loexport\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_lo_export
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_lo_export as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -29496,7 +29496,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_lo_seek\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_lo_seek
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_lo_seek as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -29512,7 +29512,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_lo_tell\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_lo_tell
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_lo_read_all
                 as *const _zend_internal_arg_info,
@@ -29529,7 +29529,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_lo_truncate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_lo_truncate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_lo_truncate
                 as *const _zend_internal_arg_info,
@@ -29547,7 +29547,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_set_error_verbosity
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_set_error_verbosity
                 as *const _zend_internal_arg_info,
@@ -29565,7 +29565,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_set_client_encoding
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_set_client_encoding
                 as *const _zend_internal_arg_info,
@@ -29582,7 +29582,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_setclientencoding\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_set_client_encoding
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_set_client_encoding
                 as *const _zend_internal_arg_info,
@@ -29599,7 +29599,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_client_encoding\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_client_encoding
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_dbname as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -29615,7 +29615,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_clientencoding\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_client_encoding
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_dbname as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -29631,7 +29631,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_end_copy\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_end_copy
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_ping as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -29647,7 +29647,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_put_line\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_put_line
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_put_line as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -29663,7 +29663,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_copy_to\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_copy_to
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_copy_to as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -29679,7 +29679,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_copy_from\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_copy_from
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_copy_from as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
@@ -29695,7 +29695,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_escape_string\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_escape_string
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_escape_string
                 as *const _zend_internal_arg_info,
@@ -29712,7 +29712,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_escape_bytea\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_escape_bytea
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_escape_string
                 as *const _zend_internal_arg_info,
@@ -29729,7 +29729,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_unescape_bytea\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_unescape_bytea
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_unescape_bytea
                 as *const _zend_internal_arg_info,
@@ -29746,7 +29746,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_escape_literal\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_escape_literal
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_escape_literal
                 as *const _zend_internal_arg_info,
@@ -29763,7 +29763,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_escape_identifier\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_escape_identifier
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_escape_literal
                 as *const _zend_internal_arg_info,
@@ -29780,7 +29780,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_result_error\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_result_error
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_result_error
                 as *const _zend_internal_arg_info,
@@ -29797,7 +29797,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_result_error_field\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_result_error_field
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_result_error_field
                 as *const _zend_internal_arg_info,
@@ -29814,7 +29814,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_connection_status\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_connection_status
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_connect_poll
                 as *const _zend_internal_arg_info,
@@ -29831,7 +29831,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_transaction_status\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_transaction_status
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_connect_poll
                 as *const _zend_internal_arg_info,
@@ -29848,7 +29848,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_connection_reset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_connection_reset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_connection_reset
                 as *const _zend_internal_arg_info,
@@ -29865,7 +29865,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_cancel_query\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_cancel_query
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_connection_reset
                 as *const _zend_internal_arg_info,
@@ -29882,7 +29882,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_connection_busy\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_connection_busy
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_connection_reset
                 as *const _zend_internal_arg_info,
@@ -29899,7 +29899,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_send_query\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_send_query
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_send_query as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -29915,7 +29915,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_send_query_params\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_send_query_params
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_send_query_params
                 as *const _zend_internal_arg_info,
@@ -29932,7 +29932,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_send_prepare\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_send_prepare
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_send_prepare
                 as *const _zend_internal_arg_info,
@@ -29949,7 +29949,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_send_execute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_send_execute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_send_execute
                 as *const _zend_internal_arg_info,
@@ -29966,7 +29966,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_get_result\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_get_result
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_get_result as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -29982,7 +29982,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_result_status\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_result_status
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_result_status
                 as *const _zend_internal_arg_info,
@@ -29999,7 +29999,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_get_notify\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_get_notify
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_get_notify as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -30015,7 +30015,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_get_pid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_get_pid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_connect_poll
                 as *const _zend_internal_arg_info,
@@ -30032,7 +30032,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_socket\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_socket
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_socket as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -30048,7 +30048,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_consume_input\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_consume_input
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_connection_reset
                 as *const _zend_internal_arg_info,
@@ -30065,7 +30065,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_flush\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_flush
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_flush as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -30081,7 +30081,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_meta_data\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_meta_data
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_meta_data as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -30097,7 +30097,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_convert\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_convert
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_convert as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -30113,7 +30113,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_insert\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_insert
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_insert as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -30129,7 +30129,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_update\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_update
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_update as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
@@ -30145,7 +30145,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_delete\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_delete
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_delete as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -30161,7 +30161,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_select\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_select
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_select as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
@@ -30178,7 +30178,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_set_error_context_visibility
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_set_error_context_visibility
                 as *const _zend_internal_arg_info,
@@ -30195,7 +30195,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_result_memory_size\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_result_memory_size
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_result_memory_size
                 as *const _zend_internal_arg_info,
@@ -30212,7 +30212,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_change_password\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_change_password
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_change_password
                 as *const _zend_internal_arg_info,
@@ -30229,7 +30229,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_put_copy_data\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_put_copy_data
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_put_copy_data
                 as *const _zend_internal_arg_info,
@@ -30246,7 +30246,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_put_copy_end\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_put_copy_end
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_put_copy_end
                 as *const _zend_internal_arg_info,
@@ -30263,7 +30263,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pg_socket_poll\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_pg_socket_poll
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_pg_socket_poll
                 as *const _zend_internal_arg_info,

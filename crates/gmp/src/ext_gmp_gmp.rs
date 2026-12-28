@@ -9149,7 +9149,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_GMP___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_GMP___construct
                 as *const _zend_internal_arg_info,
@@ -9166,7 +9166,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__serialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_GMP___serialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_GMP___serialize
                 as *const _zend_internal_arg_info,
@@ -9183,7 +9183,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__unserialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_GMP___unserialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_GMP___unserialize
                 as *const _zend_internal_arg_info,
@@ -9453,7 +9453,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_init\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_init
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_init as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -9469,7 +9469,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_import\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_import
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_import as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -9485,7 +9485,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_export\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_export
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_export as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -9501,7 +9501,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_intval\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_intval
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_intval as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -9517,7 +9517,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_strval\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_strval
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_strval as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -9533,7 +9533,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_add\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_add
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_add as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -9549,7 +9549,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_sub\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_sub
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_add as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -9565,7 +9565,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_mul\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_mul
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_add as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -9581,7 +9581,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_div_qr\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_div_qr
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_div_qr as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -9597,7 +9597,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_div_q\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_div_q
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_div_q as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -9613,7 +9613,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_div_r\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_div_r
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_div_q as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -9629,7 +9629,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_div\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_div_q
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_div_q as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -9645,7 +9645,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_mod\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_mod
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_add as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -9661,7 +9661,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_divexact\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_divexact
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_add as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -9677,7 +9677,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_neg\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_neg
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_neg as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -9693,7 +9693,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_abs\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_abs
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_neg as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -9709,7 +9709,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_fact\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_fact
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_neg as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -9725,7 +9725,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_sqrt\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_sqrt
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_neg as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -9741,7 +9741,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_sqrtrem\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_sqrtrem
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_sqrtrem as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -9757,7 +9757,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_root\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_root
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_root as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -9773,7 +9773,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_rootrem\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_rootrem
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_rootrem as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -9789,7 +9789,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_pow\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_pow
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_pow as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -9805,7 +9805,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_powm\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_powm
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_powm as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -9821,7 +9821,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_perfect_square\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_perfect_square
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_perfect_square
                 as *const _zend_internal_arg_info,
@@ -9838,7 +9838,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_perfect_power\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_perfect_power
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_perfect_square
                 as *const _zend_internal_arg_info,
@@ -9855,7 +9855,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_prob_prime\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_prob_prime
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_prob_prime
                 as *const _zend_internal_arg_info,
@@ -9872,7 +9872,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_gcd\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_gcd
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_add as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -9888,7 +9888,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_gcdext\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_gcdext
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_gcdext as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -9904,7 +9904,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_lcm\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_lcm
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_add as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -9920,7 +9920,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_invert\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_invert
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_invert as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -9936,7 +9936,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_jacobi\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_jacobi
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_jacobi as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -9952,7 +9952,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_legendre\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_legendre
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_jacobi as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -9968,7 +9968,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_kronecker\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_kronecker
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_jacobi as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -9984,7 +9984,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_cmp\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_cmp
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_jacobi as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -10000,7 +10000,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_sign\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_sign
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_intval as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -10016,7 +10016,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_random_seed\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_random_seed
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_random_seed
                 as *const _zend_internal_arg_info,
@@ -10033,7 +10033,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_random_bits\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_random_bits
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_random_bits
                 as *const _zend_internal_arg_info,
@@ -10050,7 +10050,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_random_range\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_random_range
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_random_range
                 as *const _zend_internal_arg_info,
@@ -10067,7 +10067,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_and\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_and
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_add as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -10083,7 +10083,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_or\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_or
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_add as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -10099,7 +10099,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_com\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_com
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_neg as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -10115,7 +10115,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_xor\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_xor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_add as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -10131,7 +10131,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_setbit\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_setbit
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_setbit as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -10147,7 +10147,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_clrbit\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_clrbit
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_clrbit as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -10163,7 +10163,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_testbit\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_testbit
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_testbit as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -10179,7 +10179,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_scan0\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_scan0
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_scan0 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -10195,7 +10195,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_scan1\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_scan1
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_scan0 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -10211,7 +10211,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_popcount\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_popcount
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_intval as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -10227,7 +10227,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_hamdist\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_hamdist
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_jacobi as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -10243,7 +10243,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_nextprime\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_nextprime
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_neg as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -10259,7 +10259,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gmp_binomial\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gmp_binomial
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gmp_binomial as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)

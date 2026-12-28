@@ -3181,7 +3181,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getWarningCount\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Pdo_Mysql_getWarningCount
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Pdo_Mysql_getWarningCount
                 as *const _zend_internal_arg_info,

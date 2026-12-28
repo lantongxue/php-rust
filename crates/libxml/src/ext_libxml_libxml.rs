@@ -7233,7 +7233,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_libxml_set_streams_context
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_libxml_set_streams_context
                 as *const _zend_internal_arg_info,
@@ -7251,7 +7251,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_libxml_use_internal_errors
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_libxml_use_internal_errors
                 as *const _zend_internal_arg_info,
@@ -7268,7 +7268,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"libxml_get_last_error\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_libxml_get_last_error
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_libxml_get_last_error
                 as *const _zend_internal_arg_info,
@@ -7285,7 +7285,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"libxml_get_errors\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_libxml_get_errors
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_libxml_get_errors
                 as *const _zend_internal_arg_info,
@@ -7302,7 +7302,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"libxml_clear_errors\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_libxml_clear_errors
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_libxml_clear_errors
                 as *const _zend_internal_arg_info,
@@ -7320,7 +7320,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_libxml_disable_entity_loader
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_libxml_disable_entity_loader
                 as *const _zend_internal_arg_info,
@@ -7338,7 +7338,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_libxml_set_external_entity_loader
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_libxml_set_external_entity_loader
                 as *const _zend_internal_arg_info,
@@ -7356,7 +7356,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_libxml_get_external_entity_loader
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_libxml_get_external_entity_loader
                 as *const _zend_internal_arg_info,

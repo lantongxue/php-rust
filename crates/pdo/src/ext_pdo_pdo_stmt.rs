@@ -8584,7 +8584,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bindColumn\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDOStatement_bindColumn
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDOStatement_bindColumn
                 as *const _zend_internal_arg_info,
@@ -8599,7 +8599,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bindParam\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDOStatement_bindParam
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDOStatement_bindParam
                 as *const _zend_internal_arg_info,
@@ -8614,7 +8614,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bindValue\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDOStatement_bindValue
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDOStatement_bindValue
                 as *const _zend_internal_arg_info,
@@ -8629,7 +8629,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"closeCursor\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDOStatement_closeCursor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDOStatement_closeCursor
                 as *const _zend_internal_arg_info,
@@ -8644,7 +8644,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"columnCount\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDOStatement_columnCount
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDOStatement_columnCount
                 as *const _zend_internal_arg_info,
@@ -8659,7 +8659,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"debugDumpParams\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDOStatement_debugDumpParams
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDOStatement_debugDumpParams
                 as *const _zend_internal_arg_info,
@@ -8674,7 +8674,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"errorCode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDOStatement_errorCode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDOStatement_errorCode
                 as *const _zend_internal_arg_info,
@@ -8689,7 +8689,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"errorInfo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDOStatement_errorInfo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDOStatement_errorInfo
                 as *const _zend_internal_arg_info,
@@ -8704,7 +8704,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"execute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDOStatement_execute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDOStatement_execute
                 as *const _zend_internal_arg_info,
@@ -8719,7 +8719,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fetch\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDOStatement_fetch
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDOStatement_fetch as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -8733,7 +8733,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fetchAll\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDOStatement_fetchAll
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDOStatement_fetchAll
                 as *const _zend_internal_arg_info,
@@ -8748,7 +8748,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fetchColumn\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDOStatement_fetchColumn
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDOStatement_fetchColumn
                 as *const _zend_internal_arg_info,
@@ -8763,7 +8763,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fetchObject\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDOStatement_fetchObject
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDOStatement_fetchObject
                 as *const _zend_internal_arg_info,
@@ -8778,7 +8778,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getAttribute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDOStatement_getAttribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDOStatement_getAttribute
                 as *const _zend_internal_arg_info,
@@ -8793,7 +8793,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getColumnMeta\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDOStatement_getColumnMeta
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDOStatement_getColumnMeta
                 as *const _zend_internal_arg_info,
@@ -8808,7 +8808,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"nextRowset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDOStatement_nextRowset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDOStatement_closeCursor
                 as *const _zend_internal_arg_info,
@@ -8823,7 +8823,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rowCount\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDOStatement_rowCount
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDOStatement_columnCount
                 as *const _zend_internal_arg_info,
@@ -8838,7 +8838,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setAttribute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDOStatement_setAttribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDOStatement_setAttribute
                 as *const _zend_internal_arg_info,
@@ -8853,7 +8853,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setFetchMode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDOStatement_setFetchMode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDOStatement_setFetchMode
                 as *const _zend_internal_arg_info,
@@ -8868,7 +8868,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getIterator\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDOStatement_getIterator
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDOStatement_getIterator
                 as *const _zend_internal_arg_info,

@@ -5444,7 +5444,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"apcu_clear_cache\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_apcu_clear_cache
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_apcu_clear_cache
                 as *const _zend_internal_arg_info,
@@ -5461,7 +5461,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"apcu_cache_info\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_apcu_cache_info
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_apcu_cache_info
                 as *const _zend_internal_arg_info,
@@ -5478,7 +5478,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"apcu_key_info\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_apcu_key_info
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_apcu_key_info as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -5494,7 +5494,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"apcu_sma_info\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_apcu_sma_info
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_apcu_cache_info
                 as *const _zend_internal_arg_info,
@@ -5511,7 +5511,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"apcu_enabled\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_apcu_enabled
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_apcu_clear_cache
                 as *const _zend_internal_arg_info,
@@ -5528,7 +5528,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"apcu_store\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_apcu_store
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_apcu_store as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -5544,7 +5544,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"apcu_add\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_apcu_add
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_apcu_store as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -5560,7 +5560,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"apcu_inc\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_apcu_inc
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_apcu_inc as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -5576,7 +5576,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"apcu_dec\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_apcu_dec
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_apcu_inc as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -5592,7 +5592,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"apcu_cas\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_apcu_cas
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_apcu_cas as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -5608,7 +5608,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"apcu_fetch\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_apcu_fetch
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_apcu_fetch as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -5624,7 +5624,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"apcu_exists\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_apcu_exists
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_apcu_exists as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -5640,7 +5640,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"apcu_delete\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_apcu_delete
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_apcu_exists as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -5656,7 +5656,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"apcu_entry\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_apcu_entry
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_apcu_entry as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)

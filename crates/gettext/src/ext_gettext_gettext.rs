@@ -2609,7 +2609,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"textdomain\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_textdomain
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_textdomain as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -2625,7 +2625,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gettext\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gettext
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gettext as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -2641,7 +2641,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"_\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gettext
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gettext as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -2657,7 +2657,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"dgettext\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_dgettext
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_dgettext as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -2673,7 +2673,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"dcgettext\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_dcgettext
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_dcgettext as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -2689,7 +2689,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bindtextdomain\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_bindtextdomain
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_bindtextdomain
                 as *const _zend_internal_arg_info,
@@ -2706,7 +2706,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ngettext\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ngettext
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ngettext as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -2722,7 +2722,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"dngettext\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_dngettext
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_dngettext as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -2738,7 +2738,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"dcngettext\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_dcngettext
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_dcngettext as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
@@ -2755,7 +2755,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_bind_textdomain_codeset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_bind_textdomain_codeset
                 as *const _zend_internal_arg_info,

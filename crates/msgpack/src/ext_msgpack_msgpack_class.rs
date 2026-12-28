@@ -3166,7 +3166,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_msgpack_unpacker___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_msgpack_unpacker___construct
                 as *const _zend_internal_arg_info,
@@ -3183,7 +3183,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__destruct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_msgpack_unpacker___destruct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_msgpack_unpacker___destruct
                 as *const _zend_internal_arg_info,
@@ -3200,7 +3200,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setOption\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_msgpack_unpacker_setOption
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_msgpack_unpacker_setOption
                 as *const _zend_internal_arg_info,
@@ -3217,7 +3217,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"feed\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_msgpack_unpacker_feed
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_msgpack_unpacker_feed
                 as *const _zend_internal_arg_info,
@@ -3234,7 +3234,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"execute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_msgpack_unpacker_execute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_msgpack_unpacker_execute
                 as *const _zend_internal_arg_info,
@@ -3251,7 +3251,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"data\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_msgpack_unpacker_data
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_msgpack_unpacker_data
                 as *const _zend_internal_arg_info,
@@ -3268,7 +3268,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"reset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_msgpack_unpacker_reset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_msgpack_unpacker_reset
                 as *const _zend_internal_arg_info,
@@ -3592,7 +3592,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_msgpack___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_msgpack_base___construct
                 as *const _zend_internal_arg_info,
@@ -3609,7 +3609,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setOption\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_msgpack_setOption
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_msgpack_base_setOption
                 as *const _zend_internal_arg_info,
@@ -3626,7 +3626,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pack\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_msgpack_pack
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_msgpack_base_pack
                 as *const _zend_internal_arg_info,
@@ -3643,7 +3643,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"unpack\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_msgpack_unpack
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_msgpack_base_unpack
                 as *const _zend_internal_arg_info,
@@ -3660,7 +3660,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"unpacker\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_msgpack_unpacker
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_msgpack_base_unpacker
                 as *const _zend_internal_arg_info,

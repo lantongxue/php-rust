@@ -556,7 +556,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"test1\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_test1
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_test1 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -572,7 +572,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"test2\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_test2
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_test2 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)

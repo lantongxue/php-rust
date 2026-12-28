@@ -5881,7 +5881,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"close\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XMLReader_close
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLReader_close
                 as *const _zend_internal_arg_info,
@@ -5898,7 +5898,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getAttribute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XMLReader_getAttribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLReader_getAttribute
                 as *const _zend_internal_arg_info,
@@ -5915,7 +5915,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getAttributeNo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XMLReader_getAttributeNo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLReader_getAttributeNo
                 as *const _zend_internal_arg_info,
@@ -5932,7 +5932,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getAttributeNs\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XMLReader_getAttributeNs
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLReader_getAttributeNs
                 as *const _zend_internal_arg_info,
@@ -5949,7 +5949,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getParserProperty\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XMLReader_getParserProperty
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLReader_getParserProperty
                 as *const _zend_internal_arg_info,
@@ -5966,7 +5966,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isValid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XMLReader_isValid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLReader_isValid
                 as *const _zend_internal_arg_info,
@@ -5983,7 +5983,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lookupNamespace\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XMLReader_lookupNamespace
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLReader_lookupNamespace
                 as *const _zend_internal_arg_info,
@@ -6000,7 +6000,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"moveToAttribute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XMLReader_moveToAttribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLReader_moveToAttribute
                 as *const _zend_internal_arg_info,
@@ -6017,7 +6017,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"moveToAttributeNo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XMLReader_moveToAttributeNo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLReader_moveToAttributeNo
                 as *const _zend_internal_arg_info,
@@ -6034,7 +6034,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"moveToAttributeNs\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XMLReader_moveToAttributeNs
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLReader_moveToAttributeNs
                 as *const _zend_internal_arg_info,
@@ -6051,7 +6051,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"moveToElement\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XMLReader_moveToElement
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLReader_isValid
                 as *const _zend_internal_arg_info,
@@ -6068,7 +6068,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"moveToFirstAttribute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XMLReader_moveToFirstAttribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLReader_isValid
                 as *const _zend_internal_arg_info,
@@ -6085,7 +6085,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"moveToNextAttribute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XMLReader_moveToNextAttribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLReader_isValid
                 as *const _zend_internal_arg_info,
@@ -6102,7 +6102,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"read\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XMLReader_read
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLReader_isValid
                 as *const _zend_internal_arg_info,
@@ -6119,7 +6119,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"next\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XMLReader_next
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLReader_next
                 as *const _zend_internal_arg_info,
@@ -6136,7 +6136,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"open\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XMLReader_open
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLReader_open
                 as *const _zend_internal_arg_info,
@@ -6154,7 +6154,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fromUri\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XMLReader_fromUri
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLReader_fromUri
                 as *const _zend_internal_arg_info,
@@ -6172,7 +6172,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fromStream\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XMLReader_fromStream
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLReader_fromStream
                 as *const _zend_internal_arg_info,
@@ -6190,7 +6190,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"readInnerXml\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XMLReader_readInnerXml
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLReader_readInnerXml
                 as *const _zend_internal_arg_info,
@@ -6207,7 +6207,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"readOuterXml\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XMLReader_readOuterXml
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLReader_readInnerXml
                 as *const _zend_internal_arg_info,
@@ -6224,7 +6224,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"readString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XMLReader_readString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLReader_readInnerXml
                 as *const _zend_internal_arg_info,
@@ -6241,7 +6241,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setSchema\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XMLReader_setSchema
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLReader_setSchema
                 as *const _zend_internal_arg_info,
@@ -6258,7 +6258,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setParserProperty\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XMLReader_setParserProperty
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLReader_setParserProperty
                 as *const _zend_internal_arg_info,
@@ -6275,7 +6275,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setRelaxNGSchema\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XMLReader_setRelaxNGSchema
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLReader_setSchema
                 as *const _zend_internal_arg_info,
@@ -6293,7 +6293,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XMLReader_setRelaxNGSchemaSource
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLReader_setRelaxNGSchemaSource
                 as *const _zend_internal_arg_info,
@@ -6310,7 +6310,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"XML\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XMLReader_XML
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLReader_XML
                 as *const _zend_internal_arg_info,
@@ -6328,7 +6328,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fromString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XMLReader_fromString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLReader_fromString
                 as *const _zend_internal_arg_info,
@@ -6346,7 +6346,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"expand\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XMLReader_expand
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLReader_expand
                 as *const _zend_internal_arg_info,

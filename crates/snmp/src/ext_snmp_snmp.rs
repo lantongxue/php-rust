@@ -9611,7 +9611,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SNMP___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SNMP___construct
                 as *const _zend_internal_arg_info,
@@ -9628,7 +9628,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"close\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SNMP_close
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SNMP_close
                 as *const _zend_internal_arg_info,
@@ -9645,7 +9645,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setSecurity\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SNMP_setSecurity
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SNMP_setSecurity
                 as *const _zend_internal_arg_info,
@@ -9662,7 +9662,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"get\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SNMP_get
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SNMP_get
                 as *const _zend_internal_arg_info,
@@ -9679,7 +9679,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getnext\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SNMP_getnext
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SNMP_getnext
                 as *const _zend_internal_arg_info,
@@ -9696,7 +9696,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"walk\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SNMP_walk
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SNMP_walk
                 as *const _zend_internal_arg_info,
@@ -9713,7 +9713,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"set\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SNMP_set
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SNMP_set
                 as *const _zend_internal_arg_info,
@@ -9730,7 +9730,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getErrno\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SNMP_getErrno
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SNMP_getErrno
                 as *const _zend_internal_arg_info,
@@ -9747,7 +9747,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getError\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SNMP_getError
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SNMP_getError
                 as *const _zend_internal_arg_info,
@@ -11073,7 +11073,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"snmpget\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_snmpget
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_snmpget as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
@@ -11089,7 +11089,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"snmpgetnext\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_snmpgetnext
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_snmpget as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
@@ -11105,7 +11105,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"snmpwalk\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_snmpwalk
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_snmpwalk as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
@@ -11121,7 +11121,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"snmprealwalk\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_snmprealwalk
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_snmpwalk as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
@@ -11137,7 +11137,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"snmpwalkoid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_snmprealwalk
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_snmpwalk as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
@@ -11153,7 +11153,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"snmpset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_snmpset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_snmpset as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 8]>() as usize)
@@ -11169,7 +11169,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"snmp_get_quick_print\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_snmp_get_quick_print
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_snmp_get_quick_print
                 as *const _zend_internal_arg_info,
@@ -11186,7 +11186,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"snmp_set_quick_print\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_snmp_set_quick_print
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_snmp_set_quick_print
                 as *const _zend_internal_arg_info,
@@ -11203,7 +11203,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"snmp_set_enum_print\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_snmp_set_enum_print
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_snmp_set_quick_print
                 as *const _zend_internal_arg_info,
@@ -11221,7 +11221,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_snmp_set_oid_output_format
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_snmp_set_oid_output_format
                 as *const _zend_internal_arg_info,
@@ -11239,7 +11239,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_snmp_set_oid_output_format
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_snmp_set_oid_output_format
                 as *const _zend_internal_arg_info,
@@ -11256,7 +11256,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"snmp2_get\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_snmp2_get
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_snmpget as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
@@ -11272,7 +11272,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"snmp2_getnext\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_snmp2_getnext
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_snmpget as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
@@ -11288,7 +11288,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"snmp2_walk\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_snmp2_walk
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_snmpwalk as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
@@ -11304,7 +11304,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"snmp2_real_walk\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_snmp2_real_walk
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_snmpwalk as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
@@ -11320,7 +11320,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"snmp2_set\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_snmp2_set
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_snmpset as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 8]>() as usize)
@@ -11336,7 +11336,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"snmp3_get\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_snmp3_get
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_snmp3_get as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 11]>() as usize)
@@ -11352,7 +11352,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"snmp3_getnext\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_snmp3_getnext
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_snmp3_get as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 11]>() as usize)
@@ -11368,7 +11368,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"snmp3_walk\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_snmp3_walk
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_snmp3_walk as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 11]>() as usize)
@@ -11384,7 +11384,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"snmp3_real_walk\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_snmp3_real_walk
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_snmp3_walk as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 11]>() as usize)
@@ -11400,7 +11400,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"snmp3_set\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_snmp3_set
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_snmp3_set as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 13]>() as usize)
@@ -11417,7 +11417,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_snmp_set_valueretrieval
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_snmp_set_valueretrieval
                 as *const _zend_internal_arg_info,
@@ -11435,7 +11435,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_snmp_get_valueretrieval
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_snmp_get_valueretrieval
                 as *const _zend_internal_arg_info,
@@ -11452,7 +11452,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"snmp_read_mib\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_snmp_read_mib
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_snmp_read_mib as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)

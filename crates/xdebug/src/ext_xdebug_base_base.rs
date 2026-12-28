@@ -2780,7 +2780,7 @@ unsafe extern "C" fn xdebug_observer_init(
         ),
         end: Some(
             xdebug_execute_end
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+               ,
         ),
     };
 }
@@ -2796,8 +2796,8 @@ unsafe extern "C" fn xdebug_base_overloaded_functions_setup() {
         orig_set_time_limit_func = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_xdebug_set_time_limit
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
-        ) as zif_handler;
+               ,
+        );
     }
     orig = zend_hash_str_find_ptr(
         compiler_globals.function_table,
@@ -2809,8 +2809,8 @@ unsafe extern "C" fn xdebug_base_overloaded_functions_setup() {
         orig_error_reporting_func = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_xdebug_error_reporting
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
-        ) as zif_handler;
+               ,
+        );
     }
     orig = zend_hash_str_find_ptr(
         compiler_globals.function_table,
@@ -2822,8 +2822,8 @@ unsafe extern "C" fn xdebug_base_overloaded_functions_setup() {
         orig_pcntl_exec_func = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_xdebug_pcntl_exec
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
-        ) as zif_handler;
+               ,
+        );
     }
     orig = zend_hash_str_find_ptr(
         compiler_globals.function_table,
@@ -2835,8 +2835,8 @@ unsafe extern "C" fn xdebug_base_overloaded_functions_setup() {
         orig_pcntl_fork_func = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_xdebug_pcntl_fork
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
-        ) as zif_handler;
+               ,
+        );
     }
     orig = zend_hash_str_find_ptr(
         compiler_globals.function_table,
@@ -2848,8 +2848,8 @@ unsafe extern "C" fn xdebug_base_overloaded_functions_setup() {
         orig_exit_func = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_xdebug_exit
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
-        ) as zif_handler;
+               ,
+        );
     }
 }
 unsafe extern "C" fn xdebug_closure_serialize_deny_wrapper(

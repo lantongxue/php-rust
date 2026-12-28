@@ -5121,7 +5121,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"filter_has_var\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_filter_has_var
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_filter_has_var
                 as *const _zend_internal_arg_info,
@@ -5138,7 +5138,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"filter_input\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_filter_input
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_filter_input as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -5154,7 +5154,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"filter_var\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_filter_var
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_filter_var as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -5170,7 +5170,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"filter_input_array\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_filter_input_array
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_filter_input_array
                 as *const _zend_internal_arg_info,
@@ -5187,7 +5187,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"filter_var_array\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_filter_var_array
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_filter_var_array
                 as *const _zend_internal_arg_info,
@@ -5204,7 +5204,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"filter_list\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_filter_list
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_filter_list as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -5220,7 +5220,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"filter_id\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_filter_id
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_filter_id as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)

@@ -2860,7 +2860,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FiberError___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FiberError___construct
                 as *const _zend_internal_arg_info,
@@ -2904,7 +2904,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Fiber___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Fiber___construct as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -2917,7 +2917,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"start\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zim_Fiber_start as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zim_Fiber_start,
             ),
             arg_info: &raw const arginfo_class_Fiber_start as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -2930,7 +2930,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"resume\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zim_Fiber_resume as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zim_Fiber_resume,
             ),
             arg_info: &raw const arginfo_class_Fiber_resume as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -2943,7 +2943,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"throw\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zim_Fiber_throw as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zim_Fiber_throw,
             ),
             arg_info: &raw const arginfo_class_Fiber_throw as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -2957,7 +2957,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isStarted\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Fiber_isStarted
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Fiber_isStarted as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -2971,7 +2971,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isSuspended\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Fiber_isSuspended
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Fiber_isStarted as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -2985,7 +2985,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isRunning\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Fiber_isRunning
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Fiber_isStarted as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -2999,7 +2999,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isTerminated\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Fiber_isTerminated
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Fiber_isStarted as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -3013,7 +3013,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getReturn\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Fiber_getReturn
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Fiber_getReturn as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -3027,7 +3027,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getCurrent\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Fiber_getCurrent
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Fiber_getCurrent as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -3042,7 +3042,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"suspend\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zim_Fiber_suspend as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zim_Fiber_suspend,
             ),
             arg_info: &raw const arginfo_class_Fiber_resume as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)

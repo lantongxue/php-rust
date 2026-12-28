@@ -1924,7 +1924,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"shmop_open\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_shmop_open
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_shmop_open as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -1940,7 +1940,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"shmop_read\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_shmop_read
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_shmop_read as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -1956,7 +1956,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"shmop_close\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_shmop_close
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_shmop_close as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -1972,7 +1972,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"shmop_size\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_shmop_size
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_shmop_size as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -1988,7 +1988,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"shmop_write\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_shmop_write
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_shmop_write as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -2004,7 +2004,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"shmop_delete\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_shmop_delete
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_shmop_delete as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)

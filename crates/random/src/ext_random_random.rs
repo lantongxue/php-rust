@@ -5141,7 +5141,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Random_Randomizer___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Random_Randomizer___construct
                 as *const _zend_internal_arg_info,
@@ -5156,7 +5156,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"nextInt\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Random_Randomizer_nextInt
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_mt_getrandmax as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -5170,7 +5170,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"nextFloat\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Random_Randomizer_nextFloat
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_lcg_value as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -5184,7 +5184,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFloat\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Random_Randomizer_getFloat
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Random_Randomizer_getFloat
                 as *const _zend_internal_arg_info,
@@ -5199,7 +5199,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getInt\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Random_Randomizer_getInt
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_random_int as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -5213,7 +5213,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getBytes\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Random_Randomizer_getBytes
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_random_bytes as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -5227,7 +5227,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getBytesFromString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Random_Randomizer_getBytesFromString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Random_Randomizer_getBytesFromString
                 as *const _zend_internal_arg_info,
@@ -5242,7 +5242,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"shuffleArray\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Random_Randomizer_shuffleArray
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Random_Randomizer_shuffleArray
                 as *const _zend_internal_arg_info,
@@ -5257,7 +5257,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"shuffleBytes\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Random_Randomizer_shuffleBytes
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Random_Randomizer_shuffleBytes
                 as *const _zend_internal_arg_info,
@@ -5272,7 +5272,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pickArrayKeys\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Random_Randomizer_pickArrayKeys
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Random_Randomizer_pickArrayKeys
                 as *const _zend_internal_arg_info,
@@ -5287,7 +5287,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__serialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Random_Randomizer___serialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Random_Engine_Mt19937___serialize
                 as *const _zend_internal_arg_info,
@@ -5302,7 +5302,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__unserialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Random_Randomizer___unserialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Random_Engine_Mt19937___unserialize
                 as *const _zend_internal_arg_info,
@@ -6473,7 +6473,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"generate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Random_Engine_Mt19937_generate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Random_Engine_Mt19937_generate
                 as *const _zend_internal_arg_info,
@@ -6543,7 +6543,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Random_Engine_Xoshiro256StarStar___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Random_Engine_PcgOneseq128XslRr64___construct
                 as *const _zend_internal_arg_info,
@@ -6558,7 +6558,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"generate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Random_Engine_Mt19937_generate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Random_Engine_Mt19937_generate
                 as *const _zend_internal_arg_info,
@@ -6573,7 +6573,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"jump\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Random_Engine_Xoshiro256StarStar_jump
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Random_Engine_Xoshiro256StarStar_jump
                 as *const _zend_internal_arg_info,
@@ -6588,7 +6588,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"jumpLong\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Random_Engine_Xoshiro256StarStar_jumpLong
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Random_Engine_Xoshiro256StarStar_jump
                 as *const _zend_internal_arg_info,
@@ -6603,7 +6603,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__serialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Random_Engine_Mt19937___serialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Random_Engine_Mt19937___serialize
                 as *const _zend_internal_arg_info,
@@ -6618,7 +6618,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__unserialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Random_Engine_Mt19937___unserialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Random_Engine_Mt19937___unserialize
                 as *const _zend_internal_arg_info,
@@ -6633,7 +6633,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__debugInfo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Random_Engine_Mt19937___debugInfo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Random_Engine_Mt19937___serialize
                 as *const _zend_internal_arg_info,
@@ -6748,7 +6748,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Random_Engine_PcgOneseq128XslRr64___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Random_Engine_PcgOneseq128XslRr64___construct
                 as *const _zend_internal_arg_info,
@@ -6763,7 +6763,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"generate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Random_Engine_Mt19937_generate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Random_Engine_Mt19937_generate
                 as *const _zend_internal_arg_info,
@@ -6778,7 +6778,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"jump\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Random_Engine_PcgOneseq128XslRr64_jump
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Random_Engine_PcgOneseq128XslRr64_jump
                 as *const _zend_internal_arg_info,
@@ -6793,7 +6793,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__serialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Random_Engine_Mt19937___serialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Random_Engine_Mt19937___serialize
                 as *const _zend_internal_arg_info,
@@ -6808,7 +6808,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__unserialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Random_Engine_Mt19937___unserialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Random_Engine_Mt19937___unserialize
                 as *const _zend_internal_arg_info,
@@ -6823,7 +6823,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__debugInfo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Random_Engine_Mt19937___debugInfo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Random_Engine_Mt19937___serialize
                 as *const _zend_internal_arg_info,
@@ -6943,7 +6943,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Random_Engine_Mt19937___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Random_Engine_Mt19937___construct
                 as *const _zend_internal_arg_info,
@@ -6958,7 +6958,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"generate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Random_Engine_Mt19937_generate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Random_Engine_Mt19937_generate
                 as *const _zend_internal_arg_info,
@@ -6973,7 +6973,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__serialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Random_Engine_Mt19937___serialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Random_Engine_Mt19937___serialize
                 as *const _zend_internal_arg_info,
@@ -6988,7 +6988,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__unserialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Random_Engine_Mt19937___unserialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Random_Engine_Mt19937___unserialize
                 as *const _zend_internal_arg_info,
@@ -7003,7 +7003,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__debugInfo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Random_Engine_Mt19937___debugInfo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Random_Engine_Mt19937___serialize
                 as *const _zend_internal_arg_info,
@@ -7167,7 +7167,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"lcg_value\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_lcg_value as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_lcg_value,
             ),
             arg_info: &raw const arginfo_lcg_value as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -7180,7 +7180,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"mt_srand\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mt_srand as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mt_srand,
             ),
             arg_info: &raw const arginfo_mt_srand as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -7193,7 +7193,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"srand\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mt_srand as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mt_srand,
             ),
             arg_info: &raw const arginfo_mt_srand as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -7206,7 +7206,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"rand\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_rand as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_rand,
             ),
             arg_info: &raw const arginfo_rand as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -7219,7 +7219,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"mt_rand\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mt_rand as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mt_rand,
             ),
             arg_info: &raw const arginfo_rand as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -7232,7 +7232,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"mt_getrandmax\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mt_getrandmax as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mt_getrandmax,
             ),
             arg_info: &raw const arginfo_mt_getrandmax as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -7245,7 +7245,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"getrandmax\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_mt_getrandmax as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_mt_getrandmax,
             ),
             arg_info: &raw const arginfo_mt_getrandmax as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -7258,7 +7258,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"random_bytes\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_random_bytes as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_random_bytes,
             ),
             arg_info: &raw const arginfo_random_bytes as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -7271,7 +7271,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"random_int\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_random_int as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_random_int,
             ),
             arg_info: &raw const arginfo_random_int as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)

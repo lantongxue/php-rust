@@ -5961,7 +5961,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_kill\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_kill
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_kill as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -5977,7 +5977,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_getpid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_getpid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_getpid as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -5993,7 +5993,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_getppid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_getppid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_getpid as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -6009,7 +6009,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_getuid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_getuid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_getpid as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -6025,7 +6025,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_setuid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_setuid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_setuid as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -6041,7 +6041,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_geteuid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_geteuid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_getpid as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -6057,7 +6057,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_seteuid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_seteuid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_seteuid as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -6073,7 +6073,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_getgid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_getgid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_getpid as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -6089,7 +6089,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_setgid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_setgid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_setgid as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -6105,7 +6105,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_getegid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_getegid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_getpid as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -6121,7 +6121,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_setegid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_setegid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_setegid as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -6137,7 +6137,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_getgroups\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_getgroups
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_getgroups
                 as *const _zend_internal_arg_info,
@@ -6154,7 +6154,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_getlogin\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_getlogin
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_getlogin
                 as *const _zend_internal_arg_info,
@@ -6171,7 +6171,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_getpgrp\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_getpgrp
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_getpid as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -6187,7 +6187,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_setsid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_setsid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_setsid as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -6203,7 +6203,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_setpgid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_setpgid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_setpgid as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -6219,7 +6219,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_getpgid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_getpgid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_getpgid as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -6235,7 +6235,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_getsid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_getsid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_getsid as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -6251,7 +6251,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_uname\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_uname
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_uname as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -6267,7 +6267,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_times\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_times
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_uname as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -6283,7 +6283,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_ctermid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_ctermid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_ctermid as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -6299,7 +6299,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_ttyname\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_ttyname
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_ttyname as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -6315,7 +6315,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_isatty\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_isatty
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_isatty as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -6331,7 +6331,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_getcwd\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_getcwd
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_getcwd as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -6347,7 +6347,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_mkfifo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_mkfifo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_mkfifo as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -6363,7 +6363,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_mknod\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_mknod
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_mknod as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -6379,7 +6379,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_access\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_access
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_access as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -6395,7 +6395,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_eaccess\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_eaccess
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_eaccess as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -6411,7 +6411,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_getgrnam\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_getgrnam
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_getgrnam
                 as *const _zend_internal_arg_info,
@@ -6428,7 +6428,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_getgrgid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_getgrgid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_getgrgid
                 as *const _zend_internal_arg_info,
@@ -6445,7 +6445,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_getpwnam\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_getpwnam
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_getpwnam
                 as *const _zend_internal_arg_info,
@@ -6462,7 +6462,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_getpwuid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_getpwuid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_getpwuid
                 as *const _zend_internal_arg_info,
@@ -6479,7 +6479,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_getrlimit\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_getrlimit
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_getrlimit
                 as *const _zend_internal_arg_info,
@@ -6496,7 +6496,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_setrlimit\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_setrlimit
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_setrlimit
                 as *const _zend_internal_arg_info,
@@ -6513,7 +6513,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_get_last_error\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_get_last_error
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_getpid as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -6529,7 +6529,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_errno\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_get_last_error
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_getpid as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -6545,7 +6545,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_strerror\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_strerror
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_strerror
                 as *const _zend_internal_arg_info,
@@ -6562,7 +6562,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_initgroups\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_initgroups
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_initgroups
                 as *const _zend_internal_arg_info,
@@ -6579,7 +6579,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_sysconf\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_sysconf
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_sysconf as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -6595,7 +6595,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_pathconf\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_pathconf
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_pathconf
                 as *const _zend_internal_arg_info,
@@ -6612,7 +6612,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"posix_fpathconf\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_posix_fpathconf
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_posix_fpathconf
                 as *const _zend_internal_arg_info,

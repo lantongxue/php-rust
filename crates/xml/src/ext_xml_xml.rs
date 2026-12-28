@@ -6865,7 +6865,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xml_parser_create\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xml_parser_create
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xml_parser_create
                 as *const _zend_internal_arg_info,
@@ -6882,7 +6882,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xml_parser_create_ns\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xml_parser_create_ns
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xml_parser_create_ns
                 as *const _zend_internal_arg_info,
@@ -6899,7 +6899,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xml_set_object\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xml_set_object
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xml_set_object
                 as *const _zend_internal_arg_info,
@@ -6917,7 +6917,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xml_set_element_handler
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xml_set_element_handler
                 as *const _zend_internal_arg_info,
@@ -6935,7 +6935,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xml_set_character_data_handler
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xml_set_character_data_handler
                 as *const _zend_internal_arg_info,
@@ -6953,7 +6953,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xml_set_processing_instruction_handler
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xml_set_character_data_handler
                 as *const _zend_internal_arg_info,
@@ -6971,7 +6971,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xml_set_default_handler
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xml_set_character_data_handler
                 as *const _zend_internal_arg_info,
@@ -6989,7 +6989,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xml_set_unparsed_entity_decl_handler
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xml_set_character_data_handler
                 as *const _zend_internal_arg_info,
@@ -7007,7 +7007,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xml_set_notation_decl_handler
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xml_set_character_data_handler
                 as *const _zend_internal_arg_info,
@@ -7025,7 +7025,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xml_set_external_entity_ref_handler
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xml_set_character_data_handler
                 as *const _zend_internal_arg_info,
@@ -7043,7 +7043,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xml_set_start_namespace_decl_handler
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xml_set_character_data_handler
                 as *const _zend_internal_arg_info,
@@ -7061,7 +7061,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xml_set_end_namespace_decl_handler
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xml_set_character_data_handler
                 as *const _zend_internal_arg_info,
@@ -7078,7 +7078,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xml_parse\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xml_parse
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xml_parse as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -7094,7 +7094,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xml_parse_into_struct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xml_parse_into_struct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xml_parse_into_struct
                 as *const _zend_internal_arg_info,
@@ -7111,7 +7111,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xml_get_error_code\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xml_get_error_code
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xml_get_error_code
                 as *const _zend_internal_arg_info,
@@ -7128,7 +7128,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xml_error_string\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xml_error_string
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xml_error_string
                 as *const _zend_internal_arg_info,
@@ -7146,7 +7146,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xml_get_current_line_number
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xml_get_error_code
                 as *const _zend_internal_arg_info,
@@ -7164,7 +7164,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xml_get_current_column_number
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xml_get_error_code
                 as *const _zend_internal_arg_info,
@@ -7182,7 +7182,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xml_get_current_byte_index
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xml_get_error_code
                 as *const _zend_internal_arg_info,
@@ -7199,7 +7199,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xml_parser_free\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xml_parser_free
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xml_parser_free
                 as *const _zend_internal_arg_info,
@@ -7216,7 +7216,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xml_parser_set_option\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xml_parser_set_option
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xml_parser_set_option
                 as *const _zend_internal_arg_info,
@@ -7233,7 +7233,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xml_parser_get_option\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xml_parser_get_option
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xml_parser_get_option
                 as *const _zend_internal_arg_info,

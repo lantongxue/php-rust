@@ -3137,7 +3137,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"close\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Directory_close
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Directory_close as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -3151,7 +3151,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rewind\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Directory_rewind
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Directory_close as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -3164,7 +3164,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"read\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zim_Directory_read as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zim_Directory_read,
             ),
             arg_info: &raw const arginfo_class_Directory_read as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)

@@ -6933,8 +6933,8 @@ unsafe extern "C" fn zend_ffi_cdata_get_closure(
     (*func).common.arg_info = ::core::ptr::null_mut::<zend_arg_info>();
     (*func).internal_function.handler = Some(
         zif_ffi_trampoline
-            as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
-    ) as zif_handler;
+           ,
+    );
     (*func).internal_function.module = ::core::ptr::null_mut::<_zend_module_entry>();
     (*func).internal_function.doc_comment = ::core::ptr::null_mut::<zend_string>();
     (*func).internal_function.reserved[0 as ::core::ffi::c_int as usize] = type_0
@@ -10512,8 +10512,8 @@ unsafe extern "C" fn zend_ffi_get_func(
     (*func).common.arg_info = ::core::ptr::null_mut::<zend_arg_info>();
     (*func).internal_function.handler = Some(
         zif_ffi_trampoline
-            as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
-    ) as zif_handler;
+           ,
+    );
     (*func).internal_function.module = ::core::ptr::null_mut::<_zend_module_entry>();
     (*func).internal_function.doc_comment = ::core::ptr::null_mut::<zend_string>();
     (*func).internal_function.reserved[0 as ::core::ffi::c_int as usize] = type_0
@@ -28287,7 +28287,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FFI_CType_getName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FFI_CType_getName
                 as *const _zend_internal_arg_info,
@@ -28304,7 +28304,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getKind\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FFI_CType_getKind
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FFI_CType_getKind
                 as *const _zend_internal_arg_info,
@@ -28321,7 +28321,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getSize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FFI_CType_getSize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FFI_CType_getKind
                 as *const _zend_internal_arg_info,
@@ -28338,7 +28338,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getAlignment\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FFI_CType_getAlignment
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FFI_CType_getKind
                 as *const _zend_internal_arg_info,
@@ -28355,7 +28355,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getAttributes\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FFI_CType_getAttributes
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FFI_CType_getKind
                 as *const _zend_internal_arg_info,
@@ -28372,7 +28372,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getEnumKind\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FFI_CType_getEnumKind
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FFI_CType_getKind
                 as *const _zend_internal_arg_info,
@@ -28389,7 +28389,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getArrayElementType\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FFI_CType_getArrayElementType
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FFI_CType_getArrayElementType
                 as *const _zend_internal_arg_info,
@@ -28406,7 +28406,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getArrayLength\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FFI_CType_getArrayLength
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FFI_CType_getKind
                 as *const _zend_internal_arg_info,
@@ -28423,7 +28423,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getPointerType\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FFI_CType_getPointerType
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FFI_CType_getArrayElementType
                 as *const _zend_internal_arg_info,
@@ -28440,7 +28440,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getStructFieldNames\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FFI_CType_getStructFieldNames
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FFI_CType_getStructFieldNames
                 as *const _zend_internal_arg_info,
@@ -28457,7 +28457,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getStructFieldOffset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FFI_CType_getStructFieldOffset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FFI_CType_getStructFieldOffset
                 as *const _zend_internal_arg_info,
@@ -28474,7 +28474,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getStructFieldType\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FFI_CType_getStructFieldType
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FFI_CType_getStructFieldType
                 as *const _zend_internal_arg_info,
@@ -28491,7 +28491,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFuncABI\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FFI_CType_getFuncABI
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FFI_CType_getKind
                 as *const _zend_internal_arg_info,
@@ -28508,7 +28508,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFuncReturnType\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FFI_CType_getFuncReturnType
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FFI_CType_getArrayElementType
                 as *const _zend_internal_arg_info,
@@ -28525,7 +28525,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFuncParameterCount\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FFI_CType_getFuncParameterCount
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FFI_CType_getKind
                 as *const _zend_internal_arg_info,
@@ -28542,7 +28542,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFuncParameterType\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FFI_CType_getFuncParameterType
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FFI_CType_getFuncParameterType
                 as *const _zend_internal_arg_info,
@@ -29003,7 +29003,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"cdef\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FFI_cdef
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FFI_cdef
                 as *const _zend_internal_arg_info,
@@ -29021,7 +29021,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"load\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FFI_load
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FFI_load
                 as *const _zend_internal_arg_info,
@@ -29039,7 +29039,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"scope\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FFI_scope
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FFI_scope
                 as *const _zend_internal_arg_info,
@@ -29057,7 +29057,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"new\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FFI_new
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FFI_new as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -29074,7 +29074,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"free\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FFI_free
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FFI_free
                 as *const _zend_internal_arg_info,
@@ -29092,7 +29092,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"cast\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FFI_cast
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FFI_cast
                 as *const _zend_internal_arg_info,
@@ -29110,7 +29110,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"type\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FFI_type
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FFI_type
                 as *const _zend_internal_arg_info,
@@ -29128,7 +29128,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"typeof\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FFI_typeof
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FFI_typeof
                 as *const _zend_internal_arg_info,
@@ -29146,7 +29146,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"arrayType\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FFI_arrayType
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FFI_arrayType
                 as *const _zend_internal_arg_info,
@@ -29164,7 +29164,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"addr\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FFI_addr
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FFI_addr
                 as *const _zend_internal_arg_info,
@@ -29182,7 +29182,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sizeof\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FFI_sizeof
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FFI_sizeof
                 as *const _zend_internal_arg_info,
@@ -29200,7 +29200,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"alignof\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FFI_alignof
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FFI_sizeof
                 as *const _zend_internal_arg_info,
@@ -29218,7 +29218,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"memcpy\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FFI_memcpy
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FFI_memcpy
                 as *const _zend_internal_arg_info,
@@ -29236,7 +29236,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"memcmp\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FFI_memcmp
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FFI_memcmp
                 as *const _zend_internal_arg_info,
@@ -29254,7 +29254,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"memset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FFI_memset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FFI_memset
                 as *const _zend_internal_arg_info,
@@ -29272,7 +29272,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"string\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FFI_string
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FFI_string
                 as *const _zend_internal_arg_info,
@@ -29290,7 +29290,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isNull\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FFI_isNull
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FFI_isNull
                 as *const _zend_internal_arg_info,

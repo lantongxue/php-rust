@@ -22032,7 +22032,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster___construct
                 as *const _zend_internal_arg_info,
@@ -22049,7 +22049,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"_compress\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster__compress
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster__compress
                 as *const _zend_internal_arg_info,
@@ -22066,7 +22066,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"_uncompress\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster__uncompress
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster__compress
                 as *const _zend_internal_arg_info,
@@ -22083,7 +22083,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"_serialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster__serialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster__serialize
                 as *const _zend_internal_arg_info,
@@ -22100,7 +22100,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"_unserialize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster__unserialize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster__unserialize
                 as *const _zend_internal_arg_info,
@@ -22117,7 +22117,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"_pack\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster__pack
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster__pack
                 as *const _zend_internal_arg_info,
@@ -22134,7 +22134,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"_digest\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster__digest
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster__pack
                 as *const _zend_internal_arg_info,
@@ -22151,7 +22151,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"_unpack\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster__unpack
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster__unserialize
                 as *const _zend_internal_arg_info,
@@ -22168,7 +22168,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"_prefix\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster__prefix
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster__prefix
                 as *const _zend_internal_arg_info,
@@ -22185,7 +22185,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"_masters\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster__masters
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster__masters
                 as *const _zend_internal_arg_info,
@@ -22202,7 +22202,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"_redir\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster__redir
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster__redir
                 as *const _zend_internal_arg_info,
@@ -22219,7 +22219,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"acl\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_acl
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_acl
                 as *const _zend_internal_arg_info,
@@ -22236,7 +22236,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"append\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_append
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_append
                 as *const _zend_internal_arg_info,
@@ -22253,7 +22253,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bgrewriteaof\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_bgrewriteaof
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_bgrewriteaof
                 as *const _zend_internal_arg_info,
@@ -22270,7 +22270,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"wait\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_wait
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_wait
                 as *const _zend_internal_arg_info,
@@ -22287,7 +22287,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"waitaof\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_waitaof
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_waitaof
                 as *const _zend_internal_arg_info,
@@ -22304,7 +22304,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bgsave\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_bgsave
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_bgrewriteaof
                 as *const _zend_internal_arg_info,
@@ -22321,7 +22321,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bitcount\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_bitcount
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_bitcount
                 as *const _zend_internal_arg_info,
@@ -22338,7 +22338,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bitop\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_bitop
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_bitop
                 as *const _zend_internal_arg_info,
@@ -22355,7 +22355,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bitpos\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_bitpos
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_bitpos
                 as *const _zend_internal_arg_info,
@@ -22372,7 +22372,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bitrangeintarray\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_bitrangeintarray
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_bitrangeintarray
                 as *const _zend_internal_arg_info,
@@ -22389,7 +22389,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bless\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_bless
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_bless
                 as *const _zend_internal_arg_info,
@@ -22406,7 +22406,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"blpop\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_blpop
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_blpop
                 as *const _zend_internal_arg_info,
@@ -22423,7 +22423,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"brpop\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_brpop
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_blpop
                 as *const _zend_internal_arg_info,
@@ -22440,7 +22440,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"brpoplpush\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_brpoplpush
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_brpoplpush
                 as *const _zend_internal_arg_info,
@@ -22457,7 +22457,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lmove\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_lmove
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_lmove
                 as *const _zend_internal_arg_info,
@@ -22474,7 +22474,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lmovem\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_lmovem
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_lmovem
                 as *const _zend_internal_arg_info,
@@ -22491,7 +22491,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"blmovem\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_blmovem
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_blmovem
                 as *const _zend_internal_arg_info,
@@ -22508,7 +22508,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"blmove\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_blmove
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_blmove
                 as *const _zend_internal_arg_info,
@@ -22525,7 +22525,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bzpopmax\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_bzpopmax
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_bzpopmax
                 as *const _zend_internal_arg_info,
@@ -22542,7 +22542,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bzpopmin\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_bzpopmin
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_bzpopmax
                 as *const _zend_internal_arg_info,
@@ -22559,7 +22559,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bzmpop\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_bzmpop
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_bzmpop
                 as *const _zend_internal_arg_info,
@@ -22576,7 +22576,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zmpop\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_zmpop
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_zmpop
                 as *const _zend_internal_arg_info,
@@ -22593,7 +22593,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"blmpop\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_blmpop
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_bzmpop
                 as *const _zend_internal_arg_info,
@@ -22610,7 +22610,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lmpop\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_lmpop
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_zmpop
                 as *const _zend_internal_arg_info,
@@ -22627,7 +22627,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"clearlasterror\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_clearlasterror
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_clearlasterror
                 as *const _zend_internal_arg_info,
@@ -22644,7 +22644,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"client\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_client
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_client
                 as *const _zend_internal_arg_info,
@@ -22661,7 +22661,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"close\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_close
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_clearlasterror
                 as *const _zend_internal_arg_info,
@@ -22678,7 +22678,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"reconnect\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_reconnect
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_clearlasterror
                 as *const _zend_internal_arg_info,
@@ -22695,7 +22695,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"cluster\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_cluster
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_cluster
                 as *const _zend_internal_arg_info,
@@ -22712,7 +22712,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"command\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_command
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_command
                 as *const _zend_internal_arg_info,
@@ -22729,7 +22729,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"config\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_config
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_config
                 as *const _zend_internal_arg_info,
@@ -22746,7 +22746,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"dbsize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_dbsize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_dbsize
                 as *const _zend_internal_arg_info,
@@ -22763,7 +22763,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"copy\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_copy
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_copy
                 as *const _zend_internal_arg_info,
@@ -22780,7 +22780,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"decr\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_decr
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_decr
                 as *const _zend_internal_arg_info,
@@ -22797,7 +22797,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"decrby\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_decrby
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_decrby
                 as *const _zend_internal_arg_info,
@@ -22814,7 +22814,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"decrbyfloat\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_decrbyfloat
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_decrbyfloat
                 as *const _zend_internal_arg_info,
@@ -22831,7 +22831,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"del\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_del
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_del
                 as *const _zend_internal_arg_info,
@@ -22848,7 +22848,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"delex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_delex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_delex
                 as *const _zend_internal_arg_info,
@@ -22865,7 +22865,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"delifeq\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_delifeq
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_delifeq
                 as *const _zend_internal_arg_info,
@@ -22882,7 +22882,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"discard\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_discard
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_clearlasterror
                 as *const _zend_internal_arg_info,
@@ -22899,7 +22899,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"dump\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_dump
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_dump
                 as *const _zend_internal_arg_info,
@@ -22916,7 +22916,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"echo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_echo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_echo
                 as *const _zend_internal_arg_info,
@@ -22933,7 +22933,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"eval\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_eval
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_eval
                 as *const _zend_internal_arg_info,
@@ -22950,7 +22950,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"eval_ro\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_eval_ro
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_eval
                 as *const _zend_internal_arg_info,
@@ -22967,7 +22967,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"evalsha\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_evalsha
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_evalsha
                 as *const _zend_internal_arg_info,
@@ -22984,7 +22984,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"evalsha_ro\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_evalsha_ro
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_evalsha
                 as *const _zend_internal_arg_info,
@@ -23001,7 +23001,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"exec\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_exec
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_exec
                 as *const _zend_internal_arg_info,
@@ -23018,7 +23018,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"exists\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_exists
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_exists
                 as *const _zend_internal_arg_info,
@@ -23035,7 +23035,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"touch\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_touch
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_exists
                 as *const _zend_internal_arg_info,
@@ -23052,7 +23052,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"expire\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_expire
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_expire
                 as *const _zend_internal_arg_info,
@@ -23069,7 +23069,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"expireat\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_expireat
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_expireat
                 as *const _zend_internal_arg_info,
@@ -23086,7 +23086,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"expiretime\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_expiretime
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_expiretime
                 as *const _zend_internal_arg_info,
@@ -23103,7 +23103,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pexpiretime\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_pexpiretime
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_expiretime
                 as *const _zend_internal_arg_info,
@@ -23120,7 +23120,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fcall\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_fcall
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_fcall
                 as *const _zend_internal_arg_info,
@@ -23137,7 +23137,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fcall_ro\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_fcall_ro
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_fcall
                 as *const _zend_internal_arg_info,
@@ -23154,7 +23154,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"flushall\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_flushall
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_flushall
                 as *const _zend_internal_arg_info,
@@ -23171,7 +23171,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"flushdb\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_flushdb
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_flushall
                 as *const _zend_internal_arg_info,
@@ -23188,7 +23188,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"geoadd\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_geoadd
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_geoadd
                 as *const _zend_internal_arg_info,
@@ -23205,7 +23205,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"geodist\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_geodist
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_geodist
                 as *const _zend_internal_arg_info,
@@ -23222,7 +23222,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"geohash\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_geohash
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_geohash
                 as *const _zend_internal_arg_info,
@@ -23239,7 +23239,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"geopos\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_geopos
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_geohash
                 as *const _zend_internal_arg_info,
@@ -23256,7 +23256,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"georadius\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_georadius
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_georadius
                 as *const _zend_internal_arg_info,
@@ -23273,7 +23273,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"georadius_ro\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_georadius_ro
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_georadius
                 as *const _zend_internal_arg_info,
@@ -23290,7 +23290,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"georadiusbymember\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_georadiusbymember
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_georadiusbymember
                 as *const _zend_internal_arg_info,
@@ -23307,7 +23307,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"georadiusbymember_ro\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_georadiusbymember_ro
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_georadiusbymember
                 as *const _zend_internal_arg_info,
@@ -23324,7 +23324,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"geosearch\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_geosearch
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_geosearch
                 as *const _zend_internal_arg_info,
@@ -23341,7 +23341,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"geosearchstore\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_geosearchstore
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_geosearchstore
                 as *const _zend_internal_arg_info,
@@ -23358,7 +23358,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"get\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_get
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_get
                 as *const _zend_internal_arg_info,
@@ -23375,7 +23375,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getdel\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_getdel
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_get
                 as *const _zend_internal_arg_info,
@@ -23392,7 +23392,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getWithMeta\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_getWithMeta
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_getWithMeta
                 as *const _zend_internal_arg_info,
@@ -23409,7 +23409,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_getex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_getex
                 as *const _zend_internal_arg_info,
@@ -23426,7 +23426,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getbit\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_getbit
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_decrby
                 as *const _zend_internal_arg_info,
@@ -23443,7 +23443,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getlasterror\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_getlasterror
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster__redir
                 as *const _zend_internal_arg_info,
@@ -23460,7 +23460,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getmode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_getmode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_getmode
                 as *const _zend_internal_arg_info,
@@ -23477,7 +23477,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getoption\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_getoption
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_getoption
                 as *const _zend_internal_arg_info,
@@ -23494,7 +23494,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getrange\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_getrange
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_getrange
                 as *const _zend_internal_arg_info,
@@ -23511,7 +23511,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lcs\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_lcs
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_lcs
                 as *const _zend_internal_arg_info,
@@ -23528,7 +23528,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_getset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_getset
                 as *const _zend_internal_arg_info,
@@ -23545,7 +23545,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gettransferredbytes\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_gettransferredbytes
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_exec
                 as *const _zend_internal_arg_info,
@@ -23562,7 +23562,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"cleartransferredbytes\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_cleartransferredbytes
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_cleartransferredbytes
                 as *const _zend_internal_arg_info,
@@ -23579,7 +23579,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hdel\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_hdel
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_hdel
                 as *const _zend_internal_arg_info,
@@ -23596,7 +23596,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hexists\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_hexists
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_hexists
                 as *const _zend_internal_arg_info,
@@ -23613,7 +23613,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hget\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_hget
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_hget
                 as *const _zend_internal_arg_info,
@@ -23630,7 +23630,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hgetall\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_hgetall
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_getWithMeta
                 as *const _zend_internal_arg_info,
@@ -23647,7 +23647,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hgetWithMeta\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_hgetWithMeta
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_hget
                 as *const _zend_internal_arg_info,
@@ -23664,7 +23664,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hincrby\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_hincrby
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_hincrby
                 as *const _zend_internal_arg_info,
@@ -23681,7 +23681,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hincrbyfloat\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_hincrbyfloat
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_hincrbyfloat
                 as *const _zend_internal_arg_info,
@@ -23698,7 +23698,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hkeys\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_hkeys
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_getWithMeta
                 as *const _zend_internal_arg_info,
@@ -23715,7 +23715,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hlen\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_hlen
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_expiretime
                 as *const _zend_internal_arg_info,
@@ -23732,7 +23732,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hmget\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_hmget
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_hmget
                 as *const _zend_internal_arg_info,
@@ -23749,7 +23749,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hgetex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_hgetex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_hgetex
                 as *const _zend_internal_arg_info,
@@ -23766,7 +23766,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hsetex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_hsetex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_hsetex
                 as *const _zend_internal_arg_info,
@@ -23783,7 +23783,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hgetdel\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_hgetdel
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_hgetdel
                 as *const _zend_internal_arg_info,
@@ -23800,7 +23800,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"himport\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_himport
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_himport
                 as *const _zend_internal_arg_info,
@@ -23817,7 +23817,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hmset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_hmset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_hmset
                 as *const _zend_internal_arg_info,
@@ -23834,7 +23834,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hscan\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_hscan
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_hscan
                 as *const _zend_internal_arg_info,
@@ -23851,7 +23851,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"expiremember\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_expiremember
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_expiremember
                 as *const _zend_internal_arg_info,
@@ -23868,7 +23868,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"expirememberat\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_expirememberat
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_expirememberat
                 as *const _zend_internal_arg_info,
@@ -23885,7 +23885,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hrandfield\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_hrandfield
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_hrandfield
                 as *const _zend_internal_arg_info,
@@ -23902,7 +23902,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_hset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_hset
                 as *const _zend_internal_arg_info,
@@ -23919,7 +23919,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hsetnx\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_hsetnx
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_hsetnx
                 as *const _zend_internal_arg_info,
@@ -23936,7 +23936,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hstrlen\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_hstrlen
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_hstrlen
                 as *const _zend_internal_arg_info,
@@ -23953,7 +23953,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hexpire\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_hexpire
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_hexpire
                 as *const _zend_internal_arg_info,
@@ -23970,7 +23970,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hpexpire\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_hpexpire
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_hexpire
                 as *const _zend_internal_arg_info,
@@ -23987,7 +23987,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hexpireat\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_hexpireat
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_hexpireat
                 as *const _zend_internal_arg_info,
@@ -24004,7 +24004,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hpexpireat\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_hpexpireat
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_hpexpireat
                 as *const _zend_internal_arg_info,
@@ -24021,7 +24021,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"httl\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_httl
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_hgetdel
                 as *const _zend_internal_arg_info,
@@ -24038,7 +24038,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hpttl\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_hpttl
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_hgetdel
                 as *const _zend_internal_arg_info,
@@ -24055,7 +24055,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hexpiretime\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_hexpiretime
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_hgetdel
                 as *const _zend_internal_arg_info,
@@ -24072,7 +24072,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hpexpiretime\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_hpexpiretime
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_hgetdel
                 as *const _zend_internal_arg_info,
@@ -24089,7 +24089,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hpersist\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_hpersist
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_hgetdel
                 as *const _zend_internal_arg_info,
@@ -24106,7 +24106,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hvals\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_hvals
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_getWithMeta
                 as *const _zend_internal_arg_info,
@@ -24123,7 +24123,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"incr\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_incr
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_decr
                 as *const _zend_internal_arg_info,
@@ -24140,7 +24140,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"incrby\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_incrby
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_decrby
                 as *const _zend_internal_arg_info,
@@ -24157,7 +24157,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"incrbyfloat\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_incrbyfloat
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_incrbyfloat
                 as *const _zend_internal_arg_info,
@@ -24174,7 +24174,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"increx\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_increx
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_increx
                 as *const _zend_internal_arg_info,
@@ -24191,7 +24191,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"info\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_info
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_info
                 as *const _zend_internal_arg_info,
@@ -24208,7 +24208,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"keys\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_keys
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_keys
                 as *const _zend_internal_arg_info,
@@ -24225,7 +24225,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lastsave\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_lastsave
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_lastsave
                 as *const _zend_internal_arg_info,
@@ -24242,7 +24242,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lget\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_lget
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_lget
                 as *const _zend_internal_arg_info,
@@ -24259,7 +24259,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lindex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_lindex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_lindex
                 as *const _zend_internal_arg_info,
@@ -24276,7 +24276,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"linsert\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_linsert
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_linsert
                 as *const _zend_internal_arg_info,
@@ -24293,7 +24293,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"llen\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_llen
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_llen
                 as *const _zend_internal_arg_info,
@@ -24310,7 +24310,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lpop\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_lpop
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_lpop
                 as *const _zend_internal_arg_info,
@@ -24327,7 +24327,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lpos\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_lpos
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_lpos
                 as *const _zend_internal_arg_info,
@@ -24344,7 +24344,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lpush\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_lpush
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_lpush
                 as *const _zend_internal_arg_info,
@@ -24361,7 +24361,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lpushx\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_lpushx
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_lpushx
                 as *const _zend_internal_arg_info,
@@ -24378,7 +24378,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lrange\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_lrange
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_lrange
                 as *const _zend_internal_arg_info,
@@ -24395,7 +24395,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lrem\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_lrem
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_lrem
                 as *const _zend_internal_arg_info,
@@ -24412,7 +24412,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_lset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_lset
                 as *const _zend_internal_arg_info,
@@ -24429,7 +24429,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ltrim\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_ltrim
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_ltrim
                 as *const _zend_internal_arg_info,
@@ -24446,7 +24446,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mget\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_mget
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_mget
                 as *const _zend_internal_arg_info,
@@ -24463,7 +24463,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"mset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_mset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_mset
                 as *const _zend_internal_arg_info,
@@ -24480,7 +24480,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"msetnx\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_msetnx
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_msetnx
                 as *const _zend_internal_arg_info,
@@ -24497,7 +24497,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"msetex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_msetex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_msetex
                 as *const _zend_internal_arg_info,
@@ -24514,7 +24514,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"multi\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_multi
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_multi
                 as *const _zend_internal_arg_info,
@@ -24531,7 +24531,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"object\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_object
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_object
                 as *const _zend_internal_arg_info,
@@ -24548,7 +24548,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"persist\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_persist
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_persist
                 as *const _zend_internal_arg_info,
@@ -24565,7 +24565,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pexpire\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_pexpire
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_expire
                 as *const _zend_internal_arg_info,
@@ -24582,7 +24582,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pexpireat\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_pexpireat
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_expireat
                 as *const _zend_internal_arg_info,
@@ -24599,7 +24599,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pfadd\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_pfadd
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_pfadd
                 as *const _zend_internal_arg_info,
@@ -24616,7 +24616,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pfcount\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_pfcount
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_expiretime
                 as *const _zend_internal_arg_info,
@@ -24633,7 +24633,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pfmerge\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_pfmerge
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_pfmerge
                 as *const _zend_internal_arg_info,
@@ -24650,7 +24650,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ping\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_ping
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_ping
                 as *const _zend_internal_arg_info,
@@ -24667,7 +24667,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"psetex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_psetex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_psetex
                 as *const _zend_internal_arg_info,
@@ -24684,7 +24684,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"psubscribe\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_psubscribe
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_psubscribe
                 as *const _zend_internal_arg_info,
@@ -24701,7 +24701,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pttl\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_pttl
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_expiretime
                 as *const _zend_internal_arg_info,
@@ -24718,7 +24718,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"publish\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_publish
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_publish
                 as *const _zend_internal_arg_info,
@@ -24735,7 +24735,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pubsub\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_pubsub
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_pubsub
                 as *const _zend_internal_arg_info,
@@ -24752,7 +24752,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"punsubscribe\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_punsubscribe
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_punsubscribe
                 as *const _zend_internal_arg_info,
@@ -24769,7 +24769,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"randomkey\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_randomkey
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_randomkey
                 as *const _zend_internal_arg_info,
@@ -24786,7 +24786,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rawcommand\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_rawcommand
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_rawcommand
                 as *const _zend_internal_arg_info,
@@ -24803,7 +24803,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rename\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_rename
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_rename
                 as *const _zend_internal_arg_info,
@@ -24820,7 +24820,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"renamenx\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_renamenx
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_renamenx
                 as *const _zend_internal_arg_info,
@@ -24837,7 +24837,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"restore\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_restore
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_restore
                 as *const _zend_internal_arg_info,
@@ -24854,7 +24854,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"role\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_role
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_role
                 as *const _zend_internal_arg_info,
@@ -24871,7 +24871,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rpop\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_rpop
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_lpop
                 as *const _zend_internal_arg_info,
@@ -24888,7 +24888,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rpoplpush\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_rpoplpush
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_rpoplpush
                 as *const _zend_internal_arg_info,
@@ -24905,7 +24905,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rpush\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_rpush
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_rpush
                 as *const _zend_internal_arg_info,
@@ -24922,7 +24922,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rpushx\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_rpushx
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_rpushx
                 as *const _zend_internal_arg_info,
@@ -24939,7 +24939,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sadd\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_sadd
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_sadd
                 as *const _zend_internal_arg_info,
@@ -24956,7 +24956,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"saddarray\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_saddarray
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_saddarray
                 as *const _zend_internal_arg_info,
@@ -24973,7 +24973,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"save\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_save
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_bgrewriteaof
                 as *const _zend_internal_arg_info,
@@ -24990,7 +24990,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"scan\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_scan
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_scan
                 as *const _zend_internal_arg_info,
@@ -25007,7 +25007,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"scard\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_scard
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_expiretime
                 as *const _zend_internal_arg_info,
@@ -25024,7 +25024,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"script\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_script
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_script
                 as *const _zend_internal_arg_info,
@@ -25041,7 +25041,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sdiff\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_sdiff
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_sdiff
                 as *const _zend_internal_arg_info,
@@ -25058,7 +25058,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sdiffstore\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_sdiffstore
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_sdiffstore
                 as *const _zend_internal_arg_info,
@@ -25075,7 +25075,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"set\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_set
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_set
                 as *const _zend_internal_arg_info,
@@ -25092,7 +25092,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setbit\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_setbit
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_setbit
                 as *const _zend_internal_arg_info,
@@ -25109,7 +25109,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_setex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_setex
                 as *const _zend_internal_arg_info,
@@ -25126,7 +25126,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setnx\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_setnx
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_setnx
                 as *const _zend_internal_arg_info,
@@ -25143,7 +25143,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setoption\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_setoption
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_setoption
                 as *const _zend_internal_arg_info,
@@ -25160,7 +25160,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setrange\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_setrange
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_setrange
                 as *const _zend_internal_arg_info,
@@ -25177,7 +25177,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sinter\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_sinter
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_sinter
                 as *const _zend_internal_arg_info,
@@ -25194,7 +25194,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sintercard\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_sintercard
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_sintercard
                 as *const _zend_internal_arg_info,
@@ -25211,7 +25211,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sunioncard\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_sunioncard
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_sunioncard
                 as *const _zend_internal_arg_info,
@@ -25228,7 +25228,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sdiffcard\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_sdiffcard
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_sunioncard
                 as *const _zend_internal_arg_info,
@@ -25245,7 +25245,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sinterstore\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_sinterstore
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_del
                 as *const _zend_internal_arg_info,
@@ -25262,7 +25262,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sismember\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_sismember
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_setnx
                 as *const _zend_internal_arg_info,
@@ -25279,7 +25279,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"smismember\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_smismember
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_geohash
                 as *const _zend_internal_arg_info,
@@ -25296,7 +25296,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"slowlog\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_slowlog
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_script
                 as *const _zend_internal_arg_info,
@@ -25313,7 +25313,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"smembers\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_smembers
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_getWithMeta
                 as *const _zend_internal_arg_info,
@@ -25330,7 +25330,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"smove\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_smove
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_smove
                 as *const _zend_internal_arg_info,
@@ -25347,7 +25347,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sort\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_sort
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_sort
                 as *const _zend_internal_arg_info,
@@ -25364,7 +25364,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sort_ro\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_sort_ro
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_sort
                 as *const _zend_internal_arg_info,
@@ -25381,7 +25381,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"spop\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_spop
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_spop
                 as *const _zend_internal_arg_info,
@@ -25398,7 +25398,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"srandmember\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_srandmember
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_spop
                 as *const _zend_internal_arg_info,
@@ -25415,7 +25415,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"srem\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_srem
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_sadd
                 as *const _zend_internal_arg_info,
@@ -25432,7 +25432,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sscan\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_sscan
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_sscan
                 as *const _zend_internal_arg_info,
@@ -25449,7 +25449,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"strlen\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_strlen
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_expiretime
                 as *const _zend_internal_arg_info,
@@ -25466,7 +25466,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"subscribe\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_subscribe
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_subscribe
                 as *const _zend_internal_arg_info,
@@ -25483,7 +25483,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sunion\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_sunion
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_sunion
                 as *const _zend_internal_arg_info,
@@ -25500,7 +25500,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sunionstore\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_sunionstore
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_sdiffstore
                 as *const _zend_internal_arg_info,
@@ -25517,7 +25517,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"time\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_time
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_time
                 as *const _zend_internal_arg_info,
@@ -25534,7 +25534,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ttl\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_ttl
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_expiretime
                 as *const _zend_internal_arg_info,
@@ -25551,7 +25551,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"type\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_type
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_expiretime
                 as *const _zend_internal_arg_info,
@@ -25568,7 +25568,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"unsubscribe\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_unsubscribe
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_unsubscribe
                 as *const _zend_internal_arg_info,
@@ -25585,7 +25585,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"unlink\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_unlink
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_del
                 as *const _zend_internal_arg_info,
@@ -25602,7 +25602,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"unwatch\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_unwatch
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_clearlasterror
                 as *const _zend_internal_arg_info,
@@ -25619,7 +25619,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"watch\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_watch
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_watch
                 as *const _zend_internal_arg_info,
@@ -25636,7 +25636,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"vadd\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_vadd
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_vadd
                 as *const _zend_internal_arg_info,
@@ -25653,7 +25653,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"vsim\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_vsim
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_vsim
                 as *const _zend_internal_arg_info,
@@ -25670,7 +25670,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"vcard\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_vcard
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_expiretime
                 as *const _zend_internal_arg_info,
@@ -25687,7 +25687,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"vdim\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_vdim
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_expiretime
                 as *const _zend_internal_arg_info,
@@ -25704,7 +25704,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"vinfo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_vinfo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_getWithMeta
                 as *const _zend_internal_arg_info,
@@ -25721,7 +25721,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"vismember\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_vismember
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_vismember
                 as *const _zend_internal_arg_info,
@@ -25738,7 +25738,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"vemb\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_vemb
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_vemb
                 as *const _zend_internal_arg_info,
@@ -25755,7 +25755,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"vrandmember\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_vrandmember
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_vrandmember
                 as *const _zend_internal_arg_info,
@@ -25772,7 +25772,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"vrange\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_vrange
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_vrange
                 as *const _zend_internal_arg_info,
@@ -25789,7 +25789,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"vrem\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_vrem
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_vrem
                 as *const _zend_internal_arg_info,
@@ -25806,7 +25806,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"vlinks\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_vlinks
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_vlinks
                 as *const _zend_internal_arg_info,
@@ -25823,7 +25823,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"vgetattr\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_vgetattr
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_vgetattr
                 as *const _zend_internal_arg_info,
@@ -25840,7 +25840,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"vsetattr\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_vsetattr
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_vsetattr
                 as *const _zend_internal_arg_info,
@@ -25857,7 +25857,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gcra\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_gcra
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_gcra
                 as *const _zend_internal_arg_info,
@@ -25874,7 +25874,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xack\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_xack
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_xack
                 as *const _zend_internal_arg_info,
@@ -25891,7 +25891,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xackdel\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_xackdel
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_xackdel
                 as *const _zend_internal_arg_info,
@@ -25908,7 +25908,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xadd\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_xadd
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_xadd
                 as *const _zend_internal_arg_info,
@@ -25925,7 +25925,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xclaim\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_xclaim
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_xclaim
                 as *const _zend_internal_arg_info,
@@ -25942,7 +25942,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xdel\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_xdel
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_xdel
                 as *const _zend_internal_arg_info,
@@ -25959,7 +25959,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xdelex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_xdelex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_xdelex
                 as *const _zend_internal_arg_info,
@@ -25976,7 +25976,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xgroup\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_xgroup
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_xgroup
                 as *const _zend_internal_arg_info,
@@ -25993,7 +25993,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xautoclaim\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_xautoclaim
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_xautoclaim
                 as *const _zend_internal_arg_info,
@@ -26010,7 +26010,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xinfo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_xinfo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_xinfo
                 as *const _zend_internal_arg_info,
@@ -26027,7 +26027,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xlen\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_xlen
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_expiretime
                 as *const _zend_internal_arg_info,
@@ -26044,7 +26044,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xpending\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_xpending
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_xpending
                 as *const _zend_internal_arg_info,
@@ -26061,7 +26061,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xrange\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_xrange
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_xrange
                 as *const _zend_internal_arg_info,
@@ -26078,7 +26078,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xread\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_xread
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_xread
                 as *const _zend_internal_arg_info,
@@ -26095,7 +26095,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xreadgroup\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_xreadgroup
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_xreadgroup
                 as *const _zend_internal_arg_info,
@@ -26112,7 +26112,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xrevrange\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_xrevrange
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_xrange
                 as *const _zend_internal_arg_info,
@@ -26129,7 +26129,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xtrim\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_xtrim
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_xtrim
                 as *const _zend_internal_arg_info,
@@ -26146,7 +26146,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zadd\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_zadd
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_zadd
                 as *const _zend_internal_arg_info,
@@ -26163,7 +26163,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zcard\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_zcard
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_expiretime
                 as *const _zend_internal_arg_info,
@@ -26180,7 +26180,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zcount\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_zcount
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_zcount
                 as *const _zend_internal_arg_info,
@@ -26197,7 +26197,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zincrby\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_zincrby
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_zincrby
                 as *const _zend_internal_arg_info,
@@ -26214,7 +26214,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zinterstore\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_zinterstore
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_zinterstore
                 as *const _zend_internal_arg_info,
@@ -26231,7 +26231,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zintercard\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_zintercard
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_sintercard
                 as *const _zend_internal_arg_info,
@@ -26248,7 +26248,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zlexcount\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_zlexcount
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_zlexcount
                 as *const _zend_internal_arg_info,
@@ -26265,7 +26265,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zpopmax\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_zpopmax
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_zpopmax
                 as *const _zend_internal_arg_info,
@@ -26282,7 +26282,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zpopmin\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_zpopmin
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_zpopmax
                 as *const _zend_internal_arg_info,
@@ -26299,7 +26299,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zrange\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_zrange
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_zrange
                 as *const _zend_internal_arg_info,
@@ -26316,7 +26316,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zrangestore\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_zrangestore
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_zrangestore
                 as *const _zend_internal_arg_info,
@@ -26333,7 +26333,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zrandmember\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_zrandmember
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_hrandfield
                 as *const _zend_internal_arg_info,
@@ -26350,7 +26350,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zrangebylex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_zrangebylex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_zrangebylex
                 as *const _zend_internal_arg_info,
@@ -26367,7 +26367,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zrangebyscore\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_zrangebyscore
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_zrangebyscore
                 as *const _zend_internal_arg_info,
@@ -26384,7 +26384,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zrank\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_zrank
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_vrem
                 as *const _zend_internal_arg_info,
@@ -26401,7 +26401,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zrem\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_zrem
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_zrem
                 as *const _zend_internal_arg_info,
@@ -26418,7 +26418,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zremrangebylex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_zremrangebylex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_zlexcount
                 as *const _zend_internal_arg_info,
@@ -26435,7 +26435,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zremrangebyrank\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_zremrangebyrank
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_zlexcount
                 as *const _zend_internal_arg_info,
@@ -26452,7 +26452,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zremrangebyscore\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_zremrangebyscore
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_zlexcount
                 as *const _zend_internal_arg_info,
@@ -26469,7 +26469,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zrevrange\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_zrevrange
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_zrevrange
                 as *const _zend_internal_arg_info,
@@ -26486,7 +26486,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zrevrangebylex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_zrevrangebylex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_zrevrangebylex
                 as *const _zend_internal_arg_info,
@@ -26503,7 +26503,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zrevrangebyscore\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_zrevrangebyscore
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_zrevrange
                 as *const _zend_internal_arg_info,
@@ -26520,7 +26520,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zrevrank\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_zrevrank
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_vrem
                 as *const _zend_internal_arg_info,
@@ -26537,7 +26537,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zscan\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_zscan
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_zscan
                 as *const _zend_internal_arg_info,
@@ -26554,7 +26554,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zscore\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_zscore
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_zscore
                 as *const _zend_internal_arg_info,
@@ -26571,7 +26571,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zmscore\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_zmscore
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_zmscore
                 as *const _zend_internal_arg_info,
@@ -26588,7 +26588,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zunionstore\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_zunionstore
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_zinterstore
                 as *const _zend_internal_arg_info,
@@ -26605,7 +26605,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zinter\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_zinter
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_zinter
                 as *const _zend_internal_arg_info,
@@ -26622,7 +26622,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zdiffstore\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_zdiffstore
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_zdiffstore
                 as *const _zend_internal_arg_info,
@@ -26639,7 +26639,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zunion\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_zunion
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_zinter
                 as *const _zend_internal_arg_info,
@@ -26656,7 +26656,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zdiff\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_zdiff
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_zdiff
                 as *const _zend_internal_arg_info,
@@ -26673,7 +26673,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"digest\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisCluster_digest
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisCluster_dump
                 as *const _zend_internal_arg_info,

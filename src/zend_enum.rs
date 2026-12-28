@@ -3001,8 +3001,7 @@ pub unsafe extern "C" fn zend_enum_register_funcs(mut ce: *mut zend_class_entry)
         1 as size_t,
     ) as *mut zend_internal_function;
     (*cases_function).handler =
-        Some(zend_enum_cases_func as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> ())
-            as zif_handler;
+        Some(zend_enum_cases_func);
     (*cases_function).function_name = *zend_known_strings
         .offset(ZEND_STR_CASES as ::core::ffi::c_int as isize)
         as *mut zend_string;
@@ -3020,8 +3019,8 @@ pub unsafe extern "C" fn zend_enum_register_funcs(mut ce: *mut zend_class_entry)
         )
             as *mut zend_internal_function;
         (*from_function).handler = Some(
-            zend_enum_from_func as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
-        ) as zif_handler;
+            zend_enum_from_func,
+        );
         (*from_function).function_name = *zend_known_strings
             .offset(ZEND_STR_FROM as ::core::ffi::c_int as isize)
             as *mut zend_string;
@@ -3042,8 +3041,8 @@ pub unsafe extern "C" fn zend_enum_register_funcs(mut ce: *mut zend_class_entry)
             as *mut zend_internal_function;
         (*try_from_function).handler = Some(
             zend_enum_try_from_func
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
-        ) as zif_handler;
+               ,
+        );
         (*try_from_function).function_name = *zend_known_strings
             .offset(ZEND_STR_TRYFROM as ::core::ffi::c_int as isize)
             as *mut zend_string;
@@ -3980,7 +3979,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"cases\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zend_enum_cases_func
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_UnitEnum_cases as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -3996,7 +3995,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"from\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zend_enum_from_func
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_BackedEnum_from as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -4012,7 +4011,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"tryFrom\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zend_enum_try_from_func
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_BackedEnum_tryFrom as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -4039,7 +4038,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"cases\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zend_enum_cases_func
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_UnitEnum_cases as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)

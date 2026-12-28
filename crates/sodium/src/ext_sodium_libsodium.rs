@@ -11589,7 +11589,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_aead_aes256gcm_is_available
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_aead_aes256gcm_is_available
                 as *const _zend_internal_arg_info,
@@ -11607,7 +11607,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_aead_aes256gcm_decrypt
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_aead_aes256gcm_decrypt
                 as *const _zend_internal_arg_info,
@@ -11625,7 +11625,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_aead_aes256gcm_encrypt
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_aead_aes256gcm_encrypt
                 as *const _zend_internal_arg_info,
@@ -11643,7 +11643,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_aead_aes256gcm_keygen
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_aead_aes256gcm_keygen
                 as *const _zend_internal_arg_info,
@@ -11661,7 +11661,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_aead_chacha20poly1305_decrypt
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_decrypt
                 as *const _zend_internal_arg_info,
@@ -11679,7 +11679,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_aead_chacha20poly1305_encrypt
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_encrypt
                 as *const _zend_internal_arg_info,
@@ -11697,7 +11697,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_aead_chacha20poly1305_keygen
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_keygen
                 as *const _zend_internal_arg_info,
@@ -11715,7 +11715,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_aead_chacha20poly1305_ietf_decrypt
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_decrypt
                 as *const _zend_internal_arg_info,
@@ -11733,7 +11733,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_aead_chacha20poly1305_ietf_encrypt
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_encrypt
                 as *const _zend_internal_arg_info,
@@ -11751,7 +11751,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_aead_chacha20poly1305_ietf_keygen
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_keygen
                 as *const _zend_internal_arg_info,
@@ -11769,7 +11769,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_aead_xchacha20poly1305_ietf_decrypt
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_aead_xchacha20poly1305_ietf_decrypt
                 as *const _zend_internal_arg_info,
@@ -11787,7 +11787,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_aead_xchacha20poly1305_ietf_keygen
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_aead_xchacha20poly1305_ietf_keygen
                 as *const _zend_internal_arg_info,
@@ -11805,7 +11805,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_aead_xchacha20poly1305_ietf_encrypt
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_aead_xchacha20poly1305_ietf_encrypt
                 as *const _zend_internal_arg_info,
@@ -11822,7 +11822,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sodium_crypto_auth\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_auth
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_auth
                 as *const _zend_internal_arg_info,
@@ -11840,7 +11840,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_auth_keygen
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_keygen
                 as *const _zend_internal_arg_info,
@@ -11858,7 +11858,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_auth_verify
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_auth_verify
                 as *const _zend_internal_arg_info,
@@ -11875,7 +11875,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sodium_crypto_box\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_box
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_box
                 as *const _zend_internal_arg_info,
@@ -11893,7 +11893,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_box_keypair
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_keygen
                 as *const _zend_internal_arg_info,
@@ -11911,7 +11911,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_box_seed_keypair
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_box_seed_keypair
                 as *const _zend_internal_arg_info,
@@ -11929,7 +11929,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_box_keypair_from_secretkey_and_publickey
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_box_keypair_from_secretkey_and_publickey
                 as *const _zend_internal_arg_info,
@@ -11947,7 +11947,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_box_open
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_box_open
                 as *const _zend_internal_arg_info,
@@ -11965,7 +11965,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_box_publickey
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_box_publickey
                 as *const _zend_internal_arg_info,
@@ -11983,7 +11983,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_box_publickey_from_secretkey
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_box_publickey_from_secretkey
                 as *const _zend_internal_arg_info,
@@ -12001,7 +12001,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_box_seal
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_box_seal
                 as *const _zend_internal_arg_info,
@@ -12019,7 +12019,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_box_seal_open
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_box_seal_open
                 as *const _zend_internal_arg_info,
@@ -12037,7 +12037,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_box_secretkey
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_box_publickey
                 as *const _zend_internal_arg_info,
@@ -12055,7 +12055,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_core_ristretto255_add
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_add
                 as *const _zend_internal_arg_info,
@@ -12073,7 +12073,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_core_ristretto255_from_hash
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_from_hash
                 as *const _zend_internal_arg_info,
@@ -12091,7 +12091,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_core_ristretto255_is_valid_point
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_is_valid_point
                 as *const _zend_internal_arg_info,
@@ -12109,7 +12109,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_core_ristretto255_random
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_random
                 as *const _zend_internal_arg_info,
@@ -12127,7 +12127,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_core_ristretto255_scalar_add
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_scalar_add
                 as *const _zend_internal_arg_info,
@@ -12145,7 +12145,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_core_ristretto255_scalar_complement
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_from_hash
                 as *const _zend_internal_arg_info,
@@ -12163,7 +12163,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_core_ristretto255_scalar_invert
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_from_hash
                 as *const _zend_internal_arg_info,
@@ -12181,7 +12181,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_core_ristretto255_scalar_mul
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_scalar_add
                 as *const _zend_internal_arg_info,
@@ -12199,7 +12199,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_core_ristretto255_scalar_negate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_from_hash
                 as *const _zend_internal_arg_info,
@@ -12217,7 +12217,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_core_ristretto255_scalar_random
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_random
                 as *const _zend_internal_arg_info,
@@ -12235,7 +12235,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_core_ristretto255_scalar_reduce
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_from_hash
                 as *const _zend_internal_arg_info,
@@ -12253,7 +12253,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_core_ristretto255_scalar_sub
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_scalar_add
                 as *const _zend_internal_arg_info,
@@ -12271,7 +12271,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_core_ristretto255_sub
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_add
                 as *const _zend_internal_arg_info,
@@ -12289,7 +12289,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_kx_keypair
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_keygen
                 as *const _zend_internal_arg_info,
@@ -12307,7 +12307,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_kx_publickey
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_box_publickey
                 as *const _zend_internal_arg_info,
@@ -12325,7 +12325,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_kx_secretkey
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_box_publickey
                 as *const _zend_internal_arg_info,
@@ -12343,7 +12343,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_kx_seed_keypair
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_box_seed_keypair
                 as *const _zend_internal_arg_info,
@@ -12361,7 +12361,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_kx_client_session_keys
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_kx_client_session_keys
                 as *const _zend_internal_arg_info,
@@ -12379,7 +12379,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_kx_server_session_keys
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_kx_server_session_keys
                 as *const _zend_internal_arg_info,
@@ -12397,7 +12397,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_generichash
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_generichash
                 as *const _zend_internal_arg_info,
@@ -12415,7 +12415,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_generichash_keygen
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_keygen
                 as *const _zend_internal_arg_info,
@@ -12433,7 +12433,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_generichash_init
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_generichash_init
                 as *const _zend_internal_arg_info,
@@ -12451,7 +12451,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_generichash_update
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_generichash_update
                 as *const _zend_internal_arg_info,
@@ -12469,7 +12469,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_generichash_final
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_generichash_final
                 as *const _zend_internal_arg_info,
@@ -12487,7 +12487,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_kdf_derive_from_key
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_kdf_derive_from_key
                 as *const _zend_internal_arg_info,
@@ -12505,7 +12505,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_kdf_keygen
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_keygen
                 as *const _zend_internal_arg_info,
@@ -12522,7 +12522,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sodium_crypto_pwhash\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_pwhash
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_pwhash
                 as *const _zend_internal_arg_info,
@@ -12540,7 +12540,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_pwhash_str
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_pwhash_str
                 as *const _zend_internal_arg_info,
@@ -12558,7 +12558,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_pwhash_str_verify
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_pwhash_str_verify
                 as *const _zend_internal_arg_info,
@@ -12576,7 +12576,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_pwhash_str_needs_rehash
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_pwhash_str_needs_rehash
                 as *const _zend_internal_arg_info,
@@ -12594,7 +12594,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_pwhash_scryptsalsa208sha256
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_pwhash_scryptsalsa208sha256
                 as *const _zend_internal_arg_info,
@@ -12612,7 +12612,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_pwhash_scryptsalsa208sha256_str
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_pwhash_scryptsalsa208sha256_str
                 as *const _zend_internal_arg_info,
@@ -12630,7 +12630,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_pwhash_scryptsalsa208sha256_str_verify
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_pwhash_scryptsalsa208sha256_str_verify
                 as *const _zend_internal_arg_info,
@@ -12648,7 +12648,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_scalarmult
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_scalarmult
                 as *const _zend_internal_arg_info,
@@ -12666,7 +12666,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_scalarmult_ristretto255
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_scalarmult_ristretto255
                 as *const _zend_internal_arg_info,
@@ -12684,7 +12684,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_scalarmult_ristretto255_base
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_scalarmult_ristretto255_base
                 as *const _zend_internal_arg_info,
@@ -12702,7 +12702,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_secretbox
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_secretbox
                 as *const _zend_internal_arg_info,
@@ -12720,7 +12720,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_secretbox_keygen
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_keygen
                 as *const _zend_internal_arg_info,
@@ -12738,7 +12738,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_secretbox_open
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_secretbox_open
                 as *const _zend_internal_arg_info,
@@ -12756,7 +12756,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_secretstream_xchacha20poly1305_keygen
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_secretstream_xchacha20poly1305_keygen
                 as *const _zend_internal_arg_info,
@@ -12774,7 +12774,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_secretstream_xchacha20poly1305_init_push
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_secretstream_xchacha20poly1305_init_push
                 as *const _zend_internal_arg_info,
@@ -12792,7 +12792,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_secretstream_xchacha20poly1305_push
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_secretstream_xchacha20poly1305_push
                 as *const _zend_internal_arg_info,
@@ -12810,7 +12810,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_secretstream_xchacha20poly1305_init_pull
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_secretstream_xchacha20poly1305_init_pull
                 as *const _zend_internal_arg_info,
@@ -12828,7 +12828,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_secretstream_xchacha20poly1305_pull
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_secretstream_xchacha20poly1305_pull
                 as *const _zend_internal_arg_info,
@@ -12846,7 +12846,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_secretstream_xchacha20poly1305_rekey
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_secretstream_xchacha20poly1305_rekey
                 as *const _zend_internal_arg_info,
@@ -12864,7 +12864,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_shorthash
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_auth
                 as *const _zend_internal_arg_info,
@@ -12882,7 +12882,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_shorthash_keygen
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_keygen
                 as *const _zend_internal_arg_info,
@@ -12899,7 +12899,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sodium_crypto_sign\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_sign
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_sign
                 as *const _zend_internal_arg_info,
@@ -12917,7 +12917,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_sign_detached
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_sign
                 as *const _zend_internal_arg_info,
@@ -12935,7 +12935,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_sign_ed25519_pk_to_curve25519
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_sign_ed25519_pk_to_curve25519
                 as *const _zend_internal_arg_info,
@@ -12953,7 +12953,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_sign_ed25519_sk_to_curve25519
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_box_publickey_from_secretkey
                 as *const _zend_internal_arg_info,
@@ -12971,7 +12971,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_sign_keypair
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_keygen
                 as *const _zend_internal_arg_info,
@@ -12989,7 +12989,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_sign_keypair_from_secretkey_and_publickey
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_box_keypair_from_secretkey_and_publickey
                 as *const _zend_internal_arg_info,
@@ -13007,7 +13007,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_sign_open
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_sign_open
                 as *const _zend_internal_arg_info,
@@ -13025,7 +13025,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_sign_publickey
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_box_publickey
                 as *const _zend_internal_arg_info,
@@ -13043,7 +13043,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_sign_secretkey
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_box_publickey
                 as *const _zend_internal_arg_info,
@@ -13061,7 +13061,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_sign_publickey_from_secretkey
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_box_publickey_from_secretkey
                 as *const _zend_internal_arg_info,
@@ -13079,7 +13079,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_sign_seed_keypair
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_box_seed_keypair
                 as *const _zend_internal_arg_info,
@@ -13097,7 +13097,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_sign_verify_detached
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_sign_verify_detached
                 as *const _zend_internal_arg_info,
@@ -13114,7 +13114,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sodium_crypto_stream\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_stream
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_stream
                 as *const _zend_internal_arg_info,
@@ -13132,7 +13132,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_stream_keygen
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_keygen
                 as *const _zend_internal_arg_info,
@@ -13150,7 +13150,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_stream_xor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_secretbox
                 as *const _zend_internal_arg_info,
@@ -13168,7 +13168,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_stream_xchacha20
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_stream_xchacha20
                 as *const _zend_internal_arg_info,
@@ -13186,7 +13186,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_stream_xchacha20_keygen
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_stream_xchacha20_keygen
                 as *const _zend_internal_arg_info,
@@ -13204,7 +13204,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_stream_xchacha20_xor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_stream_xchacha20_xor
                 as *const _zend_internal_arg_info,
@@ -13222,7 +13222,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_stream_xchacha20_xor_ic
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_stream_xchacha20_xor_ic
                 as *const _zend_internal_arg_info,
@@ -13239,7 +13239,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sodium_add\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_add
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_add as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -13255,7 +13255,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sodium_compare\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_compare
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_compare
                 as *const _zend_internal_arg_info,
@@ -13272,7 +13272,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sodium_increment\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_increment
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_increment
                 as *const _zend_internal_arg_info,
@@ -13289,7 +13289,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sodium_memcmp\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_memcmp
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_compare
                 as *const _zend_internal_arg_info,
@@ -13306,7 +13306,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sodium_memzero\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_memzero
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_increment
                 as *const _zend_internal_arg_info,
@@ -13323,7 +13323,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sodium_pad\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_pad
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_pad as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -13339,7 +13339,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sodium_unpad\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_unpad
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_pad as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -13355,7 +13355,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sodium_bin2hex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_bin2hex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_bin2hex
                 as *const _zend_internal_arg_info,
@@ -13372,7 +13372,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sodium_hex2bin\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_hex2bin
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_hex2bin
                 as *const _zend_internal_arg_info,
@@ -13389,7 +13389,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sodium_bin2base64\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_bin2base64
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_bin2base64
                 as *const _zend_internal_arg_info,
@@ -13406,7 +13406,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sodium_base642bin\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_base642bin
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_base642bin
                 as *const _zend_internal_arg_info,
@@ -13424,7 +13424,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_sodium_crypto_box_publickey_from_secretkey
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_sodium_crypto_box_publickey_from_secretkey
                 as *const _zend_internal_arg_info,

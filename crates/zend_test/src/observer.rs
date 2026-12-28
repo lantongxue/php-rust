@@ -1309,7 +1309,7 @@ unsafe extern "C" fn observer_fcall_init(
             ),
             end: Some(
                 observer_end
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
         }
     } else if php_zend_type_core::ptr_is_present((*fbc).common.function_name.is_null()) {
@@ -1320,7 +1320,7 @@ unsafe extern "C" fn observer_fcall_init(
                 ),
                 end: Some(
                     observer_end
-                        as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                       ,
                 ),
             }
         } else if zend_hash_exists(
@@ -1333,7 +1333,7 @@ unsafe extern "C" fn observer_fcall_init(
                 ),
                 end: Some(
                     observer_end
-                        as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                       ,
                 ),
             }
         }
@@ -1344,7 +1344,7 @@ unsafe extern "C" fn observer_fcall_init(
             ),
             end: Some(
                 observer_end
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
         }
     }
@@ -1839,7 +1839,7 @@ pub unsafe extern "C" fn zend_test_observer_init(
         zend_test_prev_execute_internal = zend_execute_internal;
         zend_execute_internal = Some(
             zend_test_execute_internal
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+               ,
         ) as Option<unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> ()>;
     }
     if php_zend_type_core::value_is_nonzero(zend_test_globals.observer_set_vm_interrupt_on_begin)

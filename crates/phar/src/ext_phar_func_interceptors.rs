@@ -3266,8 +3266,8 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         phar_globals.orig_fopen = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_fopen
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
-        ) as zif_handler;
+               ,
+        );
     }
     phar_globals.orig_file_get_contents = None;
     orig = zend_hash_str_find_ptr(
@@ -3280,8 +3280,8 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         phar_globals.orig_file_get_contents = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_file_get_contents
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
-        ) as zif_handler;
+               ,
+        );
     }
     phar_globals.orig_is_file = None;
     orig = zend_hash_str_find_ptr(
@@ -3294,8 +3294,8 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         phar_globals.orig_is_file = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_is_file
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
-        ) as zif_handler;
+               ,
+        );
     }
     phar_globals.orig_is_link = None;
     orig = zend_hash_str_find_ptr(
@@ -3308,8 +3308,8 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         phar_globals.orig_is_link = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_is_link
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
-        ) as zif_handler;
+               ,
+        );
     }
     phar_globals.orig_is_dir = None;
     orig = zend_hash_str_find_ptr(
@@ -3322,8 +3322,8 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         phar_globals.orig_is_dir = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_is_dir
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
-        ) as zif_handler;
+               ,
+        );
     }
     phar_globals.orig_opendir = None;
     orig = zend_hash_str_find_ptr(
@@ -3336,8 +3336,8 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         phar_globals.orig_opendir = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_opendir
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
-        ) as zif_handler;
+               ,
+        );
     }
     phar_globals.orig_file_exists = None;
     orig = zend_hash_str_find_ptr(
@@ -3350,8 +3350,8 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         phar_globals.orig_file_exists = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_file_exists
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
-        ) as zif_handler;
+               ,
+        );
     }
     phar_globals.orig_fileperms = None;
     orig = zend_hash_str_find_ptr(
@@ -3364,8 +3364,8 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         phar_globals.orig_fileperms = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_fileperms
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
-        ) as zif_handler;
+               ,
+        );
     }
     phar_globals.orig_fileinode = None;
     orig = zend_hash_str_find_ptr(
@@ -3378,8 +3378,8 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         phar_globals.orig_fileinode = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_fileinode
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
-        ) as zif_handler;
+               ,
+        );
     }
     phar_globals.orig_filesize = None;
     orig = zend_hash_str_find_ptr(
@@ -3392,8 +3392,8 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         phar_globals.orig_filesize = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_filesize
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
-        ) as zif_handler;
+               ,
+        );
     }
     phar_globals.orig_fileowner = None;
     orig = zend_hash_str_find_ptr(
@@ -3406,8 +3406,8 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         phar_globals.orig_fileowner = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_fileowner
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
-        ) as zif_handler;
+               ,
+        );
     }
     phar_globals.orig_filegroup = None;
     orig = zend_hash_str_find_ptr(
@@ -3420,8 +3420,8 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         phar_globals.orig_filegroup = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_filegroup
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
-        ) as zif_handler;
+               ,
+        );
     }
     phar_globals.orig_fileatime = None;
     orig = zend_hash_str_find_ptr(
@@ -3434,8 +3434,8 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         phar_globals.orig_fileatime = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_fileatime
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
-        ) as zif_handler;
+               ,
+        );
     }
     phar_globals.orig_filemtime = None;
     orig = zend_hash_str_find_ptr(
@@ -3448,8 +3448,8 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         phar_globals.orig_filemtime = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_filemtime
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
-        ) as zif_handler;
+               ,
+        );
     }
     phar_globals.orig_filectime = None;
     orig = zend_hash_str_find_ptr(
@@ -3462,8 +3462,8 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         phar_globals.orig_filectime = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_filectime
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
-        ) as zif_handler;
+               ,
+        );
     }
     phar_globals.orig_filetype = None;
     orig = zend_hash_str_find_ptr(
@@ -3476,8 +3476,8 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         phar_globals.orig_filetype = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_filetype
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
-        ) as zif_handler;
+               ,
+        );
     }
     phar_globals.orig_is_writable = None;
     orig = zend_hash_str_find_ptr(
@@ -3490,8 +3490,8 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         phar_globals.orig_is_writable = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_is_writable
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
-        ) as zif_handler;
+               ,
+        );
     }
     phar_globals.orig_is_readable = None;
     orig = zend_hash_str_find_ptr(
@@ -3504,8 +3504,8 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         phar_globals.orig_is_readable = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_is_readable
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
-        ) as zif_handler;
+               ,
+        );
     }
     phar_globals.orig_is_executable = None;
     orig = zend_hash_str_find_ptr(
@@ -3518,8 +3518,8 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         phar_globals.orig_is_executable = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_is_executable
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
-        ) as zif_handler;
+               ,
+        );
     }
     phar_globals.orig_lstat = None;
     orig = zend_hash_str_find_ptr(
@@ -3532,8 +3532,8 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         phar_globals.orig_lstat = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_lstat
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
-        ) as zif_handler;
+               ,
+        );
     }
     phar_globals.orig_stat = None;
     orig = zend_hash_str_find_ptr(
@@ -3546,8 +3546,8 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         phar_globals.orig_stat = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_stat
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
-        ) as zif_handler;
+               ,
+        );
     }
     phar_globals.orig_readfile = None;
     orig = zend_hash_str_find_ptr(
@@ -3560,8 +3560,8 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         phar_globals.orig_readfile = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_readfile
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
-        ) as zif_handler;
+               ,
+        );
     }
     phar_globals.intercepted = false;
 }

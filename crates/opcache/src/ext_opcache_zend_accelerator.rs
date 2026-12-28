@@ -7111,8 +7111,7 @@ unsafe extern "C" fn accel_post_startup() -> zend_result {
     if php_zend_type_core::ptr_is_present(func.is_null()) && (*func).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_FUNCTION {
         orig_chdir = (*func).internal_function.handler;
         (*func).internal_function.handler =
-            Some(zif_accel_chdir as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> ())
-                as zif_handler;
+            Some(zif_accel_chdir);
     }
     accel_globals.cwd = ::core::ptr::null_mut::<zend_string>();
     accel_globals.include_path = ::core::ptr::null_mut::<zend_string>();
@@ -10663,9 +10662,8 @@ pub unsafe extern "C" fn accel_override_chdir() {
         // On the first request accel_post_startup already installed
         // the override on this same table; re-saving it as
         // orig_chdir would make zif_accel_chdir call itself.
-        let accel_handler =
-            Some(zif_accel_chdir as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> ())
-                as zif_handler;
+        let accel_handler: zif_handler =
+            Some(zif_accel_chdir);
         if (*func).internal_function.handler != accel_handler {
             orig_chdir = (*func).internal_function.handler;
             (*func).internal_function.handler = accel_handler;

@@ -9798,7 +9798,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"clone\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_clone as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_clone,
             ),
             arg_info: &raw const arginfo_clone as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -9811,7 +9811,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"exit\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_exit as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_exit,
             ),
             arg_info: &raw const arginfo_exit as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -9824,7 +9824,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"die\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_exit as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_exit,
             ),
             arg_info: &raw const arginfo_exit as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -9837,7 +9837,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"zend_version\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_zend_version as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_zend_version,
             ),
             arg_info: &raw const arginfo_zend_version as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -9850,7 +9850,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"func_num_args\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_func_num_args as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_func_num_args,
             ),
             arg_info: &raw const arginfo_func_num_args as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -9863,7 +9863,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"func_get_arg\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_func_get_arg as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_func_get_arg,
             ),
             arg_info: &raw const arginfo_func_get_arg as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -9876,7 +9876,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"func_get_args\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_func_get_args as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_func_get_args,
             ),
             arg_info: &raw const arginfo_func_get_args as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -9889,7 +9889,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"strlen\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_strlen as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_strlen,
             ),
             arg_info: &raw const arginfo_strlen as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -9902,7 +9902,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"strcmp\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_strcmp as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_strcmp,
             ),
             arg_info: &raw const arginfo_strcmp as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -9915,7 +9915,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"strncmp\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_strncmp as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_strncmp,
             ),
             arg_info: &raw const arginfo_strncmp as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -9928,7 +9928,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"strcasecmp\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_strcasecmp as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_strcasecmp,
             ),
             arg_info: &raw const arginfo_strcmp as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -9941,7 +9941,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"strncasecmp\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_strncasecmp as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_strncasecmp,
             ),
             arg_info: &raw const arginfo_strncmp as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -9955,7 +9955,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"error_reporting\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_error_reporting
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_error_reporting as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -9968,7 +9968,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"define\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_define as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_define,
             ),
             arg_info: &raw const arginfo_define as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -9981,7 +9981,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"defined\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_defined as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_defined,
             ),
             arg_info: &raw const arginfo_defined as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -9994,7 +9994,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"get_class\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_get_class as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_get_class,
             ),
             arg_info: &raw const arginfo_get_class as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -10008,7 +10008,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"get_called_class\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_get_called_class
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zend_version as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -10022,7 +10022,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"get_parent_class\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_get_parent_class
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_get_parent_class as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -10035,7 +10035,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"is_subclass_of\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_is_subclass_of as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_is_subclass_of,
             ),
             arg_info: &raw const arginfo_is_subclass_of as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -10048,7 +10048,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"is_a\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_is_a as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_is_a,
             ),
             arg_info: &raw const arginfo_is_a as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -10061,7 +10061,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"get_class_vars\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_get_class_vars as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_get_class_vars,
             ),
             arg_info: &raw const arginfo_get_class_vars as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -10075,7 +10075,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"get_object_vars\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_get_object_vars
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_get_object_vars as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -10089,7 +10089,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"get_mangled_object_vars\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_get_mangled_object_vars
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_get_object_vars as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -10103,7 +10103,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"get_class_methods\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_get_class_methods
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_get_class_methods as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -10116,7 +10116,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"method_exists\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_method_exists as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_method_exists,
             ),
             arg_info: &raw const arginfo_method_exists as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -10130,7 +10130,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"property_exists\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_property_exists
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_property_exists as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -10144,7 +10144,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"class_exists\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_class_exists as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_class_exists,
             ),
             arg_info: &raw const arginfo_class_exists as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -10159,7 +10159,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"interface_exists\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_interface_exists
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_interface_exists as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -10172,7 +10172,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"trait_exists\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_trait_exists as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_trait_exists,
             ),
             arg_info: &raw const arginfo_trait_exists as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -10185,7 +10185,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"enum_exists\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_enum_exists as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_enum_exists,
             ),
             arg_info: &raw const arginfo_enum_exists as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -10199,7 +10199,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"function_exists\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_function_exists
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_function_exists as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -10212,7 +10212,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"class_alias\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_class_alias as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_class_alias,
             ),
             arg_info: &raw const arginfo_class_alias as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -10226,7 +10226,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"get_included_files\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_get_included_files
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_func_get_args as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -10240,7 +10240,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"get_required_files\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_get_included_files
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_func_get_args as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -10253,7 +10253,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"trigger_error\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_trigger_error as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_trigger_error,
             ),
             arg_info: &raw const arginfo_trigger_error as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -10266,7 +10266,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"user_error\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_trigger_error as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_trigger_error,
             ),
             arg_info: &raw const arginfo_trigger_error as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -10280,7 +10280,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"set_error_handler\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_set_error_handler
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_set_error_handler as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -10294,7 +10294,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"restore_error_handler\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_restore_error_handler
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_restore_error_handler as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -10308,7 +10308,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"get_error_handler\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_get_error_handler
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_get_error_handler as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -10322,7 +10322,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"set_exception_handler\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_set_exception_handler
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_set_exception_handler as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -10336,7 +10336,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"restore_exception_handler\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_restore_exception_handler
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_restore_error_handler as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -10350,7 +10350,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"get_exception_handler\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_get_exception_handler
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_get_error_handler as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -10364,7 +10364,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"get_declared_classes\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_get_declared_classes
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_func_get_args as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -10378,7 +10378,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"get_declared_traits\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_get_declared_traits
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_func_get_args as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -10392,7 +10392,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"get_declared_interfaces\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_get_declared_interfaces
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_func_get_args as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -10406,7 +10406,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"get_defined_functions\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_get_defined_functions
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_get_defined_functions as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -10420,7 +10420,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"get_defined_vars\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_get_defined_vars
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_func_get_args as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -10434,7 +10434,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"get_resource_type\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_get_resource_type
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_get_resource_type as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -10448,7 +10448,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"get_resource_id\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_get_resource_id
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_get_resource_id as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -10461,7 +10461,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"get_resources\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_get_resources as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_get_resources,
             ),
             arg_info: &raw const arginfo_get_resources as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -10475,7 +10475,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"get_loaded_extensions\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_get_loaded_extensions
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_get_loaded_extensions as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -10489,7 +10489,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"get_defined_constants\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_get_defined_constants
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_get_defined_constants as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -10503,7 +10503,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"debug_backtrace\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_debug_backtrace
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_debug_backtrace as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -10517,7 +10517,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"debug_print_backtrace\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_debug_print_backtrace
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_debug_print_backtrace as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -10531,7 +10531,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"extension_loaded\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_extension_loaded
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_extension_loaded as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -10545,7 +10545,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"get_extension_funcs\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_get_extension_funcs
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_get_extension_funcs as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -10558,7 +10558,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"gc_mem_caches\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_gc_mem_caches as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_gc_mem_caches,
             ),
             arg_info: &raw const arginfo_func_num_args as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -10572,7 +10572,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gc_collect_cycles\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gc_collect_cycles
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_func_num_args as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -10585,7 +10585,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"gc_enabled\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_gc_enabled as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_gc_enabled,
             ),
             arg_info: &raw const arginfo_gc_enabled as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -10598,7 +10598,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"gc_enable\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_gc_enable as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_gc_enable,
             ),
             arg_info: &raw const arginfo_gc_enable as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -10611,7 +10611,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"gc_disable\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_gc_disable as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_gc_disable,
             ),
             arg_info: &raw const arginfo_gc_enable as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -10624,7 +10624,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"gc_status\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_gc_status as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_gc_status,
             ),
             arg_info: &raw const arginfo_func_get_args as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)

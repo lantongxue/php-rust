@@ -1418,7 +1418,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"ctype_alnum\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_ctype_alnum as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_ctype_alnum,
             ),
             arg_info: &raw const arginfo_ctype_alnum as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -1431,7 +1431,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"ctype_alpha\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_ctype_alpha as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_ctype_alpha,
             ),
             arg_info: &raw const arginfo_ctype_alnum as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -1444,7 +1444,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"ctype_cntrl\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_ctype_cntrl as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_ctype_cntrl,
             ),
             arg_info: &raw const arginfo_ctype_alnum as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -1457,7 +1457,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"ctype_digit\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_ctype_digit as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_ctype_digit,
             ),
             arg_info: &raw const arginfo_ctype_alnum as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -1470,7 +1470,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"ctype_lower\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_ctype_lower as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_ctype_lower,
             ),
             arg_info: &raw const arginfo_ctype_alnum as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -1483,7 +1483,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"ctype_graph\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_ctype_graph as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_ctype_graph,
             ),
             arg_info: &raw const arginfo_ctype_alnum as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -1496,7 +1496,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"ctype_print\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_ctype_print as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_ctype_print,
             ),
             arg_info: &raw const arginfo_ctype_alnum as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -1509,7 +1509,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"ctype_punct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_ctype_punct as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_ctype_punct,
             ),
             arg_info: &raw const arginfo_ctype_alnum as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -1522,7 +1522,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"ctype_space\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_ctype_space as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_ctype_space,
             ),
             arg_info: &raw const arginfo_ctype_alnum as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -1535,7 +1535,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"ctype_upper\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_ctype_upper as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_ctype_upper,
             ),
             arg_info: &raw const arginfo_ctype_alnum as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -1548,7 +1548,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"ctype_xdigit\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_ctype_xdigit as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_ctype_xdigit,
             ),
             arg_info: &raw const arginfo_ctype_alnum as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)

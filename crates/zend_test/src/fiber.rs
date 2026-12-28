@@ -1695,7 +1695,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim__ZendTestFiber___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class__ZendTestFiber___construct
                 as *const _zend_internal_arg_info,
@@ -1712,7 +1712,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"start\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim__ZendTestFiber_start
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class__ZendTestFiber_start
                 as *const _zend_internal_arg_info,
@@ -1729,7 +1729,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"resume\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim__ZendTestFiber_resume
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class__ZendTestFiber_resume
                 as *const _zend_internal_arg_info,
@@ -1746,7 +1746,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pipeTo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim__ZendTestFiber_pipeTo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class__ZendTestFiber_pipeTo
                 as *const _zend_internal_arg_info,
@@ -1763,7 +1763,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"suspend\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim__ZendTestFiber_suspend
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class__ZendTestFiber_resume
                 as *const _zend_internal_arg_info,

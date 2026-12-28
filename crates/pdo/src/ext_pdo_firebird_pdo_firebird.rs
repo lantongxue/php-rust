@@ -1414,7 +1414,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getApiVersion\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_Pdo_Firebird_getApiVersion
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_Pdo_Firebird_getApiVersion
                 as *const _zend_internal_arg_info,

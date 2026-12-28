@@ -13325,7 +13325,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"open\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_open
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_open
                 as *const _zend_internal_arg_info,
@@ -13342,7 +13342,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setPassword\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_setPassword
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_setPassword
                 as *const _zend_internal_arg_info,
@@ -13359,7 +13359,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"close\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_close
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_close
                 as *const _zend_internal_arg_info,
@@ -13376,7 +13376,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"count\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_count
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_count
                 as *const _zend_internal_arg_info,
@@ -13393,7 +13393,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getStatusString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_getStatusString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_getStatusString
                 as *const _zend_internal_arg_info,
@@ -13410,7 +13410,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"clearError\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_clearError
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_clearError
                 as *const _zend_internal_arg_info,
@@ -13427,7 +13427,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"addEmptyDir\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_addEmptyDir
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_addEmptyDir
                 as *const _zend_internal_arg_info,
@@ -13444,7 +13444,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"addFromString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_addFromString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_addFromString
                 as *const _zend_internal_arg_info,
@@ -13461,7 +13461,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"addFile\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_addFile
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_addFile
                 as *const _zend_internal_arg_info,
@@ -13478,7 +13478,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"replaceFile\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_replaceFile
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_replaceFile
                 as *const _zend_internal_arg_info,
@@ -13495,7 +13495,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"addGlob\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_addGlob
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_addGlob
                 as *const _zend_internal_arg_info,
@@ -13512,7 +13512,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"addPattern\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_addPattern
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_addPattern
                 as *const _zend_internal_arg_info,
@@ -13529,7 +13529,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"renameIndex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_renameIndex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_renameIndex
                 as *const _zend_internal_arg_info,
@@ -13546,7 +13546,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"renameName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_renameName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_renameName
                 as *const _zend_internal_arg_info,
@@ -13563,7 +13563,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setArchiveComment\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_setArchiveComment
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_setArchiveComment
                 as *const _zend_internal_arg_info,
@@ -13580,7 +13580,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getArchiveComment\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_getArchiveComment
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_getArchiveComment
                 as *const _zend_internal_arg_info,
@@ -13597,7 +13597,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setArchiveFlag\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_setArchiveFlag
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_setArchiveFlag
                 as *const _zend_internal_arg_info,
@@ -13614,7 +13614,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getArchiveFlag\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_getArchiveFlag
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_getArchiveFlag
                 as *const _zend_internal_arg_info,
@@ -13631,7 +13631,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setCommentIndex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_setCommentIndex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_setCommentIndex
                 as *const _zend_internal_arg_info,
@@ -13648,7 +13648,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setCommentName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_setCommentName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_setCommentName
                 as *const _zend_internal_arg_info,
@@ -13665,7 +13665,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setMtimeIndex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_setMtimeIndex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_setMtimeIndex
                 as *const _zend_internal_arg_info,
@@ -13682,7 +13682,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setMtimeName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_setMtimeName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_setMtimeName
                 as *const _zend_internal_arg_info,
@@ -13699,7 +13699,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getCommentIndex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_getCommentIndex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_getCommentIndex
                 as *const _zend_internal_arg_info,
@@ -13716,7 +13716,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getCommentName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_getCommentName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_getCommentName
                 as *const _zend_internal_arg_info,
@@ -13733,7 +13733,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"deleteIndex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_deleteIndex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_deleteIndex
                 as *const _zend_internal_arg_info,
@@ -13750,7 +13750,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"deleteName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_deleteName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_deleteName
                 as *const _zend_internal_arg_info,
@@ -13767,7 +13767,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"statName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_statName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_statName
                 as *const _zend_internal_arg_info,
@@ -13784,7 +13784,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"statIndex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_statIndex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_statIndex
                 as *const _zend_internal_arg_info,
@@ -13801,7 +13801,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"locateName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_locateName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_locateName
                 as *const _zend_internal_arg_info,
@@ -13818,7 +13818,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getNameIndex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_getNameIndex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_getCommentIndex
                 as *const _zend_internal_arg_info,
@@ -13835,7 +13835,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"unchangeArchive\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_unchangeArchive
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_close
                 as *const _zend_internal_arg_info,
@@ -13852,7 +13852,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"unchangeAll\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_unchangeAll
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_close
                 as *const _zend_internal_arg_info,
@@ -13869,7 +13869,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"unchangeIndex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_unchangeIndex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_deleteIndex
                 as *const _zend_internal_arg_info,
@@ -13886,7 +13886,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"unchangeName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_unchangeName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_deleteName
                 as *const _zend_internal_arg_info,
@@ -13903,7 +13903,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"extractTo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_extractTo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_extractTo
                 as *const _zend_internal_arg_info,
@@ -13920,7 +13920,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFromName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_getFromName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_getFromName
                 as *const _zend_internal_arg_info,
@@ -13937,7 +13937,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFromIndex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_getFromIndex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_getFromIndex
                 as *const _zend_internal_arg_info,
@@ -13954,7 +13954,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getStreamIndex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_getStreamIndex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_getStreamIndex
                 as *const _zend_internal_arg_info,
@@ -13971,7 +13971,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getStreamName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_getStreamName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_getStreamName
                 as *const _zend_internal_arg_info,
@@ -13988,7 +13988,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getStream\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_getStream
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_getStream
                 as *const _zend_internal_arg_info,
@@ -14006,7 +14006,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_setExternalAttributesName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_setExternalAttributesName
                 as *const _zend_internal_arg_info,
@@ -14024,7 +14024,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_setExternalAttributesIndex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_setExternalAttributesIndex
                 as *const _zend_internal_arg_info,
@@ -14042,7 +14042,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_getExternalAttributesName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_getExternalAttributesName
                 as *const _zend_internal_arg_info,
@@ -14060,7 +14060,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_getExternalAttributesIndex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_getExternalAttributesIndex
                 as *const _zend_internal_arg_info,
@@ -14077,7 +14077,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setCompressionName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_setCompressionName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_setCompressionName
                 as *const _zend_internal_arg_info,
@@ -14094,7 +14094,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setCompressionIndex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_setCompressionIndex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_setCompressionIndex
                 as *const _zend_internal_arg_info,
@@ -14111,7 +14111,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setEncryptionName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_setEncryptionName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_setEncryptionName
                 as *const _zend_internal_arg_info,
@@ -14128,7 +14128,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setEncryptionIndex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_setEncryptionIndex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_setEncryptionIndex
                 as *const _zend_internal_arg_info,
@@ -14146,7 +14146,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_registerProgressCallback
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_registerProgressCallback
                 as *const _zend_internal_arg_info,
@@ -14164,7 +14164,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_registerCancelCallback
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_registerCancelCallback
                 as *const _zend_internal_arg_info,
@@ -14182,7 +14182,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_isCompressionMethodSupported
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_isCompressionMethodSupported
                 as *const _zend_internal_arg_info,
@@ -14201,7 +14201,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_ZipArchive_isEncryptionMethodSupported
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_ZipArchive_isCompressionMethodSupported
                 as *const _zend_internal_arg_info,
@@ -20926,7 +20926,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zip_open\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zip_open
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zip_open as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -20942,7 +20942,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zip_close\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zip_close
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zip_close as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -20958,7 +20958,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zip_read\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zip_read
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zip_read as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -20974,7 +20974,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zip_entry_open\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zip_entry_open
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zip_entry_open
                 as *const _zend_internal_arg_info,
@@ -20991,7 +20991,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zip_entry_close\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zip_entry_close
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zip_entry_close
                 as *const _zend_internal_arg_info,
@@ -21008,7 +21008,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zip_entry_read\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zip_entry_read
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zip_entry_read
                 as *const _zend_internal_arg_info,
@@ -21025,7 +21025,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zip_entry_name\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zip_entry_name
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zip_entry_name
                 as *const _zend_internal_arg_info,
@@ -21043,7 +21043,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zip_entry_compressedsize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zip_entry_compressedsize
                 as *const _zend_internal_arg_info,
@@ -21060,7 +21060,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"zip_entry_filesize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zip_entry_filesize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zip_entry_compressedsize
                 as *const _zend_internal_arg_info,
@@ -21078,7 +21078,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_zip_entry_compressionmethod
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_zip_entry_name
                 as *const _zend_internal_arg_info,

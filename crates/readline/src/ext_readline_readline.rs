@@ -2067,7 +2067,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"readline\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_readline
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_readline as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -2083,7 +2083,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"readline_info\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_readline_info
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_readline_info as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -2099,7 +2099,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"readline_add_history\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_readline_add_history
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_readline_add_history
                 as *const _zend_internal_arg_info,
@@ -2117,7 +2117,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_readline_clear_history
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_readline_clear_history
                 as *const _zend_internal_arg_info,
@@ -2134,7 +2134,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"readline_list_history\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_readline_list_history
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_readline_list_history
                 as *const _zend_internal_arg_info,
@@ -2151,7 +2151,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"readline_read_history\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_readline_read_history
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_readline_read_history
                 as *const _zend_internal_arg_info,
@@ -2169,7 +2169,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_readline_write_history
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_readline_read_history
                 as *const _zend_internal_arg_info,
@@ -2187,7 +2187,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_readline_completion_function
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_readline_completion_function
                 as *const _zend_internal_arg_info,
@@ -2205,7 +2205,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_readline_callback_handler_install
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_readline_callback_handler_install
                 as *const _zend_internal_arg_info,
@@ -2223,7 +2223,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_readline_callback_read_char
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_readline_callback_read_char
                 as *const _zend_internal_arg_info,
@@ -2241,7 +2241,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_readline_callback_handler_remove
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_readline_callback_handler_remove
                 as *const _zend_internal_arg_info,
@@ -2258,7 +2258,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"readline_redisplay\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_readline_redisplay
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_readline_callback_read_char
                 as *const _zend_internal_arg_info,
@@ -2275,7 +2275,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"readline_on_new_line\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_readline_on_new_line
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_readline_on_new_line
                 as *const _zend_internal_arg_info,

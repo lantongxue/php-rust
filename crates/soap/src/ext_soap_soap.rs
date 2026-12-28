@@ -18885,7 +18885,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SoapHeader___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SoapHeader___construct
                 as *const _zend_internal_arg_info,
@@ -19152,7 +19152,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SoapParam___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SoapParam___construct
                 as *const _zend_internal_arg_info,
@@ -19300,7 +19300,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SoapFault___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SoapFault___construct
                 as *const _zend_internal_arg_info,
@@ -19317,7 +19317,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__toString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SoapFault___toString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SoapFault___toString
                 as *const _zend_internal_arg_info,
@@ -19730,7 +19730,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SoapServer___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SoapServer___construct
                 as *const _zend_internal_arg_info,
@@ -19747,7 +19747,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fault\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SoapServer_fault
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SoapServer_fault
                 as *const _zend_internal_arg_info,
@@ -19764,7 +19764,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"addSoapHeader\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SoapServer_addSoapHeader
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SoapServer_addSoapHeader
                 as *const _zend_internal_arg_info,
@@ -19781,7 +19781,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setPersistence\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SoapServer_setPersistence
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SoapServer_setPersistence
                 as *const _zend_internal_arg_info,
@@ -19798,7 +19798,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setClass\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SoapServer_setClass
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SoapServer_setClass
                 as *const _zend_internal_arg_info,
@@ -19815,7 +19815,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setObject\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SoapServer_setObject
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SoapServer_setObject
                 as *const _zend_internal_arg_info,
@@ -19832,7 +19832,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFunctions\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SoapServer_getFunctions
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SoapServer_getFunctions
                 as *const _zend_internal_arg_info,
@@ -19849,7 +19849,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"addFunction\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SoapServer_addFunction
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SoapServer_addFunction
                 as *const _zend_internal_arg_info,
@@ -19866,7 +19866,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"handle\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SoapServer_handle
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SoapServer_handle
                 as *const _zend_internal_arg_info,
@@ -19883,7 +19883,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__getLastResponse\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SoapServer___getLastResponse
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SoapServer___getLastResponse
                 as *const _zend_internal_arg_info,
@@ -21056,7 +21056,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SoapVar___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SoapVar___construct
                 as *const _zend_internal_arg_info,
@@ -21396,7 +21396,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SoapClient___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SoapServer___construct
                 as *const _zend_internal_arg_info,
@@ -21413,7 +21413,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__call\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SoapClient___call
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SoapClient___call
                 as *const _zend_internal_arg_info,
@@ -21430,7 +21430,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__soapCall\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SoapClient___soapCall
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SoapClient___soapCall
                 as *const _zend_internal_arg_info,
@@ -21447,7 +21447,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__getFunctions\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SoapClient___getFunctions
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SoapClient___getFunctions
                 as *const _zend_internal_arg_info,
@@ -21464,7 +21464,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__getTypes\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SoapClient___getTypes
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SoapClient___getFunctions
                 as *const _zend_internal_arg_info,
@@ -21481,7 +21481,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__getLastRequest\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SoapClient___getLastRequest
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SoapClient___getLastRequest
                 as *const _zend_internal_arg_info,
@@ -21498,7 +21498,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__getLastResponse\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SoapClient___getLastResponse
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SoapClient___getLastRequest
                 as *const _zend_internal_arg_info,
@@ -21516,7 +21516,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SoapClient___getLastRequestHeaders
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SoapClient___getLastRequest
                 as *const _zend_internal_arg_info,
@@ -21534,7 +21534,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SoapClient___getLastResponseHeaders
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SoapClient___getLastRequest
                 as *const _zend_internal_arg_info,
@@ -21551,7 +21551,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__doRequest\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SoapClient___doRequest
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SoapClient___doRequest
                 as *const _zend_internal_arg_info,
@@ -21568,7 +21568,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__setCookie\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SoapClient___setCookie
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SoapClient___setCookie
                 as *const _zend_internal_arg_info,
@@ -21585,7 +21585,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__getCookies\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SoapClient___getCookies
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SoapServer_getFunctions
                 as *const _zend_internal_arg_info,
@@ -21602,7 +21602,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__setSoapHeaders\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SoapClient___setSoapHeaders
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SoapClient___setSoapHeaders
                 as *const _zend_internal_arg_info,
@@ -21619,7 +21619,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__setLocation\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SoapClient___setLocation
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SoapClient___setLocation
                 as *const _zend_internal_arg_info,
@@ -22933,7 +22933,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_use_soap_error_handler
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_use_soap_error_handler
                 as *const _zend_internal_arg_info,
@@ -22950,7 +22950,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"is_soap_fault\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_is_soap_fault
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_is_soap_fault as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)

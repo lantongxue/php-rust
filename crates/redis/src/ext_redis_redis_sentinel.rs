@@ -1386,7 +1386,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisSentinel___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisSentinel___construct
                 as *const _zend_internal_arg_info,
@@ -1403,7 +1403,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ckquorum\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisSentinel_ckquorum
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisSentinel_ckquorum
                 as *const _zend_internal_arg_info,
@@ -1420,7 +1420,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"failover\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisSentinel_failover
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisSentinel_ckquorum
                 as *const _zend_internal_arg_info,
@@ -1437,7 +1437,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"flushconfig\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisSentinel_flushconfig
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisSentinel_flushconfig
                 as *const _zend_internal_arg_info,
@@ -1454,7 +1454,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getMasterAddrByName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisSentinel_getMasterAddrByName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisSentinel_ckquorum
                 as *const _zend_internal_arg_info,
@@ -1471,7 +1471,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"master\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisSentinel_master
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisSentinel_ckquorum
                 as *const _zend_internal_arg_info,
@@ -1488,7 +1488,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"masters\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisSentinel_masters
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisSentinel_flushconfig
                 as *const _zend_internal_arg_info,
@@ -1505,7 +1505,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"myid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisSentinel_myid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisSentinel_myid
                 as *const _zend_internal_arg_info,
@@ -1522,7 +1522,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ping\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisSentinel_ping
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisSentinel_flushconfig
                 as *const _zend_internal_arg_info,
@@ -1539,7 +1539,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"reset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisSentinel_reset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisSentinel_reset
                 as *const _zend_internal_arg_info,
@@ -1556,7 +1556,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"sentinels\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisSentinel_sentinels
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisSentinel_ckquorum
                 as *const _zend_internal_arg_info,
@@ -1573,7 +1573,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"slaves\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RedisSentinel_slaves
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RedisSentinel_ckquorum
                 as *const _zend_internal_arg_info,

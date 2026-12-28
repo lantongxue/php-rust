@@ -5871,7 +5871,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pgsqlCopyFromArray\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDO_PGSql_Ext_pgsqlCopyFromArray
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDO_PGSql_Ext_pgsqlCopyFromArray
                 as *const _zend_internal_arg_info,
@@ -5888,7 +5888,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pgsqlCopyFromFile\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDO_PGSql_Ext_pgsqlCopyFromFile
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDO_PGSql_Ext_pgsqlCopyFromFile
                 as *const _zend_internal_arg_info,
@@ -5905,7 +5905,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pgsqlCopyToArray\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDO_PGSql_Ext_pgsqlCopyToArray
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDO_PGSql_Ext_pgsqlCopyToArray
                 as *const _zend_internal_arg_info,
@@ -5922,7 +5922,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pgsqlCopyToFile\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDO_PGSql_Ext_pgsqlCopyToFile
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDO_PGSql_Ext_pgsqlCopyFromFile
                 as *const _zend_internal_arg_info,
@@ -5939,7 +5939,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pgsqlLOBCreate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDO_PGSql_Ext_pgsqlLOBCreate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDO_PGSql_Ext_pgsqlLOBCreate
                 as *const _zend_internal_arg_info,
@@ -5956,7 +5956,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pgsqlLOBOpen\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDO_PGSql_Ext_pgsqlLOBOpen
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDO_PGSql_Ext_pgsqlLOBOpen
                 as *const _zend_internal_arg_info,
@@ -5973,7 +5973,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pgsqlLOBUnlink\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDO_PGSql_Ext_pgsqlLOBUnlink
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDO_PGSql_Ext_pgsqlLOBUnlink
                 as *const _zend_internal_arg_info,
@@ -5990,7 +5990,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pgsqlGetNotify\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDO_PGSql_Ext_pgsqlGetNotify
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDO_PGSql_Ext_pgsqlGetNotify
                 as *const _zend_internal_arg_info,
@@ -6007,7 +6007,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"pgsqlGetPid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDO_PGSql_Ext_pgsqlGetPid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDO_PGSql_Ext_pgsqlGetPid
                 as *const _zend_internal_arg_info,

@@ -398,8 +398,8 @@ unsafe extern "C" fn xdebug_develop_overloaded_functions_setup() {
     orig_var_dump_func = (*orig).internal_function.handler;
     (*orig).internal_function.handler = Some(
         zif_xdebug_var_dump
-            as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
-    ) as zif_handler;
+           ,
+    );
 }
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_init_develop_globals(

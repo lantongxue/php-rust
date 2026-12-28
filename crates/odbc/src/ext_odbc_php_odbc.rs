@@ -10900,7 +10900,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_close_all\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_close_all
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_close_all
                 as *const _zend_internal_arg_info,
@@ -10917,7 +10917,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_binmode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_binmode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_binmode as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -10933,7 +10933,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_longreadlen\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_longreadlen
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_longreadlen
                 as *const _zend_internal_arg_info,
@@ -10950,7 +10950,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_prepare\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_prepare
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_prepare as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -10966,7 +10966,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_execute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_execute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_execute as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -10982,7 +10982,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_cursor\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_cursor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_cursor as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -10998,7 +10998,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_data_source\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_data_source
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_data_source
                 as *const _zend_internal_arg_info,
@@ -11015,7 +11015,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_exec\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_exec
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_prepare as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -11031,7 +11031,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_do\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_exec
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_prepare as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -11047,7 +11047,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_fetch_object\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_fetch_object
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_fetch_object
                 as *const _zend_internal_arg_info,
@@ -11064,7 +11064,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_fetch_array\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_fetch_array
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_fetch_array
                 as *const _zend_internal_arg_info,
@@ -11081,7 +11081,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_fetch_into\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_fetch_into
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_fetch_into
                 as *const _zend_internal_arg_info,
@@ -11098,7 +11098,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_fetch_row\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_fetch_row
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_fetch_row
                 as *const _zend_internal_arg_info,
@@ -11115,7 +11115,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_result\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_result
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_result as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -11131,7 +11131,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_result_all\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_result_all
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_result_all
                 as *const _zend_internal_arg_info,
@@ -11148,7 +11148,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_free_result\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_free_result
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_free_result
                 as *const _zend_internal_arg_info,
@@ -11165,7 +11165,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_connect\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_connect
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_connect as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -11181,7 +11181,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_pconnect\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_pconnect
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_connect as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -11197,7 +11197,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_close\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_close
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_close as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -11213,7 +11213,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_num_rows\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_num_rows
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_num_rows as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -11229,7 +11229,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_next_result\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_next_result
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_next_result
                 as *const _zend_internal_arg_info,
@@ -11246,7 +11246,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_num_fields\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_num_fields
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_num_rows as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -11262,7 +11262,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_field_name\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_field_name
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_field_name
                 as *const _zend_internal_arg_info,
@@ -11279,7 +11279,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_field_type\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_field_type
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_field_name
                 as *const _zend_internal_arg_info,
@@ -11296,7 +11296,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_field_len\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_field_len
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_field_len
                 as *const _zend_internal_arg_info,
@@ -11313,7 +11313,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_field_precision\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_field_len
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_field_len
                 as *const _zend_internal_arg_info,
@@ -11330,7 +11330,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_field_scale\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_field_scale
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_field_len
                 as *const _zend_internal_arg_info,
@@ -11347,7 +11347,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_field_num\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_field_num
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_field_num
                 as *const _zend_internal_arg_info,
@@ -11364,7 +11364,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_autocommit\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_autocommit
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_autocommit
                 as *const _zend_internal_arg_info,
@@ -11381,7 +11381,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_commit\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_commit
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_commit as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -11397,7 +11397,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_rollback\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_rollback
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_commit as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -11413,7 +11413,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_error\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_error
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_error as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -11429,7 +11429,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_errormsg\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_errormsg
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_error as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -11445,7 +11445,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_setoption\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_setoption
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_setoption
                 as *const _zend_internal_arg_info,
@@ -11462,7 +11462,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_tables\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_tables
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_tables as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
@@ -11478,7 +11478,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_columns\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_columns
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_columns as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
@@ -11494,7 +11494,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_gettypeinfo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_gettypeinfo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_gettypeinfo
                 as *const _zend_internal_arg_info,
@@ -11511,7 +11511,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_primarykeys\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_primarykeys
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_primarykeys
                 as *const _zend_internal_arg_info,
@@ -11528,7 +11528,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_procedurecolumns\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_procedurecolumns
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_procedurecolumns
                 as *const _zend_internal_arg_info,
@@ -11545,7 +11545,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_procedures\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_procedures
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_procedures
                 as *const _zend_internal_arg_info,
@@ -11562,7 +11562,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_foreignkeys\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_foreignkeys
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_foreignkeys
                 as *const _zend_internal_arg_info,
@@ -11579,7 +11579,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_specialcolumns\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_specialcolumns
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_specialcolumns
                 as *const _zend_internal_arg_info,
@@ -11596,7 +11596,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_statistics\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_statistics
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_statistics
                 as *const _zend_internal_arg_info,
@@ -11613,7 +11613,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_tableprivileges\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_tableprivileges
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_primarykeys
                 as *const _zend_internal_arg_info,
@@ -11630,7 +11630,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"odbc_columnprivileges\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_columnprivileges
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_columnprivileges
                 as *const _zend_internal_arg_info,
@@ -11648,7 +11648,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_connection_string_is_quoted
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_connection_string_is_quoted
                 as *const _zend_internal_arg_info,
@@ -11666,7 +11666,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_connection_string_should_quote
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_connection_string_is_quoted
                 as *const _zend_internal_arg_info,
@@ -11684,7 +11684,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_odbc_connection_string_quote
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_odbc_connection_string_quote
                 as *const _zend_internal_arg_info,

@@ -19099,55 +19099,55 @@ pub unsafe extern "C" fn zif_imagefilter(
     let mut filters: [image_filter; 13] = [
         Some(
             php_image_filter_negate
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+               ,
         ),
         Some(
             php_image_filter_grayscale
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+               ,
         ),
         Some(
             php_image_filter_brightness
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+               ,
         ),
         Some(
             php_image_filter_contrast
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+               ,
         ),
         Some(
             php_image_filter_colorize
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+               ,
         ),
         Some(
             php_image_filter_edgedetect
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+               ,
         ),
         Some(
             php_image_filter_emboss
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+               ,
         ),
         Some(
             php_image_filter_gaussian_blur
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+               ,
         ),
         Some(
             php_image_filter_selective_blur
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+               ,
         ),
         Some(
             php_image_filter_mean_removal
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+               ,
         ),
         Some(
             php_image_filter_smooth
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+               ,
         ),
         Some(
             php_image_filter_pixelate
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+               ,
         ),
         Some(
             php_image_filter_scatter
-                as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+               ,
         ),
     ];
     if (*execute_data).This.u2.num_args < 2 as uint32_t
@@ -23637,7 +23637,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gd_info\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_gd_info
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_gd_info as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -23653,7 +23653,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imageloadfont\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imageloadfont
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imageloadfont as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -23669,7 +23669,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagesetstyle\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagesetstyle
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagesetstyle as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -23685,7 +23685,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagecreatetruecolor\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecreatetruecolor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecreatetruecolor
                 as *const _zend_internal_arg_info,
@@ -23702,7 +23702,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imageistruecolor\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imageistruecolor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imageistruecolor
                 as *const _zend_internal_arg_info,
@@ -23720,7 +23720,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagetruecolortopalette
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagetruecolortopalette
                 as *const _zend_internal_arg_info,
@@ -23738,7 +23738,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagepalettetotruecolor
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imageistruecolor
                 as *const _zend_internal_arg_info,
@@ -23755,7 +23755,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagecolormatch\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecolormatch
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecolormatch
                 as *const _zend_internal_arg_info,
@@ -23772,7 +23772,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagesetthickness\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagesetthickness
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagesetthickness
                 as *const _zend_internal_arg_info,
@@ -23789,7 +23789,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagefilledellipse\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagefilledellipse
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagefilledellipse
                 as *const _zend_internal_arg_info,
@@ -23806,7 +23806,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagefilledarc\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagefilledarc
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagefilledarc
                 as *const _zend_internal_arg_info,
@@ -23823,7 +23823,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagealphablending\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagealphablending
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagealphablending
                 as *const _zend_internal_arg_info,
@@ -23840,7 +23840,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagesavealpha\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagesavealpha
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagealphablending
                 as *const _zend_internal_arg_info,
@@ -23857,7 +23857,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagelayereffect\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagelayereffect
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagelayereffect
                 as *const _zend_internal_arg_info,
@@ -23875,7 +23875,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecolorallocatealpha
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecolorallocatealpha
                 as *const _zend_internal_arg_info,
@@ -23893,7 +23893,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecolorresolvealpha
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecolorresolvealpha
                 as *const _zend_internal_arg_info,
@@ -23911,7 +23911,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecolorclosestalpha
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecolorresolvealpha
                 as *const _zend_internal_arg_info,
@@ -23928,7 +23928,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagecolorexactalpha\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecolorexactalpha
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecolorresolvealpha
                 as *const _zend_internal_arg_info,
@@ -23945,7 +23945,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagecopyresampled\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecopyresampled
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecopyresampled
                 as *const _zend_internal_arg_info,
@@ -23962,7 +23962,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagerotate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagerotate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagerotate as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -23978,7 +23978,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagesettile\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagesettile
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagesettile as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -23994,7 +23994,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagesetbrush\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagesetbrush
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagesetbrush as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -24010,7 +24010,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagecreate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecreate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecreatetruecolor
                 as *const _zend_internal_arg_info,
@@ -24027,7 +24027,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagetypes\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagetypes
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagetypes as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -24043,7 +24043,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagecreatefromstring\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecreatefromstring
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecreatefromstring
                 as *const _zend_internal_arg_info,
@@ -24060,7 +24060,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagecreatefromgif\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecreatefromgif
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecreatefromgif
                 as *const _zend_internal_arg_info,
@@ -24077,7 +24077,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagecreatefromjpeg\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecreatefromjpeg
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecreatefromjpeg
                 as *const _zend_internal_arg_info,
@@ -24094,7 +24094,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagecreatefrompng\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecreatefrompng
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecreatefrompng
                 as *const _zend_internal_arg_info,
@@ -24111,7 +24111,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagecreatefromwebp\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecreatefromwebp
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecreatefromwebp
                 as *const _zend_internal_arg_info,
@@ -24128,7 +24128,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagecreatefromxbm\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecreatefromxbm
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecreatefromgif
                 as *const _zend_internal_arg_info,
@@ -24145,7 +24145,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagecreatefromxpm\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecreatefromxpm
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecreatefromxpm
                 as *const _zend_internal_arg_info,
@@ -24162,7 +24162,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagecreatefromwbmp\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecreatefromwbmp
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecreatefromgif
                 as *const _zend_internal_arg_info,
@@ -24179,7 +24179,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagecreatefromgd\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecreatefromgd
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecreatefromgif
                 as *const _zend_internal_arg_info,
@@ -24196,7 +24196,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagecreatefromgd2\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecreatefromgd2
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecreatefromgif
                 as *const _zend_internal_arg_info,
@@ -24214,7 +24214,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecreatefromgd2part
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecreatefromgd2part
                 as *const _zend_internal_arg_info,
@@ -24231,7 +24231,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagecreatefrombmp\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecreatefrombmp
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecreatefromgif
                 as *const _zend_internal_arg_info,
@@ -24248,7 +24248,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagecreatefromtga\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecreatefromtga
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecreatefromgif
                 as *const _zend_internal_arg_info,
@@ -24265,7 +24265,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagexbm\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagexbm
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagexbm as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -24281,7 +24281,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagegif\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagegif
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagegif as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -24297,7 +24297,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagepng\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagepng
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagepng as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -24313,7 +24313,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagewebp\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagewebp
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagewebp as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -24329,7 +24329,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagejpeg\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagejpeg
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagejpeg as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -24345,7 +24345,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagewbmp\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagewbmp
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagewbmp as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -24361,7 +24361,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagegd\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagegd
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagegd as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -24377,7 +24377,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagegd2\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagegd2
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagegd2 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -24393,7 +24393,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagebmp\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagebmp
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagebmp as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -24409,7 +24409,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagedestroy\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagedestroy
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagedestroy as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -24425,7 +24425,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagecolorallocate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecolorallocate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecolorallocate
                 as *const _zend_internal_arg_info,
@@ -24442,7 +24442,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagepalettecopy\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagepalettecopy
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagepalettecopy
                 as *const _zend_internal_arg_info,
@@ -24459,7 +24459,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagecolorat\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecolorat
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecolorat as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -24475,7 +24475,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagecolorclosest\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecolorclosest
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecolorclosest
                 as *const _zend_internal_arg_info,
@@ -24492,7 +24492,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagecolorclosesthwb\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecolorclosesthwb
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecolorclosest
                 as *const _zend_internal_arg_info,
@@ -24509,7 +24509,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagecolordeallocate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecolordeallocate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecolordeallocate
                 as *const _zend_internal_arg_info,
@@ -24526,7 +24526,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagecolorresolve\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecolorresolve
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecolorclosest
                 as *const _zend_internal_arg_info,
@@ -24543,7 +24543,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagecolorexact\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecolorexact
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecolorclosest
                 as *const _zend_internal_arg_info,
@@ -24560,7 +24560,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagecolorset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecolorset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecolorset as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 7]>() as usize)
@@ -24576,7 +24576,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagecolorsforindex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecolorsforindex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecolorsforindex
                 as *const _zend_internal_arg_info,
@@ -24593,7 +24593,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagegammacorrect\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagegammacorrect
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagegammacorrect
                 as *const _zend_internal_arg_info,
@@ -24610,7 +24610,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagesetpixel\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagesetpixel
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagesetpixel as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -24626,7 +24626,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imageline\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imageline
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imageline as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 7]>() as usize)
@@ -24642,7 +24642,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagedashedline\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagedashedline
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imageline as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 7]>() as usize)
@@ -24658,7 +24658,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagerectangle\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagerectangle
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imageline as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 7]>() as usize)
@@ -24674,7 +24674,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagefilledrectangle\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagefilledrectangle
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imageline as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 7]>() as usize)
@@ -24690,7 +24690,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagearc\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagearc
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagearc as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 9]>() as usize)
@@ -24706,7 +24706,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imageellipse\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imageellipse
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagefilledellipse
                 as *const _zend_internal_arg_info,
@@ -24723,7 +24723,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagefilltoborder\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagefilltoborder
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagefilltoborder
                 as *const _zend_internal_arg_info,
@@ -24740,7 +24740,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagefill\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagefill
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagesetpixel as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -24756,7 +24756,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagecolorstotal\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecolorstotal
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecolorstotal
                 as *const _zend_internal_arg_info,
@@ -24773,7 +24773,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagecolortransparent\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecolortransparent
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecolortransparent
                 as *const _zend_internal_arg_info,
@@ -24790,7 +24790,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imageinterlace\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imageinterlace
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imageinterlace
                 as *const _zend_internal_arg_info,
@@ -24807,7 +24807,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagepolygon\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagepolygon
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagepolygon as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -24823,7 +24823,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imageopenpolygon\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imageopenpolygon
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagepolygon as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -24839,7 +24839,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagefilledpolygon\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagefilledpolygon
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagepolygon as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -24855,7 +24855,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagefontwidth\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagefontwidth
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagefontwidth
                 as *const _zend_internal_arg_info,
@@ -24872,7 +24872,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagefontheight\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagefontheight
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagefontwidth
                 as *const _zend_internal_arg_info,
@@ -24889,7 +24889,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagechar\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagechar
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagechar as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 7]>() as usize)
@@ -24905,7 +24905,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagecharup\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecharup
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagechar as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 7]>() as usize)
@@ -24921,7 +24921,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagestring\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagestring
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagestring as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 7]>() as usize)
@@ -24937,7 +24937,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagestringup\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagestringup
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagestring as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 7]>() as usize)
@@ -24953,7 +24953,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagecopy\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecopy
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecopy as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 9]>() as usize)
@@ -24969,7 +24969,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagecopymerge\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecopymerge
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecopymerge
                 as *const _zend_internal_arg_info,
@@ -24986,7 +24986,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagecopymergegray\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecopymergegray
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecopymerge
                 as *const _zend_internal_arg_info,
@@ -25003,7 +25003,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagecopyresized\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecopyresized
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecopyresampled
                 as *const _zend_internal_arg_info,
@@ -25020,7 +25020,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagesx\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagesx
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecolorstotal
                 as *const _zend_internal_arg_info,
@@ -25037,7 +25037,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagesy\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagesy
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecolorstotal
                 as *const _zend_internal_arg_info,
@@ -25054,7 +25054,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagesetclip\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagesetclip
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagesetclip as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
@@ -25070,7 +25070,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagegetclip\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagegetclip
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagegetclip as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -25086,7 +25086,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imageftbbox\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imageftbbox
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imageftbbox as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
@@ -25102,7 +25102,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagefttext\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagefttext
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagefttext as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 10]>() as usize)
@@ -25118,7 +25118,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagettfbbox\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imageftbbox
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imageftbbox as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
@@ -25134,7 +25134,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagettftext\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagefttext
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagefttext as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 10]>() as usize)
@@ -25150,7 +25150,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagefilter\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagefilter
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagefilter as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -25166,7 +25166,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imageconvolution\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imageconvolution
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imageconvolution
                 as *const _zend_internal_arg_info,
@@ -25183,7 +25183,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imageflip\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imageflip
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imageflip as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -25199,7 +25199,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imageantialias\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imageantialias
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagealphablending
                 as *const _zend_internal_arg_info,
@@ -25216,7 +25216,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagecrop\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecrop
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecrop as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -25232,7 +25232,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagecropauto\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagecropauto
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecropauto as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -25248,7 +25248,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagescale\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagescale
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagescale as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -25264,7 +25264,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imageaffine\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imageaffine
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imageaffine as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -25280,7 +25280,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imageaffinematrixget\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imageaffinematrixget
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imageaffinematrixget
                 as *const _zend_internal_arg_info,
@@ -25298,7 +25298,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imageaffinematrixconcat
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imageaffinematrixconcat
                 as *const _zend_internal_arg_info,
@@ -25315,7 +25315,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagegetinterpolation\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagegetinterpolation
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagecolorstotal
                 as *const _zend_internal_arg_info,
@@ -25332,7 +25332,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imagesetinterpolation\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imagesetinterpolation
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imagesetinterpolation
                 as *const _zend_internal_arg_info,
@@ -25349,7 +25349,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"imageresolution\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_imageresolution
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_imageresolution
                 as *const _zend_internal_arg_info,

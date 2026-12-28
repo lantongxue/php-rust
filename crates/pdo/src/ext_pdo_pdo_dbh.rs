@@ -8131,7 +8131,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDO___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDO___construct as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -8144,7 +8144,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"connect\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zim_PDO_connect as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zim_PDO_connect,
             ),
             arg_info: &raw const arginfo_class_PDO_connect as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -8160,7 +8160,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"beginTransaction\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDO_beginTransaction
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDO_beginTransaction
                 as *const _zend_internal_arg_info,
@@ -8174,7 +8174,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"commit\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zim_PDO_commit as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zim_PDO_commit,
             ),
             arg_info: &raw const arginfo_class_PDO_beginTransaction
                 as *const _zend_internal_arg_info,
@@ -8188,7 +8188,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"errorCode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zim_PDO_errorCode as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zim_PDO_errorCode,
             ),
             arg_info: &raw const arginfo_class_PDO_errorCode as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -8201,7 +8201,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"errorInfo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zim_PDO_errorInfo as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zim_PDO_errorInfo,
             ),
             arg_info: &raw const arginfo_class_PDO_errorInfo as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -8214,7 +8214,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"exec\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zim_PDO_exec as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zim_PDO_exec,
             ),
             arg_info: &raw const arginfo_class_PDO_exec as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -8228,7 +8228,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getAttribute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDO_getAttribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDO_getAttribute as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -8242,7 +8242,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getAvailableDrivers\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDO_getAvailableDrivers
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDO_errorInfo as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -8258,7 +8258,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"inTransaction\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDO_inTransaction
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDO_beginTransaction
                 as *const _zend_internal_arg_info,
@@ -8273,7 +8273,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lastInsertId\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDO_lastInsertId
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDO_lastInsertId as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -8286,7 +8286,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"prepare\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zim_PDO_prepare as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zim_PDO_prepare,
             ),
             arg_info: &raw const arginfo_class_PDO_prepare as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -8299,7 +8299,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"query\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zim_PDO_query as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zim_PDO_query,
             ),
             arg_info: &raw const arginfo_class_PDO_query as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -8312,7 +8312,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"quote\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zim_PDO_quote as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zim_PDO_quote,
             ),
             arg_info: &raw const arginfo_class_PDO_quote as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -8325,7 +8325,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"rollBack\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zim_PDO_rollBack as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zim_PDO_rollBack,
             ),
             arg_info: &raw const arginfo_class_PDO_beginTransaction
                 as *const _zend_internal_arg_info,
@@ -8340,7 +8340,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setAttribute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_PDO_setAttribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_PDO_setAttribute as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)

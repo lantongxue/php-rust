@@ -5487,7 +5487,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ftp_connect\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ftp_connect
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ftp_connect as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -5503,7 +5503,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ftp_ssl_connect\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ftp_ssl_connect
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ftp_ssl_connect
                 as *const _zend_internal_arg_info,
@@ -5520,7 +5520,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ftp_login\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ftp_login
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ftp_login as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -5536,7 +5536,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ftp_pwd\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ftp_pwd
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ftp_pwd as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -5552,7 +5552,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ftp_cdup\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ftp_cdup
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ftp_cdup as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -5568,7 +5568,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ftp_chdir\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ftp_chdir
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ftp_chdir as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -5584,7 +5584,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ftp_exec\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ftp_exec
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ftp_exec as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -5600,7 +5600,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ftp_raw\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ftp_raw
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ftp_raw as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -5616,7 +5616,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ftp_mkdir\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ftp_mkdir
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ftp_mkdir as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -5632,7 +5632,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ftp_rmdir\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ftp_rmdir
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ftp_chdir as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -5648,7 +5648,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ftp_chmod\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ftp_chmod
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ftp_chmod as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -5664,7 +5664,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ftp_alloc\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ftp_alloc
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ftp_alloc as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -5680,7 +5680,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ftp_nlist\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ftp_nlist
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ftp_nlist as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -5696,7 +5696,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ftp_rawlist\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ftp_rawlist
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ftp_rawlist as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -5712,7 +5712,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ftp_mlsd\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ftp_mlsd
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ftp_nlist as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -5728,7 +5728,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ftp_systype\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ftp_systype
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ftp_pwd as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -5744,7 +5744,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ftp_fget\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ftp_fget
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ftp_fget as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
@@ -5760,7 +5760,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ftp_nb_fget\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ftp_nb_fget
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ftp_nb_fget as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
@@ -5776,7 +5776,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ftp_pasv\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ftp_pasv
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ftp_pasv as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -5792,7 +5792,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ftp_get\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ftp_get
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ftp_get as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
@@ -5808,7 +5808,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ftp_nb_get\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ftp_nb_get
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ftp_nb_get as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
@@ -5824,7 +5824,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ftp_nb_continue\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ftp_nb_continue
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ftp_nb_continue
                 as *const _zend_internal_arg_info,
@@ -5841,7 +5841,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ftp_fput\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ftp_fput
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ftp_fput as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
@@ -5857,7 +5857,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ftp_nb_fput\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ftp_nb_fput
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ftp_nb_fput as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
@@ -5873,7 +5873,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ftp_put\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ftp_put
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ftp_put as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
@@ -5889,7 +5889,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ftp_append\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ftp_append
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ftp_append as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -5905,7 +5905,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ftp_nb_put\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ftp_nb_put
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ftp_nb_put as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
@@ -5921,7 +5921,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ftp_size\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ftp_size
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ftp_size as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -5937,7 +5937,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ftp_mdtm\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ftp_mdtm
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ftp_size as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -5953,7 +5953,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ftp_rename\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ftp_rename
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ftp_rename as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -5969,7 +5969,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ftp_delete\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ftp_delete
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ftp_delete as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -5985,7 +5985,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ftp_site\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ftp_site
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ftp_exec as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
@@ -6001,7 +6001,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ftp_close\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ftp_close
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ftp_cdup as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -6017,7 +6017,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ftp_quit\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ftp_close
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ftp_cdup as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -6033,7 +6033,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ftp_set_option\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ftp_set_option
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ftp_set_option
                 as *const _zend_internal_arg_info,
@@ -6050,7 +6050,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ftp_get_option\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_ftp_get_option
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_ftp_get_option
                 as *const _zend_internal_arg_info,

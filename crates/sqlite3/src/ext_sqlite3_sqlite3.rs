@@ -9577,7 +9577,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3Result___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3Result___construct
                 as *const _zend_internal_arg_info,
@@ -9592,7 +9592,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"numColumns\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3Result_numColumns
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3_lastInsertRowID
                 as *const _zend_internal_arg_info,
@@ -9607,7 +9607,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"columnName\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3Result_columnName
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3Result_columnName
                 as *const _zend_internal_arg_info,
@@ -9622,7 +9622,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"columnType\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3Result_columnType
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3Result_columnType
                 as *const _zend_internal_arg_info,
@@ -9637,7 +9637,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fetchArray\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3Result_fetchArray
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3Result_fetchArray
                 as *const _zend_internal_arg_info,
@@ -9652,7 +9652,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fetchAll\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3Result_fetchAll
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3Result_fetchAll
                 as *const _zend_internal_arg_info,
@@ -9667,7 +9667,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"reset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3Result_reset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3_close as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -9681,7 +9681,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"finalize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3Result_finalize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3Stmt_close as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -10136,7 +10136,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3Stmt___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3Stmt___construct
                 as *const _zend_internal_arg_info,
@@ -10151,7 +10151,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bindParam\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3Stmt_bindParam
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3Stmt_bindParam
                 as *const _zend_internal_arg_info,
@@ -10166,7 +10166,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"bindValue\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3Stmt_bindValue
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3Stmt_bindValue
                 as *const _zend_internal_arg_info,
@@ -10181,7 +10181,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"clear\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3Stmt_clear
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3_close as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -10195,7 +10195,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"close\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3Stmt_close
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3Stmt_close as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -10209,7 +10209,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"execute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3Stmt_execute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3Stmt_execute
                 as *const _zend_internal_arg_info,
@@ -10224,7 +10224,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getSQL\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3Stmt_getSQL
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3Stmt_getSQL as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -10238,7 +10238,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"paramCount\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3Stmt_paramCount
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3_lastInsertRowID
                 as *const _zend_internal_arg_info,
@@ -10253,7 +10253,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"readOnly\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3Stmt_readOnly
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3_close as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -10267,7 +10267,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"reset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3Stmt_reset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3_close as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -10281,7 +10281,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"busy\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3Stmt_busy
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3Stmt_busy as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -10295,7 +10295,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"explain\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3Stmt_explain
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3Stmt_explain
                 as *const _zend_internal_arg_info,
@@ -10310,7 +10310,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setExplain\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3Stmt_setExplain
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3Stmt_setExplain
                 as *const _zend_internal_arg_info,
@@ -11029,7 +11029,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zim_SQLite3_open as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zim_SQLite3_open,
             ),
             arg_info: &raw const arginfo_class_SQLite3___construct
                 as *const _zend_internal_arg_info,
@@ -11043,7 +11043,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"open\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zim_SQLite3_open as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zim_SQLite3_open,
             ),
             arg_info: &raw const arginfo_class_SQLite3_open as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -11056,7 +11056,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"close\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zim_SQLite3_close as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zim_SQLite3_close,
             ),
             arg_info: &raw const arginfo_class_SQLite3_close as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -11070,7 +11070,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"version\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3_version
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3_version as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -11086,7 +11086,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lastInsertRowID\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3_lastInsertRowID
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3_lastInsertRowID
                 as *const _zend_internal_arg_info,
@@ -11101,7 +11101,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lastErrorCode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3_lastErrorCode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3_lastInsertRowID
                 as *const _zend_internal_arg_info,
@@ -11116,7 +11116,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lastExtendedErrorCode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3_lastExtendedErrorCode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3_lastInsertRowID
                 as *const _zend_internal_arg_info,
@@ -11131,7 +11131,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"lastErrorMsg\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3_lastErrorMsg
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3_lastErrorMsg
                 as *const _zend_internal_arg_info,
@@ -11146,7 +11146,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"changes\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3_changes
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3_lastInsertRowID
                 as *const _zend_internal_arg_info,
@@ -11161,7 +11161,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"busyTimeout\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3_busyTimeout
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3_busyTimeout
                 as *const _zend_internal_arg_info,
@@ -11176,7 +11176,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"loadExtension\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3_loadExtension
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3_loadExtension
                 as *const _zend_internal_arg_info,
@@ -11190,7 +11190,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"backup\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zim_SQLite3_backup as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zim_SQLite3_backup,
             ),
             arg_info: &raw const arginfo_class_SQLite3_backup as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -11204,7 +11204,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"escapeString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3_escapeString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3_escapeString
                 as *const _zend_internal_arg_info,
@@ -11221,7 +11221,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"prepare\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3_prepare
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3_prepare as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -11234,7 +11234,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"exec\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zim_SQLite3_exec as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zim_SQLite3_exec,
             ),
             arg_info: &raw const arginfo_class_SQLite3_exec as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -11247,7 +11247,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"query\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zim_SQLite3_query as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zim_SQLite3_query,
             ),
             arg_info: &raw const arginfo_class_SQLite3_query as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -11261,7 +11261,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"querySingle\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3_querySingle
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3_querySingle
                 as *const _zend_internal_arg_info,
@@ -11276,7 +11276,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createFunction\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3_createFunction
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3_createFunction
                 as *const _zend_internal_arg_info,
@@ -11291,7 +11291,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createAggregate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3_createAggregate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3_createAggregate
                 as *const _zend_internal_arg_info,
@@ -11306,7 +11306,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"createCollation\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3_createCollation
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3_createCollation
                 as *const _zend_internal_arg_info,
@@ -11321,7 +11321,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openBlob\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3_openBlob
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3_openBlob as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
@@ -11335,7 +11335,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"enableExceptions\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3_enableExceptions
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3_enableExceptions
                 as *const _zend_internal_arg_info,
@@ -11350,7 +11350,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"enableExtendedResultCodes\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3_enableExtendedResultCodes
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3_enableExtendedResultCodes
                 as *const _zend_internal_arg_info,
@@ -11365,7 +11365,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setAuthorizer\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SQLite3_setAuthorizer
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SQLite3_setAuthorizer
                 as *const _zend_internal_arg_info,

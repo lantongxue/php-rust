@@ -11112,7 +11112,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"open\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SessionHandler_open
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SessionHandlerInterface_open
                 as *const _zend_internal_arg_info,
@@ -11129,7 +11129,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"close\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SessionHandler_close
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SessionHandlerInterface_close
                 as *const _zend_internal_arg_info,
@@ -11146,7 +11146,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"read\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SessionHandler_read
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SessionHandlerInterface_read
                 as *const _zend_internal_arg_info,
@@ -11163,7 +11163,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"write\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SessionHandler_write
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SessionHandlerInterface_write
                 as *const _zend_internal_arg_info,
@@ -11180,7 +11180,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"destroy\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SessionHandler_destroy
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SessionHandlerInterface_destroy
                 as *const _zend_internal_arg_info,
@@ -11197,7 +11197,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"gc\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SessionHandler_gc
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SessionHandlerInterface_gc
                 as *const _zend_internal_arg_info,
@@ -11214,7 +11214,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"create_sid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SessionHandler_create_sid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SessionIdInterface_create_sid
                 as *const _zend_internal_arg_info,
@@ -12939,7 +12939,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"session_name\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_session_name
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_session_name as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -12955,7 +12955,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"session_module_name\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_session_module_name
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_session_module_name
                 as *const _zend_internal_arg_info,
@@ -12972,7 +12972,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"session_save_path\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_session_save_path
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_session_save_path
                 as *const _zend_internal_arg_info,
@@ -12989,7 +12989,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"session_id\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_session_id
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_session_id as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -13005,7 +13005,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"session_create_id\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_session_create_id
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_session_create_id
                 as *const _zend_internal_arg_info,
@@ -13022,7 +13022,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"session_regenerate_id\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_session_regenerate_id
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_session_regenerate_id
                 as *const _zend_internal_arg_info,
@@ -13039,7 +13039,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"session_decode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_session_decode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_session_decode
                 as *const _zend_internal_arg_info,
@@ -13056,7 +13056,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"session_encode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_session_encode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_session_encode
                 as *const _zend_internal_arg_info,
@@ -13073,7 +13073,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"session_destroy\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_session_destroy
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_session_destroy
                 as *const _zend_internal_arg_info,
@@ -13090,7 +13090,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"session_unset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_session_unset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_session_destroy
                 as *const _zend_internal_arg_info,
@@ -13107,7 +13107,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"session_gc\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_session_gc
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_session_gc as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -13124,7 +13124,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_session_get_cookie_params
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_session_get_cookie_params
                 as *const _zend_internal_arg_info,
@@ -13141,7 +13141,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"session_write_close\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_session_write_close
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_session_destroy
                 as *const _zend_internal_arg_info,
@@ -13158,7 +13158,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"session_abort\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_session_abort
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_session_destroy
                 as *const _zend_internal_arg_info,
@@ -13175,7 +13175,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"session_reset\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_session_reset
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_session_destroy
                 as *const _zend_internal_arg_info,
@@ -13192,7 +13192,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"session_status\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_session_status
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_session_status
                 as *const _zend_internal_arg_info,
@@ -13210,7 +13210,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_session_register_shutdown
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_session_register_shutdown
                 as *const _zend_internal_arg_info,
@@ -13227,7 +13227,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"session_commit\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_session_write_close
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_session_destroy
                 as *const _zend_internal_arg_info,
@@ -13245,7 +13245,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_session_set_save_handler
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_session_set_save_handler
                 as *const _zend_internal_arg_info,
@@ -13262,7 +13262,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"session_cache_limiter\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_session_cache_limiter
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_session_cache_limiter
                 as *const _zend_internal_arg_info,
@@ -13279,7 +13279,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"session_cache_expire\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_session_cache_expire
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_session_cache_expire
                 as *const _zend_internal_arg_info,
@@ -13297,7 +13297,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_session_set_cookie_params
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_session_set_cookie_params
                 as *const _zend_internal_arg_info,
@@ -13314,7 +13314,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"session_start\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_session_start
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_session_start as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)

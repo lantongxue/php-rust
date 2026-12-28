@@ -9285,7 +9285,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplTempFileObject___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplTempFileObject___construct
                 as *const _zend_internal_arg_info,
@@ -9379,7 +9379,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileObject___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileObject___construct
                 as *const _zend_internal_arg_info,
@@ -9394,7 +9394,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rewind\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileObject_rewind
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DirectoryIterator_rewind
                 as *const _zend_internal_arg_info,
@@ -9409,7 +9409,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"eof\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileObject_eof
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_isWritable
                 as *const _zend_internal_arg_info,
@@ -9424,7 +9424,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"valid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileObject_valid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_isWritable
                 as *const _zend_internal_arg_info,
@@ -9439,7 +9439,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fgets\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileObject_fgets
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_getPath
                 as *const _zend_internal_arg_info,
@@ -9454,7 +9454,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fread\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileObject_fread
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileObject_fread
                 as *const _zend_internal_arg_info,
@@ -9469,7 +9469,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fgetcsv\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileObject_fgetcsv
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileObject_fgetcsv
                 as *const _zend_internal_arg_info,
@@ -9484,7 +9484,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fputcsv\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileObject_fputcsv
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileObject_fputcsv
                 as *const _zend_internal_arg_info,
@@ -9499,7 +9499,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setCsvControl\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileObject_setCsvControl
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileObject_setCsvControl
                 as *const _zend_internal_arg_info,
@@ -9514,7 +9514,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getCsvControl\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileObject_getCsvControl
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo___debugInfo
                 as *const _zend_internal_arg_info,
@@ -9529,7 +9529,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"flock\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileObject_flock
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileObject_flock
                 as *const _zend_internal_arg_info,
@@ -9544,7 +9544,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fflush\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileObject_fflush
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_isWritable
                 as *const _zend_internal_arg_info,
@@ -9559,7 +9559,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ftell\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileObject_ftell
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_getPerms
                 as *const _zend_internal_arg_info,
@@ -9574,7 +9574,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fseek\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileObject_fseek
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileObject_fseek
                 as *const _zend_internal_arg_info,
@@ -9589,7 +9589,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fgetc\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileObject_fgetc
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_getType
                 as *const _zend_internal_arg_info,
@@ -9604,7 +9604,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fpassthru\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileObject_fpassthru
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FilesystemIterator_getFlags
                 as *const _zend_internal_arg_info,
@@ -9619,7 +9619,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fscanf\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileObject_fscanf
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileObject_fscanf
                 as *const _zend_internal_arg_info,
@@ -9634,7 +9634,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fwrite\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileObject_fwrite
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileObject_fwrite
                 as *const _zend_internal_arg_info,
@@ -9649,7 +9649,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fstat\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileObject_fstat
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo___debugInfo
                 as *const _zend_internal_arg_info,
@@ -9664,7 +9664,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"ftruncate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileObject_ftruncate
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileObject_ftruncate
                 as *const _zend_internal_arg_info,
@@ -9679,7 +9679,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"current\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileObject_current
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileObject_current
                 as *const _zend_internal_arg_info,
@@ -9694,7 +9694,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"key\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileObject_key
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FilesystemIterator_getFlags
                 as *const _zend_internal_arg_info,
@@ -9709,7 +9709,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"next\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileObject_next
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DirectoryIterator_rewind
                 as *const _zend_internal_arg_info,
@@ -9724,7 +9724,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setFlags\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileObject_setFlags
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FilesystemIterator_setFlags
                 as *const _zend_internal_arg_info,
@@ -9739,7 +9739,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFlags\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileObject_getFlags
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FilesystemIterator_getFlags
                 as *const _zend_internal_arg_info,
@@ -9754,7 +9754,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setMaxLineLen\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileObject_setMaxLineLen
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileObject_setMaxLineLen
                 as *const _zend_internal_arg_info,
@@ -9769,7 +9769,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getMaxLineLen\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileObject_getMaxLineLen
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FilesystemIterator_getFlags
                 as *const _zend_internal_arg_info,
@@ -9784,7 +9784,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasChildren\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileObject_hasChildren
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileObject_hasChildren
                 as *const _zend_internal_arg_info,
@@ -9799,7 +9799,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getChildren\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileObject_getChildren
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileObject_getChildren
                 as *const _zend_internal_arg_info,
@@ -9814,7 +9814,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"seek\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileObject_seek
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileObject_seek as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
@@ -9828,7 +9828,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getCurrentLine\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileObject_fgets
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_getPath
                 as *const _zend_internal_arg_info,
@@ -9843,7 +9843,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__toString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileObject___toString
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo___toString
                 as *const _zend_internal_arg_info,
@@ -12003,7 +12003,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_GlobIterator___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_GlobIterator___construct
                 as *const _zend_internal_arg_info,
@@ -12018,7 +12018,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"count\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_GlobIterator_count
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FilesystemIterator_getFlags
                 as *const _zend_internal_arg_info,
@@ -12160,7 +12160,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveDirectoryIterator___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RecursiveDirectoryIterator___construct
                 as *const _zend_internal_arg_info,
@@ -12175,7 +12175,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"hasChildren\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveDirectoryIterator_hasChildren
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RecursiveDirectoryIterator_hasChildren
                 as *const _zend_internal_arg_info,
@@ -12190,7 +12190,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getChildren\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveDirectoryIterator_getChildren
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_RecursiveDirectoryIterator_getChildren
                 as *const _zend_internal_arg_info,
@@ -12205,7 +12205,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getSubPath\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveDirectoryIterator_getSubPath
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_getPath
                 as *const _zend_internal_arg_info,
@@ -12220,7 +12220,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getSubPathname\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_RecursiveDirectoryIterator_getSubPathname
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_getPath
                 as *const _zend_internal_arg_info,
@@ -12483,7 +12483,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FilesystemIterator___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FilesystemIterator___construct
                 as *const _zend_internal_arg_info,
@@ -12498,7 +12498,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rewind\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FilesystemIterator_rewind
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DirectoryIterator_rewind
                 as *const _zend_internal_arg_info,
@@ -12513,7 +12513,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"key\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FilesystemIterator_key
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_getPath
                 as *const _zend_internal_arg_info,
@@ -12528,7 +12528,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"current\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FilesystemIterator_current
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FilesystemIterator_current
                 as *const _zend_internal_arg_info,
@@ -12543,7 +12543,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFlags\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FilesystemIterator_getFlags
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FilesystemIterator_getFlags
                 as *const _zend_internal_arg_info,
@@ -12558,7 +12558,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setFlags\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_FilesystemIterator_setFlags
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_FilesystemIterator_setFlags
                 as *const _zend_internal_arg_info,
@@ -12726,7 +12726,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DirectoryIterator___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DirectoryIterator___construct
                 as *const _zend_internal_arg_info,
@@ -12741,7 +12741,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFilename\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DirectoryIterator_getFilename
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_getPath
                 as *const _zend_internal_arg_info,
@@ -12756,7 +12756,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getExtension\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DirectoryIterator_getExtension
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_getPath
                 as *const _zend_internal_arg_info,
@@ -12771,7 +12771,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getBasename\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DirectoryIterator_getBasename
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_getBasename
                 as *const _zend_internal_arg_info,
@@ -12786,7 +12786,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isDot\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DirectoryIterator_isDot
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_isWritable
                 as *const _zend_internal_arg_info,
@@ -12801,7 +12801,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"rewind\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DirectoryIterator_rewind
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DirectoryIterator_rewind
                 as *const _zend_internal_arg_info,
@@ -12816,7 +12816,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"valid\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DirectoryIterator_valid
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_isWritable
                 as *const _zend_internal_arg_info,
@@ -12831,7 +12831,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"key\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DirectoryIterator_key
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DirectoryIterator_key
                 as *const _zend_internal_arg_info,
@@ -12846,7 +12846,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"current\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DirectoryIterator_current
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DirectoryIterator_key
                 as *const _zend_internal_arg_info,
@@ -12861,7 +12861,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"next\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DirectoryIterator_next
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DirectoryIterator_rewind
                 as *const _zend_internal_arg_info,
@@ -12876,7 +12876,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"seek\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DirectoryIterator_seek
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_DirectoryIterator_seek
                 as *const _zend_internal_arg_info,
@@ -12891,7 +12891,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__toString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_DirectoryIterator_getFilename
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo___toString
                 as *const _zend_internal_arg_info,
@@ -13217,7 +13217,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileInfo___construct
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo___construct
                 as *const _zend_internal_arg_info,
@@ -13232,7 +13232,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getPath\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileInfo_getPath
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_getPath
                 as *const _zend_internal_arg_info,
@@ -13247,7 +13247,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFilename\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileInfo_getFilename
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_getPath
                 as *const _zend_internal_arg_info,
@@ -13262,7 +13262,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getExtension\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileInfo_getExtension
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_getPath
                 as *const _zend_internal_arg_info,
@@ -13277,7 +13277,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getBasename\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileInfo_getBasename
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_getBasename
                 as *const _zend_internal_arg_info,
@@ -13292,7 +13292,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getPathname\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileInfo_getPathname
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_getPath
                 as *const _zend_internal_arg_info,
@@ -13307,7 +13307,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getPerms\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileInfo_getPerms
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_getPerms
                 as *const _zend_internal_arg_info,
@@ -13322,7 +13322,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getInode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileInfo_getInode
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_getPerms
                 as *const _zend_internal_arg_info,
@@ -13337,7 +13337,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getSize\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileInfo_getSize
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_getPerms
                 as *const _zend_internal_arg_info,
@@ -13352,7 +13352,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getOwner\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileInfo_getOwner
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_getPerms
                 as *const _zend_internal_arg_info,
@@ -13367,7 +13367,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getGroup\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileInfo_getGroup
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_getPerms
                 as *const _zend_internal_arg_info,
@@ -13382,7 +13382,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getATime\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileInfo_getATime
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_getPerms
                 as *const _zend_internal_arg_info,
@@ -13397,7 +13397,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getMTime\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileInfo_getMTime
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_getPerms
                 as *const _zend_internal_arg_info,
@@ -13412,7 +13412,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getCTime\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileInfo_getCTime
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_getPerms
                 as *const _zend_internal_arg_info,
@@ -13427,7 +13427,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getType\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileInfo_getType
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_getType
                 as *const _zend_internal_arg_info,
@@ -13442,7 +13442,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isWritable\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileInfo_isWritable
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_isWritable
                 as *const _zend_internal_arg_info,
@@ -13457,7 +13457,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isReadable\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileInfo_isReadable
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_isWritable
                 as *const _zend_internal_arg_info,
@@ -13472,7 +13472,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isExecutable\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileInfo_isExecutable
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_isWritable
                 as *const _zend_internal_arg_info,
@@ -13487,7 +13487,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isFile\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileInfo_isFile
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_isWritable
                 as *const _zend_internal_arg_info,
@@ -13502,7 +13502,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isDir\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileInfo_isDir
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_isWritable
                 as *const _zend_internal_arg_info,
@@ -13517,7 +13517,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"isLink\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileInfo_isLink
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_isWritable
                 as *const _zend_internal_arg_info,
@@ -13532,7 +13532,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getLinkTarget\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileInfo_getLinkTarget
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_getType
                 as *const _zend_internal_arg_info,
@@ -13547,7 +13547,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getRealPath\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileInfo_getRealPath
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_getType
                 as *const _zend_internal_arg_info,
@@ -13562,7 +13562,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getFileInfo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileInfo_getFileInfo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_getFileInfo
                 as *const _zend_internal_arg_info,
@@ -13577,7 +13577,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"getPathInfo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileInfo_getPathInfo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_getPathInfo
                 as *const _zend_internal_arg_info,
@@ -13592,7 +13592,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openFile\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileInfo_openFile
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_openFile
                 as *const _zend_internal_arg_info,
@@ -13607,7 +13607,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setFileClass\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileInfo_setFileClass
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_setFileClass
                 as *const _zend_internal_arg_info,
@@ -13622,7 +13622,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setInfoClass\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileInfo_setInfoClass
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo_setInfoClass
                 as *const _zend_internal_arg_info,
@@ -13637,7 +13637,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__toString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileInfo_getPathname
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo___toString
                 as *const _zend_internal_arg_info,
@@ -13652,7 +13652,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"__debugInfo\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileInfo___debugInfo
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo___debugInfo
                 as *const _zend_internal_arg_info,
@@ -13667,7 +13667,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"_bad_state_ex\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_SplFileInfo__bad_state_ex
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_SplFileInfo__bad_state_ex
                 as *const _zend_internal_arg_info,

@@ -4900,7 +4900,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openUri\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_open_uri
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_openUri
                 as *const _zend_internal_arg_info,
@@ -4917,7 +4917,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"toUri\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XMLWriter_toUri
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_toUri
                 as *const _zend_internal_arg_info,
@@ -4935,7 +4935,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"openMemory\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_open_memory
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_openMemory
                 as *const _zend_internal_arg_info,
@@ -4952,7 +4952,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"toMemory\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XMLWriter_toMemory
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_toMemory
                 as *const _zend_internal_arg_info,
@@ -4970,7 +4970,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"toStream\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zim_XMLWriter_toStream
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_toStream
                 as *const _zend_internal_arg_info,
@@ -4988,7 +4988,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setIndent\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_set_indent
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_setIndent
                 as *const _zend_internal_arg_info,
@@ -5005,7 +5005,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"setIndentString\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_set_indent_string
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_setIndentString
                 as *const _zend_internal_arg_info,
@@ -5022,7 +5022,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"startComment\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_start_comment
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_openMemory
                 as *const _zend_internal_arg_info,
@@ -5039,7 +5039,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"endComment\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_end_comment
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_openMemory
                 as *const _zend_internal_arg_info,
@@ -5056,7 +5056,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"startAttribute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_start_attribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_startAttribute
                 as *const _zend_internal_arg_info,
@@ -5073,7 +5073,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"endAttribute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_end_attribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_openMemory
                 as *const _zend_internal_arg_info,
@@ -5090,7 +5090,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"writeAttribute\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_write_attribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_writeAttribute
                 as *const _zend_internal_arg_info,
@@ -5107,7 +5107,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"startAttributeNs\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_start_attribute_ns
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_startAttributeNs
                 as *const _zend_internal_arg_info,
@@ -5124,7 +5124,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"writeAttributeNs\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_write_attribute_ns
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_writeAttributeNs
                 as *const _zend_internal_arg_info,
@@ -5141,7 +5141,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"startElement\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_start_element
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_startAttribute
                 as *const _zend_internal_arg_info,
@@ -5158,7 +5158,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"endElement\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_end_element
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_openMemory
                 as *const _zend_internal_arg_info,
@@ -5175,7 +5175,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"fullEndElement\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_full_end_element
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_openMemory
                 as *const _zend_internal_arg_info,
@@ -5192,7 +5192,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"startElementNs\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_start_element_ns
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_startAttributeNs
                 as *const _zend_internal_arg_info,
@@ -5209,7 +5209,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"writeElement\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_write_element
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_writeElement
                 as *const _zend_internal_arg_info,
@@ -5226,7 +5226,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"writeElementNs\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_write_element_ns
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_writeElementNs
                 as *const _zend_internal_arg_info,
@@ -5243,7 +5243,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"startPi\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_start_pi
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_startPi
                 as *const _zend_internal_arg_info,
@@ -5260,7 +5260,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"endPi\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_end_pi
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_openMemory
                 as *const _zend_internal_arg_info,
@@ -5277,7 +5277,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"writePi\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_write_pi
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_writePi
                 as *const _zend_internal_arg_info,
@@ -5294,7 +5294,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"startCdata\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_start_cdata
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_openMemory
                 as *const _zend_internal_arg_info,
@@ -5311,7 +5311,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"endCdata\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_end_cdata
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_openMemory
                 as *const _zend_internal_arg_info,
@@ -5328,7 +5328,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"writeCdata\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_write_cdata
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_writeCdata
                 as *const _zend_internal_arg_info,
@@ -5345,7 +5345,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"text\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_text
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_writeCdata
                 as *const _zend_internal_arg_info,
@@ -5362,7 +5362,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"writeRaw\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_write_raw
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_writeCdata
                 as *const _zend_internal_arg_info,
@@ -5379,7 +5379,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"startDocument\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_start_document
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_startDocument
                 as *const _zend_internal_arg_info,
@@ -5396,7 +5396,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"endDocument\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_end_document
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_openMemory
                 as *const _zend_internal_arg_info,
@@ -5413,7 +5413,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"writeComment\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_write_comment
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_writeCdata
                 as *const _zend_internal_arg_info,
@@ -5430,7 +5430,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"startDtd\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_start_dtd
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_startDtd
                 as *const _zend_internal_arg_info,
@@ -5447,7 +5447,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"endDtd\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_end_dtd
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_openMemory
                 as *const _zend_internal_arg_info,
@@ -5464,7 +5464,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"writeDtd\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_write_dtd
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_writeDtd
                 as *const _zend_internal_arg_info,
@@ -5481,7 +5481,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"startDtdElement\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_start_dtd_element
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_startDtdElement
                 as *const _zend_internal_arg_info,
@@ -5498,7 +5498,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"endDtdElement\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_end_dtd_element
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_openMemory
                 as *const _zend_internal_arg_info,
@@ -5515,7 +5515,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"writeDtdElement\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_write_dtd_element
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_writeDtdElement
                 as *const _zend_internal_arg_info,
@@ -5532,7 +5532,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"startDtdAttlist\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_start_dtd_attlist
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_startAttribute
                 as *const _zend_internal_arg_info,
@@ -5549,7 +5549,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"endDtdAttlist\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_end_dtd_attlist
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_openMemory
                 as *const _zend_internal_arg_info,
@@ -5566,7 +5566,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"writeDtdAttlist\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_write_dtd_attlist
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_writeDtdElement
                 as *const _zend_internal_arg_info,
@@ -5583,7 +5583,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"startDtdEntity\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_start_dtd_entity
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_startDtdEntity
                 as *const _zend_internal_arg_info,
@@ -5600,7 +5600,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"endDtdEntity\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_end_dtd_entity
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_openMemory
                 as *const _zend_internal_arg_info,
@@ -5617,7 +5617,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"writeDtdEntity\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_write_dtd_entity
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_writeDtdEntity
                 as *const _zend_internal_arg_info,
@@ -5634,7 +5634,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"outputMemory\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_output_memory
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_outputMemory
                 as *const _zend_internal_arg_info,
@@ -5651,7 +5651,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"flush\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_flush
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_class_XMLWriter_flush
                 as *const _zend_internal_arg_info,
@@ -9181,7 +9181,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xmlwriter_open_uri\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_open_uri
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_open_uri
                 as *const _zend_internal_arg_info,
@@ -9198,7 +9198,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xmlwriter_open_memory\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_open_memory
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_open_memory
                 as *const _zend_internal_arg_info,
@@ -9215,7 +9215,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xmlwriter_set_indent\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_set_indent
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_set_indent
                 as *const _zend_internal_arg_info,
@@ -9233,7 +9233,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_set_indent_string
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_set_indent_string
                 as *const _zend_internal_arg_info,
@@ -9251,7 +9251,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_start_comment
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_start_comment
                 as *const _zend_internal_arg_info,
@@ -9268,7 +9268,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xmlwriter_end_comment\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_end_comment
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_start_comment
                 as *const _zend_internal_arg_info,
@@ -9286,7 +9286,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_start_attribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_start_attribute
                 as *const _zend_internal_arg_info,
@@ -9304,7 +9304,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_end_attribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_start_comment
                 as *const _zend_internal_arg_info,
@@ -9322,7 +9322,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_write_attribute
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_write_attribute
                 as *const _zend_internal_arg_info,
@@ -9340,7 +9340,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_start_attribute_ns
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_start_attribute_ns
                 as *const _zend_internal_arg_info,
@@ -9358,7 +9358,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_write_attribute_ns
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_write_attribute_ns
                 as *const _zend_internal_arg_info,
@@ -9376,7 +9376,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_start_element
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_start_attribute
                 as *const _zend_internal_arg_info,
@@ -9393,7 +9393,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xmlwriter_end_element\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_end_element
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_start_comment
                 as *const _zend_internal_arg_info,
@@ -9411,7 +9411,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_full_end_element
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_start_comment
                 as *const _zend_internal_arg_info,
@@ -9429,7 +9429,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_start_element_ns
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_start_attribute_ns
                 as *const _zend_internal_arg_info,
@@ -9447,7 +9447,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_write_element
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_write_element
                 as *const _zend_internal_arg_info,
@@ -9465,7 +9465,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_write_element_ns
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_write_element_ns
                 as *const _zend_internal_arg_info,
@@ -9482,7 +9482,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xmlwriter_start_pi\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_start_pi
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_start_pi
                 as *const _zend_internal_arg_info,
@@ -9499,7 +9499,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xmlwriter_end_pi\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_end_pi
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_start_comment
                 as *const _zend_internal_arg_info,
@@ -9516,7 +9516,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xmlwriter_write_pi\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_write_pi
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_write_pi
                 as *const _zend_internal_arg_info,
@@ -9533,7 +9533,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xmlwriter_start_cdata\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_start_cdata
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_start_comment
                 as *const _zend_internal_arg_info,
@@ -9550,7 +9550,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xmlwriter_end_cdata\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_end_cdata
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_start_comment
                 as *const _zend_internal_arg_info,
@@ -9567,7 +9567,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xmlwriter_write_cdata\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_write_cdata
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_write_cdata
                 as *const _zend_internal_arg_info,
@@ -9584,7 +9584,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xmlwriter_text\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_text
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_write_cdata
                 as *const _zend_internal_arg_info,
@@ -9601,7 +9601,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xmlwriter_write_raw\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_write_raw
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_write_cdata
                 as *const _zend_internal_arg_info,
@@ -9619,7 +9619,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_start_document
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_start_document
                 as *const _zend_internal_arg_info,
@@ -9637,7 +9637,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_end_document
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_start_comment
                 as *const _zend_internal_arg_info,
@@ -9655,7 +9655,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_write_comment
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_write_cdata
                 as *const _zend_internal_arg_info,
@@ -9672,7 +9672,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xmlwriter_start_dtd\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_start_dtd
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_start_dtd
                 as *const _zend_internal_arg_info,
@@ -9689,7 +9689,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xmlwriter_end_dtd\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_end_dtd
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_start_comment
                 as *const _zend_internal_arg_info,
@@ -9706,7 +9706,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xmlwriter_write_dtd\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_write_dtd
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_write_dtd
                 as *const _zend_internal_arg_info,
@@ -9724,7 +9724,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_start_dtd_element
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_start_dtd_element
                 as *const _zend_internal_arg_info,
@@ -9742,7 +9742,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_end_dtd_element
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_start_comment
                 as *const _zend_internal_arg_info,
@@ -9760,7 +9760,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_write_dtd_element
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_write_dtd_element
                 as *const _zend_internal_arg_info,
@@ -9778,7 +9778,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_start_dtd_attlist
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_start_attribute
                 as *const _zend_internal_arg_info,
@@ -9796,7 +9796,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_end_dtd_attlist
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_start_comment
                 as *const _zend_internal_arg_info,
@@ -9814,7 +9814,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_write_dtd_attlist
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_write_dtd_element
                 as *const _zend_internal_arg_info,
@@ -9832,7 +9832,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_start_dtd_entity
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_start_dtd_entity
                 as *const _zend_internal_arg_info,
@@ -9850,7 +9850,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_end_dtd_entity
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_start_comment
                 as *const _zend_internal_arg_info,
@@ -9868,7 +9868,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_write_dtd_entity
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_write_dtd_entity
                 as *const _zend_internal_arg_info,
@@ -9886,7 +9886,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_output_memory
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_output_memory
                 as *const _zend_internal_arg_info,
@@ -9903,7 +9903,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"xmlwriter_flush\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_xmlwriter_flush
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_xmlwriter_flush
                 as *const _zend_internal_arg_info,

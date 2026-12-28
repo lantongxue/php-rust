@@ -2862,7 +2862,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"json_encode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_json_encode as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_json_encode,
             ),
             arg_info: &raw const arginfo_json_encode as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -2875,7 +2875,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"json_decode\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_json_decode as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_json_decode,
             ),
             arg_info: &raw const arginfo_json_decode as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
@@ -2888,7 +2888,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"json_validate\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                zif_json_validate as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                zif_json_validate,
             ),
             arg_info: &raw const arginfo_json_validate as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
@@ -2902,7 +2902,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"json_last_error\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_json_last_error
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_json_last_error as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
@@ -2916,7 +2916,7 @@ unsafe extern "C" fn run_static_initializers() {
             fname: b"json_last_error_msg\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_json_last_error_msg
-                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+                   ,
             ),
             arg_info: &raw const arginfo_json_last_error_msg as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
