@@ -546,9 +546,9 @@ pub type fcgi_req_hook = _fcgi_req_hook;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _fcgi_req_hook {
-    pub on_accept: Option<unsafe extern "C" fn() -> ()>,
-    pub on_read: Option<unsafe extern "C" fn() -> ()>,
-    pub on_close: Option<unsafe extern "C" fn() -> ()>,
+    pub on_accept: php_zend_layout::OptExternFn0<()>,
+    pub on_read: php_zend_layout::OptExternFn0<()>,
+    pub on_close: php_zend_layout::OptExternFn0<()>,
 }
 pub type fcgi_header = _fcgi_header;
 #[derive(Copy, Clone)]
@@ -1376,9 +1376,9 @@ unsafe extern "C" fn fcgi_hook_dummy() {}
 #[no_mangle]
 pub unsafe extern "C" fn fcgi_init_request(
     mut listen_socket: ::core::ffi::c_int,
-    mut on_accept: Option<unsafe extern "C" fn() -> ()>,
-    mut on_read: Option<unsafe extern "C" fn() -> ()>,
-    mut on_close: Option<unsafe extern "C" fn() -> ()>,
+    mut on_accept: php_zend_layout::OptExternFn0<()>,
+    mut on_read: php_zend_layout::OptExternFn0<()>,
+    mut on_close: php_zend_layout::OptExternFn0<()>,
 ) -> *mut fcgi_request {
     let mut req: *mut fcgi_request = calloc(
         1 as size_t,

@@ -19,7 +19,7 @@ extern "C" {
     fn _zend_hash_init(
         ht: *mut HashTable,
         nSize: u32,
-        pDestructor: Option<unsafe extern "C" fn(*mut zval)>,
+        pDestructor: php_zend_layout::OptExternFn1<*mut zval, ()>,
         persistent: bool,
     );
     fn zend_hash_destroy(ht: *mut HashTable);

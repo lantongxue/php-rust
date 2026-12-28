@@ -18,13 +18,7 @@ pub type zend_function_entry = php_zend_layout::ZendFunctionEntryV2<zif_handler,
 pub type zend_class_entry = php_zend_layout::ZendClassEntryV2<zend_string, zend_function_entry>;
 
 extern "C" {
-    static mut zend_string_init_interned: Option<
-        unsafe extern "C" fn(
-            *const ::core::ffi::c_char,
-            usize,
-            bool,
-        ) -> *mut zend_string,
-    >;
+    static mut zend_string_init_interned: php_zend_layout::OptExternFn3<*const ::core::ffi::c_char, usize, bool, *mut zend_string>;
     fn zend_register_internal_class_with_flags(
         class_entry: *mut zend_class_entry,
         parent_ce: *mut zend_class_entry,

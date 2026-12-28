@@ -302,10 +302,8 @@ extern "C" {
     ) -> *mut zval;
     fn php_session_register_serializer(
         name: *const ::core::ffi::c_char,
-        encode: Option<unsafe extern "C" fn() -> *mut zend_string>,
-        decode: Option<
-            unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> zend_result,
-        >,
+        encode: php_zend_layout::OptExternFn0<*mut zend_string>,
+        decode: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, size_t, zend_result>,
     ) -> zend_result;
     static mut ps_globals: zend_ps_globals;
     static mut php_ce_incomplete_class: *mut zend_class_entry;
@@ -737,22 +735,9 @@ pub type C2RustUnnamed_21 = php_zend_layout::C2rustunnamed21V12;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct igbinary_memory_manager {
-    pub alloc: Option<
-        unsafe extern "C" fn(
-            size_t,
-            *mut ::core::ffi::c_void,
-        ) -> *mut ::core::ffi::c_void,
-    >,
-    pub realloc: Option<
-        unsafe extern "C" fn(
-            *mut ::core::ffi::c_void,
-            size_t,
-            *mut ::core::ffi::c_void,
-        ) -> *mut ::core::ffi::c_void,
-    >,
-    pub free: Option<
-        unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_void) -> (),
-    >,
+    pub alloc: php_zend_layout::OptExternFn2<size_t, *mut ::core::ffi::c_void, *mut ::core::ffi::c_void>,
+    pub realloc: php_zend_layout::OptExternFn3<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void, *mut ::core::ffi::c_void>,
+    pub free: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ()>,
     pub context: *mut ::core::ffi::c_void,
 }
 #[derive(Copy, Clone)]

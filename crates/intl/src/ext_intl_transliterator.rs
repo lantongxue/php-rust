@@ -551,9 +551,7 @@ pub unsafe extern "C" fn zif_transliterator_transliterate(
                 IS_OBJECT => {
                     let zo = (*arg1).value.ptr;
                     let handlers = *((zo as *const u8).add(24) as *const *const u8);
-                    let cast_object: Option<
-                        unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut zval, i32) -> i32,
-                    > = ::core::mem::transmute(*(handlers.add(144) as *const usize));
+                    let cast_object: php_zend_layout::OptExternFn3<*mut ::core::ffi::c_void, *mut zval, i32, i32> = ::core::mem::transmute(*(handlers.add(144) as *const usize));
                     let mut tmp = zval {
                         value: zend_value { lval: 0 },
                         u1: IS_NULL,

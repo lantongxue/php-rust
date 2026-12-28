@@ -101,12 +101,10 @@ pub const mbfl_no_encoding_invalid: mbfl_no_encoding = -1;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _mbfl_convert_filter {
-    pub filter_dtor: Option<unsafe extern "C" fn(*mut mbfl_convert_filter) -> ()>,
+    pub filter_dtor: php_zend_layout::OptExternFn1<*mut mbfl_convert_filter, ()>,
     pub filter_copy:
-        Option<unsafe extern "C" fn(*mut mbfl_convert_filter, *mut mbfl_convert_filter) -> ()>,
-    pub filter_function: Option<
-        unsafe extern "C" fn(::core::ffi::c_int, *mut mbfl_convert_filter) -> ::core::ffi::c_int,
-    >,
+        php_zend_layout::OptExternFn2<*mut mbfl_convert_filter, *mut mbfl_convert_filter, ()>,
+    pub filter_function: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut mbfl_convert_filter, ::core::ffi::c_int>,
     pub filter_flush: filter_flush_t,
     pub output_function: output_function_t,
     pub flush_function: flush_function_t,

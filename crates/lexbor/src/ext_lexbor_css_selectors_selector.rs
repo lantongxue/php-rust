@@ -412,9 +412,7 @@ pub struct lxb_css_selector_contains_t {
     pub str_0: lexbor_str_t,
     pub insensitive: bool,
 }
-pub type lxb_css_selector_destroy_f = Option<
-    unsafe extern "C" fn(*mut lxb_css_selector_t, *mut lxb_css_memory_t) -> (),
->;
+pub type lxb_css_selector_destroy_f = php_zend_layout::OptExternFn2<*mut lxb_css_selector_t, *mut lxb_css_memory_t, ()>;
 pub const LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION_WHERE: C2RustUnnamed_2 = 14;
 pub const LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION_NTH_OF_TYPE: C2RustUnnamed_2 = 13;
 pub const LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION_NTH_LAST_OF_TYPE: C2RustUnnamed_2 = 12;
@@ -428,13 +426,7 @@ pub const LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION_IS: C2RustUnnamed_2 = 4;
 pub const LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION_HAS: C2RustUnnamed_2 = 3;
 pub const LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION_DIR: C2RustUnnamed_2 = 2;
 pub const LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION_CURRENT: C2RustUnnamed_2 = 1;
-pub type lxb_css_selector_serialize_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_css_selector_t,
-        lexbor_serialize_cb_f,
-        *mut ::core::ffi::c_void,
-    ) -> lxb_status_t,
->;
+pub type lxb_css_selector_serialize_f = php_zend_layout::OptExternFn3<*mut lxb_css_selector_t, lexbor_serialize_cb_f, *mut ::core::ffi::c_void, lxb_status_t>;
 pub type lxb_css_selectors_pseudo_data_t = php_lexbor_layout::LxbCssSelectorsPseudoData<lxb_char_t>;
 pub const LXB_CSS_SELECTOR_PSEUDO_ELEMENT_TARGET_TEXT: C2RustUnnamed_3 = 12;
 pub const LXB_CSS_SELECTOR_PSEUDO_ELEMENT_SPELLING_ERROR: C2RustUnnamed_3 = 11;

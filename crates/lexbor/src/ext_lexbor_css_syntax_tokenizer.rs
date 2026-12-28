@@ -306,14 +306,7 @@ pub type lxb_css_syntax_token_dimension_t = lxb_css_syntax_token_dimension;
 pub type lxb_css_syntax_token_dimension = php_lexbor_layout::LxbCssSyntaxTokenDimension<lxb_css_syntax_token_number_t, lxb_css_syntax_token_string_t>;
 pub type lxb_css_syntax_token_comment_t = lxb_css_syntax_token_string_t;
 pub type lxb_css_syntax_tokenizer_t = lxb_css_syntax_tokenizer;
-pub type lxb_css_syntax_tokenizer_state_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_css_syntax_tokenizer_t,
-        *mut lxb_css_syntax_token_t,
-        *const lxb_char_t,
-        *const lxb_char_t,
-    ) -> *const lxb_char_t,
->;
+pub type lxb_css_syntax_tokenizer_state_f = php_zend_layout::OptExternFn4<*mut lxb_css_syntax_tokenizer_t, *mut lxb_css_syntax_token_t, *const lxb_char_t, *const lxb_char_t, *const lxb_char_t>;
 pub type lxb_css_syntax_tokenizer_opt = ::core::ffi::c_uint;
 pub const LXB_CSS_SYNTAX_TOKENIZER_OPT_UNDEF: lxb_css_syntax_tokenizer_opt = 0;
 pub type lxb_css_syntax_tokenizer_error_t = php_lexbor_layout::LxbCssSyntaxTokenizerError<lxb_char_t, lxb_css_syntax_tokenizer_error_id_t>;

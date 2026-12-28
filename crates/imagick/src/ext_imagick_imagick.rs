@@ -3677,9 +3677,7 @@ pub unsafe extern "C" fn zm_startup_imagick(
            ,
     );
     imagick_object_handlers.count_elements = ::core::mem::transmute::<
-        Option<
-            unsafe extern "C" fn(*mut zend_object, *mut zend_long) -> ::core::ffi::c_int,
-        >,
+        php_zend_layout::OptExternFn2<*mut zend_object, *mut zend_long, ::core::ffi::c_int>,
         zend_object_count_elements_t,
     >(
         Some(

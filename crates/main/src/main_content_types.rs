@@ -20,24 +20,14 @@ extern "C" {
     static mut sapi_globals: sapi_globals_struct;
     fn sapi_register_post_entries(post_entry: *const sapi_post_entry) -> ::core::ffi::c_int;
     fn sapi_register_default_post_reader(
-        default_post_reader: Option<unsafe extern "C" fn() -> ()>,
+        default_post_reader: php_zend_layout::OptExternFn0<()>,
     ) -> ::core::ffi::c_int;
     fn sapi_register_treat_data(
-        treat_data: Option<
-            unsafe extern "C" fn(::core::ffi::c_int, *mut ::core::ffi::c_char, *mut zval) -> (),
-        >,
+        treat_data: php_zend_layout::OptExternFn3<::core::ffi::c_int, *mut ::core::ffi::c_char, *mut zval, ()>,
     ) -> ::core::ffi::c_int;
     fn sapi_register_input_filter(
-        input_filter: Option<
-            unsafe extern "C" fn(
-                ::core::ffi::c_int,
-                *const ::core::ffi::c_char,
-                *mut *mut ::core::ffi::c_char,
-                size_t,
-                *mut size_t,
-            ) -> ::core::ffi::c_uint,
-        >,
-        input_filter_init: Option<unsafe extern "C" fn() -> ::core::ffi::c_uint>,
+        input_filter: php_zend_layout::OptExternFn5<::core::ffi::c_int, *const ::core::ffi::c_char, *mut *mut ::core::ffi::c_char, size_t, *mut size_t, ::core::ffi::c_uint>,
+        input_filter_init: php_zend_layout::OptExternFn0<::core::ffi::c_uint>,
     ) -> ::core::ffi::c_int;
     fn sapi_read_standard_form_data();
     fn php_default_treat_data(

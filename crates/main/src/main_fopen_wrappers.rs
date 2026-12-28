@@ -87,7 +87,7 @@ extern "C" {
         ...
     ) -> *mut zend_string;
     static mut zend_resolve_path:
-        Option<unsafe extern "C" fn(*mut zend_string) -> *mut zend_string>;
+        php_zend_layout::OptExternFn1<*mut zend_string, *mut zend_string>;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _safe_erealloc(

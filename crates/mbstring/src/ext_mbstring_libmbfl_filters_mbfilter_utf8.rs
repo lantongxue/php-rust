@@ -166,12 +166,10 @@ pub const mbfl_no_encoding_invalid: mbfl_no_encoding = -1;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _mbfl_convert_filter {
-    pub filter_dtor: Option<unsafe extern "C" fn(*mut mbfl_convert_filter) -> ()>,
+    pub filter_dtor: php_zend_layout::OptExternFn1<*mut mbfl_convert_filter, ()>,
     pub filter_copy:
-        Option<unsafe extern "C" fn(*mut mbfl_convert_filter, *mut mbfl_convert_filter) -> ()>,
-    pub filter_function: Option<
-        unsafe extern "C" fn(::core::ffi::c_int, *mut mbfl_convert_filter) -> ::core::ffi::c_int,
-    >,
+        php_zend_layout::OptExternFn2<*mut mbfl_convert_filter, *mut mbfl_convert_filter, ()>,
+    pub filter_function: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut mbfl_convert_filter, ::core::ffi::c_int>,
     pub filter_flush: filter_flush_t,
     pub output_function: output_function_t,
     pub flush_function: flush_function_t,
@@ -2075,9 +2073,7 @@ unsafe extern "C" fn mb_mobile_utf8_to_wchar(
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
     mut emoji_map: *const [::core::ffi::c_ushort; 3],
-    mut convert_emoji: Option<
-        unsafe extern "C" fn(::core::ffi::c_int, *mut ::core::ffi::c_int) -> ::core::ffi::c_int,
-    >,
+    mut convert_emoji: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut ::core::ffi::c_int, ::core::ffi::c_int>,
     mut n: ::core::ffi::c_int,
 ) -> size_t {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;

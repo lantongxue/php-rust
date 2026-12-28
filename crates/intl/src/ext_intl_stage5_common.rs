@@ -401,7 +401,7 @@ extern "C" {
     pub fn zend_hash_copy(
         target: *mut zend_array,
         source: *const zend_array,
-        copy_ctor: Option<unsafe extern "C" fn(*mut zval)>,
+        copy_ctor: php_zend_layout::OptExternFn1<*mut zval, ()>,
     );
     pub fn zend_hash_destroy(ht: *mut zend_array);
     pub fn zval_add_ref(zv: *mut zval);
@@ -737,9 +737,9 @@ pub unsafe fn set_handlers(zo: *mut u8, handlers: *const zend_object_handlers) {
 pub unsafe fn init_handlers(
     handlers: *mut zend_object_handlers,
     offset: i32,
-    free_obj: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void)>,
-    dtor_obj: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void)>,
-    clone_obj: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void>,
+    free_obj: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+    dtor_obj: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+    clone_obj: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void>,
 ) {
     ::core::ptr::copy_nonoverlapping(&raw const std_object_handlers, handlers, 1);
     (*handlers).offset = offset;

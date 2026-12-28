@@ -348,7 +348,7 @@ unsafe extern "C" fn is_http_quoted_string_token(mut c: ::core::ffi::c_uchar) ->
 unsafe extern "C" fn collect_a_sequence_of_code_points(
     mut position: *const ::core::ffi::c_char,
     mut end: *const ::core::ffi::c_char,
-    mut condition: Option<unsafe extern "C" fn(::core::ffi::c_char) -> bool>,
+    mut condition: php_zend_layout::OptExternFn1<::core::ffi::c_char, bool>,
 ) -> size_t {
     let mut start: *const ::core::ffi::c_char = position;
     while position < end

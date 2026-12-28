@@ -222,10 +222,8 @@ extern "C" {
     fn scandir(
         __dir: *const ::core::ffi::c_char,
         __namelist: *mut *mut *mut dirent,
-        __selector: Option<unsafe extern "C" fn(*const dirent) -> ::core::ffi::c_int>,
-        __cmp: Option<
-            unsafe extern "C" fn(*mut *const dirent, *mut *const dirent) -> ::core::ffi::c_int,
-        >,
+        __selector: php_zend_layout::OptExternFn1<*const dirent, ::core::ffi::c_int>,
+        __cmp: php_zend_layout::OptExternFn2<*mut *const dirent, *mut *const dirent, ::core::ffi::c_int>,
     ) -> ::core::ffi::c_int;
     fn alphasort(__e1: *mut *const dirent, __e2: *mut *const dirent) -> ::core::ffi::c_int;
     fn php_info_print_table_header(num_cols: ::core::ffi::c_int, ...);
@@ -984,7 +982,7 @@ unsafe extern "C" fn php_ini_parser_cb(
                         section_arr.value.arr as *mut HashTable,
                         8 as uint32_t,
                         ::core::mem::transmute::<
-                            Option<unsafe extern "C" fn(*mut zval) -> ()>,
+                            php_zend_layout::OptExternFn1<*mut zval, ()>,
                             dtor_func_t,
                         >(Some(
                             config_zval_dtor,
@@ -1159,7 +1157,7 @@ pub unsafe extern "C" fn php_init_config() {
         &raw mut extension_lists.engine,
         ::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t,
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut *mut ::core::ffi::c_char) -> ()>,
+            php_zend_layout::OptExternFn1<*mut *mut ::core::ffi::c_char, ()>,
             llist_dtor_func_t,
         >(Some(
             free_estring,
@@ -1170,7 +1168,7 @@ pub unsafe extern "C" fn php_init_config() {
         &raw mut extension_lists.functions,
         ::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t,
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut *mut ::core::ffi::c_char) -> ()>,
+            php_zend_layout::OptExternFn1<*mut *mut ::core::ffi::c_char, ()>,
             llist_dtor_func_t,
         >(Some(
             free_estring,
@@ -1405,15 +1403,7 @@ pub unsafe extern "C" fn php_init_config() {
             true_0 != 0,
             ZEND_INI_SCANNER_NORMAL,
             ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut zval,
-                        *mut zval,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        *mut HashTable,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn5<*mut zval, *mut zval, *mut zval, ::core::ffi::c_int, *mut HashTable, ()>,
                 zend_ini_parser_cb_t,
             >(Some(
                 php_ini_parser_cb
@@ -1504,7 +1494,7 @@ pub unsafe extern "C" fn php_init_config() {
             &raw mut scanned_ini_list,
             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t,
             ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut *mut ::core::ffi::c_char) -> ()>,
+                php_zend_layout::OptExternFn1<*mut *mut ::core::ffi::c_char, ()>,
                 llist_dtor_func_t,
             >(Some(
                 free_estring,
@@ -1606,16 +1596,7 @@ pub unsafe extern "C" fn php_init_config() {
                                         true_0 != 0,
                                         ZEND_INI_SCANNER_NORMAL,
                                         ::core::mem::transmute::<
-                                            Option<
-                                                unsafe extern "C" fn(
-                                                    *mut zval,
-                                                    *mut zval,
-                                                    *mut zval,
-                                                    ::core::ffi::c_int,
-                                                    *mut HashTable,
-                                                )
-                                                    -> (),
-                                            >,
+                                            php_zend_layout::OptExternFn5<*mut zval, *mut zval, *mut zval, ::core::ffi::c_int, *mut HashTable, ()>,
                                             zend_ini_parser_cb_t,
                                         >(Some(
                                             php_ini_parser_cb
@@ -1705,15 +1686,7 @@ pub unsafe extern "C" fn php_init_config() {
             true_0 != 0,
             ZEND_INI_SCANNER_NORMAL,
             ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut zval,
-                        *mut zval,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        *mut HashTable,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn5<*mut zval, *mut zval, *mut zval, ::core::ffi::c_int, *mut HashTable, ()>,
                 zend_ini_parser_cb_t,
             >(Some(
                 php_ini_parser_cb
@@ -1820,15 +1793,7 @@ pub unsafe extern "C" fn php_parse_user_ini_file(
                     true_0 != 0,
                     ZEND_INI_SCANNER_NORMAL,
                     ::core::mem::transmute::<
-                        Option<
-                            unsafe extern "C" fn(
-                                *mut zval,
-                                *mut zval,
-                                *mut zval,
-                                ::core::ffi::c_int,
-                                *mut HashTable,
-                            ) -> (),
-                        >,
+                        php_zend_layout::OptExternFn5<*mut zval, *mut zval, *mut zval, ::core::ffi::c_int, *mut HashTable, ()>,
                         zend_ini_parser_cb_t,
                     >(Some(
                         php_ini_parser_cb

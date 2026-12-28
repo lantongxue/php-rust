@@ -733,13 +733,7 @@ static mut php_rfc1867_getword_conf: php_rfc1867_getword_conf_t = unsafe {
 };
 static mut php_rfc1867_basename: php_rfc1867_basename_t = None;
 #[no_mangle]
-pub static mut php_rfc1867_callback: Option<
-    unsafe extern "C" fn(
-        ::core::ffi::c_uint,
-        *mut ::core::ffi::c_void,
-        *mut *mut ::core::ffi::c_void,
-    ) -> zend_result,
-> = None;
+pub static mut php_rfc1867_callback: php_zend_layout::OptExternFn3<::core::ffi::c_uint, *mut ::core::ffi::c_void, *mut *mut ::core::ffi::c_void, zend_result> = None;
 pub const MAX_SIZE_OF_INDEX: usize = ::core::mem::size_of::<[::core::ffi::c_char; 12]>();
 pub const MAX_SIZE_ANONNAME: ::core::ffi::c_int = 33 as ::core::ffi::c_int;
 unsafe extern "C" fn normalize_protected_variable(mut varname: *mut ::core::ffi::c_char) {
@@ -1969,7 +1963,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
         &raw mut header,
         ::core::mem::size_of::<mime_header_entry>() as size_t,
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut mime_header_entry) -> ()>,
+            php_zend_layout::OptExternFn1<*mut mime_header_entry, ()>,
             llist_dtor_func_t,
         >(Some(
             php_free_hdr_entry,

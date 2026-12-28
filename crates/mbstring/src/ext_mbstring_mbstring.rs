@@ -397,7 +397,7 @@ extern "C" {
     fn php_get_internal_encoding() -> *const ::core::ffi::c_char;
     fn php_get_input_encoding() -> *const ::core::ffi::c_char;
     fn php_get_output_encoding() -> *const ::core::ffi::c_char;
-    static mut php_internal_encoding_changed: Option<unsafe extern "C" fn() -> ()>;
+    static mut php_internal_encoding_changed: php_zend_layout::OptExternFn0<()>;
     fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
     fn ap_php_snprintf(
         _: *mut ::core::ffi::c_char,
@@ -420,9 +420,7 @@ extern "C" {
     fn sapi_register_post_entries(post_entry: *const sapi_post_entry) -> ::core::ffi::c_int;
     fn sapi_unregister_post_entry(post_entry: *const sapi_post_entry);
     fn sapi_register_treat_data(
-        treat_data: Option<
-            unsafe extern "C" fn(::core::ffi::c_int, *mut ::core::ffi::c_char, *mut zval) -> (),
-        >,
+        treat_data: php_zend_layout::OptExternFn3<::core::ffi::c_int, *mut ::core::ffi::c_char, *mut zval, ()>,
     ) -> ::core::ffi::c_int;
     fn sapi_read_standard_form_data();
     static mbfl_encoding_utf8: mbfl_encoding;
@@ -1044,12 +1042,10 @@ pub const mbfl_no_encoding_invalid: mbfl_no_encoding = -1;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _mbfl_convert_filter {
-    pub filter_dtor: Option<unsafe extern "C" fn(*mut mbfl_convert_filter) -> ()>,
+    pub filter_dtor: php_zend_layout::OptExternFn1<*mut mbfl_convert_filter, ()>,
     pub filter_copy:
-        Option<unsafe extern "C" fn(*mut mbfl_convert_filter, *mut mbfl_convert_filter) -> ()>,
-    pub filter_function: Option<
-        unsafe extern "C" fn(::core::ffi::c_int, *mut mbfl_convert_filter) -> ::core::ffi::c_int,
-    >,
+        php_zend_layout::OptExternFn2<*mut mbfl_convert_filter, *mut mbfl_convert_filter, ()>,
+    pub filter_function: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut mbfl_convert_filter, ::core::ffi::c_int>,
     pub filter_flush: filter_flush_t,
     pub output_function: output_function_t,
     pub flush_function: flush_function_t,
@@ -2040,14 +2036,14 @@ pub static mut mbstring_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const mbstring_globals as *mut zend_mbstring_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_mbstring_globals) -> ()>,
-            Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_mbstring_globals, ()>,
+            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
         >(Some(
             zm_globals_ctor_mbstring,
         )),
         globals_dtor: ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_mbstring_globals) -> ()>,
-            Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_mbstring_globals, ()>,
+            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
         >(Some(
             zm_globals_dtor_mbstring,
         )),

@@ -1311,26 +1311,20 @@ pub struct zoi_with_current_layout {
     pub zoi: zend_object_iterator_layout,
     pub current: zval,
     pub wrapping_obj: zval,
-    pub destroy_it: Option<unsafe extern "C" fn(*mut zend_object_iterator_layout)>,
+    pub destroy_it: php_zend_layout::OptExternFn1<*mut zend_object_iterator_layout, ()>,
 }
 #[repr(C)]
 pub struct zend_object_iterator_funcs_layout {
-    pub dtor: Option<unsafe extern "C" fn(*mut zend_object_iterator_layout)>,
-    pub valid: Option<unsafe extern "C" fn(*mut zend_object_iterator_layout) -> i32>,
+    pub dtor: php_zend_layout::OptExternFn1<*mut zend_object_iterator_layout, ()>,
+    pub valid: php_zend_layout::OptExternFn1<*mut zend_object_iterator_layout, i32>,
     pub get_current_data:
-        Option<unsafe extern "C" fn(*mut zend_object_iterator_layout) -> *mut zval>,
+        php_zend_layout::OptExternFn1<*mut zend_object_iterator_layout, *mut zval>,
     pub get_current_key:
-        Option<unsafe extern "C" fn(*mut zend_object_iterator_layout, *mut zval)>,
-    pub move_forward: Option<unsafe extern "C" fn(*mut zend_object_iterator_layout)>,
-    pub rewind: Option<unsafe extern "C" fn(*mut zend_object_iterator_layout)>,
-    pub invalidate_current: Option<unsafe extern "C" fn(*mut zend_object_iterator_layout)>,
-    pub get_gc: Option<
-        unsafe extern "C" fn(
-            *mut zend_object_iterator_layout,
-            *mut *mut zval,
-            *mut i32,
-        ) -> *mut zend_array,
-    >,
+        php_zend_layout::OptExternFn2<*mut zend_object_iterator_layout, *mut zval, ()>,
+    pub move_forward: php_zend_layout::OptExternFn1<*mut zend_object_iterator_layout, ()>,
+    pub rewind: php_zend_layout::OptExternFn1<*mut zend_object_iterator_layout, ()>,
+    pub invalidate_current: php_zend_layout::OptExternFn1<*mut zend_object_iterator_layout, ()>,
+    pub get_gc: php_zend_layout::OptExternFn3<*mut zend_object_iterator_layout, *mut *mut zval, *mut i32, *mut zend_array>,
 }
 
 pub unsafe extern "C" fn zoi_with_current_dtor(iter: *mut zend_object_iterator_layout) {
@@ -1551,13 +1545,7 @@ pub unsafe extern "C" fn intl_register_intliterator_class() {
         &raw const INTLITERATOR_HANDLERS as *const ::core::ffi::c_void;
     // ce->get_iterator @392
     *((class_entry as *mut u8).add(392)
-        as *mut Option<
-            unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                i32,
-            ) -> *mut ::core::ffi::c_void,
-        >) = Some(intliterator_get_iterator);
+        as *mut php_zend_layout::OptExternFn3<*mut zend_class_entry, *mut zval, i32, *mut ::core::ffi::c_void>) = Some(intliterator_get_iterator);
     init_handlers(
         &raw mut INTLITERATOR_HANDLERS,
         INTL_OBJECT_ZO_OFFSET as i32,

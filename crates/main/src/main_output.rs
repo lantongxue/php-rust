@@ -182,12 +182,7 @@ extern "C" {
     fn zend_stack_apply_with_argument(
         stack: *mut zend_stack,
         type_0: zend_stack_apply_direction,
-        apply_function: Option<
-            unsafe extern "C" fn(
-                *mut ::core::ffi::c_void,
-                *mut ::core::ffi::c_void,
-            ) -> ::core::ffi::c_int,
-        >,
+        apply_function: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
         arg: *mut ::core::ffi::c_void,
     );
     fn zend_get_executed_filename_ex() -> *mut zend_string;
@@ -466,9 +461,7 @@ pub type php_output_buffer = _php_output_buffer;
 pub type _php_output_context = php_zend_layout::PhpOutputContext<php_output_buffer>;
 pub type php_output_context = _php_output_context;
 pub type php_output_handler_func_t = php_zend_layout::PhpOutputHandlerFuncT;
-pub type php_output_handler_context_func_t = Option<
-    unsafe extern "C" fn(*mut *mut ::core::ffi::c_void, *mut php_output_context) -> zend_result,
->;
+pub type php_output_handler_context_func_t = php_zend_layout::OptExternFn2<*mut *mut ::core::ffi::c_void, *mut php_output_context, zend_result>;
 pub type php_output_handler_conflict_check_t = php_zend_layout::PhpOutputHandlerConflictCheckT;
 pub type _php_output_handler = php_zend_layout::PhpOutputHandler<C2RustUnnamed_15, zend_string, php_output_buffer>;
 pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V12<php_output_handler_user_func_t, php_output_handler_context_func_t>;
@@ -747,9 +740,7 @@ unsafe extern "C" fn php_output_stderr(
     );
     return str_len;
 }
-pub static mut php_output_direct: Option<
-    unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> size_t,
-> = unsafe {
+pub static mut php_output_direct: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, size_t, size_t> = unsafe {
     Some(php_output_stderr)
 };
 unsafe extern "C" fn php_output_header() {
@@ -1305,7 +1296,7 @@ pub unsafe extern "C" fn php_output_handler_create_internal(
 pub unsafe extern "C" fn php_output_handler_set_context(
     mut handler: *mut php_output_handler,
     mut opaq: *mut ::core::ffi::c_void,
-    mut dtor: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+    mut dtor: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
 ) {
     if (*handler).dtor.is_some() && php_zend_type_core::ptr_is_present((*handler).opaq.is_null()) {
         (*handler).dtor.expect("non-null function pointer")((*handler).opaq);

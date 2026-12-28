@@ -110,7 +110,7 @@ extern "C" {
         ap: ::core::ffi::VaList,
     ) -> size_t;
     static mut zend_resolve_path:
-        Option<unsafe extern "C" fn(*mut zend_string) -> *mut zend_string>;
+        php_zend_layout::OptExternFn1<*mut zend_string, *mut zend_string>;
     fn zend_value_error(format: *const ::core::ffi::c_char, ...);
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _safe_emalloc(nmemb: size_t, size: size_t, offset: size_t) -> *mut ::core::ffi::c_void;
@@ -4601,12 +4601,7 @@ pub unsafe extern "C" fn _php_stream_scandir(
     mut namelist: *mut *mut *mut zend_string,
     mut flags: ::core::ffi::c_int,
     mut context: *mut php_stream_context,
-    mut compare: Option<
-        unsafe extern "C" fn(
-            *mut *const zend_string,
-            *mut *const zend_string,
-        ) -> ::core::ffi::c_int,
-    >,
+    mut compare: php_zend_layout::OptExternFn2<*mut *const zend_string, *mut *const zend_string, ::core::ffi::c_int>,
 ) -> ::core::ffi::c_int {
     let mut current_block: u64;
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
@@ -4680,12 +4675,7 @@ pub unsafe extern "C" fn _php_stream_scandir(
                     nfiles as size_t,
                     ::core::mem::size_of::<*mut zend_string>() as size_t,
                     ::core::mem::transmute::<
-                        Option<
-                            unsafe extern "C" fn(
-                                *mut *const zend_string,
-                                *mut *const zend_string,
-                            ) -> ::core::ffi::c_int,
-                        >,
+                        php_zend_layout::OptExternFn2<*mut *const zend_string, *mut *const zend_string, ::core::ffi::c_int>,
                         __compar_fn_t,
                     >(compare),
                 );

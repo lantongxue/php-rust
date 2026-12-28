@@ -565,9 +565,7 @@ pub struct lxb_dom_node_cb_ctx {
     pub value: *const lxb_char_t,
     pub value_length: size_t,
 }
-pub type lxb_dom_node_attr_cmp_f = Option<
-    unsafe extern "C" fn(*mut lxb_dom_node_cb_ctx_t, *mut lxb_dom_attr_t) -> bool,
->;
+pub type lxb_dom_node_attr_cmp_f = php_zend_layout::OptExternFn2<*mut lxb_dom_node_cb_ctx_t, *mut lxb_dom_attr_t, bool>;
 pub type C2RustUnnamed_3 = ::core::ffi::c_uint;
 pub const LXB_DOM_ATTR_WIDTH: C2RustUnnamed_3 = 36;
 pub const LXB_DOM_ATTR_TYPE: C2RustUnnamed_3 = 35;

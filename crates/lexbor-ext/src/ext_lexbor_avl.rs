@@ -64,14 +64,7 @@ pub struct lexbor_avl {
 pub type lexbor_avl_node_t = lexbor_avl_node;
 pub type lexbor_avl_node = php_lexbor_layout::LexborAvlNode;
 pub type lexbor_avl_t = lexbor_avl;
-pub type lexbor_avl_node_f = Option<
-    unsafe extern "C" fn(
-        *mut lexbor_avl_t,
-        *mut *mut lexbor_avl_node_t,
-        *mut lexbor_avl_node_t,
-        *mut ::core::ffi::c_void,
-    ) -> lxb_status_t,
->;
+pub type lexbor_avl_node_f = php_zend_layout::OptExternFn4<*mut lexbor_avl_t, *mut *mut lexbor_avl_node_t, *mut lexbor_avl_node_t, *mut ::core::ffi::c_void, lxb_status_t>;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

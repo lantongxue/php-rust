@@ -110,7 +110,7 @@ pub struct glob_path_stat {
 #[repr(C)]
 pub struct cclass {
     pub name: *const ::core::ffi::c_char,
-    pub isctype: Option<unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int>,
+    pub isctype: php_zend_layout::OptExternFn1<::core::ffi::c_int, ::core::ffi::c_int>,
 }
 pub const SIZE_MAX: ::core::ffi::c_ulong = 18446744073709551615 as ::core::ffi::c_ulong;
 #[inline(always)]
@@ -169,9 +169,7 @@ pub const PHP_GLOB_LIMIT_READDIR: ::core::ffi::c_int = 16384 as ::core::ffi::c_i
 pub unsafe extern "C" fn php_glob(
     mut pattern: *const ::core::ffi::c_char,
     mut flags: ::core::ffi::c_int,
-    mut errfunc: Option<
-        unsafe extern "C" fn(*const ::core::ffi::c_char, ::core::ffi::c_int) -> ::core::ffi::c_int,
-    >,
+    mut errfunc: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,
     mut pglob: *mut php_glob_t,
 ) -> ::core::ffi::c_int {
     let mut patnext: *const uint8_t = ::core::ptr::null::<uint8_t>();
@@ -947,7 +945,7 @@ unsafe extern "C" fn glob3(
     let mut dirp: *mut DIR = ::core::ptr::null_mut::<DIR>();
     let mut err: ::core::ffi::c_int = 0;
     let mut buf: [::core::ffi::c_char; 4096] = [0; 4096];
-    let mut readdirfunc: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> *mut dirent> =
+    let mut readdirfunc: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, *mut dirent> =
         None;
     if pathend > pathend_last {
         return 1 as ::core::ffi::c_int;
@@ -981,8 +979,8 @@ unsafe extern "C" fn glob3(
         readdirfunc = (*pglob).gl_readdir;
     } else {
         readdirfunc = ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut DIR) -> *mut dirent>,
-            Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> *mut dirent>,
+            php_zend_layout::OptExternFn1<*mut DIR, *mut dirent>,
+            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, *mut dirent>,
         >(Some(
             readdir,
         ));

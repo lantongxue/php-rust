@@ -360,13 +360,7 @@ pub const LXB_CSS_LOG_ERROR: lxb_css_log_type_t = 2;
 pub const LXB_CSS_LOG_WARNING: lxb_css_log_type_t = 1;
 pub const LXB_CSS_LOG_INFO: lxb_css_log_type_t = 0;
 pub type lxb_css_log_message_t = php_lexbor_layout::LxbCssLogMessage<lexbor_str_t, lxb_css_log_type_t>;
-pub type lxb_css_syntax_token_cb_f = Option<
-    unsafe extern "C" fn(
-        *const lxb_char_t,
-        size_t,
-        *mut ::core::ffi::c_void,
-    ) -> lxb_status_t,
->;
+pub type lxb_css_syntax_token_cb_f = php_zend_layout::OptExternFn3<*const lxb_char_t, size_t, *mut ::core::ffi::c_void, lxb_status_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct lxb_css_syntax_token_ctx_t {

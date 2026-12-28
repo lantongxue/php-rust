@@ -20,12 +20,7 @@ extern "C" {
     fn zend_llist_del_element(
         l: *mut zend_llist,
         element: *mut ::core::ffi::c_void,
-        compare: Option<
-            unsafe extern "C" fn(
-                *mut ::core::ffi::c_void,
-                *mut ::core::ffi::c_void,
-            ) -> ::core::ffi::c_int,
-        >,
+        compare: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
     );
     fn zend_llist_destroy(l: *mut zend_llist);
     fn zend_llist_clean(l: *mut zend_llist);
@@ -206,7 +201,7 @@ pub type php_core_globals = _php_core_globals;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct st_tick_function {
-    pub func: Option<unsafe extern "C" fn(::core::ffi::c_int, *mut ::core::ffi::c_void) -> ()>,
+    pub func: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
     pub arg: *mut ::core::ffi::c_void,
 }
 #[no_mangle]
@@ -236,7 +231,7 @@ unsafe extern "C" fn php_compare_tick_functions(
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_add_tick_function(
-    mut func: Option<unsafe extern "C" fn(::core::ffi::c_int, *mut ::core::ffi::c_void) -> ()>,
+    mut func: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
     mut arg: *mut ::core::ffi::c_void,
 ) {
     let mut tmp: st_tick_function = st_tick_function {
@@ -250,7 +245,7 @@ pub unsafe extern "C" fn php_add_tick_function(
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_remove_tick_function(
-    mut func: Option<unsafe extern "C" fn(::core::ffi::c_int, *mut ::core::ffi::c_void) -> ()>,
+    mut func: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
     mut arg: *mut ::core::ffi::c_void,
 ) {
     let mut tmp: st_tick_function = st_tick_function {
@@ -281,7 +276,7 @@ pub unsafe extern "C" fn php_run_ticks(mut count: ::core::ffi::c_int) {
     zend_llist_apply_with_argument(
         &raw mut core_globals.tick_functions,
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_void) -> ()>,
+            php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ()>,
             llist_apply_with_arg_func_t,
         >(Some(
             php_tick_iterator

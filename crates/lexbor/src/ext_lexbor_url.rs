@@ -460,13 +460,7 @@ pub struct lxb_url_search_params_t {
     pub mraw: *mut lexbor_mraw_t,
     pub length: size_t,
 }
-pub type lxb_url_search_params_match_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_url_search_params_t,
-        *mut lxb_url_search_entry_t,
-        *mut ::core::ffi::c_void,
-    ) -> lexbor_action_t,
->;
+pub type lxb_url_search_params_match_f = php_zend_layout::OptExternFn3<*mut lxb_url_search_params_t, *mut lxb_url_search_entry_t, *mut ::core::ffi::c_void, lexbor_action_t>;
 pub type lxb_url_map_type_t = ::core::ffi::c_uint;
 pub const LXB_URL_MAP_ALL: lxb_url_map_type_t = 255;
 pub const LXB_URL_MAP_X_WWW_FORM: lxb_url_map_type_t = 128;
