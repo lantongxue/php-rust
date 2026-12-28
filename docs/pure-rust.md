@@ -5065,3 +5065,9 @@ shmop/sysvshm/sysvmsg/tokenizer）；
 批次边界合并主线维护提交。
 standard offset 2880。php-test
 不刷新。
+
+### 第 111 轮（2026-12-28，safe 化阶段：私有 helper 定义去重收敛入 zend-helpers）
+
+主线仍 R630 `dd6139db`（GitHub API 核对），无维护提交、无合并；零落后、领先 1103。新建隔离 crate `crates/zend-helpers`（package php-zend-helpers，非 forbid：函数体解引用裸指针，属隔离层；crate 总数 94、forbid 仍 15）：各 TU 私有重复 helper 定义删除、原地换 `use php_zend_helpers::NAME;`，触及 crate 补依赖。多数派函数体逐字搬入，死 `else if false` 分配器分支删除，短路语义保留。六批共收敛 7,436 处定义：b1 zval/gc 族 1,304 处（head `b58709a4`，9 分段；第 3 分段推送 HTTP 401 瞬时失败，前 2 分段已在远端，只续推 3–9）；b2 gc/hash/string 族 2,401 处（`625fe3f5`；生成器子串误配 zend_string_release_ex 先漏 92 处、守卫加终止符后只重跑该名）；b3 parse-arg/string 族 1,334 处（`5a09cb3a`）；b4 smart_str/instanceof 族 1,253 处（`a5be2017`）；b5 814 处（`c854e8d7`）；b6 330 处（`725dcf5d`；首跑构建失败：原文件双 #[inline(always)] 致 use 带属性，删冗余属性后重验通过，首跑如实保留）。VPS 每批 BUILD_EXIT=0（97–199 秒、锁等待 0），冒烟逐字节一致，php -m Rust 79 行、差异仅 oracle 缺 PECL，standard offset2920–3120 每批 Rust 独有失败 0（双边跳过/失败如实计入分母），单测 239/15/2/1。VPS 剩 13G、target 4.7G。
+
+度量拆分（rg，src+crates）：unsafe 本身 44,778→37,634（-7,144），extern "C" 41,756→34,616（-7,140），去重侧 *mut 318,020→304,621（-13,399）。剩余私有重复 helper ≥3 约 2,396 处（run_static_initializers 187 为逐 TU 不同体不可收敛），字段 fn 型 Option<unsafe extern fn> 1,545、pub unsafe extern fn 定义约 13.4k 仍为大头。下一轮：续 helper 去重尾部 + 字段 fn 型名义化/叶子 crate safe 化评估；批次边界合并主线维护提交。
