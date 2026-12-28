@@ -29,6 +29,12 @@ pub type OptExternFn8<A, B, C, D, E, F, G, H, R> = Option<unsafe extern "C" fn(A
 pub type OptExternFn9<A, B, C, D, E, F, G, H, I, R> = Option<unsafe extern "C" fn(A, B, C, D, E, F, G, H, I) -> R>;
 pub type OptExternFn10<A, B, C, D, E, F, G, H, I, J, R> = Option<unsafe extern "C" fn(A, B, C, D, E, F, G, H, I, J) -> R>;
 pub type OptExternFn11<A, B, C, D, E, F, G, H, I, J, K, R> = Option<unsafe extern "C" fn(A, B, C, D, E, F, G, H, I, J, K) -> R>;
+/// Bare (non-optional) counterpart, e.g. INIT_ARRAY element type.
+pub type ExternFn0<R> = unsafe extern "C" fn() -> R;
+pub type ExternFn1<A, R> = unsafe extern "C" fn(A) -> R;
+pub type ExternFn2<A, B, R> = unsafe extern "C" fn(A, B) -> R;
+pub type ExternFn3<A, B, C, R> = unsafe extern "C" fn(A, B, C) -> R;
+pub type ExternFn4<A, B, C, D, R> = unsafe extern "C" fn(A, B, C, D) -> R;
 
 /// zval u2 union (zend_types.h).
 #[derive(Copy, Clone)]

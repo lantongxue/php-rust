@@ -22993,7 +22993,7 @@ unsafe extern "C" fn run_static_initializers() {
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]
 #[cfg_attr(target_os = "windows", link_section = ".CRT$XIB")]
 #[cfg_attr(target_os = "macos", link_section = "__DATA,__mod_init_func")]
-static INIT_ARRAY: [unsafe extern "C" fn(); 1] = [run_static_initializers];
+static INIT_ARRAY: [php_zend_layout::ExternFn0<()>; 1] = [run_static_initializers];
 
 // Header static-inline zend_call_stack_position (zend_call_stack.h):
 // c2rust left the calls undefined; the address of a stack slot is a
