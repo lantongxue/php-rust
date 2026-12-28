@@ -4911,3 +4911,54 @@ forbid crate 15 个，crate 总数 93。
 薄适配消 unsafe 本身）；批次边界合并
 主线维护提交。standard offset 1960。
 php-test 不刷新。
+
+## 第 108 轮（2026-12-28，safe 化阶段）
+
+b1 zend_execute VM 变体名义化清最后
+锚点：zend-layout 新增 NominalVmOp
+（handler 为 fn 指针型）+
+NominalVmExecuteData，尺寸/偏移 const
+断言与 NominalOp 一致；zend_execute
+三锚点换名义类型，42 处指针互转加
+显式 cast、5 处 cast 后方法调用改
+cast::<T>()、zif_pass 签名改名义型。
+首验 42 个 E0308、次验 6 个，逐行
+修复后通过，首跑如实保留。
+b2-b6 全树剥离冗余 fn 指针 cast：
+zif handler cast 5,607 处 + 其余
+cast 16,090 处（apcu-lexbor-html、
+lexbor-html-mysqlnd、mysqlnd-sodium、
+spl-zend 四组），连同 Some(f) 外层
+as Option<fn>/as typedef 共约 1,500
+处；fn item 在字段/赋值上下文自动
+强制转换，cast 纯属 c2rust 残留。
+比较/if-else 上下文少数 cast 改
+as _ 或去外层 typedef cast。b3 首验
+835 个 E0605（外层 Option/typedef
+cast 未剥），补剥后收敛；同步/日志
+拉回多次被隧道断开打断，核 VPS
+BUILD_EXIT 后重试，未重复推送。
+
+验证：单测 239/15/2/1；各批冒烟逐字节
+一致；standard offset2000 37/2 双边
+同败/1 跳、2040 37/0/3、2080 32/0/8、
+2120 21/8 双边同败/11、2160 32/0/8、
+2200 39/0/1，Rust 独有失败 0；
+php -m Rust 79 行差仅 oracle 缺 PECL。
+构建 57-190 秒、等锁 0；VPS 剩 15G、
+target 2.9G。主线仍 R630，无维护
+提交可合并，零落后、领先 1034。
+
+度量拆分（grep -rho）：unsafe 本身
+79,287→57,107（-22,180，fn 指针
+cast 消除，as unsafe extern cast
+21,694→0）、extern "C"
+76,265→54,085；去重 *mut
+380,289→338,482（cast 签名内含）。
+forbid crate 15 个，crate 总数 93。
+尚未真正纯 Rust，不假装已纯。
+下一步：Option<unsafe extern fn> 字段
+型与 unsafe extern fn 定义为剩余大头，
+叶子 crate safe 化抽 forbid 核心；
+批次边界合并主线维护提交。
+standard offset 2240。php-test 不刷新。
