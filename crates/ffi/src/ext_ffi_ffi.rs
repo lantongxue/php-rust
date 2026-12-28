@@ -1769,16 +1769,6 @@ unsafe extern "C" fn zend_ffi_func_ptr_are_compatible(
     let mut i: uint32_t = 0;
     let mut dst_arg: *mut zend_ffi_type = ::core::ptr::null_mut::<zend_ffi_type>();
     let mut src_arg: *mut zend_ffi_type = ::core::ptr::null_mut::<zend_ffi_type>();
-    if (*dst_type).c2rust_unnamed.func.abi as ::core::ffi::c_uint
-        != (*src_type).c2rust_unnamed.func.abi as ::core::ffi::c_uint
-    {
-        return false;
-    }
-    if (*dst_type).attr & ZEND_FFI_ATTR_VARIADIC as uint32_t
-        != (*src_type).attr & ZEND_FFI_ATTR_VARIADIC as uint32_t
-    {
-        return false;
-    }
     dst_argc = if php_zend_type_core::ptr_is_present((*dst_type).c2rust_unnamed.func.args.is_null()) {
         zend_hash_num_elements((*dst_type).c2rust_unnamed.func.args)
     } else {
@@ -1789,7 +1779,15 @@ unsafe extern "C" fn zend_ffi_func_ptr_are_compatible(
     } else {
         0 as uint32_t
     };
-    if dst_argc != src_argc {
+    if !crate::ffi_core::func_ptr_header_compatible(
+        (*dst_type).c2rust_unnamed.func.abi as ::core::ffi::c_uint,
+        (*src_type).c2rust_unnamed.func.abi as ::core::ffi::c_uint,
+        (*dst_type).attr,
+        (*src_type).attr,
+        ZEND_FFI_ATTR_VARIADIC as uint32_t,
+        dst_argc,
+        src_argc,
+    ) {
         return false;
     }
     if !zend_ffi_is_compatible_type(
@@ -1830,9 +1828,7 @@ unsafe extern "C" fn zend_ffi_is_compatible_type(
         } else if (*dst_type).kind as ::core::ffi::c_uint
             == (*src_type).kind as ::core::ffi::c_uint
         {
-            if ((*dst_type).kind as ::core::ffi::c_uint)
-                < ZEND_FFI_TYPE_POINTER as ::core::ffi::c_int as ::core::ffi::c_uint
-            {
+            if crate::ffi_core::is_scalar_kind((*dst_type).kind as ::core::ffi::c_uint) {
                 return true
             } else if (*dst_type).kind as ::core::ffi::c_uint
                 == ZEND_FFI_TYPE_POINTER as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -1859,9 +1855,10 @@ unsafe extern "C" fn zend_ffi_is_compatible_type(
             } else {
                 if !((*dst_type).kind as ::core::ffi::c_uint
                     == ZEND_FFI_TYPE_ARRAY as ::core::ffi::c_int as ::core::ffi::c_uint
-                    && ((*dst_type).c2rust_unnamed.array.length
-                        == (*src_type).c2rust_unnamed.array.length
-                        || php_zend_type_core::value_is_zero((*dst_type).c2rust_unnamed.array.length)))
+                    && crate::ffi_core::array_length_compatible(
+                        (*dst_type).c2rust_unnamed.array.length,
+                        (*src_type).c2rust_unnamed.array.length,
+                    ))
                 {
                     break;
                 }
@@ -4539,43 +4536,11 @@ unsafe extern "C" fn zend_ffi_ctype_name(
     >();
     let mut is_ptr: bool = false;
     loop {
-        match (*type_0).kind as ::core::ffi::c_uint {
-            0 => {
-                name = b"void\0" as *const u8 as *const ::core::ffi::c_char;
-            }
-            1 => {
-                name = b"float\0" as *const u8 as *const ::core::ffi::c_char;
-            }
-            2 => {
-                name = b"double\0" as *const u8 as *const ::core::ffi::c_char;
-            }
-            3 => {
-                name = b"long double\0" as *const u8 as *const ::core::ffi::c_char;
-            }
-            4 => {
-                name = b"uint8_t\0" as *const u8 as *const ::core::ffi::c_char;
-            }
-            5 => {
-                name = b"int8_t\0" as *const u8 as *const ::core::ffi::c_char;
-            }
-            6 => {
-                name = b"uint16_t\0" as *const u8 as *const ::core::ffi::c_char;
-            }
-            7 => {
-                name = b"int16_t\0" as *const u8 as *const ::core::ffi::c_char;
-            }
-            8 => {
-                name = b"uint32_t\0" as *const u8 as *const ::core::ffi::c_char;
-            }
-            9 => {
-                name = b"int32_t\0" as *const u8 as *const ::core::ffi::c_char;
-            }
-            10 => {
-                name = b"uint64_t\0" as *const u8 as *const ::core::ffi::c_char;
-            }
-            11 => {
-                name = b"int64_t\0" as *const u8 as *const ::core::ffi::c_char;
-            }
+        if let Some(n) =
+            crate::ffi_core::scalar_kind_name((*type_0).kind as ::core::ffi::c_uint)
+        {
+            name = n.as_ptr() as *const ::core::ffi::c_char;
+        } else { match (*type_0).kind as ::core::ffi::c_uint {
             12 => {
                 if php_zend_type_core::ptr_is_present((*type_0).c2rust_unnamed.enumeration.tag_name.is_null()) {
                     zend_ffi_ctype_name_prepend(
@@ -4593,12 +4558,6 @@ unsafe extern "C" fn zend_ffi_ctype_name(
                     );
                 }
                 name = b"enum \0" as *const u8 as *const ::core::ffi::c_char;
-            }
-            13 => {
-                name = b"bool\0" as *const u8 as *const ::core::ffi::c_char;
-            }
-            14 => {
-                name = b"char\0" as *const u8 as *const ::core::ffi::c_char;
             }
             15 => {
                 if !zend_ffi_ctype_name_prepend(
@@ -4745,7 +4704,7 @@ unsafe extern "C" fn zend_ffi_ctype_name(
             _ => {
                 unreachable!();
             }
-        }
+        } }
         if php_zend_type_core::ptr_is_present(name.is_null()) {
             break;
         }

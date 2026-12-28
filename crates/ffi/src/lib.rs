@@ -9,6 +9,7 @@
 //! crates/ext build.rs). `crates/ext` re-exports the modules so
 //! existing paths keep working and main-line merges stay small.
 
+pub mod ffi_core;
 pub mod ext_ffi_ffi;
 pub mod ext_ffi_ffi_parser;
 pub mod f128;
