@@ -403,6 +403,7 @@ unsafe extern "C" fn mb_convert_buf_init(
     (*buf).replacement_char = repl_char;
     (*buf).error_mode = err_mode;
 }
+
 #[inline]
 unsafe extern "C" fn mb_convert_buf_result_raw(mut buf: *mut mb_convert_buf) -> *mut zend_string {
     let mut ret: *mut zend_string = (*buf).str_0;
@@ -416,6 +417,7 @@ unsafe extern "C" fn mb_convert_buf_result_raw(mut buf: *mut mb_convert_buf) -> 
     *(*buf).out = '\0' as i32 as ::core::ffi::c_uchar;
     return ret;
 }
+
 #[inline]
 unsafe extern "C" fn mb_convert_buf_result(
     mut buf: *mut mb_convert_buf,
@@ -429,6 +431,7 @@ unsafe extern "C" fn mb_convert_buf_result(
     }
     return ret;
 }
+
 unsafe extern "C" fn prop_lookup(
     mut code: ::core::ffi::c_ulong,
     mut n: ::core::ffi::c_ulong,

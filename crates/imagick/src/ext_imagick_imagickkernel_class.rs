@@ -365,13 +365,8 @@ use php_zend_helpers::zend_hash_num_elements;
 
 pub const QuantumRange: Quantum = 65535 as ::core::ffi::c_int as Quantum;
 pub const MagickEpsilon: ::core::ffi::c_double = 1.0e-12f64;
-#[inline]
-unsafe extern "C" fn php_imagickkernel_fetch_object(
-    mut obj: *mut zend_object,
-) -> *mut php_imagickkernel_object {
-    return (obj as *mut ::core::ffi::c_char)
-        .offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut php_imagickkernel_object;
-}
+use php_zend_helpers::php_imagickkernel_fetch_object;
+
 unsafe extern "C" fn php_imagickkernelvalues_to_zval(
     mut zv: *mut zval,
     mut kernel_info: *mut KernelInfo,

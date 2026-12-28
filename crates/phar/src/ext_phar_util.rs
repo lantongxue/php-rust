@@ -732,15 +732,8 @@ unsafe extern "C" fn phar_get_entrypfp(
     }
     return (*phar_globals.cached_fp.offset((*(*entry).phar).phar_pos as isize)).fp;
 }
-#[inline]
-unsafe extern "C" fn phar_get_pharfp(
-    mut phar: *const phar_archive_data,
-) -> *mut php_stream {
-    if (*phar).is_persistent() == 0 {
-        return (*phar).fp;
-    }
-    return (*phar_globals.cached_fp.offset((*phar).phar_pos as isize)).fp;
-}
+use php_zend_helpers::phar_get_pharfp;
+
 #[inline]
 unsafe extern "C" fn phar_get_fp_type(
     mut entry: *const phar_entry_info,
@@ -753,48 +746,8 @@ unsafe extern "C" fn phar_get_fp_type(
         .offset((*entry).manifest_pos as isize))
         .fp_type;
 }
-#[inline]
-unsafe extern "C" fn phar_path_is_magic_phar_ex(
-    mut path: *const ::core::ffi::c_char,
-    mut path_len: size_t,
-) -> bool {
-    if php_zend_type_core::value_is_positive(path_len)
-        && *path.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-            == '/' as i32
-    {
-        path = path.offset(1);
-        path_len = path_len.wrapping_sub(1);
-    }
-    if path_len
-        < (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as usize)
-            .wrapping_sub(1 as usize)
-        || memcmp(
-            path as *const ::core::ffi::c_void,
-            b".phar\0" as *const u8 as *const ::core::ffi::c_char
-                as *const ::core::ffi::c_void,
-            (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) != 0 as ::core::ffi::c_int
-    {
-        return false_0 != 0;
-    }
-    if path_len
-        == (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as usize)
-            .wrapping_sub(1 as usize)
-    {
-        return true_0 != 0;
-    }
-    return *path
-        .offset(
-            (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as usize)
-                .wrapping_sub(1 as usize) as isize,
-        ) as ::core::ffi::c_int == '/' as i32
-        || *path
-            .offset(
-                (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as usize)
-                    .wrapping_sub(1 as usize) as isize,
-            ) as ::core::ffi::c_int == '\\' as i32;
-}
+use php_zend_helpers::phar_path_is_magic_phar_ex;
+
 unsafe extern "C" fn phar_get_link_location(
     mut entry: *mut phar_entry_info,
 ) -> *mut ::core::ffi::c_char {

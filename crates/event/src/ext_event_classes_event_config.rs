@@ -203,17 +203,8 @@ pub const IS_TRUE: ::core::ffi::c_int = 3;
 pub const IS_OBJECT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 use php_zend_helpers::zval_get_type;
 
-#[inline(always)]
-unsafe extern "C" fn php_event_config_fetch_object(
-    mut obj: *mut zend_object,
-) -> *mut php_event_config_t {
-    return if !obj.is_null() {
-        (obj as *mut ::core::ffi::c_char).offset(-(16 as ::core::ffi::c_ulong as isize))
-            as *mut php_event_config_t
-    } else {
-        ::core::ptr::null_mut::<php_event_config_t>()
-    };
-}
+use php_zend_helpers::php_event_config_fetch_object;
+
 #[no_mangle]
 pub unsafe extern "C" fn zim_EventConfig___construct(
     mut execute_data: *mut zend_execute_data,

@@ -627,82 +627,8 @@ pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int = (1 as ::core::ffi::c_i
     << 0 as ::core::ffi::c_int;
 use php_zend_helpers::zend_add_class_constant_attribute;
 
-#[inline]
-unsafe extern "C" fn pdo_declare_deprecated_class_constant_long(
-    mut ce: *mut zend_class_entry,
-    mut name: *const ::core::ffi::c_char,
-    mut value: zend_long,
-    mut since: *mut zend_string,
-    mut message: *const ::core::ffi::c_char,
-) {
-    let mut zvalue: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z: *mut zval = &raw mut zvalue;
-    (*__z).value.lval = value;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut name_str: *mut zend_string = zend_string_init_interned
-        .expect("non-null function pointer")(name, strlen(name), true_0 != 0)
-        as *mut zend_string;
-    let mut constant: *mut zend_class_constant = zend_declare_class_constant_ex(
-        ce,
-        name_str,
-        &raw mut zvalue,
-        ZEND_ACC_PUBLIC | ZEND_ACC_DEPRECATED,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    let mut attr: *mut zend_attribute = zend_add_class_constant_attribute(
-        ce,
-        constant,
-        *zend_known_strings
-            .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
-            as *mut zend_string,
-        (1 as ::core::ffi::c_int
-            + (message != NULL as *const ::core::ffi::c_char) as ::core::ffi::c_int)
-            as uint32_t,
-    );
-    let ref mut fresh0 = (*(&raw mut (*attr).args as *mut zend_attribute_arg)
-        .offset(0 as ::core::ffi::c_int as isize))
-        .name;
-    *fresh0 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
-        as *mut zend_string;
-    let mut __z_0: *mut zval = &raw mut (*(&raw mut (*attr).args
-        as *mut zend_attribute_arg)
-        .offset(0 as ::core::ffi::c_int as isize))
-        .value;
-    let mut __s: *mut zend_string = since;
-    (*__z_0).value.str_0 = __s as *mut zend_string;
-    (*__z_0).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
-    {
-        IS_INTERNED_STRING_EX
-    } else {
-        IS_STRING_EX
-    }) as uint32_t;
-    if php_zend_type_core::ptr_is_present(message.is_null()) {
-        let mut message_str: *mut zend_string = zend_string_init_interned
-            .expect("non-null function pointer")(message, strlen(message), true_0 != 0)
-            as *mut zend_string;
-        let ref mut fresh1 = (*(&raw mut (*attr).args as *mut zend_attribute_arg)
-            .offset(1 as ::core::ffi::c_int as isize))
-            .name;
-        *fresh1 = *zend_known_strings
-            .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize) as *mut zend_string;
-        let mut __z_1: *mut zval = &raw mut (*(&raw mut (*attr).args
-            as *mut zend_attribute_arg)
-            .offset(1 as ::core::ffi::c_int as isize))
-            .value;
-        let mut __s_0: *mut zend_string = message_str;
-        (*__z_1).value.str_0 = __s_0 as *mut zend_string;
-        (*__z_1).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
-        {
-            IS_INTERNED_STRING_EX
-        } else {
-            IS_STRING_EX
-        }) as uint32_t;
-    }
-}
+use php_zend_helpers::pdo_declare_deprecated_class_constant_long;
+
 #[no_mangle]
 pub static mut dblib_globals: zend_dblib_globals = _zend_dblib_globals {
     err: pdo_dblib_err {

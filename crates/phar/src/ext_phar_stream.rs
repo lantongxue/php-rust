@@ -582,15 +582,8 @@ pub const S_IFDIR: ::core::ffi::c_int = __S_IFDIR;
 pub const S_IFREG: ::core::ffi::c_int = __S_IFREG;
 pub const PHAR_ENT_COMPRESSION_MASK: ::core::ffi::c_int = 0xf000 as ::core::ffi::c_int;
 pub const PHAR_ENT_PERM_MASK: ::core::ffi::c_int = 0x1ff as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn phar_get_pharfp(
-    mut phar: *const phar_archive_data,
-) -> *mut php_stream {
-    if (*phar).is_persistent() == 0 {
-        return (*phar).fp;
-    }
-    return (*phar_globals.cached_fp.offset((*phar).phar_pos as isize)).fp;
-}
+use php_zend_helpers::phar_get_pharfp;
+
 static mut phar_ops: php_stream_ops = unsafe {
     _php_stream_ops {
         write: Some(

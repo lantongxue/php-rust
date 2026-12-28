@@ -951,102 +951,8 @@ use php_zend_helpers::zend_hash_str_add_ptr;
 
 use php_zend_helpers::zend_hash_add_mem;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_str_add_mem(
-    mut ht: *mut HashTable,
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-    mut pData: *mut ::core::ffi::c_void,
-    mut size: size_t,
-) -> *mut ::core::ffi::c_void {
-    let mut tmp: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    tmp.value.ptr = ::core::ptr::null_mut::<::core::ffi::c_void>();
-    tmp.u1.type_info = IS_PTR as uint32_t;
-    zv = zend_hash_str_add(ht, str, len, &raw mut tmp);
-    if php_zend_type_core::ptr_is_present(zv.is_null()) {
-        (*zv).value.ptr = if zval_gc_flags((*ht).gc.u.type_info)
-            & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
-        {
-            __zend_malloc(size)
-        } else if false {
-            if size <= 8 as size_t {
-                _emalloc_8()
-            } else if size <= 16 as size_t {
-                _emalloc_16()
-            } else if size <= 24 as size_t {
-                _emalloc_24()
-            } else if size <= 32 as size_t {
-                _emalloc_32()
-            } else if size <= 40 as size_t {
-                _emalloc_40()
-            } else if size <= 48 as size_t {
-                _emalloc_48()
-            } else if size <= 56 as size_t {
-                _emalloc_56()
-            } else if size <= 64 as size_t {
-                _emalloc_64()
-            } else if size <= 80 as size_t {
-                _emalloc_80()
-            } else if size <= 96 as size_t {
-                _emalloc_96()
-            } else if size <= 112 as size_t {
-                _emalloc_112()
-            } else if size <= 128 as size_t {
-                _emalloc_128()
-            } else if size <= 160 as size_t {
-                _emalloc_160()
-            } else if size <= 192 as size_t {
-                _emalloc_192()
-            } else if size <= 224 as size_t {
-                _emalloc_224()
-            } else if size <= 256 as size_t {
-                _emalloc_256()
-            } else if size <= 320 as size_t {
-                _emalloc_320()
-            } else if size <= 384 as size_t {
-                _emalloc_384()
-            } else if size <= 448 as size_t {
-                _emalloc_448()
-            } else if size <= 512 as size_t {
-                _emalloc_512()
-            } else if size <= 640 as size_t {
-                _emalloc_640()
-            } else if size <= 768 as size_t {
-                _emalloc_768()
-            } else if size <= 896 as size_t {
-                _emalloc_896()
-            } else if size <= 1024 as size_t {
-                _emalloc_1024()
-            } else if size <= 1280 as size_t {
-                _emalloc_1280()
-            } else if size <= 1536 as size_t {
-                _emalloc_1536()
-            } else if size <= 1792 as size_t {
-                _emalloc_1792()
-            } else if size <= 2048 as size_t {
-                _emalloc_2048()
-            } else if size <= 2560 as size_t {
-                _emalloc_2560()
-            } else if size <= 3072 as size_t {
-                _emalloc_3072()
-            } else if size <= ZEND_MM_MAX_LARGE_SIZE {
-                _emalloc_large(size)
-            } else {
-                _emalloc_huge(size)
-            }
-        } else {
-            _emalloc(size)
-        };
-        memcpy((*zv).value.ptr, pData, size);
-        return (*zv).value.ptr;
-    }
-    return NULL;
-}
+use php_zend_helpers::zend_hash_str_add_mem;
+
 use php_zend_helpers::zend_hash_str_find_ptr;
 
 pub const S_IFDIR: ::core::ffi::c_int = __S_IFDIR;
@@ -1086,24 +992,14 @@ unsafe extern "C" fn phar_get_entrypfp(
     }
     return (*phar_globals.cached_fp.offset((*(*entry).phar).phar_pos as isize)).fp;
 }
-#[inline]
-unsafe extern "C" fn phar_get_pharfp(
-    mut phar: *const phar_archive_data,
-) -> *mut php_stream {
-    if (*phar).is_persistent() == 0 {
-        return (*phar).fp;
-    }
-    return (*phar_globals.cached_fp.offset((*phar).phar_pos as isize)).fp;
-}
+use php_zend_helpers::phar_get_pharfp;
+
 use php_zend_helpers::phar_validate_alias;
 
 use php_zend_helpers::phar_set_inode;
 
-#[inline]
-unsafe extern "C" fn phar_entry_can_remove(mut entry: *mut phar_entry_info) -> bool {
-    return (*entry).fp_refcount == 0 as ::core::ffi::c_int
-        && (*entry).fileinfo_lock_count == 0 as ::core::ffi::c_uint;
-}
+use php_zend_helpers::phar_entry_can_remove;
+
 #[no_mangle]
 pub static mut phar_globals: zend_phar_globals = _zend_phar_globals {
     phar_persist_map: _zend_array {

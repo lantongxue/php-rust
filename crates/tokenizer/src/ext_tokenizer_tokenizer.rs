@@ -910,17 +910,8 @@ unsafe extern "C" fn zend_arena_create(mut size: size_t) -> *mut zend_arena {
     (*arena).prev = ::core::ptr::null_mut::<zend_arena>();
     return arena;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_arena_destroy(mut arena: *mut zend_arena) {
-    loop {
-        let mut prev: *mut zend_arena = (*arena).prev;
-        _efree(arena as *mut ::core::ffi::c_void);
-        arena = prev;
-        if php_zend_type_core::ptr_is_absent(arena.is_null()) {
-            break;
-        }
-    };
-}
+use php_zend_helpers::zend_arena_destroy;
+
 static mut php_token_ce: *mut zend_class_entry = ::core::ptr::null::<zend_class_entry>()
     as *mut zend_class_entry;
 #[no_mangle]

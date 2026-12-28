@@ -2596,22 +2596,8 @@ pub const PF_INET: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const PF_INET6: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
 pub const AF_INET: ::core::ffi::c_int = PF_INET;
 pub const AF_INET6: ::core::ffi::c_int = PF_INET6;
-#[inline(always)]
-unsafe extern "C" fn zend_hrtime() -> zend_hrtime_t {
-    let mut ts: timespec = timespec {
-        tv_sec: 0 as __time_t,
-        tv_nsec: 0 as __syscall_slong_t,
-    };
-    if (0 as ::core::ffi::c_int == clock_gettime(1 as clockid_t, &raw mut ts)) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
-        return (ts.tv_sec as zend_hrtime_t)
-            .wrapping_mul(1000000000 as ::core::ffi::c_ulong as zend_hrtime_t)
-            .wrapping_add(ts.tv_nsec as zend_hrtime_t);
-    }
-    return 0 as zend_hrtime_t;
-}
+use php_zend_helpers::zend_hrtime;
+
 pub const PHP_INI_USER: ::core::ffi::c_int = ZEND_INI_USER;
 pub const PHP_INI_STAGE_RUNTIME: ::core::ffi::c_int = ZEND_INI_STAGE_RUNTIME;
 #[no_mangle]
@@ -10182,26 +10168,8 @@ pub const PHP_STANDARD_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 pub const PHP_GETOPT_INVALID_ARG: ::core::ffi::c_int = -(2 as ::core::ffi::c_int);
 pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_add_class_attribute(
-    mut ce: *mut zend_class_entry,
-    mut name: *mut zend_string,
-    mut argc: uint32_t,
-) -> *mut zend_attribute {
-    let mut flags: uint32_t = (if (*ce).type_0 as ::core::ffi::c_int != ZEND_USER_CLASS {
-        ZEND_ATTRIBUTE_PERSISTENT
-    } else {
-        0 as ::core::ffi::c_int
-    }) as uint32_t;
-    return zend_add_attribute(
-        &raw mut (*ce).attributes,
-        name,
-        argc,
-        flags,
-        0 as uint32_t,
-        0 as uint32_t,
-    );
-}
+use php_zend_helpers::zend_add_class_attribute;
+
 use php_zend_helpers::zend_add_function_attribute;
 
 use php_zend_helpers::zend_add_parameter_attribute;

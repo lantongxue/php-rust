@@ -4069,13 +4069,8 @@ pub unsafe extern "C" fn get_module_imagick() -> *mut zend_module_entry {
 pub const MagickLibVersion: ::core::ffi::c_int = 0x69c as ::core::ffi::c_int;
 use php_zend_helpers::php_imagick_fetch_object;
 
-#[inline]
-unsafe extern "C" fn php_imagickdraw_fetch_object(
-    mut obj: *mut zend_object,
-) -> *mut php_imagickdraw_object {
-    return (obj as *mut ::core::ffi::c_char)
-        .offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut php_imagickdraw_object;
-}
+use php_zend_helpers::php_imagickdraw_fetch_object;
+
 use php_zend_helpers::php_imagickpixel_fetch_object;
 
 #[inline]
@@ -4086,13 +4081,8 @@ unsafe extern "C" fn php_imagickpixeliterator_fetch_object(
         .offset(-(16 as ::core::ffi::c_ulong as isize))
         as *mut php_imagickpixeliterator_object;
 }
-#[inline]
-unsafe extern "C" fn php_imagickkernel_fetch_object(
-    mut obj: *mut zend_object,
-) -> *mut php_imagickkernel_object {
-    return (obj as *mut ::core::ffi::c_char)
-        .offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut php_imagickkernel_object;
-}
+use php_zend_helpers::php_imagickkernel_fetch_object;
+
 #[inline(always)]
 unsafe extern "C" fn smart_string_alloc(
     mut str: *mut smart_string,

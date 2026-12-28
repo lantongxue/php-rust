@@ -667,11 +667,8 @@ use php_zend_helpers::phar_validate_alias;
 
 use php_zend_helpers::phar_set_inode;
 
-#[inline]
-unsafe extern "C" fn phar_entry_can_remove(mut entry: *mut phar_entry_info) -> bool {
-    return (*entry).fp_refcount == 0 as ::core::ffi::c_int
-        && (*entry).fileinfo_lock_count == 0 as ::core::ffi::c_uint;
-}
+use php_zend_helpers::phar_entry_can_remove;
+
 unsafe extern "C" fn phar_tar_number(
     mut buf: *const ::core::ffi::c_char,
     mut len: size_t,

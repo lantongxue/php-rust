@@ -363,25 +363,8 @@ unsafe extern "C" fn php_event_http_fetch_object(
 }
 use php_zend_helpers::php_event_http_req_fetch_object;
 
-#[inline(always)]
-unsafe extern "C" fn php_event_base_zval_copy(mut dst: *mut zval, mut zbase: *mut zval) {
-    let mut _z1: *mut zval = dst;
-    let mut _z2: *const zval = zbase;
-    let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
-    let mut _t: uint32_t = (*_z2).u1.type_info;
-    (*_z1).value.counted = _gc;
-    (*_z1).u1.type_info = _t;
-    if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc).gc);
-    }
-    if zval_get_type(dst) as ::core::ffi::c_int == IS_OBJECT {
-        let ref mut fresh0 = (*php_event_base_fetch_object(
-            (*dst).value.obj as *mut zend_object,
-        ))
-            .bound_events;
-        *fresh0 = (*fresh0).wrapping_add(1);
-    }
-}
+use php_zend_helpers::php_event_base_zval_copy;
+
 use php_zend_helpers::php_event_ssl_context_fetch_object;
 
 #[inline(always)]

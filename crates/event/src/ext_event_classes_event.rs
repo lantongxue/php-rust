@@ -330,41 +330,14 @@ use php_zend_helpers::php_event_replace_callback;
 
 use php_zend_helpers::php_event_base_fetch_object;
 
-#[inline(always)]
-unsafe extern "C" fn php_event_event_fetch_object(
-    mut obj: *mut zend_object,
-) -> *mut php_event_event_t {
-    return if !obj.is_null() {
-        (obj as *mut ::core::ffi::c_char).offset(-(104 as ::core::ffi::c_ulong as isize))
-            as *mut php_event_event_t
-    } else {
-        ::core::ptr::null_mut::<php_event_event_t>()
-    };
-}
+use php_zend_helpers::php_event_event_fetch_object;
+
 use php_zend_helpers::php_event_release_base;
 
-#[inline(always)]
-unsafe extern "C" fn php_event_bind_base_obj(
-    mut slot: *mut *mut zend_object,
-    mut zbase: *mut zval,
-) {
-    let mut old: *mut zend_object = *slot;
-    *slot = (*zbase).value.obj as *mut zend_object;
-    zend_gc_addref(&raw mut (**slot).gc);
-    let ref mut fresh0 = (*php_event_base_fetch_object(*slot)).bound_events;
-    *fresh0 = (*fresh0).wrapping_add(1);
-    if !old.is_null() {
-        php_event_release_base(old);
-    }
-}
-#[inline(always)]
-unsafe extern "C" fn php_event_unbind_base_obj(mut slot: *mut *mut zend_object) {
-    if !(*slot).is_null() {
-        let mut base_obj: *mut zend_object = *slot;
-        *slot = ::core::ptr::null_mut::<zend_object>();
-        php_event_release_base(base_obj);
-    }
-}
+use php_zend_helpers::php_event_bind_base_obj;
+
+use php_zend_helpers::php_event_unbind_base_obj;
+
 #[inline(always)]
 unsafe extern "C" fn zval_to_signum(mut pzfd: *mut zval) -> ::core::ffi::c_int {
     let mut fd: ::core::ffi::c_int = 0;

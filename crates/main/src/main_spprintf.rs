@@ -277,10 +277,8 @@ use php_zend_helpers::zend_string_release_ex;
 
 pub const ZEND_DOUBLE_MAX_LENGTH: ::core::ffi::c_int =
     3 as ::core::ffi::c_int + DBL_MANT_DIG - DBL_MIN_EXP;
-#[inline(always)]
-unsafe extern "C" fn zend_strnlen(mut s: *const ::core::ffi::c_char, mut maxlen: size_t) -> size_t {
-    return strnlen(s, maxlen);
-}
+use php_zend_helpers::zend_strnlen;
+
 use php_zend_helpers::zval_get_tmp_string;
 
 use php_zend_helpers::zend_tmp_string_release;

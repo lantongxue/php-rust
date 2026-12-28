@@ -1265,29 +1265,8 @@ use php_zend_helpers::zend_parse_arg_object;
 
 use php_zend_helpers::zend_parse_arg_zval_deref;
 
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_obj_or_str(
-    mut arg: *mut zval,
-    mut destination_object: *mut *mut zend_object,
-    mut base_ce: *mut zend_class_entry,
-    mut destination_string: *mut *mut zend_string,
-    mut allow_null: bool,
-    mut arg_num: uint32_t,
-) -> bool {
-    if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-    {
-        if php_zend_type_core::ptr_is_absent(base_ce.is_null())
-            || instanceof_function((*(*arg).value.obj).ce, base_ce) as ::core::ffi::c_int
-                as ::core::ffi::c_long != 0
-        {
-            *destination_object = (*arg).value.obj as *mut zend_object;
-            *destination_string = ::core::ptr::null_mut::<zend_string>();
-            return true;
-        }
-    }
-    *destination_object = ::core::ptr::null_mut::<zend_object>();
-    return zend_parse_arg_str(arg, destination_string, allow_null, arg_num);
-}
+use php_zend_helpers::zend_parse_arg_obj_or_str;
+
 use php_zend_helpers::zend_string_addref;
 
 use php_zend_helpers::zend_string_falloc;

@@ -723,11 +723,8 @@ use php_zend_helpers::zend_ast_size;
 
 use php_zend_helpers::zend_ast_is_special;
 
-#[inline(always)]
-unsafe extern "C" fn zend_ast_is_decl(mut ast: *const zend_ast) -> bool {
-    return php_zend_type_core::value_is_nonzero(zend_ast_is_special(ast) as ::core::ffi::c_int)
-        && (*ast).kind as ::core::ffi::c_int >= ZEND_AST_FUNC_DECL as ::core::ffi::c_int;
-}
+use php_zend_helpers::zend_ast_is_decl;
+
 use php_zend_helpers::zend_ast_is_list;
 
 use php_zend_helpers::zend_ast_get_list;

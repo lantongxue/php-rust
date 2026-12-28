@@ -423,6 +423,7 @@ unsafe extern "C" fn mb_convert_buf_init(
     (*buf).replacement_char = repl_char;
     (*buf).error_mode = err_mode;
 }
+
 use php_zend_helpers::mb_convert_buf_ensure;
 
 use php_zend_helpers::mb_convert_buf_add;
@@ -440,6 +441,7 @@ unsafe extern "C" fn mb_convert_buf_result_raw(mut buf: *mut mb_convert_buf) -> 
     *(*buf).out = '\0' as i32 as ::core::ffi::c_uchar;
     return ret;
 }
+
 #[inline]
 unsafe extern "C" fn mb_convert_buf_result(
     mut buf: *mut mb_convert_buf,
@@ -453,6 +455,7 @@ unsafe extern "C" fn mb_convert_buf_result(
     }
     return ret;
 }
+
 static mut mbfl_hexchar_table: [::core::ffi::c_char; 16] = [
     0x30 as ::core::ffi::c_int as ::core::ffi::c_char,
     0x31 as ::core::ffi::c_int as ::core::ffi::c_char,

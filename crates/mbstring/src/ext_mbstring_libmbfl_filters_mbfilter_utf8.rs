@@ -219,28 +219,8 @@ use php_zend_helpers::mb_convert_buf_add2;
 
 use php_zend_helpers::mb_convert_buf_add3;
 
-#[inline]
-unsafe extern "C" fn mb_convert_buf_add4(
-    mut out: *mut ::core::ffi::c_uchar,
-    mut c1: ::core::ffi::c_char,
-    mut c2: ::core::ffi::c_char,
-    mut c3: ::core::ffi::c_char,
-    mut c4: ::core::ffi::c_char,
-) -> *mut ::core::ffi::c_uchar {
-    let fresh6 = out;
-    out = out.offset(1);
-    *fresh6 = c1 as ::core::ffi::c_uchar;
-    let fresh7 = out;
-    out = out.offset(1);
-    *fresh7 = c2 as ::core::ffi::c_uchar;
-    let fresh8 = out;
-    out = out.offset(1);
-    *fresh8 = c3 as ::core::ffi::c_uchar;
-    let fresh9 = out;
-    out = out.offset(1);
-    *fresh9 = c4 as ::core::ffi::c_uchar;
-    return out;
-}
+use php_zend_helpers::mb_convert_buf_add4;
+
 #[no_mangle]
 pub static mut mblen_table_utf8: [::core::ffi::c_uchar; 256] = [
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,

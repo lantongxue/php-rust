@@ -113,10 +113,8 @@ pub struct cclass {
     pub isctype: php_zend_layout::OptExternFn1<::core::ffi::c_int, ::core::ffi::c_int>,
 }
 pub const SIZE_MAX: ::core::ffi::c_ulong = 18446744073709551615 as ::core::ffi::c_ulong;
-#[inline(always)]
-unsafe extern "C" fn zend_strnlen(mut s: *const ::core::ffi::c_char, mut maxlen: size_t) -> size_t {
-    return strnlen(s, maxlen);
-}
+use php_zend_helpers::zend_strnlen;
+
 pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
 pub const PHP_GLOB_APPEND: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const PHP_GLOB_DOOFFS: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;

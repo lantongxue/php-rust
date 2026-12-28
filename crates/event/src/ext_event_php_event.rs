@@ -9658,41 +9658,14 @@ use php_zend_helpers::php_event_free_callback;
 
 use php_zend_helpers::php_event_base_fetch_object;
 
-#[inline(always)]
-unsafe extern "C" fn php_event_event_fetch_object(
-    mut obj: *mut zend_object,
-) -> *mut php_event_event_t {
-    return if !obj.is_null() {
-        (obj as *mut ::core::ffi::c_char).offset(-(104 as ::core::ffi::c_ulong as isize))
-            as *mut php_event_event_t
-    } else {
-        ::core::ptr::null_mut::<php_event_event_t>()
-    };
-}
-#[inline(always)]
-unsafe extern "C" fn php_event_config_fetch_object(
-    mut obj: *mut zend_object,
-) -> *mut php_event_config_t {
-    return if !obj.is_null() {
-        (obj as *mut ::core::ffi::c_char).offset(-(16 as ::core::ffi::c_ulong as isize))
-            as *mut php_event_config_t
-    } else {
-        ::core::ptr::null_mut::<php_event_config_t>()
-    };
-}
+use php_zend_helpers::php_event_event_fetch_object;
+
+use php_zend_helpers::php_event_config_fetch_object;
+
 use php_zend_helpers::php_event_buffer_fetch_object;
 
-#[inline(always)]
-unsafe extern "C" fn php_event_bevent_fetch_object(
-    mut obj: *mut zend_object,
-) -> *mut php_event_bevent_t {
-    return if !obj.is_null() {
-        (obj as *mut ::core::ffi::c_char).offset(-(272 as ::core::ffi::c_ulong as isize))
-            as *mut php_event_bevent_t
-    } else {
-        ::core::ptr::null_mut::<php_event_bevent_t>()
-    };
-}
+use php_zend_helpers::php_event_bevent_fetch_object;
+
 use php_zend_helpers::php_event_dns_base_fetch_object;
 
 #[inline(always)]
@@ -9717,29 +9690,14 @@ unsafe extern "C" fn php_event_http_fetch_object(
         ::core::ptr::null_mut::<php_event_http_t>()
     };
 }
-#[inline(always)]
-unsafe extern "C" fn php_event_http_conn_fetch_object(
-    mut obj: *mut zend_object,
-) -> *mut php_event_http_conn_t {
-    return if !obj.is_null() {
-        (obj as *mut ::core::ffi::c_char).offset(-(144 as ::core::ffi::c_ulong as isize))
-            as *mut php_event_http_conn_t
-    } else {
-        ::core::ptr::null_mut::<php_event_http_conn_t>()
-    };
-}
+use php_zend_helpers::php_event_http_conn_fetch_object;
+
 use php_zend_helpers::php_event_http_req_fetch_object;
 
 use php_zend_helpers::php_event_release_base;
 
-#[inline(always)]
-unsafe extern "C" fn php_event_unbind_base_obj(mut slot: *mut *mut zend_object) {
-    if !(*slot).is_null() {
-        let mut base_obj: *mut zend_object = *slot;
-        *slot = ::core::ptr::null_mut::<zend_object>();
-        php_event_release_base(base_obj);
-    }
-}
+use php_zend_helpers::php_event_unbind_base_obj;
+
 #[inline(always)]
 unsafe extern "C" fn php_event_base_zval_release(mut zv: *mut zval) {
     if zval_get_type(zv) as ::core::ffi::c_int == IS_OBJECT {

@@ -255,22 +255,8 @@ use php_zend_helpers::zend_parse_arg_bool_ex;
 
 use php_zend_helpers::zend_parse_arg_bool;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hrtime() -> zend_hrtime_t {
-    let mut ts: timespec = timespec {
-        tv_sec: 0 as __time_t,
-        tv_nsec: 0 as __syscall_slong_t,
-    };
-    if (0 as ::core::ffi::c_int == clock_gettime(1 as clockid_t, &raw mut ts)) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
-        return (ts.tv_sec as zend_hrtime_t)
-            .wrapping_mul(1000000000 as ::core::ffi::c_ulong as zend_hrtime_t)
-            .wrapping_add(ts.tv_nsec as zend_hrtime_t);
-    }
-    return 0 as zend_hrtime_t;
-}
+use php_zend_helpers::zend_hrtime;
+
 #[no_mangle]
 pub unsafe extern "C" fn zif_hrtime(
     mut execute_data: *mut zend_execute_data,

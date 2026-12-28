@@ -431,31 +431,10 @@ use php_zend_helpers::php_event_copy_callback;
 
 use php_zend_helpers::php_event_replace_callback;
 
-#[inline(always)]
-unsafe extern "C" fn php_event_copy_zval(mut zdst: *mut zval, mut zsrc: *mut zval) {
-    if !zsrc.is_null() {
-        let mut _z1: *mut zval = zdst;
-        let mut _z2: *const zval = zsrc;
-        let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
-        let mut _t: uint32_t = (*_z2).u1.type_info;
-        (*_z1).value.counted = _gc;
-        (*_z1).u1.type_info = _t;
-        if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc).gc);
-        }
-    } else {
-        (*zdst).u1.type_info = IS_UNDEF as uint32_t;
-    };
-}
-#[inline(always)]
-unsafe extern "C" fn php_event_replace_zval(mut zdst: *mut zval, mut zsrc: *mut zval) {
-    if !zsrc.is_null() {
-        if !(zval_get_type(zdst) as ::core::ffi::c_int == IS_UNDEF) {
-            zval_ptr_dtor(zdst as *mut zval);
-        }
-        php_event_copy_zval(zdst, zsrc);
-    }
-}
+use php_zend_helpers::php_event_copy_zval;
+
+use php_zend_helpers::php_event_replace_zval;
+
 use php_zend_helpers::php_event_base_fetch_object;
 
 #[inline(always)]
@@ -471,28 +450,10 @@ unsafe extern "C" fn php_event_listener_fetch_object(
 }
 use php_zend_helpers::php_event_release_base;
 
-#[inline(always)]
-unsafe extern "C" fn php_event_bind_base_obj(
-    mut slot: *mut *mut zend_object,
-    mut zbase: *mut zval,
-) {
-    let mut old: *mut zend_object = *slot;
-    *slot = (*zbase).value.obj as *mut zend_object;
-    zend_gc_addref(&raw mut (**slot).gc);
-    let ref mut fresh0 = (*php_event_base_fetch_object(*slot)).bound_events;
-    *fresh0 = (*fresh0).wrapping_add(1);
-    if !old.is_null() {
-        php_event_release_base(old);
-    }
-}
-#[inline(always)]
-unsafe extern "C" fn php_event_unbind_base_obj(mut slot: *mut *mut zend_object) {
-    if !(*slot).is_null() {
-        let mut base_obj: *mut zend_object = *slot;
-        *slot = ::core::ptr::null_mut::<zend_object>();
-        php_event_release_base(base_obj);
-    }
-}
+use php_zend_helpers::php_event_bind_base_obj;
+
+use php_zend_helpers::php_event_unbind_base_obj;
+
 unsafe extern "C" fn sockaddr_parse(
     mut in_addr: *const sockaddr,
     mut out_zarr: *mut zval,

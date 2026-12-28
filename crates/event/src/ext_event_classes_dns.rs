@@ -348,20 +348,8 @@ use php_zend_helpers::php_event_dns_base_fetch_object;
 
 use php_zend_helpers::php_event_release_base;
 
-#[inline(always)]
-unsafe extern "C" fn php_event_bind_base_obj(
-    mut slot: *mut *mut zend_object,
-    mut zbase: *mut zval,
-) {
-    let mut old: *mut zend_object = *slot;
-    *slot = (*zbase).value.obj as *mut zend_object;
-    zend_gc_addref(&raw mut (**slot).gc);
-    let ref mut fresh0 = (*php_event_base_fetch_object(*slot)).bound_events;
-    *fresh0 = (*fresh0).wrapping_add(1);
-    if !old.is_null() {
-        php_event_release_base(old);
-    }
-}
+use php_zend_helpers::php_event_bind_base_obj;
+
 #[no_mangle]
 pub unsafe extern "C" fn zim_EventDnsBase___construct(
     mut execute_data: *mut zend_execute_data,

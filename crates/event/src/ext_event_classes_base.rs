@@ -308,28 +308,10 @@ pub const EV_WRITE: ::core::ffi::c_int = 0x4 as ::core::ffi::c_int;
 pub const EV_SIGNAL: ::core::ffi::c_int = 0x8 as ::core::ffi::c_int;
 use php_zend_helpers::php_event_base_fetch_object;
 
-#[inline(always)]
-unsafe extern "C" fn php_event_event_fetch_object(
-    mut obj: *mut zend_object,
-) -> *mut php_event_event_t {
-    return if !obj.is_null() {
-        (obj as *mut ::core::ffi::c_char).offset(-(104 as ::core::ffi::c_ulong as isize))
-            as *mut php_event_event_t
-    } else {
-        ::core::ptr::null_mut::<php_event_event_t>()
-    };
-}
-#[inline(always)]
-unsafe extern "C" fn php_event_config_fetch_object(
-    mut obj: *mut zend_object,
-) -> *mut php_event_config_t {
-    return if !obj.is_null() {
-        (obj as *mut ::core::ffi::c_char).offset(-(16 as ::core::ffi::c_ulong as isize))
-            as *mut php_event_config_t
-    } else {
-        ::core::ptr::null_mut::<php_event_config_t>()
-    };
-}
+use php_zend_helpers::php_event_event_fetch_object;
+
+use php_zend_helpers::php_event_config_fetch_object;
+
 #[no_mangle]
 pub unsafe extern "C" fn zim_EventBase___construct(
     mut execute_data: *mut zend_execute_data,

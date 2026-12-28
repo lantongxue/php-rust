@@ -827,25 +827,8 @@ unsafe extern "C" fn xdebug_vector_element_get(
         .offset(index.wrapping_mul((*v).element_size) as isize)
         as *mut ::core::ffi::c_void;
 }
-#[inline]
-unsafe extern "C" fn xdebug_vector_element_is_valid(
-    mut v: *mut xdebug_vector,
-    mut element: *mut ::core::ffi::c_void,
-) -> ::core::ffi::c_int {
-    if (element as *mut ::core::ffi::c_char) < (*v).data as *mut ::core::ffi::c_char {
-        return 0 as ::core::ffi::c_int;
-    }
-    if element as *mut ::core::ffi::c_char
-        > ((*v).data as *mut ::core::ffi::c_char)
-            .offset(
-                (*v).count.wrapping_sub(1 as size_t).wrapping_mul((*v).element_size)
-                    as isize,
-            )
-    {
-        return 0 as ::core::ffi::c_int;
-    }
-    return 1 as ::core::ffi::c_int;
-}
+use php_zend_helpers::xdebug_vector_element_is_valid;
+
 pub const XFUNC_STATIC_MEMBER: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
 pub const XFUNC_INCLUDES: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
 pub const XDEBUG_BUILT_IN: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

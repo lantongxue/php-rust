@@ -823,13 +823,8 @@ use php_zend_helpers::smart_str_append;
 
 use php_zend_helpers::smart_str_appendc;
 
-#[inline(always)]
-unsafe extern "C" fn smart_str_append_smart_str(
-    mut dest: *mut smart_str,
-    mut src: *const smart_str,
-) {
-    smart_str_append_smart_str_ex(dest, src, false_0 != 0);
-}
+use php_zend_helpers::smart_str_append_smart_str;
+
 pub const TRUE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const FALSE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const SOAP_1_2: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

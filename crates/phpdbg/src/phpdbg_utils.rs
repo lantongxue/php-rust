@@ -737,19 +737,8 @@ use php_zend_helpers::zend_hash_num_elements;
 
 use php_zend_helpers::_zend_handle_numeric_str;
 
-#[inline(always)]
-unsafe extern "C" fn zend_symtable_str_find(
-    mut ht: *mut HashTable,
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-) -> *mut zval {
-    let mut idx: zend_ulong = 0;
-    if _zend_handle_numeric_str(str, len, &raw mut idx) {
-        return zend_hash_index_find(ht, idx)
-    } else {
-        return zend_hash_str_find(ht, str, len)
-    };
-}
+use php_zend_helpers::zend_symtable_str_find;
+
 use php_zend_helpers::zend_hash_find_ptr;
 
 use php_zend_helpers::instanceof_function;

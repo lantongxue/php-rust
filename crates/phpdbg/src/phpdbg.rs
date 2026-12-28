@@ -1040,17 +1040,8 @@ unsafe extern "C" fn zend_arena_create(mut size: size_t) -> *mut zend_arena {
     (*arena).prev = ::core::ptr::null_mut::<zend_arena>();
     return arena;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_arena_destroy(mut arena: *mut zend_arena) {
-    loop {
-        let mut prev: *mut zend_arena = (*arena).prev;
-        _efree(arena as *mut ::core::ffi::c_void);
-        arena = prev;
-        if php_zend_type_core::ptr_is_absent(arena.is_null()) {
-            break;
-        }
-    };
-}
+use php_zend_helpers::zend_arena_destroy;
+
 pub const PHP_STREAM_FREE_CALL_DTOR: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PHP_STREAM_FREE_RELEASE_STREAM: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const PHP_STREAM_FREE_CLOSE: ::core::ffi::c_int = PHP_STREAM_FREE_CALL_DTOR

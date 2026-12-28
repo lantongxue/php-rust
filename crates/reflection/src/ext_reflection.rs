@@ -21325,13 +21325,8 @@ use php_zend_helpers::smart_str_append;
 
 use php_zend_helpers::smart_str_appendc;
 
-#[inline(always)]
-unsafe extern "C" fn smart_str_append_smart_str(
-    mut dest: *mut smart_str,
-    mut src: *const smart_str,
-) {
-    smart_str_append_smart_str_ex(dest, src, false_0 != 0);
-}
+use php_zend_helpers::smart_str_append_smart_str;
+
 static mut arginfo_class_Reflection_getModifierNames: [zend_internal_arg_info; 2] =
     [_zend_internal_arg_info {
         name: ::core::ptr::null::<::core::ffi::c_char>(),
