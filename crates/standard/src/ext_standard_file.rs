@@ -9492,38 +9492,8 @@ pub unsafe extern "C" fn zif_sys_get_temp_dir(
 }
 pub const PHP_STREAM_FLAG_EOL_MAC: ::core::ffi::c_int = 0x8 as ::core::ffi::c_int;
 pub const PHP_STREAM_FLAG_NO_FCLOSE: ::core::ffi::c_int = 0x80 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn php_stream_zend_parse_arg_into_stream(
-    mut arg: *mut zval,
-    mut destination_stream_ptr: *mut *mut php_stream,
-    mut check_null: bool,
-    mut arg_num: uint32_t,
-) -> bool {
-    if (zval_get_type(arg) as ::core::ffi::c_int == 9 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
-        let mut res: *mut zend_resource = (*arg).value.res;
-        if ((*res).type_0 == php_file_le_stream() || (*res).type_0 == php_file_le_pstream())
-        {
-            *destination_stream_ptr = (*res).ptr as *mut php_stream;
-            return php_zend_type_core::value_is_nonzero(true_0);
-        } else {
-            zend_argument_type_error(
-                arg_num,
-                b"must be an open stream resource\0" as *const u8 as *const ::core::ffi::c_char,
-            );
-            return php_zend_type_core::value_is_nonzero(false_0);
-        }
-    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-    {
-        *destination_stream_ptr = ::core::ptr::null_mut::<php_stream>();
-    } else {
-        return php_zend_type_core::value_is_nonzero(false_0);
-    }
-    return php_zend_type_core::value_is_nonzero(true_0);
-}
+use php_zend_helpers::php_stream_zend_parse_arg_into_stream;
+
 pub const PHP_STREAM_FREE_CALL_DTOR: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PHP_STREAM_FREE_RELEASE_STREAM: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const PHP_STREAM_FREE_CLOSE: ::core::ffi::c_int =

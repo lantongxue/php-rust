@@ -388,12 +388,8 @@ pub const ZEND_USER_CLASS: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const ZEND_AST_SPECIAL_SHIFT: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const ZEND_AST_IS_LIST_SHIFT: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const ZEND_AST_NUM_CHILDREN_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_ast_size(mut children: uint32_t) -> size_t {
-    return (8 as size_t).wrapping_add(
-        (::core::mem::size_of::<*mut zend_ast>() as size_t).wrapping_mul(children as size_t),
-    );
-}
+use php_zend_helpers::zend_ast_size;
+
 use php_zend_helpers::zend_ast_is_special;
 
 #[inline(always)]

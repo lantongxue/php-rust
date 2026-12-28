@@ -581,20 +581,8 @@ use php_zend_helpers::zend_hash_sort;
 
 use php_zend_helpers::zend_hash_num_elements;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_find_deref(
-    mut ht: *const HashTable,
-    mut str: *mut zend_string,
-) -> *mut zval {
-    let mut zv: *mut zval = zend_hash_find(ht, str);
-    if php_zend_type_core::ptr_is_present(zv.is_null()) {
-        if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        {
-            zv = &raw mut (*(*zv).value.ref_0).val;
-        }
-    }
-    return zv;
-}
+use php_zend_helpers::zend_hash_find_deref;
+
 use php_zend_helpers::zval_get_tmp_string;
 
 use php_zend_helpers::zend_tmp_string_release;

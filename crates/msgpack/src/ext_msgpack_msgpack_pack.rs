@@ -365,25 +365,8 @@ use php_zend_helpers::__bswap_16;
 
 use php_zend_helpers::__bswap_32;
 
-#[inline]
-unsafe extern "C" fn __bswap_64(mut __bsx: __uint64_t) -> __uint64_t {
-    return ((__bsx as ::core::ffi::c_ulonglong
-        & 0xff00000000000000 as ::core::ffi::c_ulonglong) >> 56 as ::core::ffi::c_int
-        | (__bsx as ::core::ffi::c_ulonglong
-            & 0xff000000000000 as ::core::ffi::c_ulonglong) >> 40 as ::core::ffi::c_int
-        | (__bsx as ::core::ffi::c_ulonglong
-            & 0xff0000000000 as ::core::ffi::c_ulonglong) >> 24 as ::core::ffi::c_int
-        | (__bsx as ::core::ffi::c_ulonglong & 0xff00000000 as ::core::ffi::c_ulonglong)
-            >> 8 as ::core::ffi::c_int
-        | (__bsx as ::core::ffi::c_ulonglong & 0xff000000 as ::core::ffi::c_ulonglong)
-            << 8 as ::core::ffi::c_int
-        | (__bsx as ::core::ffi::c_ulonglong & 0xff0000 as ::core::ffi::c_ulonglong)
-            << 24 as ::core::ffi::c_int
-        | (__bsx as ::core::ffi::c_ulonglong & 0xff00 as ::core::ffi::c_ulonglong)
-            << 40 as ::core::ffi::c_int
-        | (__bsx as ::core::ffi::c_ulonglong & 0xff as ::core::ffi::c_ulonglong)
-            << 56 as ::core::ffi::c_int) as __uint64_t;
-}
+use php_zend_helpers::__bswap_64;
+
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2;

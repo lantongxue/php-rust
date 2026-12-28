@@ -1300,20 +1300,8 @@ use php_zend_helpers::zend_hash_find_ptr;
 
 use php_zend_helpers::zend_hash_str_find_ptr;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_index_find_deref(
-    mut ht: *const HashTable,
-    mut h: zend_ulong,
-) -> *mut zval {
-    let mut zv: *mut zval = zend_hash_index_find(ht, h);
-    if php_zend_type_core::ptr_is_present(zv.is_null()) {
-        if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        {
-            zv = &raw mut (*(*zv).value.ref_0).val;
-        }
-    }
-    return zv;
-}
+use php_zend_helpers::zend_hash_index_find_deref;
+
 use php_zend_helpers::zend_get_gc_buffer_add_zval;
 
 use php_zend_helpers::zend_get_gc_buffer_use;

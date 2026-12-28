@@ -1268,22 +1268,10 @@ use php_zend_helpers::add_index_zval;
 
 use php_zend_helpers::add_next_index_zval;
 
-#[inline(always)]
-unsafe extern "C" fn add_property_long(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut n: zend_long,
-) {
-    add_property_long_ex(arg, key, strlen(key), n);
-}
-#[inline(always)]
-unsafe extern "C" fn add_property_string(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut str: *const ::core::ffi::c_char,
-) {
-    add_property_string_ex(arg, key, strlen(key), str);
-}
+use php_zend_helpers::add_property_long;
+
+use php_zend_helpers::add_property_string;
+
 use php_zend_helpers::instanceof_function;
 
 #[inline(always)]

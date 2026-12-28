@@ -1845,11 +1845,8 @@ pub unsafe extern "C" fn zif_http_clear_last_response_headers(
 }
 pub const PHP_QUERY_RFC1738: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PHP_QUERY_RFC3986: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_enum_fetch_case_value(mut zobj: *mut zend_object) -> *mut zval {
-    return (&raw mut (*zobj).properties_table as *mut zval).offset(1 as ::core::ffi::c_int as isize)
-        as *mut zval;
-}
+use php_zend_helpers::zend_enum_fetch_case_value;
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_1: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

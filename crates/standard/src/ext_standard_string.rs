@@ -1227,39 +1227,8 @@ pub const ZEND_CALL_FRAME_SLOT: ::core::ffi::c_int = (::core::mem::size_of::<zen
     as ::core::ffi::c_int;
 pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn _array_finit_ex(
-    mut arg: *mut zval,
-    mut size: size_t,
-    mut packed: bool,
-) -> bool {
-    let mut ht: *mut zend_array = if false {
-        if size as uint32_t <= HT_MIN_SIZE as uint32_t {
-            _zend_fnew_array_0() as *mut zend_array
-        } else {
-            _zend_fnew_array(size as uint32_t) as *mut zend_array
-        }
-    } else {
-        _zend_fnew_array(size as uint32_t) as *mut zend_array
-    };
-    if php_zend_type_core::ptr_is_absent(ht.is_null()) {
-        (*arg).u1.type_info = IS_NULL as uint32_t;
-        return php_zend_type_core::value_is_nonzero(false_0);
-    }
-    if (zend_hash_real_finit(ht as *mut HashTable, packed, true)
-        as ::core::ffi::c_int
-        == FAILURE as ::core::ffi::c_int)
-    {
-        _efree(ht as *mut ::core::ffi::c_void);
-        (*arg).u1.type_info = IS_NULL as uint32_t;
-        return php_zend_type_core::value_is_nonzero(false_0);
-    }
-    let mut __arr: *mut zend_array = ht;
-    let mut __z: *mut zval = arg;
-    (*__z).value.arr = __arr as *mut zend_array;
-    (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    return php_zend_type_core::value_is_nonzero(true_0);
-}
+use php_zend_helpers::_array_finit_ex;
+
 use php_zend_helpers::add_assoc_long;
 
 use php_zend_helpers::add_assoc_str;

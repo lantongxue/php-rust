@@ -753,39 +753,8 @@ unsafe extern "C" fn zend_class_constants_table(mut ce: *mut zend_class_entry) -
         return &raw mut (*ce).constants_table;
     };
 }
-#[inline(always)]
-unsafe extern "C" fn _array_finit_ex(
-    mut arg: *mut zval,
-    mut size: size_t,
-    mut packed: bool,
-) -> bool {
-    let mut ht: *mut zend_array = if false {
-        if size as uint32_t <= HT_MIN_SIZE as uint32_t {
-            _zend_fnew_array_0() as *mut zend_array
-        } else {
-            _zend_fnew_array(size as uint32_t) as *mut zend_array
-        }
-    } else {
-        _zend_fnew_array(size as uint32_t) as *mut zend_array
-    };
-    if php_zend_type_core::ptr_is_absent(ht.is_null()) {
-        (*arg).u1.type_info = IS_NULL as uint32_t;
-        return php_zend_type_core::value_is_nonzero(false_0);
-    }
-    if (zend_hash_real_finit(ht as *mut HashTable, packed, true)
-        as ::core::ffi::c_int
-        == FAILURE as ::core::ffi::c_int)
-    {
-        _efree(ht as *mut ::core::ffi::c_void);
-        (*arg).u1.type_info = IS_NULL as uint32_t;
-        return php_zend_type_core::value_is_nonzero(false_0);
-    }
-    let mut __arr: *mut zend_array = ht;
-    let mut __z: *mut zval = arg;
-    (*__z).value.arr = __arr as *mut zend_array;
-    (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    return php_zend_type_core::value_is_nonzero(true_0);
-}
+use php_zend_helpers::_array_finit_ex;
+
 use php_zend_helpers::zend_call_known_instance_method;
 
 use php_zend_helpers::zend_call_known_instance_method_with_1_params;
@@ -858,19 +827,8 @@ unsafe extern "C" fn zend_string_ftolower(mut str: *mut zend_string) -> *mut zen
 }
 use php_zend_helpers::zend_get_property_info_for_slot;
 
-#[inline]
-unsafe extern "C" fn zend_get_typed_property_info_for_slot(
-    mut obj: *mut zend_object,
-    mut slot: *mut zval,
-) -> *mut zend_property_info {
-    let mut prop_info: *mut zend_property_info = zend_get_property_info_for_slot(obj, slot);
-    if php_zend_type_core::ptr_is_present(prop_info.is_null())
-        && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t
-    {
-        return prop_info;
-    }
-    return ::core::ptr::null_mut::<zend_property_info>();
-}
+use php_zend_helpers::zend_get_typed_property_info_for_slot;
+
 pub const VAR_ENTRIES_MAX: ::core::ffi::c_int = 1018 as ::core::ffi::c_int;
 pub const VAR_DTOR_ENTRIES_MAX: ::core::ffi::c_int = 255 as ::core::ffi::c_int;
 pub const VAR_WAKEUP_FLAG: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

@@ -873,15 +873,8 @@ use php_zend_helpers::zend_hash_next_index_insert_ptr;
 
 use php_zend_helpers::zend_hash_str_find_ptr;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_get_current_data_ptr_ex(
-    mut ht: *const HashTable,
-    mut pos: *const HashPosition,
-) -> *mut ::core::ffi::c_void {
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    zv = zend_hash_get_current_data_ex(ht, pos);
-    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
-}
+use php_zend_helpers::zend_hash_get_current_data_ptr_ex;
+
 use php_zend_helpers::instanceof_function;
 
 use php_zend_helpers::zend_print_ulong_to_buf;

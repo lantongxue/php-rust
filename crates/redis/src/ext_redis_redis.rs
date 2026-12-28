@@ -2186,22 +2186,8 @@ unsafe extern "C" fn smart_string_alloc(
     }
     return (*str).len.wrapping_add(len);
 }
-#[inline(always)]
-unsafe extern "C" fn smart_string_free_ex(
-    mut str: *mut smart_string,
-    mut persistent: bool,
-) {
-    if php_zend_type_core::ptr_is_present((*str).c.is_null()) {
-        if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
-            free((*str).c as *mut ::core::ffi::c_void);
-        } else {
-            _efree((*str).c as *mut ::core::ffi::c_void);
-        };
-        (*str).c = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    }
-    (*str).len = 0 as size_t;
-    (*str).a = (*str).len;
-}
+use php_zend_helpers::smart_string_free_ex;
+
 use php_zend_helpers::smart_string_appendl_ex;
 
 #[inline(always)]

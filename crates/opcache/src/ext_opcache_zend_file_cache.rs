@@ -562,19 +562,10 @@ pub type zend_accel_hash = _zend_accel_hash;
 // requires. Static-inline helpers are copied per translation
 // unit, as upstream.
 pub const ZEND_ACCEL_HASH_INDIRECT: uintptr_t = 1;
-#[inline(always)]
-unsafe extern "C" fn zend_atomic_load_acquire_uintptr(
-    mut ptr: *const uintptr_t,
-) -> uintptr_t {
-    return ::core::sync::atomic::AtomicUsize::from_ptr(ptr as *mut usize)
-        .load(::core::sync::atomic::Ordering::Acquire);
-}
-#[inline(always)]
-unsafe extern "C" fn zend_accel_hash_load_data(
-    mut entry: *const zend_accel_hash_entry,
-) -> uintptr_t {
-    return zend_atomic_load_acquire_uintptr(&raw const (*entry).data);
-}
+use php_zend_helpers::zend_atomic_load_acquire_uintptr;
+
+use php_zend_helpers::zend_accel_hash_load_data;
+
 #[inline(always)]
 unsafe extern "C" fn zend_accel_hash_indirect_target(
     mut data: uintptr_t,

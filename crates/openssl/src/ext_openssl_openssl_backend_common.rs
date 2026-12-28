@@ -4998,13 +4998,8 @@ unsafe extern "C" fn php_openssl_set_aead_flags(mut mode: *mut php_openssl_ciphe
 }
 use php_zend_helpers::php_base64_encode;
 
-#[inline]
-unsafe extern "C" fn php_base64_decode(
-    mut str: *const ::core::ffi::c_uchar,
-    mut len: size_t,
-) -> *mut zend_string {
-    return php_base64_decode_ex(str, len, false);
-}
+use php_zend_helpers::php_base64_decode;
+
 pub const EVP_PKEY_RSA: ::core::ffi::c_int = NID_rsaEncryption;
 pub const EVP_PKEY_DSA: ::core::ffi::c_int = NID_dsa;
 pub const EVP_PKEY_DH: ::core::ffi::c_int = NID_dhKeyAgreement;

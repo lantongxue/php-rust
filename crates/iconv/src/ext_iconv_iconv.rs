@@ -823,20 +823,8 @@ use php_zend_helpers::zend_string_efree;
 
 use php_zend_helpers::zend_string_release_ex;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_find_deref(
-    mut ht: *const HashTable,
-    mut str: *mut zend_string,
-) -> *mut zval {
-    let mut zv: *mut zval = zend_hash_find(ht, str);
-    if php_zend_type_core::ptr_is_present(zv.is_null()) {
-        if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        {
-            zv = &raw mut (*(*zv).value.ref_0).val;
-        }
-    }
-    return zv;
-}
+use php_zend_helpers::zend_hash_find_deref;
+
 use php_zend_helpers::zend_hash_str_find_deref;
 
 use php_zend_helpers::zval_get_long;
@@ -5746,13 +5734,8 @@ pub const PHP_INI_STAGE_ACTIVATE: ::core::ffi::c_int = ZEND_INI_STAGE_ACTIVATE;
 pub const PHP_INI_STAGE_RUNTIME: ::core::ffi::c_int = ZEND_INI_STAGE_RUNTIME;
 use php_zend_helpers::php_base64_encode;
 
-#[inline]
-unsafe extern "C" fn php_base64_decode(
-    mut str: *const ::core::ffi::c_uchar,
-    mut len: size_t,
-) -> *mut zend_string {
-    return php_base64_decode_ex(str, len, false);
-}
+use php_zend_helpers::php_base64_decode;
+
 static mut arginfo_iconv_strlen: [zend_internal_arg_info; 3] = [_zend_internal_arg_info {
     name: ::core::ptr::null::<::core::ffi::c_char>(),
     type_0: zend_type {

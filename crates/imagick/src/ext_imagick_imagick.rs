@@ -4121,28 +4121,10 @@ unsafe extern "C" fn smart_string_alloc(
     }
     return (*str).len.wrapping_add(len);
 }
-#[inline(always)]
-unsafe extern "C" fn smart_string_free_ex(
-    mut str: *mut smart_string,
-    mut persistent: bool,
-) {
-    if php_zend_type_core::ptr_is_present((*str).c.is_null()) {
-        if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
-            free((*str).c as *mut ::core::ffi::c_void);
-        } else {
-            _efree((*str).c as *mut ::core::ffi::c_void);
-        };
-        (*str).c = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    }
-    (*str).len = 0 as size_t;
-    (*str).a = (*str).len;
-}
-#[inline(always)]
-unsafe extern "C" fn smart_string_0(mut str: *mut smart_string) {
-    if php_zend_type_core::ptr_is_present((*str).c.is_null()) {
-        *(*str).c.offset((*str).len as isize) = '\0' as i32 as ::core::ffi::c_char;
-    }
-}
+use php_zend_helpers::smart_string_free_ex;
+
+use php_zend_helpers::smart_string_0;
+
 use php_zend_helpers::smart_string_appendl_ex;
 
 static mut arginfo_class_ImagickDraw_resetVectorGraphics: [zend_internal_arg_info; 1] = [_zend_internal_arg_info {

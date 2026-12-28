@@ -508,14 +508,8 @@ unsafe extern "C" fn _zend_hash_append_ptr_ex(
     (*ht).nNumOfElements = (*ht).nNumOfElements.wrapping_add(1);
     return &raw mut (*p).val;
 }
-#[inline(always)]
-unsafe extern "C" fn _zend_hash_append_ptr(
-    mut ht: *mut HashTable,
-    mut key: *mut zend_string,
-    mut ptr: *mut ::core::ffi::c_void,
-) -> *mut zval {
-    return _zend_hash_append_ptr_ex(ht, key, ptr, false);
-}
+use php_zend_helpers::_zend_hash_append_ptr;
+
 pub const ADLER32_INIT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 #[no_mangle]
 pub unsafe extern "C" fn create_persistent_script() -> *mut zend_persistent_script {

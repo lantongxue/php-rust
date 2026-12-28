@@ -886,29 +886,16 @@ use php_zend_helpers::smart_str_appendl_ex;
 
 use php_zend_helpers::smart_str_append_ex;
 
-#[inline(always)]
-unsafe extern "C" fn smart_str_append_smart_str_ex(
-    mut dest: *mut smart_str,
-    mut src: *const smart_str,
-    mut persistent: bool,
-) {
-    if php_zend_type_core::ptr_is_present((*src).s.is_null()) && (*(*src).s).len != 0 {
-        smart_str_append_ex(dest, (*src).s, persistent);
-    }
-}
+use php_zend_helpers::smart_str_append_smart_str_ex;
+
 use php_zend_helpers::smart_str_append_long_ex;
 
 use php_zend_helpers::smart_str_append_long;
 
 use php_zend_helpers::smart_str_append_unsigned_ex;
 
-#[inline(always)]
-unsafe extern "C" fn smart_str_append_unsigned(
-    mut dest: *mut smart_str,
-    mut num: zend_ulong,
-) {
-    smart_str_append_unsigned_ex(dest, num, false_0 != 0);
-}
+use php_zend_helpers::smart_str_append_unsigned;
+
 use php_zend_helpers::smart_str_appendl;
 
 use php_zend_helpers::smart_str_appends;

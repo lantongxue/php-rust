@@ -1525,24 +1525,8 @@ use php_zend_helpers::zend_parse_arg_path_str;
 
 use php_zend_helpers::zend_parse_arg_path;
 
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_iterable(
-    mut arg: *mut zval,
-    mut dest: *mut *mut zval,
-    mut check_null: bool,
-) -> bool {
-    if zend_is_iterable(arg) {
-        *dest = arg;
-        return true;
-    }
-    if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-    {
-        *dest = ::core::ptr::null_mut::<zval>();
-        return true;
-    }
-    return false;
-}
+use php_zend_helpers::zend_parse_arg_iterable;
+
 use php_zend_helpers::zend_parse_arg_array;
 
 use php_zend_helpers::zend_parse_arg_array_ht;
@@ -26571,13 +26555,8 @@ use php_zend_helpers::smart_str_append_long;
 
 use php_zend_helpers::smart_str_append_unsigned_ex;
 
-#[inline(always)]
-unsafe extern "C" fn smart_str_append_unsigned(
-    mut dest: *mut smart_str,
-    mut num: zend_ulong,
-) {
-    smart_str_append_unsigned_ex(dest, num, false_0 != 0);
-}
+use php_zend_helpers::smart_str_append_unsigned;
+
 use php_zend_helpers::smart_str_appendl;
 
 use php_zend_helpers::smart_str_appends;

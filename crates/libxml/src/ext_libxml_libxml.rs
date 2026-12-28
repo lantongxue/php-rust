@@ -2022,14 +2022,8 @@ pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int = (1 as ::core::ffi::c_int
     << 1 as ::core::ffi::c_int;
 use php_zend_helpers::add_next_index_zval;
 
-#[inline(always)]
-unsafe extern "C" fn add_property_long(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut n: zend_long,
-) {
-    add_property_long_ex(arg, key, strlen(key), n);
-}
+use php_zend_helpers::add_property_long;
+
 #[inline(always)]
 unsafe extern "C" fn add_property_str(
     mut arg: *mut zval,
@@ -2038,14 +2032,8 @@ unsafe extern "C" fn add_property_str(
 ) {
     add_property_str_ex(arg, key, strlen(key), str);
 }
-#[inline(always)]
-unsafe extern "C" fn add_property_string(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut str: *const ::core::ffi::c_char,
-) {
-    add_property_string_ex(arg, key, strlen(key), str);
-}
+use php_zend_helpers::add_property_string;
+
 pub const empty_fcall_info_cache: zend_fcall_info_cache = _zend_fcall_info_cache {
     function_handler: ::core::ptr::null_mut::<zend_function>(),
     calling_scope: ::core::ptr::null_mut::<zend_class_entry>(),

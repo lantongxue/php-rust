@@ -21295,14 +21295,8 @@ use php_zend_helpers::smart_str_free;
 
 use php_zend_helpers::smart_str_0;
 
-#[inline(always)]
-unsafe extern "C" fn smart_str_get_len(mut str: *mut smart_str) -> size_t {
-    return if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
-        (*(*str).s).len
-    } else {
-        0 as size_t
-    };
-}
+use php_zend_helpers::smart_str_get_len;
+
 use php_zend_helpers::smart_str_trim_to_size_ex;
 
 use php_zend_helpers::smart_str_extract_ex;
@@ -21317,16 +21311,8 @@ use php_zend_helpers::smart_str_appendl_ex;
 
 use php_zend_helpers::smart_str_append_ex;
 
-#[inline(always)]
-unsafe extern "C" fn smart_str_append_smart_str_ex(
-    mut dest: *mut smart_str,
-    mut src: *const smart_str,
-    mut persistent: bool,
-) {
-    if php_zend_type_core::ptr_is_present((*src).s.is_null()) && (*(*src).s).len != 0 {
-        smart_str_append_ex(dest, (*src).s, persistent);
-    }
-}
+use php_zend_helpers::smart_str_append_smart_str_ex;
+
 use php_zend_helpers::smart_str_append_long_ex;
 
 use php_zend_helpers::smart_str_append_long;
@@ -27673,11 +27659,8 @@ unsafe extern "C" fn register_class_ReflectionConstant(
 }
 use php_zend_helpers::zend_enum_fetch_case_name;
 
-#[inline(always)]
-unsafe extern "C" fn zend_enum_fetch_case_value(mut zobj: *mut zend_object) -> *mut zval {
-    return (&raw mut (*zobj).properties_table as *mut zval).offset(1 as ::core::ffi::c_int as isize)
-        as *mut zval;
-}
+use php_zend_helpers::zend_enum_fetch_case_value;
+
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

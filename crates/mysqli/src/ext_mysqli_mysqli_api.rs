@@ -1221,14 +1221,8 @@ use php_zend_helpers::zend_gc_delref;
 
 use php_zend_helpers::add_index_zval;
 
-#[inline(always)]
-unsafe extern "C" fn add_property_long(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut n: zend_long,
-) {
-    add_property_long_ex(arg, key, strlen(key), n);
-}
+use php_zend_helpers::add_property_long;
+
 #[inline(always)]
 unsafe extern "C" fn add_property_str(
     mut arg: *mut zval,
@@ -1237,14 +1231,8 @@ unsafe extern "C" fn add_property_str(
 ) {
     add_property_str_ex(arg, key, strlen(key), str);
 }
-#[inline(always)]
-unsafe extern "C" fn add_property_string(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut str: *const ::core::ffi::c_char,
-) {
-    add_property_string_ex(arg, key, strlen(key), str);
-}
+use php_zend_helpers::add_property_string;
+
 #[inline(always)]
 unsafe extern "C" fn add_property_stringl(
     mut arg: *mut zval,
@@ -7481,75 +7469,8 @@ use php_zend_helpers::zend_hash_num_elements;
 
 use php_zend_helpers::zend_hash_find_ptr;
 
-#[inline(always)]
-unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
-    let mut expected_idx: zend_ulong = 0 as zend_ulong;
-    let mut num_idx: zend_ulong = 0;
-    let mut str_idx: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if zend_hash_num_elements(array as *const HashTable) == 0 as uint32_t {
-        return true;
-    }
-    if php_zend_type_core::flags_any_set((*array).u.flags, HASH_FLAG_PACKED as uint32_t) {
-        if (*array).nNumUsed == (*array).nNumOfElements {
-            return true;
-        }
-        let mut __ht: *const HashTable = array as *const HashTable;
-        let mut _idx: zend_ulong = 0 as zend_ulong;
-        let mut _z: *mut zval = (*__ht)
-            .c2rust_unnamed
-            .arPacked
-            .offset(0 as ::core::ffi::c_int as isize);
-        let mut _end: *mut zval = (*__ht)
-            .c2rust_unnamed
-            .arPacked
-            .offset((*__ht).nNumUsed as isize);
-        while _z != _end {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
-            {
-                num_idx = _idx;
-                let fresh0 = expected_idx;
-                expected_idx = expected_idx.wrapping_add(1);
-                if num_idx != fresh0 {
-                    return false;
-                }
-            }
-            _z = _z.offset(1);
-            _idx = _idx.wrapping_add(1);
-        }
-    } else {
-        let mut __ht_0: *const HashTable = array as *const HashTable;
-        let mut _p: *mut Bucket = (*__ht_0)
-            .c2rust_unnamed
-            .arData
-            .offset(0 as ::core::ffi::c_int as isize);
-        let mut _end_0: *const Bucket = (*__ht_0)
-            .c2rust_unnamed
-            .arData
-            .offset((*__ht_0).nNumUsed as isize);
-        while _p != _end_0 as *mut Bucket {
-            let mut _z_0: *mut zval = &raw mut (*_p).val;
-            if false
-                && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
-            {
-                _z_0 = (*_z_0).value.zv;
-            }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
-            {
-                num_idx = (*_p).h;
-                str_idx = (*_p).key as *mut zend_string;
-                if php_zend_type_core::ptr_is_present(str_idx.is_null()) || {
-                    let fresh1 = expected_idx;
-                    expected_idx = expected_idx.wrapping_add(1);
-                    num_idx != fresh1
-                } {
-                    return false;
-                }
-            }
-            _p = _p.offset(1);
-        }
-    }
-    return true;
-}
+use php_zend_helpers::zend_array_is_list;
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

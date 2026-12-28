@@ -1885,14 +1885,8 @@ use php_zend_helpers::smart_str_free;
 
 use php_zend_helpers::smart_str_0;
 
-#[inline(always)]
-unsafe extern "C" fn smart_str_get_len(mut str: *mut smart_str) -> size_t {
-    return if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
-        (*(*str).s).len
-    } else {
-        0 as size_t
-    };
-}
+use php_zend_helpers::smart_str_get_len;
+
 use php_zend_helpers::smart_str_trim_to_size_ex;
 
 use php_zend_helpers::smart_str_extract_ex;

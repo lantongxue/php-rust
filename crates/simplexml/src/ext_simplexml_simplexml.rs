@@ -852,27 +852,8 @@ pub const USING_ZTS: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const MODULE_DEP_REQUIRED: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 use php_zend_helpers::add_next_index_zval;
 
-#[inline(always)]
-unsafe extern "C" fn ZVAL_FSTRINGL(
-    mut z: *mut zval,
-    mut s: *const ::core::ffi::c_char,
-    mut l: size_t,
-) -> bool {
-    let mut str: *mut zend_string = zend_string_finit(s, l, false_0 != 0, true_0 != 0)
-        as *mut zend_string;
-    if php_zend_type_core::ptr_is_absent(str.is_null()) {
-        let mut __z: *mut zval = z;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
-        (*__z).value.str_0 = __s as *mut zend_string;
-        (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
-        return false_0 != 0;
-    }
-    let mut __z_0: *mut zval = z;
-    let mut __s_0: *mut zend_string = str;
-    (*__z_0).value.str_0 = __s_0 as *mut zend_string;
-    (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
-    return true_0 != 0;
-}
+use php_zend_helpers::ZVAL_FSTRINGL;
+
 use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;

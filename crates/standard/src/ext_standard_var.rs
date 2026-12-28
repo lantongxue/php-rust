@@ -861,19 +861,8 @@ use php_zend_helpers::zend_object_release;
 
 use php_zend_helpers::zend_get_property_info_for_slot;
 
-#[inline]
-unsafe extern "C" fn zend_get_typed_property_info_for_slot(
-    mut obj: *mut zend_object,
-    mut slot: *mut zval,
-) -> *mut zend_property_info {
-    let mut prop_info: *mut zend_property_info = zend_get_property_info_for_slot(obj, slot);
-    if php_zend_type_core::ptr_is_present(prop_info.is_null())
-        && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t
-    {
-        return prop_info;
-    }
-    return ::core::ptr::null_mut::<zend_property_info>();
-}
+use php_zend_helpers::zend_get_typed_property_info_for_slot;
+
 // `zend_call_stack_position` failed to translate (Unimplemented builtin
 // `__builtin_frame_address`). Private stub, same as round 3's
 // `zend_object_handlers.rs` / round 6's `ext_standard_array.rs`: the

@@ -725,14 +725,8 @@ unsafe extern "C" fn smart_str_extend(
 ) -> *mut ::core::ffi::c_char {
     return smart_str_extend_ex(dest, length, php_zend_type_core::value_is_nonzero(false_0));
 }
-#[inline(always)]
-unsafe extern "C" fn smart_str_get_len(mut str: *mut smart_str) -> size_t {
-    return if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
-        (*(*str).s).len
-    } else {
-        0 as size_t
-    };
-}
+use php_zend_helpers::smart_str_get_len;
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

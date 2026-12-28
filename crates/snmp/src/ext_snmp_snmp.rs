@@ -1180,14 +1180,8 @@ use php_zend_helpers::add_assoc_zval;
 
 use php_zend_helpers::add_next_index_zval;
 
-#[inline(always)]
-unsafe extern "C" fn add_property_long(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut n: zend_long,
-) {
-    add_property_long_ex(arg, key, strlen(key), n);
-}
+use php_zend_helpers::add_property_long;
+
 #[inline(always)]
 unsafe extern "C" fn add_property_zval(
     mut arg: *mut zval,

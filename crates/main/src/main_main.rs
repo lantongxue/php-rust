@@ -5040,25 +5040,16 @@ pub const PHP_INI_STAGE_HTACCESS: ::core::ffi::c_int = ZEND_INI_STAGE_HTACCESS;
 pub const SAPI_OPTION_NO_CHDIR: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PHP_DISPLAY_ERRORS_STDOUT: ::core::ffi::c_int = 1;
 pub const PHP_DISPLAY_ERRORS_STDERR: ::core::ffi::c_int = 2;
-#[inline]
-unsafe extern "C" fn php_base64_decode(
-    mut str: *const ::core::ffi::c_uchar,
-    mut len: size_t,
-) -> *mut zend_string {
-    return php_base64_decode_ex(str, len, false);
-}
+use php_zend_helpers::php_base64_decode;
+
 pub const ENT_HTML_QUOTE_DOUBLE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const ENT_HTML_SUBSTITUTE_ERRORS: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const ENT_COMPAT: ::core::ffi::c_int = ENT_HTML_QUOTE_DOUBLE;
 pub const NUM_TRACK_VARS: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 use php_zend_helpers::smart_string_alloc;
 
-#[inline(always)]
-unsafe extern "C" fn smart_string_0(mut str: *mut smart_string) {
-    if php_zend_type_core::ptr_is_present((*str).c.is_null()) {
-        *(*str).c.offset((*str).len as isize) = '\0' as i32 as ::core::ffi::c_char;
-    }
-}
+use php_zend_helpers::smart_string_0;
+
 use php_zend_helpers::smart_string_appendl_ex;
 
 pub unsafe extern "C" fn register_main_symbols(mut module_number: ::core::ffi::c_int) {

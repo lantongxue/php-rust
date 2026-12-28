@@ -905,113 +905,20 @@ use php_zend_helpers::zend_hash_str_find_ptr;
 
 use php_zend_helpers::zend_hash_index_find_ptr;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_find_deref(
-    mut ht: *const HashTable,
-    mut str: *mut zend_string,
-) -> *mut zval {
-    let mut zv: *mut zval = zend_hash_find(ht, str);
-    if php_zend_type_core::ptr_is_present(zv.is_null()) {
-        if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        {
-            zv = &raw mut (*(*zv).value.ref_0).val;
-        }
-    }
-    return zv;
-}
+use php_zend_helpers::zend_hash_find_deref;
+
 use php_zend_helpers::zend_hash_str_find_deref;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_get_current_data_ptr_ex(
-    mut ht: *const HashTable,
-    mut pos: *const HashPosition,
-) -> *mut ::core::ffi::c_void {
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    zv = zend_hash_get_current_data_ex(ht, pos);
-    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
-}
-#[inline(always)]
-unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
-    let mut expected_idx: zend_ulong = 0 as zend_ulong;
-    let mut num_idx: zend_ulong = 0;
-    let mut str_idx: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if zend_hash_num_elements(array as *const HashTable) == 0 as uint32_t {
-        return true;
-    }
-    if php_zend_type_core::flags_any_set((*array).u.flags, HASH_FLAG_PACKED as uint32_t) {
-        if (*array).nNumUsed == (*array).nNumOfElements {
-            return true;
-        }
-        let mut __ht: *const HashTable = array as *const HashTable;
-        let mut _idx: zend_ulong = 0 as zend_ulong;
-        let mut _z: *mut zval = (*__ht)
-            .c2rust_unnamed
-            .arPacked
-            .offset(0 as ::core::ffi::c_int as isize);
-        let mut _end: *mut zval = (*__ht)
-            .c2rust_unnamed
-            .arPacked
-            .offset((*__ht).nNumUsed as isize);
-        while _z != _end {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
-            {
-                num_idx = _idx;
-                let fresh0 = expected_idx;
-                expected_idx = expected_idx.wrapping_add(1);
-                if num_idx != fresh0 {
-                    return false;
-                }
-            }
-            _z = _z.offset(1);
-            _idx = _idx.wrapping_add(1);
-        }
-    } else {
-        let mut __ht_0: *const HashTable = array as *const HashTable;
-        let mut _p: *mut Bucket = (*__ht_0)
-            .c2rust_unnamed
-            .arData
-            .offset(0 as ::core::ffi::c_int as isize);
-        let mut _end_0: *const Bucket = (*__ht_0)
-            .c2rust_unnamed
-            .arData
-            .offset((*__ht_0).nNumUsed as isize);
-        while _p != _end_0 as *mut Bucket {
-            let mut _z_0: *mut zval = &raw mut (*_p).val;
-            if false
-                && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
-            {
-                _z_0 = (*_z_0).value.zv;
-            }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
-            {
-                num_idx = (*_p).h;
-                str_idx = (*_p).key as *mut zend_string;
-                if php_zend_type_core::ptr_is_present(str_idx.is_null())
-                    || {
-                        let fresh1 = expected_idx;
-                        expected_idx = expected_idx.wrapping_add(1);
-                        num_idx != fresh1
-                    }
-                {
-                    return false;
-                }
-            }
-            _p = _p.offset(1);
-        }
-    }
-    return true;
-}
+use php_zend_helpers::zend_hash_get_current_data_ptr_ex;
+
+use php_zend_helpers::zend_array_is_list;
+
 use php_zend_helpers::zval_ptr_dtor_str;
 
 use php_zend_helpers::php_base64_encode;
 
-#[inline]
-unsafe extern "C" fn php_base64_decode(
-    mut str: *const ::core::ffi::c_uchar,
-    mut len: size_t,
-) -> *mut zend_string {
-    return php_base64_decode_ex(str, len, false);
-}
+use php_zend_helpers::php_base64_decode;
+
 use php_zend_helpers::smart_str_falloc;
 
 use php_zend_helpers::smart_str_alloc;
@@ -1030,16 +937,8 @@ use php_zend_helpers::smart_str_appendl_ex;
 
 use php_zend_helpers::smart_str_append_ex;
 
-#[inline(always)]
-unsafe extern "C" fn smart_str_append_smart_str_ex(
-    mut dest: *mut smart_str,
-    mut src: *const smart_str,
-    mut persistent: bool,
-) {
-    if php_zend_type_core::ptr_is_present((*src).s.is_null()) && (*(*src).s).len != 0 {
-        smart_str_append_ex(dest, (*src).s, persistent);
-    }
-}
+use php_zend_helpers::smart_str_append_smart_str_ex;
+
 use php_zend_helpers::smart_str_append_long_ex;
 
 use php_zend_helpers::smart_str_append_long;
