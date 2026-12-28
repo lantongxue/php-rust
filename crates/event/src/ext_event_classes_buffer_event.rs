@@ -837,9 +837,7 @@ unsafe extern "C" fn bevent_event_cb(
 }
 #[inline(always)]
 extern "C" fn is_valid_ssl_state(mut state: zend_long) -> zend_bool {
-    return state == BUFFEREVENT_SSL_OPEN as ::core::ffi::c_int as zend_long
-        || state == BUFFEREVENT_SSL_CONNECTING as ::core::ffi::c_int as zend_long
-        || state == BUFFEREVENT_SSL_ACCEPTING as ::core::ffi::c_int as zend_long;
+    return crate::event_core::is_valid_ssl_state(state);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zim_EventBufferEvent___construct(

@@ -10,6 +10,7 @@
 #![allow(dead_code, non_camel_case_types, non_snake_case,
         non_upper_case_globals, unused_assignments, unused_mut,
         unused_imports, unused_variables, clippy::all)]
+pub mod event_core;
 pub mod ext_event_src_fe;
 pub mod ext_event_src_pe;
 pub mod ext_event_src_util;
