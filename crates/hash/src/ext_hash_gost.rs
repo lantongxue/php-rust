@@ -280,62 +280,25 @@ unsafe extern "C" fn php_gost_unserialize(
     }) as hash_spec_result;
 }
 #[no_mangle]
-pub static mut php_hash_gost_ops: php_hash_ops = _php_hash_ops {
-    algo: ::core::ptr::null::<::core::ffi::c_char>(),
-    hash_init: None,
-    hash_update: None,
-    hash_final: None,
-    hash_copy: None,
-    hash_serialize: None,
-    hash_unserialize: None,
-    serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),
-    digest_size: 0,
-    block_size: 0,
-    context_size: 0,
-    is_crypto: [0; 1],
-    c2rust_padding: [0; 7],
-    context_align: 0,
-};
-#[no_mangle]
-pub static mut php_hash_gost_crypto_ops: php_hash_ops = _php_hash_ops {
-    algo: ::core::ptr::null::<::core::ffi::c_char>(),
-    hash_init: None,
-    hash_update: None,
-    hash_final: None,
-    hash_copy: None,
-    hash_serialize: None,
-    hash_unserialize: None,
-    serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),
-    digest_size: 0,
-    block_size: 0,
-    context_size: 0,
-    is_crypto: [0; 1],
-    c2rust_padding: [0; 7],
-    context_align: 0,
-};
-pub const PHP_GOST_SPEC: [::core::ffi::c_char; 10] =
-    { const __S: &[u8; 10] = b"l16l2bb32\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-unsafe extern "C" fn run_static_initializers() {
-    php_hash_gost_ops = {
+pub static php_hash_gost_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
         let mut init = _php_hash_ops {
             is_crypto: [0; 1],
             c2rust_padding: [0; 7],
             algo: b"gost\0" as *const u8 as *const ::core::ffi::c_char,
-            hash_init: ::core::mem::transmute::<
+            hash_init: php_zend_helpers::transmute_const::<
                 php_zend_layout::OptExternFn2<*mut PHP_GOST_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_GOSTInit,
             )),
-            hash_update: ::core::mem::transmute::<
+            hash_update: php_zend_helpers::transmute_const::<
                 php_zend_layout::OptExternFn3<*mut PHP_GOST_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_GOSTUpdate
                    ,
             )),
-            hash_final: ::core::mem::transmute::<
+            hash_final: php_zend_helpers::transmute_const::<
                 php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_GOST_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
@@ -362,26 +325,27 @@ unsafe extern "C" fn run_static_initializers() {
         };
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
-    };
-    php_hash_gost_crypto_ops = {
+    });
+#[no_mangle]
+pub static php_hash_gost_crypto_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
         let mut init = _php_hash_ops {
             is_crypto: [0; 1],
             c2rust_padding: [0; 7],
             algo: b"gost-crypto\0" as *const u8 as *const ::core::ffi::c_char,
-            hash_init: ::core::mem::transmute::<
+            hash_init: php_zend_helpers::transmute_const::<
                 php_zend_layout::OptExternFn2<*mut PHP_GOST_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_GOSTInitCrypto,
             )),
-            hash_update: ::core::mem::transmute::<
+            hash_update: php_zend_helpers::transmute_const::<
                 php_zend_layout::OptExternFn3<*mut PHP_GOST_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_GOSTUpdate
                    ,
             )),
-            hash_final: ::core::mem::transmute::<
+            hash_final: php_zend_helpers::transmute_const::<
                 php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_GOST_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
@@ -408,7 +372,11 @@ unsafe extern "C" fn run_static_initializers() {
         };
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
-    };
+    });
+pub const PHP_GOST_SPEC: [::core::ffi::c_char; 10] =
+    { const __S: &[u8; 10] = b"l16l2bb32\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
+unsafe extern "C" fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

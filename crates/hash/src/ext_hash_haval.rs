@@ -220,22 +220,52 @@ pub type php_hash_init_func_t = php_zend_layout::PhpHashInitFuncT<HashTable>;
 // serialize spec is unchanged; dispatch is by pass count.
 pub type PHP_HAVAL_CTX = php_hash_algorithms::haval::HavalContext;
 #[no_mangle]
-pub static mut php_hash_3haval128_ops: php_hash_ops = _php_hash_ops {
-    algo: ::core::ptr::null::<::core::ffi::c_char>(),
-    hash_init: None,
-    hash_update: None,
-    hash_final: None,
-    hash_copy: None,
-    hash_serialize: None,
-    hash_unserialize: None,
-    serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),
-    digest_size: 0,
-    block_size: 0,
-    context_size: 0,
-    is_crypto: [0; 1],
-    c2rust_padding: [0; 7],
-    context_align: 0,
-};
+pub static php_hash_3haval128_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
+        let mut init = _php_hash_ops {
+            is_crypto: [0; 1],
+            c2rust_padding: [0; 7],
+            algo: b"haval128,3\0" as *const u8 as *const ::core::ffi::c_char,
+            hash_init: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
+                php_hash_init_func_t,
+            >(Some(
+                PHP_3HAVAL128Init,
+            )),
+            hash_update: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_hash_update_func_t,
+            >(Some(
+                PHP_HAVALUpdate
+                   ,
+            )),
+            hash_final: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
+                php_hash_final_func_t,
+            >(Some(
+                PHP_HAVAL128Final
+                   ,
+            )),
+            hash_copy: Some(
+                php_hash_copy
+                   ,
+            ),
+            hash_serialize: Some(
+                php_hash_serialize
+                   ,
+            ),
+            hash_unserialize: Some(
+                php_hash_unserialize
+                   ,
+            ),
+            serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
+            digest_size: (128 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
+            block_size: 128 as size_t,
+            context_size: ::core::mem::size_of::<PHP_HAVAL_CTX>() as size_t,
+            context_align: 0 as size_t,
+        };
+        init.set_is_crypto(1 as ::core::ffi::c_uint);
+        init
+    });
 #[no_mangle]
 pub unsafe extern "C" fn PHP_3HAVAL128Init(
     context: *mut PHP_HAVAL_CTX,
@@ -245,22 +275,52 @@ pub unsafe extern "C" fn PHP_3HAVAL128Init(
     { context.write(PHP_HAVAL_CTX::new(3, 128)) };
 }
 #[no_mangle]
-pub static mut php_hash_3haval160_ops: php_hash_ops = _php_hash_ops {
-    algo: ::core::ptr::null::<::core::ffi::c_char>(),
-    hash_init: None,
-    hash_update: None,
-    hash_final: None,
-    hash_copy: None,
-    hash_serialize: None,
-    hash_unserialize: None,
-    serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),
-    digest_size: 0,
-    block_size: 0,
-    context_size: 0,
-    is_crypto: [0; 1],
-    c2rust_padding: [0; 7],
-    context_align: 0,
-};
+pub static php_hash_3haval160_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
+        let mut init = _php_hash_ops {
+            is_crypto: [0; 1],
+            c2rust_padding: [0; 7],
+            algo: b"haval160,3\0" as *const u8 as *const ::core::ffi::c_char,
+            hash_init: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
+                php_hash_init_func_t,
+            >(Some(
+                PHP_3HAVAL160Init,
+            )),
+            hash_update: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_hash_update_func_t,
+            >(Some(
+                PHP_HAVALUpdate
+                   ,
+            )),
+            hash_final: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
+                php_hash_final_func_t,
+            >(Some(
+                PHP_HAVAL160Final
+                   ,
+            )),
+            hash_copy: Some(
+                php_hash_copy
+                   ,
+            ),
+            hash_serialize: Some(
+                php_hash_serialize
+                   ,
+            ),
+            hash_unserialize: Some(
+                php_hash_unserialize
+                   ,
+            ),
+            serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
+            digest_size: (160 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
+            block_size: 128 as size_t,
+            context_size: ::core::mem::size_of::<PHP_HAVAL_CTX>() as size_t,
+            context_align: 0 as size_t,
+        };
+        init.set_is_crypto(1 as ::core::ffi::c_uint);
+        init
+    });
 #[no_mangle]
 pub unsafe extern "C" fn PHP_3HAVAL160Init(
     context: *mut PHP_HAVAL_CTX,
@@ -270,22 +330,52 @@ pub unsafe extern "C" fn PHP_3HAVAL160Init(
     { context.write(PHP_HAVAL_CTX::new(3, 160)) };
 }
 #[no_mangle]
-pub static mut php_hash_3haval192_ops: php_hash_ops = _php_hash_ops {
-    algo: ::core::ptr::null::<::core::ffi::c_char>(),
-    hash_init: None,
-    hash_update: None,
-    hash_final: None,
-    hash_copy: None,
-    hash_serialize: None,
-    hash_unserialize: None,
-    serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),
-    digest_size: 0,
-    block_size: 0,
-    context_size: 0,
-    is_crypto: [0; 1],
-    c2rust_padding: [0; 7],
-    context_align: 0,
-};
+pub static php_hash_3haval192_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
+        let mut init = _php_hash_ops {
+            is_crypto: [0; 1],
+            c2rust_padding: [0; 7],
+            algo: b"haval192,3\0" as *const u8 as *const ::core::ffi::c_char,
+            hash_init: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
+                php_hash_init_func_t,
+            >(Some(
+                PHP_3HAVAL192Init,
+            )),
+            hash_update: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_hash_update_func_t,
+            >(Some(
+                PHP_HAVALUpdate
+                   ,
+            )),
+            hash_final: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
+                php_hash_final_func_t,
+            >(Some(
+                PHP_HAVAL192Final
+                   ,
+            )),
+            hash_copy: Some(
+                php_hash_copy
+                   ,
+            ),
+            hash_serialize: Some(
+                php_hash_serialize
+                   ,
+            ),
+            hash_unserialize: Some(
+                php_hash_unserialize
+                   ,
+            ),
+            serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
+            digest_size: (192 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
+            block_size: 128 as size_t,
+            context_size: ::core::mem::size_of::<PHP_HAVAL_CTX>() as size_t,
+            context_align: 0 as size_t,
+        };
+        init.set_is_crypto(1 as ::core::ffi::c_uint);
+        init
+    });
 #[no_mangle]
 pub unsafe extern "C" fn PHP_3HAVAL192Init(
     context: *mut PHP_HAVAL_CTX,
@@ -295,22 +385,52 @@ pub unsafe extern "C" fn PHP_3HAVAL192Init(
     { context.write(PHP_HAVAL_CTX::new(3, 192)) };
 }
 #[no_mangle]
-pub static mut php_hash_3haval224_ops: php_hash_ops = _php_hash_ops {
-    algo: ::core::ptr::null::<::core::ffi::c_char>(),
-    hash_init: None,
-    hash_update: None,
-    hash_final: None,
-    hash_copy: None,
-    hash_serialize: None,
-    hash_unserialize: None,
-    serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),
-    digest_size: 0,
-    block_size: 0,
-    context_size: 0,
-    is_crypto: [0; 1],
-    c2rust_padding: [0; 7],
-    context_align: 0,
-};
+pub static php_hash_3haval224_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
+        let mut init = _php_hash_ops {
+            is_crypto: [0; 1],
+            c2rust_padding: [0; 7],
+            algo: b"haval224,3\0" as *const u8 as *const ::core::ffi::c_char,
+            hash_init: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
+                php_hash_init_func_t,
+            >(Some(
+                PHP_3HAVAL224Init,
+            )),
+            hash_update: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_hash_update_func_t,
+            >(Some(
+                PHP_HAVALUpdate
+                   ,
+            )),
+            hash_final: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
+                php_hash_final_func_t,
+            >(Some(
+                PHP_HAVAL224Final
+                   ,
+            )),
+            hash_copy: Some(
+                php_hash_copy
+                   ,
+            ),
+            hash_serialize: Some(
+                php_hash_serialize
+                   ,
+            ),
+            hash_unserialize: Some(
+                php_hash_unserialize
+                   ,
+            ),
+            serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
+            digest_size: (224 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
+            block_size: 128 as size_t,
+            context_size: ::core::mem::size_of::<PHP_HAVAL_CTX>() as size_t,
+            context_align: 0 as size_t,
+        };
+        init.set_is_crypto(1 as ::core::ffi::c_uint);
+        init
+    });
 #[no_mangle]
 pub unsafe extern "C" fn PHP_3HAVAL224Init(
     context: *mut PHP_HAVAL_CTX,
@@ -320,22 +440,52 @@ pub unsafe extern "C" fn PHP_3HAVAL224Init(
     { context.write(PHP_HAVAL_CTX::new(3, 224)) };
 }
 #[no_mangle]
-pub static mut php_hash_3haval256_ops: php_hash_ops = _php_hash_ops {
-    algo: ::core::ptr::null::<::core::ffi::c_char>(),
-    hash_init: None,
-    hash_update: None,
-    hash_final: None,
-    hash_copy: None,
-    hash_serialize: None,
-    hash_unserialize: None,
-    serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),
-    digest_size: 0,
-    block_size: 0,
-    context_size: 0,
-    is_crypto: [0; 1],
-    c2rust_padding: [0; 7],
-    context_align: 0,
-};
+pub static php_hash_3haval256_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
+        let mut init = _php_hash_ops {
+            is_crypto: [0; 1],
+            c2rust_padding: [0; 7],
+            algo: b"haval256,3\0" as *const u8 as *const ::core::ffi::c_char,
+            hash_init: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
+                php_hash_init_func_t,
+            >(Some(
+                PHP_3HAVAL256Init,
+            )),
+            hash_update: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_hash_update_func_t,
+            >(Some(
+                PHP_HAVALUpdate
+                   ,
+            )),
+            hash_final: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
+                php_hash_final_func_t,
+            >(Some(
+                PHP_HAVAL256Final
+                   ,
+            )),
+            hash_copy: Some(
+                php_hash_copy
+                   ,
+            ),
+            hash_serialize: Some(
+                php_hash_serialize
+                   ,
+            ),
+            hash_unserialize: Some(
+                php_hash_unserialize
+                   ,
+            ),
+            serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
+            digest_size: (256 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
+            block_size: 128 as size_t,
+            context_size: ::core::mem::size_of::<PHP_HAVAL_CTX>() as size_t,
+            context_align: 0 as size_t,
+        };
+        init.set_is_crypto(1 as ::core::ffi::c_uint);
+        init
+    });
 #[no_mangle]
 pub unsafe extern "C" fn PHP_3HAVAL256Init(
     context: *mut PHP_HAVAL_CTX,
@@ -345,22 +495,52 @@ pub unsafe extern "C" fn PHP_3HAVAL256Init(
     { context.write(PHP_HAVAL_CTX::new(3, 256)) };
 }
 #[no_mangle]
-pub static mut php_hash_4haval128_ops: php_hash_ops = _php_hash_ops {
-    algo: ::core::ptr::null::<::core::ffi::c_char>(),
-    hash_init: None,
-    hash_update: None,
-    hash_final: None,
-    hash_copy: None,
-    hash_serialize: None,
-    hash_unserialize: None,
-    serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),
-    digest_size: 0,
-    block_size: 0,
-    context_size: 0,
-    is_crypto: [0; 1],
-    c2rust_padding: [0; 7],
-    context_align: 0,
-};
+pub static php_hash_4haval128_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
+        let mut init = _php_hash_ops {
+            is_crypto: [0; 1],
+            c2rust_padding: [0; 7],
+            algo: b"haval128,4\0" as *const u8 as *const ::core::ffi::c_char,
+            hash_init: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
+                php_hash_init_func_t,
+            >(Some(
+                PHP_4HAVAL128Init,
+            )),
+            hash_update: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_hash_update_func_t,
+            >(Some(
+                PHP_HAVALUpdate
+                   ,
+            )),
+            hash_final: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
+                php_hash_final_func_t,
+            >(Some(
+                PHP_HAVAL128Final
+                   ,
+            )),
+            hash_copy: Some(
+                php_hash_copy
+                   ,
+            ),
+            hash_serialize: Some(
+                php_hash_serialize
+                   ,
+            ),
+            hash_unserialize: Some(
+                php_hash_unserialize
+                   ,
+            ),
+            serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
+            digest_size: (128 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
+            block_size: 128 as size_t,
+            context_size: ::core::mem::size_of::<PHP_HAVAL_CTX>() as size_t,
+            context_align: 0 as size_t,
+        };
+        init.set_is_crypto(1 as ::core::ffi::c_uint);
+        init
+    });
 #[no_mangle]
 pub unsafe extern "C" fn PHP_4HAVAL128Init(
     context: *mut PHP_HAVAL_CTX,
@@ -370,22 +550,52 @@ pub unsafe extern "C" fn PHP_4HAVAL128Init(
     { context.write(PHP_HAVAL_CTX::new(4, 128)) };
 }
 #[no_mangle]
-pub static mut php_hash_4haval160_ops: php_hash_ops = _php_hash_ops {
-    algo: ::core::ptr::null::<::core::ffi::c_char>(),
-    hash_init: None,
-    hash_update: None,
-    hash_final: None,
-    hash_copy: None,
-    hash_serialize: None,
-    hash_unserialize: None,
-    serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),
-    digest_size: 0,
-    block_size: 0,
-    context_size: 0,
-    is_crypto: [0; 1],
-    c2rust_padding: [0; 7],
-    context_align: 0,
-};
+pub static php_hash_4haval160_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
+        let mut init = _php_hash_ops {
+            is_crypto: [0; 1],
+            c2rust_padding: [0; 7],
+            algo: b"haval160,4\0" as *const u8 as *const ::core::ffi::c_char,
+            hash_init: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
+                php_hash_init_func_t,
+            >(Some(
+                PHP_4HAVAL160Init,
+            )),
+            hash_update: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_hash_update_func_t,
+            >(Some(
+                PHP_HAVALUpdate
+                   ,
+            )),
+            hash_final: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
+                php_hash_final_func_t,
+            >(Some(
+                PHP_HAVAL160Final
+                   ,
+            )),
+            hash_copy: Some(
+                php_hash_copy
+                   ,
+            ),
+            hash_serialize: Some(
+                php_hash_serialize
+                   ,
+            ),
+            hash_unserialize: Some(
+                php_hash_unserialize
+                   ,
+            ),
+            serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
+            digest_size: (160 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
+            block_size: 128 as size_t,
+            context_size: ::core::mem::size_of::<PHP_HAVAL_CTX>() as size_t,
+            context_align: 0 as size_t,
+        };
+        init.set_is_crypto(1 as ::core::ffi::c_uint);
+        init
+    });
 #[no_mangle]
 pub unsafe extern "C" fn PHP_4HAVAL160Init(
     context: *mut PHP_HAVAL_CTX,
@@ -395,22 +605,52 @@ pub unsafe extern "C" fn PHP_4HAVAL160Init(
     { context.write(PHP_HAVAL_CTX::new(4, 160)) };
 }
 #[no_mangle]
-pub static mut php_hash_4haval192_ops: php_hash_ops = _php_hash_ops {
-    algo: ::core::ptr::null::<::core::ffi::c_char>(),
-    hash_init: None,
-    hash_update: None,
-    hash_final: None,
-    hash_copy: None,
-    hash_serialize: None,
-    hash_unserialize: None,
-    serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),
-    digest_size: 0,
-    block_size: 0,
-    context_size: 0,
-    is_crypto: [0; 1],
-    c2rust_padding: [0; 7],
-    context_align: 0,
-};
+pub static php_hash_4haval192_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
+        let mut init = _php_hash_ops {
+            is_crypto: [0; 1],
+            c2rust_padding: [0; 7],
+            algo: b"haval192,4\0" as *const u8 as *const ::core::ffi::c_char,
+            hash_init: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
+                php_hash_init_func_t,
+            >(Some(
+                PHP_4HAVAL192Init,
+            )),
+            hash_update: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_hash_update_func_t,
+            >(Some(
+                PHP_HAVALUpdate
+                   ,
+            )),
+            hash_final: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
+                php_hash_final_func_t,
+            >(Some(
+                PHP_HAVAL192Final
+                   ,
+            )),
+            hash_copy: Some(
+                php_hash_copy
+                   ,
+            ),
+            hash_serialize: Some(
+                php_hash_serialize
+                   ,
+            ),
+            hash_unserialize: Some(
+                php_hash_unserialize
+                   ,
+            ),
+            serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
+            digest_size: (192 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
+            block_size: 128 as size_t,
+            context_size: ::core::mem::size_of::<PHP_HAVAL_CTX>() as size_t,
+            context_align: 0 as size_t,
+        };
+        init.set_is_crypto(1 as ::core::ffi::c_uint);
+        init
+    });
 #[no_mangle]
 pub unsafe extern "C" fn PHP_4HAVAL192Init(
     context: *mut PHP_HAVAL_CTX,
@@ -420,22 +660,52 @@ pub unsafe extern "C" fn PHP_4HAVAL192Init(
     { context.write(PHP_HAVAL_CTX::new(4, 192)) };
 }
 #[no_mangle]
-pub static mut php_hash_4haval224_ops: php_hash_ops = _php_hash_ops {
-    algo: ::core::ptr::null::<::core::ffi::c_char>(),
-    hash_init: None,
-    hash_update: None,
-    hash_final: None,
-    hash_copy: None,
-    hash_serialize: None,
-    hash_unserialize: None,
-    serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),
-    digest_size: 0,
-    block_size: 0,
-    context_size: 0,
-    is_crypto: [0; 1],
-    c2rust_padding: [0; 7],
-    context_align: 0,
-};
+pub static php_hash_4haval224_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
+        let mut init = _php_hash_ops {
+            is_crypto: [0; 1],
+            c2rust_padding: [0; 7],
+            algo: b"haval224,4\0" as *const u8 as *const ::core::ffi::c_char,
+            hash_init: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
+                php_hash_init_func_t,
+            >(Some(
+                PHP_4HAVAL224Init,
+            )),
+            hash_update: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_hash_update_func_t,
+            >(Some(
+                PHP_HAVALUpdate
+                   ,
+            )),
+            hash_final: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
+                php_hash_final_func_t,
+            >(Some(
+                PHP_HAVAL224Final
+                   ,
+            )),
+            hash_copy: Some(
+                php_hash_copy
+                   ,
+            ),
+            hash_serialize: Some(
+                php_hash_serialize
+                   ,
+            ),
+            hash_unserialize: Some(
+                php_hash_unserialize
+                   ,
+            ),
+            serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
+            digest_size: (224 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
+            block_size: 128 as size_t,
+            context_size: ::core::mem::size_of::<PHP_HAVAL_CTX>() as size_t,
+            context_align: 0 as size_t,
+        };
+        init.set_is_crypto(1 as ::core::ffi::c_uint);
+        init
+    });
 #[no_mangle]
 pub unsafe extern "C" fn PHP_4HAVAL224Init(
     context: *mut PHP_HAVAL_CTX,
@@ -445,22 +715,52 @@ pub unsafe extern "C" fn PHP_4HAVAL224Init(
     { context.write(PHP_HAVAL_CTX::new(4, 224)) };
 }
 #[no_mangle]
-pub static mut php_hash_4haval256_ops: php_hash_ops = _php_hash_ops {
-    algo: ::core::ptr::null::<::core::ffi::c_char>(),
-    hash_init: None,
-    hash_update: None,
-    hash_final: None,
-    hash_copy: None,
-    hash_serialize: None,
-    hash_unserialize: None,
-    serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),
-    digest_size: 0,
-    block_size: 0,
-    context_size: 0,
-    is_crypto: [0; 1],
-    c2rust_padding: [0; 7],
-    context_align: 0,
-};
+pub static php_hash_4haval256_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
+        let mut init = _php_hash_ops {
+            is_crypto: [0; 1],
+            c2rust_padding: [0; 7],
+            algo: b"haval256,4\0" as *const u8 as *const ::core::ffi::c_char,
+            hash_init: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
+                php_hash_init_func_t,
+            >(Some(
+                PHP_4HAVAL256Init,
+            )),
+            hash_update: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_hash_update_func_t,
+            >(Some(
+                PHP_HAVALUpdate
+                   ,
+            )),
+            hash_final: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
+                php_hash_final_func_t,
+            >(Some(
+                PHP_HAVAL256Final
+                   ,
+            )),
+            hash_copy: Some(
+                php_hash_copy
+                   ,
+            ),
+            hash_serialize: Some(
+                php_hash_serialize
+                   ,
+            ),
+            hash_unserialize: Some(
+                php_hash_unserialize
+                   ,
+            ),
+            serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
+            digest_size: (256 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
+            block_size: 128 as size_t,
+            context_size: ::core::mem::size_of::<PHP_HAVAL_CTX>() as size_t,
+            context_align: 0 as size_t,
+        };
+        init.set_is_crypto(1 as ::core::ffi::c_uint);
+        init
+    });
 #[no_mangle]
 pub unsafe extern "C" fn PHP_4HAVAL256Init(
     context: *mut PHP_HAVAL_CTX,
@@ -470,22 +770,52 @@ pub unsafe extern "C" fn PHP_4HAVAL256Init(
     { context.write(PHP_HAVAL_CTX::new(4, 256)) };
 }
 #[no_mangle]
-pub static mut php_hash_5haval128_ops: php_hash_ops = _php_hash_ops {
-    algo: ::core::ptr::null::<::core::ffi::c_char>(),
-    hash_init: None,
-    hash_update: None,
-    hash_final: None,
-    hash_copy: None,
-    hash_serialize: None,
-    hash_unserialize: None,
-    serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),
-    digest_size: 0,
-    block_size: 0,
-    context_size: 0,
-    is_crypto: [0; 1],
-    c2rust_padding: [0; 7],
-    context_align: 0,
-};
+pub static php_hash_5haval128_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
+        let mut init = _php_hash_ops {
+            is_crypto: [0; 1],
+            c2rust_padding: [0; 7],
+            algo: b"haval128,5\0" as *const u8 as *const ::core::ffi::c_char,
+            hash_init: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
+                php_hash_init_func_t,
+            >(Some(
+                PHP_5HAVAL128Init,
+            )),
+            hash_update: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_hash_update_func_t,
+            >(Some(
+                PHP_HAVALUpdate
+                   ,
+            )),
+            hash_final: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
+                php_hash_final_func_t,
+            >(Some(
+                PHP_HAVAL128Final
+                   ,
+            )),
+            hash_copy: Some(
+                php_hash_copy
+                   ,
+            ),
+            hash_serialize: Some(
+                php_hash_serialize
+                   ,
+            ),
+            hash_unserialize: Some(
+                php_hash_unserialize
+                   ,
+            ),
+            serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
+            digest_size: (128 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
+            block_size: 128 as size_t,
+            context_size: ::core::mem::size_of::<PHP_HAVAL_CTX>() as size_t,
+            context_align: 0 as size_t,
+        };
+        init.set_is_crypto(1 as ::core::ffi::c_uint);
+        init
+    });
 #[no_mangle]
 pub unsafe extern "C" fn PHP_5HAVAL128Init(
     context: *mut PHP_HAVAL_CTX,
@@ -495,22 +825,52 @@ pub unsafe extern "C" fn PHP_5HAVAL128Init(
     { context.write(PHP_HAVAL_CTX::new(5, 128)) };
 }
 #[no_mangle]
-pub static mut php_hash_5haval160_ops: php_hash_ops = _php_hash_ops {
-    algo: ::core::ptr::null::<::core::ffi::c_char>(),
-    hash_init: None,
-    hash_update: None,
-    hash_final: None,
-    hash_copy: None,
-    hash_serialize: None,
-    hash_unserialize: None,
-    serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),
-    digest_size: 0,
-    block_size: 0,
-    context_size: 0,
-    is_crypto: [0; 1],
-    c2rust_padding: [0; 7],
-    context_align: 0,
-};
+pub static php_hash_5haval160_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
+        let mut init = _php_hash_ops {
+            is_crypto: [0; 1],
+            c2rust_padding: [0; 7],
+            algo: b"haval160,5\0" as *const u8 as *const ::core::ffi::c_char,
+            hash_init: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
+                php_hash_init_func_t,
+            >(Some(
+                PHP_5HAVAL160Init,
+            )),
+            hash_update: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_hash_update_func_t,
+            >(Some(
+                PHP_HAVALUpdate
+                   ,
+            )),
+            hash_final: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
+                php_hash_final_func_t,
+            >(Some(
+                PHP_HAVAL160Final
+                   ,
+            )),
+            hash_copy: Some(
+                php_hash_copy
+                   ,
+            ),
+            hash_serialize: Some(
+                php_hash_serialize
+                   ,
+            ),
+            hash_unserialize: Some(
+                php_hash_unserialize
+                   ,
+            ),
+            serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
+            digest_size: (160 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
+            block_size: 128 as size_t,
+            context_size: ::core::mem::size_of::<PHP_HAVAL_CTX>() as size_t,
+            context_align: 0 as size_t,
+        };
+        init.set_is_crypto(1 as ::core::ffi::c_uint);
+        init
+    });
 #[no_mangle]
 pub unsafe extern "C" fn PHP_5HAVAL160Init(
     context: *mut PHP_HAVAL_CTX,
@@ -520,22 +880,52 @@ pub unsafe extern "C" fn PHP_5HAVAL160Init(
     { context.write(PHP_HAVAL_CTX::new(5, 160)) };
 }
 #[no_mangle]
-pub static mut php_hash_5haval192_ops: php_hash_ops = _php_hash_ops {
-    algo: ::core::ptr::null::<::core::ffi::c_char>(),
-    hash_init: None,
-    hash_update: None,
-    hash_final: None,
-    hash_copy: None,
-    hash_serialize: None,
-    hash_unserialize: None,
-    serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),
-    digest_size: 0,
-    block_size: 0,
-    context_size: 0,
-    is_crypto: [0; 1],
-    c2rust_padding: [0; 7],
-    context_align: 0,
-};
+pub static php_hash_5haval192_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
+        let mut init = _php_hash_ops {
+            is_crypto: [0; 1],
+            c2rust_padding: [0; 7],
+            algo: b"haval192,5\0" as *const u8 as *const ::core::ffi::c_char,
+            hash_init: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
+                php_hash_init_func_t,
+            >(Some(
+                PHP_5HAVAL192Init,
+            )),
+            hash_update: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_hash_update_func_t,
+            >(Some(
+                PHP_HAVALUpdate
+                   ,
+            )),
+            hash_final: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
+                php_hash_final_func_t,
+            >(Some(
+                PHP_HAVAL192Final
+                   ,
+            )),
+            hash_copy: Some(
+                php_hash_copy
+                   ,
+            ),
+            hash_serialize: Some(
+                php_hash_serialize
+                   ,
+            ),
+            hash_unserialize: Some(
+                php_hash_unserialize
+                   ,
+            ),
+            serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
+            digest_size: (192 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
+            block_size: 128 as size_t,
+            context_size: ::core::mem::size_of::<PHP_HAVAL_CTX>() as size_t,
+            context_align: 0 as size_t,
+        };
+        init.set_is_crypto(1 as ::core::ffi::c_uint);
+        init
+    });
 #[no_mangle]
 pub unsafe extern "C" fn PHP_5HAVAL192Init(
     context: *mut PHP_HAVAL_CTX,
@@ -545,22 +935,52 @@ pub unsafe extern "C" fn PHP_5HAVAL192Init(
     { context.write(PHP_HAVAL_CTX::new(5, 192)) };
 }
 #[no_mangle]
-pub static mut php_hash_5haval224_ops: php_hash_ops = _php_hash_ops {
-    algo: ::core::ptr::null::<::core::ffi::c_char>(),
-    hash_init: None,
-    hash_update: None,
-    hash_final: None,
-    hash_copy: None,
-    hash_serialize: None,
-    hash_unserialize: None,
-    serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),
-    digest_size: 0,
-    block_size: 0,
-    context_size: 0,
-    is_crypto: [0; 1],
-    c2rust_padding: [0; 7],
-    context_align: 0,
-};
+pub static php_hash_5haval224_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
+        let mut init = _php_hash_ops {
+            is_crypto: [0; 1],
+            c2rust_padding: [0; 7],
+            algo: b"haval224,5\0" as *const u8 as *const ::core::ffi::c_char,
+            hash_init: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
+                php_hash_init_func_t,
+            >(Some(
+                PHP_5HAVAL224Init,
+            )),
+            hash_update: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_hash_update_func_t,
+            >(Some(
+                PHP_HAVALUpdate
+                   ,
+            )),
+            hash_final: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
+                php_hash_final_func_t,
+            >(Some(
+                PHP_HAVAL224Final
+                   ,
+            )),
+            hash_copy: Some(
+                php_hash_copy
+                   ,
+            ),
+            hash_serialize: Some(
+                php_hash_serialize
+                   ,
+            ),
+            hash_unserialize: Some(
+                php_hash_unserialize
+                   ,
+            ),
+            serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
+            digest_size: (224 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
+            block_size: 128 as size_t,
+            context_size: ::core::mem::size_of::<PHP_HAVAL_CTX>() as size_t,
+            context_align: 0 as size_t,
+        };
+        init.set_is_crypto(1 as ::core::ffi::c_uint);
+        init
+    });
 #[no_mangle]
 pub unsafe extern "C" fn PHP_5HAVAL224Init(
     context: *mut PHP_HAVAL_CTX,
@@ -570,22 +990,52 @@ pub unsafe extern "C" fn PHP_5HAVAL224Init(
     { context.write(PHP_HAVAL_CTX::new(5, 224)) };
 }
 #[no_mangle]
-pub static mut php_hash_5haval256_ops: php_hash_ops = _php_hash_ops {
-    algo: ::core::ptr::null::<::core::ffi::c_char>(),
-    hash_init: None,
-    hash_update: None,
-    hash_final: None,
-    hash_copy: None,
-    hash_serialize: None,
-    hash_unserialize: None,
-    serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),
-    digest_size: 0,
-    block_size: 0,
-    context_size: 0,
-    is_crypto: [0; 1],
-    c2rust_padding: [0; 7],
-    context_align: 0,
-};
+pub static php_hash_5haval256_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
+        let mut init = _php_hash_ops {
+            is_crypto: [0; 1],
+            c2rust_padding: [0; 7],
+            algo: b"haval256,5\0" as *const u8 as *const ::core::ffi::c_char,
+            hash_init: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
+                php_hash_init_func_t,
+            >(Some(
+                PHP_5HAVAL256Init,
+            )),
+            hash_update: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_hash_update_func_t,
+            >(Some(
+                PHP_HAVALUpdate
+                   ,
+            )),
+            hash_final: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
+                php_hash_final_func_t,
+            >(Some(
+                PHP_HAVAL256Final
+                   ,
+            )),
+            hash_copy: Some(
+                php_hash_copy
+                   ,
+            ),
+            hash_serialize: Some(
+                php_hash_serialize
+                   ,
+            ),
+            hash_unserialize: Some(
+                php_hash_unserialize
+                   ,
+            ),
+            serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
+            digest_size: (256 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
+            block_size: 128 as size_t,
+            context_size: ::core::mem::size_of::<PHP_HAVAL_CTX>() as size_t,
+            context_align: 0 as size_t,
+        };
+        init.set_is_crypto(1 as ::core::ffi::c_uint);
+        init
+    });
 #[no_mangle]
 pub unsafe extern "C" fn PHP_5HAVAL256Init(
     context: *mut PHP_HAVAL_CTX,
@@ -660,696 +1110,6 @@ pub unsafe extern "C" fn PHP_HAVAL256Final(
 pub const PHP_HAVAL_SPEC: [::core::ffi::c_char; 9] =
     { const __S: &[u8; 9] = b"l8l2b128\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe extern "C" fn run_static_initializers() {
-    php_hash_3haval128_ops = {
-        let mut init = _php_hash_ops {
-            is_crypto: [0; 1],
-            c2rust_padding: [0; 7],
-            algo: b"haval128,3\0" as *const u8 as *const ::core::ffi::c_char,
-            hash_init: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
-                php_hash_init_func_t,
-            >(Some(
-                PHP_3HAVAL128Init,
-            )),
-            hash_update: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
-                php_hash_update_func_t,
-            >(Some(
-                PHP_HAVALUpdate
-                   ,
-            )),
-            hash_final: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
-                php_hash_final_func_t,
-            >(Some(
-                PHP_HAVAL128Final
-                   ,
-            )),
-            hash_copy: Some(
-                php_hash_copy
-                   ,
-            ),
-            hash_serialize: Some(
-                php_hash_serialize
-                   ,
-            ),
-            hash_unserialize: Some(
-                php_hash_unserialize
-                   ,
-            ),
-            serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
-            digest_size: (128 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
-            block_size: 128 as size_t,
-            context_size: ::core::mem::size_of::<PHP_HAVAL_CTX>() as size_t,
-            context_align: 0 as size_t,
-        };
-        init.set_is_crypto(1 as ::core::ffi::c_uint);
-        init
-    };
-    php_hash_3haval160_ops = {
-        let mut init = _php_hash_ops {
-            is_crypto: [0; 1],
-            c2rust_padding: [0; 7],
-            algo: b"haval160,3\0" as *const u8 as *const ::core::ffi::c_char,
-            hash_init: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
-                php_hash_init_func_t,
-            >(Some(
-                PHP_3HAVAL160Init,
-            )),
-            hash_update: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
-                php_hash_update_func_t,
-            >(Some(
-                PHP_HAVALUpdate
-                   ,
-            )),
-            hash_final: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
-                php_hash_final_func_t,
-            >(Some(
-                PHP_HAVAL160Final
-                   ,
-            )),
-            hash_copy: Some(
-                php_hash_copy
-                   ,
-            ),
-            hash_serialize: Some(
-                php_hash_serialize
-                   ,
-            ),
-            hash_unserialize: Some(
-                php_hash_unserialize
-                   ,
-            ),
-            serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
-            digest_size: (160 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
-            block_size: 128 as size_t,
-            context_size: ::core::mem::size_of::<PHP_HAVAL_CTX>() as size_t,
-            context_align: 0 as size_t,
-        };
-        init.set_is_crypto(1 as ::core::ffi::c_uint);
-        init
-    };
-    php_hash_3haval192_ops = {
-        let mut init = _php_hash_ops {
-            is_crypto: [0; 1],
-            c2rust_padding: [0; 7],
-            algo: b"haval192,3\0" as *const u8 as *const ::core::ffi::c_char,
-            hash_init: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
-                php_hash_init_func_t,
-            >(Some(
-                PHP_3HAVAL192Init,
-            )),
-            hash_update: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
-                php_hash_update_func_t,
-            >(Some(
-                PHP_HAVALUpdate
-                   ,
-            )),
-            hash_final: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
-                php_hash_final_func_t,
-            >(Some(
-                PHP_HAVAL192Final
-                   ,
-            )),
-            hash_copy: Some(
-                php_hash_copy
-                   ,
-            ),
-            hash_serialize: Some(
-                php_hash_serialize
-                   ,
-            ),
-            hash_unserialize: Some(
-                php_hash_unserialize
-                   ,
-            ),
-            serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
-            digest_size: (192 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
-            block_size: 128 as size_t,
-            context_size: ::core::mem::size_of::<PHP_HAVAL_CTX>() as size_t,
-            context_align: 0 as size_t,
-        };
-        init.set_is_crypto(1 as ::core::ffi::c_uint);
-        init
-    };
-    php_hash_3haval224_ops = {
-        let mut init = _php_hash_ops {
-            is_crypto: [0; 1],
-            c2rust_padding: [0; 7],
-            algo: b"haval224,3\0" as *const u8 as *const ::core::ffi::c_char,
-            hash_init: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
-                php_hash_init_func_t,
-            >(Some(
-                PHP_3HAVAL224Init,
-            )),
-            hash_update: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
-                php_hash_update_func_t,
-            >(Some(
-                PHP_HAVALUpdate
-                   ,
-            )),
-            hash_final: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
-                php_hash_final_func_t,
-            >(Some(
-                PHP_HAVAL224Final
-                   ,
-            )),
-            hash_copy: Some(
-                php_hash_copy
-                   ,
-            ),
-            hash_serialize: Some(
-                php_hash_serialize
-                   ,
-            ),
-            hash_unserialize: Some(
-                php_hash_unserialize
-                   ,
-            ),
-            serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
-            digest_size: (224 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
-            block_size: 128 as size_t,
-            context_size: ::core::mem::size_of::<PHP_HAVAL_CTX>() as size_t,
-            context_align: 0 as size_t,
-        };
-        init.set_is_crypto(1 as ::core::ffi::c_uint);
-        init
-    };
-    php_hash_3haval256_ops = {
-        let mut init = _php_hash_ops {
-            is_crypto: [0; 1],
-            c2rust_padding: [0; 7],
-            algo: b"haval256,3\0" as *const u8 as *const ::core::ffi::c_char,
-            hash_init: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
-                php_hash_init_func_t,
-            >(Some(
-                PHP_3HAVAL256Init,
-            )),
-            hash_update: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
-                php_hash_update_func_t,
-            >(Some(
-                PHP_HAVALUpdate
-                   ,
-            )),
-            hash_final: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
-                php_hash_final_func_t,
-            >(Some(
-                PHP_HAVAL256Final
-                   ,
-            )),
-            hash_copy: Some(
-                php_hash_copy
-                   ,
-            ),
-            hash_serialize: Some(
-                php_hash_serialize
-                   ,
-            ),
-            hash_unserialize: Some(
-                php_hash_unserialize
-                   ,
-            ),
-            serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
-            digest_size: (256 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
-            block_size: 128 as size_t,
-            context_size: ::core::mem::size_of::<PHP_HAVAL_CTX>() as size_t,
-            context_align: 0 as size_t,
-        };
-        init.set_is_crypto(1 as ::core::ffi::c_uint);
-        init
-    };
-    php_hash_4haval128_ops = {
-        let mut init = _php_hash_ops {
-            is_crypto: [0; 1],
-            c2rust_padding: [0; 7],
-            algo: b"haval128,4\0" as *const u8 as *const ::core::ffi::c_char,
-            hash_init: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
-                php_hash_init_func_t,
-            >(Some(
-                PHP_4HAVAL128Init,
-            )),
-            hash_update: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
-                php_hash_update_func_t,
-            >(Some(
-                PHP_HAVALUpdate
-                   ,
-            )),
-            hash_final: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
-                php_hash_final_func_t,
-            >(Some(
-                PHP_HAVAL128Final
-                   ,
-            )),
-            hash_copy: Some(
-                php_hash_copy
-                   ,
-            ),
-            hash_serialize: Some(
-                php_hash_serialize
-                   ,
-            ),
-            hash_unserialize: Some(
-                php_hash_unserialize
-                   ,
-            ),
-            serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
-            digest_size: (128 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
-            block_size: 128 as size_t,
-            context_size: ::core::mem::size_of::<PHP_HAVAL_CTX>() as size_t,
-            context_align: 0 as size_t,
-        };
-        init.set_is_crypto(1 as ::core::ffi::c_uint);
-        init
-    };
-    php_hash_4haval160_ops = {
-        let mut init = _php_hash_ops {
-            is_crypto: [0; 1],
-            c2rust_padding: [0; 7],
-            algo: b"haval160,4\0" as *const u8 as *const ::core::ffi::c_char,
-            hash_init: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
-                php_hash_init_func_t,
-            >(Some(
-                PHP_4HAVAL160Init,
-            )),
-            hash_update: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
-                php_hash_update_func_t,
-            >(Some(
-                PHP_HAVALUpdate
-                   ,
-            )),
-            hash_final: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
-                php_hash_final_func_t,
-            >(Some(
-                PHP_HAVAL160Final
-                   ,
-            )),
-            hash_copy: Some(
-                php_hash_copy
-                   ,
-            ),
-            hash_serialize: Some(
-                php_hash_serialize
-                   ,
-            ),
-            hash_unserialize: Some(
-                php_hash_unserialize
-                   ,
-            ),
-            serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
-            digest_size: (160 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
-            block_size: 128 as size_t,
-            context_size: ::core::mem::size_of::<PHP_HAVAL_CTX>() as size_t,
-            context_align: 0 as size_t,
-        };
-        init.set_is_crypto(1 as ::core::ffi::c_uint);
-        init
-    };
-    php_hash_4haval192_ops = {
-        let mut init = _php_hash_ops {
-            is_crypto: [0; 1],
-            c2rust_padding: [0; 7],
-            algo: b"haval192,4\0" as *const u8 as *const ::core::ffi::c_char,
-            hash_init: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
-                php_hash_init_func_t,
-            >(Some(
-                PHP_4HAVAL192Init,
-            )),
-            hash_update: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
-                php_hash_update_func_t,
-            >(Some(
-                PHP_HAVALUpdate
-                   ,
-            )),
-            hash_final: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
-                php_hash_final_func_t,
-            >(Some(
-                PHP_HAVAL192Final
-                   ,
-            )),
-            hash_copy: Some(
-                php_hash_copy
-                   ,
-            ),
-            hash_serialize: Some(
-                php_hash_serialize
-                   ,
-            ),
-            hash_unserialize: Some(
-                php_hash_unserialize
-                   ,
-            ),
-            serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
-            digest_size: (192 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
-            block_size: 128 as size_t,
-            context_size: ::core::mem::size_of::<PHP_HAVAL_CTX>() as size_t,
-            context_align: 0 as size_t,
-        };
-        init.set_is_crypto(1 as ::core::ffi::c_uint);
-        init
-    };
-    php_hash_4haval224_ops = {
-        let mut init = _php_hash_ops {
-            is_crypto: [0; 1],
-            c2rust_padding: [0; 7],
-            algo: b"haval224,4\0" as *const u8 as *const ::core::ffi::c_char,
-            hash_init: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
-                php_hash_init_func_t,
-            >(Some(
-                PHP_4HAVAL224Init,
-            )),
-            hash_update: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
-                php_hash_update_func_t,
-            >(Some(
-                PHP_HAVALUpdate
-                   ,
-            )),
-            hash_final: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
-                php_hash_final_func_t,
-            >(Some(
-                PHP_HAVAL224Final
-                   ,
-            )),
-            hash_copy: Some(
-                php_hash_copy
-                   ,
-            ),
-            hash_serialize: Some(
-                php_hash_serialize
-                   ,
-            ),
-            hash_unserialize: Some(
-                php_hash_unserialize
-                   ,
-            ),
-            serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
-            digest_size: (224 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
-            block_size: 128 as size_t,
-            context_size: ::core::mem::size_of::<PHP_HAVAL_CTX>() as size_t,
-            context_align: 0 as size_t,
-        };
-        init.set_is_crypto(1 as ::core::ffi::c_uint);
-        init
-    };
-    php_hash_4haval256_ops = {
-        let mut init = _php_hash_ops {
-            is_crypto: [0; 1],
-            c2rust_padding: [0; 7],
-            algo: b"haval256,4\0" as *const u8 as *const ::core::ffi::c_char,
-            hash_init: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
-                php_hash_init_func_t,
-            >(Some(
-                PHP_4HAVAL256Init,
-            )),
-            hash_update: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
-                php_hash_update_func_t,
-            >(Some(
-                PHP_HAVALUpdate
-                   ,
-            )),
-            hash_final: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
-                php_hash_final_func_t,
-            >(Some(
-                PHP_HAVAL256Final
-                   ,
-            )),
-            hash_copy: Some(
-                php_hash_copy
-                   ,
-            ),
-            hash_serialize: Some(
-                php_hash_serialize
-                   ,
-            ),
-            hash_unserialize: Some(
-                php_hash_unserialize
-                   ,
-            ),
-            serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
-            digest_size: (256 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
-            block_size: 128 as size_t,
-            context_size: ::core::mem::size_of::<PHP_HAVAL_CTX>() as size_t,
-            context_align: 0 as size_t,
-        };
-        init.set_is_crypto(1 as ::core::ffi::c_uint);
-        init
-    };
-    php_hash_5haval128_ops = {
-        let mut init = _php_hash_ops {
-            is_crypto: [0; 1],
-            c2rust_padding: [0; 7],
-            algo: b"haval128,5\0" as *const u8 as *const ::core::ffi::c_char,
-            hash_init: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
-                php_hash_init_func_t,
-            >(Some(
-                PHP_5HAVAL128Init,
-            )),
-            hash_update: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
-                php_hash_update_func_t,
-            >(Some(
-                PHP_HAVALUpdate
-                   ,
-            )),
-            hash_final: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
-                php_hash_final_func_t,
-            >(Some(
-                PHP_HAVAL128Final
-                   ,
-            )),
-            hash_copy: Some(
-                php_hash_copy
-                   ,
-            ),
-            hash_serialize: Some(
-                php_hash_serialize
-                   ,
-            ),
-            hash_unserialize: Some(
-                php_hash_unserialize
-                   ,
-            ),
-            serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
-            digest_size: (128 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
-            block_size: 128 as size_t,
-            context_size: ::core::mem::size_of::<PHP_HAVAL_CTX>() as size_t,
-            context_align: 0 as size_t,
-        };
-        init.set_is_crypto(1 as ::core::ffi::c_uint);
-        init
-    };
-    php_hash_5haval160_ops = {
-        let mut init = _php_hash_ops {
-            is_crypto: [0; 1],
-            c2rust_padding: [0; 7],
-            algo: b"haval160,5\0" as *const u8 as *const ::core::ffi::c_char,
-            hash_init: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
-                php_hash_init_func_t,
-            >(Some(
-                PHP_5HAVAL160Init,
-            )),
-            hash_update: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
-                php_hash_update_func_t,
-            >(Some(
-                PHP_HAVALUpdate
-                   ,
-            )),
-            hash_final: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
-                php_hash_final_func_t,
-            >(Some(
-                PHP_HAVAL160Final
-                   ,
-            )),
-            hash_copy: Some(
-                php_hash_copy
-                   ,
-            ),
-            hash_serialize: Some(
-                php_hash_serialize
-                   ,
-            ),
-            hash_unserialize: Some(
-                php_hash_unserialize
-                   ,
-            ),
-            serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
-            digest_size: (160 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
-            block_size: 128 as size_t,
-            context_size: ::core::mem::size_of::<PHP_HAVAL_CTX>() as size_t,
-            context_align: 0 as size_t,
-        };
-        init.set_is_crypto(1 as ::core::ffi::c_uint);
-        init
-    };
-    php_hash_5haval192_ops = {
-        let mut init = _php_hash_ops {
-            is_crypto: [0; 1],
-            c2rust_padding: [0; 7],
-            algo: b"haval192,5\0" as *const u8 as *const ::core::ffi::c_char,
-            hash_init: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
-                php_hash_init_func_t,
-            >(Some(
-                PHP_5HAVAL192Init,
-            )),
-            hash_update: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
-                php_hash_update_func_t,
-            >(Some(
-                PHP_HAVALUpdate
-                   ,
-            )),
-            hash_final: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
-                php_hash_final_func_t,
-            >(Some(
-                PHP_HAVAL192Final
-                   ,
-            )),
-            hash_copy: Some(
-                php_hash_copy
-                   ,
-            ),
-            hash_serialize: Some(
-                php_hash_serialize
-                   ,
-            ),
-            hash_unserialize: Some(
-                php_hash_unserialize
-                   ,
-            ),
-            serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
-            digest_size: (192 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
-            block_size: 128 as size_t,
-            context_size: ::core::mem::size_of::<PHP_HAVAL_CTX>() as size_t,
-            context_align: 0 as size_t,
-        };
-        init.set_is_crypto(1 as ::core::ffi::c_uint);
-        init
-    };
-    php_hash_5haval224_ops = {
-        let mut init = _php_hash_ops {
-            is_crypto: [0; 1],
-            c2rust_padding: [0; 7],
-            algo: b"haval224,5\0" as *const u8 as *const ::core::ffi::c_char,
-            hash_init: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
-                php_hash_init_func_t,
-            >(Some(
-                PHP_5HAVAL224Init,
-            )),
-            hash_update: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
-                php_hash_update_func_t,
-            >(Some(
-                PHP_HAVALUpdate
-                   ,
-            )),
-            hash_final: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
-                php_hash_final_func_t,
-            >(Some(
-                PHP_HAVAL224Final
-                   ,
-            )),
-            hash_copy: Some(
-                php_hash_copy
-                   ,
-            ),
-            hash_serialize: Some(
-                php_hash_serialize
-                   ,
-            ),
-            hash_unserialize: Some(
-                php_hash_unserialize
-                   ,
-            ),
-            serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
-            digest_size: (224 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
-            block_size: 128 as size_t,
-            context_size: ::core::mem::size_of::<PHP_HAVAL_CTX>() as size_t,
-            context_align: 0 as size_t,
-        };
-        init.set_is_crypto(1 as ::core::ffi::c_uint);
-        init
-    };
-    php_hash_5haval256_ops = {
-        let mut init = _php_hash_ops {
-            is_crypto: [0; 1],
-            c2rust_padding: [0; 7],
-            algo: b"haval256,5\0" as *const u8 as *const ::core::ffi::c_char,
-            hash_init: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
-                php_hash_init_func_t,
-            >(Some(
-                PHP_5HAVAL256Init,
-            )),
-            hash_update: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
-                php_hash_update_func_t,
-            >(Some(
-                PHP_HAVALUpdate
-                   ,
-            )),
-            hash_final: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
-                php_hash_final_func_t,
-            >(Some(
-                PHP_HAVAL256Final
-                   ,
-            )),
-            hash_copy: Some(
-                php_hash_copy
-                   ,
-            ),
-            hash_serialize: Some(
-                php_hash_serialize
-                   ,
-            ),
-            hash_unserialize: Some(
-                php_hash_unserialize
-                   ,
-            ),
-            serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
-            digest_size: (256 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
-            block_size: 128 as size_t,
-            context_size: ::core::mem::size_of::<PHP_HAVAL_CTX>() as size_t,
-            context_align: 0 as size_t,
-        };
-        init.set_is_crypto(1 as ::core::ffi::c_uint);
-        init
-    };
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

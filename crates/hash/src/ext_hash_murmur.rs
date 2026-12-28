@@ -274,22 +274,56 @@ use php_zend_helpers::zval_get_type;
 use php_zend_helpers::zend_hash_str_find_deref;
 
 #[no_mangle]
-pub static mut php_hash_murmur3a_ops: php_hash_ops = _php_hash_ops {
-    algo: ::core::ptr::null::<::core::ffi::c_char>(),
-    hash_init: None,
-    hash_update: None,
-    hash_final: None,
-    hash_copy: None,
-    hash_serialize: None,
-    hash_unserialize: None,
-    serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),
-    digest_size: 0,
-    block_size: 0,
-    context_size: 0,
-    is_crypto: [0; 1],
-    c2rust_padding: [0; 7],
-    context_align: 0,
-};
+pub static php_hash_murmur3a_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
+        let mut init = _php_hash_ops {
+            is_crypto: [0; 1],
+            c2rust_padding: [0; 7],
+            algo: b"murmur3a\0" as *const u8 as *const ::core::ffi::c_char,
+            hash_init: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut PHP_MURMUR3A_CTX, *mut HashTable, ()>,
+                php_hash_init_func_t,
+            >(Some(
+                PHP_MURMUR3AInit
+                   ,
+            )),
+            hash_update: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn3<*mut PHP_MURMUR3A_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_hash_update_func_t,
+            >(Some(
+                PHP_MURMUR3AUpdate
+                   ,
+            )),
+            hash_final: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_MURMUR3A_CTX, ()>,
+                php_hash_final_func_t,
+            >(Some(
+                PHP_MURMUR3AFinal
+                   ,
+            )),
+            hash_copy: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn3<*const php_hash_ops, *const PHP_MURMUR3A_CTX, *mut PHP_MURMUR3A_CTX, zend_result>,
+                php_hash_copy_func_t,
+            >(Some(
+                PHP_MURMUR3ACopy
+                   ,
+            )),
+            hash_serialize: Some(
+                php_hash_serialize
+                   ,
+            ),
+            hash_unserialize: Some(
+                php_hash_unserialize
+                   ,
+            ),
+            serialize_spec: PHP_MURMUR3A_SPEC.as_ptr(),
+            digest_size: 4 as size_t,
+            block_size: 4 as size_t,
+            context_size: ::core::mem::size_of::<PHP_MURMUR3A_CTX>() as size_t,
+            context_align: 0 as size_t,
+        };
+        init.set_is_crypto(0 as ::core::ffi::c_uint);
+        init
+    });
 #[no_mangle]
 pub unsafe extern "C" fn PHP_MURMUR3AInit(
     mut ctx: *mut PHP_MURMUR3A_CTX,
@@ -366,22 +400,56 @@ pub unsafe extern "C" fn PHP_MURMUR3ACopy(
     return SUCCESS;
 }
 #[no_mangle]
-pub static mut php_hash_murmur3c_ops: php_hash_ops = _php_hash_ops {
-    algo: ::core::ptr::null::<::core::ffi::c_char>(),
-    hash_init: None,
-    hash_update: None,
-    hash_final: None,
-    hash_copy: None,
-    hash_serialize: None,
-    hash_unserialize: None,
-    serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),
-    digest_size: 0,
-    block_size: 0,
-    context_size: 0,
-    is_crypto: [0; 1],
-    c2rust_padding: [0; 7],
-    context_align: 0,
-};
+pub static php_hash_murmur3c_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
+        let mut init = _php_hash_ops {
+            is_crypto: [0; 1],
+            c2rust_padding: [0; 7],
+            algo: b"murmur3c\0" as *const u8 as *const ::core::ffi::c_char,
+            hash_init: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut PHP_MURMUR3C_CTX, *mut HashTable, ()>,
+                php_hash_init_func_t,
+            >(Some(
+                PHP_MURMUR3CInit
+                   ,
+            )),
+            hash_update: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn3<*mut PHP_MURMUR3C_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_hash_update_func_t,
+            >(Some(
+                PHP_MURMUR3CUpdate
+                   ,
+            )),
+            hash_final: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_MURMUR3C_CTX, ()>,
+                php_hash_final_func_t,
+            >(Some(
+                PHP_MURMUR3CFinal
+                   ,
+            )),
+            hash_copy: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn3<*const php_hash_ops, *const PHP_MURMUR3C_CTX, *mut PHP_MURMUR3C_CTX, zend_result>,
+                php_hash_copy_func_t,
+            >(Some(
+                PHP_MURMUR3CCopy
+                   ,
+            )),
+            hash_serialize: Some(
+                php_hash_serialize
+                   ,
+            ),
+            hash_unserialize: Some(
+                php_hash_unserialize
+                   ,
+            ),
+            serialize_spec: PHP_MURMUR3C_SPEC.as_ptr(),
+            digest_size: 16 as size_t,
+            block_size: 4 as size_t,
+            context_size: ::core::mem::size_of::<PHP_MURMUR3C_CTX>() as size_t,
+            context_align: 0 as size_t,
+        };
+        init.set_is_crypto(0 as ::core::ffi::c_uint);
+        init
+    });
 #[no_mangle]
 pub unsafe extern "C" fn PHP_MURMUR3CInit(
     mut ctx: *mut PHP_MURMUR3C_CTX,
@@ -531,22 +599,56 @@ pub unsafe extern "C" fn PHP_MURMUR3CCopy(
     return SUCCESS;
 }
 #[no_mangle]
-pub static mut php_hash_murmur3f_ops: php_hash_ops = _php_hash_ops {
-    algo: ::core::ptr::null::<::core::ffi::c_char>(),
-    hash_init: None,
-    hash_update: None,
-    hash_final: None,
-    hash_copy: None,
-    hash_serialize: None,
-    hash_unserialize: None,
-    serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),
-    digest_size: 0,
-    block_size: 0,
-    context_size: 0,
-    is_crypto: [0; 1],
-    c2rust_padding: [0; 7],
-    context_align: 0,
-};
+pub static php_hash_murmur3f_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
+        let mut init = _php_hash_ops {
+            is_crypto: [0; 1],
+            c2rust_padding: [0; 7],
+            algo: b"murmur3f\0" as *const u8 as *const ::core::ffi::c_char,
+            hash_init: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut PHP_MURMUR3F_CTX, *mut HashTable, ()>,
+                php_hash_init_func_t,
+            >(Some(
+                PHP_MURMUR3FInit
+                   ,
+            )),
+            hash_update: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn3<*mut PHP_MURMUR3F_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_hash_update_func_t,
+            >(Some(
+                PHP_MURMUR3FUpdate
+                   ,
+            )),
+            hash_final: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_MURMUR3F_CTX, ()>,
+                php_hash_final_func_t,
+            >(Some(
+                PHP_MURMUR3FFinal
+                   ,
+            )),
+            hash_copy: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn3<*const php_hash_ops, *const PHP_MURMUR3F_CTX, *mut PHP_MURMUR3F_CTX, zend_result>,
+                php_hash_copy_func_t,
+            >(Some(
+                PHP_MURMUR3FCopy
+                   ,
+            )),
+            hash_serialize: Some(
+                php_hash_serialize
+                   ,
+            ),
+            hash_unserialize: Some(
+                php_hash_unserialize
+                   ,
+            ),
+            serialize_spec: PHP_MURMUR3F_SPEC.as_ptr(),
+            digest_size: 16 as size_t,
+            block_size: 8 as size_t,
+            context_size: ::core::mem::size_of::<PHP_MURMUR3F_CTX>() as size_t,
+            context_align: 0 as size_t,
+        };
+        init.set_is_crypto(0 as ::core::ffi::c_uint);
+        init
+    });
 #[no_mangle]
 pub unsafe extern "C" fn PHP_MURMUR3FInit(
     mut ctx: *mut PHP_MURMUR3F_CTX,
@@ -702,156 +804,6 @@ pub const PHP_MURMUR3F_SPEC: [::core::ffi::c_char; 6] =
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const E_DEPRECATED: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 13 as ::core::ffi::c_long;
 unsafe extern "C" fn run_static_initializers() {
-    php_hash_murmur3a_ops = {
-        let mut init = _php_hash_ops {
-            is_crypto: [0; 1],
-            c2rust_padding: [0; 7],
-            algo: b"murmur3a\0" as *const u8 as *const ::core::ffi::c_char,
-            hash_init: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut PHP_MURMUR3A_CTX, *mut HashTable, ()>,
-                php_hash_init_func_t,
-            >(Some(
-                PHP_MURMUR3AInit
-                   ,
-            )),
-            hash_update: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut PHP_MURMUR3A_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
-                php_hash_update_func_t,
-            >(Some(
-                PHP_MURMUR3AUpdate
-                   ,
-            )),
-            hash_final: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_MURMUR3A_CTX, ()>,
-                php_hash_final_func_t,
-            >(Some(
-                PHP_MURMUR3AFinal
-                   ,
-            )),
-            hash_copy: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*const php_hash_ops, *const PHP_MURMUR3A_CTX, *mut PHP_MURMUR3A_CTX, zend_result>,
-                php_hash_copy_func_t,
-            >(Some(
-                PHP_MURMUR3ACopy
-                   ,
-            )),
-            hash_serialize: Some(
-                php_hash_serialize
-                   ,
-            ),
-            hash_unserialize: Some(
-                php_hash_unserialize
-                   ,
-            ),
-            serialize_spec: PHP_MURMUR3A_SPEC.as_ptr(),
-            digest_size: 4 as size_t,
-            block_size: 4 as size_t,
-            context_size: ::core::mem::size_of::<PHP_MURMUR3A_CTX>() as size_t,
-            context_align: 0 as size_t,
-        };
-        init.set_is_crypto(0 as ::core::ffi::c_uint);
-        init
-    };
-    php_hash_murmur3c_ops = {
-        let mut init = _php_hash_ops {
-            is_crypto: [0; 1],
-            c2rust_padding: [0; 7],
-            algo: b"murmur3c\0" as *const u8 as *const ::core::ffi::c_char,
-            hash_init: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut PHP_MURMUR3C_CTX, *mut HashTable, ()>,
-                php_hash_init_func_t,
-            >(Some(
-                PHP_MURMUR3CInit
-                   ,
-            )),
-            hash_update: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut PHP_MURMUR3C_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
-                php_hash_update_func_t,
-            >(Some(
-                PHP_MURMUR3CUpdate
-                   ,
-            )),
-            hash_final: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_MURMUR3C_CTX, ()>,
-                php_hash_final_func_t,
-            >(Some(
-                PHP_MURMUR3CFinal
-                   ,
-            )),
-            hash_copy: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*const php_hash_ops, *const PHP_MURMUR3C_CTX, *mut PHP_MURMUR3C_CTX, zend_result>,
-                php_hash_copy_func_t,
-            >(Some(
-                PHP_MURMUR3CCopy
-                   ,
-            )),
-            hash_serialize: Some(
-                php_hash_serialize
-                   ,
-            ),
-            hash_unserialize: Some(
-                php_hash_unserialize
-                   ,
-            ),
-            serialize_spec: PHP_MURMUR3C_SPEC.as_ptr(),
-            digest_size: 16 as size_t,
-            block_size: 4 as size_t,
-            context_size: ::core::mem::size_of::<PHP_MURMUR3C_CTX>() as size_t,
-            context_align: 0 as size_t,
-        };
-        init.set_is_crypto(0 as ::core::ffi::c_uint);
-        init
-    };
-    php_hash_murmur3f_ops = {
-        let mut init = _php_hash_ops {
-            is_crypto: [0; 1],
-            c2rust_padding: [0; 7],
-            algo: b"murmur3f\0" as *const u8 as *const ::core::ffi::c_char,
-            hash_init: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut PHP_MURMUR3F_CTX, *mut HashTable, ()>,
-                php_hash_init_func_t,
-            >(Some(
-                PHP_MURMUR3FInit
-                   ,
-            )),
-            hash_update: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut PHP_MURMUR3F_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
-                php_hash_update_func_t,
-            >(Some(
-                PHP_MURMUR3FUpdate
-                   ,
-            )),
-            hash_final: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_MURMUR3F_CTX, ()>,
-                php_hash_final_func_t,
-            >(Some(
-                PHP_MURMUR3FFinal
-                   ,
-            )),
-            hash_copy: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*const php_hash_ops, *const PHP_MURMUR3F_CTX, *mut PHP_MURMUR3F_CTX, zend_result>,
-                php_hash_copy_func_t,
-            >(Some(
-                PHP_MURMUR3FCopy
-                   ,
-            )),
-            hash_serialize: Some(
-                php_hash_serialize
-                   ,
-            ),
-            hash_unserialize: Some(
-                php_hash_unserialize
-                   ,
-            ),
-            serialize_spec: PHP_MURMUR3F_SPEC.as_ptr(),
-            digest_size: 16 as size_t,
-            block_size: 8 as size_t,
-            context_size: ::core::mem::size_of::<PHP_MURMUR3F_CTX>() as size_t,
-            context_align: 0 as size_t,
-        };
-        init.set_is_crypto(0 as ::core::ffi::c_uint);
-        init
-    };
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

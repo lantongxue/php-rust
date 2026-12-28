@@ -220,56 +220,146 @@ pub type PHP_MD4_CTX = php_hash_algorithms::md4::Md4Context;
 pub type PHP_MD5_CTX = php_zend_layout::PhpMd5Ctx;
 pub const PHP_HASH_SERIALIZE_MAGIC_SPEC: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 #[no_mangle]
-pub static mut php_hash_md5_ops: php_hash_ops = _php_hash_ops {
-    algo: ::core::ptr::null::<::core::ffi::c_char>(),
-    hash_init: None,
-    hash_update: None,
-    hash_final: None,
-    hash_copy: None,
-    hash_serialize: None,
-    hash_unserialize: None,
-    serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),
-    digest_size: 0,
-    block_size: 0,
-    context_size: 0,
-    is_crypto: [0; 1],
-    c2rust_padding: [0; 7],
-    context_align: 0,
-};
+pub static php_hash_md5_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
+        let mut init = _php_hash_ops {
+            is_crypto: [0; 1],
+            c2rust_padding: [0; 7],
+            algo: b"md5\0" as *const u8 as *const ::core::ffi::c_char,
+            hash_init: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut PHP_MD5_CTX, *mut HashTable, ()>,
+                php_hash_init_func_t,
+            >(Some(
+                PHP_MD5InitArgs,
+            )),
+            hash_update: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn3<*mut PHP_MD5_CTX, *const ::core::ffi::c_void, size_t, ()>,
+                php_hash_update_func_t,
+            >(Some(
+                PHP_MD5Update
+                   ,
+            )),
+            hash_final: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_MD5_CTX, ()>,
+                php_hash_final_func_t,
+            >(Some(
+                PHP_MD5Final
+                   ,
+            )),
+            hash_copy: Some(
+                php_hash_copy
+                   ,
+            ),
+            hash_serialize: Some(
+                php_hash_serialize
+                   ,
+            ),
+            hash_unserialize: Some(
+                php_hash_unserialize
+                   ,
+            ),
+            serialize_spec: PHP_MD5_SPEC.as_ptr(),
+            digest_size: 16 as size_t,
+            block_size: 64 as size_t,
+            context_size: ::core::mem::size_of::<PHP_MD5_CTX>() as size_t,
+            context_align: 0 as size_t,
+        };
+        init.set_is_crypto(1 as ::core::ffi::c_uint);
+        init
+    });
 #[no_mangle]
-pub static mut php_hash_md4_ops: php_hash_ops = _php_hash_ops {
-    algo: ::core::ptr::null::<::core::ffi::c_char>(),
-    hash_init: None,
-    hash_update: None,
-    hash_final: None,
-    hash_copy: None,
-    hash_serialize: None,
-    hash_unserialize: None,
-    serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),
-    digest_size: 0,
-    block_size: 0,
-    context_size: 0,
-    is_crypto: [0; 1],
-    c2rust_padding: [0; 7],
-    context_align: 0,
-};
+pub static php_hash_md4_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
+        let mut init = _php_hash_ops {
+            is_crypto: [0; 1],
+            c2rust_padding: [0; 7],
+            algo: b"md4\0" as *const u8 as *const ::core::ffi::c_char,
+            hash_init: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut PHP_MD4_CTX, *mut HashTable, ()>,
+                php_hash_init_func_t,
+            >(Some(
+                PHP_MD4InitArgs,
+            )),
+            hash_update: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn3<*mut PHP_MD4_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_hash_update_func_t,
+            >(Some(
+                PHP_MD4Update
+                   ,
+            )),
+            hash_final: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_MD4_CTX, ()>,
+                php_hash_final_func_t,
+            >(Some(
+                PHP_MD4Final
+                   ,
+            )),
+            hash_copy: Some(
+                php_hash_copy
+                   ,
+            ),
+            hash_serialize: Some(
+                php_hash_serialize
+                   ,
+            ),
+            hash_unserialize: Some(
+                php_hash_unserialize
+                   ,
+            ),
+            serialize_spec: PHP_MD4_SPEC.as_ptr(),
+            digest_size: 16 as size_t,
+            block_size: 64 as size_t,
+            context_size: ::core::mem::size_of::<PHP_MD4_CTX>() as size_t,
+            context_align: 0 as size_t,
+        };
+        init.set_is_crypto(1 as ::core::ffi::c_uint);
+        init
+    });
 #[no_mangle]
-pub static mut php_hash_md2_ops: php_hash_ops = _php_hash_ops {
-    algo: ::core::ptr::null::<::core::ffi::c_char>(),
-    hash_init: None,
-    hash_update: None,
-    hash_final: None,
-    hash_copy: None,
-    hash_serialize: None,
-    hash_unserialize: None,
-    serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),
-    digest_size: 0,
-    block_size: 0,
-    context_size: 0,
-    is_crypto: [0; 1],
-    c2rust_padding: [0; 7],
-    context_align: 0,
-};
+pub static php_hash_md2_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
+        let mut init = _php_hash_ops {
+            is_crypto: [0; 1],
+            c2rust_padding: [0; 7],
+            algo: b"md2\0" as *const u8 as *const ::core::ffi::c_char,
+            hash_init: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut PHP_MD2_CTX, *mut HashTable, ()>,
+                php_hash_init_func_t,
+            >(Some(
+                PHP_MD2InitArgs,
+            )),
+            hash_update: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn3<*mut PHP_MD2_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_hash_update_func_t,
+            >(Some(
+                PHP_MD2Update
+                   ,
+            )),
+            hash_final: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_MD2_CTX, ()>,
+                php_hash_final_func_t,
+            >(Some(
+                PHP_MD2Final
+                   ,
+            )),
+            hash_copy: Some(
+                php_hash_copy
+                   ,
+            ),
+            hash_serialize: Some(
+                php_hash_serialize
+                   ,
+            ),
+            hash_unserialize: Some(
+                php_md2_unserialize
+                   ,
+            ),
+            serialize_spec: PHP_MD2_SPEC.as_ptr(),
+            digest_size: 16 as size_t,
+            block_size: 16 as size_t,
+            context_size: ::core::mem::size_of::<PHP_MD2_CTX>() as size_t,
+            context_align: 0 as size_t,
+        };
+        init.set_is_crypto(1 as ::core::ffi::c_uint);
+        init
+    });
 #[no_mangle]
 pub unsafe extern "C" fn PHP_MD4InitArgs(context: *mut PHP_MD4_CTX, _args: *mut HashTable) {
     // Zend provides a writable, appropriately aligned context.
@@ -357,144 +447,6 @@ pub const PHP_MD4_SPEC: [::core::ffi::c_char; 9] =
 pub const PHP_MD2_SPEC: [::core::ffi::c_char; 12] =
     { const __S: &[u8; 12] = b"b48b16b16b.\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe extern "C" fn run_static_initializers() {
-    php_hash_md2_ops = {
-        let mut init = _php_hash_ops {
-            is_crypto: [0; 1],
-            c2rust_padding: [0; 7],
-            algo: b"md2\0" as *const u8 as *const ::core::ffi::c_char,
-            hash_init: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut PHP_MD2_CTX, *mut HashTable, ()>,
-                php_hash_init_func_t,
-            >(Some(
-                PHP_MD2InitArgs,
-            )),
-            hash_update: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut PHP_MD2_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
-                php_hash_update_func_t,
-            >(Some(
-                PHP_MD2Update
-                   ,
-            )),
-            hash_final: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_MD2_CTX, ()>,
-                php_hash_final_func_t,
-            >(Some(
-                PHP_MD2Final
-                   ,
-            )),
-            hash_copy: Some(
-                php_hash_copy
-                   ,
-            ),
-            hash_serialize: Some(
-                php_hash_serialize
-                   ,
-            ),
-            hash_unserialize: Some(
-                php_md2_unserialize
-                   ,
-            ),
-            serialize_spec: PHP_MD2_SPEC.as_ptr(),
-            digest_size: 16 as size_t,
-            block_size: 16 as size_t,
-            context_size: ::core::mem::size_of::<PHP_MD2_CTX>() as size_t,
-            context_align: 0 as size_t,
-        };
-        init.set_is_crypto(1 as ::core::ffi::c_uint);
-        init
-    };
-    php_hash_md4_ops = {
-        let mut init = _php_hash_ops {
-            is_crypto: [0; 1],
-            c2rust_padding: [0; 7],
-            algo: b"md4\0" as *const u8 as *const ::core::ffi::c_char,
-            hash_init: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut PHP_MD4_CTX, *mut HashTable, ()>,
-                php_hash_init_func_t,
-            >(Some(
-                PHP_MD4InitArgs,
-            )),
-            hash_update: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut PHP_MD4_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
-                php_hash_update_func_t,
-            >(Some(
-                PHP_MD4Update
-                   ,
-            )),
-            hash_final: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_MD4_CTX, ()>,
-                php_hash_final_func_t,
-            >(Some(
-                PHP_MD4Final
-                   ,
-            )),
-            hash_copy: Some(
-                php_hash_copy
-                   ,
-            ),
-            hash_serialize: Some(
-                php_hash_serialize
-                   ,
-            ),
-            hash_unserialize: Some(
-                php_hash_unserialize
-                   ,
-            ),
-            serialize_spec: PHP_MD4_SPEC.as_ptr(),
-            digest_size: 16 as size_t,
-            block_size: 64 as size_t,
-            context_size: ::core::mem::size_of::<PHP_MD4_CTX>() as size_t,
-            context_align: 0 as size_t,
-        };
-        init.set_is_crypto(1 as ::core::ffi::c_uint);
-        init
-    };
-    php_hash_md5_ops = {
-        let mut init = _php_hash_ops {
-            is_crypto: [0; 1],
-            c2rust_padding: [0; 7],
-            algo: b"md5\0" as *const u8 as *const ::core::ffi::c_char,
-            hash_init: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut PHP_MD5_CTX, *mut HashTable, ()>,
-                php_hash_init_func_t,
-            >(Some(
-                PHP_MD5InitArgs,
-            )),
-            hash_update: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut PHP_MD5_CTX, *const ::core::ffi::c_void, size_t, ()>,
-                php_hash_update_func_t,
-            >(Some(
-                PHP_MD5Update
-                   ,
-            )),
-            hash_final: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_MD5_CTX, ()>,
-                php_hash_final_func_t,
-            >(Some(
-                PHP_MD5Final
-                   ,
-            )),
-            hash_copy: Some(
-                php_hash_copy
-                   ,
-            ),
-            hash_serialize: Some(
-                php_hash_serialize
-                   ,
-            ),
-            hash_unserialize: Some(
-                php_hash_unserialize
-                   ,
-            ),
-            serialize_spec: PHP_MD5_SPEC.as_ptr(),
-            digest_size: 16 as size_t,
-            block_size: 64 as size_t,
-            context_size: ::core::mem::size_of::<PHP_MD5_CTX>() as size_t,
-            context_align: 0 as size_t,
-        };
-        init.set_is_crypto(1 as ::core::ffi::c_uint);
-        init
-    };
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

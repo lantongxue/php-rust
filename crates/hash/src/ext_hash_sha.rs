@@ -475,56 +475,148 @@ unsafe fn SHAEncode32(
     }
 }
 #[no_mangle]
-pub static mut php_hash_sha1_ops: php_hash_ops = _php_hash_ops {
-    algo: ::core::ptr::null::<::core::ffi::c_char>(),
-    hash_init: None,
-    hash_update: None,
-    hash_final: None,
-    hash_copy: None,
-    hash_serialize: None,
-    hash_unserialize: None,
-    serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),
-    digest_size: 0,
-    block_size: 0,
-    context_size: 0,
-    is_crypto: [0; 1],
-    c2rust_padding: [0; 7],
-    context_align: 0,
-};
+pub static php_hash_sha1_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
+        let mut init = _php_hash_ops {
+            is_crypto: [0; 1],
+            c2rust_padding: [0; 7],
+            algo: b"sha1\0" as *const u8 as *const ::core::ffi::c_char,
+            hash_init: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut PHP_SHA1_CTX, *mut HashTable, ()>,
+                php_hash_init_func_t,
+            >(Some(
+                PHP_SHA1InitArgs,
+            )),
+            hash_update: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn3<*mut PHP_SHA1_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_hash_update_func_t,
+            >(Some(
+                PHP_SHA1Update
+                   ,
+            )),
+            hash_final: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_SHA1_CTX, ()>,
+                php_hash_final_func_t,
+            >(Some(
+                PHP_SHA1Final
+                   ,
+            )),
+            hash_copy: Some(
+                php_hash_copy
+                   ,
+            ),
+            hash_serialize: Some(
+                php_hash_serialize
+                   ,
+            ),
+            hash_unserialize: Some(
+                php_hash_unserialize
+                   ,
+            ),
+            serialize_spec: PHP_SHA1_SPEC.as_ptr(),
+            digest_size: 20 as size_t,
+            block_size: 64 as size_t,
+            context_size: ::core::mem::size_of::<PHP_SHA1_CTX>() as size_t,
+            context_align: 0 as size_t,
+        };
+        init.set_is_crypto(1 as ::core::ffi::c_uint);
+        init
+    });
 #[no_mangle]
-pub static mut php_hash_sha256_ops: php_hash_ops = _php_hash_ops {
-    algo: ::core::ptr::null::<::core::ffi::c_char>(),
-    hash_init: None,
-    hash_update: None,
-    hash_final: None,
-    hash_copy: None,
-    hash_serialize: None,
-    hash_unserialize: None,
-    serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),
-    digest_size: 0,
-    block_size: 0,
-    context_size: 0,
-    is_crypto: [0; 1],
-    c2rust_padding: [0; 7],
-    context_align: 0,
-};
+pub static php_hash_sha256_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
+        let mut init = _php_hash_ops {
+            is_crypto: [0; 1],
+            c2rust_padding: [0; 7],
+            algo: b"sha256\0" as *const u8 as *const ::core::ffi::c_char,
+            hash_init: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut PHP_SHA256_CTX, *mut HashTable, ()>,
+                php_hash_init_func_t,
+            >(Some(
+                PHP_SHA256InitArgs
+                   ,
+            )),
+            hash_update: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn3<*mut PHP_SHA256_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_hash_update_func_t,
+            >(Some(
+                PHP_SHA256Update
+                   ,
+            )),
+            hash_final: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_SHA256_CTX, ()>,
+                php_hash_final_func_t,
+            >(Some(
+                PHP_SHA256Final
+                   ,
+            )),
+            hash_copy: Some(
+                php_hash_copy
+                   ,
+            ),
+            hash_serialize: Some(
+                php_hash_serialize
+                   ,
+            ),
+            hash_unserialize: Some(
+                php_hash_unserialize
+                   ,
+            ),
+            serialize_spec: PHP_SHA256_SPEC.as_ptr(),
+            digest_size: 32 as size_t,
+            block_size: 64 as size_t,
+            context_size: ::core::mem::size_of::<PHP_SHA256_CTX>() as size_t,
+            context_align: 0 as size_t,
+        };
+        init.set_is_crypto(1 as ::core::ffi::c_uint);
+        init
+    });
 #[no_mangle]
-pub static mut php_hash_sha224_ops: php_hash_ops = _php_hash_ops {
-    algo: ::core::ptr::null::<::core::ffi::c_char>(),
-    hash_init: None,
-    hash_update: None,
-    hash_final: None,
-    hash_copy: None,
-    hash_serialize: None,
-    hash_unserialize: None,
-    serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),
-    digest_size: 0,
-    block_size: 0,
-    context_size: 0,
-    is_crypto: [0; 1],
-    c2rust_padding: [0; 7],
-    context_align: 0,
-};
+pub static php_hash_sha224_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
+        let mut init = _php_hash_ops {
+            is_crypto: [0; 1],
+            c2rust_padding: [0; 7],
+            algo: b"sha224\0" as *const u8 as *const ::core::ffi::c_char,
+            hash_init: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut PHP_SHA224_CTX, *mut HashTable, ()>,
+                php_hash_init_func_t,
+            >(Some(
+                PHP_SHA224InitArgs
+                   ,
+            )),
+            hash_update: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn3<*mut PHP_SHA224_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_hash_update_func_t,
+            >(Some(
+                PHP_SHA224Update
+                   ,
+            )),
+            hash_final: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_SHA224_CTX, ()>,
+                php_hash_final_func_t,
+            >(Some(
+                PHP_SHA224Final
+                   ,
+            )),
+            hash_copy: Some(
+                php_hash_copy
+                   ,
+            ),
+            hash_serialize: Some(
+                php_hash_serialize
+                   ,
+            ),
+            hash_unserialize: Some(
+                php_hash_unserialize
+                   ,
+            ),
+            serialize_spec: PHP_SHA224_SPEC.as_ptr(),
+            digest_size: 28 as size_t,
+            block_size: 64 as size_t,
+            context_size: ::core::mem::size_of::<PHP_SHA224_CTX>() as size_t,
+            context_align: 0 as size_t,
+        };
+        init.set_is_crypto(1 as ::core::ffi::c_uint);
+        init
+    });
 #[no_mangle]
 pub unsafe extern "C" fn PHP_SHA256InitArgs(
     mut context: *mut PHP_SHA256_CTX,
@@ -1007,22 +1099,53 @@ pub unsafe extern "C" fn PHP_SHA384Final(
     );
 }
 #[no_mangle]
-pub static mut php_hash_sha384_ops: php_hash_ops = _php_hash_ops {
-    algo: ::core::ptr::null::<::core::ffi::c_char>(),
-    hash_init: None,
-    hash_update: None,
-    hash_final: None,
-    hash_copy: None,
-    hash_serialize: None,
-    hash_unserialize: None,
-    serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),
-    digest_size: 0,
-    block_size: 0,
-    context_size: 0,
-    is_crypto: [0; 1],
-    c2rust_padding: [0; 7],
-    context_align: 0,
-};
+pub static php_hash_sha384_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
+        let mut init = _php_hash_ops {
+            is_crypto: [0; 1],
+            c2rust_padding: [0; 7],
+            algo: b"sha384\0" as *const u8 as *const ::core::ffi::c_char,
+            hash_init: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut PHP_SHA384_CTX, *mut HashTable, ()>,
+                php_hash_init_func_t,
+            >(Some(
+                PHP_SHA384InitArgs
+                   ,
+            )),
+            hash_update: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn3<*mut PHP_SHA384_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_hash_update_func_t,
+            >(Some(
+                PHP_SHA384Update
+                   ,
+            )),
+            hash_final: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_SHA384_CTX, ()>,
+                php_hash_final_func_t,
+            >(Some(
+                PHP_SHA384Final
+                   ,
+            )),
+            hash_copy: Some(
+                php_hash_copy
+                   ,
+            ),
+            hash_serialize: Some(
+                php_hash_serialize
+                   ,
+            ),
+            hash_unserialize: Some(
+                php_hash_unserialize
+                   ,
+            ),
+            serialize_spec: PHP_SHA384_SPEC.as_ptr(),
+            digest_size: 48 as size_t,
+            block_size: 128 as size_t,
+            context_size: ::core::mem::size_of::<PHP_SHA384_CTX>() as size_t,
+            context_align: 0 as size_t,
+        };
+        init.set_is_crypto(1 as ::core::ffi::c_uint);
+        init
+    });
 #[no_mangle]
 pub unsafe extern "C" fn PHP_SHA512InitArgs(
     mut context: *mut PHP_SHA512_CTX,
@@ -1210,274 +1333,26 @@ pub unsafe extern "C" fn PHP_SHA512_224Final(
     );
 }
 #[no_mangle]
-pub static mut php_hash_sha512_ops: php_hash_ops = _php_hash_ops {
-    algo: ::core::ptr::null::<::core::ffi::c_char>(),
-    hash_init: None,
-    hash_update: None,
-    hash_final: None,
-    hash_copy: None,
-    hash_serialize: None,
-    hash_unserialize: None,
-    serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),
-    digest_size: 0,
-    block_size: 0,
-    context_size: 0,
-    is_crypto: [0; 1],
-    c2rust_padding: [0; 7],
-    context_align: 0,
-};
-#[no_mangle]
-pub static mut php_hash_sha512_256_ops: php_hash_ops = _php_hash_ops {
-    algo: ::core::ptr::null::<::core::ffi::c_char>(),
-    hash_init: None,
-    hash_update: None,
-    hash_final: None,
-    hash_copy: None,
-    hash_serialize: None,
-    hash_unserialize: None,
-    serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),
-    digest_size: 0,
-    block_size: 0,
-    context_size: 0,
-    is_crypto: [0; 1],
-    c2rust_padding: [0; 7],
-    context_align: 0,
-};
-#[no_mangle]
-pub static mut php_hash_sha512_224_ops: php_hash_ops = _php_hash_ops {
-    algo: ::core::ptr::null::<::core::ffi::c_char>(),
-    hash_init: None,
-    hash_update: None,
-    hash_final: None,
-    hash_copy: None,
-    hash_serialize: None,
-    hash_unserialize: None,
-    serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),
-    digest_size: 0,
-    block_size: 0,
-    context_size: 0,
-    is_crypto: [0; 1],
-    c2rust_padding: [0; 7],
-    context_align: 0,
-};
-pub const PHP_SHA1_SPEC: [::core::ffi::c_char; 9] =
-    { const __S: &[u8; 9] = b"l5l2b64.\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub const PHP_SHA224_SPEC: [::core::ffi::c_char; 9] =
-    { const __S: &[u8; 9] = b"l8l2b64.\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub const PHP_SHA256_SPEC: [::core::ffi::c_char; 9] =
-    { const __S: &[u8; 9] = b"l8l2b64.\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub const PHP_SHA384_SPEC: [::core::ffi::c_char; 10] =
-    { const __S: &[u8; 10] = b"q8q2b128.\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub const PHP_SHA512_SPEC: [::core::ffi::c_char; 10] =
-    { const __S: &[u8; 10] = b"q8q2b128.\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe extern "C" fn run_static_initializers() {
-    php_hash_sha1_ops = {
-        let mut init = _php_hash_ops {
-            is_crypto: [0; 1],
-            c2rust_padding: [0; 7],
-            algo: b"sha1\0" as *const u8 as *const ::core::ffi::c_char,
-            hash_init: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut PHP_SHA1_CTX, *mut HashTable, ()>,
-                php_hash_init_func_t,
-            >(Some(
-                PHP_SHA1InitArgs,
-            )),
-            hash_update: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut PHP_SHA1_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
-                php_hash_update_func_t,
-            >(Some(
-                PHP_SHA1Update
-                   ,
-            )),
-            hash_final: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_SHA1_CTX, ()>,
-                php_hash_final_func_t,
-            >(Some(
-                PHP_SHA1Final
-                   ,
-            )),
-            hash_copy: Some(
-                php_hash_copy
-                   ,
-            ),
-            hash_serialize: Some(
-                php_hash_serialize
-                   ,
-            ),
-            hash_unserialize: Some(
-                php_hash_unserialize
-                   ,
-            ),
-            serialize_spec: PHP_SHA1_SPEC.as_ptr(),
-            digest_size: 20 as size_t,
-            block_size: 64 as size_t,
-            context_size: ::core::mem::size_of::<PHP_SHA1_CTX>() as size_t,
-            context_align: 0 as size_t,
-        };
-        init.set_is_crypto(1 as ::core::ffi::c_uint);
-        init
-    };
-    php_hash_sha224_ops = {
-        let mut init = _php_hash_ops {
-            is_crypto: [0; 1],
-            c2rust_padding: [0; 7],
-            algo: b"sha224\0" as *const u8 as *const ::core::ffi::c_char,
-            hash_init: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut PHP_SHA224_CTX, *mut HashTable, ()>,
-                php_hash_init_func_t,
-            >(Some(
-                PHP_SHA224InitArgs
-                   ,
-            )),
-            hash_update: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut PHP_SHA224_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
-                php_hash_update_func_t,
-            >(Some(
-                PHP_SHA224Update
-                   ,
-            )),
-            hash_final: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_SHA224_CTX, ()>,
-                php_hash_final_func_t,
-            >(Some(
-                PHP_SHA224Final
-                   ,
-            )),
-            hash_copy: Some(
-                php_hash_copy
-                   ,
-            ),
-            hash_serialize: Some(
-                php_hash_serialize
-                   ,
-            ),
-            hash_unserialize: Some(
-                php_hash_unserialize
-                   ,
-            ),
-            serialize_spec: PHP_SHA224_SPEC.as_ptr(),
-            digest_size: 28 as size_t,
-            block_size: 64 as size_t,
-            context_size: ::core::mem::size_of::<PHP_SHA224_CTX>() as size_t,
-            context_align: 0 as size_t,
-        };
-        init.set_is_crypto(1 as ::core::ffi::c_uint);
-        init
-    };
-    php_hash_sha256_ops = {
-        let mut init = _php_hash_ops {
-            is_crypto: [0; 1],
-            c2rust_padding: [0; 7],
-            algo: b"sha256\0" as *const u8 as *const ::core::ffi::c_char,
-            hash_init: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut PHP_SHA256_CTX, *mut HashTable, ()>,
-                php_hash_init_func_t,
-            >(Some(
-                PHP_SHA256InitArgs
-                   ,
-            )),
-            hash_update: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut PHP_SHA256_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
-                php_hash_update_func_t,
-            >(Some(
-                PHP_SHA256Update
-                   ,
-            )),
-            hash_final: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_SHA256_CTX, ()>,
-                php_hash_final_func_t,
-            >(Some(
-                PHP_SHA256Final
-                   ,
-            )),
-            hash_copy: Some(
-                php_hash_copy
-                   ,
-            ),
-            hash_serialize: Some(
-                php_hash_serialize
-                   ,
-            ),
-            hash_unserialize: Some(
-                php_hash_unserialize
-                   ,
-            ),
-            serialize_spec: PHP_SHA256_SPEC.as_ptr(),
-            digest_size: 32 as size_t,
-            block_size: 64 as size_t,
-            context_size: ::core::mem::size_of::<PHP_SHA256_CTX>() as size_t,
-            context_align: 0 as size_t,
-        };
-        init.set_is_crypto(1 as ::core::ffi::c_uint);
-        init
-    };
-    php_hash_sha384_ops = {
-        let mut init = _php_hash_ops {
-            is_crypto: [0; 1],
-            c2rust_padding: [0; 7],
-            algo: b"sha384\0" as *const u8 as *const ::core::ffi::c_char,
-            hash_init: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut PHP_SHA384_CTX, *mut HashTable, ()>,
-                php_hash_init_func_t,
-            >(Some(
-                PHP_SHA384InitArgs
-                   ,
-            )),
-            hash_update: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut PHP_SHA384_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
-                php_hash_update_func_t,
-            >(Some(
-                PHP_SHA384Update
-                   ,
-            )),
-            hash_final: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_SHA384_CTX, ()>,
-                php_hash_final_func_t,
-            >(Some(
-                PHP_SHA384Final
-                   ,
-            )),
-            hash_copy: Some(
-                php_hash_copy
-                   ,
-            ),
-            hash_serialize: Some(
-                php_hash_serialize
-                   ,
-            ),
-            hash_unserialize: Some(
-                php_hash_unserialize
-                   ,
-            ),
-            serialize_spec: PHP_SHA384_SPEC.as_ptr(),
-            digest_size: 48 as size_t,
-            block_size: 128 as size_t,
-            context_size: ::core::mem::size_of::<PHP_SHA384_CTX>() as size_t,
-            context_align: 0 as size_t,
-        };
-        init.set_is_crypto(1 as ::core::ffi::c_uint);
-        init
-    };
-    php_hash_sha512_ops = {
+pub static php_hash_sha512_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
         let mut init = _php_hash_ops {
             is_crypto: [0; 1],
             c2rust_padding: [0; 7],
             algo: b"sha512\0" as *const u8 as *const ::core::ffi::c_char,
-            hash_init: ::core::mem::transmute::<
+            hash_init: php_zend_helpers::transmute_const::<
                 php_zend_layout::OptExternFn2<*mut PHP_SHA512_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_SHA512InitArgs
                    ,
             )),
-            hash_update: ::core::mem::transmute::<
+            hash_update: php_zend_helpers::transmute_const::<
                 php_zend_layout::OptExternFn3<*mut PHP_SHA512_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_SHA512Update
                    ,
             )),
-            hash_final: ::core::mem::transmute::<
+            hash_final: php_zend_helpers::transmute_const::<
                 php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_SHA512_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
@@ -1504,27 +1379,28 @@ unsafe extern "C" fn run_static_initializers() {
         };
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
-    };
-    php_hash_sha512_256_ops = {
+    });
+#[no_mangle]
+pub static php_hash_sha512_256_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
         let mut init = _php_hash_ops {
             is_crypto: [0; 1],
             c2rust_padding: [0; 7],
             algo: b"sha512/256\0" as *const u8 as *const ::core::ffi::c_char,
-            hash_init: ::core::mem::transmute::<
+            hash_init: php_zend_helpers::transmute_const::<
                 php_zend_layout::OptExternFn2<*mut PHP_SHA512_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_SHA512_256InitArgs
                    ,
             )),
-            hash_update: ::core::mem::transmute::<
+            hash_update: php_zend_helpers::transmute_const::<
                 php_zend_layout::OptExternFn3<*mut PHP_SHA512_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_SHA512Update
                    ,
             )),
-            hash_final: ::core::mem::transmute::<
+            hash_final: php_zend_helpers::transmute_const::<
                 php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_SHA512_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
@@ -1551,27 +1427,28 @@ unsafe extern "C" fn run_static_initializers() {
         };
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
-    };
-    php_hash_sha512_224_ops = {
+    });
+#[no_mangle]
+pub static php_hash_sha512_224_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
         let mut init = _php_hash_ops {
             is_crypto: [0; 1],
             c2rust_padding: [0; 7],
             algo: b"sha512/224\0" as *const u8 as *const ::core::ffi::c_char,
-            hash_init: ::core::mem::transmute::<
+            hash_init: php_zend_helpers::transmute_const::<
                 php_zend_layout::OptExternFn2<*mut PHP_SHA512_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_SHA512_224InitArgs
                    ,
             )),
-            hash_update: ::core::mem::transmute::<
+            hash_update: php_zend_helpers::transmute_const::<
                 php_zend_layout::OptExternFn3<*mut PHP_SHA512_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_SHA512Update
                    ,
             )),
-            hash_final: ::core::mem::transmute::<
+            hash_final: php_zend_helpers::transmute_const::<
                 php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_SHA512_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
@@ -1598,7 +1475,18 @@ unsafe extern "C" fn run_static_initializers() {
         };
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
-    };
+    });
+pub const PHP_SHA1_SPEC: [::core::ffi::c_char; 9] =
+    { const __S: &[u8; 9] = b"l5l2b64.\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const PHP_SHA224_SPEC: [::core::ffi::c_char; 9] =
+    { const __S: &[u8; 9] = b"l8l2b64.\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const PHP_SHA256_SPEC: [::core::ffi::c_char; 9] =
+    { const __S: &[u8; 9] = b"l8l2b64.\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const PHP_SHA384_SPEC: [::core::ffi::c_char; 10] =
+    { const __S: &[u8; 10] = b"q8q2b128.\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const PHP_SHA512_SPEC: [::core::ffi::c_char; 10] =
+    { const __S: &[u8; 10] = b"q8q2b128.\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+unsafe extern "C" fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

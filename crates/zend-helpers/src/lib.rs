@@ -43,6 +43,14 @@ impl<T> ::core::ops::Deref for SyncStatic<T> {
     }
 }
 
+/// Const-context transmute for fn-pointer table entries whose
+/// declared field type erases the context type (hash ops tables).
+/// Quarantined here so call sites in static initializers stay
+/// safe; A and B must be same-size Copy types (fn pointers).
+pub const fn transmute_const<A: Copy, B: Copy>(v: A) -> B {
+    unsafe { ::core::mem::transmute_copy(&v) }
+}
+
 const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0;
 const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0;
 const GC_IMMUTABLE: ::core::ffi::c_int = 1 << 6;

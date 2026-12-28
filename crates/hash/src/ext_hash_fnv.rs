@@ -218,73 +218,193 @@ pub struct PHP_FNV164_CTX {
     pub state: uint64_t,
 }
 #[no_mangle]
-pub static mut php_hash_fnv132_ops: php_hash_ops = _php_hash_ops {
-    algo: ::core::ptr::null::<::core::ffi::c_char>(),
-    hash_init: None,
-    hash_update: None,
-    hash_final: None,
-    hash_copy: None,
-    hash_serialize: None,
-    hash_unserialize: None,
-    serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),
-    digest_size: 0,
-    block_size: 0,
-    context_size: 0,
-    is_crypto: [0; 1],
-    c2rust_padding: [0; 7],
-    context_align: 0,
-};
+pub static php_hash_fnv132_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
+        let mut init = _php_hash_ops {
+            is_crypto: [0; 1],
+            c2rust_padding: [0; 7],
+            algo: b"fnv132\0" as *const u8 as *const ::core::ffi::c_char,
+            hash_init: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut PHP_FNV132_CTX, *mut HashTable, ()>,
+                php_hash_init_func_t,
+            >(Some(
+                PHP_FNV132Init,
+            )),
+            hash_update: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn3<*mut PHP_FNV132_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_hash_update_func_t,
+            >(Some(
+                PHP_FNV132Update
+                   ,
+            )),
+            hash_final: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_FNV132_CTX, ()>,
+                php_hash_final_func_t,
+            >(Some(
+                PHP_FNV132Final
+                   ,
+            )),
+            hash_copy: Some(
+                php_hash_copy
+                   ,
+            ),
+            hash_serialize: Some(
+                php_hash_serialize
+                   ,
+            ),
+            hash_unserialize: Some(
+                php_hash_unserialize
+                   ,
+            ),
+            serialize_spec: PHP_FNV132_SPEC.as_ptr(),
+            digest_size: 4 as size_t,
+            block_size: 4 as size_t,
+            context_size: ::core::mem::size_of::<PHP_FNV132_CTX>() as size_t,
+            context_align: 0 as size_t,
+        };
+        init.set_is_crypto(0 as ::core::ffi::c_uint);
+        init
+    });
 #[no_mangle]
-pub static mut php_hash_fnv1a32_ops: php_hash_ops = _php_hash_ops {
-    algo: ::core::ptr::null::<::core::ffi::c_char>(),
-    hash_init: None,
-    hash_update: None,
-    hash_final: None,
-    hash_copy: None,
-    hash_serialize: None,
-    hash_unserialize: None,
-    serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),
-    digest_size: 0,
-    block_size: 0,
-    context_size: 0,
-    is_crypto: [0; 1],
-    c2rust_padding: [0; 7],
-    context_align: 0,
-};
+pub static php_hash_fnv1a32_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
+        let mut init = _php_hash_ops {
+            is_crypto: [0; 1],
+            c2rust_padding: [0; 7],
+            algo: b"fnv1a32\0" as *const u8 as *const ::core::ffi::c_char,
+            hash_init: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut PHP_FNV132_CTX, *mut HashTable, ()>,
+                php_hash_init_func_t,
+            >(Some(
+                PHP_FNV132Init,
+            )),
+            hash_update: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn3<*mut PHP_FNV132_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_hash_update_func_t,
+            >(Some(
+                PHP_FNV1a32Update
+                   ,
+            )),
+            hash_final: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_FNV132_CTX, ()>,
+                php_hash_final_func_t,
+            >(Some(
+                PHP_FNV132Final
+                   ,
+            )),
+            hash_copy: Some(
+                php_hash_copy
+                   ,
+            ),
+            hash_serialize: Some(
+                php_hash_serialize
+                   ,
+            ),
+            hash_unserialize: Some(
+                php_hash_unserialize
+                   ,
+            ),
+            serialize_spec: PHP_FNV132_SPEC.as_ptr(),
+            digest_size: 4 as size_t,
+            block_size: 4 as size_t,
+            context_size: ::core::mem::size_of::<PHP_FNV132_CTX>() as size_t,
+            context_align: 0 as size_t,
+        };
+        init.set_is_crypto(0 as ::core::ffi::c_uint);
+        init
+    });
 #[no_mangle]
-pub static mut php_hash_fnv164_ops: php_hash_ops = _php_hash_ops {
-    algo: ::core::ptr::null::<::core::ffi::c_char>(),
-    hash_init: None,
-    hash_update: None,
-    hash_final: None,
-    hash_copy: None,
-    hash_serialize: None,
-    hash_unserialize: None,
-    serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),
-    digest_size: 0,
-    block_size: 0,
-    context_size: 0,
-    is_crypto: [0; 1],
-    c2rust_padding: [0; 7],
-    context_align: 0,
-};
+pub static php_hash_fnv164_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
+        let mut init = _php_hash_ops {
+            is_crypto: [0; 1],
+            c2rust_padding: [0; 7],
+            algo: b"fnv164\0" as *const u8 as *const ::core::ffi::c_char,
+            hash_init: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut PHP_FNV164_CTX, *mut HashTable, ()>,
+                php_hash_init_func_t,
+            >(Some(
+                PHP_FNV164Init,
+            )),
+            hash_update: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn3<*mut PHP_FNV164_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_hash_update_func_t,
+            >(Some(
+                PHP_FNV164Update
+                   ,
+            )),
+            hash_final: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_FNV164_CTX, ()>,
+                php_hash_final_func_t,
+            >(Some(
+                PHP_FNV164Final
+                   ,
+            )),
+            hash_copy: Some(
+                php_hash_copy
+                   ,
+            ),
+            hash_serialize: Some(
+                php_hash_serialize
+                   ,
+            ),
+            hash_unserialize: Some(
+                php_hash_unserialize
+                   ,
+            ),
+            serialize_spec: PHP_FNV164_SPEC.as_ptr(),
+            digest_size: 8 as size_t,
+            block_size: 4 as size_t,
+            context_size: ::core::mem::size_of::<PHP_FNV164_CTX>() as size_t,
+            context_align: 0 as size_t,
+        };
+        init.set_is_crypto(0 as ::core::ffi::c_uint);
+        init
+    });
 #[no_mangle]
-pub static mut php_hash_fnv1a64_ops: php_hash_ops = _php_hash_ops {
-    algo: ::core::ptr::null::<::core::ffi::c_char>(),
-    hash_init: None,
-    hash_update: None,
-    hash_final: None,
-    hash_copy: None,
-    hash_serialize: None,
-    hash_unserialize: None,
-    serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),
-    digest_size: 0,
-    block_size: 0,
-    context_size: 0,
-    is_crypto: [0; 1],
-    c2rust_padding: [0; 7],
-    context_align: 0,
-};
+pub static php_hash_fnv1a64_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
+        let mut init = _php_hash_ops {
+            is_crypto: [0; 1],
+            c2rust_padding: [0; 7],
+            algo: b"fnv1a64\0" as *const u8 as *const ::core::ffi::c_char,
+            hash_init: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut PHP_FNV164_CTX, *mut HashTable, ()>,
+                php_hash_init_func_t,
+            >(Some(
+                PHP_FNV164Init,
+            )),
+            hash_update: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn3<*mut PHP_FNV164_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_hash_update_func_t,
+            >(Some(
+                PHP_FNV1a64Update
+                   ,
+            )),
+            hash_final: php_zend_helpers::transmute_const::<
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_FNV164_CTX, ()>,
+                php_hash_final_func_t,
+            >(Some(
+                PHP_FNV164Final
+                   ,
+            )),
+            hash_copy: Some(
+                php_hash_copy
+                   ,
+            ),
+            hash_serialize: Some(
+                php_hash_serialize
+                   ,
+            ),
+            hash_unserialize: Some(
+                php_hash_unserialize
+                   ,
+            ),
+            serialize_spec: PHP_FNV164_SPEC.as_ptr(),
+            digest_size: 8 as size_t,
+            block_size: 4 as size_t,
+            context_size: ::core::mem::size_of::<PHP_FNV164_CTX>() as size_t,
+            context_align: 0 as size_t,
+        };
+        init.set_is_crypto(0 as ::core::ffi::c_uint);
+        init
+    });
 #[no_mangle]
 pub unsafe extern "C" fn PHP_FNV132Init(
     mut context: *mut PHP_FNV132_CTX,
@@ -384,190 +504,6 @@ pub const PHP_FNV132_SPEC: [::core::ffi::c_char; 3] =
 pub const PHP_FNV164_SPEC: [::core::ffi::c_char; 3] =
     [b'q' as ::core::ffi::c_char, b'.' as ::core::ffi::c_char, 0];
 unsafe extern "C" fn run_static_initializers() {
-    php_hash_fnv132_ops = {
-        let mut init = _php_hash_ops {
-            is_crypto: [0; 1],
-            c2rust_padding: [0; 7],
-            algo: b"fnv132\0" as *const u8 as *const ::core::ffi::c_char,
-            hash_init: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut PHP_FNV132_CTX, *mut HashTable, ()>,
-                php_hash_init_func_t,
-            >(Some(
-                PHP_FNV132Init,
-            )),
-            hash_update: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut PHP_FNV132_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
-                php_hash_update_func_t,
-            >(Some(
-                PHP_FNV132Update
-                   ,
-            )),
-            hash_final: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_FNV132_CTX, ()>,
-                php_hash_final_func_t,
-            >(Some(
-                PHP_FNV132Final
-                   ,
-            )),
-            hash_copy: Some(
-                php_hash_copy
-                   ,
-            ),
-            hash_serialize: Some(
-                php_hash_serialize
-                   ,
-            ),
-            hash_unserialize: Some(
-                php_hash_unserialize
-                   ,
-            ),
-            serialize_spec: PHP_FNV132_SPEC.as_ptr(),
-            digest_size: 4 as size_t,
-            block_size: 4 as size_t,
-            context_size: ::core::mem::size_of::<PHP_FNV132_CTX>() as size_t,
-            context_align: 0 as size_t,
-        };
-        init.set_is_crypto(0 as ::core::ffi::c_uint);
-        init
-    };
-    php_hash_fnv1a32_ops = {
-        let mut init = _php_hash_ops {
-            is_crypto: [0; 1],
-            c2rust_padding: [0; 7],
-            algo: b"fnv1a32\0" as *const u8 as *const ::core::ffi::c_char,
-            hash_init: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut PHP_FNV132_CTX, *mut HashTable, ()>,
-                php_hash_init_func_t,
-            >(Some(
-                PHP_FNV132Init,
-            )),
-            hash_update: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut PHP_FNV132_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
-                php_hash_update_func_t,
-            >(Some(
-                PHP_FNV1a32Update
-                   ,
-            )),
-            hash_final: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_FNV132_CTX, ()>,
-                php_hash_final_func_t,
-            >(Some(
-                PHP_FNV132Final
-                   ,
-            )),
-            hash_copy: Some(
-                php_hash_copy
-                   ,
-            ),
-            hash_serialize: Some(
-                php_hash_serialize
-                   ,
-            ),
-            hash_unserialize: Some(
-                php_hash_unserialize
-                   ,
-            ),
-            serialize_spec: PHP_FNV132_SPEC.as_ptr(),
-            digest_size: 4 as size_t,
-            block_size: 4 as size_t,
-            context_size: ::core::mem::size_of::<PHP_FNV132_CTX>() as size_t,
-            context_align: 0 as size_t,
-        };
-        init.set_is_crypto(0 as ::core::ffi::c_uint);
-        init
-    };
-    php_hash_fnv164_ops = {
-        let mut init = _php_hash_ops {
-            is_crypto: [0; 1],
-            c2rust_padding: [0; 7],
-            algo: b"fnv164\0" as *const u8 as *const ::core::ffi::c_char,
-            hash_init: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut PHP_FNV164_CTX, *mut HashTable, ()>,
-                php_hash_init_func_t,
-            >(Some(
-                PHP_FNV164Init,
-            )),
-            hash_update: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut PHP_FNV164_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
-                php_hash_update_func_t,
-            >(Some(
-                PHP_FNV164Update
-                   ,
-            )),
-            hash_final: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_FNV164_CTX, ()>,
-                php_hash_final_func_t,
-            >(Some(
-                PHP_FNV164Final
-                   ,
-            )),
-            hash_copy: Some(
-                php_hash_copy
-                   ,
-            ),
-            hash_serialize: Some(
-                php_hash_serialize
-                   ,
-            ),
-            hash_unserialize: Some(
-                php_hash_unserialize
-                   ,
-            ),
-            serialize_spec: PHP_FNV164_SPEC.as_ptr(),
-            digest_size: 8 as size_t,
-            block_size: 4 as size_t,
-            context_size: ::core::mem::size_of::<PHP_FNV164_CTX>() as size_t,
-            context_align: 0 as size_t,
-        };
-        init.set_is_crypto(0 as ::core::ffi::c_uint);
-        init
-    };
-    php_hash_fnv1a64_ops = {
-        let mut init = _php_hash_ops {
-            is_crypto: [0; 1],
-            c2rust_padding: [0; 7],
-            algo: b"fnv1a64\0" as *const u8 as *const ::core::ffi::c_char,
-            hash_init: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut PHP_FNV164_CTX, *mut HashTable, ()>,
-                php_hash_init_func_t,
-            >(Some(
-                PHP_FNV164Init,
-            )),
-            hash_update: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut PHP_FNV164_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
-                php_hash_update_func_t,
-            >(Some(
-                PHP_FNV1a64Update
-                   ,
-            )),
-            hash_final: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_FNV164_CTX, ()>,
-                php_hash_final_func_t,
-            >(Some(
-                PHP_FNV164Final
-                   ,
-            )),
-            hash_copy: Some(
-                php_hash_copy
-                   ,
-            ),
-            hash_serialize: Some(
-                php_hash_serialize
-                   ,
-            ),
-            hash_unserialize: Some(
-                php_hash_unserialize
-                   ,
-            ),
-            serialize_spec: PHP_FNV164_SPEC.as_ptr(),
-            digest_size: 8 as size_t,
-            block_size: 4 as size_t,
-            context_size: ::core::mem::size_of::<PHP_FNV164_CTX>() as size_t,
-            context_align: 0 as size_t,
-        };
-        init.set_is_crypto(0 as ::core::ffi::c_uint);
-        init
-    };
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]
