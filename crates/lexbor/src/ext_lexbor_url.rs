@@ -535,32 +535,10 @@ static mut cb_str: lexbor_str_t = lexbor_str_t {
     length: 0,
 };
 pub const UINT32_MAX: ::core::ffi::c_uint = 4294967295 as ::core::ffi::c_uint;
-#[inline]
-unsafe extern "C" fn lexbor_mraw_data_size(
-    mut data: *mut ::core::ffi::c_void,
-) -> size_t {
-    return *((data as *mut uint8_t)
-        .offset(
-            -((if (::core::mem::size_of::<size_t>() as usize)
-                .wrapping_rem(LEXBOR_MEM_ALIGN_STEP as usize) != 0 as usize
-            {
-                (::core::mem::size_of::<size_t>() as usize)
-                    .wrapping_add(
-                        (LEXBOR_MEM_ALIGN_STEP as usize)
-                            .wrapping_sub(
-                                (::core::mem::size_of::<size_t>() as usize)
-                                    .wrapping_rem(LEXBOR_MEM_ALIGN_STEP as usize),
-                            ),
-                    )
-            } else {
-                ::core::mem::size_of::<size_t>() as usize
-            }) as isize),
-        ) as *mut size_t);
-}
-#[inline]
-unsafe extern "C" fn lexbor_str_size(mut str: *mut lexbor_str_t) -> size_t {
-    return lexbor_mraw_data_size((*str).data as *mut ::core::ffi::c_void);
-}
+use php_lexbor_helpers::lexbor_mraw_data_size;
+
+use php_lexbor_helpers::lexbor_str_size;
+
 #[inline]
 unsafe extern "C" fn lexbor_plog_create() -> *mut lexbor_plog_t {
     return lexbor_calloc(1 as size_t, ::core::mem::size_of::<lexbor_plog_t>() as size_t)

@@ -278,15 +278,8 @@ unsafe extern "C" fn lexbor_hash_mraw(
 ) -> *mut lexbor_mraw_t {
     return (*hash).mraw;
 }
-#[inline]
-unsafe extern "C" fn lexbor_hash_entry_str(
-    mut entry: *const lexbor_hash_entry_t,
-) -> *mut lxb_char_t {
-    if (*entry).length <= LEXBOR_HASH_SHORT_SIZE as size_t {
-        return &raw const (*entry).u.short_str as *const lxb_char_t as *mut lxb_char_t;
-    }
-    return (*entry).u.long_str;
-}
+use php_lexbor_helpers::lexbor_hash_entry_str;
+
 #[inline]
 unsafe extern "C" fn lxb_tag_name_by_id(
     mut tag_id: lxb_tag_id_t,

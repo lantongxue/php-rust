@@ -78,15 +78,8 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const LEXBOR_HASH_SHORT_SIZE: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn lexbor_hash_entry_str(
-    mut entry: *const lexbor_hash_entry_t,
-) -> *mut lxb_char_t {
-    if (*entry).length <= LEXBOR_HASH_SHORT_SIZE as size_t {
-        return &raw const (*entry).u.short_str as *const lxb_char_t as *mut lxb_char_t;
-    }
-    return (*entry).u.long_str;
-}
+use php_lexbor_helpers::lexbor_hash_entry_str;
+
 static mut lxb_ns_res_data: [lxb_ns_data_t; 8] = unsafe {
     [
         lxb_ns_data_t {

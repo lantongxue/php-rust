@@ -130,12 +130,8 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn lxb_dom_document_owner(
-    mut document: *mut lxb_dom_document_t,
-) -> *mut lxb_dom_document_t {
-    return (*(document as *mut lxb_dom_node_t)).owner_document;
-}
+use php_lexbor_helpers::lxb_dom_document_owner;
+
 #[inline]
 unsafe extern "C" fn lxb_dom_processing_instruction_target(
     mut pi: *mut lxb_dom_processing_instruction_t,

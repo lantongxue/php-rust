@@ -665,6 +665,7 @@ unsafe extern "C" fn lexbor_hash_entry_str(
     }
     return (*entry).u.long_str;
 }
+
 #[inline]
 unsafe extern "C" fn lxb_dom_document_destroy_interface(
     mut intrfc: *mut ::core::ffi::c_void,
@@ -673,6 +674,7 @@ unsafe extern "C" fn lxb_dom_document_destroy_interface(
         .destroy_interface
         .expect("non-null function pointer")(intrfc);
 }
+
 #[inline]
 unsafe extern "C" fn lxb_dom_document_create_text(
     mut document: *mut lxb_dom_document_t,
@@ -683,12 +685,14 @@ unsafe extern "C" fn lxb_dom_document_create_text(
         (::core::mem::size_of::<lxb_char_t>() as size_t).wrapping_mul(len),
     ) as *mut lxb_char_t;
 }
+
 #[inline]
 unsafe extern "C" fn lxb_dom_document_owner(
     mut document: *mut lxb_dom_document_t,
 ) -> *mut lxb_dom_document_t {
     return (*(document as *mut lxb_dom_node_t)).owner_document;
 }
+
 #[inline]
 unsafe extern "C" fn lxb_dom_attr_value(
     mut attr: *mut lxb_dom_attr_t,
@@ -705,6 +709,7 @@ unsafe extern "C" fn lxb_dom_attr_value(
     }
     return (*(*attr).value).data;
 }
+
 #[inline]
 unsafe extern "C" fn lxb_dom_document_type_name(
     mut doc_type: *mut lxb_dom_document_type_t,
