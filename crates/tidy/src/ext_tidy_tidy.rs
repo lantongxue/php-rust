@@ -762,20 +762,10 @@ pub type TidyAllocatorVtbl = _TidyAllocatorVtbl;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _TidyAllocatorVtbl {
-    pub alloc: Option<
-        unsafe extern "C" fn(*mut TidyAllocator, size_t) -> *mut ::core::ffi::c_void,
-    >,
-    pub realloc: Option<
-        unsafe extern "C" fn(
-            *mut TidyAllocator,
-            *mut ::core::ffi::c_void,
-            size_t,
-        ) -> *mut ::core::ffi::c_void,
-    >,
-    pub free: Option<
-        unsafe extern "C" fn(*mut TidyAllocator, *mut ::core::ffi::c_void) -> (),
-    >,
-    pub panic: Option<unsafe extern "C" fn(*mut TidyAllocator, ctmbstr) -> ()>,
+    pub alloc: php_zend_layout::OptExternFn2<*mut TidyAllocator, size_t, *mut ::core::ffi::c_void>,
+    pub realloc: php_zend_layout::OptExternFn3<*mut TidyAllocator, *mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void>,
+    pub free: php_zend_layout::OptExternFn2<*mut TidyAllocator, *mut ::core::ffi::c_void, ()>,
+    pub panic: php_zend_layout::OptExternFn2<*mut TidyAllocator, ctmbstr, ()>,
 }
 pub type TidyDoc = *const _TidyDoc;
 #[derive(Copy, Clone)]
@@ -1129,12 +1119,10 @@ pub const TidyDocumentIO: TidyConfigCategory = 303;
 pub const TidyDisplay: TidyConfigCategory = 302;
 pub const TidyDiagnostics: TidyConfigCategory = 301;
 pub const TidyUnknownCategory: TidyConfigCategory = 300;
-pub type TidyPanic = Option<unsafe extern "C" fn(ctmbstr) -> ()>;
-pub type TidyFree = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
-pub type TidyRealloc = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, size_t) -> *mut ::core::ffi::c_void,
->;
-pub type TidyMalloc = Option<unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void>;
+pub type TidyPanic = php_zend_layout::OptExternFn1<ctmbstr, ()>;
+pub type TidyFree = php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>;
+pub type TidyRealloc = php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void>;
+pub type TidyMalloc = php_zend_layout::OptExternFn1<size_t, *mut ::core::ffi::c_void>;
 pub const INT64_MIN: ::core::ffi::c_long = -(9223372036854775807 as ::core::ffi::c_long)
     - 1 as ::core::ffi::c_long;
 pub const INT64_MAX: ::core::ffi::c_long = 9223372036854775807 as ::core::ffi::c_long;

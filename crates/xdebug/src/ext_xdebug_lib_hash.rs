@@ -136,12 +136,7 @@ pub unsafe extern "C" fn xdebug_hash_alloc(
         let ref mut fresh0 = *(*h).table.offset(i as isize);
         *fresh0 = xdebug_llist_alloc(
             ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ()>,
                 xdebug_llist_dtor,
             >(
                 Some(
@@ -383,9 +378,7 @@ pub unsafe extern "C" fn xdebug_hash_extended_find(
 pub unsafe extern "C" fn xdebug_hash_apply(
     mut h: *mut xdebug_hash,
     mut user: *mut ::core::ffi::c_void,
-    mut cb: Option<
-        unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut xdebug_hash_element) -> (),
-    >,
+    mut cb: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut xdebug_hash_element, ()>,
 ) {
     let mut le: *mut xdebug_llist_element = ::core::ptr::null_mut::<
         xdebug_llist_element,
@@ -408,13 +401,7 @@ pub unsafe extern "C" fn xdebug_hash_apply(
 pub unsafe extern "C" fn xdebug_hash_apply_with_argument(
     mut h: *mut xdebug_hash,
     mut user: *mut ::core::ffi::c_void,
-    mut cb: Option<
-        unsafe extern "C" fn(
-            *mut ::core::ffi::c_void,
-            *mut xdebug_hash_element,
-            *mut ::core::ffi::c_void,
-        ) -> (),
-    >,
+    mut cb: php_zend_layout::OptExternFn3<*mut ::core::ffi::c_void, *mut xdebug_hash_element, *mut ::core::ffi::c_void, ()>,
     mut argument: *mut ::core::ffi::c_void,
 ) {
     let mut le: *mut xdebug_llist_element = ::core::ptr::null_mut::<

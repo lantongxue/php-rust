@@ -451,13 +451,7 @@ extern "C" {
         replace: bool,
     ) -> ::core::ffi::c_int;
     fn sapi_get_request_time() -> ::core::ffi::c_double;
-    static mut php_rfc1867_callback: Option<
-        unsafe extern "C" fn(
-            ::core::ffi::c_uint,
-            *mut ::core::ffi::c_void,
-            *mut *mut ::core::ffi::c_void,
-        ) -> zend_result,
-    >;
+    static mut php_rfc1867_callback: php_zend_layout::OptExternFn3<::core::ffi::c_uint, *mut ::core::ffi::c_void, *mut *mut ::core::ffi::c_void, zend_result>;
     fn time(__timer: *mut time_t) -> time_t;
     fn gmtime_r(__timer: *const time_t, __tp: *mut tm) -> *mut tm;
     fn php_url_scanner_adapt_single_url(
@@ -1111,7 +1105,7 @@ pub type ps_serializer = ps_serializer_struct;
 #[repr(C)]
 pub struct php_session_cache_limiter_t {
     pub name: *mut ::core::ffi::c_char,
-    pub func: Option<unsafe extern "C" fn() -> ()>,
+    pub func: php_zend_layout::OptExternFn0<()>,
 }
 pub type zend_attribute_arg = php_zend_layout::ZendAttributeArg<zend_string, zval>;
 pub type zend_attribute = _zend_attribute;
@@ -1466,13 +1460,7 @@ pub static mut ps_globals: zend_ps_globals = _php_ps_globals {
     session_vars: ::core::ptr::null::<zend_string>() as *mut zend_string,
     in_rfc1867_update: false,
 };
-static mut php_session_rfc1867_orig_callback: Option<
-    unsafe extern "C" fn(
-        ::core::ffi::c_uint,
-        *mut ::core::ffi::c_void,
-        *mut *mut ::core::ffi::c_void,
-    ) -> zend_result,
-> = None;
+static mut php_session_rfc1867_orig_callback: php_zend_layout::OptExternFn3<::core::ffi::c_uint, *mut ::core::ffi::c_void, *mut *mut ::core::ffi::c_void, zend_result> = None;
 #[no_mangle]
 pub static mut php_session_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
@@ -4116,10 +4104,8 @@ static mut ps_serializers: [ps_serializer; 33] = unsafe {
 #[no_mangle]
 pub unsafe extern "C" fn php_session_register_serializer(
     mut name: *const ::core::ffi::c_char,
-    mut encode: Option<unsafe extern "C" fn() -> *mut zend_string>,
-    mut decode: Option<
-        unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> zend_result,
-    >,
+    mut encode: php_zend_layout::OptExternFn0<*mut zend_string>,
+    mut decode: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, size_t, zend_result>,
 ) -> zend_result {
     let mut ret: zend_result = FAILURE;
     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -9061,8 +9047,8 @@ pub static mut session_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const ps_globals as *mut zend_ps_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_ps_globals) -> ()>,
-            Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_ps_globals, ()>,
+            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
         >(Some(zm_globals_ctor_ps)),
         globals_dtor: None,
         post_deactivate_func: None,

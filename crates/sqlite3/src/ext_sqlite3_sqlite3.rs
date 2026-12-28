@@ -248,12 +248,7 @@ extern "C" {
     fn zend_llist_del_element(
         l: *mut zend_llist,
         element: *mut ::core::ffi::c_void,
-        compare: Option<
-            unsafe extern "C" fn(
-                *mut ::core::ffi::c_void,
-                *mut ::core::ffi::c_void,
-            ) -> ::core::ffi::c_int,
-        >,
+        compare: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
     );
     fn zend_llist_clean(l: *mut zend_llist);
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
@@ -345,14 +340,7 @@ extern "C" {
     fn sqlite3_exec(
         _: *mut sqlite3,
         sql: *const ::core::ffi::c_char,
-        callback: Option<
-            unsafe extern "C" fn(
-                *mut ::core::ffi::c_void,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_char,
-                *mut *mut ::core::ffi::c_char,
-            ) -> ::core::ffi::c_int,
-        >,
+        callback: php_zend_layout::OptExternFn4<*mut ::core::ffi::c_void, ::core::ffi::c_int, *mut *mut ::core::ffi::c_char, *mut *mut ::core::ffi::c_char, ::core::ffi::c_int>,
         _: *mut ::core::ffi::c_void,
         errmsg: *mut *mut ::core::ffi::c_char,
     ) -> ::core::ffi::c_int;
@@ -368,16 +356,7 @@ extern "C" {
     fn sqlite3_free(_: *mut ::core::ffi::c_void);
     fn sqlite3_set_authorizer(
         _: *mut sqlite3,
-        xAuth: Option<
-            unsafe extern "C" fn(
-                *mut ::core::ffi::c_void,
-                ::core::ffi::c_int,
-                *const ::core::ffi::c_char,
-                *const ::core::ffi::c_char,
-                *const ::core::ffi::c_char,
-                *const ::core::ffi::c_char,
-            ) -> ::core::ffi::c_int,
-        >,
+        xAuth: php_zend_layout::OptExternFn6<*mut ::core::ffi::c_void, ::core::ffi::c_int, *const ::core::ffi::c_char, *const ::core::ffi::c_char, *const ::core::ffi::c_char, *const ::core::ffi::c_char, ::core::ffi::c_int>,
         pUserData: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
     fn sqlite3_open_v2(
@@ -411,7 +390,7 @@ extern "C" {
         _: ::core::ffi::c_int,
         _: *const ::core::ffi::c_void,
         n: ::core::ffi::c_int,
-        _: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+        _: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
     ) -> ::core::ffi::c_int;
     fn sqlite3_bind_double(
         _: *mut sqlite3_stmt,
@@ -429,7 +408,7 @@ extern "C" {
         _: ::core::ffi::c_int,
         _: *const ::core::ffi::c_char,
         _: ::core::ffi::c_int,
-        _: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+        _: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
     ) -> ::core::ffi::c_int;
     fn sqlite3_bind_parameter_count(_: *mut sqlite3_stmt) -> ::core::ffi::c_int;
     fn sqlite3_bind_parameter_index(
@@ -467,21 +446,9 @@ extern "C" {
         nArg: ::core::ffi::c_int,
         eTextRep: ::core::ffi::c_int,
         pApp: *mut ::core::ffi::c_void,
-        xFunc: Option<
-            unsafe extern "C" fn(
-                *mut sqlite3_context,
-                ::core::ffi::c_int,
-                *mut *mut sqlite3_value,
-            ) -> (),
-        >,
-        xStep: Option<
-            unsafe extern "C" fn(
-                *mut sqlite3_context,
-                ::core::ffi::c_int,
-                *mut *mut sqlite3_value,
-            ) -> (),
-        >,
-        xFinal: Option<unsafe extern "C" fn(*mut sqlite3_context) -> ()>,
+        xFunc: php_zend_layout::OptExternFn3<*mut sqlite3_context, ::core::ffi::c_int, *mut *mut sqlite3_value, ()>,
+        xStep: php_zend_layout::OptExternFn3<*mut sqlite3_context, ::core::ffi::c_int, *mut *mut sqlite3_value, ()>,
+        xFinal: php_zend_layout::OptExternFn1<*mut sqlite3_context, ()>,
     ) -> ::core::ffi::c_int;
     fn sqlite3_value_double(_: *mut sqlite3_value) -> ::core::ffi::c_double;
     fn sqlite3_value_int64(_: *mut sqlite3_value) -> sqlite3_int64;
@@ -505,22 +472,14 @@ extern "C" {
         _: *mut sqlite3_context,
         _: *const ::core::ffi::c_char,
         _: ::core::ffi::c_int,
-        _: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+        _: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
     );
     fn sqlite3_create_collation(
         _: *mut sqlite3,
         zName: *const ::core::ffi::c_char,
         eTextRep: ::core::ffi::c_int,
         pArg: *mut ::core::ffi::c_void,
-        xCompare: Option<
-            unsafe extern "C" fn(
-                *mut ::core::ffi::c_void,
-                ::core::ffi::c_int,
-                *const ::core::ffi::c_void,
-                ::core::ffi::c_int,
-                *const ::core::ffi::c_void,
-            ) -> ::core::ffi::c_int,
-        >,
+        xCompare: php_zend_layout::OptExternFn5<*mut ::core::ffi::c_void, ::core::ffi::c_int, *const ::core::ffi::c_void, ::core::ffi::c_int, *const ::core::ffi::c_void, ::core::ffi::c_int>,
     ) -> ::core::ffi::c_int;
     fn sqlite3_db_handle(_: *mut sqlite3_stmt) -> *mut sqlite3;
     fn sqlite3_load_extension(
@@ -2610,7 +2569,7 @@ unsafe extern "C" fn sqlite3_do_callback(
                             (*str).len as ::core::ffi::c_int,
                             ::core::mem::transmute::<
                                 isize,
-                                Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+                                php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
                             >(
                                 -(1 as ::core::ffi::c_int) as isize
                             ),
@@ -3677,18 +3636,8 @@ pub unsafe extern "C" fn zim_SQLite3Stmt_close(
         &raw mut (*(*stmt_obj).db_obj).free_list,
         stmt_obj as *mut ::core::ffi::c_void,
         ::core::mem::transmute::<
-            Option<
-                unsafe extern "C" fn(
-                    *mut *mut php_sqlite3_stmt,
-                    *mut php_sqlite3_stmt,
-                ) -> ::core::ffi::c_int,
-            >,
-            Option<
-                unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
-            >,
+            php_zend_layout::OptExternFn2<*mut *mut php_sqlite3_stmt, *mut php_sqlite3_stmt, ::core::ffi::c_int>,
+            php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
         >(Some(
             php_sqlite3_compare_stmt_free
                ,
@@ -4191,9 +4140,7 @@ unsafe extern "C" fn php_sqlite3_bind_params(
                                     (*buffer).len as ::core::ffi::c_int,
                                     ::core::mem::transmute::<
                                         isize,
-                                        Option<
-                                            unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
-                                        >,
+                                        php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
                                     >(
                                         -(1 as ::core::ffi::c_int) as isize
                                     ),
@@ -4241,7 +4188,7 @@ unsafe extern "C" fn php_sqlite3_bind_params(
                                 (*str).len as ::core::ffi::c_int,
                                 ::core::mem::transmute::<
                                     isize,
-                                    Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+                                    php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
                                 >(
                                     -(1 as ::core::ffi::c_int) as isize
                                 ),
@@ -5470,18 +5417,8 @@ pub unsafe extern "C" fn zim_SQLite3Result_finalize(
             &raw mut (*(*result_obj).db_obj).free_list,
             (*result_obj).stmt_obj as *mut ::core::ffi::c_void,
             ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut *mut php_sqlite3_stmt,
-                        *mut php_sqlite3_stmt,
-                    ) -> ::core::ffi::c_int,
-                >,
-                Option<
-                    unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> ::core::ffi::c_int,
-                >,
+                php_zend_layout::OptExternFn2<*mut *mut php_sqlite3_stmt, *mut php_sqlite3_stmt, ::core::ffi::c_int>,
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
             >(Some(
                 php_sqlite3_compare_stmt_free
                    ,
@@ -5883,18 +5820,8 @@ unsafe extern "C" fn php_sqlite3_stmt_object_free_storage(mut object: *mut zend_
             &raw mut (*(*intern).db_obj).free_list,
             intern as *mut ::core::ffi::c_void,
             ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut *mut php_sqlite3_stmt,
-                        *mut php_sqlite3_stmt,
-                    ) -> ::core::ffi::c_int,
-                >,
-                Option<
-                    unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> ::core::ffi::c_int,
-                >,
+                php_zend_layout::OptExternFn2<*mut *mut php_sqlite3_stmt, *mut php_sqlite3_stmt, ::core::ffi::c_int>,
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
             >(Some(
                 php_sqlite3_compare_stmt_free
                    ,
@@ -5929,7 +5856,7 @@ unsafe extern "C" fn php_sqlite3_object_new(
         &raw mut (*intern).free_list,
         ::core::mem::size_of::<*mut php_sqlite3_stmt>() as size_t,
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut *mut ::core::ffi::c_void) -> ()>,
+            php_zend_layout::OptExternFn1<*mut *mut ::core::ffi::c_void, ()>,
             llist_dtor_func_t,
         >(Some(
             php_sqlite3_free_list_dtor,
@@ -6151,8 +6078,8 @@ pub static mut sqlite3_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const sqlite3_globals as *mut zend_sqlite3_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_sqlite3_globals) -> ()>,
-            Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_sqlite3_globals, ()>,
+            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
         >(Some(
             zm_globals_ctor_sqlite3,
         )),

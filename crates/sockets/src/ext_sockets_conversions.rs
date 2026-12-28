@@ -927,14 +927,7 @@ pub unsafe extern "C" fn allocations_dispose(mut allocations: *mut *mut zend_lli
 }
 unsafe extern "C" fn from_array_iterate(
     mut arr: *const zval,
-    mut func: Option<
-        unsafe extern "C" fn(
-            *mut zval,
-            ::core::ffi::c_uint,
-            *mut *mut ::core::ffi::c_void,
-            *mut ser_context,
-        ) -> (),
-    >,
+    mut func: php_zend_layout::OptExternFn4<*mut zval, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void, *mut ser_context, ()>,
     mut args: *mut *mut ::core::ffi::c_void,
     mut ctx: *mut ser_context,
 ) -> ::core::ffi::c_uint {

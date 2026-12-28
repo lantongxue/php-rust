@@ -714,9 +714,7 @@ pub type zend_snmp_globals = _zend_snmp_globals;
 pub struct _zend_snmp_globals {
     pub valueretrieval: ::core::ffi::c_int,
 }
-pub type php_snmp_write_t = Option<
-    unsafe extern "C" fn(*mut php_snmp_object, *mut zval) -> ::core::ffi::c_int,
->;
+pub type php_snmp_write_t = php_zend_layout::OptExternFn2<*mut php_snmp_object, *mut zval, ::core::ffi::c_int>;
 pub type php_snmp_object = _php_snmp_object;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -746,14 +744,7 @@ pub struct snmp_session {
     pub remote_port: u_short,
     pub localname: *mut ::core::ffi::c_char,
     pub local_port: u_short,
-    pub authenticator: Option<
-        unsafe extern "C" fn(
-            *mut u_char,
-            *mut size_t,
-            *mut u_char,
-            size_t,
-        ) -> *mut u_char,
-    >,
+    pub authenticator: php_zend_layout::OptExternFn4<*mut u_char, *mut size_t, *mut u_char, size_t, *mut u_char>,
     pub callback: netsnmp_callback,
     pub callback_magic: *mut ::core::ffi::c_void,
     pub s_errno: ::core::ffi::c_int,
@@ -923,15 +914,7 @@ pub struct netsnmp_trap_stats_s {
     pub sent_last_timeout: u_long,
 }
 pub type oid = ::core::ffi::c_ulong;
-pub type netsnmp_callback = Option<
-    unsafe extern "C" fn(
-        ::core::ffi::c_int,
-        *mut netsnmp_session,
-        ::core::ffi::c_int,
-        *mut netsnmp_pdu,
-        *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int,
->;
+pub type netsnmp_callback = php_zend_layout::OptExternFn5<::core::ffi::c_int, *mut netsnmp_session, ::core::ffi::c_int, *mut netsnmp_pdu, *mut ::core::ffi::c_void, ::core::ffi::c_int>;
 pub type netsnmp_pdu = snmp_pdu;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -987,7 +970,7 @@ pub struct variable_list {
     pub name_loc: [oid; 128],
     pub buf: [u_char; 40],
     pub data: *mut ::core::ffi::c_void,
-    pub dataFreeHook: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+    pub dataFreeHook: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
     pub index: ::core::ffi::c_int,
 }
 #[derive(Copy, Clone)]
@@ -1017,9 +1000,7 @@ pub struct _ptp_snmp_prop_handler {
     pub read_func: php_snmp_read_t,
     pub write_func: php_snmp_write_t,
 }
-pub type php_snmp_read_t = Option<
-    unsafe extern "C" fn(*mut php_snmp_object, *mut zval) -> ::core::ffi::c_int,
->;
+pub type php_snmp_read_t = php_zend_layout::OptExternFn2<*mut php_snmp_object, *mut zval, ::core::ffi::c_int>;
 pub type php_snmp_session = snmp_session;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1087,27 +1068,8 @@ pub struct tree {
     pub varbinds: *mut varbind_list,
     pub hint: *mut ::core::ffi::c_char,
     pub units: *mut ::core::ffi::c_char,
-    pub printomat: Option<
-        unsafe extern "C" fn(
-            *mut *mut u_char,
-            *mut size_t,
-            *mut size_t,
-            ::core::ffi::c_int,
-            *const netsnmp_variable_list,
-            *const enum_list,
-            *const ::core::ffi::c_char,
-            *const ::core::ffi::c_char,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub printer: Option<
-        unsafe extern "C" fn(
-            *mut ::core::ffi::c_char,
-            *const netsnmp_variable_list,
-            *const enum_list,
-            *const ::core::ffi::c_char,
-            *const ::core::ffi::c_char,
-        ) -> (),
-    >,
+    pub printomat: php_zend_layout::OptExternFn8<*mut *mut u_char, *mut size_t, *mut size_t, ::core::ffi::c_int, *const netsnmp_variable_list, *const enum_list, *const ::core::ffi::c_char, *const ::core::ffi::c_char, ::core::ffi::c_int>,
+    pub printer: php_zend_layout::OptExternFn5<*mut ::core::ffi::c_char, *const netsnmp_variable_list, *const enum_list, *const ::core::ffi::c_char, *const ::core::ffi::c_char, ()>,
     pub description: *mut ::core::ffi::c_char,
     pub reference: *mut ::core::ffi::c_char,
     pub reported: ::core::ffi::c_int,
@@ -7216,8 +7178,8 @@ pub static mut snmp_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const snmp_globals as *mut zend_snmp_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_snmp_globals) -> ()>,
-            Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_snmp_globals, ()>,
+            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_ctor_snmp

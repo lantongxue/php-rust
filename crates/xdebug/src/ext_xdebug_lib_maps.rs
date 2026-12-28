@@ -15,12 +15,7 @@ extern "C" {
     fn xdebug_hash_apply(
         h: *mut xdebug_hash,
         user: *mut ::core::ffi::c_void,
-        cb: Option<
-            unsafe extern "C" fn(
-                *mut ::core::ffi::c_void,
-                *mut xdebug_hash_element,
-            ) -> (),
-        >,
+        cb: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut xdebug_hash_element, ()>,
     );
     fn xdebug_str_free(s: *mut xdebug_str);
     fn xdebug_sprintf(fmt: *const ::core::ffi::c_char, ...) -> *mut ::core::ffi::c_char;
@@ -42,12 +37,7 @@ extern "C" {
     fn php_glob(
         _: *const ::core::ffi::c_char,
         _: ::core::ffi::c_int,
-        _: Option<
-            unsafe extern "C" fn(
-                *const ::core::ffi::c_char,
-                ::core::ffi::c_int,
-            ) -> ::core::ffi::c_int,
-        >,
+        _: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,
         _: *mut php_glob_t,
     ) -> ::core::ffi::c_int;
     fn php_globfree(_: *mut php_glob_t);

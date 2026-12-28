@@ -580,13 +580,7 @@ pub unsafe extern "C" fn xdebug_filter_run_internal(
         op_array: ::core::ptr::null_mut::<zend_op_array>(),
         soap_error_cb: None,
     };
-    let mut filter_to_run: Option<
-        unsafe extern "C" fn(
-            *mut function_stack_entry,
-            *mut ::core::ffi::c_uchar,
-            *mut ::core::ffi::c_char,
-        ) -> ::core::ffi::c_int,
-    > = None;
+    let mut filter_to_run: php_zend_layout::OptExternFn3<*mut function_stack_entry, *mut ::core::ffi::c_uchar, *mut ::core::ffi::c_char, ::core::ffi::c_int> = None;
     le = (*filters).head;
     match type_0 {
         XDEBUG_PATH_INCLUDE => {

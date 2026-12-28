@@ -77,14 +77,7 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> *mut zend_string;
-    static mut zend_error_cb: Option<
-        unsafe extern "C" fn(
-            ::core::ffi::c_int,
-            *mut zend_string,
-            uint32_t,
-            *mut zend_string,
-        ) -> (),
-    >;
+    static mut zend_error_cb: php_zend_layout::OptExternFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()>;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_throw_error(
         exception_ce: *mut zend_class_entry,
@@ -1969,25 +1962,11 @@ pub static mut soap_globals: zend_soap_globals = _zend_soap_globals {
     ref_map: ::core::ptr::null::<HashTable>() as *mut HashTable,
     decode_depth: 0,
 };
-static mut old_error_handler: Option<
-    unsafe extern "C" fn(
-        ::core::ffi::c_int,
-        *mut zend_string,
-        uint32_t,
-        *mut zend_string,
-    ) -> (),
-> = None;
+static mut old_error_handler: php_zend_layout::OptExternFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()> = None;
 extern "C" {
     // Round 610: Xdebug's error cb, to avoid capturing it as
     // soap's old handler (see zm_startup_soap).
-    static mut xdebug_new_error_cb: Option<
-        unsafe extern "C" fn(
-            ::core::ffi::c_int,
-            *mut zend_string,
-            uint32_t,
-            *mut zend_string,
-        ) -> (),
-    >;
+    static mut xdebug_new_error_cb: php_zend_layout::OptExternFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()>;
 }
 static mut soap_deps: [zend_module_dep; 4] = [
     _zend_module_dep {

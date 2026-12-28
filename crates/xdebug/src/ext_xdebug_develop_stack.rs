@@ -193,13 +193,7 @@ extern "C" {
     fn xdebug_hash_apply_with_argument(
         h: *mut xdebug_hash,
         user: *mut ::core::ffi::c_void,
-        cb: Option<
-            unsafe extern "C" fn(
-                *mut ::core::ffi::c_void,
-                *mut xdebug_hash_element,
-                *mut ::core::ffi::c_void,
-            ) -> (),
-        >,
+        cb: php_zend_layout::OptExternFn3<*mut ::core::ffi::c_void, *mut xdebug_hash_element, *mut ::core::ffi::c_void, ()>,
         argument: *mut ::core::ffi::c_void,
     );
     fn xdebug_hash_destroy(h: *mut xdebug_hash);

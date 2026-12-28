@@ -621,12 +621,8 @@ pub struct _ze_xmlwriter_object {
 pub type xmlTextWriterPtr = *mut xmlTextWriter;
 pub type xmlTextWriter = _xmlTextWriter;
 pub type xmlChar = ::core::ffi::c_uchar;
-pub type xmlwriter_read_int_t = Option<
-    unsafe extern "C" fn(xmlTextWriterPtr) -> ::core::ffi::c_int,
->;
-pub type xmlwriter_read_one_char_t = Option<
-    unsafe extern "C" fn(xmlTextWriterPtr, *const xmlChar) -> ::core::ffi::c_int,
->;
+pub type xmlwriter_read_int_t = php_zend_layout::OptExternFn1<xmlTextWriterPtr, ::core::ffi::c_int>;
+pub type xmlwriter_read_one_char_t = php_zend_layout::OptExternFn2<xmlTextWriterPtr, *const xmlChar, ::core::ffi::c_int>;
 pub type xmlOutputBufferPtr = *mut xmlOutputBuffer;
 pub type xmlOutputBuffer = _xmlOutputBuffer;
 pub type _xmlOutputBuffer = php_xml_layout::Xmloutputbuffer<xmlOutputWriteCallback, xmlOutputCloseCallback, xmlCharEncodingHandlerPtr, xmlBufPtr>;

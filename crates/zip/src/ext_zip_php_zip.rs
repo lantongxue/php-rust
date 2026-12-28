@@ -345,12 +345,7 @@ extern "C" {
         namelist: *mut *mut *mut zend_string,
         flags: ::core::ffi::c_int,
         context: *mut php_stream_context,
-        compare: Option<
-            unsafe extern "C" fn(
-                *mut *const zend_string,
-                *mut *const zend_string,
-            ) -> ::core::ffi::c_int,
-        >,
+        compare: php_zend_layout::OptExternFn2<*mut *const zend_string, *mut *const zend_string, ::core::ffi::c_int>,
     ) -> ::core::ffi::c_int;
     fn php_register_url_stream_wrapper(
         protocol: *const ::core::ffi::c_char,
@@ -543,13 +538,13 @@ extern "C" {
         _: *mut zip_t,
         _: ::core::ffi::c_double,
         _: zip_progress_callback,
-        _: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+        _: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
         _: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
     fn zip_register_cancel_callback_with_state(
         _: *mut zip_t,
         _: zip_cancel_callback,
-        _: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+        _: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
         _: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
     fn zip_set_archive_comment(
@@ -626,12 +621,7 @@ extern "C" {
     fn php_glob(
         _: *const ::core::ffi::c_char,
         _: ::core::ffi::c_int,
-        _: Option<
-            unsafe extern "C" fn(
-                *const ::core::ffi::c_char,
-                ::core::ffi::c_int,
-            ) -> ::core::ffi::c_int,
-        >,
+        _: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,
         _: *mut php_glob_t,
     ) -> ::core::ffi::c_int;
     fn php_globfree(_: *mut php_glob_t);
@@ -1129,13 +1119,8 @@ pub struct _php_zip_archive {
     pub cancel_callback: zend_fcall_info_cache,
 }
 pub type zip_flags_t = zip_uint32_t;
-pub type zip_read_int_t = Option<unsafe extern "C" fn(*mut ze_zip_object) -> zend_long>;
-pub type zip_read_const_char_t = Option<
-    unsafe extern "C" fn(
-        *mut ze_zip_object,
-        *mut ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char,
->;
+pub type zip_read_int_t = php_zend_layout::OptExternFn1<*mut ze_zip_object, zend_long>;
+pub type zip_read_const_char_t = php_zend_layout::OptExternFn2<*mut ze_zip_object, *mut ::core::ffi::c_int, *mut ::core::ffi::c_char>;
 pub type zip_prop_handler = _zip_prop_handler;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1152,16 +1137,8 @@ pub struct zip_error {
     pub sys_err: ::core::ffi::c_int,
     pub str_0: *mut ::core::ffi::c_char,
 }
-pub type zip_cancel_callback = Option<
-    unsafe extern "C" fn(*mut zip_t, *mut ::core::ffi::c_void) -> ::core::ffi::c_int,
->;
-pub type zip_progress_callback = Option<
-    unsafe extern "C" fn(
-        *mut zip_t,
-        ::core::ffi::c_double,
-        *mut ::core::ffi::c_void,
-    ) -> (),
->;
+pub type zip_cancel_callback = php_zend_layout::OptExternFn2<*mut zip_t, *mut ::core::ffi::c_void, ::core::ffi::c_int>;
+pub type zip_progress_callback = php_zend_layout::OptExternFn3<*mut zip_t, ::core::ffi::c_double, *mut ::core::ffi::c_void, ()>;
 pub type zip_uint8_t = uint8_t;
 pub type zip_stat_t = zip_stat;
 #[derive(Copy, Clone)]
@@ -2338,20 +2315,10 @@ pub unsafe extern "C" fn php_zip_pcre(
         ::core::ptr::null_mut::<php_stream_context>(),
         ::core::mem::transmute::<
             *mut ::core::ffi::c_void,
-            Option<
-                unsafe extern "C" fn(
-                    *mut *const zend_string,
-                    *mut *const zend_string,
-                ) -> ::core::ffi::c_int,
-            >,
+            php_zend_layout::OptExternFn2<*mut *const zend_string, *mut *const zend_string, ::core::ffi::c_int>,
         >(
             ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut *const zend_string,
-                        *mut *const zend_string,
-                    ) -> ::core::ffi::c_int,
-                >,
+                php_zend_layout::OptExternFn2<*mut *const zend_string, *mut *const zend_string, ::core::ffi::c_int>,
                 *mut ::core::ffi::c_void,
             >(
                 Some(

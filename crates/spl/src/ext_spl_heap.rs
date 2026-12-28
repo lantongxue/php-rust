@@ -537,15 +537,9 @@ pub struct _spl_ptr_heap {
     pub max_size: size_t,
     pub elem_size: size_t,
 }
-pub type spl_ptr_heap_cmp_func = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *mut ::core::ffi::c_void,
-        *mut zval,
-    ) -> ::core::ffi::c_int,
->;
-pub type spl_ptr_heap_dtor_func = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
-pub type spl_ptr_heap_ctor_func = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
+pub type spl_ptr_heap_cmp_func = php_zend_layout::OptExternFn3<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, *mut zval, ::core::ffi::c_int>;
+pub type spl_ptr_heap_dtor_func = php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>;
+pub type spl_ptr_heap_ctor_func = php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>;
 pub type spl_heap_object = _spl_heap_object;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1528,7 +1522,7 @@ unsafe extern "C" fn spl_heap_object_get_debug_info(
     zend_hash_copy(
         debug_info,
         properties,
-        ::core::mem::transmute::<Option<unsafe extern "C" fn(*mut zval) -> ()>, copy_ctor_func_t>(
+        ::core::mem::transmute::<php_zend_layout::OptExternFn1<*mut zval, ()>, copy_ctor_func_t>(
             Some(zval_add_ref),
         ),
     );

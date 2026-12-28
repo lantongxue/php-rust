@@ -1579,7 +1579,7 @@ unsafe extern "C" fn spl_object_storage_debug_info(mut obj: *mut zend_object) ->
     zend_hash_copy(
         debug_info,
         props,
-        ::core::mem::transmute::<Option<unsafe extern "C" fn(*mut zval) -> ()>, copy_ctor_func_t>(
+        ::core::mem::transmute::<php_zend_layout::OptExternFn1<*mut zval, ()>, copy_ctor_func_t>(
             Some(zval_add_ref),
         ),
     );
@@ -1734,7 +1734,7 @@ unsafe extern "C" fn spl_object_storage_compare_objects(
         ))
         .storage,
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int>,
+            php_zend_layout::OptExternFn2<*mut zval, *mut zval, ::core::ffi::c_int>,
             compare_func_t,
         >(Some(
             spl_object_storage_compare_info

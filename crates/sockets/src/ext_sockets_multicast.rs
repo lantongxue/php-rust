@@ -470,26 +470,8 @@ unsafe extern "C" fn php_do_mcast_opt(
     let mut opt_ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut if_index: ::core::ffi::c_uint = 0;
     let mut retval: ::core::ffi::c_int = 0;
-    let mut mcast_req_fun: Option<
-        unsafe extern "C" fn(
-            *mut php_socket,
-            ::core::ffi::c_int,
-            *mut sockaddr,
-            socklen_t,
-            ::core::ffi::c_uint,
-        ) -> ::core::ffi::c_int,
-    > = None;
-    let mut mcast_sreq_fun: Option<
-        unsafe extern "C" fn(
-            *mut php_socket,
-            ::core::ffi::c_int,
-            *mut sockaddr,
-            socklen_t,
-            *mut sockaddr,
-            socklen_t,
-            ::core::ffi::c_uint,
-        ) -> ::core::ffi::c_int,
-    > = None;
+    let mut mcast_req_fun: php_zend_layout::OptExternFn5<*mut php_socket, ::core::ffi::c_int, *mut sockaddr, socklen_t, ::core::ffi::c_uint, ::core::ffi::c_int> = None;
+    let mut mcast_sreq_fun: php_zend_layout::OptExternFn7<*mut php_socket, ::core::ffi::c_int, *mut sockaddr, socklen_t, *mut sockaddr, socklen_t, ::core::ffi::c_uint, ::core::ffi::c_int> = None;
     match optname {
         PHP_MCAST_JOIN_GROUP => {
             mcast_req_fun = Some(

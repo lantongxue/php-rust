@@ -48,20 +48,8 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> *mut zend_string;
-    static mut zend_error_cb: Option<
-        unsafe extern "C" fn(
-            ::core::ffi::c_int,
-            *mut zend_string,
-            uint32_t,
-            *mut zend_string,
-        ) -> (),
-    >;
-    static mut zend_compile_file: Option<
-        unsafe extern "C" fn(
-            *mut zend_file_handle,
-            ::core::ffi::c_int,
-        ) -> *mut zend_op_array,
-    >;
+    static mut zend_error_cb: php_zend_layout::OptExternFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()>;
+    static mut zend_compile_file: php_zend_layout::OptExternFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
     static mut module_registry: HashTable;
     fn zend_read_property(
         scope: *mut zend_class_entry,
@@ -124,12 +112,8 @@ extern "C" {
     fn convert_to_long(op: *mut zval);
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
-    static mut zend_execute_ex: Option<
-        unsafe extern "C" fn(*mut zend_execute_data) -> (),
-    >;
-    static mut zend_execute_internal: Option<
-        unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
-    >;
+    static mut zend_execute_ex: php_zend_layout::OptExternFn1<*mut zend_execute_data, ()>;
+    static mut zend_execute_internal: php_zend_layout::OptExternFn2<*mut zend_execute_data, *mut zval, ()>;
     static zend_pass_function: zend_internal_function;
     fn zend_get_executed_filename_ex() -> *mut zend_string;
     fn zend_get_executed_lineno() -> uint32_t;
@@ -141,9 +125,7 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> *mut zend_object;
-    static mut zend_throw_exception_hook: Option<
-        unsafe extern "C" fn(*mut zend_object) -> (),
-    >;
+    static mut zend_throw_exception_hook: php_zend_layout::OptExternFn1<*mut zend_object, ()>;
     fn zend_is_unwind_exit(ex: *const zend_object) -> bool;
     fn zend_is_graceful_exit(ex: *const zend_object) -> bool;
     fn zend_get_parameter_attribute_str(
@@ -917,33 +899,13 @@ pub static mut orig_pcntl_fork_func: zif_handler = None;
 #[no_mangle]
 pub static mut orig_exit_func: zif_handler = None;
 #[no_mangle]
-pub static mut xdebug_old_error_cb: Option<
-    unsafe extern "C" fn(
-        ::core::ffi::c_int,
-        *mut zend_string,
-        uint32_t,
-        *mut zend_string,
-    ) -> (),
-> = None;
+pub static mut xdebug_old_error_cb: php_zend_layout::OptExternFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()> = None;
 #[no_mangle]
-pub static mut xdebug_new_error_cb: Option<
-    unsafe extern "C" fn(
-        ::core::ffi::c_int,
-        *mut zend_string,
-        uint32_t,
-        *mut zend_string,
-    ) -> (),
-> = None;
+pub static mut xdebug_new_error_cb: php_zend_layout::OptExternFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()> = None;
 #[no_mangle]
-pub static mut old_compile_file: Option<
-    unsafe extern "C" fn(*mut zend_file_handle, ::core::ffi::c_int) -> *mut zend_op_array,
-> = None;
-static mut xdebug_old_execute_ex: Option<
-    unsafe extern "C" fn(*mut zend_execute_data) -> (),
-> = None;
-static mut xdebug_old_execute_internal: Option<
-    unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
-> = None;
+pub static mut old_compile_file: php_zend_layout::OptExternFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array> = None;
+static mut xdebug_old_execute_ex: php_zend_layout::OptExternFn1<*mut zend_execute_data, ()> = None;
+static mut xdebug_old_execute_internal: php_zend_layout::OptExternFn2<*mut zend_execute_data, *mut zval, ()> = None;
 pub unsafe extern "C" fn xdebug_compile_file(
     mut file_handle: *mut zend_file_handle,
     mut type_0: ::core::ffi::c_int,
@@ -2619,7 +2581,7 @@ pub unsafe extern "C" fn xdebug_base_rinit() {
         xdebug_globals.globals.base.fiber_stacks = xdebug_hash_alloc(
             64 as ::core::ffi::c_int,
             ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut xdebug_fiber_entry) -> ()>,
+                php_zend_layout::OptExternFn1<*mut xdebug_fiber_entry, ()>,
                 xdebug_hash_dtor_t,
             >(Some(
                 xdebug_fiber_entry_dtor

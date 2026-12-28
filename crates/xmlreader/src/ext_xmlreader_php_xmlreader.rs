@@ -78,7 +78,7 @@ extern "C" {
         method_name: *mut zend_string,
         key: *const zval,
     ) -> *mut zend_function;
-    static mut zend_post_startup_cb: Option<unsafe extern "C" fn() -> zend_result>;
+    static mut zend_post_startup_cb: php_zend_layout::OptExternFn0<zend_result>;
     fn zend_throw_error(
         exception_ce: *mut zend_class_entry,
         format: *const ::core::ffi::c_char,
@@ -841,14 +841,10 @@ pub struct _xmlreader_prop_handler {
     pub read_char_func: xmlreader_read_const_char_t,
     pub type_0: ::core::ffi::c_int,
 }
-pub type xmlreader_read_const_char_t = Option<
-    unsafe extern "C" fn(xmlTextReaderPtr) -> *const ::core::ffi::c_uchar,
->;
+pub type xmlreader_read_const_char_t = php_zend_layout::OptExternFn1<xmlTextReaderPtr, *const ::core::ffi::c_uchar>;
 pub type xmlTextReaderPtr = *mut xmlTextReader;
 pub type xmlTextReader = _xmlTextReader;
-pub type xmlreader_read_int_t = Option<
-    unsafe extern "C" fn(xmlTextReaderPtr) -> ::core::ffi::c_int,
->;
+pub type xmlreader_read_int_t = php_zend_layout::OptExternFn1<xmlTextReaderPtr, ::core::ffi::c_int>;
 pub type xmlChar = ::core::ffi::c_uchar;
 pub type xmlreader_object = _xmlreader_object;
 #[derive(Copy, Clone)]
@@ -999,15 +995,8 @@ pub type xmlRelaxNGParserCtxt = _xmlRelaxNGParserCtxt;
 pub type xmlURI = _xmlURI;
 pub type _xmlURI = php_zend_layout::Xmluri;
 pub type xmlURIPtr = *mut xmlURI;
-pub type xmlreader_read_char_t = Option<
-    unsafe extern "C" fn(xmlTextReaderPtr) -> *mut ::core::ffi::c_uchar,
->;
-pub type xmlreader_read_one_char_t = Option<
-    unsafe extern "C" fn(
-        xmlTextReaderPtr,
-        *const ::core::ffi::c_uchar,
-    ) -> *mut ::core::ffi::c_uchar,
->;
+pub type xmlreader_read_char_t = php_zend_layout::OptExternFn1<xmlTextReaderPtr, *mut ::core::ffi::c_uchar>;
+pub type xmlreader_read_one_char_t = php_zend_layout::OptExternFn2<xmlTextReaderPtr, *const ::core::ffi::c_uchar, *mut ::core::ffi::c_uchar>;
 pub type C2RustUnnamed_15 = ::core::ffi::c_uint;
 pub type C2RustUnnamed_16 = ::core::ffi::c_uint;
 pub const _ZEND_TYPE_NULLABLE_BIT: ::core::ffi::c_uint = 0x2 as ::core::ffi::c_uint;
@@ -3326,7 +3315,7 @@ pub unsafe extern "C" fn zim_XMLReader_expand(
         return;
     };
 }
-static mut prev_zend_post_startup_cb: Option<unsafe extern "C" fn() -> zend_result> = None;
+static mut prev_zend_post_startup_cb: php_zend_layout::OptExternFn0<zend_result> = None;
 pub unsafe extern "C" fn xmlreader_fixup_temporaries() -> zend_result {
     if zend_observer_fcall_op_array_extension != -(1 as ::core::ffi::c_int) {
         xmlreader_open_fn.T = xmlreader_open_fn.T.wrapping_add(1);

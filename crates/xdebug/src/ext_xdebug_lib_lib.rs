@@ -690,7 +690,7 @@ pub unsafe extern "C" fn xdebug_library_rinit() {
     xdebug_globals.globals.library.trait_location_map = xdebug_hash_alloc(
         256 as ::core::ffi::c_int,
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_string) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_string, ()>,
             xdebug_hash_dtor_t,
         >(Some(zend_string_release)),
     );

@@ -484,7 +484,7 @@ pub unsafe extern "C" fn xdebug_trace_flamegraph_init(
     (*tmp_flamegraph_context).functions = xdebug_hash_alloc(
         64 as ::core::ffi::c_int,
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut flamegraph_function) -> ()>,
+            php_zend_layout::OptExternFn1<*mut flamegraph_function, ()>,
             xdebug_hash_dtor_t,
         >(Some(fg_function_dtor)),
     );

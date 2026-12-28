@@ -150,12 +150,7 @@ extern "C" {
     fn xdebug_hash_apply(
         h: *mut xdebug_hash,
         user: *mut ::core::ffi::c_void,
-        cb: Option<
-            unsafe extern "C" fn(
-                *mut ::core::ffi::c_void,
-                *mut xdebug_hash_element,
-            ) -> (),
-        >,
+        cb: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut xdebug_hash_element, ()>,
     );
     fn xdebug_hash_destroy(h: *mut xdebug_hash);
     fn xdebug_set_create(size: ::core::ffi::c_uint) -> *mut xdebug_set;
@@ -3378,7 +3373,7 @@ pub unsafe extern "C" fn xdebug_coverage_rinit() {
     xdebug_globals.globals.coverage.fiber_path_info_stacks = xdebug_hash_alloc(
         64 as ::core::ffi::c_int,
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut xdebug_fiber_entry) -> ()>,
+            php_zend_layout::OptExternFn1<*mut xdebug_fiber_entry, ()>,
             xdebug_hash_dtor_t,
         >(
             Some(

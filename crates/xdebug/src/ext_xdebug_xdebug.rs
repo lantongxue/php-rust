@@ -36,7 +36,7 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
     static mut zend_write: zend_write_func_t;
-    static mut zend_post_startup_cb: Option<unsafe extern "C" fn() -> zend_result>;
+    static mut zend_post_startup_cb: php_zend_layout::OptExternFn0<zend_result>;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_is_auto_global_str(name: *const ::core::ffi::c_char, len: size_t) -> bool;
     fn zend_register_ini_entries_ex(
@@ -658,12 +658,8 @@ pub struct _zend_extension {
     pub fcall_end_handler: fcall_end_handler_func_t,
     pub op_array_ctor: op_array_ctor_func_t,
     pub op_array_dtor: op_array_dtor_func_t,
-    pub api_no_check: Option<
-        unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int,
-    >,
-    pub build_id_check: Option<
-        unsafe extern "C" fn(*const ::core::ffi::c_char) -> ::core::ffi::c_int,
-    >,
+    pub api_no_check: php_zend_layout::OptExternFn1<::core::ffi::c_int, ::core::ffi::c_int>,
+    pub build_id_check: php_zend_layout::OptExternFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,
     pub op_array_persist_calc: op_array_persist_calc_func_t,
     pub op_array_persist: op_array_persist_func_t,
     pub reserved5: *mut ::core::ffi::c_void,
@@ -820,7 +816,7 @@ use php_zend_helpers::zend_string_release;
 pub const PHP_INI_SYSTEM: ::core::ffi::c_int = ZEND_INI_SYSTEM;
 pub const PHP_INI_STAGE_ACTIVATE: ::core::ffi::c_int = ZEND_INI_STAGE_ACTIVATE;
 pub const ZEND_EXTENSION_API_NO: ::core::ffi::c_int = 420250925 as ::core::ffi::c_int;
-static mut xdebug_orig_post_startup_cb: Option<unsafe extern "C" fn() -> zend_result> = None;
+static mut xdebug_orig_post_startup_cb: php_zend_layout::OptExternFn0<zend_result> = None;
 #[no_mangle]
 pub static mut zend_xdebug_initialised: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[no_mangle]
@@ -2336,9 +2332,9 @@ pub unsafe extern "C" fn xdebug_zend_startup(
 }
 unsafe extern "C" fn xdebug_post_startup() -> zend_result {
     if xdebug_orig_post_startup_cb.is_some() {
-        let mut cb: Option<unsafe extern "C" fn() -> ::core::ffi::c_int> = ::core::mem::transmute::<
-            Option<unsafe extern "C" fn() -> zend_result>,
-            Option<unsafe extern "C" fn() -> ::core::ffi::c_int>,
+        let mut cb: php_zend_layout::OptExternFn0<::core::ffi::c_int> = ::core::mem::transmute::<
+            php_zend_layout::OptExternFn0<zend_result>,
+            php_zend_layout::OptExternFn0<::core::ffi::c_int>,
         >(xdebug_orig_post_startup_cb);
         xdebug_orig_post_startup_cb = None;
         if cb.expect("non-null function pointer")() != SUCCESS as ::core::ffi::c_int {

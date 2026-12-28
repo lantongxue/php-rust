@@ -428,9 +428,7 @@ pub type _xdebug_xml_text_node = php_zend_layout::XdebugXmlTextNode;
 #[repr(C)]
 pub struct xdebug_ctrl_cmd {
     pub name: *const ::core::ffi::c_char,
-    pub handler: Option<
-        unsafe extern "C" fn(*mut *mut xdebug_xml_node, *mut xdebug_dbgp_arg) -> (),
-    >,
+    pub handler: php_zend_layout::OptExternFn2<*mut *mut xdebug_xml_node, *mut xdebug_dbgp_arg, ()>,
     pub flags: ::core::ffi::c_int,
 }
 #[derive(Copy, Clone)]

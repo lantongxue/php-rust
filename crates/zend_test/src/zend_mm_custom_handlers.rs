@@ -45,29 +45,19 @@ extern "C" {
     fn zend_mm_is_custom_heap(new_heap: *mut zend_mm_heap) -> bool;
     fn zend_mm_set_custom_handlers_ex(
         heap: *mut zend_mm_heap,
-        _malloc: Option<unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void>,
-        _free: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
-        _realloc: Option<
-            unsafe extern "C" fn(
-                *mut ::core::ffi::c_void,
-                size_t,
-            ) -> *mut ::core::ffi::c_void,
-        >,
-        _gc: Option<unsafe extern "C" fn() -> size_t>,
-        _shutdown: Option<unsafe extern "C" fn(bool, bool) -> ()>,
+        _malloc: php_zend_layout::OptExternFn1<size_t, *mut ::core::ffi::c_void>,
+        _free: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+        _realloc: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void>,
+        _gc: php_zend_layout::OptExternFn0<size_t>,
+        _shutdown: php_zend_layout::OptExternFn2<bool, bool, ()>,
     );
     fn zend_mm_get_custom_handlers_ex(
         heap: *mut zend_mm_heap,
-        _malloc: *mut Option<unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void>,
-        _free: *mut Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
-        _realloc: *mut Option<
-            unsafe extern "C" fn(
-                *mut ::core::ffi::c_void,
-                size_t,
-            ) -> *mut ::core::ffi::c_void,
-        >,
-        _gc: *mut Option<unsafe extern "C" fn() -> size_t>,
-        _shutdown: *mut Option<unsafe extern "C" fn(bool, bool) -> ()>,
+        _malloc: *mut php_zend_layout::OptExternFn1<size_t, *mut ::core::ffi::c_void>,
+        _free: *mut php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+        _realloc: *mut php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void>,
+        _gc: *mut php_zend_layout::OptExternFn0<size_t>,
+        _shutdown: *mut php_zend_layout::OptExternFn2<bool, bool, ()>,
     );
     static mut zend_test_globals: zend_zend_test_globals;
 }

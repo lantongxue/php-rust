@@ -672,14 +672,9 @@ pub type xmlChar = ::core::ffi::c_uchar;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct XML_Memory_Handling_Suite {
-    pub malloc_fcn: Option<unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void>,
-    pub realloc_fcn: Option<
-        unsafe extern "C" fn(
-            *mut ::core::ffi::c_void,
-            size_t,
-        ) -> *mut ::core::ffi::c_void,
-    >,
-    pub free_fcn: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+    pub malloc_fcn: php_zend_layout::OptExternFn1<size_t, *mut ::core::ffi::c_void>,
+    pub realloc_fcn: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void>,
+    pub free_fcn: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
 }
 pub const PHP_XML_OPTION_PARSE_HUGE: php_xml_option = 5;
 pub const PHP_XML_OPTION_SKIP_WHITE: php_xml_option = 4;
@@ -956,12 +951,8 @@ pub type internalSubsetSAXFunc = php_zend_layout::InternalSubsetSAXFunc<xmlChar>
 #[repr(C)]
 pub struct xml_encoding {
     pub name: *mut XML_Char,
-    pub decoding_function: Option<
-        unsafe extern "C" fn(::core::ffi::c_ushort) -> ::core::ffi::c_char,
-    >,
-    pub encoding_function: Option<
-        unsafe extern "C" fn(::core::ffi::c_uchar) -> ::core::ffi::c_ushort,
-    >,
+    pub decoding_function: php_zend_layout::OptExternFn1<::core::ffi::c_ushort, ::core::ffi::c_char>,
+    pub encoding_function: php_zend_layout::OptExternFn1<::core::ffi::c_uchar, ::core::ffi::c_ushort>,
 }
 pub const XML_PARSE_HUGE: C2RustUnnamed_15 = 524288;
 pub type C2RustUnnamed_15 = ::core::ffi::c_uint;
@@ -1324,8 +1315,8 @@ pub static mut xml_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const xml_globals as *mut zend_xml_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_xml_globals) -> ()>,
-            Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_xml_globals, ()>,
+            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_ctor_xml,
@@ -1831,9 +1822,7 @@ unsafe extern "C" fn xml_utf8_decode(
 ) -> *mut zend_string {
     let mut pos: size_t = 0 as size_t;
     let mut c: ::core::ffi::c_uint = 0;
-    let mut decoder: Option<
-        unsafe extern "C" fn(::core::ffi::c_ushort) -> ::core::ffi::c_char,
-    > = None;
+    let mut decoder: php_zend_layout::OptExternFn1<::core::ffi::c_ushort, ::core::ffi::c_char> = None;
     let mut enc: *const xml_encoding = xml_get_encoding(encoding);
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if php_zend_type_core::ptr_is_present(enc.is_null()) {

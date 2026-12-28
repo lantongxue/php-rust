@@ -2099,7 +2099,7 @@ unsafe extern "C" fn spl_array_get_debug_info(mut obj: *mut zend_object) -> *mut
         zend_hash_copy(
             debug_info,
             properties,
-            ::core::mem::transmute::<Option<unsafe extern "C" fn(*mut zval) -> ()>, copy_ctor_func_t>(
+            ::core::mem::transmute::<php_zend_layout::OptExternFn1<*mut zval, ()>, copy_ctor_func_t>(
                 Some(zval_add_ref),
             ),
         );

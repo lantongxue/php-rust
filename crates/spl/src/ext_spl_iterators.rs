@@ -784,9 +784,7 @@ pub type C2RustUnnamed_22 = ::core::ffi::c_uint;
 pub type C2RustUnnamed_23 = ::core::ffi::c_uint;
 pub const CIT_HAS_CHILDREN: C2RustUnnamed_23 = 131072;
 pub type C2RustUnnamed_24 = ::core::ffi::c_uint;
-pub type spl_iterator_apply_func_t = Option<
-    unsafe extern "C" fn(*mut zend_object_iterator, *mut ::core::ffi::c_void) -> ::core::ffi::c_int,
->;
+pub type spl_iterator_apply_func_t = php_zend_layout::OptExternFn2<*mut zend_object_iterator, *mut ::core::ffi::c_void, ::core::ffi::c_int>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct spl_iterator_apply_info {

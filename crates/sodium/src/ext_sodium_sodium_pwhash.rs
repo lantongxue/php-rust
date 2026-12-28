@@ -271,19 +271,11 @@ pub type zend_constant = _zend_constant;
 #[repr(C)]
 pub struct _php_password_algo {
     pub name: *const ::core::ffi::c_char,
-    pub hash: Option<
-        unsafe extern "C" fn(*const zend_string, *mut zend_array) -> *mut zend_string,
-    >,
-    pub verify: Option<
-        unsafe extern "C" fn(*const zend_string, *const zend_string) -> bool,
-    >,
-    pub needs_rehash: Option<
-        unsafe extern "C" fn(*const zend_string, *mut zend_array) -> bool,
-    >,
-    pub get_info: Option<
-        unsafe extern "C" fn(*mut zval, *const zend_string) -> ::core::ffi::c_int,
-    >,
-    pub valid: Option<unsafe extern "C" fn(*const zend_string) -> bool>,
+    pub hash: php_zend_layout::OptExternFn2<*const zend_string, *mut zend_array, *mut zend_string>,
+    pub verify: php_zend_layout::OptExternFn2<*const zend_string, *const zend_string, bool>,
+    pub needs_rehash: php_zend_layout::OptExternFn2<*const zend_string, *mut zend_array, bool>,
+    pub get_info: php_zend_layout::OptExternFn2<*mut zval, *const zend_string, ::core::ffi::c_int>,
+    pub valid: php_zend_layout::OptExternFn1<*const zend_string, bool>,
 }
 pub type php_password_algo = _php_password_algo;
 pub const SIZE_MAX: ::core::ffi::c_ulong = 18446744073709551615 as ::core::ffi::c_ulong;

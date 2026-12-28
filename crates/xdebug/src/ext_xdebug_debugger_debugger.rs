@@ -773,9 +773,7 @@ pub const XDEBUG_HIT_DISABLED: ::core::ffi::c_int = 0;
 pub const XDEBUG_HIT_GREATER_EQUAL: ::core::ffi::c_int = 1;
 pub const XDEBUG_HIT_EQUAL: ::core::ffi::c_int = 2;
 pub const XDEBUG_HIT_MOD: ::core::ffi::c_int = 3;
-static mut xdebug_orig_ub_write: Option<
-    unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> size_t,
-> = None;
+static mut xdebug_orig_ub_write: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, size_t, size_t> = None;
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_init_debugger_globals(
     mut xg: *mut xdebug_debugger_globals_t,
@@ -2115,7 +2113,7 @@ pub unsafe extern "C" fn xdebug_debugger_rinit() {
     xdebug_globals.globals.debugger.breakable_lines_map = xdebug_hash_alloc(
         2048 as ::core::ffi::c_int,
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut xdebug_lines_list) -> ()>,
+            php_zend_layout::OptExternFn1<*mut xdebug_lines_list, ()>,
             xdebug_hash_dtor_t,
         >(
             Some(

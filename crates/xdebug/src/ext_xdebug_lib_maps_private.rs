@@ -570,7 +570,7 @@ pub unsafe extern "C" fn xdebug_path_mapping_ctor(
         (*tmp).m.line_ranges = xdebug_vector_alloc(
             ::core::mem::size_of::<xdebug_path_map_range>() as size_t,
             ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut xdebug_path_map_range) -> ()>,
+                php_zend_layout::OptExternFn1<*mut xdebug_path_map_range, ()>,
                 xdebug_vector_dtor,
             >(
                 Some(

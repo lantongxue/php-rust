@@ -816,11 +816,11 @@ unsafe extern "C" fn php_zlib_filter_create(
     }
     (*data).strm.opaque = data as voidpf;
     (*data).strm.zalloc = ::core::mem::transmute::<
-        Option<unsafe extern "C" fn(voidpf, uInt, uInt) -> voidpf>,
+        php_zend_layout::OptExternFn3<voidpf, uInt, uInt, voidpf>,
         alloc_func,
     >(Some(php_zlib_alloc));
     (*data).strm.zfree = ::core::mem::transmute::<
-        Option<unsafe extern "C" fn(voidpf, voidpf) -> ()>,
+        php_zend_layout::OptExternFn2<voidpf, voidpf, ()>,
         free_func,
     >(Some(php_zlib_free));
     (*data).inbuf_len = 0x8000 as size_t;
