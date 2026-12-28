@@ -1161,30 +1161,130 @@ pub const FPM_EXIT_OK: ::core::ffi::c_int = EX_OK;
 pub const FPM_EXIT_USAGE: ::core::ffi::c_int = EX_USAGE;
 pub const FPM_EXIT_SOFTWARE: ::core::ffi::c_int = EX_SOFTWARE;
 pub const FPM_EXIT_CONFIG: ::core::ffi::c_int = EX_CONFIG;
-static mut arginfo_fastcgi_finish_request: [zend_internal_arg_info; 1] = [_zend_internal_arg_info {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    type_0: zend_type {
-        ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-        type_mask: 0,
-    },
-    default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 1];
-static mut arginfo_apache_request_headers: [zend_internal_arg_info; 1] = [_zend_internal_arg_info {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    type_0: zend_type {
-        ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-        type_mask: 0,
-    },
-    default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 1];
-static mut arginfo_fpm_get_status: [zend_internal_arg_info; 1] = [_zend_internal_arg_info {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    type_0: zend_type {
-        ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-        type_mask: 0,
-    },
-    default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 1];
+static arginfo_fastcgi_finish_request: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([
+        _zend_internal_arg_info {
+            name: ::core::ptr::null::<::core::ffi::c_char>(),
+            type_0: zend_type {
+                ptr: NULL_2,
+                type_mask: (if 18 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 18 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 18 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                })
+                    | (if false {
+                        0x2 as uint32_t
+                    } else {
+                        0 as uint32_t
+                    })
+                    | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                        | (if false {
+                            (1 as ::core::ffi::c_int)
+                                << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                        } else {
+                            0 as ::core::ffi::c_int
+                        })
+                        | (if false {
+                            (1 as ::core::ffi::c_int)
+                                << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                        } else {
+                            0 as ::core::ffi::c_int
+                        })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+    ]);
+static arginfo_apache_request_headers: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([
+        _zend_internal_arg_info {
+            name: ::core::ptr::null::<::core::ffi::c_char>(),
+            type_0: zend_type {
+                ptr: NULL_2,
+                type_mask: (if 7 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 7 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 7 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                })
+                    | (if false {
+                        0x2 as uint32_t
+                    } else {
+                        0 as uint32_t
+                    })
+                    | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                        | (if false {
+                            (1 as ::core::ffi::c_int)
+                                << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                        } else {
+                            0 as ::core::ffi::c_int
+                        })
+                        | (if false {
+                            (1 as ::core::ffi::c_int)
+                                << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                        } else {
+                            0 as ::core::ffi::c_int
+                        })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+    ]);
+static arginfo_fpm_get_status: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([
+        _zend_internal_arg_info {
+            name: ::core::ptr::null::<::core::ffi::c_char>(),
+            type_0: zend_type {
+                ptr: NULL_2,
+                type_mask: ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                    | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                    | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                        | (if false {
+                            (1 as ::core::ffi::c_int)
+                                << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                        } else {
+                            0 as ::core::ffi::c_int
+                        })
+                        | (if false {
+                            (1 as ::core::ffi::c_int)
+                                << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                        } else {
+                            0 as ::core::ffi::c_int
+                        }))) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+    ]);
 static mut ext_functions: [zend_function_entry; 5] = [_zend_function_entry {
     fname: ::core::ptr::null::<::core::ffi::c_char>(),
     handler: None,
@@ -6022,130 +6122,6 @@ pub fn fpm_main_entry() {
     }
 }
 unsafe extern "C" fn run_static_initializers() {
-    arginfo_fastcgi_finish_request = [
-        _zend_internal_arg_info {
-            name: ::core::ptr::null::<::core::ffi::c_char>(),
-            type_0: zend_type {
-                ptr: NULL_2,
-                type_mask: (if 18 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 18 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 18 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                })
-                    | (if false {
-                        0x2 as uint32_t
-                    } else {
-                        0 as uint32_t
-                    })
-                    | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if false {
-                            (1 as ::core::ffi::c_int)
-                                << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                        } else {
-                            0 as ::core::ffi::c_int
-                        })
-                        | (if false {
-                            (1 as ::core::ffi::c_int)
-                                << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                        } else {
-                            0 as ::core::ffi::c_int
-                        })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-    ];
-    arginfo_apache_request_headers = [
-        _zend_internal_arg_info {
-            name: ::core::ptr::null::<::core::ffi::c_char>(),
-            type_0: zend_type {
-                ptr: NULL_2,
-                type_mask: (if 7 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 7 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 7 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                })
-                    | (if false {
-                        0x2 as uint32_t
-                    } else {
-                        0 as uint32_t
-                    })
-                    | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if false {
-                            (1 as ::core::ffi::c_int)
-                                << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                        } else {
-                            0 as ::core::ffi::c_int
-                        })
-                        | (if false {
-                            (1 as ::core::ffi::c_int)
-                                << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                        } else {
-                            0 as ::core::ffi::c_int
-                        })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-    ];
-    arginfo_fpm_get_status = [
-        _zend_internal_arg_info {
-            name: ::core::ptr::null::<::core::ffi::c_char>(),
-            type_0: zend_type {
-                ptr: NULL_2,
-                type_mask: ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                    | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                    | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if false {
-                            (1 as ::core::ffi::c_int)
-                                << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                        } else {
-                            0 as ::core::ffi::c_int
-                        })
-                        | (if false {
-                            (1 as ::core::ffi::c_int)
-                                << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                        } else {
-                            0 as ::core::ffi::c_int
-                        }))) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-    ];
     ext_functions = [
         _zend_function_entry {
             fname: b"fastcgi_finish_request\0" as *const u8
@@ -6154,7 +6130,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_fastcgi_finish_request
                    ,
             ),
-            arg_info: &raw const arginfo_fastcgi_finish_request
+            arg_info: &raw const arginfo_fastcgi_finish_request.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -6172,7 +6148,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_apache_request_headers
                    ,
             ),
-            arg_info: &raw const arginfo_apache_request_headers
+            arg_info: &raw const arginfo_apache_request_headers.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -6189,7 +6165,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_apache_request_headers
                    ,
             ),
-            arg_info: &raw const arginfo_apache_request_headers
+            arg_info: &raw const arginfo_apache_request_headers.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -6206,7 +6182,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_fpm_get_status
                    ,
             ),
-            arg_info: &raw const arginfo_fpm_get_status
+            arg_info: &raw const arginfo_fpm_get_status.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)

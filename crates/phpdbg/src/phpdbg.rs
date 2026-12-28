@@ -4809,206 +4809,7 @@ unsafe fn main_0(
     }
     return exit_status;
 }
-static mut arginfo_phpdbg_break_next: [zend_internal_arg_info; 1] = [_zend_internal_arg_info {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    type_0: zend_type {
-        ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-        type_mask: 0,
-    },
-    default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 1];
-static mut arginfo_phpdbg_break_file: [zend_internal_arg_info; 3] = [_zend_internal_arg_info {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    type_0: zend_type {
-        ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-        type_mask: 0,
-    },
-    default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 3];
-static mut arginfo_phpdbg_break_method: [zend_internal_arg_info; 3] = [_zend_internal_arg_info {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    type_0: zend_type {
-        ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-        type_mask: 0,
-    },
-    default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 3];
-static mut arginfo_phpdbg_break_function: [zend_internal_arg_info; 2] = [_zend_internal_arg_info {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    type_0: zend_type {
-        ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-        type_mask: 0,
-    },
-    default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 2];
-static mut arginfo_phpdbg_color: [zend_internal_arg_info; 3] = [_zend_internal_arg_info {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    type_0: zend_type {
-        ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-        type_mask: 0,
-    },
-    default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 3];
-static mut arginfo_phpdbg_prompt: [zend_internal_arg_info; 2] = [_zend_internal_arg_info {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    type_0: zend_type {
-        ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-        type_mask: 0,
-    },
-    default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 2];
-static mut arginfo_phpdbg_exec: [zend_internal_arg_info; 2] = [_zend_internal_arg_info {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    type_0: zend_type {
-        ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-        type_mask: 0,
-    },
-    default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 2];
-static mut arginfo_phpdbg_end_oplog: [zend_internal_arg_info; 2] = [_zend_internal_arg_info {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    type_0: zend_type {
-        ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-        type_mask: 0,
-    },
-    default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 2];
-static mut arginfo_phpdbg_get_executable: [zend_internal_arg_info; 2] = [_zend_internal_arg_info {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    type_0: zend_type {
-        ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-        type_mask: 0,
-    },
-    default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 2];
-static mut ext_functions: [zend_function_entry; 12] = [_zend_function_entry {
-    fname: ::core::ptr::null::<::core::ffi::c_char>(),
-    handler: None,
-    arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
-    num_args: 0,
-    flags: 0,
-    frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-    doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 12];
-unsafe fn register_phpdbg_symbols(mut module_number: ::core::ffi::c_int) {
-    zend_register_string_constant(
-        b"PHPDBG_VERSION\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        b"8.5.15-dev\0" as *const u8 as *const ::core::ffi::c_char,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"PHPDBG_COLOR_PROMPT\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        0 as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"PHPDBG_COLOR_NOTICE\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        2 as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"PHPDBG_COLOR_ERROR\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        1 as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-}
-#[inline]
-unsafe fn php_ini_builder_init(mut b: *mut php_ini_builder) {
-    (*b).value = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    (*b).length = 0 as size_t;
-}
-#[inline]
-unsafe fn php_ini_builder_deinit(mut b: *mut php_ini_builder) {
-    free((*b).value as *mut ::core::ffi::c_void);
-}
-#[inline]
-unsafe fn php_ini_builder_finish(
-    mut b: *mut php_ini_builder,
-) -> *mut ::core::ffi::c_char {
-    if php_zend_type_core::ptr_is_present((*b).value.is_null()) {
-        *(*b).value.offset((*b).length as isize) = '\0' as i32 as ::core::ffi::c_char;
-    }
-    return (*b).value;
-}
-pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;
-pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
-    ::core::ffi::c_void,
->();
-pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
-    ::core::ffi::c_void,
->();
-pub const NULL_1: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
-    ::core::ffi::c_void,
->();
-pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const E_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
-    << 0 as ::core::ffi::c_long;
-pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
-    << 1 as ::core::ffi::c_long;
-pub const E_PARSE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
-    << 2 as ::core::ffi::c_long;
-pub const E_CORE_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
-    << 4 as ::core::ffi::c_long;
-pub const E_COMPILE_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
-    << 6 as ::core::ffi::c_long;
-pub const E_USER_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
-    << 8 as ::core::ffi::c_long;
-pub const E_RECOVERABLE_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
-    << 12 as ::core::ffi::c_long;
-pub const E_FATAL_ERRORS: ::core::ffi::c_int = E_ERROR | E_CORE_ERROR | E_COMPILE_ERROR
-    | E_USER_ERROR | E_RECOVERABLE_ERROR | E_PARSE;
-pub const ZEND_MM_CHUNK_SIZE: size_t = (2 as ::core::ffi::c_int
-    * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;
-pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int = 4 as ::core::ffi::c_int
-    * 1024 as ::core::ffi::c_int;
-pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
-    .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
-pub const __S_IFREG: ::core::ffi::c_int = 0o100000 as ::core::ffi::c_int;
-pub const __S_IFLNK: ::core::ffi::c_int = 0o120000 as ::core::ffi::c_int;
-pub const SIG_DFL: __sighandler_t = None;
-pub const SIGINT: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-pub const SIGSEGV: ::core::ffi::c_int = 11;
-pub const SIGHUP: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub const SIGBUS: ::core::ffi::c_int = 7;
-pub fn phpdbg_main_entry() {
-    let mut args_strings: Vec<Vec<u8>> = ::std::env::args()
-        .map(|arg| {
-            ::std::ffi::CString::new(arg)
-                .expect("Failed to convert argument into CString.")
-                .into_bytes_with_nul()
-        })
-        .collect();
-    let mut args_ptrs: Vec<*mut ::core::ffi::c_char> = args_strings
-        .iter_mut()
-        .map(|arg| arg.as_mut_ptr() as *mut ::core::ffi::c_char)
-        .chain(::core::iter::once(::core::ptr::null_mut()))
-        .collect();
-    unsafe {
-        ::std::process::exit(
-            main_0(
-                (args_ptrs.len() - 1) as ::core::ffi::c_int,
-                args_ptrs.as_mut_ptr() as *mut *mut ::core::ffi::c_char,
-            ) as i32,
-        )
-    }
-}
-unsafe extern "C" fn run_static_initializers() {
-    arginfo_phpdbg_break_next = [
+static arginfo_phpdbg_break_next: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {
             name: ::core::ptr::null::<::core::ffi::c_char>(),
             type_0: zend_type {
@@ -5057,8 +4858,8 @@ unsafe extern "C" fn run_static_initializers() {
             },
             default_value: ::core::ptr::null::<::core::ffi::c_char>(),
         },
-    ];
-    arginfo_phpdbg_break_file = [
+    ]);
+static arginfo_phpdbg_break_file: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {
             name: 2 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
             type_0: zend_type {
@@ -5203,8 +5004,8 @@ unsafe extern "C" fn run_static_initializers() {
             },
             default_value: ::core::ptr::null::<::core::ffi::c_char>(),
         },
-    ];
-    arginfo_phpdbg_break_method = [
+    ]);
+static arginfo_phpdbg_break_method: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {
             name: 2 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
             type_0: zend_type {
@@ -5349,8 +5150,8 @@ unsafe extern "C" fn run_static_initializers() {
             },
             default_value: ::core::ptr::null::<::core::ffi::c_char>(),
         },
-    ];
-    arginfo_phpdbg_break_function = [
+    ]);
+static arginfo_phpdbg_break_function: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {
             name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
             type_0: zend_type {
@@ -5447,8 +5248,8 @@ unsafe extern "C" fn run_static_initializers() {
             },
             default_value: ::core::ptr::null::<::core::ffi::c_char>(),
         },
-    ];
-    arginfo_phpdbg_color = [
+    ]);
+static arginfo_phpdbg_color: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {
             name: 2 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
             type_0: zend_type {
@@ -5593,8 +5394,8 @@ unsafe extern "C" fn run_static_initializers() {
             },
             default_value: ::core::ptr::null::<::core::ffi::c_char>(),
         },
-    ];
-    arginfo_phpdbg_prompt = [
+    ]);
+static arginfo_phpdbg_prompt: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {
             name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
             type_0: zend_type {
@@ -5691,8 +5492,8 @@ unsafe extern "C" fn run_static_initializers() {
             },
             default_value: ::core::ptr::null::<::core::ffi::c_char>(),
         },
-    ];
-    arginfo_phpdbg_exec = [
+    ]);
+static arginfo_phpdbg_exec: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {
             name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
             type_0: zend_type {
@@ -5764,8 +5565,8 @@ unsafe extern "C" fn run_static_initializers() {
             },
             default_value: ::core::ptr::null::<::core::ffi::c_char>(),
         },
-    ];
-    arginfo_phpdbg_end_oplog = [
+    ]);
+static arginfo_phpdbg_end_oplog: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {
             name: ::core::ptr::null::<::core::ffi::c_char>(),
             type_0: zend_type {
@@ -5862,8 +5663,8 @@ unsafe extern "C" fn run_static_initializers() {
             },
             default_value: b"[]\0" as *const u8 as *const ::core::ffi::c_char,
         },
-    ];
-    arginfo_phpdbg_get_executable = [
+    ]);
+static arginfo_phpdbg_get_executable: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {
             name: ::core::ptr::null::<::core::ffi::c_char>(),
             type_0: zend_type {
@@ -5960,7 +5761,134 @@ unsafe extern "C" fn run_static_initializers() {
             },
             default_value: b"[]\0" as *const u8 as *const ::core::ffi::c_char,
         },
-    ];
+    ]);
+static mut ext_functions: [zend_function_entry; 12] = [_zend_function_entry {
+    fname: ::core::ptr::null::<::core::ffi::c_char>(),
+    handler: None,
+    arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
+    num_args: 0,
+    flags: 0,
+    frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+    doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+}; 12];
+unsafe fn register_phpdbg_symbols(mut module_number: ::core::ffi::c_int) {
+    zend_register_string_constant(
+        b"PHPDBG_VERSION\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        b"8.5.15-dev\0" as *const u8 as *const ::core::ffi::c_char,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"PHPDBG_COLOR_PROMPT\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        0 as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"PHPDBG_COLOR_NOTICE\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        2 as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"PHPDBG_COLOR_ERROR\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        1 as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+}
+#[inline]
+unsafe fn php_ini_builder_init(mut b: *mut php_ini_builder) {
+    (*b).value = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    (*b).length = 0 as size_t;
+}
+#[inline]
+unsafe fn php_ini_builder_deinit(mut b: *mut php_ini_builder) {
+    free((*b).value as *mut ::core::ffi::c_void);
+}
+#[inline]
+unsafe fn php_ini_builder_finish(
+    mut b: *mut php_ini_builder,
+) -> *mut ::core::ffi::c_char {
+    if php_zend_type_core::ptr_is_present((*b).value.is_null()) {
+        *(*b).value.offset((*b).length as isize) = '\0' as i32 as ::core::ffi::c_char;
+    }
+    return (*b).value;
+}
+pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;
+pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
+    ::core::ffi::c_void,
+>();
+pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
+    ::core::ffi::c_void,
+>();
+pub const NULL_1: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
+    ::core::ffi::c_void,
+>();
+pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+pub const E_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
+    << 0 as ::core::ffi::c_long;
+pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
+    << 1 as ::core::ffi::c_long;
+pub const E_PARSE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
+    << 2 as ::core::ffi::c_long;
+pub const E_CORE_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
+    << 4 as ::core::ffi::c_long;
+pub const E_COMPILE_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
+    << 6 as ::core::ffi::c_long;
+pub const E_USER_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
+    << 8 as ::core::ffi::c_long;
+pub const E_RECOVERABLE_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
+    << 12 as ::core::ffi::c_long;
+pub const E_FATAL_ERRORS: ::core::ffi::c_int = E_ERROR | E_CORE_ERROR | E_COMPILE_ERROR
+    | E_USER_ERROR | E_RECOVERABLE_ERROR | E_PARSE;
+pub const ZEND_MM_CHUNK_SIZE: size_t = (2 as ::core::ffi::c_int
+    * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;
+pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int = 4 as ::core::ffi::c_int
+    * 1024 as ::core::ffi::c_int;
+pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
+pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
+    .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
+pub const __S_IFREG: ::core::ffi::c_int = 0o100000 as ::core::ffi::c_int;
+pub const __S_IFLNK: ::core::ffi::c_int = 0o120000 as ::core::ffi::c_int;
+pub const SIG_DFL: __sighandler_t = None;
+pub const SIGINT: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
+pub const SIGSEGV: ::core::ffi::c_int = 11;
+pub const SIGHUP: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
+pub const SIGBUS: ::core::ffi::c_int = 7;
+pub fn phpdbg_main_entry() {
+    let mut args_strings: Vec<Vec<u8>> = ::std::env::args()
+        .map(|arg| {
+            ::std::ffi::CString::new(arg)
+                .expect("Failed to convert argument into CString.")
+                .into_bytes_with_nul()
+        })
+        .collect();
+    let mut args_ptrs: Vec<*mut ::core::ffi::c_char> = args_strings
+        .iter_mut()
+        .map(|arg| arg.as_mut_ptr() as *mut ::core::ffi::c_char)
+        .chain(::core::iter::once(::core::ptr::null_mut()))
+        .collect();
+    unsafe {
+        ::std::process::exit(
+            main_0(
+                (args_ptrs.len() - 1) as ::core::ffi::c_int,
+                args_ptrs.as_mut_ptr() as *mut *mut ::core::ffi::c_char,
+            ) as i32,
+        )
+    }
+}
+unsafe extern "C" fn run_static_initializers() {
     ext_functions = [
         _zend_function_entry {
             fname: b"phpdbg_break_next\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5968,7 +5896,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_phpdbg_break_next
                    ,
             ),
-            arg_info: &raw const arginfo_phpdbg_break_next
+            arg_info: &raw const arginfo_phpdbg_break_next.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -5985,7 +5913,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_phpdbg_break_file
                    ,
             ),
-            arg_info: &raw const arginfo_phpdbg_break_file
+            arg_info: &raw const arginfo_phpdbg_break_file.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -6002,7 +5930,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_phpdbg_break_method
                    ,
             ),
-            arg_info: &raw const arginfo_phpdbg_break_method
+            arg_info: &raw const arginfo_phpdbg_break_method.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -6019,7 +5947,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_phpdbg_break_function
                    ,
             ),
-            arg_info: &raw const arginfo_phpdbg_break_function
+            arg_info: &raw const arginfo_phpdbg_break_function.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -6036,7 +5964,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_phpdbg_color
                    ,
             ),
-            arg_info: &raw const arginfo_phpdbg_color as *const _zend_internal_arg_info,
+            arg_info: &raw const arginfo_phpdbg_color.0 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -6052,7 +5980,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_phpdbg_prompt
                    ,
             ),
-            arg_info: &raw const arginfo_phpdbg_prompt as *const _zend_internal_arg_info,
+            arg_info: &raw const arginfo_phpdbg_prompt.0 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -6068,7 +5996,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_phpdbg_exec
                    ,
             ),
-            arg_info: &raw const arginfo_phpdbg_exec as *const _zend_internal_arg_info,
+            arg_info: &raw const arginfo_phpdbg_exec.0 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -6084,7 +6012,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_phpdbg_clear
                    ,
             ),
-            arg_info: &raw const arginfo_phpdbg_break_next
+            arg_info: &raw const arginfo_phpdbg_break_next.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -6101,7 +6029,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_phpdbg_start_oplog
                    ,
             ),
-            arg_info: &raw const arginfo_phpdbg_break_next
+            arg_info: &raw const arginfo_phpdbg_break_next.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -6118,7 +6046,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_phpdbg_end_oplog
                    ,
             ),
-            arg_info: &raw const arginfo_phpdbg_end_oplog
+            arg_info: &raw const arginfo_phpdbg_end_oplog.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -6135,7 +6063,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_phpdbg_get_executable
                    ,
             ),
-            arg_info: &raw const arginfo_phpdbg_get_executable
+            arg_info: &raw const arginfo_phpdbg_get_executable.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)

@@ -3477,115 +3477,7 @@ use php_zend_helpers::smart_str_appendl_ex;
 
 use php_zend_helpers::smart_str_appends;
 
-static mut arginfo_apcu_clear_cache: [zend_internal_arg_info; 1] = [_zend_internal_arg_info {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    type_0: zend_type {
-        ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-        type_mask: 0,
-    },
-    default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 1];
-static mut arginfo_apcu_cache_info: [zend_internal_arg_info; 2] = [_zend_internal_arg_info {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    type_0: zend_type {
-        ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-        type_mask: 0,
-    },
-    default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 2];
-static mut arginfo_apcu_key_info: [zend_internal_arg_info; 2] = [_zend_internal_arg_info {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    type_0: zend_type {
-        ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-        type_mask: 0,
-    },
-    default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 2];
-static mut arginfo_apcu_store: [zend_internal_arg_info; 4] = [_zend_internal_arg_info {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    type_0: zend_type {
-        ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-        type_mask: 0,
-    },
-    default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 4];
-static mut arginfo_apcu_inc: [zend_internal_arg_info; 5] = [_zend_internal_arg_info {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    type_0: zend_type {
-        ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-        type_mask: 0,
-    },
-    default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 5];
-static mut arginfo_apcu_cas: [zend_internal_arg_info; 4] = [_zend_internal_arg_info {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    type_0: zend_type {
-        ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-        type_mask: 0,
-    },
-    default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 4];
-static mut arginfo_apcu_fetch: [zend_internal_arg_info; 3] = [_zend_internal_arg_info {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    type_0: zend_type {
-        ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-        type_mask: 0,
-    },
-    default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 3];
-static mut arginfo_apcu_exists: [zend_internal_arg_info; 2] = [_zend_internal_arg_info {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    type_0: zend_type {
-        ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-        type_mask: 0,
-    },
-    default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 2];
-static mut arginfo_apcu_entry: [zend_internal_arg_info; 4] = [_zend_internal_arg_info {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    type_0: zend_type {
-        ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-        type_mask: 0,
-    },
-    default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 4];
-pub static mut ext_functions: [zend_function_entry; 15] = [_zend_function_entry {
-    fname: ::core::ptr::null::<::core::ffi::c_char>(),
-    handler: None,
-    arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
-    num_args: 0,
-    flags: 0,
-    frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-    doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 15];
-pub const PHP_APCU_VERSION: [::core::ffi::c_char; 10] = { const __S: &[u8; 10] = b"5.2.1-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub const PHP_APCU_EXTNAME: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"apcu\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
-    ::core::ffi::c_void,
->();
-pub const NULL_1: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
-    ::core::ffi::c_void,
->();
-pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
-    ::core::ffi::c_void,
->();
-pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;
-pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
-    << 1 as ::core::ffi::c_long;
-pub const E_CORE_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
-    << 4 as ::core::ffi::c_long;
-pub const ZEND_MM_CHUNK_SIZE: size_t = (2 as ::core::ffi::c_int
-    * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;
-pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int = 4 as ::core::ffi::c_int
-    * 1024 as ::core::ffi::c_int;
-pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
-    .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
-unsafe extern "C" fn run_static_initializers() {
-    arginfo_apcu_clear_cache = [
+static arginfo_apcu_clear_cache: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {
             name: ::core::ptr::null::<::core::ffi::c_char>(),
             type_0: zend_type {
@@ -3634,8 +3526,8 @@ unsafe extern "C" fn run_static_initializers() {
             },
             default_value: ::core::ptr::null::<::core::ffi::c_char>(),
         },
-    ];
-    arginfo_apcu_cache_info = [
+    ]);
+static arginfo_apcu_cache_info: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {
             name: ::core::ptr::null::<::core::ffi::c_char>(),
             type_0: zend_type {
@@ -3706,8 +3598,8 @@ unsafe extern "C" fn run_static_initializers() {
             },
             default_value: b"false\0" as *const u8 as *const ::core::ffi::c_char,
         },
-    ];
-    arginfo_apcu_key_info = [
+    ]);
+static arginfo_apcu_key_info: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {
             name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
             type_0: zend_type {
@@ -3804,8 +3696,8 @@ unsafe extern "C" fn run_static_initializers() {
             },
             default_value: ::core::ptr::null::<::core::ffi::c_char>(),
         },
-    ];
-    arginfo_apcu_store = [
+    ]);
+static arginfo_apcu_store: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {
             name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
             type_0: zend_type {
@@ -3945,8 +3837,8 @@ unsafe extern "C" fn run_static_initializers() {
             },
             default_value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
         },
-    ];
-    arginfo_apcu_inc = [
+    ]);
+static arginfo_apcu_inc: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 5]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {
             name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
             type_0: zend_type {
@@ -4133,8 +4025,8 @@ unsafe extern "C" fn run_static_initializers() {
             },
             default_value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
         },
-    ];
-    arginfo_apcu_cas = [
+    ]);
+static arginfo_apcu_cas: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {
             name: 3 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
             type_0: zend_type {
@@ -4327,8 +4219,8 @@ unsafe extern "C" fn run_static_initializers() {
             },
             default_value: ::core::ptr::null::<::core::ffi::c_char>(),
         },
-    ];
-    arginfo_apcu_fetch = [
+    ]);
+static arginfo_apcu_fetch: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {
             name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
             type_0: zend_type {
@@ -4417,8 +4309,8 @@ unsafe extern "C" fn run_static_initializers() {
             },
             default_value: b"null\0" as *const u8 as *const ::core::ffi::c_char,
         },
-    ];
-    arginfo_apcu_exists = [
+    ]);
+static arginfo_apcu_exists: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {
             name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
             type_0: zend_type {
@@ -4462,8 +4354,8 @@ unsafe extern "C" fn run_static_initializers() {
             },
             default_value: ::core::ptr::null::<::core::ffi::c_char>(),
         },
-    ];
-    arginfo_apcu_entry = [
+    ]);
+static arginfo_apcu_entry: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {
             name: 2 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
             type_0: zend_type {
@@ -4656,7 +4548,43 @@ unsafe extern "C" fn run_static_initializers() {
             },
             default_value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
         },
-    ];
+    ]);
+pub static mut ext_functions: [zend_function_entry; 15] = [_zend_function_entry {
+    fname: ::core::ptr::null::<::core::ffi::c_char>(),
+    handler: None,
+    arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
+    num_args: 0,
+    flags: 0,
+    frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+    doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+}; 15];
+pub const PHP_APCU_VERSION: [::core::ffi::c_char; 10] = { const __S: &[u8; 10] = b"5.2.1-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const PHP_APCU_EXTNAME: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"apcu\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
+    ::core::ffi::c_void,
+>();
+pub const NULL_1: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
+    ::core::ffi::c_void,
+>();
+pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
+    ::core::ffi::c_void,
+>();
+pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;
+pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
+pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
+    << 1 as ::core::ffi::c_long;
+pub const E_CORE_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
+    << 4 as ::core::ffi::c_long;
+pub const ZEND_MM_CHUNK_SIZE: size_t = (2 as ::core::ffi::c_int
+    * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;
+pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int = 4 as ::core::ffi::c_int
+    * 1024 as ::core::ffi::c_int;
+pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
+pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
+    .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
+unsafe extern "C" fn run_static_initializers() {
     ext_functions = [
         _zend_function_entry {
             fname: b"apcu_clear_cache\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4664,7 +4592,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_apcu_clear_cache
                    ,
             ),
-            arg_info: &raw const arginfo_apcu_clear_cache
+            arg_info: &raw const arginfo_apcu_clear_cache.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -4681,7 +4609,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_apcu_cache_info
                    ,
             ),
-            arg_info: &raw const arginfo_apcu_cache_info
+            arg_info: &raw const arginfo_apcu_cache_info.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -4698,7 +4626,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_apcu_key_info
                    ,
             ),
-            arg_info: &raw const arginfo_apcu_key_info as *const _zend_internal_arg_info,
+            arg_info: &raw const arginfo_apcu_key_info.0 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -4714,7 +4642,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_apcu_sma_info
                    ,
             ),
-            arg_info: &raw const arginfo_apcu_cache_info
+            arg_info: &raw const arginfo_apcu_cache_info.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -4731,7 +4659,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_apcu_enabled
                    ,
             ),
-            arg_info: &raw const arginfo_apcu_clear_cache
+            arg_info: &raw const arginfo_apcu_clear_cache.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -4748,7 +4676,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_apcu_store
                    ,
             ),
-            arg_info: &raw const arginfo_apcu_store as *const _zend_internal_arg_info,
+            arg_info: &raw const arginfo_apcu_store.0 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -4764,7 +4692,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_apcu_add
                    ,
             ),
-            arg_info: &raw const arginfo_apcu_store as *const _zend_internal_arg_info,
+            arg_info: &raw const arginfo_apcu_store.0 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -4780,7 +4708,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_apcu_inc
                    ,
             ),
-            arg_info: &raw const arginfo_apcu_inc as *const _zend_internal_arg_info,
+            arg_info: &raw const arginfo_apcu_inc.0 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -4796,7 +4724,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_apcu_dec
                    ,
             ),
-            arg_info: &raw const arginfo_apcu_inc as *const _zend_internal_arg_info,
+            arg_info: &raw const arginfo_apcu_inc.0 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -4812,7 +4740,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_apcu_cas
                    ,
             ),
-            arg_info: &raw const arginfo_apcu_cas as *const _zend_internal_arg_info,
+            arg_info: &raw const arginfo_apcu_cas.0 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -4828,7 +4756,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_apcu_fetch
                    ,
             ),
-            arg_info: &raw const arginfo_apcu_fetch as *const _zend_internal_arg_info,
+            arg_info: &raw const arginfo_apcu_fetch.0 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -4844,7 +4772,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_apcu_exists
                    ,
             ),
-            arg_info: &raw const arginfo_apcu_exists as *const _zend_internal_arg_info,
+            arg_info: &raw const arginfo_apcu_exists.0 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -4860,7 +4788,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_apcu_delete
                    ,
             ),
-            arg_info: &raw const arginfo_apcu_exists as *const _zend_internal_arg_info,
+            arg_info: &raw const arginfo_apcu_exists.0 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -4876,7 +4804,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_apcu_entry
                    ,
             ),
-            arg_info: &raw const arginfo_apcu_entry as *const _zend_internal_arg_info,
+            arg_info: &raw const arginfo_apcu_entry.0 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
