@@ -658,11 +658,7 @@ pub unsafe extern "C" fn fpm_stdio_parent_use_pipes(
         FPM_EV_READ,
         Some(
             fpm_stdio_child_said
-                as unsafe extern "C" fn(
-                    *mut fpm_event_s,
-                    ::core::ffi::c_short,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         child as *mut ::core::ffi::c_void,
     );
@@ -673,11 +669,7 @@ pub unsafe extern "C" fn fpm_stdio_parent_use_pipes(
         FPM_EV_READ,
         Some(
             fpm_stdio_child_said
-                as unsafe extern "C" fn(
-                    *mut fpm_event_s,
-                    ::core::ffi::c_short,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         child as *mut ::core::ffi::c_void,
     );

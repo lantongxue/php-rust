@@ -1056,7 +1056,7 @@ unsafe extern "C" fn php_dom_libxml_ns_mapper_ensure_prefix_map(
             0 as uint32_t,
             Some(
                 php_dom_libxml_ns_mapper_prefix_map_element_dtor
-                    as unsafe extern "C" fn(*mut zval) -> (),
+                   ,
             ),
             false,
         );
@@ -1360,7 +1360,7 @@ pub unsafe extern "C" fn php_dom_get_ns_mapper(
     mut object: *mut dom_object,
 ) -> *mut php_dom_libxml_ns_mapper {
     return &raw mut (*(php_dom_get_private_data
-        as unsafe extern "C" fn(*mut dom_object) -> *mut php_dom_private_data)(object))
+       )(object))
         .ns_mapper;
 }
 #[no_mangle]

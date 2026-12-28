@@ -483,7 +483,7 @@ unsafe extern "C" fn call_function(
         fci,
         &raw mut (*e).cb.fci_cache,
         Some(
-            event_break_cleanup as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+            event_break_cleanup,
         ),
         e as *mut ::core::ffi::c_void,
     );
@@ -856,11 +856,7 @@ pub unsafe extern "C" fn zim_Event___construct(
         what as ::core::ffi::c_short,
         Some(
             event_cb
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_short,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         e as *mut ::core::ffi::c_void,
     );
@@ -1123,11 +1119,7 @@ pub unsafe extern "C" fn zim_Event_set(
         whatshort,
         Some(
             event_cb
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_short,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         e as *mut ::core::ffi::c_void,
     ) != 0
@@ -1469,11 +1461,7 @@ pub unsafe extern "C" fn zim_Event_timer(
         0 as ::core::ffi::c_short,
         Some(
             timer_cb
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_short,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         e as *mut ::core::ffi::c_void,
     );
@@ -1620,11 +1608,7 @@ pub unsafe extern "C" fn zim_Event_setTimer(
         0 as ::core::ffi::c_short,
         Some(
             timer_cb
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_short,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         e as *mut ::core::ffi::c_void,
     ) != 0
@@ -1693,11 +1677,7 @@ pub unsafe extern "C" fn zim_Event_signal(
         (EV_SIGNAL | EV_PERSIST) as ::core::ffi::c_short,
         Some(
             signal_cb
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_short,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         e as *mut ::core::ffi::c_void,
     );

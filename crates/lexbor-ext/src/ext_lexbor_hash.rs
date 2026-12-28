@@ -143,24 +143,15 @@ pub static mut lexbor_hash_insert_var: lexbor_hash_insert_t = unsafe {
     lexbor_hash_insert {
         hash: Some(
             lexbor_hash_make_id
-                as unsafe extern "C" fn(*const lxb_char_t, size_t) -> uint32_t,
+               ,
         ),
         cmp: Some(
             lexbor_str_data_ncmp
-                as unsafe extern "C" fn(
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                    size_t,
-                ) -> bool,
+               ,
         ),
         copy: Some(
             lexbor_hash_copy
-                as unsafe extern "C" fn(
-                    *mut lexbor_hash_t,
-                    *mut lexbor_hash_entry_t,
-                    *const lxb_char_t,
-                    size_t,
-                ) -> lxb_status_t,
+               ,
         ),
     }
 };
@@ -169,24 +160,15 @@ pub static mut lexbor_hash_insert_lower_var: lexbor_hash_insert_t = unsafe {
     lexbor_hash_insert {
         hash: Some(
             lexbor_hash_make_id_lower
-                as unsafe extern "C" fn(*const lxb_char_t, size_t) -> uint32_t,
+               ,
         ),
         cmp: Some(
             lexbor_str_data_nlocmp_right
-                as unsafe extern "C" fn(
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                    size_t,
-                ) -> bool,
+               ,
         ),
         copy: Some(
             lexbor_hash_copy_lower
-                as unsafe extern "C" fn(
-                    *mut lexbor_hash_t,
-                    *mut lexbor_hash_entry_t,
-                    *const lxb_char_t,
-                    size_t,
-                ) -> lxb_status_t,
+               ,
         ),
     }
 };
@@ -195,24 +177,15 @@ pub static mut lexbor_hash_insert_upper_var: lexbor_hash_insert_t = unsafe {
     lexbor_hash_insert {
         hash: Some(
             lexbor_hash_make_id_upper
-                as unsafe extern "C" fn(*const lxb_char_t, size_t) -> uint32_t,
+               ,
         ),
         cmp: Some(
             lexbor_str_data_nupcmp_right
-                as unsafe extern "C" fn(
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                    size_t,
-                ) -> bool,
+               ,
         ),
         copy: Some(
             lexbor_hash_copy_upper
-                as unsafe extern "C" fn(
-                    *mut lexbor_hash_t,
-                    *mut lexbor_hash_entry_t,
-                    *const lxb_char_t,
-                    size_t,
-                ) -> lxb_status_t,
+               ,
         ),
     }
 };
@@ -233,15 +206,11 @@ pub static mut lexbor_hash_search_var: lexbor_hash_search_t = unsafe {
     lexbor_hash_search {
         hash: Some(
             lexbor_hash_make_id
-                as unsafe extern "C" fn(*const lxb_char_t, size_t) -> uint32_t,
+               ,
         ),
         cmp: Some(
             lexbor_str_data_ncmp
-                as unsafe extern "C" fn(
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                    size_t,
-                ) -> bool,
+               ,
         ),
     }
 };
@@ -250,15 +219,11 @@ pub static mut lexbor_hash_search_lower_var: lexbor_hash_search_t = unsafe {
     lexbor_hash_search {
         hash: Some(
             lexbor_hash_make_id_lower
-                as unsafe extern "C" fn(*const lxb_char_t, size_t) -> uint32_t,
+               ,
         ),
         cmp: Some(
             lexbor_str_data_nlocmp_right
-                as unsafe extern "C" fn(
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                    size_t,
-                ) -> bool,
+               ,
         ),
     }
 };
@@ -267,15 +232,11 @@ pub static mut lexbor_hash_search_upper_var: lexbor_hash_search_t = unsafe {
     lexbor_hash_search {
         hash: Some(
             lexbor_hash_make_id_upper
-                as unsafe extern "C" fn(*const lxb_char_t, size_t) -> uint32_t,
+               ,
         ),
         cmp: Some(
             lexbor_str_data_nupcmp_right
-                as unsafe extern "C" fn(
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                    size_t,
-                ) -> bool,
+               ,
         ),
     }
 };

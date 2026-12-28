@@ -10041,10 +10041,7 @@ pub unsafe extern "C" fn apc_cache_preload(
         None,
         Some(
             alphasort
-                as unsafe extern "C" fn(
-                    *mut *const dirent,
-                    *mut *const dirent,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
     );
     if ndir > 0 as ::core::ffi::c_int {
@@ -10210,11 +10207,7 @@ pub unsafe extern "C" fn apc_cache_default_expunge(
                 >(
                     Some(
                         apc_cache_wlocked_move_entry
-                            as unsafe extern "C" fn(
-                                *mut apc_cache_t,
-                                *mut apc_cache_entry_t,
-                                *mut apc_cache_entry_t,
-                            ) -> zend_bool,
+                           ,
                     ),
                 ),
             );

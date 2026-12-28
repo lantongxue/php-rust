@@ -1888,12 +1888,7 @@ unsafe extern "C" fn dom_xpath_ext_function_php(
             &raw mut (*intern).dom,
             Some(
                 dom_xpath_proxy_factory
-                    as unsafe extern "C" fn(
-                        xmlNodePtr,
-                        *mut zval,
-                        *mut dom_object,
-                        xmlXPathParserContextPtr,
-                    ) -> (),
+                   ,
             ),
         );
     };
@@ -1926,12 +1921,7 @@ unsafe extern "C" fn dom_xpath_ext_function_trampoline(
             &raw mut (*intern).dom,
             Some(
                 dom_xpath_proxy_factory
-                    as unsafe extern "C" fn(
-                        xmlNodePtr,
-                        *mut zval,
-                        *mut dom_object,
-                        xmlXPathParserContextPtr,
-                    ) -> (),
+                   ,
             ),
         );
     };
@@ -2001,10 +1991,7 @@ unsafe extern "C" fn dom_xpath_construct(
             as *const xmlChar,
         Some(
             dom_xpath_ext_function_string_php
-                as unsafe extern "C" fn(
-                    xmlXPathParserContextPtr,
-                    ::core::ffi::c_int,
-                ) -> (),
+               ,
         ),
     );
     xmlXPathRegisterFuncNS(
@@ -2014,10 +2001,7 @@ unsafe extern "C" fn dom_xpath_construct(
             as *const xmlChar,
         Some(
             dom_xpath_ext_function_object_php
-                as unsafe extern "C" fn(
-                    xmlXPathParserContextPtr,
-                    ::core::ffi::c_int,
-                ) -> (),
+               ,
         ),
     );
     (*intern).dom.ptr = ctx as *mut ::core::ffi::c_void;
@@ -2581,10 +2565,7 @@ unsafe extern "C" fn dom_xpath_register_func_in_ctx(
         &raw const (*ns).val as *const ::core::ffi::c_char as *const xmlChar,
         Some(
             dom_xpath_ext_function_trampoline
-                as unsafe extern "C" fn(
-                    xmlXPathParserContextPtr,
-                    ::core::ffi::c_int,
-                ) -> (),
+               ,
         ),
     );
 }
@@ -2786,11 +2767,7 @@ pub unsafe extern "C" fn zim_DOMXPath_registerPhpFunctionNS(
         PHP_DOM_XPATH_CALLBACK_NAME_VALIDATE_NCNAME,
         Some(
             dom_xpath_register_func_in_ctx
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const zend_string,
-                    *const zend_string,
-                ) -> (),
+               ,
         ),
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {

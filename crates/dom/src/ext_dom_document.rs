@@ -4515,37 +4515,21 @@ pub unsafe extern "C" fn dom_document_parser(
     }
     (*ctxt).vctxt.error = Some(
         php_libxml_ctx_error
-            as unsafe extern "C" fn(
-                *mut ::core::ffi::c_void,
-                *const ::core::ffi::c_char,
-                ...
-            ) -> (),
-    ) as xmlValidityErrorFunc;
+           ,
+    );
     (*ctxt).vctxt.warning = Some(
         php_libxml_ctx_warning
-            as unsafe extern "C" fn(
-                *mut ::core::ffi::c_void,
-                *const ::core::ffi::c_char,
-                ...
-            ) -> (),
-    ) as xmlValidityWarningFunc;
+           ,
+    );
     if php_zend_type_core::ptr_is_present((*ctxt).sax.is_null()) {
         (*(*ctxt).sax).error = Some(
             php_libxml_ctx_error
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_char,
-                    ...
-                ) -> (),
-        ) as errorSAXFunc;
+               ,
+        );
         (*(*ctxt).sax).warning = Some(
             php_libxml_ctx_warning
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_char,
-                    ...
-                ) -> (),
-        ) as warningSAXFunc;
+               ,
+        );
     }
     if php_zend_type_core::value_is_nonzero(validate) && options & XML_PARSE_DTDVALID as ::core::ffi::c_int as size_t == 0
     {
@@ -5197,11 +5181,7 @@ pub unsafe extern "C" fn zim_DOMDocument_validate(
     >(
         Some(
             php_libxml_error_handler
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_char,
-                    ...
-                ) -> (),
+               ,
         ),
     );
     (*cvp).warning = ::core::mem::transmute::<
@@ -5216,11 +5196,7 @@ pub unsafe extern "C" fn zim_DOMDocument_validate(
     >(
         Some(
             php_libxml_error_handler
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_char,
-                    ...
-                ) -> (),
+               ,
         ),
     ) as xmlValidityWarningFunc;
     let mut guard: dom_validate_ns_guard = dom_validate_ns_guard {
@@ -5393,11 +5369,7 @@ unsafe extern "C" fn dom_document_schema_validate(
         >(
             Some(
                 php_libxml_error_handler
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *const ::core::ffi::c_char,
-                        ...
-                    ) -> (),
+                   ,
             ),
         ),
         ::core::mem::transmute::<
@@ -5412,11 +5384,7 @@ unsafe extern "C" fn dom_document_schema_validate(
         >(
             Some(
                 php_libxml_error_handler
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *const ::core::ffi::c_char,
-                        ...
-                    ) -> (),
+                   ,
             ),
         ),
         parser as *mut ::core::ffi::c_void,
@@ -5475,19 +5443,11 @@ unsafe extern "C" fn dom_document_schema_validate(
         vptr,
         Some(
             php_libxml_error_handler
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_char,
-                    ...
-                ) -> (),
+               ,
         ),
         Some(
             php_libxml_error_handler
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_char,
-                    ...
-                ) -> (),
+               ,
         ),
         vptr as *mut ::core::ffi::c_void,
     );
@@ -5673,11 +5633,7 @@ unsafe extern "C" fn dom_document_relaxNG_validate(
         >(
             Some(
                 php_libxml_error_handler
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *const ::core::ffi::c_char,
-                        ...
-                    ) -> (),
+                   ,
             ),
         ),
         ::core::mem::transmute::<
@@ -5692,11 +5648,7 @@ unsafe extern "C" fn dom_document_relaxNG_validate(
         >(
             Some(
                 php_libxml_error_handler
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *const ::core::ffi::c_char,
-                        ...
-                    ) -> (),
+                   ,
             ),
         ),
         parser as *mut ::core::ffi::c_void,
@@ -5733,19 +5685,11 @@ unsafe extern "C" fn dom_document_relaxNG_validate(
         vptr,
         Some(
             php_libxml_error_handler
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_char,
-                    ...
-                ) -> (),
+               ,
         ),
         Some(
             php_libxml_error_handler
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_char,
-                    ...
-                ) -> (),
+               ,
         ),
         vptr as *mut ::core::ffi::c_void,
     );
@@ -5882,37 +5826,21 @@ unsafe extern "C" fn dom_load_html(
     }
     (*ctxt).vctxt.error = Some(
         php_libxml_ctx_error
-            as unsafe extern "C" fn(
-                *mut ::core::ffi::c_void,
-                *const ::core::ffi::c_char,
-                ...
-            ) -> (),
-    ) as xmlValidityErrorFunc;
+           ,
+    );
     (*ctxt).vctxt.warning = Some(
         php_libxml_ctx_warning
-            as unsafe extern "C" fn(
-                *mut ::core::ffi::c_void,
-                *const ::core::ffi::c_char,
-                ...
-            ) -> (),
-    ) as xmlValidityWarningFunc;
+           ,
+    );
     if php_zend_type_core::ptr_is_present((*ctxt).sax.is_null()) {
         (*(*ctxt).sax).error = Some(
             php_libxml_ctx_error
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_char,
-                    ...
-                ) -> (),
-        ) as errorSAXFunc;
+               ,
+        );
         (*(*ctxt).sax).warning = Some(
             php_libxml_ctx_warning
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_char,
-                    ...
-                ) -> (),
-        ) as warningSAXFunc;
+               ,
+        );
     }
     php_libxml_sanitize_parse_ctxt_options(ctxt as xmlParserCtxtPtr);
     if php_zend_type_core::value_is_nonzero(options) {

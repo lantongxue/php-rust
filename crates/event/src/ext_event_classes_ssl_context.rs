@@ -671,12 +671,7 @@ unsafe extern "C" fn set_ssl_ctx_options(mut ectx: *mut php_event_ssl_context_t)
                             ctx,
                             Some(
                                 passwd_callback
-                                    as unsafe extern "C" fn(
-                                        *mut ::core::ffi::c_char,
-                                        ::core::ffi::c_int,
-                                        ::core::ffi::c_int,
-                                        *mut ::core::ffi::c_void,
-                                    ) -> ::core::ffi::c_int,
+                                   ,
                             ),
                         );
                     }
@@ -826,10 +821,7 @@ unsafe extern "C" fn set_ssl_ctx_options(mut ectx: *mut php_event_ssl_context_t)
         verify_mode,
         Some(
             verify_callback
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    *mut X509_STORE_CTX,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
     );
     if got_ciphers as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
@@ -1077,7 +1069,7 @@ pub unsafe extern "C" fn zim_EventSslContext___construct(
     _zend_hash_init(
         (*ectx).ht,
         zend_hash_num_elements(ht_options),
-        Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(zval_ptr_dtor),
         0 as ::core::ffi::c_int != 0,
     );
     zend_hash_copy(
@@ -1086,7 +1078,7 @@ pub unsafe extern "C" fn zim_EventSslContext___construct(
         ::core::mem::transmute::<
             Option<unsafe extern "C" fn(*mut zval) -> ()>,
             copy_ctor_func_t,
-        >(Some(zval_add_ref as unsafe extern "C" fn(*mut zval) -> ())),
+        >(Some(zval_add_ref)),
     );
     SSL_CTX_set_options((*ectx).ctx, options as uint64_t);
     set_ssl_ctx_options(ectx);

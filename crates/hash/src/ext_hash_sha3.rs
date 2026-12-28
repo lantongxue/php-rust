@@ -446,7 +446,7 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_init_func_t,
             >(Some(
                 PHP_SHA3224Init
-                    as unsafe extern "C" fn(*mut PHP_SHA3_224_CTX, *mut HashTable) -> (),
+                   ,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -459,11 +459,7 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_SHA3224Update
-                    as unsafe extern "C" fn(
-                        *mut PHP_SHA3_224_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<
@@ -472,31 +468,19 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_final_func_t,
             >(Some(
                 PHP_SHA3224Final
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_SHA3_224_CTX) -> (),
+                   ,
             )),
             hash_copy: Some(
                 php_hash_copy
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        *const ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> zend_result,
+                   ,
             ),
             hash_serialize: Some(
                 php_keccak_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_keccak_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_KECCAK_SPEC.as_ptr(),
             digest_size: (224 as ::core::ffi::c_int >> 3 as ::core::ffi::c_int) as size_t,
@@ -519,7 +503,7 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_init_func_t,
             >(Some(
                 PHP_SHA3256Init
-                    as unsafe extern "C" fn(*mut PHP_SHA3_256_CTX, *mut HashTable) -> (),
+                   ,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -532,11 +516,7 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_SHA3256Update
-                    as unsafe extern "C" fn(
-                        *mut PHP_SHA3_256_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<
@@ -545,31 +525,19 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_final_func_t,
             >(Some(
                 PHP_SHA3256Final
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_SHA3_256_CTX) -> (),
+                   ,
             )),
             hash_copy: Some(
                 php_hash_copy
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        *const ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> zend_result,
+                   ,
             ),
             hash_serialize: Some(
                 php_keccak_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_keccak_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_KECCAK_SPEC.as_ptr(),
             digest_size: (256 as ::core::ffi::c_int >> 3 as ::core::ffi::c_int) as size_t,
@@ -592,7 +560,7 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_init_func_t,
             >(Some(
                 PHP_SHA3384Init
-                    as unsafe extern "C" fn(*mut PHP_SHA3_384_CTX, *mut HashTable) -> (),
+                   ,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -605,11 +573,7 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_SHA3384Update
-                    as unsafe extern "C" fn(
-                        *mut PHP_SHA3_384_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<
@@ -618,31 +582,19 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_final_func_t,
             >(Some(
                 PHP_SHA3384Final
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_SHA3_384_CTX) -> (),
+                   ,
             )),
             hash_copy: Some(
                 php_hash_copy
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        *const ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> zend_result,
+                   ,
             ),
             hash_serialize: Some(
                 php_keccak_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_keccak_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_KECCAK_SPEC.as_ptr(),
             digest_size: (384 as ::core::ffi::c_int >> 3 as ::core::ffi::c_int) as size_t,
@@ -665,7 +617,7 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_init_func_t,
             >(Some(
                 PHP_SHA3512Init
-                    as unsafe extern "C" fn(*mut PHP_SHA3_512_CTX, *mut HashTable) -> (),
+                   ,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -678,11 +630,7 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_SHA3512Update
-                    as unsafe extern "C" fn(
-                        *mut PHP_SHA3_512_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<
@@ -691,31 +639,19 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_final_func_t,
             >(Some(
                 PHP_SHA3512Final
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_SHA3_512_CTX) -> (),
+                   ,
             )),
             hash_copy: Some(
                 php_hash_copy
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        *const ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> zend_result,
+                   ,
             ),
             hash_serialize: Some(
                 php_keccak_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_keccak_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_KECCAK_SPEC.as_ptr(),
             digest_size: (512 as ::core::ffi::c_int >> 3 as ::core::ffi::c_int) as size_t,

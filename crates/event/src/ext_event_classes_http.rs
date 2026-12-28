@@ -945,10 +945,7 @@ pub unsafe extern "C" fn zim_EventHttp___construct(
             http_ptr,
             Some(
                 _bev_ssl_callback
-                    as unsafe extern "C" fn(
-                        *mut event_base,
-                        *mut ::core::ffi::c_void,
-                    ) -> *mut bufferevent,
+                   ,
             ),
             (*ectx).ctx as *mut ::core::ffi::c_void,
         );
@@ -1092,10 +1089,7 @@ pub unsafe extern "C" fn zim_EventHttp_setCallback(
         path,
         Some(
             _http_callback
-                as unsafe extern "C" fn(
-                    *mut evhttp_request,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         cb as *mut ::core::ffi::c_void,
     );
@@ -1197,10 +1191,7 @@ pub unsafe extern "C" fn zim_EventHttp_setDefaultCallback(
         (*http).ptr,
         Some(
             _http_default_callback
-                as unsafe extern "C" fn(
-                    *mut evhttp_request,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         http as *mut ::core::ffi::c_void,
     );

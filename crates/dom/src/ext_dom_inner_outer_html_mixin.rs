@@ -2113,32 +2113,14 @@ unsafe extern "C" fn dom_element_html_fragment_serialize(
         ctx.application_data = &raw mut output as *mut ::core::ffi::c_void;
         ctx.write_string = Some(
             dom_inner_html_write_string
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_char,
-                ) -> zend_result,
+               ,
         )
-            as Option<
-                unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_char,
-                ) -> zend_result,
-            >;
+           ;
         ctx.write_string_len = Some(
             dom_inner_html_write_string_len
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> zend_result,
+               ,
         )
-            as Option<
-                unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> zend_result,
-            >;
+           ;
         dom_html5_serialize(&raw mut ctx, node as *const xmlNode);
         return smart_str_extract(&raw mut output);
     } else {
@@ -2150,11 +2132,7 @@ unsafe extern "C" fn dom_element_html_fragment_serialize(
         let mut ctxt: xmlSaveCtxtPtr = xmlSaveToIO(
             Some(
                 dom_write_smart_str
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *const ::core::ffi::c_char,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             None,
             &raw mut str as *mut ::core::ffi::c_void,
@@ -2168,11 +2146,7 @@ unsafe extern "C" fn dom_element_html_fragment_serialize(
             let mut out: xmlOutputBufferPtr = xmlOutputBufferCreateIO(
                 Some(
                     dom_write_smart_str
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            *const ::core::ffi::c_char,
-                            ::core::ffi::c_int,
-                        ) -> ::core::ffi::c_int,
+                       ,
                 ),
                 None,
                 &raw mut str as *mut ::core::ffi::c_void,

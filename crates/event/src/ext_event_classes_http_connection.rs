@@ -1631,10 +1631,7 @@ pub unsafe extern "C" fn zim_EventHttpConnection_setCloseCallback(
         (*evcon).conn,
         Some(
             _conn_close_cb
-                as unsafe extern "C" fn(
-                    *mut evhttp_connection,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         evcon as *mut ::core::ffi::c_void,
     );

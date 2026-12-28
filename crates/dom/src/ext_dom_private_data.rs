@@ -523,24 +523,19 @@ pub unsafe extern "C" fn php_dom_private_data_create() -> *mut php_dom_private_d
     }) as *mut php_dom_private_data;
     (*private_data).header.dtor = Some(
         php_dom_libxml_private_data_destroy
-            as unsafe extern "C" fn(*mut php_libxml_private_data_header) -> (),
-    ) as Option<unsafe extern "C" fn(*mut php_libxml_private_data_header) -> ()>;
+           ,
+    );
     (*private_data).header.ns_hook = Some(
         php_dom_libxml_private_data_ns_hook
-            as unsafe extern "C" fn(
-                *mut php_libxml_private_data_header,
-                xmlNodePtr,
-            ) -> (),
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(*mut php_libxml_private_data_header, xmlNodePtr) -> (),
-        >;
+       ;
     (*private_data).ns_mapper.html_ns = ::core::ptr::null_mut::<xmlNs>();
     (*private_data).ns_mapper.prefixless_xmlns_ns = ::core::ptr::null_mut::<xmlNs>();
     _zend_hash_init(
         &raw mut (*private_data).ns_mapper.uri_to_prefix_map,
         0 as uint32_t,
-        Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(zval_ptr_dtor),
         false,
     );
     (*private_data).template_fragments = ::core::ptr::null_mut::<HashTable>();

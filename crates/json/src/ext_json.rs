@@ -1230,17 +1230,9 @@ pub unsafe extern "C" fn zm_startup_json(
         .c2rust_unnamed_0
         .interface_gets_implemented = Some(
         php_json_implement_json_serializable
-            as unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zend_class_entry,
-            ) -> ::core::ffi::c_int,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zend_class_entry,
-            ) -> ::core::ffi::c_int,
-        >;
+       ;
     php_json_exception_ce = register_class_JsonException(zend_ce_exception);
     register_json_symbols(module_number);
     return SUCCESS;
@@ -1270,15 +1262,15 @@ pub static mut json_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_json
-                as unsafe extern "C" fn(::core::ffi::c_int, ::core::ffi::c_int) -> zend_result,
+               ,
         ),
         module_shutdown_func: None,
         request_startup_func: Some(
             zm_activate_json
-                as unsafe extern "C" fn(::core::ffi::c_int, ::core::ffi::c_int) -> zend_result,
+               ,
         ),
         request_shutdown_func: None,
-        info_func: Some(zm_info_json as unsafe extern "C" fn(*mut zend_module_entry) -> ()),
+        info_func: Some(zm_info_json),
         version: PHP_JSON_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_json_globals>() as size_t,
         globals_ptr: &raw const json_globals as *mut zend_json_globals as *mut ::core::ffi::c_void,
@@ -1286,7 +1278,7 @@ pub static mut json_module_entry: zend_module_entry = unsafe {
             Option<unsafe extern "C" fn(*mut zend_json_globals) -> ()>,
             Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
         >(Some(
-            zm_globals_ctor_json as unsafe extern "C" fn(*mut zend_json_globals) -> (),
+            zm_globals_ctor_json,
         )),
         globals_dtor: None,
         post_deactivate_func: None,

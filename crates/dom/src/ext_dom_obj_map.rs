@@ -1121,9 +1121,7 @@ pub unsafe extern "C" fn php_dom_create_obj_map(
             (*mapptr).c2rust_unnamed.c2rust_unnamed.local = tmp as *mut xmlChar;
         } else {
             (*mapptr).c2rust_unnamed.c2rust_unnamed.local = &raw mut (*(zend_string_copy
-                as unsafe extern "C" fn(
-                    *mut zend_string,
-                ) -> *mut zend_string)(local as *mut zend_string))
+               )(local as *mut zend_string))
                 .val as *mut ::core::ffi::c_char as *mut xmlChar;
             (*mapptr).release_local = true_0 != 0;
         }
@@ -1144,9 +1142,7 @@ pub unsafe extern "C" fn php_dom_create_obj_map(
             (*mapptr).c2rust_unnamed.c2rust_unnamed.ns = tmp as *mut xmlChar;
         } else {
             (*mapptr).c2rust_unnamed.c2rust_unnamed.ns = &raw mut (*(zend_string_copy
-                as unsafe extern "C" fn(
-                    *mut zend_string,
-                ) -> *mut zend_string)(ns as *mut zend_string))
+               )(ns as *mut zend_string))
                 .val as *mut ::core::ffi::c_char as *mut xmlChar;
             (*mapptr).release_ns = true_0 != 0;
         }
@@ -1284,31 +1280,19 @@ pub static mut php_dom_obj_map_attributes: php_dom_obj_map_handler = unsafe {
     php_dom_obj_map_handler {
         length: Some(
             dom_map_get_prop_length
-                as unsafe extern "C" fn(*mut dom_nnodemap_object) -> zend_long,
+               ,
         ),
         get_item: Some(
             dom_map_get_attributes_item
-                as unsafe extern "C" fn(
-                    *mut dom_nnodemap_object,
-                    zend_long,
-                    *mut zval,
-                ) -> (),
+               ,
         ),
         get_ns_named_item: Some(
             dom_map_get_ns_named_item_prop
-                as unsafe extern "C" fn(
-                    *mut dom_nnodemap_object,
-                    *const zend_string,
-                    *const ::core::ffi::c_char,
-                ) -> xmlNodePtr,
+               ,
         ),
         has_ns_named_item: Some(
             dom_map_has_ns_named_item_prop
-                as unsafe extern "C" fn(
-                    *mut dom_nnodemap_object,
-                    *const zend_string,
-                    *const ::core::ffi::c_char,
-                ) -> bool,
+               ,
         ),
         collection_named_item_iter: None,
         use_cache: false_0 != 0,
@@ -1320,38 +1304,23 @@ pub static mut php_dom_obj_map_by_tag_name: php_dom_obj_map_handler = unsafe {
     php_dom_obj_map_handler {
         length: Some(
             dom_map_get_by_tag_name_length
-                as unsafe extern "C" fn(*mut dom_nnodemap_object) -> zend_long,
+               ,
         ),
         get_item: Some(
             dom_map_get_by_tag_name_item
-                as unsafe extern "C" fn(
-                    *mut dom_nnodemap_object,
-                    zend_long,
-                    *mut zval,
-                ) -> (),
+               ,
         ),
         get_ns_named_item: Some(
             dom_map_get_ns_named_item_null
-                as unsafe extern "C" fn(
-                    *mut dom_nnodemap_object,
-                    *const zend_string,
-                    *const ::core::ffi::c_char,
-                ) -> xmlNodePtr,
+               ,
         ),
         has_ns_named_item: Some(
             dom_map_has_ns_named_item_null
-                as unsafe extern "C" fn(
-                    *mut dom_nnodemap_object,
-                    *const zend_string,
-                    *const ::core::ffi::c_char,
-                ) -> bool,
+               ,
         ),
         collection_named_item_iter: Some(
             dom_map_collection_named_item_by_tag_name_iter
-                as unsafe extern "C" fn(
-                    *mut dom_nnodemap_object,
-                    *mut php_dom_obj_map_collection_iter,
-                ) -> (),
+               ,
         ),
         use_cache: true_0 != 0,
         nameless: true_0 != 0,
@@ -1362,38 +1331,23 @@ pub static mut php_dom_obj_map_by_class_name: php_dom_obj_map_handler = unsafe {
     php_dom_obj_map_handler {
         length: Some(
             dom_map_get_by_class_name_length
-                as unsafe extern "C" fn(*mut dom_nnodemap_object) -> zend_long,
+               ,
         ),
         get_item: Some(
             dom_map_get_by_class_name_item
-                as unsafe extern "C" fn(
-                    *mut dom_nnodemap_object,
-                    zend_long,
-                    *mut zval,
-                ) -> (),
+               ,
         ),
         get_ns_named_item: Some(
             dom_map_get_ns_named_item_null
-                as unsafe extern "C" fn(
-                    *mut dom_nnodemap_object,
-                    *const zend_string,
-                    *const ::core::ffi::c_char,
-                ) -> xmlNodePtr,
+               ,
         ),
         has_ns_named_item: Some(
             dom_map_has_ns_named_item_null
-                as unsafe extern "C" fn(
-                    *mut dom_nnodemap_object,
-                    *const zend_string,
-                    *const ::core::ffi::c_char,
-                ) -> bool,
+               ,
         ),
         collection_named_item_iter: Some(
             dom_map_collection_named_item_by_class_name_iter
-                as unsafe extern "C" fn(
-                    *mut dom_nnodemap_object,
-                    *mut php_dom_obj_map_collection_iter,
-                ) -> (),
+               ,
         ),
         use_cache: true_0 != 0,
         nameless: true_0 != 0,
@@ -1404,31 +1358,19 @@ pub static mut php_dom_obj_map_child_nodes: php_dom_obj_map_handler = unsafe {
     php_dom_obj_map_handler {
         length: Some(
             dom_map_get_nodes_length
-                as unsafe extern "C" fn(*mut dom_nnodemap_object) -> zend_long,
+               ,
         ),
         get_item: Some(
             dom_map_get_nodes_item
-                as unsafe extern "C" fn(
-                    *mut dom_nnodemap_object,
-                    zend_long,
-                    *mut zval,
-                ) -> (),
+               ,
         ),
         get_ns_named_item: Some(
             dom_map_get_ns_named_item_null
-                as unsafe extern "C" fn(
-                    *mut dom_nnodemap_object,
-                    *const zend_string,
-                    *const ::core::ffi::c_char,
-                ) -> xmlNodePtr,
+               ,
         ),
         has_ns_named_item: Some(
             dom_map_has_ns_named_item_null
-                as unsafe extern "C" fn(
-                    *mut dom_nnodemap_object,
-                    *const zend_string,
-                    *const ::core::ffi::c_char,
-                ) -> bool,
+               ,
         ),
         collection_named_item_iter: None,
         use_cache: true_0 != 0,
@@ -1440,31 +1382,19 @@ pub static mut php_dom_obj_map_nodeset: php_dom_obj_map_handler = unsafe {
     php_dom_obj_map_handler {
         length: Some(
             dom_map_get_nodeset_length
-                as unsafe extern "C" fn(*mut dom_nnodemap_object) -> zend_long,
+               ,
         ),
         get_item: Some(
             dom_map_get_nodeset_item
-                as unsafe extern "C" fn(
-                    *mut dom_nnodemap_object,
-                    zend_long,
-                    *mut zval,
-                ) -> (),
+               ,
         ),
         get_ns_named_item: Some(
             dom_map_get_ns_named_item_null
-                as unsafe extern "C" fn(
-                    *mut dom_nnodemap_object,
-                    *const zend_string,
-                    *const ::core::ffi::c_char,
-                ) -> xmlNodePtr,
+               ,
         ),
         has_ns_named_item: Some(
             dom_map_has_ns_named_item_null
-                as unsafe extern "C" fn(
-                    *mut dom_nnodemap_object,
-                    *const zend_string,
-                    *const ::core::ffi::c_char,
-                ) -> bool,
+               ,
         ),
         collection_named_item_iter: None,
         use_cache: false_0 != 0,
@@ -1476,31 +1406,19 @@ pub static mut php_dom_obj_map_entities: php_dom_obj_map_handler = unsafe {
     php_dom_obj_map_handler {
         length: Some(
             dom_map_get_xmlht_length
-                as unsafe extern "C" fn(*mut dom_nnodemap_object) -> zend_long,
+               ,
         ),
         get_item: Some(
             dom_map_get_entity_item
-                as unsafe extern "C" fn(
-                    *mut dom_nnodemap_object,
-                    zend_long,
-                    *mut zval,
-                ) -> (),
+               ,
         ),
         get_ns_named_item: Some(
             dom_map_get_ns_named_item_entity
-                as unsafe extern "C" fn(
-                    *mut dom_nnodemap_object,
-                    *const zend_string,
-                    *const ::core::ffi::c_char,
-                ) -> xmlNodePtr,
+               ,
         ),
         has_ns_named_item: Some(
             dom_map_has_ns_named_item_xmlht
-                as unsafe extern "C" fn(
-                    *mut dom_nnodemap_object,
-                    *const zend_string,
-                    *const ::core::ffi::c_char,
-                ) -> bool,
+               ,
         ),
         collection_named_item_iter: None,
         use_cache: false_0 != 0,
@@ -1512,31 +1430,19 @@ pub static mut php_dom_obj_map_notations: php_dom_obj_map_handler = unsafe {
     php_dom_obj_map_handler {
         length: Some(
             dom_map_get_xmlht_length
-                as unsafe extern "C" fn(*mut dom_nnodemap_object) -> zend_long,
+               ,
         ),
         get_item: Some(
             dom_map_get_notation_item
-                as unsafe extern "C" fn(
-                    *mut dom_nnodemap_object,
-                    zend_long,
-                    *mut zval,
-                ) -> (),
+               ,
         ),
         get_ns_named_item: Some(
             dom_map_get_ns_named_item_notation
-                as unsafe extern "C" fn(
-                    *mut dom_nnodemap_object,
-                    *const zend_string,
-                    *const ::core::ffi::c_char,
-                ) -> xmlNodePtr,
+               ,
         ),
         has_ns_named_item: Some(
             dom_map_has_ns_named_item_xmlht
-                as unsafe extern "C" fn(
-                    *mut dom_nnodemap_object,
-                    *const zend_string,
-                    *const ::core::ffi::c_char,
-                ) -> bool,
+               ,
         ),
         collection_named_item_iter: None,
         use_cache: false_0 != 0,
@@ -1548,38 +1454,23 @@ pub static mut php_dom_obj_map_child_elements: php_dom_obj_map_handler = unsafe 
     php_dom_obj_map_handler {
         length: Some(
             dom_map_get_elements_length
-                as unsafe extern "C" fn(*mut dom_nnodemap_object) -> zend_long,
+               ,
         ),
         get_item: Some(
             dom_map_get_elements_item
-                as unsafe extern "C" fn(
-                    *mut dom_nnodemap_object,
-                    zend_long,
-                    *mut zval,
-                ) -> (),
+               ,
         ),
         get_ns_named_item: Some(
             dom_map_get_ns_named_item_null
-                as unsafe extern "C" fn(
-                    *mut dom_nnodemap_object,
-                    *const zend_string,
-                    *const ::core::ffi::c_char,
-                ) -> xmlNodePtr,
+               ,
         ),
         has_ns_named_item: Some(
             dom_map_has_ns_named_item_null
-                as unsafe extern "C" fn(
-                    *mut dom_nnodemap_object,
-                    *const zend_string,
-                    *const ::core::ffi::c_char,
-                ) -> bool,
+               ,
         ),
         collection_named_item_iter: Some(
             dom_map_collection_named_item_elements_iter
-                as unsafe extern "C" fn(
-                    *mut dom_nnodemap_object,
-                    *mut php_dom_obj_map_collection_iter,
-                ) -> (),
+               ,
         ),
         use_cache: true_0 != 0,
         nameless: true_0 != 0,
@@ -1590,38 +1481,23 @@ pub static mut php_dom_obj_map_noop: php_dom_obj_map_handler = unsafe {
     php_dom_obj_map_handler {
         length: Some(
             dom_map_get_zero_length
-                as unsafe extern "C" fn(*mut dom_nnodemap_object) -> zend_long,
+               ,
         ),
         get_item: Some(
             dom_map_get_null_item
-                as unsafe extern "C" fn(
-                    *mut dom_nnodemap_object,
-                    zend_long,
-                    *mut zval,
-                ) -> (),
+               ,
         ),
         get_ns_named_item: Some(
             dom_map_get_ns_named_item_null
-                as unsafe extern "C" fn(
-                    *mut dom_nnodemap_object,
-                    *const zend_string,
-                    *const ::core::ffi::c_char,
-                ) -> xmlNodePtr,
+               ,
         ),
         has_ns_named_item: Some(
             dom_map_has_ns_named_item_null
-                as unsafe extern "C" fn(
-                    *mut dom_nnodemap_object,
-                    *const zend_string,
-                    *const ::core::ffi::c_char,
-                ) -> bool,
+               ,
         ),
         collection_named_item_iter: Some(
             dom_map_collection_named_item_null
-                as unsafe extern "C" fn(
-                    *mut dom_nnodemap_object,
-                    *mut php_dom_obj_map_collection_iter,
-                ) -> (),
+               ,
         ),
         use_cache: false_0 != 0,
         nameless: true_0 != 0,

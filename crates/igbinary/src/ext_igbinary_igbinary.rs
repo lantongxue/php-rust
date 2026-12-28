@@ -1817,22 +1817,16 @@ pub static mut igbinary_module_entry: zend_module_entry = unsafe {
         functions: &raw const igbinary_functions as *mut zend_function_entry,
         module_startup_func: Some(
             zm_startup_igbinary
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_igbinary
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_startup_func: None,
         request_shutdown_func: None,
         info_func: Some(
-            zm_info_igbinary as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_igbinary,
         ),
         version: PHP_IGBINARY_VERSION.as_ptr(),
         globals_size: 0 as size_t,
@@ -1884,34 +1878,21 @@ pub unsafe extern "C" fn zm_startup_igbinary(
     if !SERIALIZERS_REGISTERED.swap(true, ::std::sync::atomic::Ordering::SeqCst) {
     php_session_register_serializer(
         b"igbinary\0" as *const u8 as *const ::core::ffi::c_char,
-        Some(ps_srlzr_encode_igbinary as unsafe extern "C" fn() -> *mut zend_string),
+        Some(ps_srlzr_encode_igbinary),
         Some(
             ps_srlzr_decode_igbinary
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> zend_result,
+               ,
         ),
     );
     apc_register_serializer(
         b"igbinary\0" as *const u8 as *const ::core::ffi::c_char,
         Some(
             igbinary_apc_serializer
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_uchar,
-                    *mut size_t,
-                    *const zval,
-                    *mut ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         Some(
             igbinary_apc_unserializer
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut ::core::ffi::c_uchar,
-                    size_t,
-                    *mut ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         NULL_0,
     );
@@ -5041,7 +5022,7 @@ unsafe extern "C" fn igbinary_serialize_object(
         && (*(*(*z).value.obj).handlers).get_properties
             == Some(
                 zend_std_get_properties
-                    as unsafe extern "C" fn(*mut zend_object) -> *mut HashTable,
+                   ,
             ) && !zend_object_is_lazy((*z).value.obj)
     {
         return igbinary_serialize_object_declared_properties(
@@ -9851,14 +9832,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: &raw mut igbinary_globals as *mut ::core::ffi::c_void,
@@ -9866,10 +9840,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -9884,14 +9855,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut igbinary_globals as *mut ::core::ffi::c_void,

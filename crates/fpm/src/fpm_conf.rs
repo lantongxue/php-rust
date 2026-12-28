@@ -647,11 +647,7 @@ static mut ini_fpm_global_options: [ini_value_parser_s; 17] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_string
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 0 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -660,11 +656,7 @@ static mut ini_fpm_global_options: [ini_value_parser_s; 17] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_string
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 8 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -673,11 +665,7 @@ static mut ini_fpm_global_options: [ini_value_parser_s; 17] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_string
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 16 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -686,11 +674,7 @@ static mut ini_fpm_global_options: [ini_value_parser_s; 17] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_syslog_facility
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 24 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -699,11 +683,7 @@ static mut ini_fpm_global_options: [ini_value_parser_s; 17] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_boolean
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 36 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -712,11 +692,7 @@ static mut ini_fpm_global_options: [ini_value_parser_s; 17] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_log_level
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 28 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -725,11 +701,7 @@ static mut ini_fpm_global_options: [ini_value_parser_s; 17] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_integer
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 32 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -738,11 +710,7 @@ static mut ini_fpm_global_options: [ini_value_parser_s; 17] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_integer
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 40 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -751,11 +719,7 @@ static mut ini_fpm_global_options: [ini_value_parser_s; 17] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_time
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 44 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -764,11 +728,7 @@ static mut ini_fpm_global_options: [ini_value_parser_s; 17] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_time
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 48 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -777,11 +737,7 @@ static mut ini_fpm_global_options: [ini_value_parser_s; 17] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_integer
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 52 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -790,11 +746,7 @@ static mut ini_fpm_global_options: [ini_value_parser_s; 17] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_integer
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 56 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -803,11 +755,7 @@ static mut ini_fpm_global_options: [ini_value_parser_s; 17] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_boolean
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 60 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -816,11 +764,7 @@ static mut ini_fpm_global_options: [ini_value_parser_s; 17] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_integer
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 64 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -829,11 +773,7 @@ static mut ini_fpm_global_options: [ini_value_parser_s; 17] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_rlimit_core
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 68 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -842,11 +782,7 @@ static mut ini_fpm_global_options: [ini_value_parser_s; 17] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_string
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 72 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -862,11 +798,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_string
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 8 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -875,11 +807,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_string
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 16 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -888,11 +816,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_string
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 24 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -901,11 +825,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_string
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 32 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -914,11 +834,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_integer
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 40 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -927,11 +843,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_string
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 48 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -940,11 +852,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_string
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 56 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -953,11 +861,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_string
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 64 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -966,11 +870,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_string
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 72 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -979,11 +879,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_integer
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 80 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -992,11 +888,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_boolean
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 84 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -1005,11 +897,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_pm
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 88 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -1018,11 +906,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_integer
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 92 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -1031,11 +915,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_integer
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 96 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -1044,11 +924,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_integer
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 100 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -1057,11 +933,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_integer
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 104 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -1070,11 +942,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_integer
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 108 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -1083,11 +951,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_time
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 112 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -1096,11 +960,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_integer
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 116 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -1109,11 +969,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_string
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 120 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -1122,11 +978,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_string
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 128 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -1135,11 +987,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_string
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 136 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -1148,11 +996,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_string
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 144 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -1161,11 +1005,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_string
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 152 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -1174,11 +1014,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_string
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 160 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -1187,11 +1023,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_string
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 176 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -1200,11 +1032,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_time
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 184 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -1213,11 +1041,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_integer
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 188 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -1226,11 +1050,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_time
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 192 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -1239,11 +1059,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
             as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_boolean
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 196 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -1252,11 +1068,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_integer
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 200 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -1265,11 +1077,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_rlimit_core
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 204 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -1278,11 +1086,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_string
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 208 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -1291,11 +1095,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_string
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 216 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -1304,11 +1104,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_boolean
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 224 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -1317,11 +1113,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_boolean
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 228 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -1330,11 +1122,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_boolean
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 232 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -1343,11 +1131,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
             as *mut ::core::ffi::c_char,
         parser: Some(
             fpm_conf_set_string
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                    intptr_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         offset: 240 as ::core::ffi::c_ulong as intptr_t,
     },
@@ -4172,13 +3956,7 @@ unsafe extern "C" fn fpm_conf_load_ini_file(
             >(
                 Some(
                     fpm_conf_ini_parser
-                        as unsafe extern "C" fn(
-                            *mut zval,
-                            *mut zval,
-                            *mut zval,
-                            ::core::ffi::c_int,
-                            *mut ::core::ffi::c_void,
-                        ) -> (),
+                       ,
                 ),
             ),
             &raw mut error as *mut ::core::ffi::c_void,
@@ -4949,10 +4727,7 @@ pub unsafe extern "C" fn fpm_conf_init_main(
             FPM_CLEANUP_ALL as ::core::ffi::c_int,
             Some(
                 fpm_conf_cleanup
-                    as unsafe extern "C" fn(
-                        ::core::ffi::c_int,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
+                   ,
             ),
             ::core::ptr::null_mut::<::core::ffi::c_void>(),
         )

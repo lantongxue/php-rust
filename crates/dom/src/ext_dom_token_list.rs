@@ -2867,27 +2867,27 @@ static mut dom_token_list_it_funcs: zend_object_iterator_funcs = unsafe {
     _zend_object_iterator_funcs {
         dtor: Some(
             dom_token_list_it_dtor
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> (),
+               ,
         ),
         valid: Some(
             dom_token_list_it_valid
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> zend_result,
+               ,
         ),
         get_current_data: Some(
             dom_token_list_it_get_current_data
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> *mut zval,
+               ,
         ),
         get_current_key: Some(
             dom_token_list_it_get_current_key
-                as unsafe extern "C" fn(*mut zend_object_iterator, *mut zval) -> (),
+               ,
         ),
         move_forward: Some(
             dom_token_list_it_move_forward
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> (),
+               ,
         ),
         rewind: Some(
             dom_token_list_it_rewind
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> (),
+               ,
         ),
         invalidate_current: None,
         get_gc: None,

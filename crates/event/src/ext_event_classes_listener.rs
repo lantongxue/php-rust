@@ -1207,7 +1207,7 @@ unsafe extern "C" fn _php_event_listener_cb(
             &raw mut (*l).cb.fci_cache,
             Some(
                 event_listener_func_call_cleanup
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+                   ,
             ),
             &raw mut cleanup_data as *mut ::core::ffi::c_void,
         );
@@ -1335,7 +1335,7 @@ unsafe extern "C" fn listener_error_cb(
             &raw mut (*l).cb.fci_cache,
             Some(
                 event_listener_func_call_cleanup
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+                   ,
             ),
             &raw mut cleanup_data as *mut ::core::ffi::c_void,
         );
@@ -1457,13 +1457,7 @@ pub unsafe extern "C" fn zim_EventListener___construct(
             (*base).base,
             Some(
                 _php_event_listener_cb
-                    as unsafe extern "C" fn(
-                        *mut evconnlistener,
-                        ::core::ffi::c_int,
-                        *mut sockaddr,
-                        ::core::ffi::c_int,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
+                   ,
             ),
             l as *mut ::core::ffi::c_void,
             flags as ::core::ffi::c_uint,
@@ -1489,13 +1483,7 @@ pub unsafe extern "C" fn zim_EventListener___construct(
             (*base).base,
             Some(
                 _php_event_listener_cb
-                    as unsafe extern "C" fn(
-                        *mut evconnlistener,
-                        ::core::ffi::c_int,
-                        *mut sockaddr,
-                        ::core::ffi::c_int,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
+                   ,
             ),
             l as *mut ::core::ffi::c_void,
             flags as ::core::ffi::c_uint,
@@ -1827,10 +1815,7 @@ pub unsafe extern "C" fn zim_EventListener_setErrorCallback(
         (*l).listener,
         Some(
             listener_error_cb
-                as unsafe extern "C" fn(
-                    *mut evconnlistener,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
     );
 }

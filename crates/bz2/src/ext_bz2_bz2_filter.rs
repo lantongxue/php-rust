@@ -705,17 +705,10 @@ static mut php_bz2_decompress_ops: php_stream_filter_ops = unsafe {
     _php_stream_filter_ops {
         filter: Some(
             php_bz2_decompress_filter
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *mut php_stream_filter,
-                    *mut php_stream_bucket_brigade,
-                    *mut php_stream_bucket_brigade,
-                    *mut size_t,
-                    ::core::ffi::c_int,
-                ) -> php_stream_filter_status_t,
+               ,
         ),
         dtor: Some(
-            php_bz2_decompress_dtor as unsafe extern "C" fn(*mut php_stream_filter) -> (),
+            php_bz2_decompress_dtor,
         ),
         label: b"bzip2.decompress\0" as *const u8 as *const ::core::ffi::c_char,
     }
@@ -868,17 +861,10 @@ static mut php_bz2_compress_ops: php_stream_filter_ops = unsafe {
     _php_stream_filter_ops {
         filter: Some(
             php_bz2_compress_filter
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *mut php_stream_filter,
-                    *mut php_stream_bucket_brigade,
-                    *mut php_stream_bucket_brigade,
-                    *mut size_t,
-                    ::core::ffi::c_int,
-                ) -> php_stream_filter_status_t,
+               ,
         ),
         dtor: Some(
-            php_bz2_compress_dtor as unsafe extern "C" fn(*mut php_stream_filter) -> (),
+            php_bz2_compress_dtor,
         ),
         label: b"bzip2.compress\0" as *const u8 as *const ::core::ffi::c_char,
     }
@@ -906,32 +892,14 @@ unsafe extern "C" fn php_bz2_filter_create(
     (*data).strm.opaque = data as *mut ::core::ffi::c_void;
     (*data).strm.bzalloc = Some(
         php_bz2_alloc
-            as unsafe extern "C" fn(
-                *mut ::core::ffi::c_void,
-                ::core::ffi::c_int,
-                ::core::ffi::c_int,
-            ) -> *mut ::core::ffi::c_void,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut ::core::ffi::c_void,
-                ::core::ffi::c_int,
-                ::core::ffi::c_int,
-            ) -> *mut ::core::ffi::c_void,
-        >;
+       ;
     (*data).strm.bzfree = Some(
         php_bz2_free
-            as unsafe extern "C" fn(
-                *mut ::core::ffi::c_void,
-                *mut ::core::ffi::c_void,
-            ) -> (),
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut ::core::ffi::c_void,
-                *mut ::core::ffi::c_void,
-            ) -> (),
-        >;
+       ;
     (*data).persistent = persistent as ::core::ffi::c_int;
     (*data).inbuf_len = 2048 as size_t;
     (*data).outbuf_len = (*data).inbuf_len;
@@ -1244,11 +1212,7 @@ pub static mut php_bz2_filter_factory: php_stream_filter_factory = unsafe {
     _php_stream_filter_factory {
         create_filter: Some(
             php_bz2_filter_create
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    *mut zval,
-                    uint8_t,
-                ) -> *mut php_stream_filter,
+               ,
         ),
     }
 };

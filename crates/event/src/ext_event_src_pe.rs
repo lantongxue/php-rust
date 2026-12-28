@@ -1209,10 +1209,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             read_func: Some(
                 event_pending_prop_read
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut zval,
-                    ) -> *mut zval,
+                   ,
             ),
             write_func: None,
             get_ptr_ptr_func: None,
@@ -1223,21 +1220,15 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             read_func: Some(
                 event_data_prop_read
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut zval,
-                    ) -> *mut zval,
+                   ,
             ),
             write_func: Some(
                 event_data_prop_write
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut zval,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             get_ptr_ptr_func: Some(
                 event_data_prop_get_ptr_ptr
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> *mut zval,
+                   ,
             ),
         },
         _php_event_property_entry_t {
@@ -1255,17 +1246,11 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             read_func: Some(
                 event_bevent_priority_prop_read
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut zval,
-                    ) -> *mut zval,
+                   ,
             ),
             write_func: Some(
                 event_bevent_priority_prop_write
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut zval,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             get_ptr_ptr_func: None,
         },
@@ -1275,10 +1260,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             read_func: Some(
                 event_bevent_fd_prop_read
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut zval,
-                    ) -> *mut zval,
+                   ,
             ),
             write_func: None,
             get_ptr_ptr_func: None,
@@ -1289,15 +1271,12 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             read_func: Some(
                 event_bevent_input_prop_read
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut zval,
-                    ) -> *mut zval,
+                   ,
             ),
             write_func: None,
             get_ptr_ptr_func: Some(
                 event_bevent_input_prop_ptr_ptr
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> *mut zval,
+                   ,
             ),
         },
         _php_event_property_entry_t {
@@ -1306,15 +1285,12 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             read_func: Some(
                 event_bevent_output_prop_read
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut zval,
-                    ) -> *mut zval,
+                   ,
             ),
             write_func: None,
             get_ptr_ptr_func: Some(
                 event_bevent_output_prop_ptr_ptr
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> *mut zval,
+                   ,
             ),
         },
         _php_event_property_entry_t {
@@ -1324,17 +1300,11 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             read_func: Some(
                 event_bevent_allow_ssl_dirty_shutdown_prop_read
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut zval,
-                    ) -> *mut zval,
+                   ,
             ),
             write_func: Some(
                 event_bevent_allow_ssl_dirty_shutdown_prop_write
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut zval,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             get_ptr_ptr_func: None,
         },
@@ -1353,10 +1323,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             read_func: Some(
                 event_buffer_length_prop_read
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut zval,
-                    ) -> *mut zval,
+                   ,
             ),
             write_func: None,
             get_ptr_ptr_func: None,
@@ -1367,10 +1334,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             read_func: Some(
                 event_buffer_contiguous_space_prop_read
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut zval,
-                    ) -> *mut zval,
+                   ,
             ),
             write_func: None,
             get_ptr_ptr_func: None,
@@ -1390,10 +1354,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             read_func: Some(
                 event_listener_fd_prop_read
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut zval,
-                    ) -> *mut zval,
+                   ,
             ),
             write_func: None,
             get_ptr_ptr_func: None,
@@ -1413,17 +1374,11 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             read_func: Some(
                 event_ssl_context_local_cert_prop_read
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut zval,
-                    ) -> *mut zval,
+                   ,
             ),
             write_func: Some(
                 event_ssl_context_local_cert_prop_write
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut zval,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             get_ptr_ptr_func: None,
         },
@@ -1433,17 +1388,11 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             read_func: Some(
                 event_ssl_context_local_pk_prop_read
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut zval,
-                    ) -> *mut zval,
+                   ,
             ),
             write_func: Some(
                 event_ssl_context_local_pk_prop_write
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut zval,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             get_ptr_ptr_func: None,
         },

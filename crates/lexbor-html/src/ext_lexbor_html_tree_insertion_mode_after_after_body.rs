@@ -527,11 +527,8 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_after_after_body(
             lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_UNTO);
             (*tree).mode = Some(
                 lxb_html_tree_insertion_mode_in_body
-                    as unsafe extern "C" fn(
-                        *mut lxb_html_tree_t,
-                        *mut lxb_html_token_t,
-                    ) -> bool,
-            ) as lxb_html_tree_insertion_mode_f;
+                   ,
+            );
             return false_0 != 0;
         }
     }

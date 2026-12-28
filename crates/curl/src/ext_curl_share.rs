@@ -1936,8 +1936,8 @@ static mut curl_share_handlers: zend_object_handlers = _zend_object_handlers {
 pub unsafe extern "C" fn curl_share_register_handlers() {
     (*curl_share_ce).c2rust_unnamed_0.create_object = Some(
         curl_share_create_object
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*curl_share_ce).default_object_handlers = &raw mut curl_share_handlers;
     memcpy(
         &raw mut curl_share_handlers as *mut ::core::ffi::c_void,
@@ -1946,17 +1946,17 @@ pub unsafe extern "C" fn curl_share_register_handlers() {
     );
     curl_share_handlers.offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     curl_share_handlers.free_obj = Some(
-        curl_share_free_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        curl_share_free_obj,
+    );
     curl_share_handlers.get_constructor = Some(
         curl_share_get_constructor
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_function,
-    ) as zend_object_get_constructor_t;
+           ,
+    );
     curl_share_handlers.clone_obj = None;
     curl_share_handlers.compare = Some(
         zend_objects_not_comparable
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
 }
 static mut curl_share_persistent_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
@@ -2000,8 +2000,8 @@ unsafe extern "C" fn curl_share_persistent_get_constructor(
 pub unsafe extern "C" fn curl_share_persistent_register_handlers() {
     (*curl_share_persistent_ce).c2rust_unnamed_0.create_object = Some(
         curl_share_create_object
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*curl_share_persistent_ce).default_object_handlers = &raw mut curl_share_persistent_handlers;
     memcpy(
         &raw mut curl_share_persistent_handlers as *mut ::core::ffi::c_void,
@@ -2012,13 +2012,13 @@ pub unsafe extern "C" fn curl_share_persistent_register_handlers() {
         as ::core::ffi::c_int;
     curl_share_persistent_handlers.get_constructor = Some(
         curl_share_persistent_get_constructor
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_function,
-    ) as zend_object_get_constructor_t;
+           ,
+    );
     curl_share_persistent_handlers.clone_obj = None;
     curl_share_persistent_handlers.compare = Some(
         zend_objects_not_comparable
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

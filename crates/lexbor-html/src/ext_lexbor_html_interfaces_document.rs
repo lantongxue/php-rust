@@ -697,24 +697,15 @@ pub unsafe extern "C" fn lxb_html_document_interface_create(
         document as *mut lxb_dom_document_t,
         Some(
             lxb_html_document_interface_create_handler
-                as unsafe extern "C" fn(
-                    *mut lxb_dom_document_t,
-                    lxb_tag_id_t,
-                    lxb_ns_id_t,
-                ) -> *mut ::core::ffi::c_void,
+               ,
         ),
         Some(
             lxb_html_interface_clone
-                as unsafe extern "C" fn(
-                    *mut lxb_dom_document_t,
-                    *const ::core::ffi::c_void,
-                ) -> *mut ::core::ffi::c_void,
+               ,
         ),
         Some(
             lxb_html_interface_destroy
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                ) -> *mut ::core::ffi::c_void,
+               ,
         ),
         LXB_DOM_DOCUMENT_DTYPE_HTML,
         LXB_NS_HTML as ::core::ffi::c_int as ::core::ffi::c_uint,
@@ -958,10 +949,7 @@ pub unsafe extern "C" fn lxb_html_document_title(
         document as *mut lxb_dom_node_t,
         Some(
             lxb_html_document_title_walker
-                as unsafe extern "C" fn(
-                    *mut lxb_dom_node_t,
-                    *mut ::core::ffi::c_void,
-                ) -> lexbor_action_t,
+               ,
         ),
         &raw mut title as *mut ::core::ffi::c_void,
     );
@@ -987,10 +975,7 @@ pub unsafe extern "C" fn lxb_html_document_title_set(
         document as *mut lxb_dom_node_t,
         Some(
             lxb_html_document_title_walker
-                as unsafe extern "C" fn(
-                    *mut lxb_dom_node_t,
-                    *mut ::core::ffi::c_void,
-                ) -> lexbor_action_t,
+               ,
         ),
         &raw mut el_title as *mut ::core::ffi::c_void,
     );
@@ -1029,10 +1014,7 @@ pub unsafe extern "C" fn lxb_html_document_title_raw(
         document as *mut lxb_dom_node_t,
         Some(
             lxb_html_document_title_walker
-                as unsafe extern "C" fn(
-                    *mut lxb_dom_node_t,
-                    *mut ::core::ffi::c_void,
-                ) -> lexbor_action_t,
+               ,
         ),
         &raw mut title as *mut ::core::ffi::c_void,
     );

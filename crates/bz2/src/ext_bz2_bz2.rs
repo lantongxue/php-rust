@@ -1299,22 +1299,16 @@ pub static mut bz2_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_bz2
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_bz2
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_startup_func: None,
         request_shutdown_func: None,
         info_func: Some(
-            zm_info_bz2 as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_bz2,
         ),
         version: PHP_BZ2_VERSION.as_ptr(),
         globals_size: 0 as size_t,
@@ -1451,30 +1445,19 @@ pub static mut php_stream_bz2io_ops: php_stream_ops = unsafe {
     _php_stream_ops {
         write: Some(
             php_bz2iop_write
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> ssize_t,
+               ,
         ),
         read: Some(
             php_bz2iop_read
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *mut ::core::ffi::c_char,
-                    size_t,
-                ) -> ssize_t,
+               ,
         ),
         close: Some(
             php_bz2iop_close
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    ::core::ffi::c_int,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         flush: Some(
             php_bz2iop_flush
-                as unsafe extern "C" fn(*mut php_stream) -> ::core::ffi::c_int,
+               ,
         ),
         label: b"BZip2\0" as *const u8 as *const ::core::ffi::c_char,
         seek: None,
@@ -1729,14 +1712,7 @@ static mut bzip2_stream_wops: php_stream_wrapper_ops = unsafe {
     _php_stream_wrapper_ops {
         stream_opener: Some(
             _php_stream_bz2open
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    *mut *mut zend_string,
-                    *mut php_stream_context,
-                ) -> *mut php_stream,
+               ,
         ),
         stream_closer: None,
         stream_stat: None,

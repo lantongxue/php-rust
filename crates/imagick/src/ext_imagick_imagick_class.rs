@@ -24568,12 +24568,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageProgressMonitor(
         (*intern).magick_wand,
         Some(
             php_imagick_progress_monitor
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    MagickOffsetType,
-                    MagickSizeType,
-                    *mut ::core::ffi::c_void,
-                ) -> MagickBooleanType,
+               ,
         ),
         intern as *mut ::core::ffi::c_void,
     );
@@ -24750,12 +24745,7 @@ pub unsafe extern "C" fn zim_Imagick_setProgressMonitor(
         (*intern).magick_wand,
         Some(
             php_imagick_progress_monitor_callable
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    MagickOffsetType,
-                    MagickSizeType,
-                    *mut ::core::ffi::c_void,
-                ) -> MagickBooleanType,
+               ,
         ),
         callback as *mut ::core::ffi::c_void,
     );

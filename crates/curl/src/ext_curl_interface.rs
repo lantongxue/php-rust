@@ -3592,22 +3592,16 @@ pub static mut curl_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_curl
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_curl
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_startup_func: None,
         request_shutdown_func: None,
         info_func: Some(
-            zm_info_curl as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_curl,
         ),
         version: PHP_CURL_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_curl_globals>() as size_t,
@@ -3619,7 +3613,7 @@ pub static mut curl_module_entry: zend_module_entry = unsafe {
         >(
             Some(
                 zm_globals_ctor_curl
-                    as unsafe extern "C" fn(*mut zend_curl_globals) -> (),
+                   ,
             ),
         ),
         globals_dtor: ::core::mem::transmute::<
@@ -3628,7 +3622,7 @@ pub static mut curl_module_entry: zend_module_entry = unsafe {
         >(
             Some(
                 zm_globals_dtor_curl
-                    as unsafe extern "C" fn(*mut zend_curl_globals) -> (),
+                   ,
             ),
         ),
         post_deactivate_func: None,
@@ -3646,7 +3640,7 @@ pub unsafe extern "C" fn zm_globals_ctor_curl(
     _zend_hash_init(
         &raw mut (*curl_globals_0).persistent_curlsh,
         0 as uint32_t,
-        Some(curl_share_free_persistent_curlsh as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(curl_share_free_persistent_curlsh),
         true,
     );
 }
@@ -3979,8 +3973,8 @@ pub unsafe extern "C" fn zm_startup_curl(
     curl_ce = register_class_CurlHandle();
     (*curl_ce).c2rust_unnamed_0.create_object = Some(
         curl_create_object
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*curl_ce).default_object_handlers = &raw mut curl_object_handlers;
     memcpy(
         &raw mut curl_object_handlers as *mut ::core::ffi::c_void,
@@ -3989,35 +3983,27 @@ pub unsafe extern "C" fn zm_startup_curl(
     );
     curl_object_handlers.offset = 624 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     curl_object_handlers.free_obj = Some(
-        curl_free_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        curl_free_obj,
+    );
     curl_object_handlers.get_gc = Some(
         curl_get_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
     curl_object_handlers.get_constructor = Some(
         curl_get_constructor
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_function,
-    ) as zend_object_get_constructor_t;
+           ,
+    );
     curl_object_handlers.clone_obj = Some(
-        curl_clone_obj as unsafe extern "C" fn(*mut zend_object) -> *mut zend_object,
-    ) as zend_object_clone_obj_t;
+        curl_clone_obj,
+    );
     curl_object_handlers.cast_object = Some(
         curl_cast_object
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> zend_result,
-    ) as zend_object_cast_t;
+           ,
+    );
     curl_object_handlers.compare = Some(
         zend_objects_not_comparable
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
     curl_multi_ce = register_class_CurlMultiHandle();
     curl_multi_register_handlers();
     curl_share_ce = register_class_CurlShareHandle();
@@ -5383,7 +5369,7 @@ pub unsafe extern "C" fn init_curl_handle(mut ch: *mut php_curl) {
         >(
             Some(
                 curl_free_post
-                    as unsafe extern "C" fn(*mut *mut ::core::ffi::c_void) -> (),
+                   ,
             ),
         ),
         0 as ::core::ffi::c_uchar,
@@ -5397,7 +5383,7 @@ pub unsafe extern "C" fn init_curl_handle(mut ch: *mut php_curl) {
         >(
             Some(
                 curl_free_cb_arg
-                    as unsafe extern "C" fn(*mut *mut ::core::ffi::c_void) -> (),
+                   ,
             ),
         ),
         0 as ::core::ffi::c_uchar,
@@ -5405,7 +5391,7 @@ pub unsafe extern "C" fn init_curl_handle(mut ch: *mut php_curl) {
     _zend_hash_init(
         &raw mut (*(*ch).to_free).slist,
         4 as uint32_t,
-        Some(curl_free_slist as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(curl_free_slist),
         false,
     );
     (*ch).postfields.u1.type_info = IS_UNDEF as uint32_t;
@@ -5495,12 +5481,7 @@ unsafe extern "C" fn _php_curl_set_default_options(mut ch: *mut php_curl) {
         CURLOPT_WRITEFUNCTION,
         Some(
             curl_write
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_char,
-                    size_t,
-                    size_t,
-                    *mut ::core::ffi::c_void,
-                ) -> size_t,
+               ,
         ),
     );
     curl_easy_setopt((*ch).cp, CURLOPT_WRITEDATA, ch as *mut ::core::ffi::c_void);
@@ -5509,12 +5490,7 @@ unsafe extern "C" fn _php_curl_set_default_options(mut ch: *mut php_curl) {
         CURLOPT_READFUNCTION,
         Some(
             curl_read
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_char,
-                    size_t,
-                    size_t,
-                    *mut ::core::ffi::c_void,
-                ) -> size_t,
+               ,
         ),
     );
     curl_easy_setopt((*ch).cp, CURLOPT_READDATA, ch as *mut ::core::ffi::c_void);
@@ -5523,12 +5499,7 @@ unsafe extern "C" fn _php_curl_set_default_options(mut ch: *mut php_curl) {
         CURLOPT_HEADERFUNCTION,
         Some(
             curl_write_header
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_char,
-                    size_t,
-                    size_t,
-                    *mut ::core::ffi::c_void,
-                ) -> size_t,
+               ,
         ),
     );
     curl_easy_setopt((*ch).cp, CURLOPT_HEADERDATA, ch as *mut ::core::ffi::c_void);
@@ -6004,11 +5975,7 @@ unsafe extern "C" fn build_mime_structure_from_hash(
                 let mut filesize: size_t = -(1 as ::core::ffi::c_int) as size_t;
                 let mut seekfunc: curl_seek_callback = Some(
                     seek_cb
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            curl_off_t,
-                            ::core::ffi::c_int,
-                        ) -> ::core::ffi::c_int,
+                       ,
                 );
                 prop = zend_read_property_ex(
                     curl_CURLFile_class,
@@ -6274,17 +6241,12 @@ unsafe extern "C" fn build_mime_structure_from_hash(
                                     filesize as curl_off_t,
                                     Some(
                                         read_cb
-                                            as unsafe extern "C" fn(
-                                                *mut ::core::ffi::c_char,
-                                                size_t,
-                                                size_t,
-                                                *mut ::core::ffi::c_void,
-                                            ) -> size_t,
+                                           ,
                                     ),
                                     seekfunc,
                                     Some(
                                         free_cb
-                                            as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+                                           ,
                                     ),
                                     cb_arg as *mut ::core::ffi::c_void,
                                 );
@@ -6750,13 +6712,7 @@ unsafe extern "C" fn _php_curl_setopt(
                 CURLOPT_PROGRESSFUNCTION,
                 Some(
                     curl_progress
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            ::core::ffi::c_double,
-                            ::core::ffi::c_double,
-                            ::core::ffi::c_double,
-                            ::core::ffi::c_double,
-                        ) -> ::core::ffi::c_int,
+                       ,
                 ),
             );
             curl_easy_setopt((*ch).cp, CURLOPT_XFERINFODATA, ch);
@@ -6777,13 +6733,7 @@ unsafe extern "C" fn _php_curl_setopt(
                 CURLOPT_XFERINFOFUNCTION,
                 Some(
                     curl_xferinfo
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            curl_off_t,
-                            curl_off_t,
-                            curl_off_t,
-                            curl_off_t,
-                        ) -> ::core::ffi::c_int,
+                       ,
                 ),
             );
             curl_easy_setopt((*ch).cp, CURLOPT_XFERINFODATA, ch);
@@ -6804,11 +6754,7 @@ unsafe extern "C" fn _php_curl_setopt(
                 CURLOPT_FNMATCH_FUNCTION,
                 Some(
                     curl_fnmatch
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            *const ::core::ffi::c_char,
-                            *const ::core::ffi::c_char,
-                        ) -> ::core::ffi::c_int,
+                       ,
                 ),
             );
             curl_easy_setopt((*ch).cp, CURLOPT_FNMATCH_DATA, ch);
@@ -6829,13 +6775,7 @@ unsafe extern "C" fn _php_curl_setopt(
                 CURLOPT_DEBUGFUNCTION,
                 Some(
                     curl_debug
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            curl_infotype,
-                            *mut ::core::ffi::c_char,
-                            size_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> ::core::ffi::c_int,
+                       ,
                 ),
             );
             curl_easy_setopt((*ch).cp, CURLOPT_DEBUGDATA, ch);
@@ -6856,13 +6796,7 @@ unsafe extern "C" fn _php_curl_setopt(
                 CURLOPT_PREREQFUNCTION,
                 Some(
                     curl_prereqfunction
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            *mut ::core::ffi::c_char,
-                            *mut ::core::ffi::c_char,
-                            ::core::ffi::c_int,
-                            ::core::ffi::c_int,
-                        ) -> ::core::ffi::c_int,
+                       ,
                 ),
             );
             curl_easy_setopt((*ch).cp, CURLOPT_PREREQDATA, ch);
@@ -6884,12 +6818,7 @@ unsafe extern "C" fn _php_curl_setopt(
                 CURLOPT_SSH_HOSTKEYFUNCTION,
                 Some(
                     curl_ssh_hostkeyfunction
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            ::core::ffi::c_int,
-                            *const ::core::ffi::c_char,
-                            size_t,
-                        ) -> ::core::ffi::c_int,
+                       ,
                 ),
             );
             curl_easy_setopt((*ch).cp, CURLOPT_SSH_HOSTKEYDATA, ch);
@@ -7456,13 +7385,7 @@ unsafe extern "C" fn _php_curl_setopt(
                     CURLOPT_DEBUGFUNCTION,
                     Some(
                         curl_debug
-                            as unsafe extern "C" fn(
-                                *mut ::core::ffi::c_void,
-                                curl_infotype,
-                                *mut ::core::ffi::c_char,
-                                size_t,
-                                *mut ::core::ffi::c_void,
-                            ) -> ::core::ffi::c_int,
+                           ,
                     ),
                 );
                 curl_easy_setopt(

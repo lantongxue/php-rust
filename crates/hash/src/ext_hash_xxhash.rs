@@ -783,18 +783,11 @@ pub unsafe extern "C" fn PHP_XXH3_64_Init(mut ctx: *mut PHP_XXH3_64_CTX, mut arg
         args,
         Some(
             XXH_INLINE_XXH3_64bits_reset_withSeed
-                as unsafe extern "C" fn(
-                    *mut XXH_NAMESPACEXXH3_state_t,
-                    XXH64_hash_t,
-                ) -> XXH_NAMESPACEXXH_errorcode,
+               ,
         ),
         Some(
             XXH_INLINE_XXH3_64bits_reset_withSecret
-                as unsafe extern "C" fn(
-                    *mut XXH_NAMESPACEXXH3_state_t,
-                    *const ::core::ffi::c_void,
-                    size_t,
-                ) -> XXH_NAMESPACEXXH_errorcode,
+               ,
         ),
         b"xxh3\0" as *const u8 as *const ::core::ffi::c_char,
     );
@@ -876,18 +869,11 @@ pub unsafe extern "C" fn PHP_XXH3_128_Init(
         args,
         Some(
             XXH_INLINE_XXH3_128bits_reset_withSeed
-                as unsafe extern "C" fn(
-                    *mut XXH_NAMESPACEXXH3_state_t,
-                    XXH64_hash_t,
-                ) -> XXH_NAMESPACEXXH_errorcode,
+               ,
         ),
         Some(
             XXH_INLINE_XXH3_128bits_reset_withSecret
-                as unsafe extern "C" fn(
-                    *mut XXH_NAMESPACEXXH3_state_t,
-                    *const ::core::ffi::c_void,
-                    size_t,
-                ) -> XXH_NAMESPACEXXH_errorcode,
+               ,
         ),
         b"xxh128\0" as *const u8 as *const ::core::ffi::c_char,
     );
@@ -1526,7 +1512,7 @@ unsafe extern "C" fn XXH3_initCustomSecret_sse2(
     mut customSecret: *mut ::core::ffi::c_void,
     mut seed64: xxh_u64,
 ) {
-    Some(XXH_writeLE64 as unsafe extern "C" fn(*mut ::core::ffi::c_void, xxh_u64) -> ());
+    Some(XXH_writeLE64);
     let nbRounds: ::core::ffi::c_int = (XXH_SECRET_DEFAULT_SIZE as usize)
         .wrapping_div(::core::mem::size_of::<__m128i>() as usize)
         as ::core::ffi::c_int;
@@ -1714,15 +1700,11 @@ unsafe extern "C" fn XXH3_hashLong_64b_withSecret(
         secretLen,
         Some(
             XXH3_accumulate_512_sse2
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_void,
-                    *const ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         Some(
             XXH3_scrambleAcc_sse2
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void, *const ::core::ffi::c_void) -> (),
+               ,
         ),
     );
 }
@@ -1773,19 +1755,15 @@ unsafe extern "C" fn XXH3_hashLong_64b_withSeed(
         seed,
         Some(
             XXH3_accumulate_512_sse2
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_void,
-                    *const ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         Some(
             XXH3_scrambleAcc_sse2
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void, *const ::core::ffi::c_void) -> (),
+               ,
         ),
         Some(
             XXH3_initCustomSecret_sse2
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void, xxh_u64) -> (),
+               ,
         ),
     );
 }
@@ -1842,13 +1820,7 @@ unsafe extern "C" fn XXH_INLINE_XXH3_64bits_withSecret(
         secretSize,
         Some(
             XXH3_hashLong_64b_withSecret
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_void,
-                    size_t,
-                    XXH64_hash_t,
-                    *const xxh_u8,
-                    size_t,
-                ) -> XXH64_hash_t,
+               ,
         ),
     );
 }
@@ -1866,13 +1838,7 @@ unsafe extern "C" fn XXH_INLINE_XXH3_64bits_withSeed(
         ::core::mem::size_of::<[xxh_u8; 192]>() as size_t,
         Some(
             XXH3_hashLong_64b_withSeed
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_void,
-                    size_t,
-                    XXH64_hash_t,
-                    *const xxh_u8,
-                    size_t,
-                ) -> XXH64_hash_t,
+               ,
         ),
     );
 }
@@ -2181,15 +2147,11 @@ unsafe extern "C" fn XXH_INLINE_XXH3_64bits_update(
         len,
         Some(
             XXH3_accumulate_512_sse2
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_void,
-                    *const ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         Some(
             XXH3_scrambleAcc_sse2
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void, *const ::core::ffi::c_void) -> (),
+               ,
         ),
     );
 }
@@ -2220,18 +2182,11 @@ unsafe extern "C" fn XXH3_digest_long(
             (*state).secretLimit,
             Some(
                 XXH3_accumulate_512_sse2
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *const ::core::ffi::c_void,
-                        *const ::core::ffi::c_void,
-                    ) -> (),
+                   ,
             ),
             Some(
                 XXH3_scrambleAcc_sse2
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *const ::core::ffi::c_void,
-                    ) -> (),
+                   ,
             ),
         );
         XXH3_accumulate_512_sse2(
@@ -2718,15 +2673,11 @@ unsafe extern "C" fn XXH3_hashLong_128b_withSecret(
         secretLen,
         Some(
             XXH3_accumulate_512_sse2
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_void,
-                    *const ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         Some(
             XXH3_scrambleAcc_sse2
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void, *const ::core::ffi::c_void) -> (),
+               ,
         ),
     );
 }
@@ -2777,19 +2728,15 @@ unsafe extern "C" fn XXH3_hashLong_128b_withSeed(
         seed64,
         Some(
             XXH3_accumulate_512_sse2
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_void,
-                    *const ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         Some(
             XXH3_scrambleAcc_sse2
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void, *const ::core::ffi::c_void) -> (),
+               ,
         ),
         Some(
             XXH3_initCustomSecret_sse2
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void, xxh_u64) -> (),
+               ,
         ),
     );
 }
@@ -2840,13 +2787,7 @@ unsafe extern "C" fn XXH_INLINE_XXH3_128bits_withSecret(
         secretSize,
         Some(
             XXH3_hashLong_128b_withSecret
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_void,
-                    size_t,
-                    XXH64_hash_t,
-                    *const ::core::ffi::c_void,
-                    size_t,
-                ) -> XXH_NAMESPACEXXH128_hash_t,
+               ,
         ),
     );
 }
@@ -2864,13 +2805,7 @@ unsafe extern "C" fn XXH_INLINE_XXH3_128bits_withSeed(
         ::core::mem::size_of::<[xxh_u8; 192]>() as size_t,
         Some(
             XXH3_hashLong_128b_withSeed
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_void,
-                    size_t,
-                    XXH64_hash_t,
-                    *const ::core::ffi::c_void,
-                    size_t,
-                ) -> XXH_NAMESPACEXXH128_hash_t,
+               ,
         ),
     );
 }
@@ -2901,15 +2836,11 @@ unsafe extern "C" fn XXH_INLINE_XXH3_128bits_update(
         len,
         Some(
             XXH3_accumulate_512_sse2
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_void,
-                    *const ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         Some(
             XXH3_scrambleAcc_sse2
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void, *const ::core::ffi::c_void) -> (),
+               ,
         ),
     );
 }
@@ -2997,7 +2928,7 @@ unsafe extern "C" fn run_static_initializers() {
                 Option<unsafe extern "C" fn(*mut PHP_XXH32_CTX, *mut HashTable) -> ()>,
                 php_hash_init_func_t,
             >(Some(
-                PHP_XXH32Init as unsafe extern "C" fn(*mut PHP_XXH32_CTX, *mut HashTable) -> (),
+                PHP_XXH32Init,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -3010,18 +2941,14 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_XXH32Update
-                    as unsafe extern "C" fn(
-                        *mut PHP_XXH32_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_XXH32_CTX) -> ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_XXH32Final
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_XXH32_CTX) -> (),
+                   ,
             )),
             hash_copy: ::core::mem::transmute::<
                 Option<
@@ -3034,27 +2961,15 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_copy_func_t,
             >(Some(
                 PHP_XXH32Copy
-                    as unsafe extern "C" fn(
-                        *const php_hash_ops,
-                        *const PHP_XXH32_CTX,
-                        *mut PHP_XXH32_CTX,
-                    ) -> zend_result,
+                   ,
             )),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_hash_xxh32_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_XXH32_SPEC.as_ptr(),
             digest_size: 4 as size_t,
@@ -3074,7 +2989,7 @@ unsafe extern "C" fn run_static_initializers() {
                 Option<unsafe extern "C" fn(*mut PHP_XXH64_CTX, *mut HashTable) -> ()>,
                 php_hash_init_func_t,
             >(Some(
-                PHP_XXH64Init as unsafe extern "C" fn(*mut PHP_XXH64_CTX, *mut HashTable) -> (),
+                PHP_XXH64Init,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -3087,18 +3002,14 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_XXH64Update
-                    as unsafe extern "C" fn(
-                        *mut PHP_XXH64_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_XXH64_CTX) -> ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_XXH64Final
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_XXH64_CTX) -> (),
+                   ,
             )),
             hash_copy: ::core::mem::transmute::<
                 Option<
@@ -3111,27 +3022,15 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_copy_func_t,
             >(Some(
                 PHP_XXH64Copy
-                    as unsafe extern "C" fn(
-                        *const php_hash_ops,
-                        *const PHP_XXH64_CTX,
-                        *mut PHP_XXH64_CTX,
-                    ) -> zend_result,
+                   ,
             )),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_hash_xxh64_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_XXH64_SPEC.as_ptr(),
             digest_size: 8 as size_t,
@@ -3152,7 +3051,7 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_init_func_t,
             >(Some(
                 PHP_XXH3_64_Init
-                    as unsafe extern "C" fn(*mut PHP_XXH3_64_CTX, *mut HashTable) -> (),
+                   ,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -3165,18 +3064,14 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_XXH3_64_Update
-                    as unsafe extern "C" fn(
-                        *mut PHP_XXH3_64_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_XXH3_64_CTX) -> ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_XXH3_64_Final
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_XXH3_64_CTX) -> (),
+                   ,
             )),
             hash_copy: ::core::mem::transmute::<
                 Option<
@@ -3189,27 +3084,15 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_copy_func_t,
             >(Some(
                 PHP_XXH3_64_Copy
-                    as unsafe extern "C" fn(
-                        *const php_hash_ops,
-                        *const PHP_XXH3_64_CTX,
-                        *mut PHP_XXH3_64_CTX,
-                    ) -> zend_result,
+                   ,
             )),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_hash_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),
             digest_size: 8 as size_t,
@@ -3230,7 +3113,7 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_init_func_t,
             >(Some(
                 PHP_XXH3_128_Init
-                    as unsafe extern "C" fn(*mut PHP_XXH3_128_CTX, *mut HashTable) -> (),
+                   ,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -3243,11 +3126,7 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_XXH3_128_Update
-                    as unsafe extern "C" fn(
-                        *mut PHP_XXH3_128_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<
@@ -3256,7 +3135,7 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_final_func_t,
             >(Some(
                 PHP_XXH3_128_Final
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_XXH3_128_CTX) -> (),
+                   ,
             )),
             hash_copy: ::core::mem::transmute::<
                 Option<
@@ -3269,27 +3148,15 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_copy_func_t,
             >(Some(
                 PHP_XXH3_128_Copy
-                    as unsafe extern "C" fn(
-                        *const php_hash_ops,
-                        *const PHP_XXH3_128_CTX,
-                        *mut PHP_XXH3_128_CTX,
-                    ) -> zend_result,
+                   ,
             )),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_hash_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),
             digest_size: 16 as size_t,

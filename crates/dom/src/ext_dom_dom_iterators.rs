@@ -860,11 +860,7 @@ pub unsafe extern "C" fn php_dom_libxml_hash_iter(
             ht as xmlHashTablePtr,
             Some(
                 itemHashScanner
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *const xmlChar,
-                    ) -> (),
+                   ,
             ),
             &raw mut iter as *mut ::core::ffi::c_void,
         );
@@ -1002,23 +998,23 @@ static mut php_dom_iterator_funcs: zend_object_iterator_funcs = unsafe {
     _zend_object_iterator_funcs {
         dtor: Some(
             php_dom_iterator_dtor
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> (),
+               ,
         ),
         valid: Some(
             php_dom_iterator_valid
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> zend_result,
+               ,
         ),
         get_current_data: Some(
             php_dom_iterator_current_data
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> *mut zval,
+               ,
         ),
         get_current_key: Some(
             php_dom_iterator_current_key
-                as unsafe extern "C" fn(*mut zend_object_iterator, *mut zval) -> (),
+               ,
         ),
         move_forward: Some(
             php_dom_iterator_move_forward
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> (),
+               ,
         ),
         rewind: None,
         invalidate_current: None,

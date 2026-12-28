@@ -1460,10 +1460,7 @@ pub unsafe extern "C" fn ftp_login(
             ctx,
             Some(
                 ftp_ssl_new_session_cb
-                    as unsafe extern "C" fn(
-                        *mut SSL,
-                        *mut SSL_SESSION,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
         );
         (*ftp).ssl_handle = SSL_new(ctx);

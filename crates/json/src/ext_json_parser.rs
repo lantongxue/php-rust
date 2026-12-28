@@ -1421,12 +1421,7 @@ pub unsafe extern "C" fn php_json_yyparse(mut parser: *mut php_json_parser) -> :
                         if php_zend_type_core::flags_any_set((*parser).scanner.options, PHP_JSON_OBJECT_AS_ARRAY)
                             && (*parser).methods.object_create
                                 == Some(
-                                    php_json_parser_object_create
-                                        as unsafe extern "C" fn(
-                                            *mut php_json_parser,
-                                            *mut zval,
-                                        )
-                                            -> ::core::ffi::c_int,
+                                    php_json_parser_object_create as _,
                                 )
                         {
                             let mut __z: *mut zval = &raw mut yyval.value;
@@ -1554,12 +1549,7 @@ pub unsafe extern "C" fn php_json_yyparse(mut parser: *mut php_json_parser) -> :
                     15 => {
                         if (*parser).methods.array_create
                             == Some(
-                                php_json_parser_array_create
-                                    as unsafe extern "C" fn(
-                                        *mut php_json_parser,
-                                        *mut zval,
-                                    )
-                                        -> ::core::ffi::c_int,
+                                php_json_parser_array_create as _,
                             )
                         {
                             let mut __z_0: *mut zval = &raw mut yyval.value;
@@ -1875,32 +1865,19 @@ unsafe extern "C" fn php_json_yylex(
     let mut token: ::core::ffi::c_int = php_json_scan(&raw mut (*parser).scanner);
     let mut validate: bool = (*parser).methods.array_create
         == Some(
-            php_json_parser_array_create_validate
-                as unsafe extern "C" fn(*mut php_json_parser, *mut zval) -> ::core::ffi::c_int,
+            php_json_parser_array_create_validate as _,
         )
         && (*parser).methods.array_append
             == Some(
-                php_json_parser_array_append_validate
-                    as unsafe extern "C" fn(
-                        *mut php_json_parser,
-                        *mut zval,
-                        *mut zval,
-                    ) -> ::core::ffi::c_int,
+                php_json_parser_array_append_validate as _,
             )
         && (*parser).methods.object_create
             == Some(
-                php_json_parser_object_create_validate
-                    as unsafe extern "C" fn(*mut php_json_parser, *mut zval) -> ::core::ffi::c_int,
+                php_json_parser_object_create_validate as _,
             )
         && (*parser).methods.object_update
             == Some(
-                php_json_parser_object_update_validate
-                    as unsafe extern "C" fn(
-                        *mut php_json_parser,
-                        *mut zval,
-                        *mut zend_string,
-                        *mut zval,
-                    ) -> ::core::ffi::c_int,
+                php_json_parser_object_update_validate as _,
             );
     if validate {
         zval_ptr_dtor_str(&raw mut (*parser).scanner.value);
@@ -1928,30 +1905,21 @@ static mut default_parser_methods: php_json_parser_methods = unsafe {
     _php_json_parser_methods {
         array_create: Some(
             php_json_parser_array_create
-                as unsafe extern "C" fn(*mut php_json_parser, *mut zval) -> ::core::ffi::c_int,
+               ,
         ),
         array_append: Some(
             php_json_parser_array_append
-                as unsafe extern "C" fn(
-                    *mut php_json_parser,
-                    *mut zval,
-                    *mut zval,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         array_start: None,
         array_end: None,
         object_create: Some(
             php_json_parser_object_create
-                as unsafe extern "C" fn(*mut php_json_parser, *mut zval) -> ::core::ffi::c_int,
+               ,
         ),
         object_update: Some(
             php_json_parser_object_update
-                as unsafe extern "C" fn(
-                    *mut php_json_parser,
-                    *mut zval,
-                    *mut zend_string,
-                    *mut zval,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         object_start: None,
         object_end: None,
@@ -1960,31 +1928,18 @@ static mut default_parser_methods: php_json_parser_methods = unsafe {
 static mut validate_parser_methods: php_json_parser_methods = unsafe {
     _php_json_parser_methods {
         array_create: Some(
-            php_json_parser_array_create_validate
-                as unsafe extern "C" fn(*mut php_json_parser, *mut zval) -> ::core::ffi::c_int,
+            php_json_parser_array_create_validate as _,
         ),
         array_append: Some(
-            php_json_parser_array_append_validate
-                as unsafe extern "C" fn(
-                    *mut php_json_parser,
-                    *mut zval,
-                    *mut zval,
-                ) -> ::core::ffi::c_int,
+            php_json_parser_array_append_validate as _,
         ),
         array_start: None,
         array_end: None,
         object_create: Some(
-            php_json_parser_object_create_validate
-                as unsafe extern "C" fn(*mut php_json_parser, *mut zval) -> ::core::ffi::c_int,
+            php_json_parser_object_create_validate as _,
         ),
         object_update: Some(
-            php_json_parser_object_update_validate
-                as unsafe extern "C" fn(
-                    *mut php_json_parser,
-                    *mut zval,
-                    *mut zend_string,
-                    *mut zval,
-                ) -> ::core::ffi::c_int,
+            php_json_parser_object_update_validate as _,
         ),
         object_start: None,
         object_end: None,

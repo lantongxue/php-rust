@@ -1054,10 +1054,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest___construct(
     req = evhttp_request_new(
         Some(
             _req_handler
-                as unsafe extern "C" fn(
-                    *mut evhttp_request,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         http_req as *mut ::core::ffi::c_void,
     );

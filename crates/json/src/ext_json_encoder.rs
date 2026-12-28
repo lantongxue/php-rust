@@ -898,7 +898,7 @@ unsafe extern "C" fn php_json_encode_array(
         && (*(*(*val).value.obj).handlers).get_properties_for.is_none()
         && (*(*(*val).value.obj).handlers).get_properties
             == Some(
-                zend_std_get_properties as unsafe extern "C" fn(*mut zend_object) -> *mut HashTable,
+                zend_std_get_properties,
             )
         && (*(*(*val).value.obj).ce).num_hooked_props == 0 as uint32_t
         && !zend_object_is_lazy((*val).value.obj)

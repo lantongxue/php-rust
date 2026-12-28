@@ -875,7 +875,7 @@ pub static mut php_gettext_module_entry: zend_module_entry = unsafe {
         request_startup_func: None,
         request_shutdown_func: None,
         info_func: Some(
-            zm_info_php_gettext as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_php_gettext,
         ),
         version: PHP_GETTEXT_VERSION.as_ptr(),
         globals_size: 0 as size_t,

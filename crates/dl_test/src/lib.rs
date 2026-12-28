@@ -1448,34 +1448,22 @@ pub static mut dl_test_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_dl_test
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_dl_test
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_startup_func: Some(
             zm_activate_dl_test
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_shutdown_func: Some(
             zm_deactivate_dl_test
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         info_func: Some(
-            zm_info_dl_test as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_dl_test,
         ),
         version: PHP_DL_TEST_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_dl_test_globals>() as size_t,
@@ -1487,7 +1475,7 @@ pub static mut dl_test_module_entry: zend_module_entry = unsafe {
         >(
             Some(
                 zm_globals_ctor_dl_test
-                    as unsafe extern "C" fn(*mut zend_dl_test_globals) -> (),
+                   ,
             ),
         ),
         globals_dtor: None,
@@ -1537,7 +1525,7 @@ static mut frameless_function_infos_dl_test_frameless: [zend_frameless_function_
             >(
                 Some(
                     zflf_dl_test_frameless_1
-                        as unsafe extern "C" fn(*mut zval, *mut zval) -> (),
+                       ,
                 ),
             ),
             num_args: 1 as uint32_t,
@@ -2382,14 +2370,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"dl_test.long\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: &raw mut dl_test_globals as *mut ::core::ffi::c_void,
@@ -2408,14 +2389,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"dl_test.string\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateString
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut dl_test_globals as *mut ::core::ffi::c_void,

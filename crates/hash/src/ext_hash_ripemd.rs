@@ -466,7 +466,7 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_init_func_t,
             >(Some(
                 PHP_RIPEMD128Init
-                    as unsafe extern "C" fn(*mut PHP_RIPEMD128_CTX, *mut HashTable) -> (),
+                   ,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -479,11 +479,7 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_RIPEMD128Update
-                    as unsafe extern "C" fn(
-                        *mut PHP_RIPEMD128_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<
@@ -492,34 +488,19 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_final_func_t,
             >(Some(
                 PHP_RIPEMD128Final
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_uchar,
-                        *mut PHP_RIPEMD128_CTX,
-                    ) -> (),
+                   ,
             )),
             hash_copy: Some(
                 php_hash_copy
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        *const ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> zend_result,
+                   ,
             ),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_hash_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_RIPEMD128_SPEC.as_ptr(),
             digest_size: 16 as size_t,
@@ -540,7 +521,7 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_init_func_t,
             >(Some(
                 PHP_RIPEMD160Init
-                    as unsafe extern "C" fn(*mut PHP_RIPEMD160_CTX, *mut HashTable) -> (),
+                   ,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -553,11 +534,7 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_RIPEMD160Update
-                    as unsafe extern "C" fn(
-                        *mut PHP_RIPEMD160_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<
@@ -566,34 +543,19 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_final_func_t,
             >(Some(
                 PHP_RIPEMD160Final
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_uchar,
-                        *mut PHP_RIPEMD160_CTX,
-                    ) -> (),
+                   ,
             )),
             hash_copy: Some(
                 php_hash_copy
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        *const ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> zend_result,
+                   ,
             ),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_hash_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_RIPEMD160_SPEC.as_ptr(),
             digest_size: 20 as size_t,
@@ -614,7 +576,7 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_init_func_t,
             >(Some(
                 PHP_RIPEMD256Init
-                    as unsafe extern "C" fn(*mut PHP_RIPEMD256_CTX, *mut HashTable) -> (),
+                   ,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -627,11 +589,7 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_RIPEMD256Update
-                    as unsafe extern "C" fn(
-                        *mut PHP_RIPEMD256_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<
@@ -640,34 +598,19 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_final_func_t,
             >(Some(
                 PHP_RIPEMD256Final
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_uchar,
-                        *mut PHP_RIPEMD256_CTX,
-                    ) -> (),
+                   ,
             )),
             hash_copy: Some(
                 php_hash_copy
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        *const ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> zend_result,
+                   ,
             ),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_hash_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_RIPEMD256_SPEC.as_ptr(),
             digest_size: 32 as size_t,
@@ -688,7 +631,7 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_init_func_t,
             >(Some(
                 PHP_RIPEMD320Init
-                    as unsafe extern "C" fn(*mut PHP_RIPEMD320_CTX, *mut HashTable) -> (),
+                   ,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -701,11 +644,7 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_RIPEMD320Update
-                    as unsafe extern "C" fn(
-                        *mut PHP_RIPEMD320_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<
@@ -714,34 +653,19 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_final_func_t,
             >(Some(
                 PHP_RIPEMD320Final
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_uchar,
-                        *mut PHP_RIPEMD320_CTX,
-                    ) -> (),
+                   ,
             )),
             hash_copy: Some(
                 php_hash_copy
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        *const ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> zend_result,
+                   ,
             ),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_hash_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_RIPEMD320_SPEC.as_ptr(),
             digest_size: 40 as size_t,

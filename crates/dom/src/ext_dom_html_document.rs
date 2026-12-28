@@ -3220,21 +3220,11 @@ pub unsafe extern "C" fn zim_Dom_HTMLDocument_createFromString(
             &raw mut ctx,
             Some(
                 dom_lexbor_libxml2_bridge_tokenizer_error_reporter
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut lxb_html_tokenizer_error_t,
-                        size_t,
-                    ) -> (),
+                   ,
             ),
             Some(
                 dom_lexbor_libxml2_bridge_tree_error_reporter
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut lxb_html_tree_error_t,
-                        size_t,
-                        size_t,
-                        size_t,
-                    ) -> (),
+                   ,
             ),
         );
     }
@@ -3521,21 +3511,11 @@ pub unsafe extern "C" fn zim_Dom_HTMLDocument_createFromFile(
             &raw mut ctx,
             Some(
                 dom_lexbor_libxml2_bridge_tokenizer_error_reporter
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut lxb_html_tokenizer_error_t,
-                        size_t,
-                    ) -> (),
+                   ,
             ),
             Some(
                 dom_lexbor_libxml2_bridge_tree_error_reporter
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut lxb_html_tree_error_t,
-                        size_t,
-                        size_t,
-                        size_t,
-                    ) -> (),
+                   ,
             ),
         );
     }
@@ -4123,61 +4103,25 @@ unsafe extern "C" fn dom_common_save(
     {
         ctx.write_string_len = Some(
             dom_saveHTML_write_string_len_utf8_output
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> zend_result,
+               ,
         )
-            as Option<
-                unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> zend_result,
-            >;
+           ;
         ctx.write_string = Some(
             dom_saveHTML_write_string_utf8_output
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_char,
-                ) -> zend_result,
+               ,
         )
-            as Option<
-                unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_char,
-                ) -> zend_result,
-            >;
+           ;
     } else {
         ctx.write_string_len = Some(
             dom_saveHTML_write_string_len
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> zend_result,
+               ,
         )
-            as Option<
-                unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> zend_result,
-            >;
+           ;
         ctx.write_string = Some(
             dom_saveHTML_write_string
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_char,
-                ) -> zend_result,
+               ,
         )
-            as Option<
-                unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_char,
-                ) -> zend_result,
-            >;
+           ;
     }
     ctx.application_data = output_ctx as *mut ::core::ffi::c_void;
     ctx.private_data = php_dom_get_private_data(intern) as *mut php_dom_private_data;
@@ -4292,12 +4236,8 @@ pub unsafe extern "C" fn zim_Dom_HTMLDocument_saveHtmlFile(
     output_ctx.output_data = stream as *mut ::core::ffi::c_void;
     output_ctx.write_output = Some(
         dom_write_output_stream
-            as unsafe extern "C" fn(
-                *mut ::core::ffi::c_void,
-                *const ::core::ffi::c_char,
-                size_t,
-            ) -> zend_result,
-    ) as dom_write_output;
+           ,
+    );
     if (dom_common_save(&raw mut output_ctx, intern, docp, docp as *const xmlNode)
         as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
@@ -4377,12 +4317,8 @@ pub unsafe extern "C" fn zim_Dom_HTMLDocument_saveHtml(
     output_ctx.output_data = &raw mut buf as *mut ::core::ffi::c_void;
     output_ctx.write_output = Some(
         dom_write_output_smart_str
-            as unsafe extern "C" fn(
-                *mut ::core::ffi::c_void,
-                *const ::core::ffi::c_char,
-                size_t,
-            ) -> zend_result,
-    ) as dom_write_output;
+           ,
+    );
     let mut result: zend_result = dom_common_save(
         &raw mut output_ctx,
         intern,
@@ -4500,7 +4436,7 @@ pub unsafe extern "C" fn dom_html_document_body_read(
     return dom_html_document_element_read_helper(
         obj,
         retval,
-        Some(dom_accept_body_name as unsafe extern "C" fn(*const xmlChar) -> bool),
+        Some(dom_accept_body_name),
     );
 }
 #[no_mangle]
@@ -4511,7 +4447,7 @@ pub unsafe extern "C" fn dom_html_document_head_read(
     return dom_html_document_element_read_helper(
         obj,
         retval,
-        Some(dom_accept_head_name as unsafe extern "C" fn(*const xmlChar) -> bool),
+        Some(dom_accept_head_name),
     );
 }
 #[no_mangle]
@@ -4537,7 +4473,7 @@ pub unsafe extern "C" fn dom_html_document_body_write(
                     docp as *const xmlDoc,
                     Some(
                         dom_accept_body_name
-                            as unsafe extern "C" fn(*const xmlChar) -> bool,
+                           ,
                     ),
                 ) as *const xmlNode;
                 if current_body_element == newval_node as *const xmlNode {
@@ -4776,7 +4712,7 @@ pub unsafe extern "C" fn dom_html_document_title_write(
         let mut title: xmlNodePtr = dom_get_title_element(docp as *const xmlDoc);
         let mut head: xmlNodePtr = dom_html_document_element_read_raw(
             docp as *const xmlDoc,
-            Some(dom_accept_head_name as unsafe extern "C" fn(*const xmlChar) -> bool),
+            Some(dom_accept_head_name),
         );
         if php_zend_type_core::ptr_is_absent(title.is_null()) && php_zend_type_core::ptr_is_absent(head.is_null()) {
             return SUCCESS;

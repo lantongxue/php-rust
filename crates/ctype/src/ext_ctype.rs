@@ -329,7 +329,7 @@ pub static mut ctype_module_entry: zend_module_entry = unsafe {
         module_shutdown_func: None,
         request_startup_func: None,
         request_shutdown_func: None,
-        info_func: Some(zm_info_ctype as unsafe extern "C" fn(*mut zend_module_entry) -> ()),
+        info_func: Some(zm_info_ctype),
         version: PHP_CTYPE_VERSION.as_ptr(),
         globals_size: 0 as size_t,
         globals_ptr: NULL_0,
@@ -494,7 +494,7 @@ pub unsafe extern "C" fn zif_ctype_alnum(
     ctype_fallback(
         c,
         return_value,
-        Some(isalnum as unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int),
+        Some(isalnum),
         true,
         false,
     );
@@ -583,7 +583,7 @@ pub unsafe extern "C" fn zif_ctype_alpha(
     ctype_fallback(
         c,
         return_value,
-        Some(isalpha as unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int),
+        Some(isalpha),
         false,
         false,
     );
@@ -672,7 +672,7 @@ pub unsafe extern "C" fn zif_ctype_cntrl(
     ctype_fallback(
         c,
         return_value,
-        Some(iscntrl as unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int),
+        Some(iscntrl),
         false,
         false,
     );
@@ -761,7 +761,7 @@ pub unsafe extern "C" fn zif_ctype_digit(
     ctype_fallback(
         c,
         return_value,
-        Some(isdigit as unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int),
+        Some(isdigit),
         true,
         false,
     );
@@ -850,7 +850,7 @@ pub unsafe extern "C" fn zif_ctype_lower(
     ctype_fallback(
         c,
         return_value,
-        Some(islower as unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int),
+        Some(islower),
         false,
         false,
     );
@@ -939,7 +939,7 @@ pub unsafe extern "C" fn zif_ctype_graph(
     ctype_fallback(
         c,
         return_value,
-        Some(isgraph as unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int),
+        Some(isgraph),
         true,
         true,
     );
@@ -1028,7 +1028,7 @@ pub unsafe extern "C" fn zif_ctype_print(
     ctype_fallback(
         c,
         return_value,
-        Some(isprint as unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int),
+        Some(isprint),
         true,
         true,
     );
@@ -1117,7 +1117,7 @@ pub unsafe extern "C" fn zif_ctype_punct(
     ctype_fallback(
         c,
         return_value,
-        Some(ispunct as unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int),
+        Some(ispunct),
         false,
         false,
     );
@@ -1206,7 +1206,7 @@ pub unsafe extern "C" fn zif_ctype_space(
     ctype_fallback(
         c,
         return_value,
-        Some(isspace as unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int),
+        Some(isspace),
         false,
         false,
     );
@@ -1295,7 +1295,7 @@ pub unsafe extern "C" fn zif_ctype_upper(
     ctype_fallback(
         c,
         return_value,
-        Some(isupper as unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int),
+        Some(isupper),
         false,
         false,
     );
@@ -1384,7 +1384,7 @@ pub unsafe extern "C" fn zif_ctype_xdigit(
     ctype_fallback(
         c,
         return_value,
-        Some(isxdigit as unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int),
+        Some(isxdigit),
         true,
         false,
     );

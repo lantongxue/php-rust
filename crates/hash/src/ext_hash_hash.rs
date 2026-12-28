@@ -5369,9 +5369,9 @@ pub unsafe extern "C" fn zm_startup_hash(
 pub unsafe extern "C" fn hash_register_classes() {
     php_hashcontext_ce = register_class_HashContext();
     (*php_hashcontext_ce).c2rust_unnamed_0.create_object = Some(
-        php_hashcontext_create as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+        php_hashcontext_create,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     memcpy(
         &raw mut php_hashcontext_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -5379,11 +5379,9 @@ pub unsafe extern "C" fn hash_register_classes() {
     );
     php_hashcontext_handlers.offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     php_hashcontext_handlers.free_obj =
-        Some(php_hashcontext_free as unsafe extern "C" fn(*mut zend_object) -> ())
-            as zend_object_free_obj_t;
+        Some(php_hashcontext_free);
     php_hashcontext_handlers.clone_obj =
-        Some(php_hashcontext_clone as unsafe extern "C" fn(*mut zend_object) -> *mut zend_object)
-            as zend_object_clone_obj_t;
+        Some(php_hashcontext_clone);
 }
 
 #[no_mangle]
@@ -5454,15 +5452,15 @@ pub static mut hash_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_hash
-                as unsafe extern "C" fn(::core::ffi::c_int, ::core::ffi::c_int) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_hash
-                as unsafe extern "C" fn(::core::ffi::c_int, ::core::ffi::c_int) -> zend_result,
+               ,
         ),
         request_startup_func: None,
         request_shutdown_func: None,
-        info_func: Some(zm_info_hash as unsafe extern "C" fn(*mut zend_module_entry) -> ()),
+        info_func: Some(zm_info_hash),
         version: PHP_HASH_VERSION.as_ptr(),
         globals_size: 0 as size_t,
         globals_ptr: NULL_1,

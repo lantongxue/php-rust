@@ -3983,11 +3983,7 @@ pub unsafe extern "C" fn dba_open_db4(
             dbp,
             Some(
                 php_dba_db4_errcall_fcn
-                    as unsafe extern "C" fn(
-                        *const DB_ENV,
-                        *const ::core::ffi::c_char,
-                        *const ::core::ffi::c_char,
-                    ) -> (),
+                   ,
             ),
         );
         err = (*dbp)

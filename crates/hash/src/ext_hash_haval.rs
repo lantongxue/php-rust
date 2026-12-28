@@ -699,7 +699,7 @@ unsafe extern "C" fn run_static_initializers() {
                 Option<unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> ()>,
                 php_hash_init_func_t,
             >(Some(
-                PHP_3HAVAL128Init as unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> (),
+                PHP_3HAVAL128Init,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -712,42 +712,26 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_HAVALUpdate
-                    as unsafe extern "C" fn(
-                        *mut PHP_HAVAL_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_HAVAL128Final
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> (),
+                   ,
             )),
             hash_copy: Some(
                 php_hash_copy
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        *const ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> zend_result,
+                   ,
             ),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_hash_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
             digest_size: (128 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
@@ -767,7 +751,7 @@ unsafe extern "C" fn run_static_initializers() {
                 Option<unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> ()>,
                 php_hash_init_func_t,
             >(Some(
-                PHP_3HAVAL160Init as unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> (),
+                PHP_3HAVAL160Init,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -780,42 +764,26 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_HAVALUpdate
-                    as unsafe extern "C" fn(
-                        *mut PHP_HAVAL_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_HAVAL160Final
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> (),
+                   ,
             )),
             hash_copy: Some(
                 php_hash_copy
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        *const ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> zend_result,
+                   ,
             ),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_hash_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
             digest_size: (160 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
@@ -835,7 +803,7 @@ unsafe extern "C" fn run_static_initializers() {
                 Option<unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> ()>,
                 php_hash_init_func_t,
             >(Some(
-                PHP_3HAVAL192Init as unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> (),
+                PHP_3HAVAL192Init,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -848,42 +816,26 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_HAVALUpdate
-                    as unsafe extern "C" fn(
-                        *mut PHP_HAVAL_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_HAVAL192Final
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> (),
+                   ,
             )),
             hash_copy: Some(
                 php_hash_copy
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        *const ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> zend_result,
+                   ,
             ),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_hash_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
             digest_size: (192 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
@@ -903,7 +855,7 @@ unsafe extern "C" fn run_static_initializers() {
                 Option<unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> ()>,
                 php_hash_init_func_t,
             >(Some(
-                PHP_3HAVAL224Init as unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> (),
+                PHP_3HAVAL224Init,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -916,42 +868,26 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_HAVALUpdate
-                    as unsafe extern "C" fn(
-                        *mut PHP_HAVAL_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_HAVAL224Final
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> (),
+                   ,
             )),
             hash_copy: Some(
                 php_hash_copy
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        *const ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> zend_result,
+                   ,
             ),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_hash_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
             digest_size: (224 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
@@ -971,7 +907,7 @@ unsafe extern "C" fn run_static_initializers() {
                 Option<unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> ()>,
                 php_hash_init_func_t,
             >(Some(
-                PHP_3HAVAL256Init as unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> (),
+                PHP_3HAVAL256Init,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -984,42 +920,26 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_HAVALUpdate
-                    as unsafe extern "C" fn(
-                        *mut PHP_HAVAL_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_HAVAL256Final
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> (),
+                   ,
             )),
             hash_copy: Some(
                 php_hash_copy
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        *const ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> zend_result,
+                   ,
             ),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_hash_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
             digest_size: (256 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
@@ -1039,7 +959,7 @@ unsafe extern "C" fn run_static_initializers() {
                 Option<unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> ()>,
                 php_hash_init_func_t,
             >(Some(
-                PHP_4HAVAL128Init as unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> (),
+                PHP_4HAVAL128Init,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -1052,42 +972,26 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_HAVALUpdate
-                    as unsafe extern "C" fn(
-                        *mut PHP_HAVAL_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_HAVAL128Final
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> (),
+                   ,
             )),
             hash_copy: Some(
                 php_hash_copy
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        *const ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> zend_result,
+                   ,
             ),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_hash_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
             digest_size: (128 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
@@ -1107,7 +1011,7 @@ unsafe extern "C" fn run_static_initializers() {
                 Option<unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> ()>,
                 php_hash_init_func_t,
             >(Some(
-                PHP_4HAVAL160Init as unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> (),
+                PHP_4HAVAL160Init,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -1120,42 +1024,26 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_HAVALUpdate
-                    as unsafe extern "C" fn(
-                        *mut PHP_HAVAL_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_HAVAL160Final
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> (),
+                   ,
             )),
             hash_copy: Some(
                 php_hash_copy
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        *const ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> zend_result,
+                   ,
             ),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_hash_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
             digest_size: (160 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
@@ -1175,7 +1063,7 @@ unsafe extern "C" fn run_static_initializers() {
                 Option<unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> ()>,
                 php_hash_init_func_t,
             >(Some(
-                PHP_4HAVAL192Init as unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> (),
+                PHP_4HAVAL192Init,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -1188,42 +1076,26 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_HAVALUpdate
-                    as unsafe extern "C" fn(
-                        *mut PHP_HAVAL_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_HAVAL192Final
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> (),
+                   ,
             )),
             hash_copy: Some(
                 php_hash_copy
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        *const ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> zend_result,
+                   ,
             ),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_hash_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
             digest_size: (192 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
@@ -1243,7 +1115,7 @@ unsafe extern "C" fn run_static_initializers() {
                 Option<unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> ()>,
                 php_hash_init_func_t,
             >(Some(
-                PHP_4HAVAL224Init as unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> (),
+                PHP_4HAVAL224Init,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -1256,42 +1128,26 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_HAVALUpdate
-                    as unsafe extern "C" fn(
-                        *mut PHP_HAVAL_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_HAVAL224Final
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> (),
+                   ,
             )),
             hash_copy: Some(
                 php_hash_copy
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        *const ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> zend_result,
+                   ,
             ),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_hash_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
             digest_size: (224 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
@@ -1311,7 +1167,7 @@ unsafe extern "C" fn run_static_initializers() {
                 Option<unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> ()>,
                 php_hash_init_func_t,
             >(Some(
-                PHP_4HAVAL256Init as unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> (),
+                PHP_4HAVAL256Init,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -1324,42 +1180,26 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_HAVALUpdate
-                    as unsafe extern "C" fn(
-                        *mut PHP_HAVAL_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_HAVAL256Final
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> (),
+                   ,
             )),
             hash_copy: Some(
                 php_hash_copy
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        *const ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> zend_result,
+                   ,
             ),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_hash_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
             digest_size: (256 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
@@ -1379,7 +1219,7 @@ unsafe extern "C" fn run_static_initializers() {
                 Option<unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> ()>,
                 php_hash_init_func_t,
             >(Some(
-                PHP_5HAVAL128Init as unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> (),
+                PHP_5HAVAL128Init,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -1392,42 +1232,26 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_HAVALUpdate
-                    as unsafe extern "C" fn(
-                        *mut PHP_HAVAL_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_HAVAL128Final
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> (),
+                   ,
             )),
             hash_copy: Some(
                 php_hash_copy
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        *const ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> zend_result,
+                   ,
             ),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_hash_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
             digest_size: (128 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
@@ -1447,7 +1271,7 @@ unsafe extern "C" fn run_static_initializers() {
                 Option<unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> ()>,
                 php_hash_init_func_t,
             >(Some(
-                PHP_5HAVAL160Init as unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> (),
+                PHP_5HAVAL160Init,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -1460,42 +1284,26 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_HAVALUpdate
-                    as unsafe extern "C" fn(
-                        *mut PHP_HAVAL_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_HAVAL160Final
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> (),
+                   ,
             )),
             hash_copy: Some(
                 php_hash_copy
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        *const ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> zend_result,
+                   ,
             ),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_hash_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
             digest_size: (160 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
@@ -1515,7 +1323,7 @@ unsafe extern "C" fn run_static_initializers() {
                 Option<unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> ()>,
                 php_hash_init_func_t,
             >(Some(
-                PHP_5HAVAL192Init as unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> (),
+                PHP_5HAVAL192Init,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -1528,42 +1336,26 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_HAVALUpdate
-                    as unsafe extern "C" fn(
-                        *mut PHP_HAVAL_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_HAVAL192Final
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> (),
+                   ,
             )),
             hash_copy: Some(
                 php_hash_copy
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        *const ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> zend_result,
+                   ,
             ),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_hash_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
             digest_size: (192 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
@@ -1583,7 +1375,7 @@ unsafe extern "C" fn run_static_initializers() {
                 Option<unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> ()>,
                 php_hash_init_func_t,
             >(Some(
-                PHP_5HAVAL224Init as unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> (),
+                PHP_5HAVAL224Init,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -1596,42 +1388,26 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_HAVALUpdate
-                    as unsafe extern "C" fn(
-                        *mut PHP_HAVAL_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_HAVAL224Final
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> (),
+                   ,
             )),
             hash_copy: Some(
                 php_hash_copy
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        *const ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> zend_result,
+                   ,
             ),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_hash_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
             digest_size: (224 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
@@ -1651,7 +1427,7 @@ unsafe extern "C" fn run_static_initializers() {
                 Option<unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> ()>,
                 php_hash_init_func_t,
             >(Some(
-                PHP_5HAVAL256Init as unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> (),
+                PHP_5HAVAL256Init,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -1664,42 +1440,26 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_HAVALUpdate
-                    as unsafe extern "C" fn(
-                        *mut PHP_HAVAL_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_HAVAL256Final
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> (),
+                   ,
             )),
             hash_copy: Some(
                 php_hash_copy
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        *const ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> zend_result,
+                   ,
             ),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_hash_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_HAVAL_SPEC.as_ptr(),
             digest_size: (256 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,

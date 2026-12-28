@@ -333,7 +333,7 @@ pub unsafe extern "C" fn apc_flip_hash(mut hash: *mut HashTable) -> *mut HashTab
     _zend_hash_init(
         new_hash,
         zend_hash_num_elements(hash),
-        Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(zval_ptr_dtor),
         false,
     );
     let mut __ht: *const HashTable = hash;

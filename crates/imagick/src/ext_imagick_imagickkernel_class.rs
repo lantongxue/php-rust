@@ -526,7 +526,7 @@ pub unsafe extern "C" fn php_imagickkernel_get_debug_info(
     _zend_hash_init(
         debug_info,
         1 as uint32_t,
-        Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(zval_ptr_dtor),
         false,
     );
     while php_zend_type_core::ptr_is_present(kernel_info.is_null()) {

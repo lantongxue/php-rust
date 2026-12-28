@@ -2565,10 +2565,7 @@ unsafe extern "C" fn apprentice_load(
                             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t,
                             Some(
                                 cmpstrp
-                                    as unsafe extern "C" fn(
-                                        *const ::core::ffi::c_void,
-                                        *const ::core::ffi::c_void,
-                                    ) -> ::core::ffi::c_int,
+                                   ,
                             ),
                         );
                         i = 0 as uint32_t;
@@ -2622,10 +2619,7 @@ unsafe extern "C" fn apprentice_load(
                             ::core::mem::size_of::<magic_entry>() as size_t,
                             Some(
                                 apprentice_sort
-                                    as unsafe extern "C" fn(
-                                        *const ::core::ffi::c_void,
-                                        *const ::core::ffi::c_void,
-                                    ) -> ::core::ffi::c_int,
+                                   ,
                             ),
                         );
                     }
@@ -6923,12 +6917,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             fun: Some(
                 parse_mime
-                    as unsafe extern "C" fn(
-                        *mut magic_set,
-                        *mut magic_entry,
-                        *const ::core::ffi::c_char,
-                        size_t,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
         },
         C2RustUnnamed_19 {
@@ -6937,12 +6926,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             fun: Some(
                 parse_apple
-                    as unsafe extern "C" fn(
-                        *mut magic_set,
-                        *mut magic_entry,
-                        *const ::core::ffi::c_char,
-                        size_t,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
         },
         C2RustUnnamed_19 {
@@ -6951,12 +6935,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             fun: Some(
                 parse_ext
-                    as unsafe extern "C" fn(
-                        *mut magic_set,
-                        *mut magic_entry,
-                        *const ::core::ffi::c_char,
-                        size_t,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
         },
         C2RustUnnamed_19 {
@@ -6965,12 +6944,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             fun: Some(
                 parse_strength
-                    as unsafe extern "C" fn(
-                        *mut magic_set,
-                        *mut magic_entry,
-                        *const ::core::ffi::c_char,
-                        size_t,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
         },
         C2RustUnnamed_19 {

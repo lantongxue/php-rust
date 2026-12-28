@@ -443,7 +443,7 @@ unsafe extern "C" fn run_static_initializers() {
                 Option<unsafe extern "C" fn(*mut PHP_TIGER_CTX, *mut HashTable) -> ()>,
                 php_hash_init_func_t,
             >(Some(
-                PHP_3TIGERInit as unsafe extern "C" fn(*mut PHP_TIGER_CTX, *mut HashTable) -> (),
+                PHP_3TIGERInit,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -456,42 +456,26 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_TIGERUpdate
-                    as unsafe extern "C" fn(
-                        *mut PHP_TIGER_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_TIGER_CTX) -> ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_TIGER128Final
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_TIGER_CTX) -> (),
+                   ,
             )),
             hash_copy: Some(
                 php_hash_copy
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        *const ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> zend_result,
+                   ,
             ),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_tiger_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_TIGER_SPEC.as_ptr(),
             digest_size: (128 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
@@ -511,7 +495,7 @@ unsafe extern "C" fn run_static_initializers() {
                 Option<unsafe extern "C" fn(*mut PHP_TIGER_CTX, *mut HashTable) -> ()>,
                 php_hash_init_func_t,
             >(Some(
-                PHP_3TIGERInit as unsafe extern "C" fn(*mut PHP_TIGER_CTX, *mut HashTable) -> (),
+                PHP_3TIGERInit,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -524,42 +508,26 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_TIGERUpdate
-                    as unsafe extern "C" fn(
-                        *mut PHP_TIGER_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_TIGER_CTX) -> ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_TIGER160Final
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_TIGER_CTX) -> (),
+                   ,
             )),
             hash_copy: Some(
                 php_hash_copy
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        *const ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> zend_result,
+                   ,
             ),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_tiger_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_TIGER_SPEC.as_ptr(),
             digest_size: (160 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
@@ -579,7 +547,7 @@ unsafe extern "C" fn run_static_initializers() {
                 Option<unsafe extern "C" fn(*mut PHP_TIGER_CTX, *mut HashTable) -> ()>,
                 php_hash_init_func_t,
             >(Some(
-                PHP_3TIGERInit as unsafe extern "C" fn(*mut PHP_TIGER_CTX, *mut HashTable) -> (),
+                PHP_3TIGERInit,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -592,42 +560,26 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_TIGERUpdate
-                    as unsafe extern "C" fn(
-                        *mut PHP_TIGER_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_TIGER_CTX) -> ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_TIGER192Final
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_TIGER_CTX) -> (),
+                   ,
             )),
             hash_copy: Some(
                 php_hash_copy
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        *const ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> zend_result,
+                   ,
             ),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_tiger_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_TIGER_SPEC.as_ptr(),
             digest_size: (192 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
@@ -647,7 +599,7 @@ unsafe extern "C" fn run_static_initializers() {
                 Option<unsafe extern "C" fn(*mut PHP_TIGER_CTX, *mut HashTable) -> ()>,
                 php_hash_init_func_t,
             >(Some(
-                PHP_4TIGERInit as unsafe extern "C" fn(*mut PHP_TIGER_CTX, *mut HashTable) -> (),
+                PHP_4TIGERInit,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -660,42 +612,26 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_TIGERUpdate
-                    as unsafe extern "C" fn(
-                        *mut PHP_TIGER_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_TIGER_CTX) -> ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_TIGER128Final
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_TIGER_CTX) -> (),
+                   ,
             )),
             hash_copy: Some(
                 php_hash_copy
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        *const ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> zend_result,
+                   ,
             ),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_tiger_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_TIGER_SPEC.as_ptr(),
             digest_size: (128 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
@@ -715,7 +651,7 @@ unsafe extern "C" fn run_static_initializers() {
                 Option<unsafe extern "C" fn(*mut PHP_TIGER_CTX, *mut HashTable) -> ()>,
                 php_hash_init_func_t,
             >(Some(
-                PHP_4TIGERInit as unsafe extern "C" fn(*mut PHP_TIGER_CTX, *mut HashTable) -> (),
+                PHP_4TIGERInit,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -728,42 +664,26 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_TIGERUpdate
-                    as unsafe extern "C" fn(
-                        *mut PHP_TIGER_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_TIGER_CTX) -> ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_TIGER160Final
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_TIGER_CTX) -> (),
+                   ,
             )),
             hash_copy: Some(
                 php_hash_copy
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        *const ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> zend_result,
+                   ,
             ),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_tiger_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_TIGER_SPEC.as_ptr(),
             digest_size: (160 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,
@@ -783,7 +703,7 @@ unsafe extern "C" fn run_static_initializers() {
                 Option<unsafe extern "C" fn(*mut PHP_TIGER_CTX, *mut HashTable) -> ()>,
                 php_hash_init_func_t,
             >(Some(
-                PHP_4TIGERInit as unsafe extern "C" fn(*mut PHP_TIGER_CTX, *mut HashTable) -> (),
+                PHP_4TIGERInit,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -796,42 +716,26 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_TIGERUpdate
-                    as unsafe extern "C" fn(
-                        *mut PHP_TIGER_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_TIGER_CTX) -> ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_TIGER192Final
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_TIGER_CTX) -> (),
+                   ,
             )),
             hash_copy: Some(
                 php_hash_copy
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        *const ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> zend_result,
+                   ,
             ),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_tiger_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_TIGER_SPEC.as_ptr(),
             digest_size: (192 as ::core::ffi::c_int / 8 as ::core::ffi::c_int) as size_t,

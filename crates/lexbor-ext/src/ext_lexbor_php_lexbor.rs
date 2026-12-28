@@ -348,20 +348,17 @@ pub unsafe extern "C" fn zm_startup_lexbor(
 ) -> zend_result {
     lexbor_memory_setup(
         Some(
-            php_lexbor_malloc as unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void,
+            php_lexbor_malloc,
         ),
         Some(
             php_lexbor_realloc
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    size_t,
-                ) -> *mut ::core::ffi::c_void,
+               ,
         ),
         Some(
             php_lexbor_calloc
-                as unsafe extern "C" fn(size_t, size_t) -> *mut ::core::ffi::c_void,
+               ,
         ),
-        Some(php_lexbor_free as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()),
+        Some(php_lexbor_free),
     );
     return SUCCESS;
 }
@@ -378,16 +375,13 @@ pub static mut lexbor_module_entry: zend_module_entry = unsafe {
         functions: ::core::ptr::null::<_zend_function_entry>(),
         module_startup_func: Some(
             zm_startup_lexbor
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: None,
         request_startup_func: None,
         request_shutdown_func: None,
         info_func: Some(
-            zm_info_lexbor as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_lexbor,
         ),
         version: PHP_VERSION.as_ptr(),
         globals_size: 0 as size_t,

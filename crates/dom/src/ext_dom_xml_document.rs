@@ -1609,11 +1609,7 @@ unsafe extern "C" fn php_new_dom_dump_node_to_str_ex(
     let mut ctxt: xmlSaveCtxtPtr = xmlSaveToIO(
         Some(
             php_new_dom_write_smart_str
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         None,
         &raw mut str as *mut ::core::ffi::c_void,
@@ -1627,11 +1623,7 @@ unsafe extern "C" fn php_new_dom_dump_node_to_str_ex(
         let mut out: xmlOutputBufferPtr = xmlOutputBufferCreateIO(
             Some(
                 php_new_dom_write_smart_str
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *const ::core::ffi::c_char,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             None,
             &raw mut str as *mut ::core::ffi::c_void,
@@ -1750,39 +1742,19 @@ static mut php_new_dom_default_document_handlers: php_libxml_document_handlers =
     php_libxml_document_handlers {
         dump_node_to_str: Some(
             php_new_dom_dump_node_to_str
-                as unsafe extern "C" fn(
-                    xmlDocPtr,
-                    xmlNodePtr,
-                    bool,
-                    *const ::core::ffi::c_char,
-                ) -> *mut zend_string,
+               ,
         ),
         dump_doc_to_str: Some(
             php_new_dom_dump_doc_to_str
-                as unsafe extern "C" fn(
-                    xmlDocPtr,
-                    ::core::ffi::c_int,
-                    *const ::core::ffi::c_char,
-                ) -> *mut zend_string,
+               ,
         ),
         dump_node_to_file: Some(
             php_new_dom_dump_node_to_file
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    xmlDocPtr,
-                    xmlNodePtr,
-                    bool,
-                    *const ::core::ffi::c_char,
-                ) -> zend_long,
+               ,
         ),
         dump_doc_to_file: Some(
             php_new_dom_dump_doc_to_file
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    xmlDocPtr,
-                    bool,
-                    *const ::core::ffi::c_char,
-                ) -> zend_long,
+               ,
         ),
     }
 };

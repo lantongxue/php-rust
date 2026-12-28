@@ -757,7 +757,7 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_init_func_t,
             >(Some(
                 PHP_MURMUR3AInit
-                    as unsafe extern "C" fn(*mut PHP_MURMUR3A_CTX, *mut HashTable) -> (),
+                   ,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -770,11 +770,7 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_MURMUR3AUpdate
-                    as unsafe extern "C" fn(
-                        *mut PHP_MURMUR3A_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<
@@ -783,7 +779,7 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_final_func_t,
             >(Some(
                 PHP_MURMUR3AFinal
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_MURMUR3A_CTX) -> (),
+                   ,
             )),
             hash_copy: ::core::mem::transmute::<
                 Option<
@@ -796,27 +792,15 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_copy_func_t,
             >(Some(
                 PHP_MURMUR3ACopy
-                    as unsafe extern "C" fn(
-                        *const php_hash_ops,
-                        *const PHP_MURMUR3A_CTX,
-                        *mut PHP_MURMUR3A_CTX,
-                    ) -> zend_result,
+                   ,
             )),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_hash_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_MURMUR3A_SPEC.as_ptr(),
             digest_size: 4 as size_t,
@@ -837,7 +821,7 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_init_func_t,
             >(Some(
                 PHP_MURMUR3CInit
-                    as unsafe extern "C" fn(*mut PHP_MURMUR3C_CTX, *mut HashTable) -> (),
+                   ,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -850,11 +834,7 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_MURMUR3CUpdate
-                    as unsafe extern "C" fn(
-                        *mut PHP_MURMUR3C_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<
@@ -863,7 +843,7 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_final_func_t,
             >(Some(
                 PHP_MURMUR3CFinal
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_MURMUR3C_CTX) -> (),
+                   ,
             )),
             hash_copy: ::core::mem::transmute::<
                 Option<
@@ -876,27 +856,15 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_copy_func_t,
             >(Some(
                 PHP_MURMUR3CCopy
-                    as unsafe extern "C" fn(
-                        *const php_hash_ops,
-                        *const PHP_MURMUR3C_CTX,
-                        *mut PHP_MURMUR3C_CTX,
-                    ) -> zend_result,
+                   ,
             )),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_hash_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_MURMUR3C_SPEC.as_ptr(),
             digest_size: 16 as size_t,
@@ -917,7 +885,7 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_init_func_t,
             >(Some(
                 PHP_MURMUR3FInit
-                    as unsafe extern "C" fn(*mut PHP_MURMUR3F_CTX, *mut HashTable) -> (),
+                   ,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -930,11 +898,7 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_MURMUR3FUpdate
-                    as unsafe extern "C" fn(
-                        *mut PHP_MURMUR3F_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<
@@ -943,7 +907,7 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_final_func_t,
             >(Some(
                 PHP_MURMUR3FFinal
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_MURMUR3F_CTX) -> (),
+                   ,
             )),
             hash_copy: ::core::mem::transmute::<
                 Option<
@@ -956,27 +920,15 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_copy_func_t,
             >(Some(
                 PHP_MURMUR3FCopy
-                    as unsafe extern "C" fn(
-                        *const php_hash_ops,
-                        *const PHP_MURMUR3F_CTX,
-                        *mut PHP_MURMUR3F_CTX,
-                    ) -> zend_result,
+                   ,
             )),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_hash_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_MURMUR3F_SPEC.as_ptr(),
             digest_size: 16 as size_t,

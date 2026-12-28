@@ -1872,10 +1872,7 @@ pub unsafe extern "C" fn zm_startup_apcu(
                 >(
                     Some(
                         apc_cache_default_expunge
-                            as unsafe extern "C" fn(
-                                *mut apc_cache_t,
-                                size_t,
-                            ) -> zend_bool,
+                           ,
                     ),
                 ),
                 apcu_globals.shm_size as size_t,
@@ -1905,12 +1902,7 @@ pub unsafe extern "C" fn zm_startup_apcu(
                 >(
                     Some(
                         _apc_register_serializer
-                            as unsafe extern "C" fn(
-                                *const ::core::ffi::c_char,
-                                apc_serialize_t,
-                                apc_unserialize_t,
-                                *mut ::core::ffi::c_void,
-                            ) -> ::core::ffi::c_int,
+                           ,
                     ),
                 ),
                 (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
@@ -1921,21 +1913,11 @@ pub unsafe extern "C" fn zm_startup_apcu(
                 b"php\0" as *const u8 as *const ::core::ffi::c_char,
                 Some(
                     php_apc_serializer
-                        as unsafe extern "C" fn(
-                            *mut *mut ::core::ffi::c_uchar,
-                            *mut size_t,
-                            *const zval,
-                            *mut ::core::ffi::c_void,
-                        ) -> ::core::ffi::c_int,
+                       ,
                 ),
                 Some(
                     php_apc_unserializer
-                        as unsafe extern "C" fn(
-                            *mut zval,
-                            *mut ::core::ffi::c_uchar,
-                            size_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> ::core::ffi::c_int,
+                       ,
                 ),
                 NULL_0,
             );
@@ -2882,11 +2864,7 @@ pub unsafe extern "C" fn zif_apcu_inc(
         key,
         Some(
             php_inc_updater
-                as unsafe extern "C" fn(
-                    *mut apc_cache_t,
-                    *mut zend_long,
-                    *mut ::core::ffi::c_void,
-                ) -> zend_bool,
+               ,
         ),
         &raw mut args as *mut ::core::ffi::c_void,
         true,
@@ -3135,11 +3113,7 @@ pub unsafe extern "C" fn zif_apcu_dec(
         key,
         Some(
             php_inc_updater
-                as unsafe extern "C" fn(
-                    *mut apc_cache_t,
-                    *mut zend_long,
-                    *mut ::core::ffi::c_void,
-                ) -> zend_bool,
+               ,
         ),
         &raw mut args as *mut ::core::ffi::c_void,
         true,
@@ -3372,11 +3346,7 @@ pub unsafe extern "C" fn zif_apcu_cas(
         key,
         Some(
             php_cas_updater
-                as unsafe extern "C" fn(
-                    *mut apc_cache_t,
-                    *mut zend_long,
-                    *mut ::core::ffi::c_void,
-                ) -> zend_bool,
+               ,
         ),
         &raw mut vals as *mut ::core::ffi::c_void,
         false,
@@ -4111,28 +4081,19 @@ pub static mut apcu_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_apcu
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_apcu
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_startup_func: Some(
             zm_activate_apcu
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_shutdown_func: None,
         info_func: Some(
-            zm_info_apcu as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_apcu,
         ),
         version: PHP_APCU_VERSION.as_ptr(),
         globals_size: 0 as size_t,
@@ -5685,14 +5646,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"apc.enabled\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: &raw mut apcu_globals as *mut ::core::ffi::c_void,
@@ -5700,10 +5654,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -5715,14 +5666,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"apc.shm_size\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateShmSize
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut apcu_globals as *mut ::core::ffi::c_void,
@@ -5739,14 +5683,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"apc.entries_hint\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 16 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut apcu_globals as *mut ::core::ffi::c_void,
@@ -5763,14 +5700,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"apc.gc_ttl\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 24 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut apcu_globals as *mut ::core::ffi::c_void,
@@ -5787,14 +5717,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"apc.ttl\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 32 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut apcu_globals as *mut ::core::ffi::c_void,
@@ -5811,14 +5734,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"apc.expunge_threshold\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateExpungeThreshold
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 40 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut apcu_globals as *mut ::core::ffi::c_void,
@@ -5835,14 +5751,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"apc.mmap_file_mask\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateString
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 48 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut apcu_globals as *mut ::core::ffi::c_void,
@@ -5859,14 +5768,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"apc.mmap_hugepage_size\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateMmapHugepageSize
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 56 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut apcu_globals as *mut ::core::ffi::c_void,
@@ -5883,14 +5785,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"apc.enable_cli\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 65 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut apcu_globals as *mut ::core::ffi::c_void,
@@ -5898,10 +5793,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -5913,14 +5805,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"apc.slam_defense\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 66 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut apcu_globals as *mut ::core::ffi::c_void,
@@ -5928,10 +5813,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -5943,14 +5825,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"apc.preload_path\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateString
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 72 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut apcu_globals as *mut ::core::ffi::c_void,
@@ -5968,14 +5843,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"apc.coredump_unmap\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 80 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut apcu_globals as *mut ::core::ffi::c_void,
@@ -5983,10 +5851,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -5998,14 +5863,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"apc.use_request_time\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 81 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut apcu_globals as *mut ::core::ffi::c_void,
@@ -6013,10 +5871,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -6030,14 +5885,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"apc.serializer\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateStringUnempty
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 96 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut apcu_globals as *mut ::core::ffi::c_void,

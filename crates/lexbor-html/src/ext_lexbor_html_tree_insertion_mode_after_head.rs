@@ -595,11 +595,8 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_after_head_open(
             (*tree).frameset_ok = false_0 != 0;
             (*tree).mode = Some(
                 lxb_html_tree_insertion_mode_in_body
-                    as unsafe extern "C" fn(
-                        *mut lxb_html_tree_t,
-                        *mut lxb_html_token_t,
-                    ) -> bool,
-            ) as lxb_html_tree_insertion_mode_f;
+                   ,
+            );
             current_block_51 = 1622411330066726685;
         }
         89 => {
@@ -614,11 +611,8 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_after_head_open(
             }
             (*tree).mode = Some(
                 lxb_html_tree_insertion_mode_in_frameset
-                    as unsafe extern "C" fn(
-                        *mut lxb_html_tree_t,
-                        *mut lxb_html_token_t,
-                    ) -> bool,
-            ) as lxb_html_tree_insertion_mode_f;
+                   ,
+            );
             current_block_51 = 1622411330066726685;
         }
         23 | 24 | 27 | 115 | 124 | 138 | 161 | 173 | 181 | 188 => {
@@ -742,8 +736,8 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_after_head_anything_else(
     }
     (*tree).mode = Some(
         lxb_html_tree_insertion_mode_in_body
-            as unsafe extern "C" fn(*mut lxb_html_tree_t, *mut lxb_html_token_t) -> bool,
-    ) as lxb_html_tree_insertion_mode_f;
+           ,
+    );
     return false_0 != 0;
 }
 #[inline]

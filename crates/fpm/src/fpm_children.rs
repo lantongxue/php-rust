@@ -273,11 +273,7 @@ unsafe extern "C" fn fpm_child_close(
             0 as ::core::ffi::c_int,
             Some(
                 fpm_postponed_child_free
-                    as unsafe extern "C" fn(
-                        *mut fpm_event_s,
-                        ::core::ffi::c_short,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
+                   ,
             ),
             child as *mut ::core::ffi::c_void,
         );
@@ -789,11 +785,7 @@ pub unsafe extern "C" fn fpm_children_create_initial(
             FPM_EV_READ | FPM_EV_EDGE,
             Some(
                 fpm_pctl_on_socket_accept
-                    as unsafe extern "C" fn(
-                        *mut fpm_event_s,
-                        ::core::ffi::c_short,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
+                   ,
             ),
             wp as *mut ::core::ffi::c_void,
         );
@@ -835,10 +827,7 @@ pub unsafe extern "C" fn fpm_children_init_main() -> ::core::ffi::c_int {
             FPM_CLEANUP_ALL as ::core::ffi::c_int,
             Some(
                 fpm_children_cleanup
-                    as unsafe extern "C" fn(
-                        ::core::ffi::c_int,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
+                   ,
             ),
             ::core::ptr::null_mut::<::core::ffi::c_void>(),
         )

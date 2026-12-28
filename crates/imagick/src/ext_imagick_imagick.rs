@@ -4054,18 +4054,12 @@ pub unsafe extern "C" fn zm_startup_imagick(
         as *const _zend_function_entry;
     imagick_object_handlers.clone_obj = Some(
         php_imagick_clone_imagick_object
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_object,
-    ) as zend_object_clone_obj_t;
+           ,
+    );
     imagick_object_handlers.read_property = Some(
         php_imagick_read_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_property_t;
+           ,
+    );
     imagick_object_handlers.count_elements = ::core::mem::transmute::<
         Option<
             unsafe extern "C" fn(*mut zend_object, *mut zend_long) -> ::core::ffi::c_int,
@@ -4074,21 +4068,18 @@ pub unsafe extern "C" fn zm_startup_imagick(
     >(
         Some(
             php_imagick_count_elements
-                as unsafe extern "C" fn(
-                    *mut zend_object,
-                    *mut zend_long,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
     );
     imagick_object_handlers.offset = 24 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     imagick_object_handlers.free_obj = Some(
-        php_imagick_object_free_storage as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        php_imagick_object_free_storage,
+    );
     php_imagick_sc_entry = zend_register_internal_class(&raw mut ce);
     (*php_imagick_sc_entry).c2rust_unnamed_0.create_object = Some(
         php_imagick_object_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*php_imagick_sc_entry).default_object_handlers = &raw mut imagick_object_handlers;
     zend_class_implements(
         php_imagick_sc_entry,
@@ -4114,18 +4105,18 @@ pub unsafe extern "C" fn zm_startup_imagick(
         as *const _zend_function_entry;
     imagickdraw_object_handlers.clone_obj = Some(
         php_imagick_clone_imagickdraw_object
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_object,
-    ) as zend_object_clone_obj_t;
+           ,
+    );
     imagickdraw_object_handlers.offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     imagickdraw_object_handlers.free_obj = Some(
         php_imagickdraw_object_free_storage
-            as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+           ,
+    );
     php_imagickdraw_sc_entry = zend_register_internal_class(&raw mut ce);
     (*php_imagickdraw_sc_entry).c2rust_unnamed_0.create_object = Some(
         php_imagickdraw_object_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*php_imagickdraw_sc_entry).default_object_handlers = &raw mut imagickdraw_object_handlers;
     memset(
         &raw mut ce as *mut ::core::ffi::c_void,
@@ -4148,13 +4139,13 @@ pub unsafe extern "C" fn zm_startup_imagick(
         as ::core::ffi::c_int;
     imagickpixeliterator_object_handlers.free_obj = Some(
         php_imagickpixeliterator_object_free_storage
-            as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+           ,
+    );
     php_imagickpixeliterator_sc_entry = zend_register_internal_class(&raw mut ce);
     (*php_imagickpixeliterator_sc_entry).c2rust_unnamed_0.create_object = Some(
         php_imagickpixeliterator_object_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*php_imagickpixeliterator_sc_entry).default_object_handlers = &raw mut imagickpixeliterator_object_handlers;
     zend_class_implements(
         php_imagickpixeliterator_sc_entry,
@@ -4179,19 +4170,19 @@ pub unsafe extern "C" fn zm_startup_imagick(
         as *const _zend_function_entry;
     imagickpixel_object_handlers.clone_obj = Some(
         php_imagick_clone_imagickpixel_object
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_object,
-    ) as zend_object_clone_obj_t;
+           ,
+    );
     imagickpixel_object_handlers.offset = 16 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
     imagickpixel_object_handlers.free_obj = Some(
         php_imagickpixel_object_free_storage
-            as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+           ,
+    );
     php_imagickpixel_sc_entry = zend_register_internal_class(&raw mut ce);
     (*php_imagickpixel_sc_entry).c2rust_unnamed_0.create_object = Some(
         php_imagickpixel_object_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*php_imagickpixel_sc_entry).default_object_handlers = &raw mut imagickpixel_object_handlers;
     memset(
         &raw mut ce as *mut ::core::ffi::c_void,
@@ -4211,26 +4202,23 @@ pub unsafe extern "C" fn zm_startup_imagick(
         as *const _zend_function_entry;
     imagickkernel_object_handlers.get_debug_info = Some(
         php_imagickkernel_get_debug_info
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_debug_info_t;
+           ,
+    );
     imagickkernel_object_handlers.clone_obj = Some(
         php_imagick_clone_imagickkernel_object
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_object,
-    ) as zend_object_clone_obj_t;
+           ,
+    );
     imagickkernel_object_handlers.offset = 8 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
     imagickkernel_object_handlers.free_obj = Some(
         php_imagickkernel_object_free_storage
-            as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+           ,
+    );
     php_imagickkernel_sc_entry = zend_register_internal_class(&raw mut ce);
     (*php_imagickkernel_sc_entry).c2rust_unnamed_0.create_object = Some(
         php_imagickkernel_object_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*php_imagickkernel_sc_entry).default_object_handlers = &raw mut imagickkernel_object_handlers;
     php_imagick_initialize_constants();
     // NOTE (round 554): REGISTER_INI_ENTRIES stripped; harness Once in INI_INIT.
@@ -4430,34 +4418,22 @@ pub static mut imagick_module_entry: zend_module_entry = unsafe {
         functions: &raw const php_imagick_functions as *mut zend_function_entry,
         module_startup_func: Some(
             zm_startup_imagick
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_imagick
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_startup_func: Some(
             zm_activate_imagick
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_shutdown_func: Some(
             zm_deactivate_imagick
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         info_func: Some(
-            zm_info_imagick as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_imagick,
         ),
         version: PHP_IMAGICK_VERSION.as_ptr(),
         globals_size: 0 as size_t,
@@ -7441,14 +7417,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"imagick.locale_fix\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: &raw mut imagick_globals as *mut ::core::ffi::c_void,
@@ -7468,14 +7437,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 2 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut imagick_globals as *mut ::core::ffi::c_void,
@@ -7495,14 +7457,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 1 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut imagick_globals as *mut ::core::ffi::c_void,
@@ -7520,14 +7475,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 3 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut imagick_globals as *mut ::core::ffi::c_void,
@@ -7545,14 +7493,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut imagick_globals as *mut ::core::ffi::c_void,
@@ -7572,14 +7513,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 4 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut imagick_globals as *mut ::core::ffi::c_void,

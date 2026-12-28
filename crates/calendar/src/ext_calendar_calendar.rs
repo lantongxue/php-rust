@@ -872,16 +872,13 @@ pub static mut calendar_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_calendar
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: None,
         request_startup_func: None,
         request_shutdown_func: None,
         info_func: Some(
-            zm_info_calendar as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_calendar,
         ),
         version: PHP_CALENDAR_VERSION.as_ptr(),
         globals_size: 0 as size_t,

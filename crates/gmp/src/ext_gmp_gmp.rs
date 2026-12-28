@@ -1567,22 +1567,16 @@ pub static mut gmp_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_gmp
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: None,
         request_startup_func: None,
         request_shutdown_func: Some(
             zm_deactivate_gmp
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         info_func: Some(
-            zm_info_gmp as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_gmp,
         ),
         version: PHP_GMP_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_gmp_globals>() as size_t,
@@ -1593,7 +1587,7 @@ pub static mut gmp_module_entry: zend_module_entry = unsafe {
             Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
         >(
             Some(
-                zm_globals_ctor_gmp as unsafe extern "C" fn(*mut zend_gmp_globals) -> (),
+                zm_globals_ctor_gmp,
             ),
         ),
         globals_dtor: ::core::mem::transmute::<
@@ -1601,7 +1595,7 @@ pub static mut gmp_module_entry: zend_module_entry = unsafe {
             Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
         >(
             Some(
-                zm_globals_dtor_gmp as unsafe extern "C" fn(*mut zend_gmp_globals) -> (),
+                zm_globals_dtor_gmp,
             ),
         ),
         post_deactivate_func: None,
@@ -1659,9 +1653,7 @@ unsafe extern "C" fn gmp_zend_parse_arg_into_mpz_ex(
             as ::core::ffi::c_long != 0
         {
             *destination_mpz_ptr = &raw mut (*(php_gmp_object_from_zend_object
-                as unsafe extern "C" fn(
-                    *mut zend_object,
-                ) -> *mut gmp_object)((*arg).value.obj as *mut zend_object))
+               )((*arg).value.obj as *mut zend_object))
                 .num as *mut __mpz_struct as mpz_ptr;
             return true_0 != 0;
         }
@@ -1757,14 +1749,14 @@ unsafe extern "C" fn gmp_cast_object(
     match type_0 {
         IS_STRING => {
             gmpnum = &raw mut (*(php_gmp_object_from_zend_object
-                as unsafe extern "C" fn(*mut zend_object) -> *mut gmp_object)(readobj))
+               )(readobj))
                 .num as *mut __mpz_struct as mpz_ptr;
             gmp_strval(writeobj, gmpnum as *mut __mpz_struct, 10 as ::core::ffi::c_int);
             return SUCCESS;
         }
         IS_LONG => {
             gmpnum = &raw mut (*(php_gmp_object_from_zend_object
-                as unsafe extern "C" fn(*mut zend_object) -> *mut gmp_object)(readobj))
+               )(readobj))
                 .num as *mut __mpz_struct as mpz_ptr;
             let mut __z: *mut zval = writeobj;
             (*__z).value.lval = __gmpz_get_si(gmpnum as mpz_srcptr) as zend_long;
@@ -1773,7 +1765,7 @@ unsafe extern "C" fn gmp_cast_object(
         }
         IS_DOUBLE => {
             gmpnum = &raw mut (*(php_gmp_object_from_zend_object
-                as unsafe extern "C" fn(*mut zend_object) -> *mut gmp_object)(readobj))
+               )(readobj))
                 .num as *mut __mpz_struct as mpz_ptr;
             let mut __z_0: *mut zval = writeobj;
             (*__z_0).value.dval = __gmpz_get_d(gmpnum as mpz_srcptr);
@@ -1782,7 +1774,7 @@ unsafe extern "C" fn gmp_cast_object(
         }
         _IS_NUMBER => {
             gmpnum = &raw mut (*(php_gmp_object_from_zend_object
-                as unsafe extern "C" fn(*mut zend_object) -> *mut gmp_object)(readobj))
+               )(readobj))
                 .num as *mut __mpz_struct as mpz_ptr;
             if __gmpz_fits_slong_p(gmpnum as mpz_srcptr) != 0 {
                 let mut __z_1: *mut zval = writeobj;
@@ -1797,7 +1789,7 @@ unsafe extern "C" fn gmp_cast_object(
         }
         _IS_BOOL => {
             gmpnum = &raw mut (*(php_gmp_object_from_zend_object
-                as unsafe extern "C" fn(*mut zend_object) -> *mut gmp_object)(readobj))
+               )(readobj))
                 .num as *mut __mpz_struct as mpz_ptr;
             (*writeobj).u1.type_info = (if (if (*gmpnum)._mp_size
                 < 0 as ::core::ffi::c_int
@@ -1823,7 +1815,7 @@ unsafe extern "C" fn gmp_get_debug_info(
     let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut props: *mut HashTable = zend_std_get_properties(obj);
     let mut gmpnum: mpz_ptr = &raw mut (*(php_gmp_object_from_zend_object
-        as unsafe extern "C" fn(*mut zend_object) -> *mut gmp_object)(obj))
+       )(obj))
         .num as mpz_ptr;
     let mut zv: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -1895,7 +1887,7 @@ unsafe extern "C" fn binop_operator_helper(
     }
     if gmp_op
         == Some(
-            __gmpz_tdiv_q as unsafe extern "C" fn(mpz_ptr, mpz_srcptr, mpz_srcptr) -> (),
+            __gmpz_tdiv_q,
         )
         && (if false && 0 as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
             (if (*gmp_op2)._mp_size < 0 as ::core::ffi::c_int {
@@ -1916,7 +1908,7 @@ unsafe extern "C" fn binop_operator_helper(
     }
     if gmp_op
         == Some(
-            __gmpz_mod as unsafe extern "C" fn(mpz_ptr, mpz_srcptr, mpz_srcptr) -> (),
+            __gmpz_mod,
         )
         && (if false && 0 as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
             (if (*gmp_op2)._mp_size < 0 as ::core::ffi::c_int {
@@ -2098,7 +2090,7 @@ unsafe extern "C" fn gmp_do_operation_ex(
             return binop_operator_helper(
                 Some(
                     __gmpz_add
-                        as unsafe extern "C" fn(mpz_ptr, mpz_srcptr, mpz_srcptr) -> (),
+                       ,
                 ),
                 result,
                 op1,
@@ -2109,7 +2101,7 @@ unsafe extern "C" fn gmp_do_operation_ex(
             return binop_operator_helper(
                 Some(
                     __gmpz_sub
-                        as unsafe extern "C" fn(mpz_ptr, mpz_srcptr, mpz_srcptr) -> (),
+                       ,
                 ),
                 result,
                 op1,
@@ -2120,7 +2112,7 @@ unsafe extern "C" fn gmp_do_operation_ex(
             return binop_operator_helper(
                 Some(
                     __gmpz_mul
-                        as unsafe extern "C" fn(mpz_ptr, mpz_srcptr, mpz_srcptr) -> (),
+                       ,
                 ),
                 result,
                 op1,
@@ -2131,11 +2123,7 @@ unsafe extern "C" fn gmp_do_operation_ex(
             return shift_operator_helper(
                 Some(
                     __gmpz_pow_ui
-                        as unsafe extern "C" fn(
-                            mpz_ptr,
-                            mpz_srcptr,
-                            ::core::ffi::c_ulong,
-                        ) -> (),
+                       ,
                 ),
                 result,
                 op1,
@@ -2147,7 +2135,7 @@ unsafe extern "C" fn gmp_do_operation_ex(
             return binop_operator_helper(
                 Some(
                     __gmpz_tdiv_q
-                        as unsafe extern "C" fn(mpz_ptr, mpz_srcptr, mpz_srcptr) -> (),
+                       ,
                 ),
                 result,
                 op1,
@@ -2158,7 +2146,7 @@ unsafe extern "C" fn gmp_do_operation_ex(
             return binop_operator_helper(
                 Some(
                     __gmpz_mod
-                        as unsafe extern "C" fn(mpz_ptr, mpz_srcptr, mpz_srcptr) -> (),
+                       ,
                 ),
                 result,
                 op1,
@@ -2169,7 +2157,7 @@ unsafe extern "C" fn gmp_do_operation_ex(
             return shift_operator_helper(
                 Some(
                     __gmpz_mul_2exp
-                        as unsafe extern "C" fn(mpz_ptr, mpz_srcptr, mp_bitcnt_t) -> (),
+                       ,
                 ),
                 result,
                 op1,
@@ -2181,7 +2169,7 @@ unsafe extern "C" fn gmp_do_operation_ex(
             return shift_operator_helper(
                 Some(
                     __gmpz_fdiv_q_2exp
-                        as unsafe extern "C" fn(mpz_ptr, mpz_srcptr, mp_bitcnt_t) -> (),
+                       ,
                 ),
                 result,
                 op1,
@@ -2193,7 +2181,7 @@ unsafe extern "C" fn gmp_do_operation_ex(
             return binop_operator_helper(
                 Some(
                     __gmpz_ior
-                        as unsafe extern "C" fn(mpz_ptr, mpz_srcptr, mpz_srcptr) -> (),
+                       ,
                 ),
                 result,
                 op1,
@@ -2204,7 +2192,7 @@ unsafe extern "C" fn gmp_do_operation_ex(
             return binop_operator_helper(
                 Some(
                     __gmpz_and
-                        as unsafe extern "C" fn(mpz_ptr, mpz_srcptr, mpz_srcptr) -> (),
+                       ,
                 ),
                 result,
                 op1,
@@ -2215,7 +2203,7 @@ unsafe extern "C" fn gmp_do_operation_ex(
             return binop_operator_helper(
                 Some(
                     __gmpz_xor
-                        as unsafe extern "C" fn(mpz_ptr, mpz_srcptr, mpz_srcptr) -> (),
+                       ,
                 ),
                 result,
                 op1,
@@ -2227,9 +2215,7 @@ unsafe extern "C" fn gmp_do_operation_ex(
             __gmpz_com(
                 gmp_result,
                 &raw mut (*(php_gmp_object_from_zend_object
-                    as unsafe extern "C" fn(
-                        *mut zend_object,
-                    ) -> *mut gmp_object)((*op1).value.obj as *mut zend_object))
+                   )((*op1).value.obj as *mut zend_object))
                     .num as *mut __mpz_struct as mpz_srcptr,
             );
             return SUCCESS;
@@ -2323,9 +2309,7 @@ unsafe extern "C" fn gmp_serialize(
     mut data: *mut zend_serialize_data,
 ) -> ::core::ffi::c_int {
     let mut gmpnum: mpz_ptr = &raw mut (*(php_gmp_object_from_zend_object
-        as unsafe extern "C" fn(
-            *mut zend_object,
-        ) -> *mut gmp_object)((*object).value.obj as *mut zend_object))
+       )((*object).value.obj as *mut zend_object))
         .num as mpz_ptr;
     let mut buf: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
@@ -2414,7 +2398,7 @@ unsafe extern "C" fn gmp_unserialize(
                     ::core::mem::transmute::<
                         Option<unsafe extern "C" fn(*mut zval) -> ()>,
                         copy_ctor_func_t,
-                    >(Some(zval_add_ref as unsafe extern "C" fn(*mut zval) -> ())),
+                    >(Some(zval_add_ref)),
                 );
             }
             retval = SUCCESS;
@@ -2460,45 +2444,19 @@ pub unsafe extern "C" fn zm_startup_gmp(
     gmp_ce = register_class_GMP();
     (*gmp_ce).c2rust_unnamed_0.create_object = Some(
         gmp_create_object
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*gmp_ce).default_object_handlers = &raw mut gmp_object_handlers;
     (*gmp_ce).serialize = Some(
         gmp_serialize
-            as unsafe extern "C" fn(
-                *mut zval,
-                *mut *mut ::core::ffi::c_uchar,
-                *mut size_t,
-                *mut zend_serialize_data,
-            ) -> ::core::ffi::c_int,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zval,
-                *mut *mut ::core::ffi::c_uchar,
-                *mut size_t,
-                *mut zend_serialize_data,
-            ) -> ::core::ffi::c_int,
-        >;
+       ;
     (*gmp_ce).unserialize = Some(
         gmp_unserialize
-            as unsafe extern "C" fn(
-                *mut zval,
-                *mut zend_class_entry,
-                *const ::core::ffi::c_uchar,
-                size_t,
-                *mut zend_unserialize_data,
-            ) -> ::core::ffi::c_int,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zval,
-                *mut zend_class_entry,
-                *const ::core::ffi::c_uchar,
-                size_t,
-                *mut zend_unserialize_data,
-            ) -> ::core::ffi::c_int,
-        >;
+       ;
     memcpy(
         &raw mut gmp_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -2506,38 +2464,26 @@ pub unsafe extern "C" fn zm_startup_gmp(
     );
     gmp_object_handlers.offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     gmp_object_handlers.free_obj = Some(
-        gmp_free_object_storage as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        gmp_free_object_storage,
+    );
     gmp_object_handlers.cast_object = Some(
         gmp_cast_object
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> zend_result,
-    ) as zend_object_cast_t;
+           ,
+    );
     gmp_object_handlers.get_debug_info = Some(
         gmp_get_debug_info
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_debug_info_t;
+           ,
+    );
     gmp_object_handlers.clone_obj = Some(
-        gmp_clone_obj as unsafe extern "C" fn(*mut zend_object) -> *mut zend_object,
-    ) as zend_object_clone_obj_t;
+        gmp_clone_obj,
+    );
     gmp_object_handlers.do_operation = Some(
         gmp_do_operation
-            as unsafe extern "C" fn(
-                uint8_t,
-                *mut zval,
-                *mut zval,
-                *mut zval,
-            ) -> zend_result,
-    ) as zend_object_do_operation_t;
+           ,
+    );
     gmp_object_handlers.compare = Some(
-        gmp_compare as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+        gmp_compare,
+    );
     register_gmp_symbols(module_number);
     return SUCCESS;
 }
@@ -7719,9 +7665,7 @@ pub unsafe extern "C" fn zif_gmp_setbit(
         return;
     }
     gmpnum_a = &raw mut (*(php_gmp_object_from_zend_object
-        as unsafe extern "C" fn(
-            *mut zend_object,
-        ) -> *mut gmp_object)((*a_arg).value.obj as *mut zend_object))
+       )((*a_arg).value.obj as *mut zend_object))
         .num as *mut __mpz_struct as mpz_ptr;
     if set {
         __gmpz_setbit(gmpnum_a, index as mp_bitcnt_t);
@@ -7758,9 +7702,7 @@ pub unsafe extern "C" fn zif_gmp_clrbit(
         return;
     }
     gmpnum_a = &raw mut (*(php_gmp_object_from_zend_object
-        as unsafe extern "C" fn(
-            *mut zend_object,
-        ) -> *mut gmp_object)((*a_arg).value.obj as *mut zend_object))
+       )((*a_arg).value.obj as *mut zend_object))
         .num as *mut __mpz_struct as mpz_ptr;
     __gmpz_clrbit(gmpnum_a, index as mp_bitcnt_t);
 }
@@ -8438,9 +8380,7 @@ pub unsafe extern "C" fn zim_GMP___construct(
     }
     return_value = &raw mut (*execute_data).This;
     let mut gmp_number: mpz_ptr = &raw mut (*(php_gmp_object_from_zend_object
-        as unsafe extern "C" fn(
-            *mut zend_object,
-        ) -> *mut gmp_object)((*execute_data).This.value.obj as *mut zend_object))
+       )((*execute_data).This.value.obj as *mut zend_object))
         .num as mpz_ptr;
     if gmp_initialize_number(gmp_number, arg_str, arg_l, base) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
@@ -8477,9 +8417,7 @@ pub unsafe extern "C" fn zim_GMP___serialize(
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     let mut gmpnum: mpz_ptr = &raw mut (*(php_gmp_object_from_zend_object
-        as unsafe extern "C" fn(
-            *mut zend_object,
-        ) -> *mut gmp_object)((*execute_data).This.value.obj as *mut zend_object))
+       )((*execute_data).This.value.obj as *mut zend_object))
         .num as mpz_ptr;
     gmp_strval(&raw mut zv, gmpnum as *mut __mpz_struct, 16 as ::core::ffi::c_int);
     zend_hash_next_index_insert(
@@ -8580,9 +8518,7 @@ pub unsafe extern "C" fn zim_GMP___unserialize(
     if php_zend_type_core::ptr_is_absent(num.is_null()) || zval_get_type(num) as ::core::ffi::c_int != IS_STRING
         || convert_zstr_to_gmp(
             &raw mut (*(php_gmp_object_from_zend_object
-                as unsafe extern "C" fn(
-                    *mut zend_object,
-                ) -> *mut gmp_object)(
+               )(
                 (*execute_data).This.value.obj as *mut zend_object,
             ))
                 .num as *mut __mpz_struct,

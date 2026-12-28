@@ -1284,8 +1284,8 @@ pub unsafe extern "C" fn zm_startup_finfo(
     finfo_class_entry = register_class_finfo();
     (*finfo_class_entry).c2rust_unnamed_0.create_object = Some(
         finfo_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*finfo_class_entry).default_object_handlers = &raw mut finfo_object_handlers;
     memcpy(
         &raw mut finfo_object_handlers as *mut ::core::ffi::c_void,
@@ -1294,8 +1294,8 @@ pub unsafe extern "C" fn zm_startup_finfo(
     );
     finfo_object_handlers.offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     finfo_object_handlers.free_obj = Some(
-        finfo_objects_free as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        finfo_objects_free,
+    );
     finfo_object_handlers.clone_obj = None;
     register_fileinfo_symbols(module_number);
     return SUCCESS;
@@ -1313,16 +1313,13 @@ pub static mut fileinfo_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_finfo
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: None,
         request_startup_func: None,
         request_shutdown_func: None,
         info_func: Some(
-            zm_info_fileinfo as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_fileinfo,
         ),
         version: PHP_FILEINFO_VERSION.as_ptr(),
         globals_size: 0 as size_t,

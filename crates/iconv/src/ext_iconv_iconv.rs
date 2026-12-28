@@ -1509,22 +1509,16 @@ pub static mut iconv_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_miconv
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_miconv
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_startup_func: None,
         request_shutdown_func: None,
         info_func: Some(
-            zm_info_miconv as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_miconv,
         ),
         version: PHP_ICONV_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_iconv_globals>() as size_t,
@@ -1536,7 +1530,7 @@ pub static mut iconv_module_entry: zend_module_entry = unsafe {
         >(
             Some(
                 zm_globals_ctor_iconv
-                    as unsafe extern "C" fn(*mut zend_iconv_globals) -> (),
+                   ,
             ),
         ),
         globals_dtor: None,
@@ -1669,12 +1663,7 @@ pub unsafe extern "C" fn zm_startup_miconv(
             .wrapping_sub(1 as size_t),
         Some(
             php_iconv_output_handler_init
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    size_t,
-                    size_t,
-                    ::core::ffi::c_int,
-                ) -> *mut php_output_handler,
+               ,
         ),
     );
     php_output_handler_conflict_register(
@@ -1683,10 +1672,7 @@ pub unsafe extern "C" fn zm_startup_miconv(
             .wrapping_sub(1 as size_t),
         Some(
             php_iconv_output_conflict
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> zend_result,
+               ,
         ),
     );
     return SUCCESS;
@@ -1796,10 +1782,7 @@ unsafe extern "C" fn php_iconv_output_handler_init(
         handler_name_len,
         Some(
             php_iconv_output_handler
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_void,
-                    *mut php_output_context,
-                ) -> zend_result,
+               ,
         ),
         chunk_size,
         flags,
@@ -6119,18 +6102,11 @@ static mut php_iconv_stream_filter_ops: php_stream_filter_ops = unsafe {
     _php_stream_filter_ops {
         filter: Some(
             php_iconv_stream_filter_do_filter
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *mut php_stream_filter,
-                    *mut php_stream_bucket_brigade,
-                    *mut php_stream_bucket_brigade,
-                    *mut size_t,
-                    ::core::ffi::c_int,
-                ) -> php_stream_filter_status_t,
+               ,
         ),
         dtor: Some(
             php_iconv_stream_filter_cleanup
-                as unsafe extern "C" fn(*mut php_stream_filter) -> (),
+               ,
         ),
         label: b"convert.iconv.*\0" as *const u8 as *const ::core::ffi::c_char,
     }
@@ -6336,11 +6312,7 @@ unsafe extern "C" fn php_iconv_stream_filter_register_factory() -> php_iconv_err
         _php_stream_filter_factory {
             create_filter: Some(
                 php_iconv_stream_filter_factory_create
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_char,
-                        *mut zval,
-                        uint8_t,
-                    ) -> *mut php_stream_filter,
+                   ,
             ),
         }
     };
@@ -6712,14 +6684,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"iconv.input_encoding\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateInputEncoding
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: &raw mut iconv_globals as *mut ::core::ffi::c_void,
@@ -6738,14 +6703,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"iconv.output_encoding\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateOutputEncoding
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 16 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut iconv_globals as *mut ::core::ffi::c_void,
@@ -6765,14 +6723,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateInternalEncoding
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut iconv_globals as *mut ::core::ffi::c_void,

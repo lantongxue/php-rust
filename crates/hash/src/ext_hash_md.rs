@@ -396,7 +396,7 @@ unsafe extern "C" fn run_static_initializers() {
                 Option<unsafe extern "C" fn(*mut PHP_MD2_CTX, *mut HashTable) -> ()>,
                 php_hash_init_func_t,
             >(Some(
-                PHP_MD2InitArgs as unsafe extern "C" fn(*mut PHP_MD2_CTX, *mut HashTable) -> (),
+                PHP_MD2InitArgs,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -409,42 +409,26 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_MD2Update
-                    as unsafe extern "C" fn(
-                        *mut PHP_MD2_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_MD2_CTX) -> ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_MD2Final
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_MD2_CTX) -> (),
+                   ,
             )),
             hash_copy: Some(
                 php_hash_copy
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        *const ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> zend_result,
+                   ,
             ),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_md2_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_MD2_SPEC.as_ptr(),
             digest_size: 16 as size_t,
@@ -464,7 +448,7 @@ unsafe extern "C" fn run_static_initializers() {
                 Option<unsafe extern "C" fn(*mut PHP_MD4_CTX, *mut HashTable) -> ()>,
                 php_hash_init_func_t,
             >(Some(
-                PHP_MD4InitArgs as unsafe extern "C" fn(*mut PHP_MD4_CTX, *mut HashTable) -> (),
+                PHP_MD4InitArgs,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -477,42 +461,26 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_MD4Update
-                    as unsafe extern "C" fn(
-                        *mut PHP_MD4_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_MD4_CTX) -> ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_MD4Final
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_MD4_CTX) -> (),
+                   ,
             )),
             hash_copy: Some(
                 php_hash_copy
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        *const ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> zend_result,
+                   ,
             ),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_hash_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_MD4_SPEC.as_ptr(),
             digest_size: 16 as size_t,
@@ -532,7 +500,7 @@ unsafe extern "C" fn run_static_initializers() {
                 Option<unsafe extern "C" fn(*mut PHP_MD5_CTX, *mut HashTable) -> ()>,
                 php_hash_init_func_t,
             >(Some(
-                PHP_MD5InitArgs as unsafe extern "C" fn(*mut PHP_MD5_CTX, *mut HashTable) -> (),
+                PHP_MD5InitArgs,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -545,42 +513,26 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_MD5Update
-                    as unsafe extern "C" fn(
-                        *mut PHP_MD5_CTX,
-                        *const ::core::ffi::c_void,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_MD5_CTX) -> ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_MD5Final
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_MD5_CTX) -> (),
+                   ,
             )),
             hash_copy: Some(
                 php_hash_copy
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        *const ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> zend_result,
+                   ,
             ),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_hash_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_MD5_SPEC.as_ptr(),
             digest_size: 16 as size_t,

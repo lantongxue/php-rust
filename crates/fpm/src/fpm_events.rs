@@ -219,11 +219,7 @@ unsafe extern "C" fn fpm_got_signal(
                     0 as ::core::ffi::c_int,
                     Some(
                         fpm_postponed_children_bury
-                            as unsafe extern "C" fn(
-                                *mut fpm_event_s,
-                                ::core::ffi::c_short,
-                                *mut ::core::ffi::c_void,
-                            ) -> (),
+                           ,
                     ),
                     ::core::ptr::null_mut::<::core::ffi::c_void>(),
                 );
@@ -598,10 +594,7 @@ pub unsafe extern "C" fn fpm_event_init_main() -> ::core::ffi::c_int {
             FPM_CLEANUP_ALL as ::core::ffi::c_int,
             Some(
                 fpm_event_cleanup
-                    as unsafe extern "C" fn(
-                        ::core::ffi::c_int,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
+                   ,
             ),
             NULL,
         )
@@ -631,11 +624,7 @@ pub unsafe extern "C" fn fpm_event_loop(mut err: ::core::ffi::c_int) {
         FPM_EV_READ,
         Some(
             fpm_got_signal
-                as unsafe extern "C" fn(
-                    *mut fpm_event_s,
-                    ::core::ffi::c_short,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         NULL,
     );

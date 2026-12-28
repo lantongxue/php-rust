@@ -261,11 +261,7 @@ unsafe extern "C" fn fpm_pctl_timeout_set(
         0 as ::core::ffi::c_int,
         Some(
             fpm_pctl_action
-                as unsafe extern "C" fn(
-                    *mut fpm_event_s,
-                    ::core::ffi::c_short,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         ::core::ptr::null_mut::<::core::ffi::c_void>(),
     );
@@ -722,10 +718,7 @@ pub unsafe extern "C" fn fpm_pctl_init_main() -> ::core::ffi::c_int {
             FPM_CLEANUP_ALL as ::core::ffi::c_int,
             Some(
                 fpm_pctl_cleanup
-                    as unsafe extern "C" fn(
-                        ::core::ffi::c_int,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
+                   ,
             ),
             ::core::ptr::null_mut::<::core::ffi::c_void>(),
         )
@@ -1037,11 +1030,7 @@ pub unsafe extern "C" fn fpm_pctl_heartbeat(
         (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int,
         Some(
             fpm_pctl_heartbeat
-                as unsafe extern "C" fn(
-                    *mut fpm_event_s,
-                    ::core::ffi::c_short,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         ::core::ptr::null_mut::<::core::ffi::c_void>(),
     );
@@ -1083,11 +1072,7 @@ pub unsafe extern "C" fn fpm_pctl_perform_idle_server_maintenance_heartbeat(
         (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int,
         Some(
             fpm_pctl_perform_idle_server_maintenance_heartbeat
-                as unsafe extern "C" fn(
-                    *mut fpm_event_s,
-                    ::core::ffi::c_short,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         ::core::ptr::null_mut::<::core::ffi::c_void>(),
     );

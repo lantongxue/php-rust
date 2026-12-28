@@ -47,22 +47,19 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
 static mut lexbor_memory_malloc: lexbor_memory_malloc_f = unsafe {
-    Some(malloc as unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void)
+    Some(malloc)
 };
 static mut lexbor_memory_realloc: lexbor_memory_realloc_f = unsafe {
     Some(
         realloc
-            as unsafe extern "C" fn(
-                *mut ::core::ffi::c_void,
-                size_t,
-            ) -> *mut ::core::ffi::c_void,
+           ,
     )
 };
 static mut lexbor_memory_calloc: lexbor_memory_calloc_f = unsafe {
-    Some(calloc as unsafe extern "C" fn(size_t, size_t) -> *mut ::core::ffi::c_void)
+    Some(calloc)
 };
 static mut lexbor_memory_free: lexbor_memory_free_f = unsafe {
-    Some(free as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ())
+    Some(free)
 };
 #[no_mangle]
 pub unsafe extern "C" fn lexbor_malloc(mut size: size_t) -> *mut ::core::ffi::c_void {

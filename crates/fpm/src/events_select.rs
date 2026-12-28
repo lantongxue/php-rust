@@ -53,23 +53,20 @@ static mut select_module: fpm_event_module_s = unsafe {
         support_edge_trigger: 0 as ::core::ffi::c_int,
         init: Some(
             fpm_event_select_init
-                as unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int,
+               ,
         ),
         clean: None,
         wait: Some(
             fpm_event_select_wait
-                as unsafe extern "C" fn(
-                    *mut fpm_event_queue_s,
-                    ::core::ffi::c_ulong,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         add: Some(
             fpm_event_select_add
-                as unsafe extern "C" fn(*mut fpm_event_s) -> ::core::ffi::c_int,
+               ,
         ),
         remove: Some(
             fpm_event_select_remove
-                as unsafe extern "C" fn(*mut fpm_event_s) -> ::core::ffi::c_int,
+               ,
         ),
     }
 };

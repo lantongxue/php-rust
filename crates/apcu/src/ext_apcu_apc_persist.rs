@@ -968,12 +968,7 @@ unsafe extern "C" fn apc_persist_calc_serialize(
     let mut buf_len: size_t = 0 as size_t;
     let mut serialize: apc_serialize_t = Some(
         php_apc_serializer
-            as unsafe extern "C" fn(
-                *mut *mut ::core::ffi::c_uchar,
-                *mut size_t,
-                *const zval,
-                *mut ::core::ffi::c_void,
-            ) -> ::core::ffi::c_int,
+           ,
     );
     let mut config: *mut ::core::ffi::c_void = NULL_0;
     if php_zend_type_core::ptr_is_present((*ctxt).serializer.is_null()) {
@@ -1222,8 +1217,7 @@ unsafe extern "C" fn apc_persist_copy_ht(
     zend_gc_set_refcount(&raw mut (*ht).gc, 1 as uint32_t);
     (*ht).gc.u.type_info = (7 as ::core::ffi::c_int | GC_PERSISTENT << GC_FLAGS_SHIFT)
         as uint32_t;
-    (*ht).pDestructor = Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ())
-        as dtor_func_t;
+    (*ht).pDestructor = Some(zval_ptr_dtor);
     (*ht).u.flags |= HASH_FLAG_STATIC_KEYS as uint32_t;
     if php_zend_type_core::value_is_zero((*ht).nNumUsed) {
         (*ht).u.flags = HASH_FLAG_UNINITIALIZED as uint32_t;
@@ -1551,7 +1545,7 @@ pub unsafe extern "C" fn apc_persist(
         >(
             Some(
                 apc_persist_sma_init_entry
-                    as unsafe extern "C" fn(*mut apc_cache_entry_t) -> (),
+                   ,
             ),
         ),
     ) as *mut ::core::ffi::c_char;
@@ -1607,12 +1601,7 @@ unsafe extern "C" fn apc_unpersist_serialized(
 ) -> zend_bool {
     let mut unserialize: apc_unserialize_t = Some(
         php_apc_unserializer
-            as unsafe extern "C" fn(
-                *mut zval,
-                *mut ::core::ffi::c_uchar,
-                size_t,
-                *mut ::core::ffi::c_void,
-            ) -> ::core::ffi::c_int,
+           ,
     );
     let mut config: *mut ::core::ffi::c_void = NULL_0;
     if php_zend_type_core::ptr_is_present(serializer.is_null()) {

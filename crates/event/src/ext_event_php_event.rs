@@ -2476,34 +2476,22 @@ pub static mut event_module_entry: zend_module_entry = unsafe {
         functions: ::core::ptr::null::<_zend_function_entry>(),
         module_startup_func: Some(
             zm_startup_event
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_event
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_startup_func: Some(
             zm_activate_event
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_shutdown_func: Some(
             zm_deactivate_event
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         info_func: Some(
-            zm_info_event as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_event,
         ),
         version: PHP_EVENT_VERSION.as_ptr(),
         globals_size: 0 as size_t,
@@ -3324,7 +3312,7 @@ unsafe extern "C" fn object_get_debug_info(
     _zend_hash_init(
         retval,
         zend_hash_num_elements(props).wrapping_add(1 as uint32_t),
-        Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(zval_ptr_dtor),
         0 as ::core::ffi::c_int != 0,
     );
     let mut __ht: *const HashTable = props;
@@ -3670,7 +3658,7 @@ unsafe extern "C" fn php_event_base_get_debug_info(
         _zend_hash_init(
             retval,
             1 as uint32_t,
-            Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(zval_ptr_dtor),
             0 as ::core::ffi::c_int != 0,
         );
     }
@@ -3975,7 +3963,7 @@ unsafe extern "C" fn php_event_event_get_debug_info(
         _zend_hash_init(
             retval,
             1 as uint32_t,
-            Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(zval_ptr_dtor),
             0 as ::core::ffi::c_int != 0,
         );
     }
@@ -4132,7 +4120,7 @@ unsafe extern "C" fn php_event_config_get_debug_info(
         _zend_hash_init(
             retval,
             1 as uint32_t,
-            Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(zval_ptr_dtor),
             0 as ::core::ffi::c_int != 0,
         );
     }
@@ -4521,7 +4509,7 @@ unsafe extern "C" fn php_event_buffer_get_debug_info(
         _zend_hash_init(
             retval,
             1 as uint32_t,
-            Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(zval_ptr_dtor),
             0 as ::core::ffi::c_int != 0,
         );
     }
@@ -4726,7 +4714,7 @@ unsafe extern "C" fn php_event_bevent_get_debug_info(
         _zend_hash_init(
             retval,
             1 as uint32_t,
-            Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(zval_ptr_dtor),
             0 as ::core::ffi::c_int != 0,
         );
     }
@@ -4904,7 +4892,7 @@ unsafe extern "C" fn php_event_dns_base_get_debug_info(
         _zend_hash_init(
             retval,
             1 as uint32_t,
-            Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(zval_ptr_dtor),
             0 as ::core::ffi::c_int != 0,
         );
     }
@@ -5254,7 +5242,7 @@ unsafe extern "C" fn php_event_listener_get_debug_info(
         _zend_hash_init(
             retval,
             1 as uint32_t,
-            Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(zval_ptr_dtor),
             0 as ::core::ffi::c_int != 0,
         );
     }
@@ -5537,7 +5525,7 @@ unsafe extern "C" fn php_event_http_get_debug_info(
         _zend_hash_init(
             retval,
             1 as uint32_t,
-            Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(zval_ptr_dtor),
             0 as ::core::ffi::c_int != 0,
         );
     }
@@ -5696,7 +5684,7 @@ unsafe extern "C" fn php_event_http_conn_get_debug_info(
         _zend_hash_init(
             retval,
             1 as uint32_t,
-            Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(zval_ptr_dtor),
             0 as ::core::ffi::c_int != 0,
         );
     }
@@ -6002,7 +5990,7 @@ unsafe extern "C" fn php_event_http_req_get_debug_info(
         _zend_hash_init(
             retval,
             1 as uint32_t,
-            Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(zval_ptr_dtor),
             0 as ::core::ffi::c_int != 0,
         );
     }
@@ -6226,7 +6214,7 @@ unsafe extern "C" fn php_event_ssl_context_get_debug_info(
         _zend_hash_init(
             retval,
             1 as uint32_t,
-            Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(zval_ptr_dtor),
             0 as ::core::ffi::c_int != 0,
         );
     }
@@ -6428,32 +6416,22 @@ unsafe extern "C" fn php_event_add_property(
         as *mut zend_string;
     p.read_func = (if read_func.is_some() {
         read_func
-            as Option<
-                unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut zval) -> *mut zval,
-            >
+           
     } else {
         Some(
             read_property_default
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut zval) -> *mut zval,
+               ,
         )
-    }) as php_event_prop_read_t;
+    });
     p.write_func = (if write_func.is_some() {
         write_func
-            as Option<
-                unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut zval,
-                ) -> ::core::ffi::c_int,
-            >
+           
     } else {
         Some(
             write_property_default
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut zval,
-                ) -> ::core::ffi::c_int,
+               ,
         )
-    }) as php_event_prop_write_t;
+    });
     p.get_ptr_ptr_func = get_ptr_ptr_func;
     zend_hash_add_mem(
         h,
@@ -6750,15 +6728,15 @@ unsafe extern "C" fn register_classes() {
         as *const zend_function_entry as *const _zend_function_entry;
     tmp_ce.c2rust_unnamed_0.create_object = Some(
         event_object_create
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     php_event_ce = zend_register_internal_class(&raw mut tmp_ce);
     ce = php_event_ce;
     (*ce).ce_flags |= ZEND_ACC_FINAL as uint32_t;
     _zend_hash_init(
         &raw mut event_properties,
         2 as uint32_t,
-        Some(free_prop_handler as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(free_prop_handler),
         1 as ::core::ffi::c_int != 0,
     );
     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -6957,8 +6935,8 @@ unsafe extern "C" fn register_classes() {
         as *const zend_function_entry as *const _zend_function_entry;
     tmp_ce_0.c2rust_unnamed_0.create_object = Some(
         event_base_object_create
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     php_event_base_ce = zend_register_internal_class(&raw mut tmp_ce_0);
     ce = php_event_base_ce;
     (*ce).ce_flags |= ZEND_ACC_FINAL as uint32_t;
@@ -7113,8 +7091,8 @@ unsafe extern "C" fn register_classes() {
         as *const zend_function_entry as *const _zend_function_entry;
     tmp_ce_1.c2rust_unnamed_0.create_object = Some(
         event_config_object_create
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     php_event_config_ce = zend_register_internal_class(&raw mut tmp_ce_1);
     ce = php_event_config_ce;
     (*ce).ce_flags |= ZEND_ACC_FINAL as uint32_t;
@@ -7269,15 +7247,15 @@ unsafe extern "C" fn register_classes() {
         as *const zend_function_entry as *const _zend_function_entry;
     tmp_ce_2.c2rust_unnamed_0.create_object = Some(
         event_bevent_object_create
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     php_event_bevent_ce = zend_register_internal_class(&raw mut tmp_ce_2);
     ce = php_event_bevent_ce;
     (*ce).ce_flags |= ZEND_ACC_FINAL as uint32_t;
     _zend_hash_init(
         &raw mut event_bevent_properties,
         4 as uint32_t,
-        Some(free_prop_handler as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(free_prop_handler),
         1 as ::core::ffi::c_int != 0,
     );
     let mut i_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -7503,14 +7481,14 @@ unsafe extern "C" fn register_classes() {
         as *const zend_function_entry as *const _zend_function_entry;
     tmp_ce_3.c2rust_unnamed_0.create_object = Some(
         event_buffer_object_create
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     php_event_buffer_ce = zend_register_internal_class(&raw mut tmp_ce_3);
     ce = php_event_buffer_ce;
     _zend_hash_init(
         &raw mut event_buffer_properties,
         2 as uint32_t,
-        Some(free_prop_handler as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(free_prop_handler),
         1 as ::core::ffi::c_int != 0,
     );
     let mut i_1: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -7715,8 +7693,8 @@ unsafe extern "C" fn register_classes() {
         as *const zend_function_entry as *const _zend_function_entry;
     tmp_ce_4.c2rust_unnamed_0.create_object = Some(
         event_dns_base_object_create
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     php_event_dns_base_ce = zend_register_internal_class(&raw mut tmp_ce_4);
     ce = php_event_dns_base_ce;
     (*ce).ce_flags |= ZEND_ACC_FINAL as uint32_t;
@@ -7871,15 +7849,15 @@ unsafe extern "C" fn register_classes() {
         as *const zend_function_entry as *const _zend_function_entry;
     tmp_ce_5.c2rust_unnamed_0.create_object = Some(
         event_listener_object_create
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     php_event_listener_ce = zend_register_internal_class(&raw mut tmp_ce_5);
     ce = php_event_listener_ce;
     (*ce).ce_flags |= ZEND_ACC_FINAL as uint32_t;
     _zend_hash_init(
         &raw mut event_listener_properties,
         1 as uint32_t,
-        Some(free_prop_handler as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(free_prop_handler),
         1 as ::core::ffi::c_int != 0,
     );
     let mut i_2: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -8077,8 +8055,8 @@ unsafe extern "C" fn register_classes() {
         as *const zend_function_entry as *const _zend_function_entry;
     tmp_ce_6.c2rust_unnamed_0.create_object = Some(
         event_http_conn_object_create
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     php_event_http_conn_ce = zend_register_internal_class(&raw mut tmp_ce_6);
     ce = php_event_http_conn_ce;
     (*ce).ce_flags |= ZEND_ACC_FINAL as uint32_t;
@@ -8233,8 +8211,8 @@ unsafe extern "C" fn register_classes() {
         as *const zend_function_entry as *const _zend_function_entry;
     tmp_ce_7.c2rust_unnamed_0.create_object = Some(
         event_http_object_create
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     php_event_http_ce = zend_register_internal_class(&raw mut tmp_ce_7);
     ce = php_event_http_ce;
     (*ce).ce_flags |= ZEND_ACC_FINAL as uint32_t;
@@ -8389,8 +8367,8 @@ unsafe extern "C" fn register_classes() {
         as *const zend_function_entry as *const _zend_function_entry;
     tmp_ce_8.c2rust_unnamed_0.create_object = Some(
         event_http_req_object_create
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     php_event_http_req_ce = zend_register_internal_class(&raw mut tmp_ce_8);
     ce = php_event_http_req_ce;
     (*ce).ce_flags |= ZEND_ACC_FINAL as uint32_t;
@@ -8545,8 +8523,8 @@ unsafe extern "C" fn register_classes() {
         as *const zend_function_entry as *const _zend_function_entry;
     tmp_ce_9.c2rust_unnamed_0.create_object = Some(
         event_zend_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     php_event_util_ce = zend_register_internal_class(&raw mut tmp_ce_9);
     ce = php_event_util_ce;
     (*ce).ce_flags |= ZEND_ACC_FINAL as uint32_t;
@@ -8701,15 +8679,15 @@ unsafe extern "C" fn register_classes() {
         as *const zend_function_entry as *const _zend_function_entry;
     tmp_ce_10.c2rust_unnamed_0.create_object = Some(
         event_ssl_context_object_create
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     php_event_ssl_context_ce = zend_register_internal_class(&raw mut tmp_ce_10);
     ce = php_event_ssl_context_ce;
     (*ce).ce_flags |= ZEND_ACC_FINAL as uint32_t;
     _zend_hash_init(
         &raw mut event_ssl_context_properties,
         2 as uint32_t,
-        Some(free_prop_handler as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(free_prop_handler),
         1 as ::core::ffi::c_int != 0,
     );
     let mut i_3: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -8806,67 +8784,39 @@ pub unsafe extern "C" fn zm_startup_event(
         as ::core::ffi::c_int;
     event_event_object_handlers.get_gc = Some(
         get_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
     event_event_object_handlers.clone_obj = None;
     event_event_object_handlers.free_obj = Some(
-        php_event_event_free_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        php_event_event_free_obj,
+    );
     event_event_object_handlers.dtor_obj = Some(
-        php_event_event_dtor_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_dtor_obj_t;
+        php_event_event_dtor_obj,
+    );
     event_event_object_handlers.read_property = Some(
         php_event_event_read_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_property_t;
+           ,
+    );
     event_event_object_handlers.write_property = Some(
         php_event_event_write_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut zval,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_write_property_t;
+           ,
+    );
     event_event_object_handlers.get_property_ptr_ptr = Some(
         php_event_event_get_property_ptr_ptr
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_get_property_ptr_ptr_t;
+           ,
+    );
     event_event_object_handlers.has_property = Some(
         php_event_event_has_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_property_t;
+           ,
+    );
     event_event_object_handlers.get_debug_info = Some(
         php_event_event_get_debug_info
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_debug_info_t;
+           ,
+    );
     event_event_object_handlers.get_properties = Some(
         php_event_event_get_properties
-            as unsafe extern "C" fn(*mut zend_object) -> *mut HashTable,
-    ) as zend_object_get_properties_t;
+           ,
+    );
     memcpy(
         &raw mut event_base_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -8875,67 +8825,39 @@ pub unsafe extern "C" fn zm_startup_event(
     event_base_object_handlers.offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     event_base_object_handlers.get_gc = Some(
         get_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
     event_base_object_handlers.clone_obj = None;
     event_base_object_handlers.free_obj = Some(
-        php_event_base_free_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        php_event_base_free_obj,
+    );
     event_base_object_handlers.dtor_obj = Some(
-        php_event_base_dtor_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_dtor_obj_t;
+        php_event_base_dtor_obj,
+    );
     event_base_object_handlers.read_property = Some(
         php_event_base_read_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_property_t;
+           ,
+    );
     event_base_object_handlers.write_property = Some(
         php_event_base_write_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut zval,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_write_property_t;
+           ,
+    );
     event_base_object_handlers.get_property_ptr_ptr = Some(
         php_event_base_get_property_ptr_ptr
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_get_property_ptr_ptr_t;
+           ,
+    );
     event_base_object_handlers.has_property = Some(
         php_event_base_has_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_property_t;
+           ,
+    );
     event_base_object_handlers.get_debug_info = Some(
         php_event_base_get_debug_info
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_debug_info_t;
+           ,
+    );
     event_base_object_handlers.get_properties = Some(
         php_event_base_get_properties
-            as unsafe extern "C" fn(*mut zend_object) -> *mut HashTable,
-    ) as zend_object_get_properties_t;
+           ,
+    );
     memcpy(
         &raw mut event_config_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -8945,67 +8867,39 @@ pub unsafe extern "C" fn zm_startup_event(
         as ::core::ffi::c_int;
     event_config_object_handlers.get_gc = Some(
         get_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
     event_config_object_handlers.clone_obj = None;
     event_config_object_handlers.free_obj = Some(
-        php_event_config_free_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        php_event_config_free_obj,
+    );
     event_config_object_handlers.dtor_obj = Some(
-        php_event_config_dtor_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_dtor_obj_t;
+        php_event_config_dtor_obj,
+    );
     event_config_object_handlers.read_property = Some(
         php_event_config_read_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_property_t;
+           ,
+    );
     event_config_object_handlers.write_property = Some(
         php_event_config_write_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut zval,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_write_property_t;
+           ,
+    );
     event_config_object_handlers.get_property_ptr_ptr = Some(
         php_event_config_get_property_ptr_ptr
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_get_property_ptr_ptr_t;
+           ,
+    );
     event_config_object_handlers.has_property = Some(
         php_event_config_has_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_property_t;
+           ,
+    );
     event_config_object_handlers.get_debug_info = Some(
         php_event_config_get_debug_info
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_debug_info_t;
+           ,
+    );
     event_config_object_handlers.get_properties = Some(
         php_event_config_get_properties
-            as unsafe extern "C" fn(*mut zend_object) -> *mut HashTable,
-    ) as zend_object_get_properties_t;
+           ,
+    );
     memcpy(
         &raw mut event_bevent_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -9015,67 +8909,39 @@ pub unsafe extern "C" fn zm_startup_event(
         as ::core::ffi::c_int;
     event_bevent_object_handlers.get_gc = Some(
         get_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
     event_bevent_object_handlers.clone_obj = None;
     event_bevent_object_handlers.free_obj = Some(
-        php_event_bevent_free_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        php_event_bevent_free_obj,
+    );
     event_bevent_object_handlers.dtor_obj = Some(
-        php_event_bevent_dtor_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_dtor_obj_t;
+        php_event_bevent_dtor_obj,
+    );
     event_bevent_object_handlers.read_property = Some(
         php_event_bevent_read_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_property_t;
+           ,
+    );
     event_bevent_object_handlers.write_property = Some(
         php_event_bevent_write_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut zval,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_write_property_t;
+           ,
+    );
     event_bevent_object_handlers.get_property_ptr_ptr = Some(
         php_event_bevent_get_property_ptr_ptr
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_get_property_ptr_ptr_t;
+           ,
+    );
     event_bevent_object_handlers.has_property = Some(
         php_event_bevent_has_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_property_t;
+           ,
+    );
     event_bevent_object_handlers.get_debug_info = Some(
         php_event_bevent_get_debug_info
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_debug_info_t;
+           ,
+    );
     event_bevent_object_handlers.get_properties = Some(
         php_event_bevent_get_properties
-            as unsafe extern "C" fn(*mut zend_object) -> *mut HashTable,
-    ) as zend_object_get_properties_t;
+           ,
+    );
     memcpy(
         &raw mut event_buffer_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -9085,67 +8951,39 @@ pub unsafe extern "C" fn zm_startup_event(
         as ::core::ffi::c_int;
     event_buffer_object_handlers.get_gc = Some(
         get_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
     event_buffer_object_handlers.clone_obj = None;
     event_buffer_object_handlers.free_obj = Some(
-        php_event_buffer_free_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        php_event_buffer_free_obj,
+    );
     event_buffer_object_handlers.dtor_obj = Some(
-        php_event_buffer_dtor_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_dtor_obj_t;
+        php_event_buffer_dtor_obj,
+    );
     event_buffer_object_handlers.read_property = Some(
         php_event_buffer_read_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_property_t;
+           ,
+    );
     event_buffer_object_handlers.write_property = Some(
         php_event_buffer_write_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut zval,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_write_property_t;
+           ,
+    );
     event_buffer_object_handlers.get_property_ptr_ptr = Some(
         php_event_buffer_get_property_ptr_ptr
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_get_property_ptr_ptr_t;
+           ,
+    );
     event_buffer_object_handlers.has_property = Some(
         php_event_buffer_has_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_property_t;
+           ,
+    );
     event_buffer_object_handlers.get_debug_info = Some(
         php_event_buffer_get_debug_info
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_debug_info_t;
+           ,
+    );
     event_buffer_object_handlers.get_properties = Some(
         php_event_buffer_get_properties
-            as unsafe extern "C" fn(*mut zend_object) -> *mut HashTable,
-    ) as zend_object_get_properties_t;
+           ,
+    );
     memcpy(
         &raw mut event_dns_base_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -9155,67 +8993,39 @@ pub unsafe extern "C" fn zm_startup_event(
         as ::core::ffi::c_int;
     event_dns_base_object_handlers.get_gc = Some(
         get_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
     event_dns_base_object_handlers.clone_obj = None;
     event_dns_base_object_handlers.free_obj = Some(
-        php_event_dns_base_free_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        php_event_dns_base_free_obj,
+    );
     event_dns_base_object_handlers.dtor_obj = Some(
-        php_event_dns_base_dtor_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_dtor_obj_t;
+        php_event_dns_base_dtor_obj,
+    );
     event_dns_base_object_handlers.read_property = Some(
         php_event_dns_base_read_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_property_t;
+           ,
+    );
     event_dns_base_object_handlers.write_property = Some(
         php_event_dns_base_write_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut zval,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_write_property_t;
+           ,
+    );
     event_dns_base_object_handlers.get_property_ptr_ptr = Some(
         php_event_dns_base_get_property_ptr_ptr
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_get_property_ptr_ptr_t;
+           ,
+    );
     event_dns_base_object_handlers.has_property = Some(
         php_event_dns_base_has_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_property_t;
+           ,
+    );
     event_dns_base_object_handlers.get_debug_info = Some(
         php_event_dns_base_get_debug_info
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_debug_info_t;
+           ,
+    );
     event_dns_base_object_handlers.get_properties = Some(
         php_event_dns_base_get_properties
-            as unsafe extern "C" fn(*mut zend_object) -> *mut HashTable,
-    ) as zend_object_get_properties_t;
+           ,
+    );
     memcpy(
         &raw mut event_listener_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -9225,67 +9035,39 @@ pub unsafe extern "C" fn zm_startup_event(
         as ::core::ffi::c_int;
     event_listener_object_handlers.get_gc = Some(
         get_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
     event_listener_object_handlers.clone_obj = None;
     event_listener_object_handlers.free_obj = Some(
-        php_event_listener_free_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        php_event_listener_free_obj,
+    );
     event_listener_object_handlers.dtor_obj = Some(
-        php_event_listener_dtor_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_dtor_obj_t;
+        php_event_listener_dtor_obj,
+    );
     event_listener_object_handlers.read_property = Some(
         php_event_listener_read_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_property_t;
+           ,
+    );
     event_listener_object_handlers.write_property = Some(
         php_event_listener_write_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut zval,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_write_property_t;
+           ,
+    );
     event_listener_object_handlers.get_property_ptr_ptr = Some(
         php_event_listener_get_property_ptr_ptr
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_get_property_ptr_ptr_t;
+           ,
+    );
     event_listener_object_handlers.has_property = Some(
         php_event_listener_has_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_property_t;
+           ,
+    );
     event_listener_object_handlers.get_debug_info = Some(
         php_event_listener_get_debug_info
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_debug_info_t;
+           ,
+    );
     event_listener_object_handlers.get_properties = Some(
         php_event_listener_get_properties
-            as unsafe extern "C" fn(*mut zend_object) -> *mut HashTable,
-    ) as zend_object_get_properties_t;
+           ,
+    );
     memcpy(
         &raw mut event_http_conn_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -9295,67 +9077,39 @@ pub unsafe extern "C" fn zm_startup_event(
         as ::core::ffi::c_int;
     event_http_conn_object_handlers.get_gc = Some(
         get_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
     event_http_conn_object_handlers.clone_obj = None;
     event_http_conn_object_handlers.free_obj = Some(
-        php_event_http_conn_free_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        php_event_http_conn_free_obj,
+    );
     event_http_conn_object_handlers.dtor_obj = Some(
-        php_event_http_conn_dtor_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_dtor_obj_t;
+        php_event_http_conn_dtor_obj,
+    );
     event_http_conn_object_handlers.read_property = Some(
         php_event_http_conn_read_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_property_t;
+           ,
+    );
     event_http_conn_object_handlers.write_property = Some(
         php_event_http_conn_write_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut zval,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_write_property_t;
+           ,
+    );
     event_http_conn_object_handlers.get_property_ptr_ptr = Some(
         php_event_http_conn_get_property_ptr_ptr
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_get_property_ptr_ptr_t;
+           ,
+    );
     event_http_conn_object_handlers.has_property = Some(
         php_event_http_conn_has_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_property_t;
+           ,
+    );
     event_http_conn_object_handlers.get_debug_info = Some(
         php_event_http_conn_get_debug_info
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_debug_info_t;
+           ,
+    );
     event_http_conn_object_handlers.get_properties = Some(
         php_event_http_conn_get_properties
-            as unsafe extern "C" fn(*mut zend_object) -> *mut HashTable,
-    ) as zend_object_get_properties_t;
+           ,
+    );
     memcpy(
         &raw mut event_http_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -9365,67 +9119,39 @@ pub unsafe extern "C" fn zm_startup_event(
         as ::core::ffi::c_int;
     event_http_object_handlers.get_gc = Some(
         get_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
     event_http_object_handlers.clone_obj = None;
     event_http_object_handlers.free_obj = Some(
-        php_event_http_free_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        php_event_http_free_obj,
+    );
     event_http_object_handlers.dtor_obj = Some(
-        php_event_http_dtor_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_dtor_obj_t;
+        php_event_http_dtor_obj,
+    );
     event_http_object_handlers.read_property = Some(
         php_event_http_read_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_property_t;
+           ,
+    );
     event_http_object_handlers.write_property = Some(
         php_event_http_write_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut zval,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_write_property_t;
+           ,
+    );
     event_http_object_handlers.get_property_ptr_ptr = Some(
         php_event_http_get_property_ptr_ptr
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_get_property_ptr_ptr_t;
+           ,
+    );
     event_http_object_handlers.has_property = Some(
         php_event_http_has_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_property_t;
+           ,
+    );
     event_http_object_handlers.get_debug_info = Some(
         php_event_http_get_debug_info
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_debug_info_t;
+           ,
+    );
     event_http_object_handlers.get_properties = Some(
         php_event_http_get_properties
-            as unsafe extern "C" fn(*mut zend_object) -> *mut HashTable,
-    ) as zend_object_get_properties_t;
+           ,
+    );
     memcpy(
         &raw mut event_http_req_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -9435,67 +9161,39 @@ pub unsafe extern "C" fn zm_startup_event(
         as ::core::ffi::c_int;
     event_http_req_object_handlers.get_gc = Some(
         get_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
     event_http_req_object_handlers.clone_obj = None;
     event_http_req_object_handlers.free_obj = Some(
-        php_event_http_req_free_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        php_event_http_req_free_obj,
+    );
     event_http_req_object_handlers.dtor_obj = Some(
-        php_event_http_req_dtor_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_dtor_obj_t;
+        php_event_http_req_dtor_obj,
+    );
     event_http_req_object_handlers.read_property = Some(
         php_event_http_req_read_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_property_t;
+           ,
+    );
     event_http_req_object_handlers.write_property = Some(
         php_event_http_req_write_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut zval,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_write_property_t;
+           ,
+    );
     event_http_req_object_handlers.get_property_ptr_ptr = Some(
         php_event_http_req_get_property_ptr_ptr
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_get_property_ptr_ptr_t;
+           ,
+    );
     event_http_req_object_handlers.has_property = Some(
         php_event_http_req_has_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_property_t;
+           ,
+    );
     event_http_req_object_handlers.get_debug_info = Some(
         php_event_http_req_get_debug_info
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_debug_info_t;
+           ,
+    );
     event_http_req_object_handlers.get_properties = Some(
         php_event_http_req_get_properties
-            as unsafe extern "C" fn(*mut zend_object) -> *mut HashTable,
-    ) as zend_object_get_properties_t;
+           ,
+    );
     memcpy(
         &raw mut event_util_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -9511,67 +9209,39 @@ pub unsafe extern "C" fn zm_startup_event(
         as ::core::ffi::c_int;
     event_ssl_context_object_handlers.get_gc = Some(
         get_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
     event_ssl_context_object_handlers.clone_obj = None;
     event_ssl_context_object_handlers.free_obj = Some(
-        php_event_ssl_context_free_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        php_event_ssl_context_free_obj,
+    );
     event_ssl_context_object_handlers.dtor_obj = Some(
-        php_event_ssl_context_dtor_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_dtor_obj_t;
+        php_event_ssl_context_dtor_obj,
+    );
     event_ssl_context_object_handlers.read_property = Some(
         php_event_ssl_context_read_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_property_t;
+           ,
+    );
     event_ssl_context_object_handlers.write_property = Some(
         php_event_ssl_context_write_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut zval,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_write_property_t;
+           ,
+    );
     event_ssl_context_object_handlers.get_property_ptr_ptr = Some(
         php_event_ssl_context_get_property_ptr_ptr
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_get_property_ptr_ptr_t;
+           ,
+    );
     event_ssl_context_object_handlers.has_property = Some(
         php_event_ssl_context_has_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_property_t;
+           ,
+    );
     event_ssl_context_object_handlers.get_debug_info = Some(
         php_event_ssl_context_get_debug_info
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_debug_info_t;
+           ,
+    );
     event_ssl_context_object_handlers.get_properties = Some(
         php_event_ssl_context_get_properties
-            as unsafe extern "C" fn(*mut zend_object) -> *mut HashTable,
-    ) as zend_object_get_properties_t;
+           ,
+    );
     zend_register_string_constant(
         b"EVENT_NS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
@@ -10462,15 +10132,12 @@ pub unsafe extern "C" fn zm_startup_event(
         None,
     );
     event_set_fatal_callback(
-        Some(fatal_error_cb as unsafe extern "C" fn(::core::ffi::c_int) -> ()),
+        Some(fatal_error_cb),
     );
     event_set_log_callback(
         Some(
             log_cb
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    *const ::core::ffi::c_char,
-                ) -> (),
+               ,
         ),
     );
     return SUCCESS;

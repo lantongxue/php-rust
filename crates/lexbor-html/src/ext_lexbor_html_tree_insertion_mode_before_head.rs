@@ -562,11 +562,8 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_before_head_open(
             (*tree).has_explicit_head_tag = true_0 != 0;
             (*tree).mode = Some(
                 lxb_html_tree_insertion_mode_in_head
-                    as unsafe extern "C" fn(
-                        *mut lxb_html_tree_t,
-                        *mut lxb_html_token_t,
-                    ) -> bool,
-            ) as lxb_html_tree_insertion_mode_f;
+                   ,
+            );
             current_block_20 = 8457315219000651999;
         }
         2 => {
@@ -631,8 +628,8 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_before_head_anything_else(
     }
     (*tree).mode = Some(
         lxb_html_tree_insertion_mode_in_head
-            as unsafe extern "C" fn(*mut lxb_html_tree_t, *mut lxb_html_token_t) -> bool,
-    ) as lxb_html_tree_insertion_mode_f;
+           ,
+    );
     return false_0 != 0;
 }
 #[inline]

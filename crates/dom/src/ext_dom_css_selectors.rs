@@ -1068,11 +1068,7 @@ unsafe extern "C" fn dom_query_matches(
             list,
             Some(
                 dom_query_selector_find_matches_callback
-                    as unsafe extern "C" fn(
-                        *const xmlNode,
-                        lxb_css_selector_specificity_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             ctx,
         );
@@ -1160,11 +1156,7 @@ unsafe extern "C" fn dom_query_closest(
                 list,
                 Some(
                     dom_query_selector_find_matches_callback
-                        as unsafe extern "C" fn(
-                            *const xmlNode,
-                            lxb_css_selector_specificity_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> lxb_status_t,
+                       ,
                 ),
                 &raw mut ctx as *mut ::core::ffi::c_void,
             );
@@ -1198,11 +1190,7 @@ pub unsafe extern "C" fn dom_parent_node_query_selector(
         selectors_str,
         Some(
             dom_query_selector_find_single_callback
-                as unsafe extern "C" fn(
-                    *const xmlNode,
-                    lxb_css_selector_specificity_t,
-                    *mut ::core::ffi::c_void,
-                ) -> lxb_status_t,
+               ,
         ),
         &raw mut result as *mut ::core::ffi::c_void,
         LXB_SELECTORS_OPT_MATCH_FIRST,
@@ -1240,11 +1228,7 @@ pub unsafe extern "C" fn dom_parent_node_query_selector_all(
         selectors_str,
         Some(
             dom_query_selector_find_array_callback
-                as unsafe extern "C" fn(
-                    *const xmlNode,
-                    lxb_css_selector_specificity_t,
-                    *mut ::core::ffi::c_void,
-                ) -> lxb_status_t,
+               ,
         ),
         &raw mut ctx as *mut ::core::ffi::c_void,
         LXB_SELECTORS_OPT_MATCH_FIRST,

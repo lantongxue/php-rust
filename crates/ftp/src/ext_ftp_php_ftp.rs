@@ -1663,16 +1663,13 @@ pub static mut php_ftp_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_ftp
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: None,
         request_startup_func: None,
         request_shutdown_func: None,
         info_func: Some(
-            zm_info_ftp as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_ftp,
         ),
         version: PHP_FTP_VERSION.as_ptr(),
         globals_size: 0 as size_t,
@@ -1740,8 +1737,8 @@ pub unsafe extern "C" fn zm_startup_ftp(
     php_ftp_ce = register_class_FTP_Connection();
     (*php_ftp_ce).c2rust_unnamed_0.create_object = Some(
         ftp_object_create
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     memcpy(
         &raw mut ftp_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -1750,11 +1747,11 @@ pub unsafe extern "C" fn zm_startup_ftp(
     ftp_object_handlers.offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     ftp_object_handlers.get_constructor = Some(
         ftp_object_get_constructor
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_function,
-    ) as zend_object_get_constructor_t;
+           ,
+    );
     ftp_object_handlers.free_obj = Some(
-        ftp_object_destroy as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        ftp_object_destroy,
+    );
     ftp_object_handlers.clone_obj = None;
     register_ftp_symbols(module_number);
     return SUCCESS;

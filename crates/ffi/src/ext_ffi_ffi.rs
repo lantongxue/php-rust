@@ -4732,12 +4732,7 @@ unsafe extern "C" fn zend_ffi_create_callback(
         &raw mut (*callback_data).cif,
         Some(
             zend_ffi_callback_trampoline
-                as unsafe extern "C" fn(
-                    *mut ffi_cif,
-                    *mut ::core::ffi::c_void,
-                    *mut *mut ::core::ffi::c_void,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         callback_data as *mut ::core::ffi::c_void,
         code,
@@ -4824,7 +4819,7 @@ unsafe extern "C" fn zend_ffi_create_callback(
                 ffi_globals.callbacks,
                 0 as uint32_t,
                 Some(
-                    zend_ffi_callback_hash_dtor as unsafe extern "C" fn(*mut zval) -> (),
+                    zend_ffi_callback_hash_dtor,
                 ),
                 false,
             );
@@ -6426,27 +6421,27 @@ static mut zend_ffi_cdata_it_funcs: zend_object_iterator_funcs = unsafe {
     _zend_object_iterator_funcs {
         dtor: Some(
             zend_ffi_cdata_it_dtor
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> (),
+               ,
         ),
         valid: Some(
             zend_ffi_cdata_it_valid
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> zend_result,
+               ,
         ),
         get_current_data: Some(
             zend_ffi_cdata_it_get_current_data
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> *mut zval,
+               ,
         ),
         get_current_key: Some(
             zend_ffi_cdata_it_get_current_key
-                as unsafe extern "C" fn(*mut zend_object_iterator, *mut zval) -> (),
+               ,
         ),
         move_forward: Some(
             zend_ffi_cdata_it_move_forward
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> (),
+               ,
         ),
         rewind: Some(
             zend_ffi_cdata_it_rewind
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> (),
+               ,
         ),
         invalidate_current: None,
         get_gc: None,
@@ -11283,7 +11278,7 @@ unsafe extern "C" fn zend_ffi_remember_type(
         _zend_hash_init(
             ffi_globals.weak_types,
             0 as uint32_t,
-            Some(zend_ffi_type_hash_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(zend_ffi_type_hash_dtor),
             false,
         );
     }
@@ -11804,7 +11799,7 @@ unsafe extern "C" fn zend_ffi_load(
                                                 0 as uint32_t,
                                                 Some(
                                                     zend_ffi_scope_hash_dtor
-                                                        as unsafe extern "C" fn(*mut zval) -> (),
+                                                       ,
                                                 ),
                                                 true,
                                             );
@@ -17114,8 +17109,8 @@ pub unsafe extern "C" fn zm_startup_ffi(
     );
     zend_ffi_ce = register_class_FFI();
     (*zend_ffi_ce).c2rust_unnamed_0.create_object = Some(
-        zend_ffi_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+        zend_ffi_new,
+    );
     (*zend_ffi_ce).default_object_handlers = &raw mut zend_ffi_handlers;
     memcpy(
         &raw mut zend_ffi_new_fn as *mut ::core::ffi::c_void,
@@ -17152,8 +17147,8 @@ pub unsafe extern "C" fn zm_startup_ffi(
     zend_ffi_type_fn.fn_flags &= !ZEND_ACC_STATIC as uint32_t;
     prev_zend_post_startup_cb = zend_post_startup_cb;
     zend_post_startup_cb = Some(
-        ffi_fixup_temporaries as unsafe extern "C" fn() -> zend_result,
-    ) as Option<unsafe extern "C" fn() -> zend_result>;
+        ffi_fixup_temporaries,
+    );
     memcpy(
         &raw mut zend_ffi_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -17161,137 +17156,81 @@ pub unsafe extern "C" fn zm_startup_ffi(
     );
     zend_ffi_handlers.get_constructor = Some(
         zend_fake_get_constructor
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_function,
-    ) as zend_object_get_constructor_t;
+           ,
+    );
     zend_ffi_handlers.free_obj = Some(
-        zend_ffi_free_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        zend_ffi_free_obj,
+    );
     zend_ffi_handlers.clone_obj = None;
     zend_ffi_handlers.read_property = Some(
         zend_ffi_read_var
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_property_t;
+           ,
+    );
     zend_ffi_handlers.write_property = Some(
         zend_ffi_write_var
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut zval,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_write_property_t;
+           ,
+    );
     zend_ffi_handlers.read_dimension = Some(
         zend_fake_read_dimension
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_dimension_t;
+           ,
+    );
     zend_ffi_handlers.write_dimension = Some(
         zend_fake_write_dimension
-            as unsafe extern "C" fn(*mut zend_object, *mut zval, *mut zval) -> (),
-    ) as zend_object_write_dimension_t;
+           ,
+    );
     zend_ffi_handlers.get_property_ptr_ptr = Some(
         zend_fake_get_property_ptr_ptr
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_get_property_ptr_ptr_t;
+           ,
+    );
     zend_ffi_handlers.has_property = Some(
         zend_fake_has_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_property_t;
+           ,
+    );
     zend_ffi_handlers.unset_property = Some(
         zend_fake_unset_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut *mut ::core::ffi::c_void,
-            ) -> (),
-    ) as zend_object_unset_property_t;
+           ,
+    );
     zend_ffi_handlers.has_dimension = Some(
         zend_fake_has_dimension
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_dimension_t;
+           ,
+    );
     zend_ffi_handlers.unset_dimension = Some(
         zend_fake_unset_dimension
-            as unsafe extern "C" fn(*mut zend_object, *mut zval) -> (),
-    ) as zend_object_unset_dimension_t;
+           ,
+    );
     zend_ffi_handlers.get_method = Some(
         zend_ffi_get_func
-            as unsafe extern "C" fn(
-                *mut *mut zend_object,
-                *mut zend_string,
-                *const zval,
-            ) -> *mut zend_function,
-    ) as zend_object_get_method_t;
+           ,
+    );
     zend_ffi_handlers.compare = Some(
         zend_fake_compare_objects
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
     zend_ffi_handlers.cast_object = Some(
         zend_fake_cast_object
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> zend_result,
-    ) as zend_object_cast_t;
+           ,
+    );
     zend_ffi_handlers.get_debug_info = None;
     zend_ffi_handlers.get_closure = None;
     zend_ffi_handlers.get_properties = Some(
         zend_fake_get_properties
-            as unsafe extern "C" fn(*mut zend_object) -> *mut HashTable,
-    ) as zend_object_get_properties_t;
+           ,
+    );
     zend_ffi_handlers.get_gc = Some(
         zend_fake_get_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
     zend_ffi_cdata_ce = register_class_FFI_CData();
     (*zend_ffi_cdata_ce).c2rust_unnamed_0.create_object = Some(
         zend_ffi_cdata_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*zend_ffi_cdata_ce).default_object_handlers = &raw mut zend_ffi_cdata_handlers;
     (*zend_ffi_cdata_ce).get_iterator = Some(
         zend_ffi_cdata_get_iterator
-            as unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
-        >;
+       ;
     memcpy(
         &raw mut zend_ffi_cdata_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -17299,151 +17238,91 @@ pub unsafe extern "C" fn zm_startup_ffi(
     );
     zend_ffi_cdata_handlers.get_constructor = Some(
         zend_fake_get_constructor
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_function,
-    ) as zend_object_get_constructor_t;
+           ,
+    );
     zend_ffi_cdata_handlers.free_obj = Some(
-        zend_ffi_cdata_free_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        zend_ffi_cdata_free_obj,
+    );
     zend_ffi_cdata_handlers.clone_obj = Some(
         zend_ffi_cdata_clone_obj
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_object,
-    ) as zend_object_clone_obj_t;
+           ,
+    );
     zend_ffi_cdata_handlers.read_property = Some(
         zend_ffi_cdata_read_field
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_property_t;
+           ,
+    );
     zend_ffi_cdata_handlers.write_property = Some(
         zend_ffi_cdata_write_field
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut zval,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_write_property_t;
+           ,
+    );
     zend_ffi_cdata_handlers.read_dimension = Some(
         zend_ffi_cdata_read_dim
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_dimension_t;
+           ,
+    );
     zend_ffi_cdata_handlers.write_dimension = Some(
         zend_ffi_cdata_write_dim
-            as unsafe extern "C" fn(*mut zend_object, *mut zval, *mut zval) -> (),
-    ) as zend_object_write_dimension_t;
+           ,
+    );
     zend_ffi_cdata_handlers.get_property_ptr_ptr = Some(
         zend_fake_get_property_ptr_ptr
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_get_property_ptr_ptr_t;
+           ,
+    );
     zend_ffi_cdata_handlers.has_property = Some(
         zend_fake_has_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_property_t;
+           ,
+    );
     zend_ffi_cdata_handlers.unset_property = Some(
         zend_fake_unset_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut *mut ::core::ffi::c_void,
-            ) -> (),
-    ) as zend_object_unset_property_t;
+           ,
+    );
     zend_ffi_cdata_handlers.has_dimension = Some(
         zend_fake_has_dimension
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_dimension_t;
+           ,
+    );
     zend_ffi_cdata_handlers.unset_dimension = Some(
         zend_fake_unset_dimension
-            as unsafe extern "C" fn(*mut zend_object, *mut zval) -> (),
-    ) as zend_object_unset_dimension_t;
+           ,
+    );
     zend_ffi_cdata_handlers.get_method = Some(
         zend_fake_get_method
-            as unsafe extern "C" fn(
-                *mut *mut zend_object,
-                *mut zend_string,
-                *const zval,
-            ) -> *mut zend_function,
-    ) as zend_object_get_method_t;
+           ,
+    );
     zend_ffi_cdata_handlers.get_class_name = Some(
         zend_ffi_cdata_get_class_name
-            as unsafe extern "C" fn(*const zend_object) -> *mut zend_string,
-    ) as zend_object_get_class_name_t;
+           ,
+    );
     zend_ffi_cdata_handlers.do_operation = Some(
         zend_ffi_cdata_do_operation
-            as unsafe extern "C" fn(
-                uint8_t,
-                *mut zval,
-                *mut zval,
-                *mut zval,
-            ) -> zend_result,
-    ) as zend_object_do_operation_t;
+           ,
+    );
     zend_ffi_cdata_handlers.compare = Some(
         zend_ffi_cdata_compare_objects
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
     zend_ffi_cdata_handlers.cast_object = Some(
         zend_ffi_cdata_cast_object
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> zend_result,
-    ) as zend_object_cast_t;
+           ,
+    );
     zend_ffi_cdata_handlers.count_elements = Some(
         zend_ffi_cdata_count_elements
-            as unsafe extern "C" fn(*mut zend_object, *mut zend_long) -> zend_result,
-    ) as zend_object_count_elements_t;
+           ,
+    );
     zend_ffi_cdata_handlers.get_debug_info = Some(
         zend_ffi_cdata_get_debug_info
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_debug_info_t;
+           ,
+    );
     zend_ffi_cdata_handlers.get_closure = Some(
         zend_ffi_cdata_get_closure
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zend_class_entry,
-                *mut *mut zend_function,
-                *mut *mut zend_object,
-                bool,
-            ) -> zend_result,
-    ) as zend_object_get_closure_t;
+           ,
+    );
     zend_ffi_cdata_handlers.get_properties = Some(
         zend_fake_get_properties
-            as unsafe extern "C" fn(*mut zend_object) -> *mut HashTable,
-    ) as zend_object_get_properties_t;
+           ,
+    );
     zend_ffi_cdata_handlers.get_gc = Some(
         zend_fake_get_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
     memcpy(
         &raw mut zend_ffi_cdata_value_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -17451,130 +17330,81 @@ pub unsafe extern "C" fn zm_startup_ffi(
     );
     zend_ffi_cdata_value_handlers.get_constructor = Some(
         zend_fake_get_constructor
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_function,
-    ) as zend_object_get_constructor_t;
+           ,
+    );
     zend_ffi_cdata_value_handlers.free_obj = Some(
-        zend_ffi_cdata_free_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        zend_ffi_cdata_free_obj,
+    );
     zend_ffi_cdata_value_handlers.clone_obj = Some(
         zend_ffi_cdata_clone_obj
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_object,
-    ) as zend_object_clone_obj_t;
+           ,
+    );
     zend_ffi_cdata_value_handlers.read_property = Some(
         zend_ffi_cdata_get
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_property_t;
+           ,
+    );
     zend_ffi_cdata_value_handlers.write_property = Some(
         zend_ffi_cdata_set
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut zval,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_write_property_t;
+           ,
+    );
     zend_ffi_cdata_value_handlers.read_dimension = Some(
         zend_fake_read_dimension
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_dimension_t;
+           ,
+    );
     zend_ffi_cdata_value_handlers.write_dimension = Some(
         zend_fake_write_dimension
-            as unsafe extern "C" fn(*mut zend_object, *mut zval, *mut zval) -> (),
-    ) as zend_object_write_dimension_t;
+           ,
+    );
     zend_ffi_cdata_value_handlers.get_property_ptr_ptr = Some(
         zend_fake_get_property_ptr_ptr
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_get_property_ptr_ptr_t;
+           ,
+    );
     zend_ffi_cdata_value_handlers.has_property = Some(
         zend_fake_has_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_property_t;
+           ,
+    );
     zend_ffi_cdata_value_handlers.unset_property = Some(
         zend_fake_unset_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut *mut ::core::ffi::c_void,
-            ) -> (),
-    ) as zend_object_unset_property_t;
+           ,
+    );
     zend_ffi_cdata_value_handlers.has_dimension = Some(
         zend_fake_has_dimension
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_dimension_t;
+           ,
+    );
     zend_ffi_cdata_value_handlers.unset_dimension = Some(
         zend_fake_unset_dimension
-            as unsafe extern "C" fn(*mut zend_object, *mut zval) -> (),
-    ) as zend_object_unset_dimension_t;
+           ,
+    );
     zend_ffi_cdata_value_handlers.get_method = Some(
         zend_fake_get_method
-            as unsafe extern "C" fn(
-                *mut *mut zend_object,
-                *mut zend_string,
-                *const zval,
-            ) -> *mut zend_function,
-    ) as zend_object_get_method_t;
+           ,
+    );
     zend_ffi_cdata_value_handlers.get_class_name = Some(
         zend_ffi_cdata_get_class_name
-            as unsafe extern "C" fn(*const zend_object) -> *mut zend_string,
-    ) as zend_object_get_class_name_t;
+           ,
+    );
     zend_ffi_cdata_value_handlers.compare = Some(
         zend_ffi_cdata_compare_objects
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
     zend_ffi_cdata_value_handlers.cast_object = Some(
         zend_ffi_cdata_cast_object
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> zend_result,
-    ) as zend_object_cast_t;
+           ,
+    );
     zend_ffi_cdata_value_handlers.count_elements = None;
     zend_ffi_cdata_value_handlers.get_debug_info = Some(
         zend_ffi_cdata_get_debug_info
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_debug_info_t;
+           ,
+    );
     zend_ffi_cdata_value_handlers.get_closure = None;
     zend_ffi_cdata_value_handlers.get_properties = Some(
         zend_fake_get_properties
-            as unsafe extern "C" fn(*mut zend_object) -> *mut HashTable,
-    ) as zend_object_get_properties_t;
+           ,
+    );
     zend_ffi_cdata_value_handlers.get_gc = Some(
         zend_fake_get_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
     memcpy(
         &raw mut zend_ffi_cdata_free_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -17582,135 +17412,86 @@ pub unsafe extern "C" fn zm_startup_ffi(
     );
     zend_ffi_cdata_free_handlers.get_constructor = Some(
         zend_fake_get_constructor
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_function,
-    ) as zend_object_get_constructor_t;
+           ,
+    );
     zend_ffi_cdata_free_handlers.free_obj = Some(
-        zend_ffi_cdata_free_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        zend_ffi_cdata_free_obj,
+    );
     zend_ffi_cdata_free_handlers.clone_obj = Some(
         zend_ffi_free_clone_obj
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_object,
-    ) as zend_object_clone_obj_t;
+           ,
+    );
     zend_ffi_cdata_free_handlers.read_property = Some(
         zend_ffi_free_read_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_property_t;
+           ,
+    );
     zend_ffi_cdata_free_handlers.write_property = Some(
         zend_ffi_free_write_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut zval,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_write_property_t;
+           ,
+    );
     zend_ffi_cdata_free_handlers.read_dimension = Some(
         zend_ffi_free_read_dimension
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_dimension_t;
+           ,
+    );
     zend_ffi_cdata_free_handlers.write_dimension = Some(
         zend_ffi_free_write_dimension
-            as unsafe extern "C" fn(*mut zend_object, *mut zval, *mut zval) -> (),
-    ) as zend_object_write_dimension_t;
+           ,
+    );
     zend_ffi_cdata_free_handlers.get_property_ptr_ptr = Some(
         zend_fake_get_property_ptr_ptr
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_get_property_ptr_ptr_t;
+           ,
+    );
     zend_ffi_cdata_free_handlers.has_property = Some(
         zend_ffi_free_has_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_property_t;
+           ,
+    );
     zend_ffi_cdata_free_handlers.unset_property = Some(
         zend_ffi_free_unset_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut *mut ::core::ffi::c_void,
-            ) -> (),
-    ) as zend_object_unset_property_t;
+           ,
+    );
     zend_ffi_cdata_free_handlers.has_dimension = Some(
         zend_ffi_free_has_dimension
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_dimension_t;
+           ,
+    );
     zend_ffi_cdata_free_handlers.unset_dimension = Some(
         zend_ffi_free_unset_dimension
-            as unsafe extern "C" fn(*mut zend_object, *mut zval) -> (),
-    ) as zend_object_unset_dimension_t;
+           ,
+    );
     zend_ffi_cdata_free_handlers.get_method = Some(
         zend_fake_get_method
-            as unsafe extern "C" fn(
-                *mut *mut zend_object,
-                *mut zend_string,
-                *const zval,
-            ) -> *mut zend_function,
-    ) as zend_object_get_method_t;
+           ,
+    );
     zend_ffi_cdata_free_handlers.get_class_name = Some(
         zend_ffi_cdata_get_class_name
-            as unsafe extern "C" fn(*const zend_object) -> *mut zend_string,
-    ) as zend_object_get_class_name_t;
+           ,
+    );
     zend_ffi_cdata_free_handlers.compare = Some(
         zend_ffi_cdata_compare_objects
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
     zend_ffi_cdata_free_handlers.cast_object = Some(
         zend_fake_cast_object
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> zend_result,
-    ) as zend_object_cast_t;
+           ,
+    );
     zend_ffi_cdata_free_handlers.count_elements = None;
     zend_ffi_cdata_free_handlers.get_debug_info = Some(
         zend_ffi_free_get_debug_info
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_debug_info_t;
+           ,
+    );
     zend_ffi_cdata_free_handlers.get_closure = None;
     zend_ffi_cdata_free_handlers.get_properties = Some(
         zend_fake_get_properties
-            as unsafe extern "C" fn(*mut zend_object) -> *mut HashTable,
-    ) as zend_object_get_properties_t;
+           ,
+    );
     zend_ffi_cdata_free_handlers.get_gc = Some(
         zend_fake_get_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
     zend_ffi_ctype_ce = register_class_FFI_CType();
     (*zend_ffi_ctype_ce).c2rust_unnamed_0.create_object = Some(
         zend_ffi_ctype_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*zend_ffi_ctype_ce).default_object_handlers = &raw mut zend_ffi_ctype_handlers;
     memcpy(
         &raw mut zend_ffi_ctype_handlers as *mut ::core::ffi::c_void,
@@ -17719,119 +17500,74 @@ pub unsafe extern "C" fn zm_startup_ffi(
     );
     zend_ffi_ctype_handlers.get_constructor = Some(
         zend_fake_get_constructor
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_function,
-    ) as zend_object_get_constructor_t;
+           ,
+    );
     zend_ffi_ctype_handlers.free_obj = Some(
-        zend_ffi_ctype_free_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        zend_ffi_ctype_free_obj,
+    );
     zend_ffi_ctype_handlers.clone_obj = None;
     zend_ffi_ctype_handlers.read_property = Some(
         zend_fake_read_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_property_t;
+           ,
+    );
     zend_ffi_ctype_handlers.write_property = Some(
         zend_fake_write_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut zval,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_write_property_t;
+           ,
+    );
     zend_ffi_ctype_handlers.read_dimension = Some(
         zend_fake_read_dimension
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_dimension_t;
+           ,
+    );
     zend_ffi_ctype_handlers.write_dimension = Some(
         zend_fake_write_dimension
-            as unsafe extern "C" fn(*mut zend_object, *mut zval, *mut zval) -> (),
-    ) as zend_object_write_dimension_t;
+           ,
+    );
     zend_ffi_ctype_handlers.get_property_ptr_ptr = Some(
         zend_fake_get_property_ptr_ptr
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_get_property_ptr_ptr_t;
+           ,
+    );
     zend_ffi_ctype_handlers.has_property = Some(
         zend_fake_has_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_property_t;
+           ,
+    );
     zend_ffi_ctype_handlers.unset_property = Some(
         zend_fake_unset_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut *mut ::core::ffi::c_void,
-            ) -> (),
-    ) as zend_object_unset_property_t;
+           ,
+    );
     zend_ffi_ctype_handlers.has_dimension = Some(
         zend_fake_has_dimension
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_dimension_t;
+           ,
+    );
     zend_ffi_ctype_handlers.unset_dimension = Some(
         zend_fake_unset_dimension
-            as unsafe extern "C" fn(*mut zend_object, *mut zval) -> (),
-    ) as zend_object_unset_dimension_t;
+           ,
+    );
     zend_ffi_ctype_handlers.get_class_name = Some(
         zend_ffi_ctype_get_class_name
-            as unsafe extern "C" fn(*const zend_object) -> *mut zend_string,
-    ) as zend_object_get_class_name_t;
+           ,
+    );
     zend_ffi_ctype_handlers.compare = Some(
         zend_ffi_ctype_compare_objects
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
     zend_ffi_ctype_handlers.cast_object = Some(
         zend_fake_cast_object
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> zend_result,
-    ) as zend_object_cast_t;
+           ,
+    );
     zend_ffi_ctype_handlers.count_elements = None;
     zend_ffi_ctype_handlers.get_debug_info = Some(
         zend_ffi_ctype_get_debug_info
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_debug_info_t;
+           ,
+    );
     zend_ffi_ctype_handlers.get_closure = None;
     zend_ffi_ctype_handlers.get_properties = Some(
         zend_fake_get_properties
-            as unsafe extern "C" fn(*mut zend_object) -> *mut HashTable,
-    ) as zend_object_get_properties_t;
+           ,
+    );
     zend_ffi_ctype_handlers.get_gc = Some(
         zend_fake_get_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
     // Round 535: C runs MINIT (and thus ffi.preload) once;
     // the harness re-runs MINIT per request, so guard the
     // preload to the first MINIT only or a long-lived -S
@@ -18212,22 +17948,16 @@ pub static mut ffi_module_entry: zend_module_entry = unsafe {
         functions: ::core::ptr::null::<_zend_function_entry>(),
         module_startup_func: Some(
             zm_startup_ffi
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: None,
         request_startup_func: None,
         request_shutdown_func: Some(
             zm_deactivate_ffi
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         info_func: Some(
-            zm_info_ffi as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_ffi,
         ),
         version: PHP_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_ffi_globals>() as size_t,
@@ -18238,7 +17968,7 @@ pub static mut ffi_module_entry: zend_module_entry = unsafe {
             Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
         >(
             Some(
-                zm_globals_ctor_ffi as unsafe extern "C" fn(*mut zend_ffi_globals) -> (),
+                zm_globals_ctor_ffi,
             ),
         ),
         globals_dtor: ::core::mem::transmute::<
@@ -18246,7 +17976,7 @@ pub static mut ffi_module_entry: zend_module_entry = unsafe {
             Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
         >(
             Some(
-                zm_globals_dtor_ffi as unsafe extern "C" fn(*mut zend_ffi_globals) -> (),
+                zm_globals_dtor_ffi,
             ),
         ),
         post_deactivate_func: None,
@@ -18804,10 +18534,10 @@ pub unsafe extern "C" fn zend_ffi_add_enum_val(
             if php_zend_type_core::value_is_nonzero(ffi_globals.persistent as ::core::ffi::c_int) {
                 Some(
                     zend_ffi_symbol_hash_persistent_dtor
-                        as unsafe extern "C" fn(*mut zval) -> (),
+                       ,
                 )
             } else {
-                Some(zend_ffi_symbol_hash_dtor as unsafe extern "C" fn(*mut zval) -> ())
+                Some(zend_ffi_symbol_hash_dtor)
             },
             ffi_globals.persistent,
         );
@@ -19025,10 +18755,10 @@ pub unsafe extern "C" fn zend_ffi_make_struct_type(mut dcl: *mut zend_ffi_dcl) {
         if php_zend_type_core::value_is_nonzero(ffi_globals.persistent as ::core::ffi::c_int) {
             Some(
                 zend_ffi_field_hash_persistent_dtor
-                    as unsafe extern "C" fn(*mut zval) -> (),
+                   ,
             )
         } else {
-            Some(zend_ffi_field_hash_dtor as unsafe extern "C" fn(*mut zval) -> ())
+            Some(zend_ffi_field_hash_dtor)
         },
         ffi_globals.persistent,
     );
@@ -20532,7 +20262,7 @@ pub unsafe extern "C" fn zend_ffi_add_arg(
         _zend_hash_init(
             *args,
             0 as uint32_t,
-            Some(zend_ffi_type_hash_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(zend_ffi_type_hash_dtor),
             ffi_globals.persistent,
         );
     }
@@ -20885,10 +20615,10 @@ pub unsafe extern "C" fn zend_ffi_declare(
             if php_zend_type_core::value_is_nonzero(ffi_globals.persistent as ::core::ffi::c_int) {
                 Some(
                     zend_ffi_symbol_hash_persistent_dtor
-                        as unsafe extern "C" fn(*mut zval) -> (),
+                       ,
                 )
             } else {
-                Some(zend_ffi_symbol_hash_dtor as unsafe extern "C" fn(*mut zval) -> ())
+                Some(zend_ffi_symbol_hash_dtor)
             },
             ffi_globals.persistent,
         );
@@ -21490,10 +21220,10 @@ pub unsafe extern "C" fn zend_ffi_declare_tag(
             if php_zend_type_core::value_is_nonzero(ffi_globals.persistent as ::core::ffi::c_int) {
                 Some(
                     zend_ffi_tag_hash_persistent_dtor
-                        as unsafe extern "C" fn(*mut zval) -> (),
+                       ,
                 )
             } else {
-                Some(zend_ffi_tag_hash_dtor as unsafe extern "C" fn(*mut zval) -> ())
+                Some(zend_ffi_tag_hash_dtor)
             },
             ffi_globals.persistent,
         );
@@ -30921,14 +30651,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"ffi.enable\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateFFIEnable
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -30936,10 +30659,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"preload\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ffi_enable_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -30951,14 +30671,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"ffi.preload\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateString
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 64 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut ffi_globals as *mut ::core::ffi::c_void,

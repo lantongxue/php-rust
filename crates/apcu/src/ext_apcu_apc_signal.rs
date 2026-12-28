@@ -616,121 +616,77 @@ pub unsafe extern "C" fn apc_set_signals() {
                 SIGSEGV,
                 Some(
                     apc_core_unmap
-                        as unsafe extern "C" fn(
-                            ::core::ffi::c_int,
-                            *mut siginfo_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> (),
+                       ,
                 ),
             );
             apc_register_signal(
                 SIGABRT,
                 Some(
                     apc_core_unmap
-                        as unsafe extern "C" fn(
-                            ::core::ffi::c_int,
-                            *mut siginfo_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> (),
+                       ,
                 ),
             );
             apc_register_signal(
                 SIGFPE,
                 Some(
                     apc_core_unmap
-                        as unsafe extern "C" fn(
-                            ::core::ffi::c_int,
-                            *mut siginfo_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> (),
+                       ,
                 ),
             );
             apc_register_signal(
                 SIGILL,
                 Some(
                     apc_core_unmap
-                        as unsafe extern "C" fn(
-                            ::core::ffi::c_int,
-                            *mut siginfo_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> (),
+                       ,
                 ),
             );
             apc_register_signal(
                 SIGBUS,
                 Some(
                     apc_core_unmap
-                        as unsafe extern "C" fn(
-                            ::core::ffi::c_int,
-                            *mut siginfo_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> (),
+                       ,
                 ),
             );
             apc_register_signal(
                 SIGIOT,
                 Some(
                     apc_core_unmap
-                        as unsafe extern "C" fn(
-                            ::core::ffi::c_int,
-                            *mut siginfo_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> (),
+                       ,
                 ),
             );
             apc_register_signal(
                 SIGQUIT,
                 Some(
                     apc_core_unmap
-                        as unsafe extern "C" fn(
-                            ::core::ffi::c_int,
-                            *mut siginfo_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> (),
+                       ,
                 ),
             );
             apc_register_signal(
                 SIGSYS,
                 Some(
                     apc_core_unmap
-                        as unsafe extern "C" fn(
-                            ::core::ffi::c_int,
-                            *mut siginfo_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> (),
+                       ,
                 ),
             );
             apc_register_signal(
                 SIGTRAP,
                 Some(
                     apc_core_unmap
-                        as unsafe extern "C" fn(
-                            ::core::ffi::c_int,
-                            *mut siginfo_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> (),
+                       ,
                 ),
             );
             apc_register_signal(
                 SIGXCPU,
                 Some(
                     apc_core_unmap
-                        as unsafe extern "C" fn(
-                            ::core::ffi::c_int,
-                            *mut siginfo_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> (),
+                       ,
                 ),
             );
             apc_register_signal(
                 SIGXFSZ,
                 Some(
                     apc_core_unmap
-                        as unsafe extern "C" fn(
-                            ::core::ffi::c_int,
-                            *mut siginfo_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> (),
+                       ,
                 ),
             );
         }

@@ -2581,8 +2581,8 @@ unsafe extern "C" fn php_gd_object_minit_helper() {
     gd_image_ce = register_class_GdImage();
     (*gd_image_ce).c2rust_unnamed_0.create_object = Some(
         php_gd_image_object_create
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*gd_image_ce).default_object_handlers = &raw mut php_gd_image_object_handlers;
     memcpy(
         &raw mut php_gd_image_object_handlers as *mut ::core::ffi::c_void,
@@ -2591,24 +2591,20 @@ unsafe extern "C" fn php_gd_object_minit_helper() {
     );
     php_gd_image_object_handlers.clone_obj = None;
     php_gd_image_object_handlers.free_obj = Some(
-        php_gd_image_object_free as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        php_gd_image_object_free,
+    );
     php_gd_image_object_handlers.get_gc = Some(
         php_gd_image_object_get_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
     php_gd_image_object_handlers.get_constructor = Some(
         php_gd_image_object_get_constructor
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_function,
-    ) as zend_object_get_constructor_t;
+           ,
+    );
     php_gd_image_object_handlers.compare = Some(
         zend_objects_not_comparable
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
     php_gd_image_object_handlers.offset = 40 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
 }
@@ -2693,8 +2689,8 @@ unsafe extern "C" fn php_gd_font_minit_helper() {
     gd_font_ce = register_class_GdFont();
     (*gd_font_ce).c2rust_unnamed_0.create_object = Some(
         php_gd_font_object_create
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     memcpy(
         &raw mut php_gd_font_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -2702,12 +2698,12 @@ unsafe extern "C" fn php_gd_font_minit_helper() {
     );
     php_gd_font_object_handlers.clone_obj = None;
     php_gd_font_object_handlers.free_obj = Some(
-        php_gd_font_object_free as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        php_gd_font_object_free,
+    );
     php_gd_font_object_handlers.get_constructor = Some(
         php_gd_font_object_get_constructor
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_function,
-    ) as zend_object_get_constructor_t;
+           ,
+    );
     php_gd_font_object_handlers.offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
 }
 #[no_mangle]
@@ -2723,28 +2719,19 @@ pub static mut gd_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_gd
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_gd
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_startup_func: None,
         request_shutdown_func: Some(
             zm_deactivate_gd
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         info_func: Some(
-            zm_info_gd as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_gd,
         ),
         version: PHP_GD_VERSION.as_ptr(),
         globals_size: 0 as size_t,
@@ -2820,11 +2807,7 @@ pub unsafe extern "C" fn zm_startup_gd(
     gdSetErrorMethod(
         Some(
             php_gd_error_method
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::VaList,
-                ) -> (),
+               ,
         ),
     );
     register_gd_symbols(module_number);
@@ -7811,7 +7794,7 @@ pub unsafe extern "C" fn zif_imagecreatefromstring(
                 b"JPEG\0" as *const u8 as *const ::core::ffi::c_char,
                 Some(
                     gdImageCreateFromJpegCtx
-                        as unsafe extern "C" fn(gdIOCtxPtr) -> gdImagePtr,
+                       ,
                 ),
             );
         }
@@ -7821,7 +7804,7 @@ pub unsafe extern "C" fn zif_imagecreatefromstring(
                 b"PNG\0" as *const u8 as *const ::core::ffi::c_char,
                 Some(
                     gdImageCreateFromPngCtx
-                        as unsafe extern "C" fn(gdIOCtxPtr) -> gdImagePtr,
+                       ,
                 ),
             );
         }
@@ -7831,7 +7814,7 @@ pub unsafe extern "C" fn zif_imagecreatefromstring(
                 b"GIF\0" as *const u8 as *const ::core::ffi::c_char,
                 Some(
                     gdImageCreateFromGifCtx
-                        as unsafe extern "C" fn(gdIOCtxPtr) -> gdImagePtr,
+                       ,
                 ),
             );
         }
@@ -7841,7 +7824,7 @@ pub unsafe extern "C" fn zif_imagecreatefromstring(
                 b"WBMP\0" as *const u8 as *const ::core::ffi::c_char,
                 Some(
                     gdImageCreateFromWBMPCtx
-                        as unsafe extern "C" fn(gdIOCtxPtr) -> gdImagePtr,
+                       ,
                 ),
             );
         }
@@ -7851,7 +7834,7 @@ pub unsafe extern "C" fn zif_imagecreatefromstring(
                 b"GD2\0" as *const u8 as *const ::core::ffi::c_char,
                 Some(
                     gdImageCreateFromGd2Ctx
-                        as unsafe extern "C" fn(gdIOCtxPtr) -> gdImagePtr,
+                       ,
                 ),
             );
         }
@@ -7861,7 +7844,7 @@ pub unsafe extern "C" fn zif_imagecreatefromstring(
                 b"BMP\0" as *const u8 as *const ::core::ffi::c_char,
                 Some(
                     gdImageCreateFromBmpCtx
-                        as unsafe extern "C" fn(gdIOCtxPtr) -> gdImagePtr,
+                       ,
                 ),
             );
         }
@@ -7871,7 +7854,7 @@ pub unsafe extern "C" fn zif_imagecreatefromstring(
                 b"WEBP\0" as *const u8 as *const ::core::ffi::c_char,
                 Some(
                     gdImageCreateFromWebpCtx
-                        as unsafe extern "C" fn(gdIOCtxPtr) -> gdImagePtr,
+                       ,
                 ),
             );
         }
@@ -8172,8 +8155,8 @@ pub unsafe extern "C" fn zif_imagecreatefromgif(
         return_value,
         PHP_GDIMG_TYPE_GIF,
         b"GIF\0" as *const u8 as *const ::core::ffi::c_char,
-        Some(gdImageCreateFromGif as unsafe extern "C" fn(*mut FILE) -> gdImagePtr),
-        Some(gdImageCreateFromGifCtx as unsafe extern "C" fn(gdIOCtxPtr) -> gdImagePtr),
+        Some(gdImageCreateFromGif),
+        Some(gdImageCreateFromGifCtx),
     );
 }
 #[no_mangle]
@@ -8186,8 +8169,8 @@ pub unsafe extern "C" fn zif_imagecreatefromjpeg(
         return_value,
         PHP_GDIMG_TYPE_JPG,
         b"JPEG\0" as *const u8 as *const ::core::ffi::c_char,
-        Some(gdImageCreateFromJpeg as unsafe extern "C" fn(*mut FILE) -> gdImagePtr),
-        Some(gdImageCreateFromJpegCtx as unsafe extern "C" fn(gdIOCtxPtr) -> gdImagePtr),
+        Some(gdImageCreateFromJpeg),
+        Some(gdImageCreateFromJpegCtx),
     );
 }
 #[no_mangle]
@@ -8200,8 +8183,8 @@ pub unsafe extern "C" fn zif_imagecreatefrompng(
         return_value,
         PHP_GDIMG_TYPE_PNG,
         b"PNG\0" as *const u8 as *const ::core::ffi::c_char,
-        Some(gdImageCreateFromPng as unsafe extern "C" fn(*mut FILE) -> gdImagePtr),
-        Some(gdImageCreateFromPngCtx as unsafe extern "C" fn(gdIOCtxPtr) -> gdImagePtr),
+        Some(gdImageCreateFromPng),
+        Some(gdImageCreateFromPngCtx),
     );
 }
 #[no_mangle]
@@ -8214,8 +8197,8 @@ pub unsafe extern "C" fn zif_imagecreatefromwebp(
         return_value,
         PHP_GDIMG_TYPE_WEBP,
         b"WEBP\0" as *const u8 as *const ::core::ffi::c_char,
-        Some(gdImageCreateFromWebp as unsafe extern "C" fn(*mut FILE) -> gdImagePtr),
-        Some(gdImageCreateFromWebpCtx as unsafe extern "C" fn(gdIOCtxPtr) -> gdImagePtr),
+        Some(gdImageCreateFromWebp),
+        Some(gdImageCreateFromWebpCtx),
     );
 }
 #[no_mangle]
@@ -8228,7 +8211,7 @@ pub unsafe extern "C" fn zif_imagecreatefromxbm(
         return_value,
         PHP_GDIMG_TYPE_XBM,
         b"XBM\0" as *const u8 as *const ::core::ffi::c_char,
-        Some(gdImageCreateFromXbm as unsafe extern "C" fn(*mut FILE) -> gdImagePtr),
+        Some(gdImageCreateFromXbm),
         None,
     );
 }
@@ -8256,8 +8239,8 @@ pub unsafe extern "C" fn zif_imagecreatefromwbmp(
         return_value,
         PHP_GDIMG_TYPE_WBM,
         b"WBMP\0" as *const u8 as *const ::core::ffi::c_char,
-        Some(gdImageCreateFromWBMP as unsafe extern "C" fn(*mut FILE) -> gdImagePtr),
-        Some(gdImageCreateFromWBMPCtx as unsafe extern "C" fn(gdIOCtxPtr) -> gdImagePtr),
+        Some(gdImageCreateFromWBMP),
+        Some(gdImageCreateFromWBMPCtx),
     );
 }
 #[no_mangle]
@@ -8270,8 +8253,8 @@ pub unsafe extern "C" fn zif_imagecreatefromgd(
         return_value,
         PHP_GDIMG_TYPE_GD,
         b"GD\0" as *const u8 as *const ::core::ffi::c_char,
-        Some(gdImageCreateFromGd as unsafe extern "C" fn(*mut FILE) -> gdImagePtr),
-        Some(gdImageCreateFromGdCtx as unsafe extern "C" fn(gdIOCtxPtr) -> gdImagePtr),
+        Some(gdImageCreateFromGd),
+        Some(gdImageCreateFromGdCtx),
     );
 }
 #[no_mangle]
@@ -8284,8 +8267,8 @@ pub unsafe extern "C" fn zif_imagecreatefromgd2(
         return_value,
         PHP_GDIMG_TYPE_GD2,
         b"GD2\0" as *const u8 as *const ::core::ffi::c_char,
-        Some(gdImageCreateFromGd2 as unsafe extern "C" fn(*mut FILE) -> gdImagePtr),
-        Some(gdImageCreateFromGd2Ctx as unsafe extern "C" fn(gdIOCtxPtr) -> gdImagePtr),
+        Some(gdImageCreateFromGd2),
+        Some(gdImageCreateFromGd2Ctx),
     );
 }
 #[no_mangle]
@@ -8312,8 +8295,8 @@ pub unsafe extern "C" fn zif_imagecreatefrombmp(
         return_value,
         PHP_GDIMG_TYPE_BMP,
         b"BMP\0" as *const u8 as *const ::core::ffi::c_char,
-        Some(gdImageCreateFromBmp as unsafe extern "C" fn(*mut FILE) -> gdImagePtr),
-        Some(gdImageCreateFromBmpCtx as unsafe extern "C" fn(gdIOCtxPtr) -> gdImagePtr),
+        Some(gdImageCreateFromBmp),
+        Some(gdImageCreateFromBmpCtx),
     );
 }
 #[no_mangle]
@@ -8326,8 +8309,8 @@ pub unsafe extern "C" fn zif_imagecreatefromtga(
         return_value,
         PHP_GDIMG_TYPE_TGA,
         b"TGA\0" as *const u8 as *const ::core::ffi::c_char,
-        Some(gdImageCreateFromTga as unsafe extern "C" fn(*mut FILE) -> gdImagePtr),
-        Some(gdImageCreateFromTgaCtx as unsafe extern "C" fn(gdIOCtxPtr) -> gdImagePtr),
+        Some(gdImageCreateFromTga),
+        Some(gdImageCreateFromTgaCtx),
     );
 }
 unsafe extern "C" fn _php_image_output(
@@ -21739,31 +21722,21 @@ unsafe extern "C" fn create_stream_context(
     let mut ctx: *mut gdIOCtx = &raw mut (*stream_ctx).ctx;
     (*ctx).putC = Some(
         _php_image_stream_putc
-            as unsafe extern "C" fn(*mut gdIOCtx, ::core::ffi::c_int) -> (),
-    ) as Option<unsafe extern "C" fn(gdIOCtxPtr, ::core::ffi::c_int) -> ()>;
+           ,
+    );
     (*ctx).putBuf = Some(
         _php_image_stream_putbuf
-            as unsafe extern "C" fn(
-                *mut gdIOCtx,
-                *const ::core::ffi::c_void,
-                ::core::ffi::c_int,
-            ) -> ::core::ffi::c_int,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                gdIOCtxPtr,
-                *const ::core::ffi::c_void,
-                ::core::ffi::c_int,
-            ) -> ::core::ffi::c_int,
-        >;
+       ;
     if php_zend_type_core::value_is_nonzero(close_stream) {
         (*ctx).gd_free = Some(
-            _php_image_stream_ctxfreeandclose as unsafe extern "C" fn(*mut gdIOCtx) -> (),
-        ) as Option<unsafe extern "C" fn(gdIOCtxPtr) -> ()>;
+            _php_image_stream_ctxfreeandclose,
+        );
     } else {
         (*ctx).gd_free = Some(
-            _php_image_stream_ctxfree as unsafe extern "C" fn(*mut gdIOCtx) -> (),
-        ) as Option<unsafe extern "C" fn(gdIOCtxPtr) -> ()>;
+            _php_image_stream_ctxfree,
+        );
     }
     (*ctx).data = stream as *mut ::core::ffi::c_void;
     return ctx;
@@ -21821,26 +21794,16 @@ unsafe extern "C" fn create_output_context(
             as *mut gdIOCtx;
         (*ctx).putC = Some(
             _php_image_output_putc
-                as unsafe extern "C" fn(*mut gdIOCtx, ::core::ffi::c_int) -> (),
-        ) as Option<unsafe extern "C" fn(gdIOCtxPtr, ::core::ffi::c_int) -> ()>;
+               ,
+        );
         (*ctx).putBuf = Some(
             _php_image_output_putbuf
-                as unsafe extern "C" fn(
-                    *mut gdIOCtx,
-                    *const ::core::ffi::c_void,
-                    ::core::ffi::c_int,
-                ) -> ::core::ffi::c_int,
+               ,
         )
-            as Option<
-                unsafe extern "C" fn(
-                    gdIOCtxPtr,
-                    *const ::core::ffi::c_void,
-                    ::core::ffi::c_int,
-                ) -> ::core::ffi::c_int,
-            >;
+           ;
         (*ctx).gd_free = Some(
-            _php_image_output_ctxfree as unsafe extern "C" fn(*mut gdIOCtx) -> (),
-        ) as Option<unsafe extern "C" fn(gdIOCtxPtr) -> ()>;
+            _php_image_output_ctxfree,
+        );
     }
     return ctx;
 }
@@ -23606,10 +23569,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,

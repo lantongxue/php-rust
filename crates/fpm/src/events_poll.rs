@@ -61,25 +61,22 @@ static mut poll_module: fpm_event_module_s = unsafe {
         support_edge_trigger: 0 as ::core::ffi::c_int,
         init: Some(
             fpm_event_poll_init
-                as unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int,
+               ,
         ),
         clean: Some(
-            fpm_event_poll_clean as unsafe extern "C" fn() -> ::core::ffi::c_int,
+            fpm_event_poll_clean,
         ),
         wait: Some(
             fpm_event_poll_wait
-                as unsafe extern "C" fn(
-                    *mut fpm_event_queue_s,
-                    ::core::ffi::c_ulong,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         add: Some(
             fpm_event_poll_add
-                as unsafe extern "C" fn(*mut fpm_event_s) -> ::core::ffi::c_int,
+               ,
         ),
         remove: Some(
             fpm_event_poll_remove
-                as unsafe extern "C" fn(*mut fpm_event_s) -> ::core::ffi::c_int,
+               ,
         ),
     }
 };

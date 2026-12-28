@@ -1799,13 +1799,13 @@ pub unsafe extern "C" fn apc_iterator_obj_init(
     if list == APC_LIST_ACTIVE as zend_long {
         (*iterator).fetch = Some(
             apc_iterator_fetch_active
-                as unsafe extern "C" fn(*mut apc_iterator_t) -> size_t,
-        ) as Option<unsafe extern "C" fn(*mut _apc_iterator_t) -> size_t>;
+               ,
+        );
     } else if list == APC_LIST_DELETED as zend_long {
         (*iterator).fetch = Some(
             apc_iterator_fetch_deleted
-                as unsafe extern "C" fn(*mut apc_iterator_t) -> size_t,
-        ) as Option<unsafe extern "C" fn(*mut _apc_iterator_t) -> size_t>;
+               ,
+        );
     } else {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -2608,8 +2608,8 @@ pub unsafe extern "C" fn apc_iterator_init(
     apc_iterator_ce = zend_register_internal_class(&raw mut ce);
     (*apc_iterator_ce).c2rust_unnamed_0.create_object = Some(
         apc_iterator_create
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*apc_iterator_ce).ce_flags |= ZEND_ACC_NOT_SERIALIZABLE as uint32_t;
     zend_class_implements(apc_iterator_ce, 1 as ::core::ffi::c_int, zend_ce_iterator);
     zend_register_long_constant(
@@ -2739,8 +2739,8 @@ pub unsafe extern "C" fn apc_iterator_init(
     );
     apc_iterator_object_handlers.clone_obj = None;
     apc_iterator_object_handlers.free_obj = Some(
-        apc_iterator_free as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        apc_iterator_free,
+    );
     apc_iterator_object_handlers.offset = 136 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
     return SUCCESS as ::core::ffi::c_int;

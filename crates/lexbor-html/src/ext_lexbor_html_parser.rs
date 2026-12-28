@@ -882,10 +882,7 @@ pub unsafe extern "C" fn lxb_html_parse_fragment_chunk_begin(
                         (*parser).tree,
                         Some(
                             lxb_html_tree_insertion_mode_in_template
-                                as unsafe extern "C" fn(
-                                    *mut lxb_html_tree_t,
-                                    *mut lxb_html_token_t,
-                                ) -> bool,
+                               ,
                         ),
                     );
                     if (*parser).status

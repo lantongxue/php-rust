@@ -1902,22 +1902,16 @@ pub static mut exif_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_exif
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_exif
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_startup_func: None,
         request_shutdown_func: None,
         info_func: Some(
-            zm_info_exif as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_exif,
         ),
         version: PHP_EXIF_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_exif_globals>() as size_t,
@@ -1929,7 +1923,7 @@ pub static mut exif_module_entry: zend_module_entry = unsafe {
         >(
             Some(
                 zm_globals_ctor_exif
-                    as unsafe extern "C" fn(*mut zend_exif_globals) -> (),
+                   ,
             ),
         ),
         globals_dtor: None,
@@ -6002,7 +5996,7 @@ unsafe extern "C" fn exif_get_tag_ht(
         _zend_hash_init(
             exif_globals.tag_table_cache,
             0 as uint32_t,
-            Some(exif_tag_ht_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(exif_tag_ht_dtor),
             true,
         );
     }
@@ -12248,14 +12242,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"exif.encode_unicode\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateEncode
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: &raw mut exif_globals as *mut ::core::ffi::c_void,
@@ -12275,14 +12262,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateDecode
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut exif_globals as *mut ::core::ffi::c_void,
@@ -12302,14 +12282,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateDecode
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 16 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut exif_globals as *mut ::core::ffi::c_void,
@@ -12328,14 +12301,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"exif.encode_jis\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateEncode
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 24 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut exif_globals as *mut ::core::ffi::c_void,
@@ -12355,14 +12321,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateDecode
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 32 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut exif_globals as *mut ::core::ffi::c_void,
@@ -12381,14 +12340,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"exif.decode_jis_intel\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateDecode
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 40 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut exif_globals as *mut ::core::ffi::c_void,

@@ -1823,7 +1823,7 @@ pub unsafe extern "C" fn zif_curl_multi_init(
         ::core::mem::size_of::<zval>() as size_t,
         Some(
             _php_curl_multi_cleanup_list
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+               ,
         ),
         0 as ::core::ffi::c_uchar,
     );
@@ -2158,10 +2158,7 @@ pub unsafe extern "C" fn zif_curl_multi_remove_handle(
             >(
                 Some(
                     curl_compare_objects
-                        as unsafe extern "C" fn(
-                            *mut zval,
-                            *mut zval,
-                        ) -> ::core::ffi::c_int,
+                       ,
                 ),
             ),
         );
@@ -3298,13 +3295,7 @@ unsafe extern "C" fn _php_curl_multi_setopt(
                 CURLMOPT_PUSHFUNCTION,
                 Some(
                     _php_server_push_callback
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            *mut ::core::ffi::c_void,
-                            size_t,
-                            *mut curl_pushheaders,
-                            *mut ::core::ffi::c_void,
-                        ) -> ::core::ffi::c_int,
+                       ,
                 ),
             );
             if error as ::core::ffi::c_int != CURLM_OK as ::core::ffi::c_int {
@@ -3587,8 +3578,8 @@ static mut curl_multi_handlers: zend_object_handlers = _zend_object_handlers {
 pub unsafe extern "C" fn curl_multi_register_handlers() {
     (*curl_multi_ce).c2rust_unnamed_0.create_object = Some(
         curl_multi_create_object
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*curl_multi_ce).default_object_handlers = &raw mut curl_multi_handlers;
     memcpy(
         &raw mut curl_multi_handlers as *mut ::core::ffi::c_void,
@@ -3597,33 +3588,25 @@ pub unsafe extern "C" fn curl_multi_register_handlers() {
     );
     curl_multi_handlers.offset = 112 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     curl_multi_handlers.free_obj = Some(
-        curl_multi_free_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        curl_multi_free_obj,
+    );
     curl_multi_handlers.get_gc = Some(
         curl_multi_get_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
     curl_multi_handlers.get_constructor = Some(
         curl_multi_get_constructor
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_function,
-    ) as zend_object_get_constructor_t;
+           ,
+    );
     curl_multi_handlers.clone_obj = None;
     curl_multi_handlers.cast_object = Some(
         curl_cast_object
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> zend_result,
-    ) as zend_object_cast_t;
+           ,
+    );
     curl_multi_handlers.compare = Some(
         zend_objects_not_comparable
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
 }
 pub const CURL_PUSH_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const CURL_PUSH_DENY: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

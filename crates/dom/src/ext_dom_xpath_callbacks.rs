@@ -1471,7 +1471,7 @@ pub unsafe extern "C" fn php_dom_xpath_callback_ns_ctor(
     _zend_hash_init(
         &raw mut (*ns).functions,
         0 as uint32_t,
-        Some(xpath_callbacks_entry_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(xpath_callbacks_entry_dtor),
         false,
     );
     (*ns).mode = PHP_DOM_REG_FUNC_MODE_NONE;

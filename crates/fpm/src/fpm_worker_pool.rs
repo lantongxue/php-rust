@@ -176,10 +176,7 @@ pub unsafe extern "C" fn fpm_worker_pool_init_main() -> ::core::ffi::c_int {
             FPM_CLEANUP_ALL as ::core::ffi::c_int,
             Some(
                 fpm_worker_pool_cleanup
-                    as unsafe extern "C" fn(
-                        ::core::ffi::c_int,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
+                   ,
             ),
             ::core::ptr::null_mut::<::core::ffi::c_void>(),
         )

@@ -1360,16 +1360,13 @@ pub static mut enchant_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_enchant
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: None,
         request_startup_func: None,
         request_shutdown_func: None,
         info_func: Some(
-            zm_info_enchant as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_enchant,
         ),
         version: PHP_ENCHANT_VERSION.as_ptr(),
         globals_size: 0 as size_t,
@@ -1528,8 +1525,8 @@ pub unsafe extern "C" fn zm_startup_enchant(
     enchant_broker_ce = register_class_EnchantBroker();
     (*enchant_broker_ce).c2rust_unnamed_0.create_object = Some(
         enchant_broker_create_object
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*enchant_broker_ce).default_object_handlers = &raw mut enchant_broker_handlers;
     memcpy(
         &raw mut enchant_broker_handlers as *mut ::core::ffi::c_void,
@@ -1538,18 +1535,18 @@ pub unsafe extern "C" fn zm_startup_enchant(
     );
     enchant_broker_handlers.offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     enchant_broker_handlers.free_obj = Some(
-        php_enchant_broker_free as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        php_enchant_broker_free,
+    );
     enchant_broker_handlers.clone_obj = None;
     enchant_broker_handlers.compare = Some(
         zend_objects_not_comparable
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
     enchant_dict_ce = register_class_EnchantDictionary();
     (*enchant_dict_ce).c2rust_unnamed_0.create_object = Some(
         enchant_dict_create_object
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*enchant_dict_ce).default_object_handlers = &raw mut enchant_dict_handlers;
     memcpy(
         &raw mut enchant_dict_handlers as *mut ::core::ffi::c_void,
@@ -1558,13 +1555,13 @@ pub unsafe extern "C" fn zm_startup_enchant(
     );
     enchant_dict_handlers.offset = 24 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     enchant_dict_handlers.free_obj = Some(
-        php_enchant_dict_free as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        php_enchant_dict_free,
+    );
     enchant_dict_handlers.clone_obj = None;
     enchant_dict_handlers.compare = Some(
         zend_objects_not_comparable
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
     register_enchant_symbols(module_number);
     return SUCCESS;
 }
@@ -1597,12 +1594,7 @@ pub unsafe extern "C" fn zm_info_enchant(mut zend_module: *mut zend_module_entry
         pbroker,
         Some(
             __enumerate_providers_fn
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         NULL_0,
     );
@@ -1800,13 +1792,7 @@ pub unsafe extern "C" fn zif_enchant_broker_list_dicts(
         (*pbroker).pbroker,
         Some(
             php_enchant_list_dicts_fn
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         return_value as *mut ::core::ffi::c_void,
     );
@@ -2056,12 +2042,7 @@ pub unsafe extern "C" fn zif_enchant_broker_describe(
 ) {
     let mut describetozval: EnchantBrokerDescribeFn = Some(
         enumerate_providers_fn
-            as unsafe extern "C" fn(
-                *const ::core::ffi::c_char,
-                *const ::core::ffi::c_char,
-                *const ::core::ffi::c_char,
-                *mut ::core::ffi::c_void,
-            ) -> (),
+           ,
     );
     let mut broker: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut pbroker: *mut enchant_broker = ::core::ptr::null_mut::<enchant_broker>();
@@ -2553,13 +2534,7 @@ pub unsafe extern "C" fn zif_enchant_dict_describe(
         (*pdict).pdict,
         Some(
             describe_dict_fn
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         return_value as *mut ::core::ffi::c_void,
     );

@@ -1041,13 +1041,7 @@ unsafe extern "C" fn zend_hash_sort(
         ht,
         Some(
             zend_sort
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    size_t,
-                    size_t,
-                    compare_func_t,
-                    swap_func_t,
-                ) -> (),
+               ,
         ),
         compare_func,
         renumber,
@@ -1562,7 +1556,7 @@ unsafe extern "C" fn print_modules() {
         &raw mut sorted_registry,
         Some(
             module_name_cmp
-                as unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int,
+               ,
         ),
         false,
     );
@@ -1624,10 +1618,7 @@ unsafe extern "C" fn print_extensions() {
         &raw mut sorted_exts,
         Some(
             extension_name_cmp
-                as unsafe extern "C" fn(
-                    *mut *const zend_llist_element,
-                    *mut *const zend_llist_element,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
     );
     zend_llist_apply(
@@ -1635,7 +1626,7 @@ unsafe extern "C" fn print_extensions() {
         ::core::mem::transmute::<
             Option<unsafe extern "C" fn(*mut zend_extension) -> ()>,
             llist_apply_func_t,
-        >(Some(print_extension_info as unsafe extern "C" fn(*mut zend_extension) -> ())),
+        >(Some(print_extension_info)),
     );
     zend_llist_destroy(&raw mut sorted_exts);
 }
@@ -2102,13 +2093,7 @@ unsafe extern "C" fn cgi_php_load_environment_variables(mut array_ptr: *mut zval
         request,
         Some(
             cgi_php_load_env_var_unfilterd
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_uint,
-                    *mut ::core::ffi::c_char,
-                    ::core::ffi::c_uint,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         array_ptr,
     );
@@ -2152,13 +2137,7 @@ unsafe extern "C" fn cgi_php_import_environment_variables(mut array_ptr: *mut zv
         request,
         Some(
             cgi_php_load_env_var
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_uint,
-                    *mut ::core::ffi::c_char,
-                    ::core::ffi::c_uint,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         array_ptr,
     );
@@ -2588,7 +2567,7 @@ unsafe extern "C" fn php_cgi_ini_activate_user_config(
         _zend_hash_init(
             (*entry).user_config,
             0 as uint32_t,
-            Some(config_zval_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(config_zval_dtor),
             true,
         );
         zend_hash_str_update_ptr(
@@ -2938,63 +2917,53 @@ static mut cgi_sapi_module: sapi_module_struct = unsafe {
             as *mut ::core::ffi::c_char,
         startup: Some(
             php_cgi_startup
-                as unsafe extern "C" fn(*mut sapi_module_struct) -> ::core::ffi::c_int,
+               ,
         ),
         shutdown: Some(
             php_module_shutdown_wrapper
-                as unsafe extern "C" fn(*mut sapi_module_struct) -> ::core::ffi::c_int,
+               ,
         ),
         activate: Some(
-            sapi_cgi_activate as unsafe extern "C" fn() -> ::core::ffi::c_int,
+            sapi_cgi_activate,
         ),
         deactivate: Some(
-            sapi_cgi_deactivate as unsafe extern "C" fn() -> ::core::ffi::c_int,
+            sapi_cgi_deactivate,
         ),
         ub_write: Some(
             sapi_cgibin_ub_write
-                as unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> size_t,
+               ,
         ),
         flush: Some(
-            sapi_cgibin_flush as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+            sapi_cgibin_flush,
         ),
         get_stat: None,
         getenv: Some(
             sapi_cgibin_getenv
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         sapi_error: Some(
             zend_error
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    *const ::core::ffi::c_char,
-                    ...
-                ) -> (),
+               ,
         ),
         header_handler: None,
         send_headers: Some(
             sapi_cgi_send_headers
-                as unsafe extern "C" fn(*mut sapi_headers_struct) -> ::core::ffi::c_int,
+               ,
         ),
         send_header: None,
         read_post: Some(
             sapi_cgi_read_post
-                as unsafe extern "C" fn(*mut ::core::ffi::c_char, size_t) -> size_t,
+               ,
         ),
         read_cookies: Some(
-            sapi_cgi_read_cookies as unsafe extern "C" fn() -> *mut ::core::ffi::c_char,
+            sapi_cgi_read_cookies,
         ),
         register_server_variables: Some(
-            sapi_cgi_register_variables as unsafe extern "C" fn(*mut zval) -> (),
+            sapi_cgi_register_variables,
         ),
         log_message: Some(
             sapi_cgi_log_message
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                ) -> (),
+               ,
         ),
         get_request_time: None,
         terminate_process: None,
@@ -5856,13 +5825,7 @@ unsafe extern "C" fn init_request_info() {
             >(
                 Some(
                     fastcgi_ini_parser
-                        as unsafe extern "C" fn(
-                            *mut zval,
-                            *mut zval,
-                            *mut zval,
-                            ::core::ffi::c_int,
-                            *mut ::core::ffi::c_void,
-                        ) -> (),
+                       ,
                 ),
             ),
             &raw mut mode as *mut ::core::ffi::c_void,
@@ -5943,13 +5906,7 @@ unsafe extern "C" fn init_request_info() {
             >(
                 Some(
                     fastcgi_ini_parser
-                        as unsafe extern "C" fn(
-                            *mut zval,
-                            *mut zval,
-                            *mut zval,
-                            ::core::ffi::c_int,
-                            *mut ::core::ffi::c_void,
-                        ) -> (),
+                       ,
                 ),
             ),
             &raw mut mode_0 as *mut ::core::ffi::c_void,
@@ -5971,9 +5928,9 @@ unsafe extern "C" fn fpm_init_request(
 ) -> *mut fcgi_request {
     let mut req: *mut fcgi_request = fcgi_init_request(
         listen_fd,
-        Some(fpm_request_accepting as unsafe extern "C" fn() -> ()),
-        Some(fpm_request_reading_headers as unsafe extern "C" fn() -> ()),
-        Some(fpm_request_finished as unsafe extern "C" fn() -> ()),
+        Some(fpm_request_accepting),
+        Some(fpm_request_reading_headers),
+        Some(fpm_request_finished),
     );
     return req;
 }
@@ -6073,7 +6030,7 @@ unsafe extern "C" fn php_cgi_globals_ctor(
     _zend_hash_init(
         &raw mut (*php_cgi_globals_0).user_config_cache,
         0 as uint32_t,
-        Some(user_config_cache_entry_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(user_config_cache_entry_dtor),
         true,
     );
     (*php_cgi_globals_0).error_header = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -6172,13 +6129,7 @@ pub unsafe extern "C" fn zif_apache_request_headers(
             request,
             Some(
                 sapi_add_request_header
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_char,
-                        ::core::ffi::c_uint,
-                        *mut ::core::ffi::c_char,
-                        ::core::ffi::c_uint,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
+                   ,
             ),
             return_value,
         );
@@ -6217,22 +6168,16 @@ static mut cgi_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_cgi
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_cgi
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_startup_func: None,
         request_shutdown_func: None,
         info_func: Some(
-            zm_info_cgi as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_cgi,
         ),
         version: PHP_VERSION.as_ptr(),
         globals_size: 0 as size_t,
@@ -6323,8 +6268,8 @@ unsafe fn main_0(
     >();
     cgi_sapi_module.php_ini_ignore_cwd = 1 as ::core::ffi::c_int;
     cgi_sapi_module.pre_request_init = Some(
-        sapi_cgi_pre_request_init as unsafe extern "C" fn() -> ::core::ffi::c_int,
-    ) as Option<unsafe extern "C" fn() -> ::core::ffi::c_int>;
+        sapi_cgi_pre_request_init,
+    );
     fcgi_init();
     php_ini_builder_init(&raw mut ini_builder);
     loop {
@@ -6584,22 +6529,18 @@ unsafe fn main_0(
                     zlog_set_external_logger(
                         Some(
                             sapi_cgi_log_fastcgi
-                                as unsafe extern "C" fn(
-                                    ::core::ffi::c_int,
-                                    *mut ::core::ffi::c_char,
-                                    size_t,
-                                ) -> (),
+                               ,
                         ),
                     );
                     php_php_import_environment_variables = php_import_environment_variables;
                     php_import_environment_variables = Some(
                         cgi_php_import_environment_variables
-                            as unsafe extern "C" fn(*mut zval) -> (),
-                    ) as Option<unsafe extern "C" fn(*mut zval) -> ()>;
+                           ,
+                    );
                     php_load_environment_variables = Some(
                         cgi_php_load_environment_variables
-                            as unsafe extern "C" fn(*mut zval) -> (),
-                    ) as Option<unsafe extern "C" fn(*mut zval) -> ()>;
+                           ,
+                    );
                     request = fpm_init_request(fcgi_fd);
                     executor_globals.bailout = ::core::ptr::null_mut::<sigjmp_buf>();
                     let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
@@ -7081,14 +7022,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"cgi.rfc2616_headers\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: &raw mut php_cgi_globals as *mut ::core::ffi::c_void,
@@ -7096,10 +7030,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -7113,14 +7044,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"cgi.nph\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 1 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut php_cgi_globals as *mut ::core::ffi::c_void,
@@ -7128,10 +7052,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -7145,14 +7066,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"cgi.fix_pathinfo\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 2 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut php_cgi_globals as *mut ::core::ffi::c_void,
@@ -7160,10 +7074,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -7175,14 +7086,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"cgi.discard_path\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 3 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut php_cgi_globals as *mut ::core::ffi::c_void,
@@ -7190,10 +7094,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -7206,14 +7107,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 4 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut php_cgi_globals as *mut ::core::ffi::c_void,
@@ -7221,10 +7115,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -7236,14 +7127,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"fastcgi.logging\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut php_cgi_globals as *mut ::core::ffi::c_void,
@@ -7251,10 +7135,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -7266,14 +7147,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"fastcgi.error_header\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateString
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 64 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut php_cgi_globals as *mut ::core::ffi::c_void,
@@ -7290,14 +7164,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"fpm.config\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateString
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 72 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut php_cgi_globals as *mut ::core::ffi::c_void,

@@ -4360,8 +4360,8 @@ pub unsafe extern "C" fn zm_startup_ldap(
     ldap_link_ce = register_class_LDAP_Connection();
     (*ldap_link_ce).c2rust_unnamed_0.create_object = Some(
         ldap_link_create_object
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*ldap_link_ce).default_object_handlers = &raw mut ldap_link_object_handlers;
     memcpy(
         &raw mut ldap_link_object_handlers as *mut ::core::ffi::c_void,
@@ -4370,22 +4370,22 @@ pub unsafe extern "C" fn zm_startup_ldap(
     );
     ldap_link_object_handlers.offset = 48 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     ldap_link_object_handlers.free_obj = Some(
-        ldap_link_free_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        ldap_link_free_obj,
+    );
     ldap_link_object_handlers.get_constructor = Some(
         ldap_link_get_constructor
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_function,
-    ) as zend_object_get_constructor_t;
+           ,
+    );
     ldap_link_object_handlers.clone_obj = None;
     ldap_link_object_handlers.compare = Some(
         zend_objects_not_comparable
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
     ldap_result_ce = register_class_LDAP_Result();
     (*ldap_result_ce).c2rust_unnamed_0.create_object = Some(
         ldap_result_create_object
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*ldap_result_ce).default_object_handlers = &raw mut ldap_result_object_handlers;
     memcpy(
         &raw mut ldap_result_object_handlers as *mut ::core::ffi::c_void,
@@ -4394,22 +4394,22 @@ pub unsafe extern "C" fn zm_startup_ldap(
     );
     ldap_result_object_handlers.offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     ldap_result_object_handlers.free_obj = Some(
-        ldap_result_free_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        ldap_result_free_obj,
+    );
     ldap_result_object_handlers.get_constructor = Some(
         ldap_result_get_constructor
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_function,
-    ) as zend_object_get_constructor_t;
+           ,
+    );
     ldap_result_object_handlers.clone_obj = None;
     ldap_result_object_handlers.compare = Some(
         zend_objects_not_comparable
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
     ldap_result_entry_ce = register_class_LDAP_ResultEntry();
     (*ldap_result_entry_ce).c2rust_unnamed_0.create_object = Some(
         ldap_result_entry_create_object
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*ldap_result_entry_ce).default_object_handlers = &raw mut ldap_result_entry_object_handlers;
     memcpy(
         &raw mut ldap_result_entry_object_handlers as *mut ::core::ffi::c_void,
@@ -4419,17 +4419,17 @@ pub unsafe extern "C" fn zm_startup_ldap(
     ldap_result_entry_object_handlers.offset = 32 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
     ldap_result_entry_object_handlers.free_obj = Some(
-        ldap_result_entry_free_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        ldap_result_entry_free_obj,
+    );
     ldap_result_entry_object_handlers.get_constructor = Some(
         ldap_result_entry_get_constructor
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_function,
-    ) as zend_object_get_constructor_t;
+           ,
+    );
     ldap_result_entry_object_handlers.clone_obj = None;
     ldap_result_entry_object_handlers.compare = Some(
         zend_objects_not_comparable
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
     register_ldap_symbols(module_number);
     ldap_module_entry.type_0 = type_0 as ::core::ffi::c_uchar;
     return SUCCESS;
@@ -5113,12 +5113,7 @@ pub unsafe extern "C" fn zif_ldap_sasl_bind(
         LDAP_SASL_QUIET,
         Some(
             _php_sasl_interact
-                as unsafe extern "C" fn(
-                    *mut LDAP,
-                    ::core::ffi::c_uint,
-                    *mut ::core::ffi::c_void,
-                    *mut ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         ctx as *mut ::core::ffi::c_void,
     ) as size_t;
@@ -10540,13 +10535,7 @@ pub unsafe extern "C" fn zif_ldap_set_rebind_proc(
             (*ld).link,
             Some(
                 _ldap_rebind_proc
-                    as unsafe extern "C" fn(
-                        *mut LDAP,
-                        *const ::core::ffi::c_char,
-                        ber_tag_t,
-                        ber_int_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             link as *mut ::core::ffi::c_void,
         );
@@ -11693,28 +11682,19 @@ pub static mut ldap_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_ldap
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_ldap
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_startup_func: Some(
             zm_activate_ldap
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_shutdown_func: None,
         info_func: Some(
-            zm_info_ldap as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_ldap,
         ),
         version: PHP_LDAP_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_ldap_globals>() as size_t,
@@ -11726,7 +11706,7 @@ pub static mut ldap_module_entry: zend_module_entry = unsafe {
         >(
             Some(
                 zm_globals_ctor_ldap
-                    as unsafe extern "C" fn(*mut zend_ldap_globals) -> (),
+                   ,
             ),
         ),
         globals_dtor: None,
@@ -13463,14 +13443,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"ldap.max_links\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut ldap_globals as *mut ::core::ffi::c_void,
@@ -13478,10 +13451,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"-1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 display_link_numbers
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,

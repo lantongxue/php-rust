@@ -1784,22 +1784,16 @@ pub static mut dba_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_dba
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_dba
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_startup_func: None,
         request_shutdown_func: None,
         info_func: Some(
-            zm_info_dba as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_dba,
         ),
         version: PHP_DBA_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_dba_globals>() as size_t,
@@ -1810,7 +1804,7 @@ pub static mut dba_module_entry: zend_module_entry = unsafe {
             Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
         >(
             Some(
-                zm_globals_ctor_dba as unsafe extern "C" fn(*mut zend_dba_globals) -> (),
+                zm_globals_ctor_dba,
             ),
         ),
         globals_dtor: ::core::mem::transmute::<
@@ -1818,7 +1812,7 @@ pub static mut dba_module_entry: zend_module_entry = unsafe {
             Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
         >(
             Some(
-                zm_globals_dtor_dba as unsafe extern "C" fn(*mut zend_dba_globals) -> (),
+                zm_globals_dtor_dba,
             ),
         ),
         post_deactivate_func: None,
@@ -1878,63 +1872,42 @@ static mut handler: [dba_handler; 12] = unsafe {
             flags: 0 as ::core::ffi::c_int,
             open: Some(
                 dba_open_gdbm
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut *const ::core::ffi::c_char,
-                    ) -> zend_result,
+                   ,
             ),
-            close: Some(dba_close_gdbm as unsafe extern "C" fn(*mut dba_info) -> ()),
+            close: Some(dba_close_gdbm),
             fetch: Some(
                 dba_fetch_gdbm
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                        ::core::ffi::c_int,
-                    ) -> *mut zend_string,
+                   ,
             ),
             update: Some(
                 dba_update_gdbm
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                        *mut zend_string,
-                        ::core::ffi::c_int,
-                    ) -> zend_result,
+                   ,
             ),
             exists: Some(
                 dba_exists_gdbm
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                    ) -> zend_result,
+                   ,
             ),
             delete: Some(
                 dba_delete_gdbm
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                    ) -> zend_result,
+                   ,
             ),
             firstkey: Some(
                 dba_firstkey_gdbm
-                    as unsafe extern "C" fn(*mut dba_info) -> *mut zend_string,
+                   ,
             ),
             nextkey: Some(
                 dba_nextkey_gdbm
-                    as unsafe extern "C" fn(*mut dba_info) -> *mut zend_string,
+                   ,
             ),
             optimize: Some(
-                dba_optimize_gdbm as unsafe extern "C" fn(*mut dba_info) -> zend_result,
+                dba_optimize_gdbm,
             ),
             sync: Some(
-                dba_sync_gdbm as unsafe extern "C" fn(*mut dba_info) -> zend_result,
+                dba_sync_gdbm,
             ),
             info: Some(
                 dba_info_gdbm
-                    as unsafe extern "C" fn(
-                        *const dba_handler,
-                        *mut dba_info,
-                    ) -> *mut ::core::ffi::c_char,
+                   ,
             ),
         },
         dba_handler {
@@ -1943,63 +1916,42 @@ static mut handler: [dba_handler; 12] = unsafe {
                 | 0x4 as ::core::ffi::c_int | 0x8 as ::core::ffi::c_int,
             open: Some(
                 dba_open_dbm
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut *const ::core::ffi::c_char,
-                    ) -> zend_result,
+                   ,
             ),
-            close: Some(dba_close_dbm as unsafe extern "C" fn(*mut dba_info) -> ()),
+            close: Some(dba_close_dbm),
             fetch: Some(
                 dba_fetch_dbm
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                        ::core::ffi::c_int,
-                    ) -> *mut zend_string,
+                   ,
             ),
             update: Some(
                 dba_update_dbm
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                        *mut zend_string,
-                        ::core::ffi::c_int,
-                    ) -> zend_result,
+                   ,
             ),
             exists: Some(
                 dba_exists_dbm
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                    ) -> zend_result,
+                   ,
             ),
             delete: Some(
                 dba_delete_dbm
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                    ) -> zend_result,
+                   ,
             ),
             firstkey: Some(
                 dba_firstkey_dbm
-                    as unsafe extern "C" fn(*mut dba_info) -> *mut zend_string,
+                   ,
             ),
             nextkey: Some(
                 dba_nextkey_dbm
-                    as unsafe extern "C" fn(*mut dba_info) -> *mut zend_string,
+                   ,
             ),
             optimize: Some(
-                dba_optimize_dbm as unsafe extern "C" fn(*mut dba_info) -> zend_result,
+                dba_optimize_dbm,
             ),
             sync: Some(
-                dba_sync_dbm as unsafe extern "C" fn(*mut dba_info) -> zend_result,
+                dba_sync_dbm,
             ),
             info: Some(
                 dba_info_dbm
-                    as unsafe extern "C" fn(
-                        *const dba_handler,
-                        *mut dba_info,
-                    ) -> *mut ::core::ffi::c_char,
+                   ,
             ),
         },
         dba_handler {
@@ -2008,63 +1960,42 @@ static mut handler: [dba_handler; 12] = unsafe {
                 | 0x4 as ::core::ffi::c_int | 0x8 as ::core::ffi::c_int,
             open: Some(
                 dba_open_ndbm
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut *const ::core::ffi::c_char,
-                    ) -> zend_result,
+                   ,
             ),
-            close: Some(dba_close_ndbm as unsafe extern "C" fn(*mut dba_info) -> ()),
+            close: Some(dba_close_ndbm),
             fetch: Some(
                 dba_fetch_ndbm
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                        ::core::ffi::c_int,
-                    ) -> *mut zend_string,
+                   ,
             ),
             update: Some(
                 dba_update_ndbm
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                        *mut zend_string,
-                        ::core::ffi::c_int,
-                    ) -> zend_result,
+                   ,
             ),
             exists: Some(
                 dba_exists_ndbm
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                    ) -> zend_result,
+                   ,
             ),
             delete: Some(
                 dba_delete_ndbm
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                    ) -> zend_result,
+                   ,
             ),
             firstkey: Some(
                 dba_firstkey_ndbm
-                    as unsafe extern "C" fn(*mut dba_info) -> *mut zend_string,
+                   ,
             ),
             nextkey: Some(
                 dba_nextkey_ndbm
-                    as unsafe extern "C" fn(*mut dba_info) -> *mut zend_string,
+                   ,
             ),
             optimize: Some(
-                dba_optimize_ndbm as unsafe extern "C" fn(*mut dba_info) -> zend_result,
+                dba_optimize_ndbm,
             ),
             sync: Some(
-                dba_sync_ndbm as unsafe extern "C" fn(*mut dba_info) -> zend_result,
+                dba_sync_ndbm,
             ),
             info: Some(
                 dba_info_ndbm
-                    as unsafe extern "C" fn(
-                        *const dba_handler,
-                        *mut dba_info,
-                    ) -> *mut ::core::ffi::c_char,
+                   ,
             ),
         },
         dba_handler {
@@ -2074,63 +2005,42 @@ static mut handler: [dba_handler; 12] = unsafe {
                     | 0x4 as ::core::ffi::c_int | 0x8 as ::core::ffi::c_int),
             open: Some(
                 dba_open_cdb
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut *const ::core::ffi::c_char,
-                    ) -> zend_result,
+                   ,
             ),
-            close: Some(dba_close_cdb as unsafe extern "C" fn(*mut dba_info) -> ()),
+            close: Some(dba_close_cdb),
             fetch: Some(
                 dba_fetch_cdb
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                        ::core::ffi::c_int,
-                    ) -> *mut zend_string,
+                   ,
             ),
             update: Some(
                 dba_update_cdb
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                        *mut zend_string,
-                        ::core::ffi::c_int,
-                    ) -> zend_result,
+                   ,
             ),
             exists: Some(
                 dba_exists_cdb
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                    ) -> zend_result,
+                   ,
             ),
             delete: Some(
                 dba_delete_cdb
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                    ) -> zend_result,
+                   ,
             ),
             firstkey: Some(
                 dba_firstkey_cdb
-                    as unsafe extern "C" fn(*mut dba_info) -> *mut zend_string,
+                   ,
             ),
             nextkey: Some(
                 dba_nextkey_cdb
-                    as unsafe extern "C" fn(*mut dba_info) -> *mut zend_string,
+                   ,
             ),
             optimize: Some(
-                dba_optimize_cdb as unsafe extern "C" fn(*mut dba_info) -> zend_result,
+                dba_optimize_cdb,
             ),
             sync: Some(
-                dba_sync_cdb as unsafe extern "C" fn(*mut dba_info) -> zend_result,
+                dba_sync_cdb,
             ),
             info: Some(
                 dba_info_cdb
-                    as unsafe extern "C" fn(
-                        *const dba_handler,
-                        *mut dba_info,
-                    ) -> *mut ::core::ffi::c_char,
+                   ,
             ),
         },
         dba_handler {
@@ -2140,63 +2050,42 @@ static mut handler: [dba_handler; 12] = unsafe {
                     | 0x4 as ::core::ffi::c_int | 0x8 as ::core::ffi::c_int),
             open: Some(
                 dba_open_cdb
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut *const ::core::ffi::c_char,
-                    ) -> zend_result,
+                   ,
             ),
-            close: Some(dba_close_cdb as unsafe extern "C" fn(*mut dba_info) -> ()),
+            close: Some(dba_close_cdb),
             fetch: Some(
                 dba_fetch_cdb
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                        ::core::ffi::c_int,
-                    ) -> *mut zend_string,
+                   ,
             ),
             update: Some(
                 dba_update_cdb
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                        *mut zend_string,
-                        ::core::ffi::c_int,
-                    ) -> zend_result,
+                   ,
             ),
             exists: Some(
                 dba_exists_cdb
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                    ) -> zend_result,
+                   ,
             ),
             delete: Some(
                 dba_delete_cdb
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                    ) -> zend_result,
+                   ,
             ),
             firstkey: Some(
                 dba_firstkey_cdb
-                    as unsafe extern "C" fn(*mut dba_info) -> *mut zend_string,
+                   ,
             ),
             nextkey: Some(
                 dba_nextkey_cdb
-                    as unsafe extern "C" fn(*mut dba_info) -> *mut zend_string,
+                   ,
             ),
             optimize: Some(
-                dba_optimize_cdb as unsafe extern "C" fn(*mut dba_info) -> zend_result,
+                dba_optimize_cdb,
             ),
             sync: Some(
-                dba_sync_cdb as unsafe extern "C" fn(*mut dba_info) -> zend_result,
+                dba_sync_cdb,
             ),
             info: Some(
                 dba_info_cdb
-                    as unsafe extern "C" fn(
-                        *const dba_handler,
-                        *mut dba_info,
-                    ) -> *mut ::core::ffi::c_char,
+                   ,
             ),
         },
         dba_handler {
@@ -2205,63 +2094,42 @@ static mut handler: [dba_handler; 12] = unsafe {
                 | 0x4 as ::core::ffi::c_int | 0x8 as ::core::ffi::c_int,
             open: Some(
                 dba_open_db1
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut *const ::core::ffi::c_char,
-                    ) -> zend_result,
+                   ,
             ),
-            close: Some(dba_close_db1 as unsafe extern "C" fn(*mut dba_info) -> ()),
+            close: Some(dba_close_db1),
             fetch: Some(
                 dba_fetch_db1
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                        ::core::ffi::c_int,
-                    ) -> *mut zend_string,
+                   ,
             ),
             update: Some(
                 dba_update_db1
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                        *mut zend_string,
-                        ::core::ffi::c_int,
-                    ) -> zend_result,
+                   ,
             ),
             exists: Some(
                 dba_exists_db1
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                    ) -> zend_result,
+                   ,
             ),
             delete: Some(
                 dba_delete_db1
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                    ) -> zend_result,
+                   ,
             ),
             firstkey: Some(
                 dba_firstkey_db1
-                    as unsafe extern "C" fn(*mut dba_info) -> *mut zend_string,
+                   ,
             ),
             nextkey: Some(
                 dba_nextkey_db1
-                    as unsafe extern "C" fn(*mut dba_info) -> *mut zend_string,
+                   ,
             ),
             optimize: Some(
-                dba_optimize_db1 as unsafe extern "C" fn(*mut dba_info) -> zend_result,
+                dba_optimize_db1,
             ),
             sync: Some(
-                dba_sync_db1 as unsafe extern "C" fn(*mut dba_info) -> zend_result,
+                dba_sync_db1,
             ),
             info: Some(
                 dba_info_db1
-                    as unsafe extern "C" fn(
-                        *const dba_handler,
-                        *mut dba_info,
-                    ) -> *mut ::core::ffi::c_char,
+                   ,
             ),
         },
         dba_handler {
@@ -2270,63 +2138,42 @@ static mut handler: [dba_handler; 12] = unsafe {
                 | 0x4 as ::core::ffi::c_int | 0x8 as ::core::ffi::c_int,
             open: Some(
                 dba_open_db4
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut *const ::core::ffi::c_char,
-                    ) -> zend_result,
+                   ,
             ),
-            close: Some(dba_close_db4 as unsafe extern "C" fn(*mut dba_info) -> ()),
+            close: Some(dba_close_db4),
             fetch: Some(
                 dba_fetch_db4
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                        ::core::ffi::c_int,
-                    ) -> *mut zend_string,
+                   ,
             ),
             update: Some(
                 dba_update_db4
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                        *mut zend_string,
-                        ::core::ffi::c_int,
-                    ) -> zend_result,
+                   ,
             ),
             exists: Some(
                 dba_exists_db4
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                    ) -> zend_result,
+                   ,
             ),
             delete: Some(
                 dba_delete_db4
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                    ) -> zend_result,
+                   ,
             ),
             firstkey: Some(
                 dba_firstkey_db4
-                    as unsafe extern "C" fn(*mut dba_info) -> *mut zend_string,
+                   ,
             ),
             nextkey: Some(
                 dba_nextkey_db4
-                    as unsafe extern "C" fn(*mut dba_info) -> *mut zend_string,
+                   ,
             ),
             optimize: Some(
-                dba_optimize_db4 as unsafe extern "C" fn(*mut dba_info) -> zend_result,
+                dba_optimize_db4,
             ),
             sync: Some(
-                dba_sync_db4 as unsafe extern "C" fn(*mut dba_info) -> zend_result,
+                dba_sync_db4,
             ),
             info: Some(
                 dba_info_db4
-                    as unsafe extern "C" fn(
-                        *const dba_handler,
-                        *mut dba_info,
-                    ) -> *mut ::core::ffi::c_char,
+                   ,
             ),
         },
         dba_handler {
@@ -2337,64 +2184,43 @@ static mut handler: [dba_handler; 12] = unsafe {
                 | 0x50 as ::core::ffi::c_int,
             open: Some(
                 dba_open_inifile
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut *const ::core::ffi::c_char,
-                    ) -> zend_result,
+                   ,
             ),
-            close: Some(dba_close_inifile as unsafe extern "C" fn(*mut dba_info) -> ()),
+            close: Some(dba_close_inifile),
             fetch: Some(
                 dba_fetch_inifile
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                        ::core::ffi::c_int,
-                    ) -> *mut zend_string,
+                   ,
             ),
             update: Some(
                 dba_update_inifile
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                        *mut zend_string,
-                        ::core::ffi::c_int,
-                    ) -> zend_result,
+                   ,
             ),
             exists: Some(
                 dba_exists_inifile
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                    ) -> zend_result,
+                   ,
             ),
             delete: Some(
                 dba_delete_inifile
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                    ) -> zend_result,
+                   ,
             ),
             firstkey: Some(
                 dba_firstkey_inifile
-                    as unsafe extern "C" fn(*mut dba_info) -> *mut zend_string,
+                   ,
             ),
             nextkey: Some(
                 dba_nextkey_inifile
-                    as unsafe extern "C" fn(*mut dba_info) -> *mut zend_string,
+                   ,
             ),
             optimize: Some(
                 dba_optimize_inifile
-                    as unsafe extern "C" fn(*mut dba_info) -> zend_result,
+                   ,
             ),
             sync: Some(
-                dba_sync_inifile as unsafe extern "C" fn(*mut dba_info) -> zend_result,
+                dba_sync_inifile,
             ),
             info: Some(
                 dba_info_inifile
-                    as unsafe extern "C" fn(
-                        *const dba_handler,
-                        *mut dba_info,
-                    ) -> *mut ::core::ffi::c_char,
+                   ,
             ),
         },
         dba_handler {
@@ -2405,64 +2231,43 @@ static mut handler: [dba_handler; 12] = unsafe {
                 | 0xd0 as ::core::ffi::c_int,
             open: Some(
                 dba_open_flatfile
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut *const ::core::ffi::c_char,
-                    ) -> zend_result,
+                   ,
             ),
-            close: Some(dba_close_flatfile as unsafe extern "C" fn(*mut dba_info) -> ()),
+            close: Some(dba_close_flatfile),
             fetch: Some(
                 dba_fetch_flatfile
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                        ::core::ffi::c_int,
-                    ) -> *mut zend_string,
+                   ,
             ),
             update: Some(
                 dba_update_flatfile
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                        *mut zend_string,
-                        ::core::ffi::c_int,
-                    ) -> zend_result,
+                   ,
             ),
             exists: Some(
                 dba_exists_flatfile
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                    ) -> zend_result,
+                   ,
             ),
             delete: Some(
                 dba_delete_flatfile
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                    ) -> zend_result,
+                   ,
             ),
             firstkey: Some(
                 dba_firstkey_flatfile
-                    as unsafe extern "C" fn(*mut dba_info) -> *mut zend_string,
+                   ,
             ),
             nextkey: Some(
                 dba_nextkey_flatfile
-                    as unsafe extern "C" fn(*mut dba_info) -> *mut zend_string,
+                   ,
             ),
             optimize: Some(
                 dba_optimize_flatfile
-                    as unsafe extern "C" fn(*mut dba_info) -> zend_result,
+                   ,
             ),
             sync: Some(
-                dba_sync_flatfile as unsafe extern "C" fn(*mut dba_info) -> zend_result,
+                dba_sync_flatfile,
             ),
             info: Some(
                 dba_info_flatfile
-                    as unsafe extern "C" fn(
-                        *const dba_handler,
-                        *mut dba_info,
-                    ) -> *mut ::core::ffi::c_char,
+                   ,
             ),
         },
         dba_handler {
@@ -2471,63 +2276,42 @@ static mut handler: [dba_handler; 12] = unsafe {
                 | 0x4 as ::core::ffi::c_int | 0x8 as ::core::ffi::c_int,
             open: Some(
                 dba_open_tcadb
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut *const ::core::ffi::c_char,
-                    ) -> zend_result,
+                   ,
             ),
-            close: Some(dba_close_tcadb as unsafe extern "C" fn(*mut dba_info) -> ()),
+            close: Some(dba_close_tcadb),
             fetch: Some(
                 dba_fetch_tcadb
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                        ::core::ffi::c_int,
-                    ) -> *mut zend_string,
+                   ,
             ),
             update: Some(
                 dba_update_tcadb
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                        *mut zend_string,
-                        ::core::ffi::c_int,
-                    ) -> zend_result,
+                   ,
             ),
             exists: Some(
                 dba_exists_tcadb
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                    ) -> zend_result,
+                   ,
             ),
             delete: Some(
                 dba_delete_tcadb
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                    ) -> zend_result,
+                   ,
             ),
             firstkey: Some(
                 dba_firstkey_tcadb
-                    as unsafe extern "C" fn(*mut dba_info) -> *mut zend_string,
+                   ,
             ),
             nextkey: Some(
                 dba_nextkey_tcadb
-                    as unsafe extern "C" fn(*mut dba_info) -> *mut zend_string,
+                   ,
             ),
             optimize: Some(
-                dba_optimize_tcadb as unsafe extern "C" fn(*mut dba_info) -> zend_result,
+                dba_optimize_tcadb,
             ),
             sync: Some(
-                dba_sync_tcadb as unsafe extern "C" fn(*mut dba_info) -> zend_result,
+                dba_sync_tcadb,
             ),
             info: Some(
                 dba_info_tcadb
-                    as unsafe extern "C" fn(
-                        *const dba_handler,
-                        *mut dba_info,
-                    ) -> *mut ::core::ffi::c_char,
+                   ,
             ),
         },
         dba_handler {
@@ -2535,63 +2319,42 @@ static mut handler: [dba_handler; 12] = unsafe {
             flags: 0 as ::core::ffi::c_int,
             open: Some(
                 dba_open_lmdb
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut *const ::core::ffi::c_char,
-                    ) -> zend_result,
+                   ,
             ),
-            close: Some(dba_close_lmdb as unsafe extern "C" fn(*mut dba_info) -> ()),
+            close: Some(dba_close_lmdb),
             fetch: Some(
                 dba_fetch_lmdb
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                        ::core::ffi::c_int,
-                    ) -> *mut zend_string,
+                   ,
             ),
             update: Some(
                 dba_update_lmdb
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                        *mut zend_string,
-                        ::core::ffi::c_int,
-                    ) -> zend_result,
+                   ,
             ),
             exists: Some(
                 dba_exists_lmdb
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                    ) -> zend_result,
+                   ,
             ),
             delete: Some(
                 dba_delete_lmdb
-                    as unsafe extern "C" fn(
-                        *mut dba_info,
-                        *mut zend_string,
-                    ) -> zend_result,
+                   ,
             ),
             firstkey: Some(
                 dba_firstkey_lmdb
-                    as unsafe extern "C" fn(*mut dba_info) -> *mut zend_string,
+                   ,
             ),
             nextkey: Some(
                 dba_nextkey_lmdb
-                    as unsafe extern "C" fn(*mut dba_info) -> *mut zend_string,
+                   ,
             ),
             optimize: Some(
-                dba_optimize_lmdb as unsafe extern "C" fn(*mut dba_info) -> zend_result,
+                dba_optimize_lmdb,
             ),
             sync: Some(
-                dba_sync_lmdb as unsafe extern "C" fn(*mut dba_info) -> zend_result,
+                dba_sync_lmdb,
             ),
             info: Some(
                 dba_info_lmdb
-                    as unsafe extern "C" fn(
-                        *const dba_handler,
-                        *mut dba_info,
-                    ) -> *mut ::core::ffi::c_char,
+                   ,
             ),
         },
         dba_handler {
@@ -2889,7 +2652,7 @@ pub unsafe extern "C" fn zm_startup_dba(
     // INI_INIT, like the other extensions.
     le_pdb = zend_register_list_destructors_ex(
         None,
-        Some(close_pconnection as unsafe extern "C" fn(*mut zend_resource) -> ()),
+        Some(close_pconnection),
         b"dba persistent\0" as *const u8 as *const ::core::ffi::c_char,
         module_number,
     );
@@ -2897,8 +2660,8 @@ pub unsafe extern "C" fn zm_startup_dba(
     dba_connection_ce = register_class_Dba_Connection();
     (*dba_connection_ce).c2rust_unnamed_0.create_object = Some(
         dba_connection_create_object
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dba_connection_ce).default_object_handlers = &raw mut dba_connection_object_handlers;
     memcpy(
         &raw mut dba_connection_object_handlers as *mut ::core::ffi::c_void,
@@ -2908,25 +2671,21 @@ pub unsafe extern "C" fn zm_startup_dba(
     dba_connection_object_handlers.offset = 16 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
     dba_connection_object_handlers.free_obj = Some(
-        dba_connection_free_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        dba_connection_free_obj,
+    );
     dba_connection_object_handlers.get_constructor = Some(
         dba_connection_get_constructor
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_function,
-    ) as zend_object_get_constructor_t;
+           ,
+    );
     dba_connection_object_handlers.clone_obj = None;
     dba_connection_object_handlers.cast_object = Some(
         dba_connection_cast_object
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> zend_result,
-    ) as zend_object_cast_t;
+           ,
+    );
     dba_connection_object_handlers.compare = Some(
         zend_objects_not_comparable
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
     return SUCCESS;
 }
 #[no_mangle]
@@ -4016,10 +3775,7 @@ pub unsafe extern "C" fn zif_dba_close(
             &raw mut executor_globals.persistent_list,
             Some(
                 remove_pconnection_from_list
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        *mut ::core::ffi::c_void,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             info as *mut ::core::ffi::c_void,
         );
@@ -5581,14 +5337,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"dba.default_handler\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateDefaultHandler
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: &raw mut dba_globals as *mut ::core::ffi::c_void,

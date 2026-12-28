@@ -548,8 +548,8 @@ pub unsafe extern "C" fn fpm_request_check_timed_out(
             );
             (*child).slow_logged = proc_0.accepted;
             (*child).tracer = Some(
-                fpm_php_trace as unsafe extern "C" fn(*mut fpm_child_s) -> (),
-            ) as Option<unsafe extern "C" fn(*mut fpm_child_s) -> ()>;
+                fpm_php_trace,
+            );
             fpm_trace_signal((*child).pid);
             zlog_ex(
                 b"fpm_request_check_timed_out\0" as *const u8

@@ -333,7 +333,7 @@ unsafe extern "C" fn run_static_initializers() {
                 Option<unsafe extern "C" fn(*mut PHP_SNEFRU_CTX, *mut HashTable) -> ()>,
                 php_hash_init_func_t,
             >(Some(
-                PHP_SNEFRUInit as unsafe extern "C" fn(*mut PHP_SNEFRU_CTX, *mut HashTable) -> (),
+                PHP_SNEFRUInit,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -346,42 +346,26 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_SNEFRUUpdate
-                    as unsafe extern "C" fn(
-                        *mut PHP_SNEFRU_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_SNEFRU_CTX) -> ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_SNEFRUFinal
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_SNEFRU_CTX) -> (),
+                   ,
             )),
             hash_copy: Some(
                 php_hash_copy
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        *const ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> zend_result,
+                   ,
             ),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_snefru_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_SNEFRU_SPEC.as_ptr(),
             digest_size: 32 as size_t,

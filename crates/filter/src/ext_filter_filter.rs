@@ -1690,12 +1690,7 @@ static mut filter_list: [filter_list_entry; 21] = unsafe {
             id: FILTER_VALIDATE_INT,
             function: Some(
                 php_filter_int
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        zend_long,
-                        *mut zval,
-                        *mut ::core::ffi::c_char,
-                    ) -> zend_result,
+                   ,
             ),
         },
         filter_list_entry {
@@ -1703,12 +1698,7 @@ static mut filter_list: [filter_list_entry; 21] = unsafe {
             id: FILTER_VALIDATE_BOOL,
             function: Some(
                 php_filter_boolean
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        zend_long,
-                        *mut zval,
-                        *mut ::core::ffi::c_char,
-                    ) -> zend_result,
+                   ,
             ),
         },
         filter_list_entry {
@@ -1716,12 +1706,7 @@ static mut filter_list: [filter_list_entry; 21] = unsafe {
             id: FILTER_VALIDATE_FLOAT,
             function: Some(
                 php_filter_float
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        zend_long,
-                        *mut zval,
-                        *mut ::core::ffi::c_char,
-                    ) -> zend_result,
+                   ,
             ),
         },
         filter_list_entry {
@@ -1729,12 +1714,7 @@ static mut filter_list: [filter_list_entry; 21] = unsafe {
             id: FILTER_VALIDATE_REGEXP,
             function: Some(
                 php_filter_validate_regexp
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        zend_long,
-                        *mut zval,
-                        *mut ::core::ffi::c_char,
-                    ) -> zend_result,
+                   ,
             ),
         },
         filter_list_entry {
@@ -1742,12 +1722,7 @@ static mut filter_list: [filter_list_entry; 21] = unsafe {
             id: FILTER_VALIDATE_DOMAIN,
             function: Some(
                 php_filter_validate_domain
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        zend_long,
-                        *mut zval,
-                        *mut ::core::ffi::c_char,
-                    ) -> zend_result,
+                   ,
             ),
         },
         filter_list_entry {
@@ -1755,12 +1730,7 @@ static mut filter_list: [filter_list_entry; 21] = unsafe {
             id: FILTER_VALIDATE_URL,
             function: Some(
                 php_filter_validate_url
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        zend_long,
-                        *mut zval,
-                        *mut ::core::ffi::c_char,
-                    ) -> zend_result,
+                   ,
             ),
         },
         filter_list_entry {
@@ -1768,12 +1738,7 @@ static mut filter_list: [filter_list_entry; 21] = unsafe {
             id: FILTER_VALIDATE_EMAIL,
             function: Some(
                 php_filter_validate_email
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        zend_long,
-                        *mut zval,
-                        *mut ::core::ffi::c_char,
-                    ) -> zend_result,
+                   ,
             ),
         },
         filter_list_entry {
@@ -1781,12 +1746,7 @@ static mut filter_list: [filter_list_entry; 21] = unsafe {
             id: FILTER_VALIDATE_IP,
             function: Some(
                 php_filter_validate_ip
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        zend_long,
-                        *mut zval,
-                        *mut ::core::ffi::c_char,
-                    ) -> zend_result,
+                   ,
             ),
         },
         filter_list_entry {
@@ -1794,12 +1754,7 @@ static mut filter_list: [filter_list_entry; 21] = unsafe {
             id: FILTER_VALIDATE_MAC,
             function: Some(
                 php_filter_validate_mac
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        zend_long,
-                        *mut zval,
-                        *mut ::core::ffi::c_char,
-                    ) -> zend_result,
+                   ,
             ),
         },
         filter_list_entry {
@@ -1807,12 +1762,7 @@ static mut filter_list: [filter_list_entry; 21] = unsafe {
             id: FILTER_SANITIZE_STRING,
             function: Some(
                 php_filter_string
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        zend_long,
-                        *mut zval,
-                        *mut ::core::ffi::c_char,
-                    ) -> zend_result,
+                   ,
             ),
         },
         filter_list_entry {
@@ -1820,12 +1770,7 @@ static mut filter_list: [filter_list_entry; 21] = unsafe {
             id: FILTER_SANITIZE_STRING,
             function: Some(
                 php_filter_string
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        zend_long,
-                        *mut zval,
-                        *mut ::core::ffi::c_char,
-                    ) -> zend_result,
+                   ,
             ),
         },
         filter_list_entry {
@@ -1833,12 +1778,7 @@ static mut filter_list: [filter_list_entry; 21] = unsafe {
             id: FILTER_SANITIZE_ENCODED,
             function: Some(
                 php_filter_encoded
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        zend_long,
-                        *mut zval,
-                        *mut ::core::ffi::c_char,
-                    ) -> zend_result,
+                   ,
             ),
         },
         filter_list_entry {
@@ -1846,12 +1786,7 @@ static mut filter_list: [filter_list_entry; 21] = unsafe {
             id: FILTER_SANITIZE_SPECIAL_CHARS,
             function: Some(
                 php_filter_special_chars
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        zend_long,
-                        *mut zval,
-                        *mut ::core::ffi::c_char,
-                    ) -> zend_result,
+                   ,
             ),
         },
         filter_list_entry {
@@ -1859,12 +1794,7 @@ static mut filter_list: [filter_list_entry; 21] = unsafe {
             id: FILTER_SANITIZE_FULL_SPECIAL_CHARS,
             function: Some(
                 php_filter_full_special_chars
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        zend_long,
-                        *mut zval,
-                        *mut ::core::ffi::c_char,
-                    ) -> zend_result,
+                   ,
             ),
         },
         filter_list_entry {
@@ -1872,12 +1802,7 @@ static mut filter_list: [filter_list_entry; 21] = unsafe {
             id: FILTER_UNSAFE_RAW,
             function: Some(
                 php_filter_unsafe_raw
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        zend_long,
-                        *mut zval,
-                        *mut ::core::ffi::c_char,
-                    ) -> zend_result,
+                   ,
             ),
         },
         filter_list_entry {
@@ -1885,12 +1810,7 @@ static mut filter_list: [filter_list_entry; 21] = unsafe {
             id: FILTER_SANITIZE_EMAIL,
             function: Some(
                 php_filter_email
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        zend_long,
-                        *mut zval,
-                        *mut ::core::ffi::c_char,
-                    ) -> zend_result,
+                   ,
             ),
         },
         filter_list_entry {
@@ -1898,12 +1818,7 @@ static mut filter_list: [filter_list_entry; 21] = unsafe {
             id: FILTER_SANITIZE_URL,
             function: Some(
                 php_filter_url
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        zend_long,
-                        *mut zval,
-                        *mut ::core::ffi::c_char,
-                    ) -> zend_result,
+                   ,
             ),
         },
         filter_list_entry {
@@ -1911,12 +1826,7 @@ static mut filter_list: [filter_list_entry; 21] = unsafe {
             id: FILTER_SANITIZE_NUMBER_INT,
             function: Some(
                 php_filter_number_int
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        zend_long,
-                        *mut zval,
-                        *mut ::core::ffi::c_char,
-                    ) -> zend_result,
+                   ,
             ),
         },
         filter_list_entry {
@@ -1924,12 +1834,7 @@ static mut filter_list: [filter_list_entry; 21] = unsafe {
             id: FILTER_SANITIZE_NUMBER_FLOAT,
             function: Some(
                 php_filter_number_float
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        zend_long,
-                        *mut zval,
-                        *mut ::core::ffi::c_char,
-                    ) -> zend_result,
+                   ,
             ),
         },
         filter_list_entry {
@@ -1937,12 +1842,7 @@ static mut filter_list: [filter_list_entry; 21] = unsafe {
             id: FILTER_SANITIZE_ADD_SLASHES,
             function: Some(
                 php_filter_add_slashes
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        zend_long,
-                        *mut zval,
-                        *mut ::core::ffi::c_char,
-                    ) -> zend_result,
+                   ,
             ),
         },
         filter_list_entry {
@@ -1950,12 +1850,7 @@ static mut filter_list: [filter_list_entry; 21] = unsafe {
             id: FILTER_CALLBACK,
             function: Some(
                 php_filter_callback
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        zend_long,
-                        *mut zval,
-                        *mut ::core::ffi::c_char,
-                    ) -> zend_result,
+                   ,
             ),
         },
     ]
@@ -1981,28 +1876,19 @@ pub static mut filter_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_filter
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_filter
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_startup_func: None,
         request_shutdown_func: Some(
             zm_deactivate_filter
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         info_func: Some(
-            zm_info_filter as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_filter,
         ),
         version: PHP_FILTER_VERSION.as_ptr(),
         globals_size: 0 as size_t,
@@ -2114,15 +2000,9 @@ pub unsafe extern "C" fn zm_startup_filter(
     sapi_register_input_filter(
         Some(
             php_sapi_filter
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    *const ::core::ffi::c_char,
-                    *mut *mut ::core::ffi::c_char,
-                    size_t,
-                    *mut size_t,
-                ) -> ::core::ffi::c_uint,
+               ,
         ),
-        Some(php_sapi_filter_init as unsafe extern "C" fn() -> ::core::ffi::c_uint),
+        Some(php_sapi_filter_init),
     );
     php_filter_exception_ce = register_class_Filter_FilterException(zend_ce_exception);
     php_filter_failed_exception_ce = register_class_Filter_FilterFailedException(
@@ -5057,14 +4937,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"filter.default\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 UpdateDefaultFilter
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 80 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut filter_globals as *mut ::core::ffi::c_void,
@@ -5082,14 +4955,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"filter.default_flags\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateFlags
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),

@@ -4813,9 +4813,7 @@ unsafe extern "C" fn dom_node_is_equal_node_common(
                 {
                     if !dom_get_node_ce(modern).is_null() {
                         _error = &raw mut (*(*(dom_get_node_ce
-                            as unsafe extern "C" fn(
-                                bool,
-                            ) -> *mut zend_class_entry)(modern))
+                           )(modern))
                             .name)
                             .val as *mut ::core::ffi::c_char;
                         _error_code = if true {
@@ -5897,11 +5895,7 @@ unsafe extern "C" fn dom_canonicalization(
                         docp,
                         Some(
                             dom_canonicalize_node_parent_lookup_cb
-                                as unsafe extern "C" fn(
-                                    *mut ::core::ffi::c_void,
-                                    xmlNodePtr,
-                                    xmlNodePtr,
-                                ) -> ::core::ffi::c_int,
+                               ,
                         ),
                         nodep as *mut ::core::ffi::c_void,
                         exclusive as ::core::ffi::c_int,

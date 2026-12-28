@@ -1887,22 +1887,16 @@ pub static mut bcmath_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_bcmath
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_bcmath
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_startup_func: None,
         request_shutdown_func: None,
         info_func: Some(
-            zm_info_bcmath as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_bcmath,
         ),
         version: PHP_BCMATH_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_bcmath_globals>() as size_t,
@@ -1914,7 +1908,7 @@ pub static mut bcmath_module_entry: zend_module_entry = unsafe {
         >(
             Some(
                 zm_globals_ctor_bcmath
-                    as unsafe extern "C" fn(*mut zend_bcmath_globals) -> (),
+                   ,
             ),
         ),
         globals_dtor: ::core::mem::transmute::<
@@ -1923,7 +1917,7 @@ pub static mut bcmath_module_entry: zend_module_entry = unsafe {
         >(
             Some(
                 zm_globals_dtor_bcmath
-                    as unsafe extern "C" fn(*mut zend_bcmath_globals) -> (),
+                   ,
             ),
         ),
         post_deactivate_func: None,
@@ -4835,8 +4829,8 @@ unsafe extern "C" fn bcmath_number_register_class() {
     bcmath_number_ce = register_class_BcMath_Number(zend_ce_stringable);
     (*bcmath_number_ce).c2rust_unnamed_0.create_object = Some(
         bcmath_number_create
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*bcmath_number_ce).default_object_handlers = &raw mut bcmath_number_obj_handlers;
     memcpy(
         &raw mut bcmath_number_obj_handlers as *mut ::core::ffi::c_void,
@@ -4845,84 +4839,47 @@ unsafe extern "C" fn bcmath_number_register_class() {
     );
     bcmath_number_obj_handlers.offset = 24 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     bcmath_number_obj_handlers.free_obj = Some(
-        bcmath_number_free as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        bcmath_number_free,
+    );
     bcmath_number_obj_handlers.clone_obj = Some(
-        bcmath_number_clone as unsafe extern "C" fn(*mut zend_object) -> *mut zend_object,
-    ) as zend_object_clone_obj_t;
+        bcmath_number_clone,
+    );
     bcmath_number_obj_handlers.do_operation = Some(
         bcmath_number_do_operation
-            as unsafe extern "C" fn(
-                uint8_t,
-                *mut zval,
-                *mut zval,
-                *mut zval,
-            ) -> zend_result,
-    ) as zend_object_do_operation_t;
+           ,
+    );
     bcmath_number_obj_handlers.compare = Some(
         bcmath_number_compare
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
     bcmath_number_obj_handlers.write_property = Some(
         bcmath_number_write_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut zval,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_write_property_t;
+           ,
+    );
     bcmath_number_obj_handlers.unset_property = Some(
         bcmath_number_unset_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut *mut ::core::ffi::c_void,
-            ) -> (),
-    ) as zend_object_unset_property_t;
+           ,
+    );
     bcmath_number_obj_handlers.has_property = Some(
         bcmath_number_has_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_property_t;
+           ,
+    );
     bcmath_number_obj_handlers.read_property = Some(
         bcmath_number_read_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_property_t;
+           ,
+    );
     bcmath_number_obj_handlers.get_property_ptr_ptr = Some(
         bcmath_number_get_property_ptr_ptr
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_get_property_ptr_ptr_t;
+           ,
+    );
     bcmath_number_obj_handlers.get_properties_for = Some(
         bcmath_number_get_properties_for
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                zend_prop_purpose,
-            ) -> *mut HashTable,
-    ) as zend_object_get_properties_for_t;
+           ,
+    );
     bcmath_number_obj_handlers.cast_object = Some(
         bcmath_number_cast_object
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> zend_result,
-    ) as zend_object_cast_t;
+           ,
+    );
 }
 #[inline(always)]
 unsafe extern "C" fn bcmath_number_add_internal(
@@ -10271,14 +10228,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"bcmath.scale\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateScale
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 24 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut bcmath_globals as *mut ::core::ffi::c_void,

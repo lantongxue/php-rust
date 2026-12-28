@@ -1532,8 +1532,8 @@ pub unsafe extern "C" fn zim_EventBufferEvent___construct(
     if fci_read.size != 0 as size_t {
         read_cb = Some(
             bevent_read_cb
-                as unsafe extern "C" fn(*mut bufferevent, *mut ::core::ffi::c_void) -> (),
-        ) as bufferevent_data_cb;
+               ,
+        );
         php_event_replace_callback(
             &raw mut (*bev).cb_read,
             &raw mut fci_read.function_name,
@@ -1545,8 +1545,8 @@ pub unsafe extern "C" fn zim_EventBufferEvent___construct(
     if fci_write.size != 0 as size_t {
         write_cb = Some(
             bevent_write_cb
-                as unsafe extern "C" fn(*mut bufferevent, *mut ::core::ffi::c_void) -> (),
-        ) as bufferevent_data_cb;
+               ,
+        );
         php_event_replace_callback(
             &raw mut (*bev).cb_write,
             &raw mut fci_write.function_name,
@@ -1558,12 +1558,8 @@ pub unsafe extern "C" fn zim_EventBufferEvent___construct(
     if fci_event.size != 0 as size_t {
         event_cb = Some(
             bevent_event_cb
-                as unsafe extern "C" fn(
-                    *mut bufferevent,
-                    ::core::ffi::c_short,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
-        ) as bufferevent_event_cb;
+               ,
+        );
         php_event_replace_callback(
             &raw mut (*bev).cb_event,
             &raw mut fci_event.function_name,
@@ -2100,8 +2096,8 @@ pub unsafe extern "C" fn zim_EventBufferEvent_setCallbacks(
     if fci_read.size != 0 as size_t {
         read_cb = Some(
             bevent_read_cb
-                as unsafe extern "C" fn(*mut bufferevent, *mut ::core::ffi::c_void) -> (),
-        ) as bufferevent_data_cb;
+               ,
+        );
         php_event_replace_callback(
             &raw mut (*bev).cb_read,
             &raw mut fci_read.function_name,
@@ -2113,8 +2109,8 @@ pub unsafe extern "C" fn zim_EventBufferEvent_setCallbacks(
     if fci_write.size != 0 as size_t {
         write_cb = Some(
             bevent_write_cb
-                as unsafe extern "C" fn(*mut bufferevent, *mut ::core::ffi::c_void) -> (),
-        ) as bufferevent_data_cb;
+               ,
+        );
         php_event_replace_callback(
             &raw mut (*bev).cb_write,
             &raw mut fci_write.function_name,
@@ -2126,12 +2122,8 @@ pub unsafe extern "C" fn zim_EventBufferEvent_setCallbacks(
     if fci_event.size != 0 as size_t {
         event_cb = Some(
             bevent_event_cb
-                as unsafe extern "C" fn(
-                    *mut bufferevent,
-                    ::core::ffi::c_short,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
-        ) as bufferevent_event_cb;
+               ,
+        );
         php_event_replace_callback(
             &raw mut (*bev).cb_event,
             &raw mut fci_event.function_name,

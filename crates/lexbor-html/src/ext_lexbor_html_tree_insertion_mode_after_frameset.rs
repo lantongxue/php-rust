@@ -530,11 +530,8 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_after_frameset(
             {
                 (*tree).mode = Some(
                     lxb_html_tree_insertion_mode_after_after_frameset
-                        as unsafe extern "C" fn(
-                            *mut lxb_html_tree_t,
-                            *mut lxb_html_token_t,
-                        ) -> bool,
-                ) as lxb_html_tree_insertion_mode_f;
+                       ,
+                );
                 return true_0 != 0;
             }
             return lxb_html_tree_insertion_mode_in_body(tree, token);

@@ -5393,22 +5393,16 @@ pub static mut dom_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_dom
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_dom
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_startup_func: None,
         request_shutdown_func: None,
         info_func: Some(
-            zm_info_dom as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_dom,
         ),
         version: DOM_API_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_dom_globals>() as size_t,
@@ -5419,7 +5413,7 @@ pub static mut dom_module_entry: zend_module_entry = unsafe {
             Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
         >(
             Some(
-                zm_globals_ctor_dom as unsafe extern "C" fn(*mut zend_dom_globals) -> (),
+                zm_globals_ctor_dom,
             ),
         ),
         globals_dtor: None,
@@ -5443,64 +5437,36 @@ pub unsafe extern "C" fn zm_startup_dom(
     );
     dom_object_handlers.offset = 24 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     dom_object_handlers.free_obj = Some(
-        dom_objects_free_storage as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        dom_objects_free_storage,
+    );
     dom_object_handlers.read_property = Some(
         dom_read_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_property_t;
+           ,
+    );
     dom_object_handlers.write_property = Some(
         dom_write_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut zval,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_write_property_t;
+           ,
+    );
     dom_object_handlers.get_property_ptr_ptr = Some(
         dom_get_property_ptr_ptr
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_get_property_ptr_ptr_t;
+           ,
+    );
     dom_object_handlers.unset_property = Some(
         dom_unset_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut *mut ::core::ffi::c_void,
-            ) -> (),
-    ) as zend_object_unset_property_t;
+           ,
+    );
     dom_object_handlers.clone_obj = Some(
         dom_objects_store_clone_obj
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_object,
-    ) as zend_object_clone_obj_t;
+           ,
+    );
     dom_object_handlers.has_property = Some(
         dom_property_exists
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_property_t;
+           ,
+    );
     dom_object_handlers.get_debug_info = Some(
         dom_get_debug_info
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_debug_info_t;
+           ,
+    );
     memcpy(
         &raw mut dom_modern_domimplementation_object_handlers
             as *mut ::core::ffi::c_void,
@@ -5515,8 +5481,8 @@ pub unsafe extern "C" fn zm_startup_dom(
     );
     dom_modern_element_object_handlers.clone_obj = Some(
         dom_modern_element_clone_obj
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_object,
-    ) as zend_object_clone_obj_t;
+           ,
+    );
     memcpy(
         &raw mut dom_unset_children_property_object_handlers as *mut ::core::ffi::c_void,
         &raw mut dom_object_handlers as *const ::core::ffi::c_void,
@@ -5524,33 +5490,24 @@ pub unsafe extern "C" fn zm_startup_dom(
     );
     dom_unset_children_property_object_handlers.clone_obj = Some(
         dom_clone_obj_unset_children_property
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_object,
-    ) as zend_object_clone_obj_t;
+           ,
+    );
     memcpy(
         &raw mut dom_nnodemap_object_handlers as *mut ::core::ffi::c_void,
         &raw mut dom_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
     dom_nnodemap_object_handlers.free_obj = Some(
-        dom_nnodemap_objects_free_storage as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        dom_nnodemap_objects_free_storage,
+    );
     dom_nnodemap_object_handlers.read_dimension = Some(
         dom_nodemap_read_dimension
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_dimension_t;
+           ,
+    );
     dom_nnodemap_object_handlers.has_dimension = Some(
         dom_nodemap_has_dimension
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_dimension_t;
+           ,
+    );
     dom_nnodemap_object_handlers.clone_obj = None;
     memcpy(
         &raw mut dom_nodelist_object_handlers as *mut ::core::ffi::c_void,
@@ -5559,21 +5516,12 @@ pub unsafe extern "C" fn zm_startup_dom(
     );
     dom_nodelist_object_handlers.read_dimension = Some(
         dom_nodelist_read_dimension
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_dimension_t;
+           ,
+    );
     dom_nodelist_object_handlers.has_dimension = Some(
         dom_nodelist_has_dimension
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_dimension_t;
+           ,
+    );
     memcpy(
         &raw mut dom_modern_nnodemap_object_handlers as *mut ::core::ffi::c_void,
         &raw mut dom_nnodemap_object_handlers as *const ::core::ffi::c_void,
@@ -5581,21 +5529,12 @@ pub unsafe extern "C" fn zm_startup_dom(
     );
     dom_modern_nnodemap_object_handlers.read_dimension = Some(
         dom_modern_nodemap_read_dimension
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_dimension_t;
+           ,
+    );
     dom_modern_nnodemap_object_handlers.has_dimension = Some(
         dom_modern_nodemap_has_dimension
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_dimension_t;
+           ,
+    );
     memcpy(
         &raw mut dom_modern_nodelist_object_handlers as *mut ::core::ffi::c_void,
         &raw mut dom_nodelist_object_handlers as *const ::core::ffi::c_void,
@@ -5603,21 +5542,12 @@ pub unsafe extern "C" fn zm_startup_dom(
     );
     dom_modern_nodelist_object_handlers.read_dimension = Some(
         dom_modern_nodelist_read_dimension
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_dimension_t;
+           ,
+    );
     dom_modern_nodelist_object_handlers.has_dimension = Some(
         dom_modern_nodelist_has_dimension
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_dimension_t;
+           ,
+    );
     memcpy(
         &raw mut dom_html_collection_object_handlers as *mut ::core::ffi::c_void,
         &raw mut dom_modern_nodelist_object_handlers as *const ::core::ffi::c_void,
@@ -5625,29 +5555,16 @@ pub unsafe extern "C" fn zm_startup_dom(
     );
     dom_html_collection_object_handlers.read_dimension = Some(
         dom_html_collection_read_dimension
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_dimension_t;
+           ,
+    );
     dom_html_collection_object_handlers.has_dimension = Some(
         dom_html_collection_has_dimension
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_dimension_t;
+           ,
+    );
     dom_html_collection_object_handlers.get_gc = Some(
         dom_html_collection_get_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
     memcpy(
         &raw mut dom_object_namespace_node_handlers as *mut ::core::ffi::c_void,
         &raw mut dom_object_handlers as *const ::core::ffi::c_void,
@@ -5657,12 +5574,12 @@ pub unsafe extern "C" fn zm_startup_dom(
         as ::core::ffi::c_int;
     dom_object_namespace_node_handlers.free_obj = Some(
         dom_object_namespace_node_free_storage
-            as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+           ,
+    );
     dom_object_namespace_node_handlers.clone_obj = Some(
         dom_object_namespace_node_clone_obj
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_object,
-    ) as zend_object_clone_obj_t;
+           ,
+    );
     memcpy(
         &raw mut dom_token_list_object_handlers as *mut ::core::ffi::c_void,
         &raw mut dom_object_handlers as *const ::core::ffi::c_void,
@@ -5671,26 +5588,17 @@ pub unsafe extern "C" fn zm_startup_dom(
     dom_token_list_object_handlers.offset = 96 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
     dom_token_list_object_handlers.free_obj = Some(
-        dom_token_list_free_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        dom_token_list_free_obj,
+    );
     dom_token_list_object_handlers.clone_obj = None;
     dom_token_list_object_handlers.read_dimension = Some(
         dom_token_list_read_dimension
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_dimension_t;
+           ,
+    );
     dom_token_list_object_handlers.has_dimension = Some(
         dom_token_list_has_dimension
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_dimension_t;
+           ,
+    );
     _zend_hash_init(&raw mut classes, 0 as uint32_t, None, true);
     dom_adjacent_position_class_entry = register_class_Dom_AdjacentPosition();
     dom_domexception_class_entry = register_class_DOMException(zend_ce_exception);
@@ -5701,20 +5609,20 @@ pub unsafe extern "C" fn zm_startup_dom(
     dom_domimplementation_class_entry = register_class_DOMImplementation();
     (*dom_domimplementation_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_domimplementation_class_entry).default_object_handlers = &raw mut dom_object_handlers;
     dom_modern_domimplementation_class_entry = register_class_Dom_Implementation();
     (*dom_modern_domimplementation_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_modern_domimplementation_class_entry).default_object_handlers = &raw mut dom_modern_domimplementation_object_handlers;
     dom_node_class_entry = register_class_DOMNode();
     (*dom_node_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_node_class_entry).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_node_prop_handlers,
@@ -5726,7 +5634,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_node_name_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -5742,11 +5650,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_node_value_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_node_node_value_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -5761,7 +5669,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_node_type_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -5777,7 +5685,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_parent_node_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -5793,7 +5701,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_parent_element_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -5809,7 +5717,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_child_nodes_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -5825,7 +5733,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_first_child_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -5841,7 +5749,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_last_child_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -5857,7 +5765,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_previous_sibling_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -5873,7 +5781,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_next_sibling_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -5889,7 +5797,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_attributes_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -5905,7 +5813,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_is_connected_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -5921,7 +5829,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_owner_document_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -5937,7 +5845,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_namespace_uri_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -5953,11 +5861,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_prefix_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_node_prefix_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -5972,7 +5880,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_local_name_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -5988,7 +5896,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_base_uri_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6004,11 +5912,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_text_content_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_node_text_content_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -6027,8 +5935,8 @@ pub unsafe extern "C" fn zm_startup_dom(
     dom_modern_node_class_entry = register_class_Dom_Node();
     (*dom_modern_node_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_modern_node_class_entry).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_modern_node_prop_handlers,
@@ -6040,7 +5948,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_node_type_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6056,7 +5964,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_node_name_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6072,7 +5980,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_modern_node_base_uri_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6088,7 +5996,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_is_connected_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6104,7 +6012,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_owner_document_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6120,7 +6028,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_parent_node_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6136,7 +6044,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_parent_element_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6152,7 +6060,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_modern_node_child_nodes_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6168,7 +6076,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_first_child_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6184,7 +6092,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_last_child_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6200,7 +6108,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_previous_sibling_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6216,7 +6124,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_next_sibling_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6232,7 +6140,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_node_value_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6248,7 +6156,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_text_content_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6268,8 +6176,8 @@ pub unsafe extern "C" fn zm_startup_dom(
     dom_namespace_node_class_entry = register_class_DOMNameSpaceNode();
     (*dom_namespace_node_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_objects_namespace_node_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_namespace_node_class_entry).default_object_handlers = &raw mut dom_object_namespace_node_handlers;
     _zend_hash_init(
         &raw mut dom_namespace_node_prop_handlers,
@@ -6281,7 +6189,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_node_name_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6297,7 +6205,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_node_value_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6313,7 +6221,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_node_type_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6329,7 +6237,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_prefix_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6345,7 +6253,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_local_name_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6361,7 +6269,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_namespace_uri_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6377,7 +6285,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_is_connected_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6393,7 +6301,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_owner_document_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6409,7 +6317,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_parent_node_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6425,7 +6333,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_parent_element_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6449,8 +6357,8 @@ pub unsafe extern "C" fn zm_startup_dom(
     );
     (*dom_documentfragment_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_documentfragment_class_entry).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_documentfragment_prop_handlers,
@@ -6462,7 +6370,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_first_element_child_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6478,7 +6386,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_last_element_child_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6494,7 +6402,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_child_element_count
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6523,8 +6431,8 @@ pub unsafe extern "C" fn zm_startup_dom(
     );
     (*dom_modern_documentfragment_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_modern_documentfragment_class_entry).default_object_handlers = &raw mut dom_unset_children_property_object_handlers;
     _zend_hash_init(
         &raw mut dom_modern_documentfragment_prop_handlers,
@@ -6536,7 +6444,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_children_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6552,7 +6460,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_first_element_child_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6568,7 +6476,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_last_element_child_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6584,7 +6492,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_child_element_count
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6606,11 +6514,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_text_content_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_node_text_content_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -6641,7 +6549,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_modern_document_implementation_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6657,11 +6565,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_document_document_uri_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_document_document_uri_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -6676,11 +6584,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_document_document_uri_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_document_document_uri_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -6695,11 +6603,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_document_encoding_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_html_document_encoding_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -6714,11 +6622,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_document_encoding_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_html_document_encoding_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -6733,11 +6641,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_document_encoding_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_html_document_encoding_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -6752,7 +6660,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_document_doctype_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6768,7 +6676,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_document_document_element_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6784,7 +6692,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_children_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6800,7 +6708,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_first_element_child_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6816,7 +6724,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_last_element_child_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6832,7 +6740,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_child_element_count
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6848,11 +6756,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_html_document_body_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_html_document_body_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -6867,7 +6775,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_html_document_head_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6883,11 +6791,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_html_document_title_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_html_document_title_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -6910,8 +6818,8 @@ pub unsafe extern "C" fn zm_startup_dom(
     );
     (*dom_document_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_document_class_entry).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_document_prop_handlers,
@@ -6923,7 +6831,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_document_doctype_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6939,7 +6847,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_document_implementation_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6955,7 +6863,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_document_document_element_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6971,7 +6879,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_document_actual_encoding_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -6987,11 +6895,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_document_encoding_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_document_encoding_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -7006,7 +6914,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_document_encoding_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -7022,11 +6930,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_document_standalone_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_document_standalone_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -7041,11 +6949,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_document_standalone_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_document_standalone_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -7060,11 +6968,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_document_version_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_document_version_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -7079,11 +6987,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_document_version_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_document_version_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -7098,11 +7006,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_document_strict_error_checking_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_document_strict_error_checking_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -7117,11 +7025,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_document_document_uri_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_document_document_uri_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -7136,7 +7044,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_document_config_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -7152,11 +7060,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_document_format_output_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_document_format_output_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -7171,11 +7079,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_document_validate_on_parse_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_document_validate_on_parse_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -7190,11 +7098,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_document_resolve_externals_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_document_resolve_externals_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -7209,11 +7117,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_document_preserve_whitespace_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_document_preserve_whitespace_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -7228,11 +7136,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_document_recover_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_document_recover_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -7247,11 +7155,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_document_substitute_entities_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_document_substitute_entities_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -7266,7 +7174,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_first_element_child_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -7282,7 +7190,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_last_element_child_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -7298,7 +7206,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_child_element_count
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -7344,7 +7252,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_document_encoding_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -7360,11 +7268,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_document_standalone_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_document_standalone_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -7379,11 +7287,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_document_version_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_document_version_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -7398,11 +7306,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_document_format_output_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_document_format_output_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -7430,24 +7338,14 @@ pub unsafe extern "C" fn zm_startup_dom(
     );
     (*dom_nodelist_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_nnodemap_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_nodelist_class_entry).default_object_handlers = &raw mut dom_nodelist_object_handlers;
     (*dom_nodelist_class_entry).get_iterator = Some(
         php_dom_get_iterator
-            as unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
-        >;
+       ;
     _zend_hash_init(
         &raw mut dom_nodelist_prop_handlers,
         0 as uint32_t,
@@ -7458,7 +7356,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_nodelist_length_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -7481,24 +7379,14 @@ pub unsafe extern "C" fn zm_startup_dom(
     );
     (*dom_modern_nodelist_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_nnodemap_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_modern_nodelist_class_entry).default_object_handlers = &raw mut dom_modern_nodelist_object_handlers;
     (*dom_modern_nodelist_class_entry).get_iterator = Some(
         php_dom_get_iterator
-            as unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
-        >;
+       ;
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_modern_nodelist_class_entry).name as *mut zend_string,
@@ -7510,24 +7398,14 @@ pub unsafe extern "C" fn zm_startup_dom(
     );
     (*dom_namednodemap_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_nnodemap_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_namednodemap_class_entry).default_object_handlers = &raw mut dom_nnodemap_object_handlers;
     (*dom_namednodemap_class_entry).get_iterator = Some(
         php_dom_get_iterator
-            as unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
-        >;
+       ;
     _zend_hash_init(
         &raw mut dom_namednodemap_prop_handlers,
         0 as uint32_t,
@@ -7538,7 +7416,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_namednodemap_length_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -7561,24 +7439,14 @@ pub unsafe extern "C" fn zm_startup_dom(
     );
     (*dom_modern_namednodemap_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_nnodemap_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_modern_namednodemap_class_entry).default_object_handlers = &raw mut dom_modern_nnodemap_object_handlers;
     (*dom_modern_namednodemap_class_entry).get_iterator = Some(
         php_dom_get_iterator
-            as unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
-        >;
+       ;
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_modern_namednodemap_class_entry).name as *mut zend_string,
@@ -7590,24 +7458,14 @@ pub unsafe extern "C" fn zm_startup_dom(
     );
     (*dom_modern_dtd_namednodemap_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_nnodemap_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_modern_dtd_namednodemap_class_entry).default_object_handlers = &raw mut dom_modern_nnodemap_object_handlers;
     (*dom_modern_dtd_namednodemap_class_entry).get_iterator = Some(
         php_dom_get_iterator
-            as unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
-        >;
+       ;
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_modern_dtd_namednodemap_class_entry).name as *mut zend_string,
@@ -7619,24 +7477,14 @@ pub unsafe extern "C" fn zm_startup_dom(
     );
     (*dom_html_collection_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_nnodemap_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_html_collection_class_entry).default_object_handlers = &raw mut dom_html_collection_object_handlers;
     (*dom_html_collection_class_entry).get_iterator = Some(
         php_dom_get_iterator
-            as unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
-        >;
+       ;
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_html_collection_class_entry).name as *mut zend_string,
@@ -7648,8 +7496,8 @@ pub unsafe extern "C" fn zm_startup_dom(
     );
     (*dom_characterdata_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_characterdata_class_entry).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_characterdata_prop_handlers,
@@ -7661,11 +7509,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_characterdata_data_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_characterdata_data_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -7680,7 +7528,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_characterdata_length_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -7696,7 +7544,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_previous_element_sibling_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -7712,7 +7560,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_next_element_sibling_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -7741,8 +7589,8 @@ pub unsafe extern "C" fn zm_startup_dom(
     );
     (*dom_modern_characterdata_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_modern_characterdata_class_entry).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_modern_characterdata_prop_handlers,
@@ -7754,11 +7602,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_characterdata_data_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_characterdata_data_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -7773,7 +7621,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_characterdata_length_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -7789,7 +7637,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_previous_element_sibling_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -7805,7 +7653,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_next_element_sibling_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -7827,11 +7675,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_node_value_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_node_node_value_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -7846,11 +7694,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_text_content_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_node_text_content_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -7869,8 +7717,8 @@ pub unsafe extern "C" fn zm_startup_dom(
     dom_attr_class_entry = register_class_DOMAttr(dom_node_class_entry);
     (*dom_attr_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_attr_class_entry).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_attr_prop_handlers,
@@ -7882,7 +7730,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_attr_name_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -7898,7 +7746,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_attr_specified_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -7914,11 +7762,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_attr_value_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_attr_value_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -7933,7 +7781,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_attr_owner_element_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -7949,7 +7797,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_attr_schema_type_info_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -7975,8 +7823,8 @@ pub unsafe extern "C" fn zm_startup_dom(
     dom_modern_attr_class_entry = register_class_Dom_Attr(dom_modern_node_class_entry);
     (*dom_modern_attr_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_modern_attr_class_entry).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_modern_attr_prop_handlers,
@@ -7988,7 +7836,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_namespace_uri_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -8004,7 +7852,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_modern_node_prefix_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -8020,7 +7868,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_local_name_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -8036,7 +7884,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_attr_name_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -8052,11 +7900,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_attr_value_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_attr_value_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -8071,7 +7919,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_attr_owner_element_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -8087,7 +7935,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_attr_specified_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -8109,11 +7957,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_node_value_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_node_node_value_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -8128,11 +7976,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_text_content_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_node_text_content_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -8155,8 +8003,8 @@ pub unsafe extern "C" fn zm_startup_dom(
     );
     (*dom_element_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_element_class_entry).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_element_prop_handlers,
@@ -8168,7 +8016,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_element_tag_name_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -8184,11 +8032,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_element_class_name_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_element_class_name_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -8203,11 +8051,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_element_id_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_element_id_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -8222,7 +8070,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_element_schema_type_info_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -8238,7 +8086,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_first_element_child_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -8254,7 +8102,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_last_element_child_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -8270,7 +8118,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_child_element_count
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -8286,7 +8134,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_previous_element_sibling_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -8302,7 +8150,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_next_element_sibling_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -8332,8 +8180,8 @@ pub unsafe extern "C" fn zm_startup_dom(
     );
     (*dom_modern_element_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_modern_element_class_entry).default_object_handlers = &raw mut dom_modern_element_object_handlers;
     _zend_hash_init(
         &raw mut dom_modern_element_prop_handlers,
@@ -8345,7 +8193,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_namespace_uri_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -8361,7 +8209,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_modern_node_prefix_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -8377,7 +8225,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_local_name_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -8393,7 +8241,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_element_tag_name_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -8409,11 +8257,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_element_id_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_element_id_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -8428,11 +8276,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_element_class_name_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_element_class_name_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -8447,7 +8295,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_element_class_list_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -8463,7 +8311,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_attributes_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -8479,7 +8327,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_children_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -8495,7 +8343,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_first_element_child_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -8511,7 +8359,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_last_element_child_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -8527,7 +8375,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_parent_node_child_element_count
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -8543,7 +8391,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_previous_element_sibling_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -8559,7 +8407,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_next_element_sibling_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -8575,11 +8423,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_element_inner_html_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_element_inner_html_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -8594,11 +8442,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_element_outer_html_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_element_outer_html_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -8613,11 +8461,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_modern_element_substituted_node_value_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_modern_element_substituted_node_value_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -8638,11 +8486,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_node_text_content_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_node_text_content_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -8663,8 +8511,8 @@ pub unsafe extern "C" fn zm_startup_dom(
     );
     (*dom_html_element_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_html_element_class_entry).default_object_handlers = &raw mut dom_modern_element_object_handlers;
     zend_hash_add_new_ptr(
         &raw mut classes,
@@ -8674,8 +8522,8 @@ pub unsafe extern "C" fn zm_startup_dom(
     dom_text_class_entry = register_class_DOMText(dom_characterdata_class_entry);
     (*dom_text_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_text_class_entry).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_text_prop_handlers,
@@ -8687,7 +8535,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_text_whole_text_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -8715,8 +8563,8 @@ pub unsafe extern "C" fn zm_startup_dom(
     );
     (*dom_modern_text_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_modern_text_class_entry).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_modern_text_prop_handlers,
@@ -8728,7 +8576,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_text_whole_text_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -8754,8 +8602,8 @@ pub unsafe extern "C" fn zm_startup_dom(
     dom_comment_class_entry = register_class_DOMComment(dom_characterdata_class_entry);
     (*dom_comment_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_comment_class_entry).default_object_handlers = &raw mut dom_object_handlers;
     zend_hash_add_new_ptr(
         &raw mut classes,
@@ -8767,8 +8615,8 @@ pub unsafe extern "C" fn zm_startup_dom(
     );
     (*dom_modern_comment_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_modern_comment_class_entry).default_object_handlers = &raw mut dom_object_handlers;
     zend_hash_add_new_ptr(
         &raw mut classes,
@@ -8778,8 +8626,8 @@ pub unsafe extern "C" fn zm_startup_dom(
     dom_cdatasection_class_entry = register_class_DOMCdataSection(dom_text_class_entry);
     (*dom_cdatasection_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_cdatasection_class_entry).default_object_handlers = &raw mut dom_object_handlers;
     zend_hash_add_new_ptr(
         &raw mut classes,
@@ -8791,8 +8639,8 @@ pub unsafe extern "C" fn zm_startup_dom(
     );
     (*dom_modern_cdatasection_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_modern_cdatasection_class_entry).default_object_handlers = &raw mut dom_object_handlers;
     zend_hash_add_new_ptr(
         &raw mut classes,
@@ -8802,8 +8650,8 @@ pub unsafe extern "C" fn zm_startup_dom(
     dom_documenttype_class_entry = register_class_DOMDocumentType(dom_node_class_entry);
     (*dom_documenttype_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_documenttype_class_entry).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_documenttype_prop_handlers,
@@ -8815,7 +8663,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_documenttype_name_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -8831,7 +8679,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_documenttype_entities_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -8847,7 +8695,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_documenttype_notations_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -8863,7 +8711,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_documenttype_public_id_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -8879,7 +8727,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_documenttype_system_id_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -8895,7 +8743,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_documenttype_internal_subset_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -8924,8 +8772,8 @@ pub unsafe extern "C" fn zm_startup_dom(
     );
     (*dom_modern_documenttype_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_modern_documenttype_class_entry).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_modern_documenttype_prop_handlers,
@@ -8937,7 +8785,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_documenttype_name_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -8953,7 +8801,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_documenttype_entities_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -8969,7 +8817,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_documenttype_notations_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -8985,7 +8833,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_documenttype_public_id_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -9001,7 +8849,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_documenttype_system_id_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -9017,7 +8865,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_documenttype_internal_subset_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -9043,8 +8891,8 @@ pub unsafe extern "C" fn zm_startup_dom(
     dom_notation_class_entry = register_class_DOMNotation(dom_node_class_entry);
     (*dom_notation_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_notation_class_entry).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_notation_prop_handlers,
@@ -9056,7 +8904,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_notation_public_id_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -9072,7 +8920,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_notation_system_id_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -9100,8 +8948,8 @@ pub unsafe extern "C" fn zm_startup_dom(
     );
     (*dom_modern_notation_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_modern_notation_class_entry).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_modern_notation_prop_handlers,
@@ -9113,7 +8961,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_notation_public_id_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -9129,7 +8977,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_notation_system_id_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -9155,8 +9003,8 @@ pub unsafe extern "C" fn zm_startup_dom(
     dom_entity_class_entry = register_class_DOMEntity(dom_node_class_entry);
     (*dom_entity_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_entity_class_entry).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_entity_prop_handlers,
@@ -9168,7 +9016,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_entity_public_id_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -9184,7 +9032,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_entity_system_id_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -9200,7 +9048,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_entity_notation_name_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -9216,7 +9064,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_entity_actual_encoding_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -9232,7 +9080,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_entity_encoding_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -9248,7 +9096,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_entity_version_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -9276,8 +9124,8 @@ pub unsafe extern "C" fn zm_startup_dom(
     );
     (*dom_modern_entity_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_modern_entity_class_entry).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_modern_entity_prop_handlers,
@@ -9289,7 +9137,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_entity_public_id_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -9305,7 +9153,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_entity_system_id_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -9321,7 +9169,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_entity_notation_name_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -9349,8 +9197,8 @@ pub unsafe extern "C" fn zm_startup_dom(
     );
     (*dom_entityreference_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_entityreference_class_entry).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_entity_reference_prop_handlers,
@@ -9368,7 +9216,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_entity_reference_child_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -9384,7 +9232,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_entity_reference_child_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -9400,7 +9248,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_entity_reference_text_content_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -9416,7 +9264,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_entity_reference_child_nodes_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -9438,8 +9286,8 @@ pub unsafe extern "C" fn zm_startup_dom(
     );
     (*dom_modern_entityreference_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_modern_entityreference_class_entry).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_modern_entity_reference_prop_handlers,
@@ -9457,7 +9305,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_entity_reference_child_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -9473,7 +9321,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_entity_reference_child_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -9489,7 +9337,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_entity_reference_text_content_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -9505,7 +9353,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_modern_entity_reference_child_nodes_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -9527,8 +9375,8 @@ pub unsafe extern "C" fn zm_startup_dom(
     );
     (*dom_processinginstruction_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_processinginstruction_class_entry).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_processinginstruction_prop_handlers,
@@ -9540,7 +9388,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_processinginstruction_target_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -9556,11 +9404,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_processinginstruction_data_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_processinginstruction_data_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -9587,8 +9435,8 @@ pub unsafe extern "C" fn zm_startup_dom(
     );
     (*dom_modern_processinginstruction_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_modern_processinginstruction_class_entry).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_modern_processinginstruction_prop_handlers,
@@ -9600,7 +9448,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_processinginstruction_target_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -9616,11 +9464,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_processinginstruction_data_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_processinginstruction_data_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -9651,22 +9499,18 @@ pub unsafe extern "C" fn zm_startup_dom(
     dom_xpath_object_handlers.offset = (32 as ::core::ffi::c_ulong)
         .wrapping_add(24 as ::core::ffi::c_ulong) as ::core::ffi::c_int;
     dom_xpath_object_handlers.free_obj = Some(
-        dom_xpath_objects_free_storage as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        dom_xpath_objects_free_storage,
+    );
     dom_xpath_object_handlers.get_gc = Some(
         dom_xpath_get_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
     dom_xpath_object_handlers.clone_obj = None;
     dom_xpath_class_entry = register_class_DOMXPath();
     (*dom_xpath_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_xpath_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_xpath_class_entry).default_object_handlers = &raw mut dom_xpath_object_handlers;
     _zend_hash_init(
         &raw mut dom_xpath_prop_handlers,
@@ -9678,7 +9522,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_xpath_document_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -9694,11 +9538,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_xpath_register_node_ns_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_xpath_register_node_ns_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -9717,8 +9561,8 @@ pub unsafe extern "C" fn zm_startup_dom(
     dom_modern_xpath_class_entry = register_class_Dom_XPath();
     (*dom_modern_xpath_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_xpath_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_modern_xpath_class_entry).default_object_handlers = &raw mut dom_xpath_object_handlers;
     zend_hash_add_new_ptr(
         &raw mut classes,
@@ -9731,24 +9575,14 @@ pub unsafe extern "C" fn zm_startup_dom(
     );
     (*dom_token_list_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_token_list_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*dom_token_list_class_entry).default_object_handlers = &raw mut dom_token_list_object_handlers;
     (*dom_token_list_class_entry).get_iterator = Some(
         dom_token_list_get_iterator
-            as unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
-        >;
+       ;
     _zend_hash_init(
         &raw mut dom_token_list_prop_handlers,
         0 as uint32_t,
@@ -9759,7 +9593,7 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_token_list_length_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: None,
         }
@@ -9775,11 +9609,11 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_prop_handler {
             read_func: Some(
                 dom_token_list_value_read
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
             write_func: Some(
                 dom_token_list_value_write
-                    as unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
+                   ,
             ),
         }
     };
@@ -9800,14 +9634,14 @@ pub unsafe extern "C" fn zm_startup_dom(
         dom_node_class_entry,
         Some(
             php_dom_export_node
-                as unsafe extern "C" fn(*mut zval) -> *mut ::core::ffi::c_void,
+               ,
         ),
     );
     php_libxml_register_export(
         dom_modern_node_class_entry,
         Some(
             php_dom_export_node
-                as unsafe extern "C" fn(*mut zval) -> *mut ::core::ffi::c_void,
+               ,
         ),
     );
     return SUCCESS;

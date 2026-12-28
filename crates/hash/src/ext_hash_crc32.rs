@@ -406,7 +406,7 @@ unsafe extern "C" fn run_static_initializers() {
                 Option<unsafe extern "C" fn(*mut PHP_CRC32_CTX, *mut HashTable) -> ()>,
                 php_hash_init_func_t,
             >(Some(
-                PHP_CRC32Init as unsafe extern "C" fn(*mut PHP_CRC32_CTX, *mut HashTable) -> (),
+                PHP_CRC32Init,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -419,18 +419,14 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_CRC32Update
-                    as unsafe extern "C" fn(
-                        *mut PHP_CRC32_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_CRC32_CTX) -> ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_CRC32LEFinal
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_CRC32_CTX) -> (),
+                   ,
             )),
             hash_copy: ::core::mem::transmute::<
                 Option<
@@ -443,27 +439,15 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_copy_func_t,
             >(Some(
                 PHP_CRC32Copy
-                    as unsafe extern "C" fn(
-                        *const php_hash_ops,
-                        *const PHP_CRC32_CTX,
-                        *mut PHP_CRC32_CTX,
-                    ) -> zend_result,
+                   ,
             )),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_hash_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_CRC32_SPEC.as_ptr(),
             digest_size: 4 as size_t,
@@ -483,7 +467,7 @@ unsafe extern "C" fn run_static_initializers() {
                 Option<unsafe extern "C" fn(*mut PHP_CRC32_CTX, *mut HashTable) -> ()>,
                 php_hash_init_func_t,
             >(Some(
-                PHP_CRC32Init as unsafe extern "C" fn(*mut PHP_CRC32_CTX, *mut HashTable) -> (),
+                PHP_CRC32Init,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -496,18 +480,14 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_CRC32BUpdate
-                    as unsafe extern "C" fn(
-                        *mut PHP_CRC32_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_CRC32_CTX) -> ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_CRC32BEFinal
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_CRC32_CTX) -> (),
+                   ,
             )),
             hash_copy: ::core::mem::transmute::<
                 Option<
@@ -520,27 +500,15 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_copy_func_t,
             >(Some(
                 PHP_CRC32Copy
-                    as unsafe extern "C" fn(
-                        *const php_hash_ops,
-                        *const PHP_CRC32_CTX,
-                        *mut PHP_CRC32_CTX,
-                    ) -> zend_result,
+                   ,
             )),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_hash_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_CRC32_SPEC.as_ptr(),
             digest_size: 4 as size_t,
@@ -560,7 +528,7 @@ unsafe extern "C" fn run_static_initializers() {
                 Option<unsafe extern "C" fn(*mut PHP_CRC32_CTX, *mut HashTable) -> ()>,
                 php_hash_init_func_t,
             >(Some(
-                PHP_CRC32Init as unsafe extern "C" fn(*mut PHP_CRC32_CTX, *mut HashTable) -> (),
+                PHP_CRC32Init,
             )),
             hash_update: ::core::mem::transmute::<
                 Option<
@@ -573,18 +541,14 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_update_func_t,
             >(Some(
                 PHP_CRC32CUpdate
-                    as unsafe extern "C" fn(
-                        *mut PHP_CRC32_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
+                   ,
             )),
             hash_final: ::core::mem::transmute::<
                 Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_CRC32_CTX) -> ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_CRC32BEFinal
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_CRC32_CTX) -> (),
+                   ,
             )),
             hash_copy: ::core::mem::transmute::<
                 Option<
@@ -597,27 +561,15 @@ unsafe extern "C" fn run_static_initializers() {
                 php_hash_copy_func_t,
             >(Some(
                 PHP_CRC32Copy
-                    as unsafe extern "C" fn(
-                        *const php_hash_ops,
-                        *const PHP_CRC32_CTX,
-                        *mut PHP_CRC32_CTX,
-                    ) -> zend_result,
+                   ,
             )),
             hash_serialize: Some(
                 php_hash_serialize
-                    as unsafe extern "C" fn(
-                        *const php_hashcontext_object,
-                        *mut zend_long,
-                        *mut zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             hash_unserialize: Some(
                 php_hash_unserialize
-                    as unsafe extern "C" fn(
-                        *mut php_hashcontext_object,
-                        zend_long,
-                        *const zval,
-                    ) -> hash_spec_result,
+                   ,
             ),
             serialize_spec: PHP_CRC32_SPEC.as_ptr(),
             digest_size: 4 as size_t,
