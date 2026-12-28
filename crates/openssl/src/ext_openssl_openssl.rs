@@ -17528,12 +17528,7 @@ pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
     .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
 pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const __LONG_MAX__: ::core::ffi::c_long = ::core::ffi::c_long::MAX;
-pub const OPENSSL_VERSION_TEXT: [::core::ffi::c_char; 27] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 27],
-        [::core::ffi::c_char; 27],
-    >(*b"OpenSSL 3.0.13 30 Jan 2024\0")
-};
+pub const OPENSSL_VERSION_TEXT: [::core::ffi::c_char; 27] = { const __S: &[u8; 27] = b"OpenSSL 3.0.13 30 Jan 2024\0"; let mut __a = [0 as ::core::ffi::c_char; 27]; let mut __i = 0usize; while __i < 27 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe extern "C" fn run_static_initializers() {
     ini_entries = [
         _zend_ini_entry_def {

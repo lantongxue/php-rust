@@ -521,18 +521,8 @@ use php_zend_helpers::smart_str_appendl_ex;
 
 use php_zend_helpers::smart_str_appendl;
 
-pub const INCOMPLETE_CLASS: [::core::ffi::c_char; 23] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 23],
-        [::core::ffi::c_char; 23],
-    >(*b"__PHP_Incomplete_Class\0")
-};
-pub const MAGIC_MEMBER: [::core::ffi::c_char; 28] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 28],
-        [::core::ffi::c_char; 28],
-    >(*b"__PHP_Incomplete_Class_Name\0")
-};
+pub const INCOMPLETE_CLASS: [::core::ffi::c_char; 23] = { const __S: &[u8; 23] = b"__PHP_Incomplete_Class\0"; let mut __a = [0 as ::core::ffi::c_char; 23]; let mut __i = 0usize; while __i < 23 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const MAGIC_MEMBER: [::core::ffi::c_char; 28] = { const __S: &[u8; 28] = b"__PHP_Incomplete_Class_Name\0"; let mut __a = [0 as ::core::ffi::c_char; 28]; let mut __i = 0usize; while __i < 28 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 use php_zend_helpers::zend_enum_fetch_case_name;
 
 #[inline]

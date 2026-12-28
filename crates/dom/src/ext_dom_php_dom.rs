@@ -10570,12 +10570,7 @@ unsafe extern "C" fn php_dom_namespace_node_obj_from_obj(
 }
 use php_dom_helpers::php_dom_follow_spec_node;
 
-pub const DOM_XMLNS_NS_URI: [::core::ffi::c_char; 30] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 30],
-        [::core::ffi::c_char; 30],
-    >(*b"http://www.w3.org/2000/xmlns/\0")
-};
+pub const DOM_XMLNS_NS_URI: [::core::ffi::c_char; 30] = { const __S: &[u8; 30] = b"http://www.w3.org/2000/xmlns/\0"; let mut __a = [0 as ::core::ffi::c_char; 30]; let mut __i = 0usize; while __i < 30 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline(always)]
 unsafe extern "C" fn dom_get_html_document_ce(
     mut modern: bool,

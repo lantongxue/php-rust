@@ -2113,12 +2113,7 @@ pub unsafe extern "C" fn lxb_css_syntax_token_error(
     let mut msg: *mut lxb_css_log_message_t = ::core::ptr::null_mut::<
         lxb_css_log_message_t,
     >();
-    static mut unexpected: [::core::ffi::c_char; 25] = unsafe {
-        ::core::mem::transmute::<
-            [u8; 25],
-            [::core::ffi::c_char; 25],
-        >(*b"%s. Unexpected token: %s\0")
-    };
+    static mut unexpected: [::core::ffi::c_char; 25] = { const __S: &[u8; 25] = b"%s. Unexpected token: %s\0"; let mut __a = [0 as ::core::ffi::c_char; 25]; let mut __i = 0usize; while __i < 25 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     name = lxb_css_syntax_token_serialize_char(token, ::core::ptr::null_mut::<size_t>());
     if php_zend_type_core::ptr_is_absent(name.is_null()) {
         return ::core::ptr::null_mut::<lxb_css_log_message_t>();

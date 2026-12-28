@@ -524,18 +524,8 @@ use php_zend_helpers::zend_hash_str_find_ptr;
 
 use php_zend_helpers::zend_call_stack_overflowed;
 
-pub const DOM_XML_NS_URI: [::core::ffi::c_char; 37] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 37],
-        [::core::ffi::c_char; 37],
-    >(*b"http://www.w3.org/XML/1998/namespace\0")
-};
-pub const DOM_XMLNS_NS_URI: [::core::ffi::c_char; 30] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 30],
-        [::core::ffi::c_char; 30],
-    >(*b"http://www.w3.org/2000/xmlns/\0")
-};
+pub const DOM_XML_NS_URI: [::core::ffi::c_char; 37] = { const __S: &[u8; 37] = b"http://www.w3.org/XML/1998/namespace\0"; let mut __a = [0 as ::core::ffi::c_char; 37]; let mut __i = 0usize; while __i < 37 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const DOM_XMLNS_NS_URI: [::core::ffi::c_char; 30] = { const __S: &[u8; 30] = b"http://www.w3.org/2000/xmlns/\0"; let mut __a = [0 as ::core::ffi::c_char; 30]; let mut __i = 0usize; while __i < 30 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline(always)]
 unsafe extern "C" fn dom_local_name_compare_ex(
     mut node: *const xmlNode,

@@ -815,12 +815,7 @@ unsafe extern "C" fn redis_cmd_free(mut cmd: *mut RedisCmd) {
     redis_cmd_free_ex(cmd, 0 as ::core::ffi::c_int);
 }
 
-pub const CLUSTER_SESSION_PREFIX: [::core::ffi::c_char; 26] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 26],
-        [::core::ffi::c_char; 26],
-    >(*b"PHPREDIS_CLUSTER_SESSION:\0")
-};
+pub const CLUSTER_SESSION_PREFIX: [::core::ffi::c_char; 26] = { const __S: &[u8; 26] = b"PHPREDIS_CLUSTER_SESSION:\0"; let mut __a = [0 as ::core::ffi::c_char; 26]; let mut __i = 0usize; while __i < 26 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 static mut lua_cmd: [evalCmd; 2] = [evalCmd {
     kw: ::core::ptr::null::<::core::ffi::c_char>(),
     kw_len: 0,

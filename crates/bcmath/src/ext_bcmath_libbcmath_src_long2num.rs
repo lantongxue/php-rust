@@ -22,12 +22,7 @@ pub type int64_t = __int64_t;
 pub type zend_long = int64_t;
 pub type _zend_bcmath_globals = php_zend_layout::ZendBcmathGlobals<bc_num>;
 pub type zend_bcmath_globals = _zend_bcmath_globals;
-pub const LONG_MIN_DIGITS: [::core::ffi::c_char; 20] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 20],
-        [::core::ffi::c_char; 20],
-    >(*b"9223372036854775808\0")
-};
+pub const LONG_MIN_DIGITS: [::core::ffi::c_char; 20] = { const __S: &[u8; 20] = b"9223372036854775808\0"; let mut __a = [0 as ::core::ffi::c_char; 20]; let mut __i = 0usize; while __i < 20 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const BC_LONG_MAX_DIGITS: usize = (::core::mem::size_of::<
     [::core::ffi::c_char; 20],
 >() as usize)

@@ -1561,12 +1561,7 @@ pub unsafe extern "C" fn zm_startup_intl(
     php_uchar_minit(type_0, module_number); // Round 523 stage 6
     return SUCCESS;
 }
-pub const EXPLICIT_CLEANUP_ENV_VAR: [::core::ffi::c_char; 22] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 22],
-        [::core::ffi::c_char; 22],
-    >(*b"INTL_EXPLICIT_CLEANUP\0")
-};
+pub const EXPLICIT_CLEANUP_ENV_VAR: [::core::ffi::c_char; 22] = { const __S: &[u8; 22] = b"INTL_EXPLICIT_CLEANUP\0"; let mut __a = [0 as ::core::ffi::c_char; 22]; let mut __i = 0usize; while __i < 22 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
 pub unsafe extern "C" fn zm_shutdown_intl(
     mut type_0: ::core::ffi::c_int,

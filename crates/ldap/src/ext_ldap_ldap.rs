@@ -1411,30 +1411,10 @@ pub const LDAP_OPT_OFF: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const LDAP_CONTROL_PRE_READ: [::core::ffi::c_char; 15] = { const __S: &[u8; 15] = b"1.3.6.1.1.13.1\0"; let mut __a = [0 as ::core::ffi::c_char; 15]; let mut __i = 0usize; while __i < 15 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const LDAP_CONTROL_POST_READ: [::core::ffi::c_char; 15] = { const __S: &[u8; 15] = b"1.3.6.1.1.13.2\0"; let mut __a = [0 as ::core::ffi::c_char; 15]; let mut __i = 0usize; while __i < 15 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub const LDAP_CONTROL_SORTRESPONSE: [::core::ffi::c_char; 23] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 23],
-        [::core::ffi::c_char; 23],
-    >(*b"1.2.840.113556.1.4.474\0")
-};
-pub const LDAP_CONTROL_PAGEDRESULTS: [::core::ffi::c_char; 23] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 23],
-        [::core::ffi::c_char; 23],
-    >(*b"1.2.840.113556.1.4.319\0")
-};
-pub const LDAP_CONTROL_PASSWORDPOLICYRESPONSE: [::core::ffi::c_char; 26] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 26],
-        [::core::ffi::c_char; 26],
-    >(*b"1.3.6.1.4.1.42.2.27.8.5.1\0")
-};
-pub const LDAP_CONTROL_VLVRESPONSE: [::core::ffi::c_char; 25] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 25],
-        [::core::ffi::c_char; 25],
-    >(*b"2.16.840.1.113730.3.4.10\0")
-};
+pub const LDAP_CONTROL_SORTRESPONSE: [::core::ffi::c_char; 23] = { const __S: &[u8; 23] = b"1.2.840.113556.1.4.474\0"; let mut __a = [0 as ::core::ffi::c_char; 23]; let mut __i = 0usize; while __i < 23 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const LDAP_CONTROL_PAGEDRESULTS: [::core::ffi::c_char; 23] = { const __S: &[u8; 23] = b"1.2.840.113556.1.4.319\0"; let mut __a = [0 as ::core::ffi::c_char; 23]; let mut __i = 0usize; while __i < 23 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const LDAP_CONTROL_PASSWORDPOLICYRESPONSE: [::core::ffi::c_char; 26] = { const __S: &[u8; 26] = b"1.3.6.1.4.1.42.2.27.8.5.1\0"; let mut __a = [0 as ::core::ffi::c_char; 26]; let mut __i = 0usize; while __i < 26 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const LDAP_CONTROL_VLVRESPONSE: [::core::ffi::c_char; 25] = { const __S: &[u8; 25] = b"2.16.840.1.113730.3.4.10\0"; let mut __a = [0 as ::core::ffi::c_char; 25]; let mut __i = 0usize; while __i < 25 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const LDAP_RES_ANY: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 pub const LDAP_SASL_SIMPLE: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
     ::core::ffi::c_char,

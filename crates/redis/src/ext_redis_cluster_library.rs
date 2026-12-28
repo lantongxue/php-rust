@@ -1035,12 +1035,7 @@ pub const ATOMIC: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const MULTI: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 use php_zend_helpers::redis_strncmp;
 
-pub const RESP_MULTI_CMD: [::core::ffi::c_char; 16] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 16],
-        [::core::ffi::c_char; 16],
-    >(*b"*1\r\n$5\r\nMULTI\r\n\0")
-};
+pub const RESP_MULTI_CMD: [::core::ffi::c_char; 16] = { const __S: &[u8; 16] = b"*1\r\n$5\r\nMULTI\r\n\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline]
 unsafe extern "C" fn redis_cmd_free(mut cmd: *mut RedisCmd) {
     redis_cmd_free_ex(cmd, 0 as ::core::ffi::c_int);
@@ -1130,12 +1125,7 @@ unsafe extern "C" fn redis_sock_write_raw(
 pub const REDIS_CLUSTER_SLOTS: ::core::ffi::c_int = 16384 as ::core::ffi::c_int;
 pub const REDIS_CLUSTER_MOD: ::core::ffi::c_int = REDIS_CLUSTER_SLOTS
     - 1 as ::core::ffi::c_int;
-pub const RESP_CLUSTER_SLOTS_CMD: [::core::ffi::c_char; 29] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 29],
-        [::core::ffi::c_char; 29],
-    >(*b"*2\r\n$7\r\nCLUSTER\r\n$5\r\nSLOTS\r\n\0")
-};
+pub const RESP_CLUSTER_SLOTS_CMD: [::core::ffi::c_char; 29] = { const __S: &[u8; 29] = b"*2\r\n$7\r\nCLUSTER\r\n$5\r\nSLOTS\r\n\0"; let mut __a = [0 as ::core::ffi::c_char; 29]; let mut __i = 0usize; while __i < 29 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline(always)]
 unsafe extern "C" fn cluster_is_moved(
     mut p: *const ::core::ffi::c_char,

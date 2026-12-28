@@ -84,12 +84,7 @@ pub struct accept_range {
     pub hi: uint8_t,
 }
 #[used]
-static mut rcsid: [::core::ffi::c_char; 64] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 64],
-        [::core::ffi::c_char; 64],
-    >(*b"@(#)$File: encoding.c,v 1.43 2024/10/29 20:56:48 christos Exp $\0")
-};
+static mut rcsid: [::core::ffi::c_char; 64] = { const __S: &[u8; 64] = b"@(#)$File: encoding.c,v 1.43 2024/10/29 20:56:48 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 64]; let mut __i = 0usize; while __i < 64 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
 pub unsafe extern "C" fn file_encoding(
     mut ms: *mut magic_set,

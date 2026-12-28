@@ -606,12 +606,7 @@ pub const SAPI_HEADER_DELETE: sapi_header_op_enum = 2;
 pub const SAPI_HEADER_ADD: sapi_header_op_enum = 1;
 pub const SAPI_HEADER_REPLACE: sapi_header_op_enum = 0;
 pub type sapi_module_struct = _sapi_module_struct;
-pub const __ASSERT_FUNCTION: [::core::ffi::c_char; 38] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 38],
-        [::core::ffi::c_char; 38],
-    >(*b"zend_result zm_startup_apcu(int, int)\0")
-};
+pub const __ASSERT_FUNCTION: [::core::ffi::c_char; 38] = { const __S: &[u8; 38] = b"zend_result zm_startup_apcu(int, int)\0"; let mut __a = [0 as ::core::ffi::c_char; 38]; let mut __i = 0usize; while __i < 38 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

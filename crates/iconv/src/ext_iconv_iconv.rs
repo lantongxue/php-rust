@@ -2651,12 +2651,7 @@ unsafe extern "C" fn _php_iconv_mime_encode(
                                             );
                                             char_cnt = char_cnt.wrapping_sub(1);
                                         } else {
-                                            static mut qp_digits: [::core::ffi::c_char; 17] = unsafe {
-                                                ::core::mem::transmute::<
-                                                    [u8; 17],
-                                                    [::core::ffi::c_char; 17],
-                                                >(*b"0123456789ABCDEF\0")
-                                            };
+                                            static mut qp_digits: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"0123456789ABCDEF\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
                                             smart_str_appendc(
                                                 pretval,
                                                 '=' as i32 as ::core::ffi::c_char,

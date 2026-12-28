@@ -540,14 +540,7 @@ use php_zend_helpers::__bswap_32;
 
 use php_zend_helpers::__bswap_64;
 
-pub const __ASSERT_FUNCTION: [::core::ffi::c_char; 97] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 97],
-        [::core::ffi::c_char; 97],
-    >(
-        *b"int msgpack_unserialize_execute(struct msgpack_unpack_context *, const char *, size_t, size_t *)\0",
-    )
-};
+pub const __ASSERT_FUNCTION: [::core::ffi::c_char; 97] = { const __S: &[u8; 97] = b"int msgpack_unserialize_execute(struct msgpack_unpack_context *, const char *, size_t, size_t *)\0"; let mut __a = [0 as ::core::ffi::c_char; 97]; let mut __i = 0usize; while __i < 97 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

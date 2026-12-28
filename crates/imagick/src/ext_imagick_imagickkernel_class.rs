@@ -605,32 +605,10 @@ pub unsafe extern "C" fn zim_ImagickKernel___construct(
         return;
     }
 }
-pub const MATRIX_ERROR_EMPTY: [::core::ffi::c_char; 39] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 39],
-        [::core::ffi::c_char; 39],
-    >(*b"Cannot create kernel, matrix is empty.\0")
-};
-pub const MATRIX_ERROR_UNEVEN: [::core::ffi::c_char; 68] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 68],
-        [::core::ffi::c_char; 68],
-    >(*b"Values must be matrix, with the same number of columns in each row.\0")
-};
-pub const MATRIX_ERROR_BAD_VALUE: [::core::ffi::c_char; 59] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 59],
-        [::core::ffi::c_char; 59],
-    >(*b"Only numbers or false are valid values in a kernel matrix.\0")
-};
-pub const MATRIX_ORIGIN_REQUIRED: [::core::ffi::c_char; 87] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 87],
-        [::core::ffi::c_char; 87],
-    >(
-        *b"For kernels with even numbered rows or columns, the origin position must be specified.\0",
-    )
-};
+pub const MATRIX_ERROR_EMPTY: [::core::ffi::c_char; 39] = { const __S: &[u8; 39] = b"Cannot create kernel, matrix is empty.\0"; let mut __a = [0 as ::core::ffi::c_char; 39]; let mut __i = 0usize; while __i < 39 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const MATRIX_ERROR_UNEVEN: [::core::ffi::c_char; 68] = { const __S: &[u8; 68] = b"Values must be matrix, with the same number of columns in each row.\0"; let mut __a = [0 as ::core::ffi::c_char; 68]; let mut __i = 0usize; while __i < 68 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const MATRIX_ERROR_BAD_VALUE: [::core::ffi::c_char; 59] = { const __S: &[u8; 59] = b"Only numbers or false are valid values in a kernel matrix.\0"; let mut __a = [0 as ::core::ffi::c_char; 59]; let mut __i = 0usize; while __i < 59 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const MATRIX_ORIGIN_REQUIRED: [::core::ffi::c_char; 87] = { const __S: &[u8; 87] = b"For kernels with even numbered rows or columns, the origin position must be specified.\0"; let mut __a = [0 as ::core::ffi::c_char; 87]; let mut __i = 0usize; while __i < 87 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
 pub unsafe extern "C" fn zim_ImagickKernel_fromMatrix(
     mut execute_data: *mut zend_execute_data,

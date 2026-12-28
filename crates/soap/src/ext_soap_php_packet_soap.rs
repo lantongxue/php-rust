@@ -535,30 +535,10 @@ pub const XML_XML_NAMESPACE: *const xmlChar = b"http://www.w3.org/XML/1998/names
     as *const u8 as *const ::core::ffi::c_char as *const xmlChar;
 pub const SOAP_1_1: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const SOAP_1_2: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-pub const SOAP_1_1_ENV_NAMESPACE: [::core::ffi::c_char; 42] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 42],
-        [::core::ffi::c_char; 42],
-    >(*b"http://schemas.xmlsoap.org/soap/envelope/\0")
-};
-pub const SOAP_1_2_ENV_NAMESPACE: [::core::ffi::c_char; 40] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 40],
-        [::core::ffi::c_char; 40],
-    >(*b"http://www.w3.org/2003/05/soap-envelope\0")
-};
-pub const SOAP_1_1_ENC_NAMESPACE: [::core::ffi::c_char; 42] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 42],
-        [::core::ffi::c_char; 42],
-    >(*b"http://schemas.xmlsoap.org/soap/encoding/\0")
-};
-pub const RPC_SOAP12_NAMESPACE: [::core::ffi::c_char; 35] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 35],
-        [::core::ffi::c_char; 35],
-    >(*b"http://www.w3.org/2003/05/soap-rpc\0")
-};
+pub const SOAP_1_1_ENV_NAMESPACE: [::core::ffi::c_char; 42] = { const __S: &[u8; 42] = b"http://schemas.xmlsoap.org/soap/envelope/\0"; let mut __a = [0 as ::core::ffi::c_char; 42]; let mut __i = 0usize; while __i < 42 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const SOAP_1_2_ENV_NAMESPACE: [::core::ffi::c_char; 40] = { const __S: &[u8; 40] = b"http://www.w3.org/2003/05/soap-envelope\0"; let mut __a = [0 as ::core::ffi::c_char; 40]; let mut __i = 0usize; while __i < 40 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const SOAP_1_1_ENC_NAMESPACE: [::core::ffi::c_char; 42] = { const __S: &[u8; 42] = b"http://schemas.xmlsoap.org/soap/encoding/\0"; let mut __a = [0 as ::core::ffi::c_char; 42]; let mut __i = 0usize; while __i < 42 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const RPC_SOAP12_NAMESPACE: [::core::ffi::c_char; 35] = { const __S: &[u8; 35] = b"http://www.w3.org/2003/05/soap-rpc\0"; let mut __a = [0 as ::core::ffi::c_char; 35]; let mut __i = 0usize; while __i < 35 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe extern "C" fn master_to_zval_with_doc_cleanup(
     mut ret: *mut zval,
     mut encode: encodePtr,

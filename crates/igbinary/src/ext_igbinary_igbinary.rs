@@ -1028,12 +1028,7 @@ use php_zend_helpers::zend_call_stack_overflowed;
 
 use php_zend_helpers::zend_enum_fetch_case_name;
 
-pub const INCOMPLETE_CLASS: [::core::ffi::c_char; 23] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 23],
-        [::core::ffi::c_char; 23],
-    >(*b"__PHP_Incomplete_Class\0")
-};
+pub const INCOMPLETE_CLASS: [::core::ffi::c_char; 23] = { const __S: &[u8; 23] = b"__PHP_Incomplete_Class\0"; let mut __a = [0 as ::core::ffi::c_char; 23]; let mut __i = 0usize; while __i < 23 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const APC_SERIALIZER_ABI: [::core::ffi::c_char; 2] = { const __S: &[u8; 2] = b"0\0"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe extern "C" fn apc_register_serializer(
     mut name: *const ::core::ffi::c_char,

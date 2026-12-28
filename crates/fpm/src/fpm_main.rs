@@ -5744,12 +5744,7 @@ unsafe extern "C" fn init_request_info() {
     }
 }
 pub const APACHE_PROXY_FCGI_PREFIX: [::core::ffi::c_char; 14] = { const __S: &[u8; 14] = b"proxy:fcgi://\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub const APACHE_PROXY_BALANCER_PREFIX: [::core::ffi::c_char; 18] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 18],
-        [::core::ffi::c_char; 18],
-    >(*b"proxy:balancer://\0")
-};
+pub const APACHE_PROXY_BALANCER_PREFIX: [::core::ffi::c_char; 18] = { const __S: &[u8; 18] = b"proxy:balancer://\0"; let mut __a = [0 as ::core::ffi::c_char; 18]; let mut __i = 0usize; while __i < 18 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe extern "C" fn fpm_init_request(
     mut listen_fd: ::core::ffi::c_int,
 ) -> *mut fcgi_request {

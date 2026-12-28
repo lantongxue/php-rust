@@ -60,12 +60,7 @@ pub const S_ISUID: ::core::ffi::c_int = __S_ISUID;
 pub const S_ISGID: ::core::ffi::c_int = __S_ISGID;
 pub const S_ISVTX: ::core::ffi::c_int = __S_ISVTX;
 #[used]
-static mut rcsid: [::core::ffi::c_char; 63] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 63],
-        [::core::ffi::c_char; 63],
-    >(*b"@(#)$File: fsmagic.c,v 1.85 2022/12/26 17:31:14 christos Exp $\0")
-};
+static mut rcsid: [::core::ffi::c_char; 63] = { const __S: &[u8; 63] = b"@(#)$File: fsmagic.c,v 1.85 2022/12/26 17:31:14 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 63]; let mut __i = 0usize; while __i < 63 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe extern "C" fn handle_mime(
     mut ms: *mut magic_set,
     mut mime: ::core::ffi::c_int,

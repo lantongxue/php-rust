@@ -760,12 +760,7 @@ pub unsafe extern "C" fn fpm_stdio_open_error_log(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub const STREAM_SET_MSG_PREFIX_FMT: [::core::ffi::c_char; 34] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 34],
-        [::core::ffi::c_char; 34],
-    >(*b"[pool %s] child %d said into %s: \0")
-};
+pub const STREAM_SET_MSG_PREFIX_FMT: [::core::ffi::c_char; 34] = { const __S: &[u8; 34] = b"[pool %s] child %d said into %s: \0"; let mut __a = [0 as ::core::ffi::c_char; 34]; let mut __i = 0usize; while __i < 34 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

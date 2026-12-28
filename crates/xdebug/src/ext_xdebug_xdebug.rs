@@ -2417,18 +2417,8 @@ pub const XDEBUG_CONTROL_SOCKET_TIME: ::core::ffi::c_int = 3;
 pub const XDEBUG_NAME: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"Xdebug\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XDEBUG_VERSION: [::core::ffi::c_char; 10] = { const __S: &[u8; 10] = b"3.5.4-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XDEBUG_AUTHOR: [::core::ffi::c_char; 15] = { const __S: &[u8; 15] = b"Derick Rethans\0"; let mut __a = [0 as ::core::ffi::c_char; 15]; let mut __i = 0usize; while __i < 15 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub const XDEBUG_COPYRIGHT_SHORT: [::core::ffi::c_char; 24] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 24],
-        [::core::ffi::c_char; 24],
-    >(*b"Copyright (c) 2002-2026\0")
-};
-pub const XDEBUG_URL_FAQ: [::core::ffi::c_char; 32] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 32],
-        [::core::ffi::c_char; 32],
-    >(*b"https://xdebug.org/docs/faq#api\0")
-};
+pub const XDEBUG_COPYRIGHT_SHORT: [::core::ffi::c_char; 24] = { const __S: &[u8; 24] = b"Copyright (c) 2002-2026\0"; let mut __a = [0 as ::core::ffi::c_char; 24]; let mut __i = 0usize; while __i < 24 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const XDEBUG_URL_FAQ: [::core::ffi::c_char; 32] = { const __S: &[u8; 32] = b"https://xdebug.org/docs/faq#api\0"; let mut __a = [0 as ::core::ffi::c_char; 32]; let mut __i = 0usize; while __i < 32 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const OUTPUT_NOT_CHECKED: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 static mut arginfo_xdebug_break: [zend_internal_arg_info; 1] = [_zend_internal_arg_info {
     name: ::core::ptr::null::<::core::ffi::c_char>(),

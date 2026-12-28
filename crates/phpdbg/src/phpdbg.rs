@@ -1065,12 +1065,7 @@ pub const PHPDBG_BREAK_METHOD_OPLINE: ::core::ffi::c_int = 8 as ::core::ffi::c_i
 pub const PHPDBG_BREAK_FILE_OPLINE: ::core::ffi::c_int = 9 as ::core::ffi::c_int;
 pub const PHPDBG_BREAK_MAP: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
 pub const PHPDBG_NAME: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"phpdbg\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub const PHPDBG_ISSUES: [::core::ffi::c_char; 38] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 38],
-        [::core::ffi::c_char; 38],
-    >(*b"https://github.com/php/php-src/issues\0")
-};
+pub const PHPDBG_ISSUES: [::core::ffi::c_char; 38] = { const __S: &[u8; 38] = b"https://github.com/php/php-src/issues\0"; let mut __a = [0 as ::core::ffi::c_char; 38]; let mut __i = 0usize; while __i < 38 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const PHPDBG_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 pub const PHPDBG_DEFAULT_PROMPT: [::core::ffi::c_char; 8] = { const __S: &[u8; 8] = b"prompt>\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const PHPDBG_NEXT: ::core::ffi::c_int = 2;
@@ -3386,14 +3381,7 @@ static mut OPTIONS: [opt_struct; 19] = [
     },
 ];
 #[no_mangle]
-pub static mut phpdbg_ini_hardcoded: [::core::ffi::c_char; 139] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 139],
-        [::core::ffi::c_char; 139],
-    >(
-        *b"html_errors=Off\nimplicit_flush=On\ndisplay_errors=Off\nlog_errors=On\nmax_execution_time=0\nmax_input_time=-1\nerror_log=\noutput_buffering=off\n\0",
-    )
-};
+pub static mut phpdbg_ini_hardcoded: [::core::ffi::c_char; 139] = { const __S: &[u8; 139] = b"html_errors=Off\nimplicit_flush=On\ndisplay_errors=Off\nlog_errors=On\nmax_execution_time=0\nmax_input_time=-1\nerror_log=\noutput_buffering=off\n\0"; let mut __a = [0 as ::core::ffi::c_char; 139]; let mut __i = 0usize; while __i < 139 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe extern "C" fn phpdbg_welcome(mut cleaning: bool) {
     if !cleaning {
         phpdbg_print(

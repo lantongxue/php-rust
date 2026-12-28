@@ -2273,22 +2273,8 @@ pub const PHP_CREDITS_ALL: ::core::ffi::c_uint = 0xffffffff as ::core::ffi::c_ui
 pub const ZEND_EXTENSION_API_NO: ::core::ffi::c_int = 420250925 as ::core::ffi::c_int;
 pub const PHP_VERSION: [::core::ffi::c_char; 11] =
     { const __S: &[u8; 11] = b"8.5.14-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub const PHP_BUILD_SYSTEM: [::core::ffi::c_char; 118] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 118],
-        [::core::ffi::c_char; 118],
-    >(
-        *b"Linux htch-runtime 7.0.0-44-generic #1 SMP PREEMPT_DYNAMIC Fri Nov 6 01:23:31 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux\0",
-    )
-};
-pub const PHP_UNAME: [::core::ffi::c_char; 118] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 118],
-        [::core::ffi::c_char; 118],
-    >(
-        *b"Linux htch-runtime 7.0.0-44-generic #1 SMP PREEMPT_DYNAMIC Fri Nov 6 01:23:31 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux\0",
-    )
-};
+pub const PHP_BUILD_SYSTEM: [::core::ffi::c_char; 118] = { const __S: &[u8; 118] = b"Linux htch-runtime 7.0.0-44-generic #1 SMP PREEMPT_DYNAMIC Fri Nov 6 01:23:31 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux\0"; let mut __a = [0 as ::core::ffi::c_char; 118]; let mut __i = 0usize; while __i < 118 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const PHP_UNAME: [::core::ffi::c_char; 118] = { const __S: &[u8; 118] = b"Linux htch-runtime 7.0.0-44-generic #1 SMP PREEMPT_DYNAMIC Fri Nov 6 01:23:31 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux\0"; let mut __a = [0 as ::core::ffi::c_char; 118]; let mut __i = 0usize; while __i < 118 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const ZEND_MM_CHUNK_SIZE: size_t =

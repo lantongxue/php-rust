@@ -925,18 +925,8 @@ pub const XDEBUG_RESOLVED_SPAN_MAX: ::core::ffi::c_int = 2147483647
     as ::core::ffi::c_int;
 pub const XDEBUG_NAME: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"Xdebug\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XDEBUG_AUTHOR: [::core::ffi::c_char; 15] = { const __S: &[u8; 15] = b"Derick Rethans\0"; let mut __a = [0 as ::core::ffi::c_char; 15]; let mut __i = 0usize; while __i < 15 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub const XDEBUG_COPYRIGHT: [::core::ffi::c_char; 42] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 42],
-        [::core::ffi::c_char; 42],
-    >(*b"Copyright (c) 2002-2026 by Derick Rethans\0")
-};
-pub const XDEBUG_URL: [::core::ffi::c_char; 19] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 19],
-        [::core::ffi::c_char; 19],
-    >(*b"https://xdebug.org\0")
-};
+pub const XDEBUG_COPYRIGHT: [::core::ffi::c_char; 42] = { const __S: &[u8; 42] = b"Copyright (c) 2002-2026 by Derick Rethans\0"; let mut __a = [0 as ::core::ffi::c_char; 42]; let mut __i = 0usize; while __i < 42 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const XDEBUG_URL: [::core::ffi::c_char; 19] = { const __S: &[u8; 19] = b"https://xdebug.org\0"; let mut __a = [0 as ::core::ffi::c_char; 19]; let mut __i = 0usize; while __i < 19 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const DBGP_VERSION: [::core::ffi::c_char; 4] = { const __S: &[u8; 4] = b"1.0\0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XDEBUG_DBGP_POST_MORTEM: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 1 as ::core::ffi::c_int;

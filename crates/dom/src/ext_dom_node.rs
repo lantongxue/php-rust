@@ -6048,18 +6048,8 @@ pub unsafe extern "C" fn zim_DOMNode___wakeup(
             as *mut ::core::ffi::c_char,
     );
 }
-pub const DOM_XML_NS_URI: [::core::ffi::c_char; 37] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 37],
-        [::core::ffi::c_char; 37],
-    >(*b"http://www.w3.org/XML/1998/namespace\0")
-};
-pub const DOM_XMLNS_NS_URI: [::core::ffi::c_char; 30] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 30],
-        [::core::ffi::c_char; 30],
-    >(*b"http://www.w3.org/2000/xmlns/\0")
-};
+pub const DOM_XML_NS_URI: [::core::ffi::c_char; 37] = { const __S: &[u8; 37] = b"http://www.w3.org/XML/1998/namespace\0"; let mut __a = [0 as ::core::ffi::c_char; 37]; let mut __i = 0usize; while __i < 37 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const DOM_XMLNS_NS_URI: [::core::ffi::c_char; 30] = { const __S: &[u8; 30] = b"http://www.w3.org/2000/xmlns/\0"; let mut __a = [0 as ::core::ffi::c_char; 30]; let mut __i = 0usize; while __i < 30 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 use php_dom_helpers::dom_get_node_ce;
 
 #[inline(always)]

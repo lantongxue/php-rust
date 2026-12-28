@@ -1468,12 +1468,7 @@ pub static mut php_session_update_timestamp_iface_entry: *mut zend_class_entry =
     zend_class_entry,
 >() as *mut zend_class_entry;
 pub const PS_MAX_SID_LENGTH: ::core::ffi::c_int = 256 as ::core::ffi::c_int;
-pub const SESSION_FORBIDDEN_CHARS: [::core::ffi::c_char; 12] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 12],
-        [::core::ffi::c_char; 12],
-    >(*b"=,;.[ \t\r\n\x0B\x0C\0")
-};
+pub const SESSION_FORBIDDEN_CHARS: [::core::ffi::c_char; 12] = { const __S: &[u8; 12] = b"=,;.[ \t\r\n\x0B\x0C\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 static mut my_module_number: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
 unsafe extern "C" fn php_rinit_session_globals() {
@@ -1925,12 +1920,7 @@ unsafe extern "C" fn php_session_decode(mut data: *mut zend_string) -> zend_resu
     executor_globals.bailout = __orig_bailout;
     return result;
 }
-static mut hexconvtab: [::core::ffi::c_char; 65] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 65],
-        [::core::ffi::c_char; 65],
-    >(*b"0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ,-\0")
-};
+static mut hexconvtab: [::core::ffi::c_char; 65] = { const __S: &[u8; 65] = b"0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ,-\0"; let mut __a = [0 as ::core::ffi::c_char; 65]; let mut __i = 0usize; while __i < 65 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe extern "C" fn bin_to_readable(
     mut in_0: *mut ::core::ffi::c_uchar,
     mut inlen: size_t,

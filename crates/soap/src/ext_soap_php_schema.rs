@@ -649,24 +649,9 @@ use php_zend_helpers::smart_str_appendc;
 
 pub const TRUE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const FALSE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const XSD_1999_NAMESPACE: [::core::ffi::c_char; 33] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 33],
-        [::core::ffi::c_char; 33],
-    >(*b"http://www.w3.org/1999/XMLSchema\0")
-};
-pub const XSD_DRAFT_2000_NAMESPACE: [::core::ffi::c_char; 36] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 36],
-        [::core::ffi::c_char; 36],
-    >(*b"http://www.w3.org/2000/10/XMLSchema\0")
-};
-pub const XSD_NAMESPACE: [::core::ffi::c_char; 33] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 33],
-        [::core::ffi::c_char; 33],
-    >(*b"http://www.w3.org/2001/XMLSchema\0")
-};
+pub const XSD_1999_NAMESPACE: [::core::ffi::c_char; 33] = { const __S: &[u8; 33] = b"http://www.w3.org/1999/XMLSchema\0"; let mut __a = [0 as ::core::ffi::c_char; 33]; let mut __i = 0usize; while __i < 33 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const XSD_DRAFT_2000_NAMESPACE: [::core::ffi::c_char; 36] = { const __S: &[u8; 36] = b"http://www.w3.org/2000/10/XMLSchema\0"; let mut __a = [0 as ::core::ffi::c_char; 36]; let mut __i = 0usize; while __i < 36 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const XSD_NAMESPACE: [::core::ffi::c_char; 33] = { const __S: &[u8; 33] = b"http://www.w3.org/2001/XMLSchema\0"; let mut __a = [0 as ::core::ffi::c_char; 33]; let mut __i = 0usize; while __i < 33 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_ANYXML: ::core::ffi::c_int = 147 as ::core::ffi::c_int;
 unsafe extern "C" fn node_is_equal_xsd(
     mut node: xmlNodePtr,

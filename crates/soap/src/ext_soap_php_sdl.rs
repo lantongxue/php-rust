@@ -916,66 +916,16 @@ use php_zend_helpers::smart_str_appendc;
 pub const WSDL_CACHE_NONE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const WSDL_CACHE_DISK: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const WSDL_CACHE_MEMORY: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
-pub const SOAP_1_1_ENC_NAMESPACE: [::core::ffi::c_char; 42] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 42],
-        [::core::ffi::c_char; 42],
-    >(*b"http://schemas.xmlsoap.org/soap/encoding/\0")
-};
-pub const SOAP_1_2_ENC_NAMESPACE: [::core::ffi::c_char; 40] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 40],
-        [::core::ffi::c_char; 40],
-    >(*b"http://www.w3.org/2003/05/soap-encoding\0")
-};
-pub const XSD_NAMESPACE: [::core::ffi::c_char; 33] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 33],
-        [::core::ffi::c_char; 33],
-    >(*b"http://www.w3.org/2001/XMLSchema\0")
-};
-pub const WSDL_NAMESPACE: [::core::ffi::c_char; 33] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 33],
-        [::core::ffi::c_char; 33],
-    >(*b"http://schemas.xmlsoap.org/wsdl/\0")
-};
-pub const WSDL_SOAP11_NAMESPACE: [::core::ffi::c_char; 38] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 38],
-        [::core::ffi::c_char; 38],
-    >(*b"http://schemas.xmlsoap.org/wsdl/soap/\0")
-};
-pub const WSDL_SOAP12_NAMESPACE: [::core::ffi::c_char; 40] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 40],
-        [::core::ffi::c_char; 40],
-    >(*b"http://schemas.xmlsoap.org/wsdl/soap12/\0")
-};
-pub const RPC_SOAP12_NAMESPACE: [::core::ffi::c_char; 35] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 35],
-        [::core::ffi::c_char; 35],
-    >(*b"http://www.w3.org/2003/05/soap-rpc\0")
-};
-pub const WSDL_HTTP11_NAMESPACE: [::core::ffi::c_char; 38] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 38],
-        [::core::ffi::c_char; 38],
-    >(*b"http://schemas.xmlsoap.org/wsdl/http/\0")
-};
-pub const WSDL_HTTP12_NAMESPACE: [::core::ffi::c_char; 46] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 46],
-        [::core::ffi::c_char; 46],
-    >(*b"http://www.w3.org/2003/05/soap/bindings/HTTP/\0")
-};
-pub const WSDL_HTTP_TRANSPORT: [::core::ffi::c_char; 37] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 37],
-        [::core::ffi::c_char; 37],
-    >(*b"http://schemas.xmlsoap.org/soap/http\0")
-};
+pub const SOAP_1_1_ENC_NAMESPACE: [::core::ffi::c_char; 42] = { const __S: &[u8; 42] = b"http://schemas.xmlsoap.org/soap/encoding/\0"; let mut __a = [0 as ::core::ffi::c_char; 42]; let mut __i = 0usize; while __i < 42 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const SOAP_1_2_ENC_NAMESPACE: [::core::ffi::c_char; 40] = { const __S: &[u8; 40] = b"http://www.w3.org/2003/05/soap-encoding\0"; let mut __a = [0 as ::core::ffi::c_char; 40]; let mut __i = 0usize; while __i < 40 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const XSD_NAMESPACE: [::core::ffi::c_char; 33] = { const __S: &[u8; 33] = b"http://www.w3.org/2001/XMLSchema\0"; let mut __a = [0 as ::core::ffi::c_char; 33]; let mut __i = 0usize; while __i < 33 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const WSDL_NAMESPACE: [::core::ffi::c_char; 33] = { const __S: &[u8; 33] = b"http://schemas.xmlsoap.org/wsdl/\0"; let mut __a = [0 as ::core::ffi::c_char; 33]; let mut __i = 0usize; while __i < 33 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const WSDL_SOAP11_NAMESPACE: [::core::ffi::c_char; 38] = { const __S: &[u8; 38] = b"http://schemas.xmlsoap.org/wsdl/soap/\0"; let mut __a = [0 as ::core::ffi::c_char; 38]; let mut __i = 0usize; while __i < 38 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const WSDL_SOAP12_NAMESPACE: [::core::ffi::c_char; 40] = { const __S: &[u8; 40] = b"http://schemas.xmlsoap.org/wsdl/soap12/\0"; let mut __a = [0 as ::core::ffi::c_char; 40]; let mut __i = 0usize; while __i < 40 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const RPC_SOAP12_NAMESPACE: [::core::ffi::c_char; 35] = { const __S: &[u8; 35] = b"http://www.w3.org/2003/05/soap-rpc\0"; let mut __a = [0 as ::core::ffi::c_char; 35]; let mut __i = 0usize; while __i < 35 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const WSDL_HTTP11_NAMESPACE: [::core::ffi::c_char; 38] = { const __S: &[u8; 38] = b"http://schemas.xmlsoap.org/wsdl/http/\0"; let mut __a = [0 as ::core::ffi::c_char; 38]; let mut __i = 0usize; while __i < 38 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const WSDL_HTTP12_NAMESPACE: [::core::ffi::c_char; 46] = { const __S: &[u8; 46] = b"http://www.w3.org/2003/05/soap/bindings/HTTP/\0"; let mut __a = [0 as ::core::ffi::c_char; 46]; let mut __i = 0usize; while __i < 46 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const WSDL_HTTP_TRANSPORT: [::core::ffi::c_char; 37] = { const __S: &[u8; 37] = b"http://schemas.xmlsoap.org/soap/http\0"; let mut __a = [0 as ::core::ffi::c_char; 37]; let mut __i = 0usize; while __i < 37 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const END_KNOWN_TYPES: ::core::ffi::c_int = 999999 as ::core::ffi::c_int;
 pub const O_BINARY: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const SOAP_BIG_ENDIAN: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

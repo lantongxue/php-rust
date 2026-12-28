@@ -711,12 +711,7 @@ pub const FILE_ENCODING_MAX: ::core::ffi::c_int = 64 as ::core::ffi::c_int
     * 1024 as ::core::ffi::c_int;
 pub const FILE_MAGWARN_MAX: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
 #[used]
-static mut rcsid: [::core::ffi::c_char; 67] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 67],
-        [::core::ffi::c_char; 67],
-    >(*b"@(#)$File: apprentice.c,v 1.355 2024/11/25 22:31:53 christos Exp $\0")
-};
+static mut rcsid: [::core::ffi::c_char; 67] = { const __S: &[u8; 67] = b"@(#)$File: apprentice.c,v 1.355 2024/11/25 22:31:53 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 67]; let mut __i = 0usize; while __i < 67 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const ALLOC_CHUNK: size_t = 10 as ::core::ffi::c_int as size_t;
 pub const ALLOC_INCR: size_t = 200 as ::core::ffi::c_int as size_t;
 pub const MAP_TYPE_MALLOC: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
@@ -729,12 +724,7 @@ pub static mut file_names: [*const ::core::ffi::c_char; 60] = [::core::ptr::null
 #[no_mangle]
 pub static mut file_nnames: size_t = FILE_NAMES_SIZE as size_t;
 static mut magicsize: size_t = ::core::mem::size_of::<magic>() as size_t;
-static mut usg_hdr: [::core::ffi::c_char; 40] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 40],
-        [::core::ffi::c_char; 40],
-    >(*b"cont\toffset\ttype\topcode\tmask\tvalue\tdesc\0")
-};
+static mut usg_hdr: [::core::ffi::c_char; 40] = { const __S: &[u8; 40] = b"cont\toffset\ttype\topcode\tmask\tvalue\tdesc\0"; let mut __a = [0 as ::core::ffi::c_char; 40]; let mut __i = 0usize; while __i < 40 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 static mut bang: [C2RustUnnamed_19; 5] = [C2RustUnnamed_19 {
     name: ::core::ptr::null::<::core::ffi::c_char>(),
     len: 0,

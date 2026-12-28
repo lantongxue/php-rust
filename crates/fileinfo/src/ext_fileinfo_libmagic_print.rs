@@ -226,12 +226,7 @@ pub const CHAR_PSTRING_LENGTH_INCLUDES_ITSELF: ::core::ffi::c_int = 'J' as i32;
 pub const FILE_T_LOCAL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const FILE_T_WINDOWS: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 #[used]
-static mut rcsid: [::core::ffi::c_char; 62] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 62],
-        [::core::ffi::c_char; 62],
-    >(*b"@(#)$File: print.c,v 1.106 2024/09/01 13:50:01 christos Exp $\0")
-};
+static mut rcsid: [::core::ffi::c_char; 62] = { const __S: &[u8; 62] = b"@(#)$File: print.c,v 1.106 2024/09/01 13:50:01 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 62]; let mut __i = 0usize; while __i < 62 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
 pub unsafe extern "C" fn file_mdump(mut m: *mut magic) {
     static mut optyp: [::core::ffi::c_char; 9] = FILE_OPS;

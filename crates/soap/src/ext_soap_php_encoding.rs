@@ -972,44 +972,14 @@ unsafe extern "C" fn php_soap_deref(mut zv: *mut zval) -> *mut zval {
     }
     return zv;
 }
-pub const XSD_1999_NAMESPACE: [::core::ffi::c_char; 33] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 33],
-        [::core::ffi::c_char; 33],
-    >(*b"http://www.w3.org/1999/XMLSchema\0")
-};
+pub const XSD_1999_NAMESPACE: [::core::ffi::c_char; 33] = { const __S: &[u8; 33] = b"http://www.w3.org/1999/XMLSchema\0"; let mut __a = [0 as ::core::ffi::c_char; 33]; let mut __i = 0usize; while __i < 33 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_1999_TIMEINSTANT: ::core::ffi::c_int = 401 as ::core::ffi::c_int;
 pub const XSD_1999_TIMEINSTANT_STRING: [::core::ffi::c_char; 12] = { const __S: &[u8; 12] = b"timeInstant\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub const SOAP_1_1_ENC_NAMESPACE: [::core::ffi::c_char; 42] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 42],
-        [::core::ffi::c_char; 42],
-    >(*b"http://schemas.xmlsoap.org/soap/encoding/\0")
-};
-pub const SOAP_1_2_ENC_NAMESPACE: [::core::ffi::c_char; 40] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 40],
-        [::core::ffi::c_char; 40],
-    >(*b"http://www.w3.org/2003/05/soap-encoding\0")
-};
-pub const XSD_NAMESPACE: [::core::ffi::c_char; 33] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 33],
-        [::core::ffi::c_char; 33],
-    >(*b"http://www.w3.org/2001/XMLSchema\0")
-};
-pub const XSI_NAMESPACE: [::core::ffi::c_char; 42] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 42],
-        [::core::ffi::c_char; 42],
-    >(*b"http://www.w3.org/2001/XMLSchema-instance\0")
-};
-pub const XML_NAMESPACE: [::core::ffi::c_char; 37] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 37],
-        [::core::ffi::c_char; 37],
-    >(*b"http://www.w3.org/XML/1998/namespace\0")
-};
+pub const SOAP_1_1_ENC_NAMESPACE: [::core::ffi::c_char; 42] = { const __S: &[u8; 42] = b"http://schemas.xmlsoap.org/soap/encoding/\0"; let mut __a = [0 as ::core::ffi::c_char; 42]; let mut __i = 0usize; while __i < 42 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const SOAP_1_2_ENC_NAMESPACE: [::core::ffi::c_char; 40] = { const __S: &[u8; 40] = b"http://www.w3.org/2003/05/soap-encoding\0"; let mut __a = [0 as ::core::ffi::c_char; 40]; let mut __i = 0usize; while __i < 40 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const XSD_NAMESPACE: [::core::ffi::c_char; 33] = { const __S: &[u8; 33] = b"http://www.w3.org/2001/XMLSchema\0"; let mut __a = [0 as ::core::ffi::c_char; 33]; let mut __i = 0usize; while __i < 33 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const XSI_NAMESPACE: [::core::ffi::c_char; 42] = { const __S: &[u8; 42] = b"http://www.w3.org/2001/XMLSchema-instance\0"; let mut __a = [0 as ::core::ffi::c_char; 42]; let mut __i = 0usize; while __i < 42 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const XML_NAMESPACE: [::core::ffi::c_char; 37] = { const __S: &[u8; 37] = b"http://www.w3.org/XML/1998/namespace\0"; let mut __a = [0 as ::core::ffi::c_char; 37]; let mut __i = 0usize; while __i < 37 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_STRING: ::core::ffi::c_int = 101 as ::core::ffi::c_int;
 pub const XSD_STRING_STRING: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"string\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_BOOLEAN: ::core::ffi::c_int = 102 as ::core::ffi::c_int;
@@ -1073,12 +1043,7 @@ pub const XSD_ENTITIES_STRING: [::core::ffi::c_char; 9] = { const __S: &[u8; 9] 
 pub const XSD_INTEGER: ::core::ffi::c_int = 131 as ::core::ffi::c_int;
 pub const XSD_INTEGER_STRING: [::core::ffi::c_char; 8] = { const __S: &[u8; 8] = b"integer\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_NONPOSITIVEINTEGER: ::core::ffi::c_int = 132 as ::core::ffi::c_int;
-pub const XSD_NONPOSITIVEINTEGER_STRING: [::core::ffi::c_char; 19] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 19],
-        [::core::ffi::c_char; 19],
-    >(*b"nonPositiveInteger\0")
-};
+pub const XSD_NONPOSITIVEINTEGER_STRING: [::core::ffi::c_char; 19] = { const __S: &[u8; 19] = b"nonPositiveInteger\0"; let mut __a = [0 as ::core::ffi::c_char; 19]; let mut __i = 0usize; while __i < 19 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_NEGATIVEINTEGER: ::core::ffi::c_int = 133 as ::core::ffi::c_int;
 pub const XSD_NEGATIVEINTEGER_STRING: [::core::ffi::c_char; 16] = { const __S: &[u8; 16] = b"negativeInteger\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_LONG: ::core::ffi::c_int = 134 as ::core::ffi::c_int;
@@ -1090,12 +1055,7 @@ pub const XSD_SHORT_STRING: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b
 pub const XSD_BYTE: ::core::ffi::c_int = 137 as ::core::ffi::c_int;
 pub const XSD_BYTE_STRING: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"byte\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_NONNEGATIVEINTEGER: ::core::ffi::c_int = 138 as ::core::ffi::c_int;
-pub const XSD_NONNEGATIVEINTEGER_STRING: [::core::ffi::c_char; 19] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 19],
-        [::core::ffi::c_char; 19],
-    >(*b"nonNegativeInteger\0")
-};
+pub const XSD_NONNEGATIVEINTEGER_STRING: [::core::ffi::c_char; 19] = { const __S: &[u8; 19] = b"nonNegativeInteger\0"; let mut __a = [0 as ::core::ffi::c_char; 19]; let mut __i = 0usize; while __i < 19 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_UNSIGNEDLONG: ::core::ffi::c_int = 139 as ::core::ffi::c_int;
 pub const XSD_UNSIGNEDLONG_STRING: [::core::ffi::c_char; 13] = { const __S: &[u8; 13] = b"unsignedLong\0"; let mut __a = [0 as ::core::ffi::c_char; 13]; let mut __i = 0usize; while __i < 13 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_UNSIGNEDINT: ::core::ffi::c_int = 140 as ::core::ffi::c_int;
@@ -1113,12 +1073,7 @@ pub const XSD_ANYTYPE_STRING: [::core::ffi::c_char; 8] = { const __S: &[u8; 8] =
 pub const XSD_UR_TYPE: ::core::ffi::c_int = 146 as ::core::ffi::c_int;
 pub const XSD_UR_TYPE_STRING: [::core::ffi::c_char; 8] = { const __S: &[u8; 8] = b"ur-type\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_ANYXML: ::core::ffi::c_int = 147 as ::core::ffi::c_int;
-pub const APACHE_NAMESPACE: [::core::ffi::c_char; 31] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 31],
-        [::core::ffi::c_char; 31],
-    >(*b"http://xml.apache.org/xml-soap\0")
-};
+pub const APACHE_NAMESPACE: [::core::ffi::c_char; 31] = { const __S: &[u8; 31] = b"http://xml.apache.org/xml-soap\0"; let mut __a = [0 as ::core::ffi::c_char; 31]; let mut __i = 0usize; while __i < 31 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const APACHE_MAP: ::core::ffi::c_int = 200 as ::core::ffi::c_int;
 pub const APACHE_MAP_STRING: [::core::ffi::c_char; 4] = { const __S: &[u8; 4] = b"Map\0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const SOAP_ENC_ARRAY: ::core::ffi::c_int = 300 as ::core::ffi::c_int;
@@ -4133,12 +4088,7 @@ unsafe extern "C" fn to_xml_hexbin(
     mut style: ::core::ffi::c_int,
     mut parent: xmlNodePtr,
 ) -> xmlNodePtr {
-    static mut hexconvtab: [::core::ffi::c_char; 17] = unsafe {
-        ::core::mem::transmute::<
-            [u8; 17],
-            [::core::ffi::c_char; 17],
-        >(*b"0123456789ABCDEF\0")
-    };
+    static mut hexconvtab: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"0123456789ABCDEF\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     let mut ret: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut text: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut str: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<

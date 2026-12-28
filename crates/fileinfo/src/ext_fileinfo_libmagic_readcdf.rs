@@ -314,12 +314,7 @@ pub struct cdf_classid_t {
     pub cl_six: [uint8_t; 6],
 }
 #[used]
-static mut rcsid: [::core::ffi::c_char; 63] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 63],
-        [::core::ffi::c_char; 63],
-    >(*b"@(#)$File: readcdf.c,v 1.80 2023/01/24 20:13:40 christos Exp $\0")
-};
+static mut rcsid: [::core::ffi::c_char; 63] = { const __S: &[u8; 63] = b"@(#)$File: readcdf.c,v 1.80 2023/01/24 20:13:40 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 63]; let mut __i = 0usize; while __i < 63 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 static mut name2mime: [nv; 6] = [
     nv {
         pattern: b"Book\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1436,12 +1431,7 @@ pub unsafe extern "C" fn file_trycdf(
     }
     return 1 as ::core::ffi::c_int;
 }
-pub const HWP5_SIGNATURE: [::core::ffi::c_char; 18] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 18],
-        [::core::ffi::c_char; 18],
-    >(*b"HWP Document File\0")
-};
+pub const HWP5_SIGNATURE: [::core::ffi::c_char; 18] = { const __S: &[u8; 18] = b"HWP Document File\0"; let mut __a = [0 as ::core::ffi::c_char; 18]; let mut __i = 0usize; while __i < 18 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const CDF_DIR_TYPE_USER_STORAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const CDF_DIR_TYPE_USER_STREAM: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const CDF_NULL: uint32_t = 1 as uint32_t;

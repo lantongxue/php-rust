@@ -9596,18 +9596,8 @@ unsafe extern "C" fn register_class_Odbc_Result() -> *mut zend_class_entry {
     );
     return class_entry;
 }
-pub const PHP_ODBC_CFLAGS: [::core::ffi::c_char; 59] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 59],
-        [::core::ffi::c_char; 59],
-    >(*b"-I/home/hatch/workspace/php-rust/tmp/r536/root/usr/include\0")
-};
-pub const PHP_ODBC_LFLAGS: [::core::ffi::c_char; 55] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 55],
-        [::core::ffi::c_char; 55],
-    >(*b"-L/home/hatch/workspace/php-rust/tmp/r536/root/usr/lib\0")
-};
+pub const PHP_ODBC_CFLAGS: [::core::ffi::c_char; 59] = { const __S: &[u8; 59] = b"-I/home/hatch/workspace/php-rust/tmp/r536/root/usr/include\0"; let mut __a = [0 as ::core::ffi::c_char; 59]; let mut __i = 0usize; while __i < 59 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const PHP_ODBC_LFLAGS: [::core::ffi::c_char; 55] = { const __S: &[u8; 55] = b"-L/home/hatch/workspace/php-rust/tmp/r536/root/usr/lib\0"; let mut __a = [0 as ::core::ffi::c_char; 55]; let mut __i = 0usize; while __i < 55 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const PHP_ODBC_LIBS: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"-lodbc\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const PHP_ODBC_TYPE: [::core::ffi::c_char; 9] = { const __S: &[u8; 9] = b"unixODBC\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

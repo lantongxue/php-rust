@@ -343,12 +343,7 @@ pub const FILE_COMPILE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const FILE_LIST: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const EVENT_HAD_ERR: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 #[used]
-static mut rcsid: [::core::ffi::c_char; 62] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 62],
-        [::core::ffi::c_char; 62],
-    >(*b"@(#)$File: magic.c,v 1.123 2023/12/29 18:04:48 christos Exp $\0")
-};
+static mut rcsid: [::core::ffi::c_char; 62] = { const __S: &[u8; 62] = b"@(#)$File: magic.c,v 1.123 2023/12/29 18:04:48 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 62]; let mut __i = 0usize; while __i < 62 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
 pub unsafe extern "C" fn magic_open(mut flags: ::core::ffi::c_int) -> magic_t {
     return file_ms_alloc(flags) as magic_t;

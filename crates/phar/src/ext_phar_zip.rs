@@ -5445,18 +5445,8 @@ pub unsafe extern "C" fn phar_zip_flush(
     mut error: *mut *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     let mut current_block: u64;
-    static mut newstub: [::core::ffi::c_char; 61] = unsafe {
-        ::core::mem::transmute::<
-            [u8; 61],
-            [::core::ffi::c_char; 61],
-        >(*b"<?php // zip-based phar archive stub file\n__HALT_COMPILER();\0")
-    };
-    static mut halt_stub: [::core::ffi::c_char; 19] = unsafe {
-        ::core::mem::transmute::<
-            [u8; 19],
-            [::core::ffi::c_char; 19],
-        >(*b"__HALT_COMPILER();\0")
-    };
+    static mut newstub: [::core::ffi::c_char; 61] = { const __S: &[u8; 61] = b"<?php // zip-based phar archive stub file\n__HALT_COMPILER();\0"; let mut __a = [0 as ::core::ffi::c_char; 61]; let mut __i = 0usize; while __i < 61 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+    static mut halt_stub: [::core::ffi::c_char; 19] = { const __S: &[u8; 19] = b"__HALT_COMPILER();\0"; let mut __a = [0 as ::core::ffi::c_char; 19]; let mut __i = 0usize; while __i < 19 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     let mut oldfile: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut must_close_old_file: bool = false_0 != 0;
     let mut entry: phar_entry_info = {
