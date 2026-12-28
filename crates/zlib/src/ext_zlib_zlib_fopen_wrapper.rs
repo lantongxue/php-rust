@@ -578,7 +578,7 @@ unsafe extern "C" fn rust_gzip_read(
     for chunk in out.chunks_mut(i32::MAX as usize) {
         let n = state.reader.read(chunk);
         if state.reader.eof() {
-            unsafe { (*stream).set_eof(1); }
+            { (*stream).set_eof(1); }
         }
         match n {
             Ok(n) => {
@@ -587,8 +587,8 @@ unsafe extern "C" fn rust_gzip_read(
             }
             Err(e) => {
                 if let crate::gzip_reader::Failure::Io(Some(errno)) = e {
-                    if unsafe { (*stream).flags } & PHP_STREAM_FLAG_SUPPRESS_ERRORS as uint32_t == 0 {
-                        unsafe {
+                    if { (*stream).flags } & PHP_STREAM_FLAG_SUPPRESS_ERRORS as uint32_t == 0 {
+                        {
                             php_error_docref(
                                 ::core::ptr::null(), E_NOTICE,
                                 c"Read of %zu bytes failed with errno=%d %s".as_ptr(),
@@ -613,7 +613,7 @@ unsafe extern "C" fn rust_gzip_seek(
         0 => false,
         1 => true,
         SEEK_END => {
-            unsafe {
+            {
                 php_error_docref(
                     ::core::ptr::null(), E_WARNING,
                     c"SEEK_END is not supported".as_ptr(),
@@ -626,7 +626,7 @@ unsafe extern "C" fn rust_gzip_seek(
     let state = { &mut *(*stream).abstract_0.cast::<RustGzipStream>() };
     match state.reader.seek(offset as i64, relative) {
         Some(pos) => {
-            unsafe { *newoffs = pos as zend_off_t; }
+            { *newoffs = pos as zend_off_t; }
             0
         }
         None => -1,
@@ -647,9 +647,9 @@ unsafe extern "C" fn rust_gzip_close(
         // Match the existing stream destructor's preserve-handle behavior.
         return EOF;
     }
-    let status = if unsafe { close(fd) } != 0 { Z_ERRNO }
+    let status = if { close(fd) } != 0 { Z_ERRNO }
         else if incomplete { -5 } else { Z_OK };
-    unsafe { _php_stream_free(inner, PHP_STREAM_FREE_CLOSE); }
+    { _php_stream_free(inner, PHP_STREAM_FREE_CLOSE); }
     status
 }
 
@@ -673,7 +673,7 @@ unsafe extern "C" fn rust_gzip_set_option(
 ) -> ::core::ffi::c_int {
     let state = { &*(*stream).abstract_0.cast::<RustGzipStream>() };
     match option {
-        PHP_STREAM_OPTION_LOCKING | PHP_STREAM_OPTION_META_DATA_API => unsafe {
+        PHP_STREAM_OPTION_LOCKING | PHP_STREAM_OPTION_META_DATA_API => {
             (*(*state.inner).ops).set_option.expect("non-null function pointer")(
                 state.inner, option, value, ptrparam,
             )
@@ -703,17 +703,17 @@ unsafe fn try_open_rust_gzip(
     context: *mut php_stream_context,
 ) -> Option<*mut php_stream> {
     use std::{fs::File, io::Seek, mem::ManuallyDrop, os::fd::{FromRawFd, IntoRawFd}};
-    if php_zend_type_core::value_is_negative(fd) || !matches!(unsafe { ::std::ffi::CStr::from_ptr(mode) }.to_bytes(), b"r" | b"rb") {
+    if php_zend_type_core::value_is_negative(fd) || !matches!({ ::std::ffi::CStr::from_ptr(mode) }.to_bytes(), b"r" | b"rb") {
         return None;
     }
-    if php_zend_type_core::ptr_is_present(context.is_null()) && !unsafe {
+    if php_zend_type_core::ptr_is_present(context.is_null()) && !{
         php_stream_context_get_option(context, c"zlib".as_ptr(), c"level".as_ptr())
     }.is_null() {
         return None;
     }
     // fd is a freshly duplicated descriptor. Until mode/source checks succeed
     // it remains the caller's and must not be closed on fallback.
-    let mut file = ManuallyDrop::new(unsafe { File::from_raw_fd(fd) });
+    let mut file = ManuallyDrop::new({ File::from_raw_fd(fd) });
     if !file.metadata().ok()?.is_file() {
         return None;
     }
@@ -731,7 +731,7 @@ unsafe fn try_open_rust_gzip(
         let _ = file.into_raw_fd();
         return None;
     }
-    unsafe { (*stream).flags |= PHP_STREAM_FLAG_NO_BUFFER as uint32_t; }
+    { (*stream).flags |= PHP_STREAM_FLAG_NO_BUFFER as uint32_t; }
     Some(stream)
 }
 

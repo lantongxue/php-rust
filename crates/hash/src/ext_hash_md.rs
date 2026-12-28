@@ -273,7 +273,7 @@ pub static mut php_hash_md2_ops: php_hash_ops = _php_hash_ops {
 #[no_mangle]
 pub unsafe extern "C" fn PHP_MD4InitArgs(context: *mut PHP_MD4_CTX, _args: *mut HashTable) {
     // Zend provides a writable, appropriately aligned context.
-    unsafe { context.write(PHP_MD4_CTX::new()) };
+    { context.write(PHP_MD4_CTX::new()) };
 }
 
 #[no_mangle]
@@ -287,7 +287,7 @@ pub unsafe extern "C" fn PHP_MD4Update(
     }
     // Zend supplies a valid input range disjoint from the live context.
     let bytes = { ::core::slice::from_raw_parts(input, input_len) };
-    unsafe { (&mut *context).update(bytes) };
+    { (&mut *context).update(bytes) };
 }
 
 #[no_mangle]
@@ -297,12 +297,12 @@ pub unsafe extern "C" fn PHP_MD4Final(
 ) {
     let output = { (&mut *context).finalize_and_clear() };
     // Zend reserves 16 output bytes.
-    unsafe { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
+    { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_MD2InitArgs(context: *mut PHP_MD2_CTX, _args: *mut HashTable) {
     // Zend provides writable storage for the C-layout context.
-    unsafe { context.write(PHP_MD2_CTX::new()) };
+    { context.write(PHP_MD2_CTX::new()) };
 }
 
 #[no_mangle]
@@ -316,7 +316,7 @@ pub unsafe extern "C" fn PHP_MD2Update(
     }
     // Zend supplies a live context and a disjoint readable input range.
     let bytes = { ::core::slice::from_raw_parts(input, input_len) };
-    unsafe { (&mut *context).update(bytes) };
+    { (&mut *context).update(bytes) };
 }
 
 #[no_mangle]
@@ -326,7 +326,7 @@ pub unsafe extern "C" fn PHP_MD2Final(
 ) {
     let digest = { (&mut *context).finalize() };
     // Zend reserves 16 bytes for the digest.
-    unsafe { ::core::ptr::copy_nonoverlapping(digest.as_ptr(), output, digest.len()) };
+    { ::core::ptr::copy_nonoverlapping(digest.as_ptr(), output, digest.len()) };
 }
 unsafe extern "C" fn php_md2_unserialize(
     mut hash: *mut php_hashcontext_object,

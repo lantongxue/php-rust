@@ -1128,7 +1128,7 @@ unsafe fn with_password_bytes<R>(
     second: *const zend_string,
     use_bytes: impl FnOnce(&[u8], &[u8]) -> R,
 ) -> R {
-    unsafe {
+    {
         let first = ::core::slice::from_raw_parts((&raw const (*first).val).cast(), (*first).len);
         let second = ::core::slice::from_raw_parts((&raw const (*second).val).cast(), (*second).len);
         use_bytes(first, second)
@@ -1255,7 +1255,7 @@ unsafe extern "C" fn php_password_argon2i_verify(
     password: *const zend_string,
     hash: *const zend_string,
 ) -> bool {
-    unsafe {
+    {
         with_password_bytes(password, hash, |password, hash| {
             php_password_kdf::verify(php_password_kdf::Variant::I, password, hash)
         })
@@ -1294,7 +1294,7 @@ unsafe extern "C" fn php_password_argon2id_verify(
     password: *const zend_string,
     hash: *const zend_string,
 ) -> bool {
-    unsafe {
+    {
         with_password_bytes(password, hash, |password, hash| {
             php_password_kdf::verify(php_password_kdf::Variant::Id, password, hash)
         })

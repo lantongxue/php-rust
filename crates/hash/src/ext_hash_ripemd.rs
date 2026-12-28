@@ -245,7 +245,7 @@ pub unsafe extern "C" fn PHP_RIPEMD128Init(
     _args: *mut HashTable,
 ) {
     // Zend provides a writable, appropriately aligned context.
-    unsafe { context.write(PHP_RIPEMD128_CTX::new()) };
+    { context.write(PHP_RIPEMD128_CTX::new()) };
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_RIPEMD128Update(
@@ -258,7 +258,7 @@ pub unsafe extern "C" fn PHP_RIPEMD128Update(
     }
     // Zend supplies a valid input range disjoint from the live context.
     let bytes = { ::core::slice::from_raw_parts(input, input_len) };
-    unsafe { (&mut *context).update(bytes) };
+    { (&mut *context).update(bytes) };
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_RIPEMD128Final(
@@ -266,9 +266,9 @@ pub unsafe extern "C" fn PHP_RIPEMD128Final(
     context: *mut PHP_RIPEMD128_CTX,
 ) {
     let mut output = [0 as ::core::ffi::c_uchar; 16];
-    unsafe { (&mut *context).finalize_and_clear(&mut output) };
+    { (&mut *context).finalize_and_clear(&mut output) };
     // Zend reserves 16 output bytes.
-    unsafe { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
+    { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
 }
 
 #[no_mangle]
@@ -294,7 +294,7 @@ pub unsafe extern "C" fn PHP_RIPEMD160Init(
     _args: *mut HashTable,
 ) {
     // Zend provides a writable, appropriately aligned context.
-    unsafe { context.write(PHP_RIPEMD160_CTX::new()) };
+    { context.write(PHP_RIPEMD160_CTX::new()) };
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_RIPEMD160Update(
@@ -307,7 +307,7 @@ pub unsafe extern "C" fn PHP_RIPEMD160Update(
     }
     // Zend supplies a valid input range disjoint from the live context.
     let bytes = { ::core::slice::from_raw_parts(input, input_len) };
-    unsafe { (&mut *context).update(bytes) };
+    { (&mut *context).update(bytes) };
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_RIPEMD160Final(
@@ -315,9 +315,9 @@ pub unsafe extern "C" fn PHP_RIPEMD160Final(
     context: *mut PHP_RIPEMD160_CTX,
 ) {
     let mut output = [0 as ::core::ffi::c_uchar; 20];
-    unsafe { (&mut *context).finalize_and_clear(&mut output) };
+    { (&mut *context).finalize_and_clear(&mut output) };
     // Zend reserves 20 output bytes.
-    unsafe { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
+    { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
 }
 
 #[no_mangle]
@@ -343,7 +343,7 @@ pub unsafe extern "C" fn PHP_RIPEMD256Init(
     _args: *mut HashTable,
 ) {
     // Zend provides a writable, appropriately aligned context.
-    unsafe { context.write(PHP_RIPEMD256_CTX::new()) };
+    { context.write(PHP_RIPEMD256_CTX::new()) };
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_RIPEMD256Update(
@@ -356,7 +356,7 @@ pub unsafe extern "C" fn PHP_RIPEMD256Update(
     }
     // Zend supplies a valid input range disjoint from the live context.
     let bytes = { ::core::slice::from_raw_parts(input, input_len) };
-    unsafe { (&mut *context).update(bytes) };
+    { (&mut *context).update(bytes) };
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_RIPEMD256Final(
@@ -364,9 +364,9 @@ pub unsafe extern "C" fn PHP_RIPEMD256Final(
     context: *mut PHP_RIPEMD256_CTX,
 ) {
     let mut output = [0 as ::core::ffi::c_uchar; 32];
-    unsafe { (&mut *context).finalize_and_clear(&mut output) };
+    { (&mut *context).finalize_and_clear(&mut output) };
     // Zend reserves 32 output bytes.
-    unsafe { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
+    { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
 }
 
 #[no_mangle]
@@ -392,7 +392,7 @@ pub unsafe extern "C" fn PHP_RIPEMD320Init(
     _args: *mut HashTable,
 ) {
     // Zend provides a writable, appropriately aligned context.
-    unsafe { context.write(PHP_RIPEMD320_CTX::new()) };
+    { context.write(PHP_RIPEMD320_CTX::new()) };
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_RIPEMD320Update(
@@ -405,7 +405,7 @@ pub unsafe extern "C" fn PHP_RIPEMD320Update(
     }
     // Zend supplies a valid input range disjoint from the live context.
     let bytes = { ::core::slice::from_raw_parts(input, input_len) };
-    unsafe { (&mut *context).update(bytes) };
+    { (&mut *context).update(bytes) };
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_RIPEMD320Final(
@@ -413,9 +413,9 @@ pub unsafe extern "C" fn PHP_RIPEMD320Final(
     context: *mut PHP_RIPEMD320_CTX,
 ) {
     let mut output = [0 as ::core::ffi::c_uchar; 40];
-    unsafe { (&mut *context).finalize_and_clear(&mut output) };
+    { (&mut *context).finalize_and_clear(&mut output) };
     // Zend reserves 40 output bytes.
-    unsafe { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
+    { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
 }
 pub const PHP_RIPEMD128_SPEC: [::core::ffi::c_char; 9] =
     { const __S: &[u8; 9] = b"l4l2b64.\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };

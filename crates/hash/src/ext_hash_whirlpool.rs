@@ -231,7 +231,7 @@ pub unsafe extern "C" fn PHP_WHIRLPOOLInit(
     _args: *mut HashTable,
 ) {
     // Zend provides a writable, appropriately aligned context.
-    unsafe { context.write(PHP_WHIRLPOOL_CTX::new()) };
+    { context.write(PHP_WHIRLPOOL_CTX::new()) };
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_WHIRLPOOLUpdate(
@@ -244,7 +244,7 @@ pub unsafe extern "C" fn PHP_WHIRLPOOLUpdate(
     }
     // Zend supplies a valid input range disjoint from the live context.
     let bytes = { ::core::slice::from_raw_parts(input, len) };
-    unsafe { (&mut *context).update(bytes) };
+    { (&mut *context).update(bytes) };
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_WHIRLPOOLFinal(
@@ -253,7 +253,7 @@ pub unsafe extern "C" fn PHP_WHIRLPOOLFinal(
 ) {
     let output = { (&mut *context).finalize_and_clear() };
     // Zend reserves 64 output bytes.
-    unsafe { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
+    { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
 }
 unsafe extern "C" fn php_whirlpool_unserialize(
     mut hash: *mut php_hashcontext_object,

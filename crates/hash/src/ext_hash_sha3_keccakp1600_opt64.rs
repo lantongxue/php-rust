@@ -40,7 +40,7 @@ static mut KeccakF1600RoundConstants: [UINT64; 24] = [
 pub unsafe extern "C" fn KeccakP1600_Initialize(state: *mut ::core::ffi::c_void) {
     // Initialization never reads potentially uninitialized caller storage.
     let lanes = php_hash_algorithms::keccak::initialized_lanes();
-    unsafe { state.cast::<[u64; 25]>().write_unaligned(lanes) };
+    { state.cast::<[u64; 25]>().write_unaligned(lanes) };
 }
 #[no_mangle]
 pub unsafe extern "C" fn KeccakP1600_AddBytesInLane(
@@ -53,7 +53,7 @@ pub unsafe extern "C" fn KeccakP1600_AddBytesInLane(
     if lanePosition >= 25 || offset > 8 || length > 8 - offset {
         return;
     }
-    unsafe { KeccakP1600_AddBytes(state, data, 8 * lanePosition + offset, length) };
+    { KeccakP1600_AddBytes(state, data, 8 * lanePosition + offset, length) };
 }
 #[no_mangle]
 pub unsafe extern "C" fn KeccakP1600_AddLanes(
@@ -62,7 +62,7 @@ pub unsafe extern "C" fn KeccakP1600_AddLanes(
     laneCount: ::core::ffi::c_uint,
 ) {
     if laneCount <= 25 {
-        unsafe { KeccakP1600_AddBytes(state, data, 0, 8 * laneCount) };
+        { KeccakP1600_AddBytes(state, data, 0, 8 * laneCount) };
     }
 }
 #[no_mangle]
@@ -81,9 +81,9 @@ pub unsafe extern "C" fn KeccakP1600_AddBytes(
     let p = state.cast::<[u64; 25]>();
     let mut lanes = { p.read_unaligned() };
     let mut input = [0u8; 200];
-    unsafe { std::ptr::copy_nonoverlapping(data, input.as_mut_ptr(), len) };
+    { std::ptr::copy_nonoverlapping(data, input.as_mut_ptr(), len) };
     if php_hash_algorithms::keccak::add_bytes(&mut lanes, offset as usize, &input[..len]) {
-        unsafe { p.write_unaligned(lanes) };
+        { p.write_unaligned(lanes) };
     }
 }
 #[no_mangle]
@@ -97,7 +97,7 @@ pub unsafe extern "C" fn KeccakP1600_OverwriteBytesInLane(
     if lanePosition >= 25 || offset > 8 || length > 8 - offset {
         return;
     }
-    unsafe { KeccakP1600_OverwriteBytes(state, data, 8 * lanePosition + offset, length) };
+    { KeccakP1600_OverwriteBytes(state, data, 8 * lanePosition + offset, length) };
 }
 #[no_mangle]
 pub unsafe extern "C" fn KeccakP1600_OverwriteLanes(
@@ -106,7 +106,7 @@ pub unsafe extern "C" fn KeccakP1600_OverwriteLanes(
     laneCount: ::core::ffi::c_uint,
 ) {
     if laneCount <= 25 {
-        unsafe { KeccakP1600_OverwriteBytes(state, data, 0, 8 * laneCount) };
+        { KeccakP1600_OverwriteBytes(state, data, 0, 8 * laneCount) };
     }
 }
 #[no_mangle]
@@ -122,10 +122,10 @@ pub unsafe extern "C" fn KeccakP1600_OverwriteBytes(
     let len = length as usize;
     let p = state.cast::<[u64; 25]>();
     let mut input = [0u8; 200];
-    unsafe { std::ptr::copy_nonoverlapping(data, input.as_mut_ptr(), len) };
-    let mut lanes = if length == 200 { [0; 25] } else { unsafe { p.read_unaligned() } };
+    { std::ptr::copy_nonoverlapping(data, input.as_mut_ptr(), len) };
+    let mut lanes = if length == 200 { [0; 25] } else { { p.read_unaligned() } };
     if php_hash_algorithms::keccak::overwrite_bytes(&mut lanes, offset as usize, &input[..len]) {
-        unsafe { p.write_unaligned(lanes) };
+        { p.write_unaligned(lanes) };
     }
 }
 #[no_mangle]
@@ -137,13 +137,13 @@ pub unsafe extern "C" fn KeccakP1600_OverwriteWithZeroes(
         return;
     }
     if byteCount == 200 {
-        unsafe { KeccakP1600_Initialize(state) };
+        { KeccakP1600_Initialize(state) };
         return;
     }
     let p = state.cast::<[u64; 25]>();
     let mut lanes = { p.read_unaligned() };
     if php_hash_algorithms::keccak::zero_prefix(&mut lanes, byteCount as usize) {
-        unsafe { p.write_unaligned(lanes) };
+        { p.write_unaligned(lanes) };
     }
 }
 #[no_mangle]
@@ -159,7 +159,7 @@ pub unsafe extern "C" fn KeccakP1600_Permute_Nrounds(
     let lane_state = state.cast::<[u64; 25]>();
     let mut lanes = { lane_state.read_unaligned() };
     if php_hash_algorithms::keccak::permute_n_complemented(&mut lanes, rounds as usize) {
-        unsafe { lane_state.write_unaligned(lanes) };
+        { lane_state.write_unaligned(lanes) };
     }
 }
 #[no_mangle]
@@ -168,12 +168,12 @@ pub unsafe extern "C" fn KeccakP1600_Permute_24rounds(state: *mut ::core::ffi::c
     let lane_state = state.cast::<[u64; 25]>();
     let mut lanes = { lane_state.read_unaligned() };
     php_hash_algorithms::keccak::permute_complemented(&mut lanes);
-    unsafe { lane_state.write_unaligned(lanes); }
+    { lane_state.write_unaligned(lanes); }
 }
 #[no_mangle]
 pub unsafe extern "C" fn KeccakP1600_Permute_12rounds(state: *mut ::core::ffi::c_void) {
     // Use the same checked adapter and the final twelve round constants.
-    unsafe { KeccakP1600_Permute_Nrounds(state, 12) };
+    { KeccakP1600_Permute_Nrounds(state, 12) };
 }
 #[no_mangle]
 pub unsafe extern "C" fn KeccakP1600_ExtractBytesInLane(
@@ -186,7 +186,7 @@ pub unsafe extern "C" fn KeccakP1600_ExtractBytesInLane(
     if lanePosition >= 25 || offset > 8 || length > 8 - offset {
         return;
     }
-    unsafe { KeccakP1600_ExtractBytes(state, data, 8 * lanePosition + offset, length) };
+    { KeccakP1600_ExtractBytes(state, data, 8 * lanePosition + offset, length) };
 }
 #[no_mangle]
 pub unsafe extern "C" fn KeccakP1600_ExtractLanes(
@@ -195,7 +195,7 @@ pub unsafe extern "C" fn KeccakP1600_ExtractLanes(
     laneCount: ::core::ffi::c_uint,
 ) {
     if laneCount <= 25 {
-        unsafe { KeccakP1600_ExtractBytes(state, data, 0, 8 * laneCount) };
+        { KeccakP1600_ExtractBytes(state, data, 0, 8 * laneCount) };
     }
 }
 #[no_mangle]
@@ -213,7 +213,7 @@ pub unsafe extern "C" fn KeccakP1600_ExtractBytes(
     let lanes = { state.cast::<[u64; 25]>().read_unaligned() };
     let mut output = [0u8; 200];
     if php_hash_algorithms::keccak::extract_bytes(&lanes, offset as usize, &mut output[..len]) {
-        unsafe { std::ptr::copy_nonoverlapping(output.as_ptr(), data, len) };
+        { std::ptr::copy_nonoverlapping(output.as_ptr(), data, len) };
     }
 }
 #[no_mangle]
@@ -228,7 +228,7 @@ pub unsafe extern "C" fn KeccakP1600_ExtractAndAddBytesInLane(
     if lanePosition >= 25 || offset > 8 || length > 8 - offset {
         return;
     }
-    unsafe { KeccakP1600_ExtractAndAddBytes(state, input, output, 8 * lanePosition + offset, length) };
+    { KeccakP1600_ExtractAndAddBytes(state, input, output, 8 * lanePosition + offset, length) };
 }
 #[no_mangle]
 pub unsafe extern "C" fn KeccakP1600_ExtractAndAddLanes(
@@ -238,7 +238,7 @@ pub unsafe extern "C" fn KeccakP1600_ExtractAndAddLanes(
     laneCount: ::core::ffi::c_uint,
 ) {
     if laneCount <= 25 {
-        unsafe { KeccakP1600_ExtractAndAddBytes(state, input, output, 0, 8 * laneCount) };
+        { KeccakP1600_ExtractAndAddBytes(state, input, output, 0, 8 * laneCount) };
     }
 }
 #[no_mangle]
@@ -257,9 +257,9 @@ pub unsafe extern "C" fn KeccakP1600_ExtractAndAddBytes(
     // and output are the same buffer. No Rust references alias caller memory.
     let lanes = { state.cast::<[u64; 25]>().read_unaligned() };
     let mut bytes = [0u8; 200];
-    unsafe { std::ptr::copy_nonoverlapping(input, bytes.as_mut_ptr(), len) };
+    { std::ptr::copy_nonoverlapping(input, bytes.as_mut_ptr(), len) };
     if php_hash_algorithms::keccak::extract_xor(&lanes, offset as usize, &mut bytes[..len]) {
-        unsafe { std::ptr::copy_nonoverlapping(bytes.as_ptr(), output, len) };
+        { std::ptr::copy_nonoverlapping(bytes.as_ptr(), output, len) };
     }
 }
 #[no_mangle]
@@ -280,6 +280,6 @@ pub unsafe extern "C" fn KeccakF1600_FastLoop_Absorb(
     let mut lanes = { lane_state.read_unaligned() };
     let input = { ::core::slice::from_raw_parts(data, data_len) };
     let consumed = php_hash_algorithms::keccak::absorb_complemented(&mut lanes, lane_count, input);
-    unsafe { lane_state.write_unaligned(lanes); }
+    { lane_state.write_unaligned(lanes); }
     consumed
 }

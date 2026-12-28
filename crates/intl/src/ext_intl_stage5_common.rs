@@ -668,7 +668,7 @@ pub unsafe fn tz_region(id: &str) -> Option<String> {
     static MAP: OnceLock<std::collections::HashMap<String, String>> = OnceLock::new();
     let map = MAP.get_or_init(|| {
         let mut m = std::collections::HashMap::new();
-        unsafe {
+        {
             let countries = uloc_getISOCountries();
             let mut i = 0;
             while !(*countries.add(i)).is_null() {

@@ -458,8 +458,8 @@ unsafe fn run_inflate_filter(
     stream: *mut zlib_rs::c_api::z_stream,
     flush: zlib_rs::InflateFlush,
 ) -> ::core::ffi::c_int {
-    match unsafe { zlib_rs::inflate::InflateStream::from_stream_mut(stream) } {
-        Some(state) => (unsafe { zlib_rs::inflate::inflate(state, flush) }) as ::core::ffi::c_int,
+    match { zlib_rs::inflate::InflateStream::from_stream_mut(stream) } {
+        Some(state) => ({ zlib_rs::inflate::inflate(state, flush) }) as ::core::ffi::c_int,
         None => zlib_rs::ReturnCode::StreamError as ::core::ffi::c_int,
     }
 }

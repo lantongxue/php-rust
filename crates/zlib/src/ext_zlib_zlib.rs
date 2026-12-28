@@ -821,7 +821,7 @@ unsafe fn with_rust_inflate(
     stream: *mut zlib_rs::c_api::z_stream,
     f: impl FnOnce(&mut zlib_rs::inflate::InflateStream<'_>) -> zlib_rs::ReturnCode,
 ) -> ::core::ffi::c_int {
-    match unsafe { zlib_rs::inflate::InflateStream::from_stream_mut(stream) } {
+    match { zlib_rs::inflate::InflateStream::from_stream_mut(stream) } {
         Some(state) => f(state) as ::core::ffi::c_int,
         None => zlib_rs::ReturnCode::StreamError as ::core::ffi::c_int,
     }
@@ -834,7 +834,7 @@ unsafe fn rust_inflate_dictionary(
 ) -> ::core::ffi::c_int {
     // The caller owns the initialized dictionary and passes a non-null pointer.
     let slice = { ::core::slice::from_raw_parts(dict, len) };
-    unsafe { with_rust_inflate(stream, |state| zlib_rs::inflate::set_dictionary(state, slice)) }
+    { with_rust_inflate(stream, |state| zlib_rs::inflate::set_dictionary(state, slice)) }
 }
 
 #[derive(Copy, Clone)]

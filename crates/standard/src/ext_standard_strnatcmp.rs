@@ -34,9 +34,9 @@ pub unsafe extern "C" fn strnatcmp_ex(
             a,
             b,
             // All ctype arguments are valid unsigned-byte values.
-            |c| unsafe { isdigit(c.into()) != 0 },
-            |c| unsafe { isspace(c.into()) != 0 },
-            |c| if is_case_insensitive { unsafe { toupper(c.into()) as u8 } } else { c },
+            |c| { isdigit(c.into()) != 0 },
+            |c| { isspace(c.into()) != 0 },
+            |c| if is_case_insensitive { { toupper(c.into()) as u8 } } else { c },
         )
     };
     match order {

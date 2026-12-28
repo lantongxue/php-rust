@@ -716,7 +716,7 @@ unsafe extern "C" fn dummy_encoding_translation() -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;
 }
 static mut php_rfc1867_encoding_translation: php_rfc1867_encoding_translation_t =
-    unsafe { Some(dummy_encoding_translation) };
+    { Some(dummy_encoding_translation) };
 static mut php_rfc1867_get_detect_order: php_rfc1867_get_detect_order_t = None;
 static mut php_rfc1867_set_input_encoding: php_rfc1867_set_input_encoding_t = None;
 static mut php_rfc1867_getword: php_rfc1867_getword_t = {

@@ -654,7 +654,7 @@ static mut php_uri_parser_rfc3986_memory_manager: UriMemoryManager = {
     }
 };
 static mut mm: *mut UriMemoryManager =
-    unsafe { &raw const php_uri_parser_rfc3986_memory_manager as *mut UriMemoryManager };
+    { &raw const php_uri_parser_rfc3986_memory_manager as *mut UriMemoryManager };
 unsafe extern "C" fn handle_pending_oom() -> bool {
     if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)

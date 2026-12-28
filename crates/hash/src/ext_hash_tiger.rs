@@ -228,11 +228,11 @@ pub const PHP_HASH_SERIALIZE_MAGIC_SPEC: ::core::ffi::c_int = 2 as ::core::ffi::
 #[no_mangle]
 pub unsafe extern "C" fn PHP_3TIGERInit(context: *mut PHP_TIGER_CTX, _args: *mut HashTable) {
     // Zend provides a writable, appropriately aligned context.
-    unsafe { context.write(PHP_TIGER_CTX::new(false)) };
+    { context.write(PHP_TIGER_CTX::new(false)) };
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_4TIGERInit(context: *mut PHP_TIGER_CTX, _args: *mut HashTable) {
-    unsafe { context.write(PHP_TIGER_CTX::new(true)) };
+    { context.write(PHP_TIGER_CTX::new(true)) };
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_TIGERUpdate(
@@ -245,7 +245,7 @@ pub unsafe extern "C" fn PHP_TIGERUpdate(
     }
     // Zend supplies a valid input range disjoint from the live context.
     let bytes = { ::core::slice::from_raw_parts(input, len) };
-    unsafe { (&mut *context).update(bytes) };
+    { (&mut *context).update(bytes) };
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_TIGER128Final(
@@ -253,9 +253,9 @@ pub unsafe extern "C" fn PHP_TIGER128Final(
     context: *mut PHP_TIGER_CTX,
 ) {
     let mut output = [0 as ::core::ffi::c_uchar; 16];
-    unsafe { (&mut *context).finalize_and_clear(&mut output) };
+    { (&mut *context).finalize_and_clear(&mut output) };
     // Zend reserves 16 output bytes.
-    unsafe { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
+    { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_TIGER160Final(
@@ -263,9 +263,9 @@ pub unsafe extern "C" fn PHP_TIGER160Final(
     context: *mut PHP_TIGER_CTX,
 ) {
     let mut output = [0 as ::core::ffi::c_uchar; 20];
-    unsafe { (&mut *context).finalize_and_clear(&mut output) };
+    { (&mut *context).finalize_and_clear(&mut output) };
     // Zend reserves 20 output bytes.
-    unsafe { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
+    { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_TIGER192Final(
@@ -273,9 +273,9 @@ pub unsafe extern "C" fn PHP_TIGER192Final(
     context: *mut PHP_TIGER_CTX,
 ) {
     let mut output = [0 as ::core::ffi::c_uchar; 24];
-    unsafe { (&mut *context).finalize_and_clear(&mut output) };
+    { (&mut *context).finalize_and_clear(&mut output) };
     // Zend reserves 24 output bytes.
-    unsafe { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
+    { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
 }
 unsafe extern "C" fn php_tiger_unserialize(
     mut hash: *mut php_hashcontext_object,

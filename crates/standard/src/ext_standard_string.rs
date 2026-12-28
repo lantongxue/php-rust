@@ -4959,7 +4959,7 @@ unsafe fn php_strspn_strcspn_common(
 
     // SAFETY: each nonempty range is part of one initialized byte buffer.
     // Equal endpoints can describe an empty range without valid storage.
-    unsafe {
+    {
         let haystack_len = haystack_end.offset_from(haystack) as usize;
         let haystack = ::core::slice::from_raw_parts(haystack.cast::<u8>(), haystack_len);
         let mask = if characters == characters_end {
@@ -8953,7 +8953,7 @@ unsafe fn php_byte_translation(
     len: size_t,
 ) -> byte_map_core::Translation {
     // SAFETY: callers supply two readable mappings of the same nonzero length.
-    unsafe {
+    {
         byte_map_core::Translation::new(
             ::core::slice::from_raw_parts(from.cast::<u8>(), len),
             ::core::slice::from_raw_parts(to.cast::<u8>(), len),
@@ -8976,7 +8976,7 @@ pub unsafe extern "C" fn php_strtr(
     // Snapshot the mapping first: a caller may use bytes from the same buffer.
     let mapping = { php_byte_translation(str_from, str_to, trlen) };
     // SAFETY: the caller provides writable, initialized string bytes.
-    mapping.translate_in_place(unsafe { ::core::slice::from_raw_parts_mut(str.cast::<u8>(), len) });
+    mapping.translate_in_place({ ::core::slice::from_raw_parts_mut(str.cast::<u8>(), len) });
     str
 }
 
@@ -8989,14 +8989,14 @@ unsafe extern "C" fn php_strtr_ex(
     // SAFETY: Zend owns the initialized input bytes throughout the call.
     let len = { (*str).len };
     if php_zend_type_core::value_is_zero(len) || php_zend_type_core::value_is_zero(trlen) {
-        return unsafe { zend_string_copy(str) };
+        return { zend_string_copy(str) };
     }
     let mapping = { php_byte_translation(str_from, str_to, trlen) };
     let input = {
         ::core::slice::from_raw_parts((&raw const (*str).val).cast::<u8>(), len)
     };
     let Some(first) = mapping.first_replacement(input) else {
-        return unsafe { zend_string_copy(str) };
+        return { zend_string_copy(str) };
     };
 
     // SAFETY: allocation supplies distinct storage for len bytes and the NUL.

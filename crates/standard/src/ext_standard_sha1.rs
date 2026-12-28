@@ -748,7 +748,7 @@ pub unsafe extern "C" fn zif_sha1_file(
 #[no_mangle]
 pub unsafe extern "C" fn PHP_SHA1InitArgs(context: *mut PHP_SHA1_CTX, _args: *mut HashTable) {
     // The caller provides writable storage, which may not be initialized yet.
-    unsafe { context.write(PHP_SHA1_CTX::new()) };
+    { context.write(PHP_SHA1_CTX::new()) };
 }
 
 #[no_mangle]
@@ -760,7 +760,7 @@ pub unsafe extern "C" fn PHP_SHA1Update(
     if php_zend_type_core::value_is_nonzero(len) {
         // The C caller promises that the initialized context and the input
         // buffer are valid, non-overlapping ranges for the call.
-        unsafe { (*context).update(::core::slice::from_raw_parts(input, len)) }
+        { (*context).update(::core::slice::from_raw_parts(input, len)) }
     }
 }
 
@@ -771,7 +771,7 @@ pub unsafe extern "C" fn PHP_SHA1Final(
 ) {
     // The output may point to uninitialized storage.
     let hash = { (*context).finalize_and_reset() };
-    unsafe { digest.cast::<[u8; 20]>().write(hash) };
+    { digest.cast::<[u8; 20]>().write(hash) };
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

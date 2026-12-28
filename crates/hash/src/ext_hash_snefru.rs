@@ -228,7 +228,7 @@ pub const PHP_HASH_SERIALIZE_MAGIC_SPEC: ::core::ffi::c_int = 2 as ::core::ffi::
 #[no_mangle]
 pub unsafe extern "C" fn PHP_SNEFRUInit(context: *mut PHP_SNEFRU_CTX, _args: *mut HashTable) {
     // Zend provides a writable, appropriately aligned context.
-    unsafe { context.write(PHP_SNEFRU_CTX::new()) };
+    { context.write(PHP_SNEFRU_CTX::new()) };
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_SNEFRUUpdate(
@@ -241,7 +241,7 @@ pub unsafe extern "C" fn PHP_SNEFRUUpdate(
     }
     // Zend supplies a valid input range disjoint from the live context.
     let bytes = { ::core::slice::from_raw_parts(input, len) };
-    unsafe { (&mut *context).update(bytes) };
+    { (&mut *context).update(bytes) };
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_SNEFRUFinal(
@@ -250,7 +250,7 @@ pub unsafe extern "C" fn PHP_SNEFRUFinal(
 ) {
     let output = { (&mut *context).finalize_and_clear() };
     // Zend reserves 32 output bytes.
-    unsafe { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
+    { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
 }
 unsafe extern "C" fn php_snefru_unserialize(
     mut hash: *mut php_hashcontext_object,

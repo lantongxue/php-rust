@@ -781,7 +781,7 @@ pub unsafe extern "C" fn zif_md5_file(
 #[no_mangle]
 pub unsafe extern "C" fn PHP_MD5InitArgs(ctx: *mut PHP_MD5_CTX, _args: *mut HashTable) {
     // Context memory may not be initialized yet.
-    unsafe { ctx.write(PHP_MD5_CTX::new()) };
+    { ctx.write(PHP_MD5_CTX::new()) };
 }
 
 #[no_mangle]
@@ -792,7 +792,7 @@ pub unsafe extern "C" fn PHP_MD5Update(
 ) {
     if php_zend_type_core::value_is_nonzero(size) {
         // The input and initialized context must be disjoint valid ranges.
-        unsafe { (*ctx).update(::core::slice::from_raw_parts(data.cast::<u8>(), size)) }
+        { (*ctx).update(::core::slice::from_raw_parts(data.cast::<u8>(), size)) }
     }
 }
 
@@ -800,7 +800,7 @@ pub unsafe extern "C" fn PHP_MD5Update(
 pub unsafe extern "C" fn PHP_MD5Final(result: *mut ::core::ffi::c_uchar, ctx: *mut PHP_MD5_CTX) {
     let digest = { (*ctx).finalize_and_clear() };
     // A C caller can give us uninitialized output storage.
-    unsafe { result.cast::<[u8; 16]>().write(digest) };
+    { result.cast::<[u8; 16]>().write(digest) };
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

@@ -346,7 +346,7 @@ pub unsafe extern "C" fn php_crc32_bulk_update(
         &[]
     } else {
         // Both the Zend string and stream callers provide nr readable bytes.
-        unsafe { ::core::slice::from_raw_parts(p.cast::<u8>(), nr) }
+        { ::core::slice::from_raw_parts(p.cast::<u8>(), nr) }
     };
     php_hash_algorithms::crc::update(crc, input, php_hash_algorithms::crc::Variant::Crc32B)
 }

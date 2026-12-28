@@ -51,7 +51,7 @@ pub unsafe extern "C" fn KeccakWidth1600_Sponge(
             &[]
         } else {
             // The caller supplies initialized readable data.
-            unsafe { ::core::slice::from_raw_parts(input, input_len) }
+            { ::core::slice::from_raw_parts(input, input_len) }
         };
         sponge24_absorb(&mut state, rate, 0, message)
     };
@@ -66,7 +66,7 @@ pub unsafe extern "C" fn KeccakWidth1600_Sponge(
     let dest = if php_zend_type_core::value_is_zero(output_len) {
         &mut []
     } else {
-        unsafe {
+        {
             ::core::slice::from_raw_parts_mut(
                 output.cast::<::core::mem::MaybeUninit<u8>>(),
                 output_len,
@@ -90,7 +90,7 @@ pub unsafe extern "C" fn KeccakWidth1600_SpongeInitialize(
         return 1;
     };
     // The caller may be initializing uninitialized storage.
-    unsafe {
+    {
         instance.write(KeccakWidth1600_SpongeInstance {
             state,
             rate,
@@ -115,7 +115,7 @@ pub unsafe extern "C" fn KeccakWidth1600_SpongeAbsorb(
         &[]
     } else {
         // The caller supplies a readable input buffer disjoint from the context.
-        unsafe { ::core::slice::from_raw_parts(data, data_byte_len) }
+        { ::core::slice::from_raw_parts(data, data_byte_len) }
     };
     let Some(next) = php_hash_algorithms::keccak::sponge24_absorb(
         &mut instance.state,
@@ -162,7 +162,7 @@ pub unsafe extern "C" fn KeccakWidth1600_SpongeSqueeze(
     } else {
         // The caller supplies writable (not necessarily initialized) storage,
         // disjoint from the context.
-        unsafe {
+        {
             ::core::slice::from_raw_parts_mut(data.cast::<::core::mem::MaybeUninit<u8>>(), data_byte_len)
         }
     };
@@ -207,7 +207,7 @@ pub unsafe extern "C" fn KeccakWidth1600_12rounds_Sponge(
             &[]
         } else {
             // The caller supplies initialized readable data.
-            unsafe { ::core::slice::from_raw_parts(input, input_len) }
+            { ::core::slice::from_raw_parts(input, input_len) }
         };
         sponge12_absorb(&mut state, rate, 0, message)
     };
@@ -222,7 +222,7 @@ pub unsafe extern "C" fn KeccakWidth1600_12rounds_Sponge(
     let dest = if php_zend_type_core::value_is_zero(output_len) {
         &mut []
     } else {
-        unsafe {
+        {
             ::core::slice::from_raw_parts_mut(
                 output.cast::<::core::mem::MaybeUninit<u8>>(),
                 output_len,
@@ -246,7 +246,7 @@ pub unsafe extern "C" fn KeccakWidth1600_12rounds_SpongeInitialize(
         return 1;
     };
     // The caller may be initializing uninitialized storage.
-    unsafe {
+    {
         instance.write(KeccakWidth1600_12rounds_SpongeInstance {
             state,
             rate,
@@ -271,7 +271,7 @@ pub unsafe extern "C" fn KeccakWidth1600_12rounds_SpongeAbsorb(
         &[]
     } else {
         // The caller supplies a readable input buffer disjoint from the context.
-        unsafe { ::core::slice::from_raw_parts(data, data_byte_len) }
+        { ::core::slice::from_raw_parts(data, data_byte_len) }
     };
     let Some(next) = php_hash_algorithms::keccak::sponge12_absorb(
         &mut instance.state,
@@ -318,7 +318,7 @@ pub unsafe extern "C" fn KeccakWidth1600_12rounds_SpongeSqueeze(
     } else {
         // The caller supplies writable (not necessarily initialized) storage,
         // disjoint from the context.
-        unsafe {
+        {
             ::core::slice::from_raw_parts_mut(data.cast::<::core::mem::MaybeUninit<u8>>(), data_byte_len)
         }
     };

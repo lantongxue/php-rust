@@ -226,9 +226,9 @@ pub unsafe extern "C" fn PHP_CRC32Update(
         &[]
     } else {
         // The Zend callback supplies a buffer with len readable bytes.
-        unsafe { ::core::slice::from_raw_parts(input, len) }
+        { ::core::slice::from_raw_parts(input, len) }
     };
-    unsafe {
+    {
         (*context).state = php_hash_algorithms::crc::update(
             (*context).state,
             input,
@@ -246,9 +246,9 @@ pub unsafe extern "C" fn PHP_CRC32BUpdate(
         &[]
     } else {
         // The Zend callback supplies a buffer with len readable bytes.
-        unsafe { ::core::slice::from_raw_parts(input, len) }
+        { ::core::slice::from_raw_parts(input, len) }
     };
-    unsafe {
+    {
         (*context).state = php_hash_algorithms::crc::update(
             (*context).state,
             input,
@@ -266,9 +266,9 @@ pub unsafe extern "C" fn PHP_CRC32CUpdate(
         &[]
     } else {
         // The Zend callback supplies a buffer with len readable bytes.
-        unsafe { ::core::slice::from_raw_parts(input, len) }
+        { ::core::slice::from_raw_parts(input, len) }
     };
-    unsafe {
+    {
         (*context).state = php_hash_algorithms::crc::update(
             (*context).state,
             input,
@@ -281,7 +281,7 @@ pub unsafe extern "C" fn PHP_CRC32LEFinal(
     mut digest: *mut ::core::ffi::c_uchar,
     mut context: *mut PHP_CRC32_CTX,
 ) {
-    unsafe {
+    {
         let bytes = php_hash_algorithms::crc::digest(
             (*context).state,
             php_hash_algorithms::crc::Variant::Crc32,
@@ -295,7 +295,7 @@ pub unsafe extern "C" fn PHP_CRC32BEFinal(
     mut digest: *mut ::core::ffi::c_uchar,
     mut context: *mut PHP_CRC32_CTX,
 ) {
-    unsafe {
+    {
         let bytes = php_hash_algorithms::crc::digest(
             (*context).state,
             php_hash_algorithms::crc::Variant::Crc32B,

@@ -777,10 +777,10 @@ use php_zend_helpers::smart_str_appendl;
 
 #[no_mangle]
 pub static mut php_import_environment_variables: php_zend_layout::OptExternFn1<*mut zval, ()> =
-    unsafe { Some(_php_import_environment_variables) };
+    { Some(_php_import_environment_variables) };
 #[no_mangle]
 pub static mut php_load_environment_variables: php_zend_layout::OptExternFn1<*mut zval, ()> =
-    unsafe { Some(_php_load_environment_variables) };
+    { Some(_php_load_environment_variables) };
 #[no_mangle]
 pub unsafe extern "C" fn php_register_variable(
     mut var: *const ::core::ffi::c_char,
