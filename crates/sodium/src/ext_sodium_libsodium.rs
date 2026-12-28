@@ -5487,9 +5487,7 @@ pub unsafe extern "C" fn zif_sodium_bin2base64(
         sodium_remove_param_values_from_backtrace(executor_globals.exception);
         return;
     }
-    if variant as ::core::ffi::c_uint & !(0x6 as ::core::ffi::c_uint)
-        != 0x1 as ::core::ffi::c_uint
-    {
+    if !crate::sodium_core::valid_base64_variant(variant) {
         zend_argument_error(
             sodium_exception_ce,
             2 as uint32_t,
@@ -5498,48 +5496,17 @@ pub unsafe extern "C" fn zif_sodium_bin2base64(
         );
         return;
     }
-    if bin_len
-        >= ZSTR_MAX_LEN
-            .wrapping_div(4 as size_t)
-            .wrapping_mul(3 as size_t)
-            .wrapping_sub(3 as size_t)
-            .wrapping_sub(1 as size_t)
-    {
-        zend_throw_exception(
-            sodium_exception_ce,
-            b"arithmetic overflow\0" as *const u8 as *const ::core::ffi::c_char,
-            0 as zend_long,
-        );
-        return;
-    }
-    b64_len = bin_len
-        .wrapping_div(3 as size_t)
-        .wrapping_mul(4 as size_t)
-        .wrapping_add(
-            ((bin_len
-                .wrapping_sub(
-                    bin_len.wrapping_div(3 as size_t).wrapping_mul(3 as size_t),
-                )
-                | bin_len
-                    .wrapping_sub(
-                        bin_len.wrapping_div(3 as size_t).wrapping_mul(3 as size_t),
-                    ) >> 1 as ::core::ffi::c_int) & 1 as size_t)
-                .wrapping_mul(
-                    (4 as size_t)
-                        .wrapping_sub(
-                            !(((variant & 2 as zend_long) >> 1 as ::core::ffi::c_int)
-                                - 1 as zend_long) as size_t
-                                & (3 as size_t)
-                                    .wrapping_sub(
-                                        bin_len
-                                            .wrapping_sub(
-                                                bin_len.wrapping_div(3 as size_t).wrapping_mul(3 as size_t),
-                                            ),
-                                    ),
-                        ),
-                ),
-        )
-        .wrapping_add(1 as size_t);
+    b64_len = match crate::sodium_core::bin2base64_len(bin_len, variant, ZSTR_MAX_LEN) {
+        Some(len) => len,
+        None => {
+            zend_throw_exception(
+                sodium_exception_ce,
+                b"arithmetic overflow\0" as *const u8 as *const ::core::ffi::c_char,
+                0 as zend_long,
+            );
+            return;
+        }
+    };
     b64 = zend_string_alloc(
         b64_len.wrapping_sub(1 as size_t),
         false,
@@ -5592,9 +5559,7 @@ pub unsafe extern "C" fn zif_sodium_base642bin(
         sodium_remove_param_values_from_backtrace(executor_globals.exception);
         return;
     }
-    if variant as ::core::ffi::c_uint & !(0x6 as ::core::ffi::c_uint)
-        != 0x1 as ::core::ffi::c_uint
-    {
+    if !crate::sodium_core::valid_base64_variant(variant) {
         zend_argument_error(
             sodium_exception_ce,
             2 as uint32_t,

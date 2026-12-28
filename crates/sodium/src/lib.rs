@@ -9,4 +9,5 @@
 //! stay small.
 
 pub mod ext_sodium_libsodium;
+pub mod sodium_core;
 pub mod ext_sodium_sodium_pwhash;
