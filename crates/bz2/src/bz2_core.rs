@@ -29,6 +29,16 @@ pub fn filter_kind(name: &[u8]) -> u8 {
     }
 }
 
+/// bzcompress() blockSize100k range 1..=9.
+pub fn block_size_valid(block_size: i64) -> bool {
+    (1..=9).contains(&block_size)
+}
+
+/// bzcompress() workFactor range 0..=250.
+pub fn work_factor_valid(work_factor: i64) -> bool {
+    (0..=250).contains(&work_factor)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -49,5 +59,13 @@ mod tests {
         assert_eq!(filter_kind(b"BZIP2.COMPRESS"), 1);
         assert_eq!(filter_kind(b"bzip2"), 2);
         assert_eq!(filter_kind(b""), 2);
+        assert!(!block_size_valid(0));
+        assert!(block_size_valid(1));
+        assert!(block_size_valid(9));
+        assert!(!block_size_valid(10));
+        assert!(!work_factor_valid(-1));
+        assert!(work_factor_valid(0));
+        assert!(work_factor_valid(250));
+        assert!(!work_factor_valid(251));
     }
 }

@@ -1620,7 +1620,7 @@ pub unsafe extern "C" fn zif_bzcompress(
     {
         return;
     }
-    if zblock_size < 1 as zend_long || zblock_size > 9 as zend_long {
+    if !crate::bz2_core::block_size_valid(zblock_size) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be between 1 and 9\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1628,7 +1628,7 @@ pub unsafe extern "C" fn zif_bzcompress(
         return;
     }
     let mut block_size: ::core::ffi::c_int = zblock_size as ::core::ffi::c_int;
-    if php_zend_type_core::value_is_negative(zwork_factor) || zwork_factor > 250 as zend_long {
+    if !crate::bz2_core::work_factor_valid(zwork_factor) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be between 0 and 250\0" as *const u8 as *const ::core::ffi::c_char,
