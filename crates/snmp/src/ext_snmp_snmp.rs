@@ -3370,202 +3370,88 @@ unsafe fn snmp_session_set_sec_level(
     mut s: *mut snmp_session,
     mut level: *mut zend_string,
 ) -> bool {
-    if (*level).len
-        == (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as usize)
-            .wrapping_sub(1 as usize)
-        && zend_binary_strcasecmp(
-            &raw mut (*level).val as *mut ::core::ffi::c_char,
-            (*level).len,
-            b"noAuthNoPriv\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) == 0
-        || (*level).len
-            == (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as usize)
-                .wrapping_sub(1 as usize)
-            && zend_binary_strcasecmp(
-                &raw mut (*level).val as *mut ::core::ffi::c_char,
-                (*level).len,
-                b"nanp\0" as *const u8 as *const ::core::ffi::c_char,
-                (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            ) == 0
-    {
-        (*s).securityLevel = SNMP_SEC_LEVEL_NOAUTH;
-    } else if (*level).len
-        == (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as usize)
-            .wrapping_sub(1 as usize)
-        && zend_binary_strcasecmp(
-            &raw mut (*level).val as *mut ::core::ffi::c_char,
-            (*level).len,
-            b"authNoPriv\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) == 0
-        || (*level).len
-            == (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
-                .wrapping_sub(1 as usize)
-            && zend_binary_strcasecmp(
-                &raw mut (*level).val as *mut ::core::ffi::c_char,
-                (*level).len,
-                b"anp\0" as *const u8 as *const ::core::ffi::c_char,
-                (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            ) == 0
-    {
-        (*s).securityLevel = SNMP_SEC_LEVEL_AUTHNOPRIV;
-    } else if (*level).len
-        == (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as usize)
-            .wrapping_sub(1 as usize)
-        && zend_binary_strcasecmp(
-            &raw mut (*level).val as *mut ::core::ffi::c_char,
-            (*level).len,
-            b"authPriv\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) == 0
-        || (*level).len
-            == (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as usize)
-                .wrapping_sub(1 as usize)
-            && zend_binary_strcasecmp(
-                &raw mut (*level).val as *mut ::core::ffi::c_char,
-                (*level).len,
-                b"ap\0" as *const u8 as *const ::core::ffi::c_char,
-                (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            ) == 0
-    {
-        (*s).securityLevel = SNMP_SEC_LEVEL_AUTHPRIV;
-    } else {
-        zend_value_error(
-            b"Security level must be one of \"noAuthNoPriv\", \"authNoPriv\", or \"authPriv\"\0"
-                as *const u8 as *const ::core::ffi::c_char,
-        );
-        return false_0 != 0;
+    match crate::snmp_core::sec_level(::core::slice::from_raw_parts(
+        &raw const (*level).val as *const u8,
+        (*level).len,
+    )) {
+        Some(v) => {
+            (*s).securityLevel = v;
+            true_0 != 0
+        }
+        None => {
+            zend_value_error(
+                b"Security level must be one of \"noAuthNoPriv\", \"authNoPriv\", or \"authPriv\"\0"
+                    as *const u8 as *const ::core::ffi::c_char,
+            );
+            false_0 != 0
+        }
     }
-    return true_0 != 0;
 }
 unsafe fn snmp_session_set_auth_protocol(
     mut s: *mut snmp_session,
     mut prot: *mut zend_string,
 ) -> bool {
-    if (*prot).len
-        == (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
-            .wrapping_sub(1 as usize)
-        && zend_binary_strcasecmp(
-            &raw mut (*prot).val as *mut ::core::ffi::c_char,
-            (*prot).len,
-            b"MD5\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) == 0
-    {
-        (*s).securityAuthProto = &raw mut usmHMACMD5AuthProtocol as *mut oid;
-        (*s).securityAuthProtoLen = USM_AUTH_PROTO_MD5_LEN as size_t;
-        return true_0 != 0;
+    match crate::snmp_core::auth_protocol(::core::slice::from_raw_parts(
+        &raw const (*prot).val as *const u8,
+        (*prot).len,
+    )) {
+        Some(0) => {
+            (*s).securityAuthProto = &raw mut usmHMACMD5AuthProtocol as *mut oid;
+            (*s).securityAuthProtoLen = USM_AUTH_PROTO_MD5_LEN as size_t;
+            true_0 != 0
+        }
+        Some(1) => {
+            (*s).securityAuthProto = &raw mut usmHMACSHA1AuthProtocol as *mut oid;
+            (*s).securityAuthProtoLen = USM_AUTH_PROTO_SHA_LEN as size_t;
+            true_0 != 0
+        }
+        Some(2) => {
+            (*s).securityAuthProto = &raw mut usmHMAC192SHA256AuthProtocol as *mut oid;
+            (*s).securityAuthProtoLen = (::core::mem::size_of::<[oid; 10]>() as usize)
+                .wrapping_div(::core::mem::size_of::<oid>() as usize) as size_t;
+            true_0 != 0
+        }
+        Some(_) => {
+            (*s).securityAuthProto = &raw mut usmHMAC384SHA512AuthProtocol as *mut oid;
+            (*s).securityAuthProtoLen = (::core::mem::size_of::<[oid; 10]>() as usize)
+                .wrapping_div(::core::mem::size_of::<oid>() as usize) as size_t;
+            true_0 != 0
+        }
+        None => {
+            zend_value_error(
+                b"Authentication protocol must be \"SHA\" or \"SHA256\" or \"SHA512\" or \"MD5\"\0"
+                    as *const u8 as *const ::core::ffi::c_char,
+            );
+            false_0 != 0
+        }
     }
-    if (*prot).len
-        == (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
-            .wrapping_sub(1 as usize)
-        && zend_binary_strcasecmp(
-            &raw mut (*prot).val as *mut ::core::ffi::c_char,
-            (*prot).len,
-            b"SHA\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) == 0
-    {
-        (*s).securityAuthProto = &raw mut usmHMACSHA1AuthProtocol as *mut oid;
-        (*s).securityAuthProtoLen = USM_AUTH_PROTO_SHA_LEN as size_t;
-        return true_0 != 0;
-    }
-    if (*prot).len
-        == (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as usize)
-            .wrapping_sub(1 as usize)
-        && zend_binary_strcasecmp(
-            &raw mut (*prot).val as *mut ::core::ffi::c_char,
-            (*prot).len,
-            b"SHA256\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) == 0
-    {
-        (*s).securityAuthProto = &raw mut usmHMAC192SHA256AuthProtocol as *mut oid;
-        (*s).securityAuthProtoLen = (::core::mem::size_of::<[oid; 10]>() as usize)
-            .wrapping_div(::core::mem::size_of::<oid>() as usize) as size_t;
-        return true_0 != 0;
-    }
-    if (*prot).len
-        == (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as usize)
-            .wrapping_sub(1 as usize)
-        && zend_binary_strcasecmp(
-            &raw mut (*prot).val as *mut ::core::ffi::c_char,
-            (*prot).len,
-            b"SHA512\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) == 0
-    {
-        (*s).securityAuthProto = &raw mut usmHMAC384SHA512AuthProtocol as *mut oid;
-        (*s).securityAuthProtoLen = (::core::mem::size_of::<[oid; 10]>() as usize)
-            .wrapping_div(::core::mem::size_of::<oid>() as usize) as size_t;
-        return true_0 != 0;
-    }
-    zend_value_error(
-        b"Authentication protocol must be \"SHA\" or \"SHA256\" or \"SHA512\" or \"MD5\"\0"
-            as *const u8 as *const ::core::ffi::c_char,
-    );
-    return false_0 != 0;
 }
 unsafe fn snmp_session_set_sec_protocol(
     mut s: *mut snmp_session,
     mut prot: *mut zend_string,
 ) -> bool {
-    if (*prot).len
-        == (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
-            .wrapping_sub(1 as usize)
-        && zend_binary_strcasecmp(
-            &raw mut (*prot).val as *mut ::core::ffi::c_char,
-            (*prot).len,
-            b"DES\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) == 0
-    {
-        (*s).securityPrivProto = &raw mut usmDESPrivProtocol as *mut oid;
-        (*s).securityPrivProtoLen = USM_PRIV_PROTO_DES_LEN as size_t;
-        return true_0 != 0;
+    match crate::snmp_core::priv_protocol(::core::slice::from_raw_parts(
+        &raw const (*prot).val as *const u8,
+        (*prot).len,
+    )) {
+        Some(0) => {
+            (*s).securityPrivProto = &raw mut usmDESPrivProtocol as *mut oid;
+            (*s).securityPrivProtoLen = USM_PRIV_PROTO_DES_LEN as size_t;
+            true_0 != 0
+        }
+        Some(_) => {
+            (*s).securityPrivProto = &raw mut usmAESPrivProtocol as *mut oid;
+            (*s).securityPrivProtoLen = USM_PRIV_PROTO_AES_LEN as size_t;
+            true_0 != 0
+        }
+        None => {
+            zend_value_error(
+                b"Security protocol must be one of \"DES\", \"AES128\", or \"AES\"\0"
+                    as *const u8 as *const ::core::ffi::c_char,
+            );
+            false_0 != 0
+        }
     }
-    if (*prot).len
-        == (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as usize)
-            .wrapping_sub(1 as usize)
-        && zend_binary_strcasecmp(
-            &raw mut (*prot).val as *mut ::core::ffi::c_char,
-            (*prot).len,
-            b"AES128\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) == 0
-        || (*prot).len
-            == (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
-                .wrapping_sub(1 as usize)
-            && zend_binary_strcasecmp(
-                &raw mut (*prot).val as *mut ::core::ffi::c_char,
-                (*prot).len,
-                b"AES\0" as *const u8 as *const ::core::ffi::c_char,
-                (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            ) == 0
-    {
-        (*s).securityPrivProto = &raw mut usmAESPrivProtocol as *mut oid;
-        (*s).securityPrivProtoLen = USM_PRIV_PROTO_AES_LEN as size_t;
-        return true_0 != 0;
-    }
-    zend_value_error(
-        b"Security protocol must be one of \"DES\", \"AES128\", or \"AES\"\0"
-            as *const u8 as *const ::core::ffi::c_char,
-    );
-    return false_0 != 0;
 }
 unsafe fn snmp_session_gen_auth_key(
     mut s: *mut snmp_session,

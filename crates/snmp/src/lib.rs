@@ -9,3 +9,4 @@
 //! stay small.
 
 pub mod ext_snmp_snmp;
+pub mod snmp_core;
