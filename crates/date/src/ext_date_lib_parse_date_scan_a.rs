@@ -160,7 +160,7 @@ pub const TIMELIB_AGO: ::core::ffi::c_int = 301 as ::core::ffi::c_int;
 pub const TIMELIB_RELATIVE: ::core::ffi::c_int = 310 as ::core::ffi::c_int;
 pub const TIMELIB_ERROR: ::core::ffi::c_int = 999 as ::core::ffi::c_int;
 pub const TIMELIB_MAX_ERRORS: ::core::ffi::c_int = 1000 as ::core::ffi::c_int;
-static mut timelib_timezone_lookup: [timelib_tz_lookup_table; 1128] = [
+static timelib_timezone_lookup: php_zend_helpers::SyncStatic<[timelib_tz_lookup_table; 1128]> = php_zend_helpers::SyncStatic([
     _timelib_tz_lookup_table {
         name: b"acdt\0" as *const u8 as *const ::core::ffi::c_char,
         type_0: 1 as ::core::ffi::c_int,
@@ -7093,8 +7093,8 @@ static mut timelib_timezone_lookup: [timelib_tz_lookup_table; 1128] = [
         gmtoffset: 0 as ::core::ffi::c_int as ::core::ffi::c_float,
         full_tz_name: ::core::ptr::null::<::core::ffi::c_char>(),
     },
-];
-static mut timelib_timezone_fallbackmap: [timelib_tz_lookup_table; 43] = [
+]);
+static timelib_timezone_fallbackmap: php_zend_helpers::SyncStatic<[timelib_tz_lookup_table; 43]> = php_zend_helpers::SyncStatic([
     _timelib_tz_lookup_table {
         name: b"sst\0" as *const u8 as *const ::core::ffi::c_char,
         type_0: 0 as ::core::ffi::c_int,
@@ -7395,17 +7395,17 @@ static mut timelib_timezone_fallbackmap: [timelib_tz_lookup_table; 43] = [
         gmtoffset: 0 as ::core::ffi::c_int as ::core::ffi::c_float,
         full_tz_name: ::core::ptr::null::<::core::ffi::c_char>(),
     },
-];
-static mut timelib_timezone_utc: [timelib_tz_lookup_table; 1] = [
+]);
+static timelib_timezone_utc: php_zend_helpers::SyncStatic<[timelib_tz_lookup_table; 1]> = php_zend_helpers::SyncStatic([
     _timelib_tz_lookup_table {
         name: b"utc\0" as *const u8 as *const ::core::ffi::c_char,
         type_0: 0 as ::core::ffi::c_int,
         gmtoffset: 0 as ::core::ffi::c_int as ::core::ffi::c_float,
         full_tz_name: b"UTC\0" as *const u8 as *const ::core::ffi::c_char,
     },
-];
+]);
 pub const MAX_ABBR_LEN: ::core::ffi::c_int = _POSIX_TZNAME_MAX;
-static mut timelib_relunit_lookup: [timelib_relunit; 58] = [
+static timelib_relunit_lookup: php_zend_helpers::SyncStatic<[timelib_relunit; 58]> = php_zend_helpers::SyncStatic([
     _timelib_relunit {
         name: b"ms\0" as *const u8 as *const ::core::ffi::c_char,
         unit: TIMELIB_MICROSEC,
@@ -7696,8 +7696,8 @@ static mut timelib_relunit_lookup: [timelib_relunit; 58] = [
         unit: 0 as ::core::ffi::c_int,
         multiplier: 0 as ::core::ffi::c_int,
     },
-];
-static mut timelib_month_lookup: [timelib_lookup_table; 38] = [
+]);
+static timelib_month_lookup: php_zend_helpers::SyncStatic<[timelib_lookup_table; 38]> = php_zend_helpers::SyncStatic([
     _timelib_lookup_table {
         name: b"jan\0" as *const u8 as *const ::core::ffi::c_char,
         type_0: 0 as ::core::ffi::c_int,
@@ -7888,7 +7888,7 @@ static mut timelib_month_lookup: [timelib_lookup_table; 38] = [
         type_0: 0 as ::core::ffi::c_int,
         value: 0 as ::core::ffi::c_int,
     },
-];
+]);
 use crate::ext_date_lib_parse_date_core::alloc_error_message as alloc_error_message;
 
 use crate::ext_date_lib_parse_date_core::add_warning as add_warning;

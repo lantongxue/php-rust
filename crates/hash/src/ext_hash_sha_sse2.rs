@@ -57,7 +57,7 @@ unsafe fn mm_bswap_epi32(mut a: __m128i) -> __m128i {
     );
     return a;
 }
-static mut Krnd: [uint32_t; 64] = [
+static Krnd: php_zend_helpers::SyncStatic<[uint32_t; 64]> = php_zend_helpers::SyncStatic([
     0x428a2f98 as ::core::ffi::c_int as uint32_t,
     0x71374491 as ::core::ffi::c_int as uint32_t,
     0xb5c0fbcf as ::core::ffi::c_uint,
@@ -122,7 +122,7 @@ static mut Krnd: [uint32_t; 64] = [
     0xa4506ceb as ::core::ffi::c_uint,
     0xbef9a3f7 as ::core::ffi::c_uint,
     0xc67178f2 as ::core::ffi::c_uint,
-];
+]);
 #[inline]
 unsafe fn s1_128_high(mut a: __m128i) -> __m128i {
     let mut b: __m128i = _mm_setzero_si128();

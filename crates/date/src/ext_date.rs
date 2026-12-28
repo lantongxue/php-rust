@@ -2178,7 +2178,7 @@ unsafe fn update_property(
         prop_val,
     );
 }
-static mut mon_full_names: [*const ::core::ffi::c_char; 12] = [
+static mon_full_names: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 12]> = php_zend_helpers::SyncStatic([
     b"January\0" as *const u8 as *const ::core::ffi::c_char,
     b"February\0" as *const u8 as *const ::core::ffi::c_char,
     b"March\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2191,8 +2191,8 @@ static mut mon_full_names: [*const ::core::ffi::c_char; 12] = [
     b"October\0" as *const u8 as *const ::core::ffi::c_char,
     b"November\0" as *const u8 as *const ::core::ffi::c_char,
     b"December\0" as *const u8 as *const ::core::ffi::c_char,
-];
-static mut mon_short_names: [*const ::core::ffi::c_char; 12] = [
+]);
+static mon_short_names: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 12]> = php_zend_helpers::SyncStatic([
     b"Jan\0" as *const u8 as *const ::core::ffi::c_char,
     b"Feb\0" as *const u8 as *const ::core::ffi::c_char,
     b"Mar\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2205,8 +2205,8 @@ static mut mon_short_names: [*const ::core::ffi::c_char; 12] = [
     b"Oct\0" as *const u8 as *const ::core::ffi::c_char,
     b"Nov\0" as *const u8 as *const ::core::ffi::c_char,
     b"Dec\0" as *const u8 as *const ::core::ffi::c_char,
-];
-static mut day_full_names: [*const ::core::ffi::c_char; 7] = [
+]);
+static day_full_names: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 7]> = php_zend_helpers::SyncStatic([
     b"Sunday\0" as *const u8 as *const ::core::ffi::c_char,
     b"Monday\0" as *const u8 as *const ::core::ffi::c_char,
     b"Tuesday\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2214,8 +2214,8 @@ static mut day_full_names: [*const ::core::ffi::c_char; 7] = [
     b"Thursday\0" as *const u8 as *const ::core::ffi::c_char,
     b"Friday\0" as *const u8 as *const ::core::ffi::c_char,
     b"Saturday\0" as *const u8 as *const ::core::ffi::c_char,
-];
-static mut day_short_names: [*const ::core::ffi::c_char; 7] = [
+]);
+static day_short_names: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 7]> = php_zend_helpers::SyncStatic([
     b"Sun\0" as *const u8 as *const ::core::ffi::c_char,
     b"Mon\0" as *const u8 as *const ::core::ffi::c_char,
     b"Tue\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2223,7 +2223,7 @@ static mut day_short_names: [*const ::core::ffi::c_char; 7] = [
     b"Thu\0" as *const u8 as *const ::core::ffi::c_char,
     b"Fri\0" as *const u8 as *const ::core::ffi::c_char,
     b"Sat\0" as *const u8 as *const ::core::ffi::c_char,
-];
+]);
 extern "C" fn english_suffix(mut number: timelib_sll) -> *const ::core::ffi::c_char {
     if number >= 10 as timelib_sll && number <= 19 as timelib_sll {
         return b"th\0" as *const u8 as *const ::core::ffi::c_char;

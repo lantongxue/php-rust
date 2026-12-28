@@ -101,14 +101,14 @@ static mut zlog_limit: ::core::ffi::c_int = ZLOG_DEFAULT_LIMIT;
 static mut zlog_buffering: zlog_bool = ZLOG_DEFAULT_BUFFERING as zlog_bool;
 static mut launched: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 static mut external_logger: php_zend_layout::OptExternFn3<::core::ffi::c_int, *mut ::core::ffi::c_char, size_t, ()> = None;
-static mut level_names: [*const ::core::ffi::c_char; 6] = [
+static level_names: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 6]> = php_zend_helpers::SyncStatic([
     ::core::ptr::null::<::core::ffi::c_char>(),
     b"DEBUG\0" as *const u8 as *const ::core::ffi::c_char,
     b"NOTICE\0" as *const u8 as *const ::core::ffi::c_char,
     b"WARNING\0" as *const u8 as *const ::core::ffi::c_char,
     b"ERROR\0" as *const u8 as *const ::core::ffi::c_char,
     b"ALERT\0" as *const u8 as *const ::core::ffi::c_char,
-];
+]);
 #[no_mangle]
 pub static mut syslog_priorities: [::core::ffi::c_int; 6] = [
     0,

@@ -85,7 +85,7 @@ pub const DER_TAG_PRINTABLE_STRING: uint32_t = 19 as uint32_t;
 pub const DER_TAG_IA5_STRING: uint32_t = 22 as uint32_t;
 pub const DER_TAG_UTCTIME: uint32_t = 23 as uint32_t;
 pub const DER_TAG_LAST: ::core::ffi::c_int = 0x25 as ::core::ffi::c_int;
-static mut der__tag: [*const ::core::ffi::c_char; 37] = [
+static der__tag: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 37]> = php_zend_helpers::SyncStatic([
     b"eoc\0" as *const u8 as *const ::core::ffi::c_char,
     b"bool\0" as *const u8 as *const ::core::ffi::c_char,
     b"int\0" as *const u8 as *const ::core::ffi::c_char,
@@ -123,7 +123,7 @@ static mut der__tag: [*const ::core::ffi::c_char; 37] = [
     b"duration\0" as *const u8 as *const ::core::ffi::c_char,
     b"oid-iri\0" as *const u8 as *const ::core::ffi::c_char,
     b"rel-oid-iri\0" as *const u8 as *const ::core::ffi::c_char,
-];
+]);
 unsafe fn gettag(
     mut c: *const uint8_t,
     mut p: *mut size_t,

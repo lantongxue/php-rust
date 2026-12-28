@@ -332,7 +332,7 @@ pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 fn lxb_css_syntax_tokenizer_status(tkz: &lxb_css_syntax_tokenizer_t) -> lxb_status_t {
     return tkz.status;
 }
-static mut lxb_css_syntax_state_res_map: [lxb_css_syntax_tokenizer_state_f; 256] = {
+static lxb_css_syntax_state_res_map: php_zend_helpers::SyncStatic<[lxb_css_syntax_tokenizer_state_f; 256]> = php_zend_helpers::SyncStatic({
     [
         Some(
             lxb_css_syntax_state_ident_like_not_url
@@ -1359,7 +1359,7 @@ static mut lxb_css_syntax_state_res_map: [lxb_css_syntax_tokenizer_state_f; 256]
                ,
         ),
     ]
-};
+});
 static lxb_css_syntax_tokenizer_important: [lxb_char_t; 10] = { const __S: &[u8; 10] = b"important\0"; let mut __a = [0 as lxb_char_t; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
 #[no_mangle]
 pub unsafe extern "C" fn lxb_css_syntax_tokenizer_create() -> *mut lxb_css_syntax_tokenizer_t {

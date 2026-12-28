@@ -1237,7 +1237,7 @@ pub unsafe extern "C" fn php_XML_GetErrorCode(
 ) -> ::core::ffi::c_int {
     return (*(*parser).parser).errNo;
 }
-static mut error_mapping: [*const XML_Char; 102] = [
+static error_mapping: php_zend_helpers::SyncStatic<[*const XML_Char; 102]> = php_zend_helpers::SyncStatic([
     b"No error\0" as *const u8 as *const ::core::ffi::c_char as *const XML_Char,
     b"Internal error\0" as *const u8 as *const ::core::ffi::c_char as *const XML_Char,
     b"No memory\0" as *const u8 as *const ::core::ffi::c_char as *const XML_Char,
@@ -1422,7 +1422,7 @@ static mut error_mapping: [*const XML_Char; 102] = [
         as *const XML_Char,
     b"Missing encoding in text declaration\0" as *const u8 as *const ::core::ffi::c_char
         as *const XML_Char,
-];
+]);
 #[no_mangle]
 pub unsafe extern "C" fn php_XML_ErrorString(
     mut code: ::core::ffi::c_int,

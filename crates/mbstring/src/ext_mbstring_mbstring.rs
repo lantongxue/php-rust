@@ -16455,7 +16455,7 @@ extern "C" fn decode_base64(mut c: ::core::ffi::c_uchar) -> int8_t {
     }
     return -(1 as ::core::ffi::c_int) as int8_t;
 }
-static mut qprint_map: [int8_t; 256] = [
+static qprint_map: php_zend_helpers::SyncStatic<[int8_t; 256]> = php_zend_helpers::SyncStatic([
     -(1 as ::core::ffi::c_int) as int8_t,
     -(1 as ::core::ffi::c_int) as int8_t,
     -(1 as ::core::ffi::c_int) as int8_t,
@@ -16712,7 +16712,7 @@ static mut qprint_map: [int8_t; 256] = [
     -(1 as ::core::ffi::c_int) as int8_t,
     -(1 as ::core::ffi::c_int) as int8_t,
     -(1 as ::core::ffi::c_int) as int8_t,
-];
+]);
 unsafe fn mime_header_decode_encoded_word(
     mut p: *mut ::core::ffi::c_uchar,
     mut e: *mut ::core::ffi::c_uchar,
@@ -17187,7 +17187,7 @@ pub const PHP_STR_PAD_BOTH: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const PCRE2_CASELESS: ::core::ffi::c_uint = 0x8 as ::core::ffi::c_uint;
 pub const PCRE2_ZERO_TERMINATED: size_t = !(0 as ::core::ffi::c_int as size_t);
 pub const FIRST_DOUBLEWIDTH_CODEPOINT: ::core::ffi::c_int = 0x1100 as ::core::ffi::c_int;
-static mut mbfl_eaw_table: [C2RustUnnamed_17; 123] = [
+static mbfl_eaw_table: php_zend_helpers::SyncStatic<[C2RustUnnamed_17; 123]> = php_zend_helpers::SyncStatic([
     C2RustUnnamed_17 {
         begin: 0x1100 as ::core::ffi::c_int,
         end: 0x115f as ::core::ffi::c_int,
@@ -17680,7 +17680,7 @@ static mut mbfl_eaw_table: [C2RustUnnamed_17; 123] = [
         begin: 0x30000 as ::core::ffi::c_int,
         end: 0x3fffd as ::core::ffi::c_int,
     },
-];
+]);
 static mime_char_needs_qencode: [::core::ffi::c_uchar; 128] = [
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -18291,7 +18291,7 @@ pub unsafe extern "C" fn register_mbstring_symbols(mut module_number: ::core::ff
         module_number,
     );
 }
-static mut rare_codepoint_bitvec: [uint32_t; 2048] = [
+static rare_codepoint_bitvec: php_zend_helpers::SyncStatic<[uint32_t; 2048]> = php_zend_helpers::SyncStatic([
     0xffffd9ff as ::core::ffi::c_uint,
     0 as ::core::ffi::c_int as uint32_t,
     0 as ::core::ffi::c_int as uint32_t,
@@ -20340,7 +20340,7 @@ static mut rare_codepoint_bitvec: [uint32_t; 2048] = [
     0xffffffff as ::core::ffi::c_uint,
     0xffffffff as ::core::ffi::c_uint,
     0xffffffdf as ::core::ffi::c_uint,
-];
+]);
 pub const UINT_MAX: ::core::ffi::c_uint = (__INT_MAX__ as ::core::ffi::c_uint)
     .wrapping_mul(2 as ::core::ffi::c_uint)
     .wrapping_add(1 as ::core::ffi::c_uint);

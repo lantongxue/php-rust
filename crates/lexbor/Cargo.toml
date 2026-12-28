@@ -19,3 +19,4 @@ php-zend-type-core = { path = "../zend-type-core" } # pure-Rust line round 60
 php-c2rust-lexbor-encoding-single = { path = "../lexbor-encoding-single" }
 php-c2rust-lexbor-encoding-multi = { path = "../lexbor-encoding-multi" }
 php-zend-layout = { path = "../zend-layout" } # pure-Rust line round 79
+php-zend-helpers = { path = "../zend-helpers" } # pure-Rust line round 121 SyncStatic

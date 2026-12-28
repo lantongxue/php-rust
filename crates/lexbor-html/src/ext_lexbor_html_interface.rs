@@ -2456,7 +2456,7 @@ unsafe extern "C" fn lxb_html_video_element_interface_destroy_wrapper(
         interface as *mut lxb_html_video_element_t,
     ) as *mut ::core::ffi::c_void;
 }
-static mut lxb_html_interface_res_constructors: [[lxb_dom_interface_constructor_f; 8]; 198] = unsafe {
+static lxb_html_interface_res_constructors: php_zend_helpers::SyncStatic<[[lxb_dom_interface_constructor_f; 8]; 198]> = php_zend_helpers::SyncStatic(unsafe {
     [
         [
             Some(lxb_dom_element_interface_create_wrapper),
@@ -4439,8 +4439,8 @@ static mut lxb_html_interface_res_constructors: [[lxb_dom_interface_constructor_
             Some(lxb_dom_element_interface_create_wrapper),
         ],
     ]
-};
-static mut lxb_html_interface_res_destructor: [[lxb_dom_interface_destructor_f; 8]; 198] = unsafe {
+});
+static lxb_html_interface_res_destructor: php_zend_helpers::SyncStatic<[[lxb_dom_interface_destructor_f; 8]; 198]> = php_zend_helpers::SyncStatic(unsafe {
     [
         [
             Some(lxb_dom_element_interface_destroy_wrapper),
@@ -6423,7 +6423,7 @@ static mut lxb_html_interface_res_destructor: [[lxb_dom_interface_destructor_f; 
             Some(lxb_dom_element_interface_destroy_wrapper),
         ],
     ]
-};
+});
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_interface_create(
     mut document: *mut lxb_html_document_t,

@@ -130,7 +130,7 @@ pub const mbfl_no_language_neutral: mbfl_no_language = 0;
 pub const mbfl_no_language_invalid: mbfl_no_language = -1;
 pub type _mbfl_language = php_zend_layout::MbflLanguage<mbfl_no_language, mbfl_no_encoding>;
 pub type mbfl_language = _mbfl_language;
-static mut mbfl_language_ptr_table: [*const mbfl_language; 13] = {
+static mbfl_language_ptr_table: php_zend_helpers::SyncStatic<[*const mbfl_language; 13]> = php_zend_helpers::SyncStatic({
     [
         &raw const mbfl_language_uni,
         &raw const mbfl_language_japanese,
@@ -146,7 +146,7 @@ static mut mbfl_language_ptr_table: [*const mbfl_language; 13] = {
         &raw const mbfl_language_neutral,
         ::core::ptr::null::<mbfl_language>(),
     ]
-};
+});
 #[no_mangle]
 pub unsafe extern "C" fn mbfl_name2language(
     mut name: *const ::core::ffi::c_char,

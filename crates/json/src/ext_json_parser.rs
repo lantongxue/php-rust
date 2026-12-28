@@ -441,7 +441,7 @@ pub const YYFINAL: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 pub const YYLAST: ::core::ffi::c_int = 26 as ::core::ffi::c_int;
 pub const YYNTOKENS: ::core::ffi::c_int = 18 as ::core::ffi::c_int;
 pub const YYMAXUTOK: ::core::ffi::c_int = 266 as ::core::ffi::c_int;
-static mut yytranslate: [yytype_int8; 267] = [
+static yytranslate: php_zend_helpers::SyncStatic<[yytype_int8; 267]> = php_zend_helpers::SyncStatic([
     0 as ::core::ffi::c_int as yytype_int8,
     2 as ::core::ffi::c_int as yytype_int8,
     2 as ::core::ffi::c_int as yytype_int8,
@@ -709,9 +709,9 @@ static mut yytranslate: [yytype_int8; 267] = [
     9 as ::core::ffi::c_int as yytype_int8,
     10 as ::core::ffi::c_int as yytype_int8,
     11 as ::core::ffi::c_int as yytype_int8,
-];
+]);
 pub const YYPACT_NINF: ::core::ffi::c_int = -(16 as ::core::ffi::c_int);
-static mut yypact: [yytype_int8; 40] = [
+static yypact: php_zend_helpers::SyncStatic<[yytype_int8; 40]> = php_zend_helpers::SyncStatic([
     -(1 as ::core::ffi::c_int) as yytype_int8,
     -(16 as ::core::ffi::c_int) as yytype_int8,
     -(16 as ::core::ffi::c_int) as yytype_int8,
@@ -752,8 +752,8 @@ static mut yypact: [yytype_int8; 40] = [
     -(16 as ::core::ffi::c_int) as yytype_int8,
     -(1 as ::core::ffi::c_int) as yytype_int8,
     -(16 as ::core::ffi::c_int) as yytype_int8,
-];
-static mut yydefact: [yytype_int8; 40] = [
+]);
+static yydefact: php_zend_helpers::SyncStatic<[yytype_int8; 40]> = php_zend_helpers::SyncStatic([
     0 as ::core::ffi::c_int as yytype_int8,
     27 as ::core::ffi::c_int as yytype_int8,
     28 as ::core::ffi::c_int as yytype_int8,
@@ -794,8 +794,8 @@ static mut yydefact: [yytype_int8; 40] = [
     18 as ::core::ffi::c_int as yytype_int8,
     0 as ::core::ffi::c_int as yytype_int8,
     10 as ::core::ffi::c_int as yytype_int8,
-];
-static mut yypgoto: [yytype_int8; 14] = [
+]);
+static yypgoto: php_zend_helpers::SyncStatic<[yytype_int8; 14]> = php_zend_helpers::SyncStatic([
     -(16 as ::core::ffi::c_int) as yytype_int8,
     -(16 as ::core::ffi::c_int) as yytype_int8,
     -(16 as ::core::ffi::c_int) as yytype_int8,
@@ -810,8 +810,8 @@ static mut yypgoto: [yytype_int8; 14] = [
     -(16 as ::core::ffi::c_int) as yytype_int8,
     -(3 as ::core::ffi::c_int) as yytype_int8,
     -(15 as ::core::ffi::c_int) as yytype_int8,
-];
-static mut yydefgoto: [yytype_int8; 14] = [
+]);
+static yydefgoto: php_zend_helpers::SyncStatic<[yytype_int8; 14]> = php_zend_helpers::SyncStatic([
     0 as ::core::ffi::c_int as yytype_int8,
     10 as ::core::ffi::c_int as yytype_int8,
     11 as ::core::ffi::c_int as yytype_int8,
@@ -826,8 +826,8 @@ static mut yydefgoto: [yytype_int8; 14] = [
     24 as ::core::ffi::c_int as yytype_int8,
     22 as ::core::ffi::c_int as yytype_int8,
     13 as ::core::ffi::c_int as yytype_int8,
-];
-static mut yytable: [yytype_int8; 27] = [
+]);
+static yytable: php_zend_helpers::SyncStatic<[yytype_int8; 27]> = php_zend_helpers::SyncStatic([
     25 as ::core::ffi::c_int as yytype_int8,
     17 as ::core::ffi::c_int as yytype_int8,
     1 as ::core::ffi::c_int as yytype_int8,
@@ -855,8 +855,8 @@ static mut yytable: [yytype_int8; 27] = [
     34 as ::core::ffi::c_int as yytype_int8,
     38 as ::core::ffi::c_int as yytype_int8,
     35 as ::core::ffi::c_int as yytype_int8,
-];
-static mut yycheck: [yytype_int8; 27] = [
+]);
+static yycheck: php_zend_helpers::SyncStatic<[yytype_int8; 27]> = php_zend_helpers::SyncStatic([
     15 as ::core::ffi::c_int as yytype_int8,
     10 as ::core::ffi::c_int as yytype_int8,
     3 as ::core::ffi::c_int as yytype_int8,
@@ -884,8 +884,8 @@ static mut yycheck: [yytype_int8; 27] = [
     16 as ::core::ffi::c_int as yytype_int8,
     15 as ::core::ffi::c_int as yytype_int8,
     29 as ::core::ffi::c_int as yytype_int8,
-];
-static mut yystos: [yytype_int8; 40] = [
+]);
+static yystos: php_zend_helpers::SyncStatic<[yytype_int8; 40]> = php_zend_helpers::SyncStatic([
     0 as ::core::ffi::c_int as yytype_int8,
     3 as ::core::ffi::c_int as yytype_int8,
     4 as ::core::ffi::c_int as yytype_int8,
@@ -926,8 +926,8 @@ static mut yystos: [yytype_int8; 40] = [
     31 as ::core::ffi::c_int as yytype_int8,
     15 as ::core::ffi::c_int as yytype_int8,
     31 as ::core::ffi::c_int as yytype_int8,
-];
-static mut yyr1: [yytype_int8; 30] = [
+]);
+static yyr1: php_zend_helpers::SyncStatic<[yytype_int8; 30]> = php_zend_helpers::SyncStatic([
     0 as ::core::ffi::c_int as yytype_int8,
     18 as ::core::ffi::c_int as yytype_int8,
     19 as ::core::ffi::c_int as yytype_int8,
@@ -958,8 +958,8 @@ static mut yyr1: [yytype_int8; 30] = [
     31 as ::core::ffi::c_int as yytype_int8,
     31 as ::core::ffi::c_int as yytype_int8,
     31 as ::core::ffi::c_int as yytype_int8,
-];
-static mut yyr2: [yytype_int8; 30] = [
+]);
+static yyr2: php_zend_helpers::SyncStatic<[yytype_int8; 30]> = php_zend_helpers::SyncStatic([
     0 as ::core::ffi::c_int as yytype_int8,
     2 as ::core::ffi::c_int as yytype_int8,
     2 as ::core::ffi::c_int as yytype_int8,
@@ -990,7 +990,7 @@ static mut yyr2: [yytype_int8; 30] = [
     1 as ::core::ffi::c_int as yytype_int8,
     1 as ::core::ffi::c_int as yytype_int8,
     1 as ::core::ffi::c_int as yytype_int8,
-];
+]);
 pub const YYINITDEPTH: ::core::ffi::c_int = 200 as ::core::ffi::c_int;
 pub const YYMAXDEPTH: ::core::ffi::c_int = 10000 as ::core::ffi::c_int;
 unsafe fn yydestruct(

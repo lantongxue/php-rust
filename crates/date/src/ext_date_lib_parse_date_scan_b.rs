@@ -141,7 +141,7 @@ pub const TIMELIB_WEEK_DAY_OF_MONTH: ::core::ffi::c_int = 281 as ::core::ffi::c_
 pub const TIMELIB_RELATIVE: ::core::ffi::c_int = 310 as ::core::ffi::c_int;
 pub const TIMELIB_ERROR: ::core::ffi::c_int = 999 as ::core::ffi::c_int;
 pub const TIMELIB_MAX_ERRORS: ::core::ffi::c_int = 1000 as ::core::ffi::c_int;
-static mut timelib_relunit_lookup: [timelib_relunit; 58] = [
+static timelib_relunit_lookup: php_zend_helpers::SyncStatic<[timelib_relunit; 58]> = php_zend_helpers::SyncStatic([
     _timelib_relunit {
         name: b"ms\0" as *const u8 as *const ::core::ffi::c_char,
         unit: TIMELIB_MICROSEC,
@@ -432,7 +432,7 @@ static mut timelib_relunit_lookup: [timelib_relunit; 58] = [
         unit: 0 as ::core::ffi::c_int,
         multiplier: 0 as ::core::ffi::c_int,
     },
-];
+]);
 static mut timelib_reltext_lookup: [timelib_lookup_table; 18] = [
     _timelib_lookup_table {
         name: b"first\0" as *const u8 as *const ::core::ffi::c_char,
@@ -525,7 +525,7 @@ static mut timelib_reltext_lookup: [timelib_lookup_table; 18] = [
         value: 0 as ::core::ffi::c_int,
     },
 ];
-static mut timelib_month_lookup: [timelib_lookup_table; 38] = [
+static timelib_month_lookup: php_zend_helpers::SyncStatic<[timelib_lookup_table; 38]> = php_zend_helpers::SyncStatic([
     _timelib_lookup_table {
         name: b"jan\0" as *const u8 as *const ::core::ffi::c_char,
         type_0: 0 as ::core::ffi::c_int,
@@ -716,7 +716,7 @@ static mut timelib_month_lookup: [timelib_lookup_table; 38] = [
         type_0: 0 as ::core::ffi::c_int,
         value: 0 as ::core::ffi::c_int,
     },
-];
+]);
 use crate::ext_date_lib_parse_date_core::alloc_error_message as alloc_error_message;
 
 use crate::ext_date_lib_parse_date_core::add_error as add_error;

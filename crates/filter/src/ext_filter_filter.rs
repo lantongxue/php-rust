@@ -919,7 +919,7 @@ pub static mut filter_globals: zend_filter_globals = _zend_filter_globals {
     default_filter: 0,
     default_filter_flags: 0,
 };
-static mut filter_list: [filter_list_entry; 21] = {
+static filter_list: php_zend_helpers::SyncStatic<[filter_list_entry; 21]> = php_zend_helpers::SyncStatic({
     [
         filter_list_entry {
             name: b"int\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1090,7 +1090,7 @@ static mut filter_list: [filter_list_entry; 21] = {
             ),
         },
     ]
-};
+});
 #[no_mangle]
 pub static mut php_filter_exception_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,

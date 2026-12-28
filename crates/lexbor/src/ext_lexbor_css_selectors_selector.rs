@@ -1267,7 +1267,7 @@ static mut lxb_css_selectors_pseudo_data_pseudo_element: [lxb_css_selectors_pseu
             as ::core::ffi::c_uint,
     },
 ];
-static mut lxb_selector_destroy_map: [lxb_css_selector_destroy_f; 10] = {
+static lxb_selector_destroy_map: php_zend_helpers::SyncStatic<[lxb_css_selector_destroy_f; 10]> = php_zend_helpers::SyncStatic({
     [
         Some(
             lxb_css_selector_destroy_undef
@@ -1310,8 +1310,8 @@ static mut lxb_selector_destroy_map: [lxb_css_selector_destroy_f; 10] = {
                ,
         ),
     ]
-};
-static mut lxb_selector_serialize_map: [lxb_css_selector_serialize_f; 10] = {
+});
+static lxb_selector_serialize_map: php_zend_helpers::SyncStatic<[lxb_css_selector_serialize_f; 10]> = php_zend_helpers::SyncStatic({
     [
         Some(
             lxb_css_selector_serialize_undef
@@ -1354,7 +1354,7 @@ static mut lxb_selector_serialize_map: [lxb_css_selector_serialize_f; 10] = {
                ,
         ),
     ]
-};
+});
 #[no_mangle]
 pub unsafe extern "C" fn lxb_css_selector_create(
     mut list: *mut lxb_css_selector_list_t,

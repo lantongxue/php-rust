@@ -2666,7 +2666,7 @@ pub unsafe extern "C" fn php_openssl_get_evp_md_by_name(
     }
     return EVP_MD_fetch(openssl_globals.ctx.libctx, name, openssl_globals.ctx.propq);
 }
-static mut php_openssl_digest_names: [*const ::core::ffi::c_char; 11] = [
+static php_openssl_digest_names: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 11]> = php_zend_helpers::SyncStatic([
     ::core::ptr::null::<::core::ffi::c_char>(),
     b"SHA1\0" as *const u8 as *const ::core::ffi::c_char,
     b"MD5\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2678,7 +2678,7 @@ static mut php_openssl_digest_names: [*const ::core::ffi::c_char; 11] = [
     b"SHA384\0" as *const u8 as *const ::core::ffi::c_char,
     b"SHA512\0" as *const u8 as *const ::core::ffi::c_char,
     b"RIPEMD160\0" as *const u8 as *const ::core::ffi::c_char,
-];
+]);
 #[no_mangle]
 pub unsafe extern "C" fn php_openssl_get_evp_md_from_algo(
     mut algo: zend_long,
@@ -2704,7 +2704,7 @@ pub unsafe extern "C" fn php_openssl_release_evp_md(mut md: *const EVP_MD) {
         EVP_MD_free(md as *mut EVP_MD);
     }
 }
-static mut php_openssl_cipher_names: [*const ::core::ffi::c_char; 8] = [
+static php_openssl_cipher_names: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 8]> = php_zend_helpers::SyncStatic([
     b"RC2-40-CBC\0" as *const u8 as *const ::core::ffi::c_char,
     b"RC2-CBC\0" as *const u8 as *const ::core::ffi::c_char,
     b"RC2-64-CBC\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2713,7 +2713,7 @@ static mut php_openssl_cipher_names: [*const ::core::ffi::c_char; 8] = [
     b"AES-128-CBC\0" as *const u8 as *const ::core::ffi::c_char,
     b"AES-192-CBC\0" as *const u8 as *const ::core::ffi::c_char,
     b"AES-256-CBC\0" as *const u8 as *const ::core::ffi::c_char,
-];
+]);
 #[no_mangle]
 pub unsafe extern "C" fn php_openssl_get_evp_cipher_by_name(
     mut name: *const ::core::ffi::c_char,

@@ -298,7 +298,7 @@ static mut mbfl_encoding_ptr_list: [*const mbfl_encoding; 80] = {
         ::core::ptr::null::<mbfl_encoding>(),
     ]
 };
-static mut mbfl_encoding_ptr_list_after_hashing: [int8_t; 109] = [
+static mbfl_encoding_ptr_list_after_hashing: php_zend_helpers::SyncStatic<[int8_t; 109]> = php_zend_helpers::SyncStatic([
     -(1 as ::core::ffi::c_int) as int8_t,
     -(1 as ::core::ffi::c_int) as int8_t,
     -(1 as ::core::ffi::c_int) as int8_t,
@@ -408,7 +408,7 @@ static mut mbfl_encoding_ptr_list_after_hashing: [int8_t; 109] = [
     -(1 as ::core::ffi::c_int) as int8_t,
     -(1 as ::core::ffi::c_int) as int8_t,
     65 as ::core::ffi::c_int as int8_t,
-];
+]);
 unsafe fn mbfl_name2encoding_perfect_hash(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,

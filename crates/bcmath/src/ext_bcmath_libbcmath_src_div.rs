@@ -582,7 +582,7 @@ pub const BC_VECTOR_SIZE: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const BC_VECTOR_BOUNDARY_NUM: BC_VECTOR = 100000000 as ::core::ffi::c_int
     as BC_VECTOR;
 pub const BC_STACK_VECTOR_SIZE: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
-static mut BC_POW_10_LUT: [BC_VECTOR; 9] = [
+static BC_POW_10_LUT: php_zend_helpers::SyncStatic<[BC_VECTOR; 9]> = php_zend_helpers::SyncStatic([
     1 as ::core::ffi::c_int as BC_VECTOR,
     10 as ::core::ffi::c_int as BC_VECTOR,
     100 as ::core::ffi::c_int as BC_VECTOR,
@@ -592,7 +592,7 @@ static mut BC_POW_10_LUT: [BC_VECTOR; 9] = [
     1000000 as ::core::ffi::c_int as BC_VECTOR,
     10000000 as ::core::ffi::c_int as BC_VECTOR,
     100000000 as ::core::ffi::c_int as BC_VECTOR,
-];
+]);
 use php_zend_helpers::bc_partial_convert_to_vector;
 
 use php_zend_helpers::bc_convert_to_vector;

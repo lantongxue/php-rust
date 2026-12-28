@@ -10,7 +10,7 @@
 pub type size_t = usize;
 pub type UINT8 = ::core::ffi::c_uchar;
 pub type UINT64 = ::core::ffi::c_ulonglong;
-static mut KeccakF1600RoundConstants: [UINT64; 24] = [
+static KeccakF1600RoundConstants: php_zend_helpers::SyncStatic<[UINT64; 24]> = php_zend_helpers::SyncStatic([
     0x1 as ::core::ffi::c_ulonglong,
     0x8082 as ::core::ffi::c_ulonglong,
     0x800000000000808a as ::core::ffi::c_ulonglong,
@@ -35,7 +35,7 @@ static mut KeccakF1600RoundConstants: [UINT64; 24] = [
     0x8000000000008080 as ::core::ffi::c_ulonglong,
     0x80000001 as ::core::ffi::c_ulonglong,
     0x8000000080008008 as ::core::ffi::c_ulonglong,
-];
+]);
 #[no_mangle]
 pub unsafe extern "C" fn KeccakP1600_Initialize(state: *mut ::core::ffi::c_void) {
     // Initialization never reads potentially uninitialized caller storage.

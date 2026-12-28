@@ -25,6 +25,23 @@ pub type zend_string = ZendString;
 pub type zend_refcounted_h = ZendRefcountedH;
 pub type HashTable = NominalArray;
 
+/// Read-only static table wrapper: asserts `Sync` for tables
+/// that contain raw pointers / fn pointers but are never
+/// mutated after initialization (pure-Rust line round 121).
+/// Callers must only wrap genuinely read-only tables; the
+/// census guards exclude any table with an assignment,
+/// `&raw mut`/`&raw const`, or `as_mut_ptr` reference.
+pub struct SyncStatic<T>(pub T);
+// SAFETY: wrapped tables are read-only by the census guards
+// above; sharing them across threads only shares reads.
+unsafe impl<T> Sync for SyncStatic<T> {}
+impl<T> ::core::ops::Deref for SyncStatic<T> {
+    type Target = T;
+    fn deref(&self) -> &T {
+        &self.0
+    }
+}
+
 const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0;
 const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0;
 const GC_IMMUTABLE: ::core::ffi::c_int = 1 << 6;

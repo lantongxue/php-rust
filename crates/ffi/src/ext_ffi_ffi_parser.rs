@@ -571,7 +571,7 @@ pub const YY_EOL: ::core::ffi::c_int = 96 as ::core::ffi::c_int;
 pub const YY_WS: ::core::ffi::c_int = 97 as ::core::ffi::c_int;
 pub const YY_ONE_LINE_COMMENT: ::core::ffi::c_int = 98 as ::core::ffi::c_int;
 pub const YY_COMMENT: ::core::ffi::c_int = 99 as ::core::ffi::c_int;
-static mut sym_name: [*const ::core::ffi::c_char; 101] = [
+static sym_name: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 101]> = php_zend_helpers::SyncStatic([
     b"<EOF>\0" as *const u8 as *const ::core::ffi::c_char,
     b"__extension__\0" as *const u8 as *const ::core::ffi::c_char,
     b"__asm__\0" as *const u8 as *const ::core::ffi::c_char,
@@ -673,7 +673,7 @@ static mut sym_name: [*const ::core::ffi::c_char; 101] = [
     b"<ONE_LINE_COMMENT>\0" as *const u8 as *const ::core::ffi::c_char,
     b"<COMMENT>\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 #[no_mangle]
 pub unsafe extern "C" fn yy_escape(
     mut buf: *mut ::core::ffi::c_char,

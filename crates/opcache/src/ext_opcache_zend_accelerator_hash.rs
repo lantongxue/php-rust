@@ -232,7 +232,7 @@ pub type _zend_early_binding = php_zend_layout::ZendEarlyBinding<zend_string>;
 pub type accel_time_t = time_t;
 pub type zend_accel_directives = _zend_accel_directives;
 pub type _zend_accel_directives = php_zend_layout::ZendAccelDirectives;
-static mut prime_numbers: [uint32_t; 18] = [
+static prime_numbers: php_zend_helpers::SyncStatic<[uint32_t; 18]> = php_zend_helpers::SyncStatic([
     5 as ::core::ffi::c_int as uint32_t,
     11 as ::core::ffi::c_int as uint32_t,
     19 as ::core::ffi::c_int as uint32_t,
@@ -251,7 +251,7 @@ static mut prime_numbers: [uint32_t; 18] = [
     262237 as ::core::ffi::c_int as uint32_t,
     524521 as ::core::ffi::c_int as uint32_t,
     1048793 as ::core::ffi::c_int as uint32_t,
-];
+]);
 static mut num_prime_numbers: uint32_t = 0;
 #[no_mangle]
 pub unsafe extern "C" fn zend_accel_hash_clean(mut accel_hash: *mut zend_accel_hash) {

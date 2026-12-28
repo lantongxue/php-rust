@@ -1392,11 +1392,11 @@ pub static mut ffi_globals: zend_ffi_globals = _zend_ffi_globals {
     parse_failed: false,
     default_type_attr: 0,
 };
-static mut zend_ffi_tag_kind_name: [*const ::core::ffi::c_char; 3] = [
+static zend_ffi_tag_kind_name: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 3]> = php_zend_helpers::SyncStatic([
     b"enum\0" as *const u8 as *const ::core::ffi::c_char,
     b"struct\0" as *const u8 as *const ::core::ffi::c_char,
     b"union\0" as *const u8 as *const ::core::ffi::c_char,
-];
+]);
 pub const ZEND_FFI_TYPE_OWNED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 0 as ::core::ffi::c_int;
 static mut zend_ffi_exception_ce: *mut zend_class_entry = ::core::ptr::null::<
@@ -16783,7 +16783,7 @@ static mut zend_ffi_type_ptr: zend_ffi_type = {
         },
     }
 };
-static mut zend_ffi_types: [C2RustUnnamed_21; 23] = {
+static zend_ffi_types: php_zend_helpers::SyncStatic<[C2RustUnnamed_21; 23]> = php_zend_helpers::SyncStatic({
     [
         C2RustUnnamed_21 {
             name: b"void\0" as *const u8 as *const ::core::ffi::c_char,
@@ -16878,7 +16878,7 @@ static mut zend_ffi_types: [C2RustUnnamed_21; 23] = {
             type_0: &raw const zend_ffi_type_ptr,
         },
     ]
-};
+});
 pub unsafe extern "C" fn zm_globals_ctor_ffi(mut ffi_globals_0: *mut zend_ffi_globals) {
     let mut i: size_t = 0;
     memset(

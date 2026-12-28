@@ -150,7 +150,7 @@ unsafe fn str_purify_filename(
     *d = '\0' as i32 as ::core::ffi::c_char;
     return d;
 }
-static mut requests_stages: [*const ::core::ffi::c_char; 7] = [
+static requests_stages: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 7]> = php_zend_helpers::SyncStatic([
     b"Creating\0" as *const u8 as *const ::core::ffi::c_char,
     b"Idle\0" as *const u8 as *const ::core::ffi::c_char,
     b"Reading headers\0" as *const u8 as *const ::core::ffi::c_char,
@@ -158,7 +158,7 @@ static mut requests_stages: [*const ::core::ffi::c_char; 7] = [
     b"Running\0" as *const u8 as *const ::core::ffi::c_char,
     b"Ending\0" as *const u8 as *const ::core::ffi::c_char,
     b"Finishing\0" as *const u8 as *const ::core::ffi::c_char,
-];
+]);
 #[no_mangle]
 pub unsafe extern "C" fn fpm_request_get_stage_name(
     mut stage: ::core::ffi::c_int,

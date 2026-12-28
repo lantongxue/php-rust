@@ -1668,7 +1668,7 @@ unsafe extern "C" fn pdo_mysql_stmt_next_rowset(mut stmt: *mut pdo_stmt_t) -> ::
         return pdo_mysql_fill_stmt_from_result(stmt);
     };
 }
-static mut pdo_param_event_names: [*const ::core::ffi::c_char; 7] = [
+static pdo_param_event_names: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 7]> = php_zend_helpers::SyncStatic([
     b"PDO_PARAM_EVT_ALLOC\0" as *const u8 as *const ::core::ffi::c_char,
     b"PDO_PARAM_EVT_FREE\0" as *const u8 as *const ::core::ffi::c_char,
     b"PDO_PARAM_EVT_EXEC_PRE\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1676,7 +1676,7 @@ static mut pdo_param_event_names: [*const ::core::ffi::c_char; 7] = [
     b"PDO_PARAM_EVT_FETCH_PRE\0" as *const u8 as *const ::core::ffi::c_char,
     b"PDO_PARAM_EVT_FETCH_POST\0" as *const u8 as *const ::core::ffi::c_char,
     b"PDO_PARAM_EVT_NORMALIZE\0" as *const u8 as *const ::core::ffi::c_char,
-];
+]);
 unsafe extern "C" fn pdo_mysql_stmt_param_hook(
     mut stmt: *mut pdo_stmt_t,
     mut param: *mut pdo_bound_param_data,

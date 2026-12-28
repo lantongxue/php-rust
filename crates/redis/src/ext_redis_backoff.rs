@@ -111,7 +111,7 @@ unsafe extern "C" fn redis_decorrelated_jitter_backoff(
         (*self_0).previous_backoff
     };
 }
-static mut redis_backoff_algorithms: [redis_backoff_algorithm; 7] = {
+static redis_backoff_algorithms: php_zend_helpers::SyncStatic<[redis_backoff_algorithm; 7]> = php_zend_helpers::SyncStatic({
     [
         Some(
             redis_default_backoff
@@ -142,7 +142,7 @@ static mut redis_backoff_algorithms: [redis_backoff_algorithm; 7] = {
                ,
         ),
     ]
-};
+});
 #[no_mangle]
 pub unsafe extern "C" fn redis_initialize_backoff(
     mut self_0: *mut RedisBackoff,

@@ -126,7 +126,7 @@ pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const LXB_PRINT_ERROR: size_t = -(1 as ::core::ffi::c_int) as size_t;
 use php_lexbor_helpers::lexbor_array_obj_get;
 
-static mut lxb_css_log_types_map: [lxb_css_log_type_str_t; 4] = [
+static lxb_css_log_types_map: php_zend_helpers::SyncStatic<[lxb_css_log_type_str_t; 4]> = php_zend_helpers::SyncStatic([
     lxb_css_log_type_str_t {
         msg: b"Info\0" as *const u8 as *const ::core::ffi::c_char,
         length: 4 as size_t,
@@ -143,7 +143,7 @@ static mut lxb_css_log_types_map: [lxb_css_log_type_str_t; 4] = [
         msg: b"Syntax error\0" as *const u8 as *const ::core::ffi::c_char,
         length: 12 as size_t,
     },
-];
+]);
 #[no_mangle]
 pub unsafe extern "C" fn lxb_css_log_create() -> *mut lxb_css_log_t {
     return lexbor_calloc(1 as size_t, ::core::mem::size_of::<lxb_css_log_t>() as size_t)

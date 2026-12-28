@@ -199,13 +199,13 @@ pub const FPM_IDLE_SERVER_MAINTENANCE_HEARTBEAT: ::core::ffi::c_int = 1000
     as ::core::ffi::c_int;
 static mut fpm_state: ::core::ffi::c_int = FPM_PCTL_STATE_NORMAL as ::core::ffi::c_int;
 static mut fpm_signal_sent: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-static mut fpm_state_names: [*const ::core::ffi::c_char; 5] = [
+static fpm_state_names: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 5]> = php_zend_helpers::SyncStatic([
     ::core::ptr::null::<::core::ffi::c_char>(),
     b"normal\0" as *const u8 as *const ::core::ffi::c_char,
     b"reloading\0" as *const u8 as *const ::core::ffi::c_char,
     b"terminating\0" as *const u8 as *const ::core::ffi::c_char,
     b"finishing\0" as *const u8 as *const ::core::ffi::c_char,
-];
+]);
 static mut saved_argc: ::core::ffi::c_int = 0;
 static mut saved_argv: *mut *mut ::core::ffi::c_char = ::core::ptr::null::<
     *mut ::core::ffi::c_char,

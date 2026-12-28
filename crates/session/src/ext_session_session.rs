@@ -4177,7 +4177,7 @@ pub extern "C" fn php_session_update_timestamp(
 ) -> zend_result {
     return SUCCESS;
 }
-static mut month_names: [*const ::core::ffi::c_char; 12] = [
+static month_names: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 12]> = php_zend_helpers::SyncStatic([
     b"Jan\0" as *const u8 as *const ::core::ffi::c_char,
     b"Feb\0" as *const u8 as *const ::core::ffi::c_char,
     b"Mar\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4190,8 +4190,8 @@ static mut month_names: [*const ::core::ffi::c_char; 12] = [
     b"Oct\0" as *const u8 as *const ::core::ffi::c_char,
     b"Nov\0" as *const u8 as *const ::core::ffi::c_char,
     b"Dec\0" as *const u8 as *const ::core::ffi::c_char,
-];
-static mut week_days: [*const ::core::ffi::c_char; 8] = [
+]);
+static week_days: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 8]> = php_zend_helpers::SyncStatic([
     b"Sun\0" as *const u8 as *const ::core::ffi::c_char,
     b"Mon\0" as *const u8 as *const ::core::ffi::c_char,
     b"Tue\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4200,7 +4200,7 @@ static mut week_days: [*const ::core::ffi::c_char; 8] = [
     b"Fri\0" as *const u8 as *const ::core::ffi::c_char,
     b"Sat\0" as *const u8 as *const ::core::ffi::c_char,
     b"Sun\0" as *const u8 as *const ::core::ffi::c_char,
-];
+]);
 #[inline]
 unsafe fn strcpy_gmt(
     mut ubuf: *mut ::core::ffi::c_char,

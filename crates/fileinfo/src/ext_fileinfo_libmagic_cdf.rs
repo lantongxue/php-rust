@@ -3040,7 +3040,7 @@ pub unsafe extern "C" fn cdf_print_classid(
         (*id).cl_six[5 as ::core::ffi::c_int as usize] as ::core::ffi::c_int,
     );
 }
-static mut vn: [C2RustUnnamed_2; 20] = [
+static vn: php_zend_helpers::SyncStatic<[C2RustUnnamed_2; 20]> = php_zend_helpers::SyncStatic([
     C2RustUnnamed_2 {
         v: CDF_PROPERTY_CODE_PAGE as uint32_t,
         n: b"Code page\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3121,7 +3121,7 @@ static mut vn: [C2RustUnnamed_2; 20] = [
         v: CDF_PROPERTY_LOCALE_ID as uint32_t,
         n: b"Locale ID\0" as *const u8 as *const ::core::ffi::c_char,
     },
-];
+]);
 #[no_mangle]
 pub unsafe extern "C" fn cdf_print_property_name(
     mut buf: *mut ::core::ffi::c_char,

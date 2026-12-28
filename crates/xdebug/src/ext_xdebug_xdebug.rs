@@ -1580,13 +1580,13 @@ pub unsafe extern "C" fn display_control_socket(
         _ => {}
     };
 }
-static mut xdebug_start_with_request_types: [*const ::core::ffi::c_char; 5] = [
+static xdebug_start_with_request_types: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 5]> = php_zend_helpers::SyncStatic([
     b"\0" as *const u8 as *const ::core::ffi::c_char,
     b"default\0" as *const u8 as *const ::core::ffi::c_char,
     b"yes\0" as *const u8 as *const ::core::ffi::c_char,
     b"no\0" as *const u8 as *const ::core::ffi::c_char,
     b"trigger\0" as *const u8 as *const ::core::ffi::c_char,
-];
+]);
 #[no_mangle]
 pub unsafe extern "C" fn display_start_with_request(
     mut ini_entry: *mut zend_ini_entry,
@@ -1626,12 +1626,12 @@ pub unsafe extern "C" fn display_start_with_request(
         );
     };
 }
-static mut xdebug_start_upon_error_types: [*const ::core::ffi::c_char; 4] = [
+static xdebug_start_upon_error_types: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 4]> = php_zend_helpers::SyncStatic([
     b"\0" as *const u8 as *const ::core::ffi::c_char,
     b"default\0" as *const u8 as *const ::core::ffi::c_char,
     b"yes\0" as *const u8 as *const ::core::ffi::c_char,
     b"no\0" as *const u8 as *const ::core::ffi::c_char,
-];
+]);
 #[no_mangle]
 pub unsafe extern "C" fn display_start_upon_error(
     mut ini_entry: *mut zend_ini_entry,

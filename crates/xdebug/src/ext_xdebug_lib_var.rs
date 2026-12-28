@@ -2696,7 +2696,7 @@ static xml_encode_count: [::core::ffi::c_char; 256] = [
     1 as ::core::ffi::c_int as ::core::ffi::c_char,
     1 as ::core::ffi::c_int as ::core::ffi::c_char,
 ];
-static mut xml_encode_map: [*const ::core::ffi::c_char; 64] = [
+static xml_encode_map: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 64]> = php_zend_helpers::SyncStatic([
     b"&#0;\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
     ::core::ptr::null::<::core::ffi::c_char>(),
@@ -2761,7 +2761,7 @@ static mut xml_encode_map: [*const ::core::ffi::c_char; 64] = [
     ::core::ptr::null::<::core::ffi::c_char>(),
     b"&gt;\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_xmlize(
     mut s_string: *mut ::core::ffi::c_char,

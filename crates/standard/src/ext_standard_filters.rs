@@ -3755,7 +3755,7 @@ static mut chunked_filter_factory: php_stream_filter_factory = {
         ),
     }
 };
-static mut standard_filters: [C2RustUnnamed_16; 7] = {
+static standard_filters: php_zend_helpers::SyncStatic<[C2RustUnnamed_16; 7]> = php_zend_helpers::SyncStatic({
     [
         C2RustUnnamed_16 {
             ops: &raw const strfilter_rot13_ops,
@@ -3786,7 +3786,7 @@ static mut standard_filters: [C2RustUnnamed_16; 7] = {
             factory: ::core::ptr::null::<php_stream_filter_factory>(),
         },
     ]
-};
+});
 #[no_mangle]
 pub unsafe extern "C" fn zm_startup_standard_filters(
     mut type_0: ::core::ffi::c_int,

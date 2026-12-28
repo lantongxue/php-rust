@@ -1417,7 +1417,7 @@ pub static mut mysqlnd_command_to_text: [*const ::core::ffi::c_char; 33] = [
     b"RESET_CONNECTION\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut packet_type_to_statistic_byte_count: [enum_mysqlnd_collected_stats; 16] = [
+static packet_type_to_statistic_byte_count: php_zend_helpers::SyncStatic<[enum_mysqlnd_collected_stats; 16]> = php_zend_helpers::SyncStatic([
     STAT_LAST,
     STAT_LAST,
     STAT_BYTES_RECEIVED_OK,
@@ -1434,8 +1434,8 @@ static mut packet_type_to_statistic_byte_count: [enum_mysqlnd_collected_stats; 1
     STAT_BYTES_SENT,
     STAT_BYTES_SENT,
     STAT_BYTES_SENT,
-];
-static mut packet_type_to_statistic_packet_count: [enum_mysqlnd_collected_stats; 16] = [
+]);
+static packet_type_to_statistic_packet_count: php_zend_helpers::SyncStatic<[enum_mysqlnd_collected_stats; 16]> = php_zend_helpers::SyncStatic([
     STAT_LAST,
     STAT_LAST,
     STAT_PACKETS_RECEIVED_OK,
@@ -1452,7 +1452,7 @@ static mut packet_type_to_statistic_packet_count: [enum_mysqlnd_collected_stats;
     STAT_BYTES_SENT,
     STAT_BYTES_SENT,
     STAT_BYTES_SENT,
-];
+]);
 #[no_mangle]
 pub unsafe extern "C" fn php_mysqlnd_net_field_length(
     mut packet: *mut *const zend_uchar,
