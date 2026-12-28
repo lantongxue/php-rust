@@ -1368,8 +1368,7 @@ use php_zend_helpers::DBG_ERR_FMT;
 
 use php_zend_helpers::DBG_ENTER;
 
-static mut unknown_sqlstate: *const ::core::ffi::c_char =
-    b"HY000\0" as *const u8 as *const ::core::ffi::c_char;
+static unknown_sqlstate: php_zend_helpers::SyncStatic<*const ::core::ffi::c_char> = php_zend_helpers::SyncStatic(b"HY000\0" as *const u8 as *const ::core::ffi::c_char);
 #[no_mangle]
 pub static mut mysqlnd_empty_string: *const ::core::ffi::c_char =
     b"\0" as *const u8 as *const ::core::ffi::c_char;
@@ -1745,7 +1744,7 @@ unsafe extern "C" fn php_mysqlnd_read_error_from_line(
     *error_no = CR_UNKNOWN_ERROR as ::core::ffi::c_uint;
     memcpy(
         sqlstate as *mut ::core::ffi::c_void,
-        unknown_sqlstate as *const ::core::ffi::c_void,
+        (*unknown_sqlstate) as *const ::core::ffi::c_void,
         MYSQLND_SQLSTATE_LENGTH as size_t,
     );
     if buf_len > 2 as size_t {

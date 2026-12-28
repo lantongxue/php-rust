@@ -214,8 +214,7 @@ pub static mut vtbl_uuencode_8bit: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut uuenc_begin_text: *const ::core::ffi::c_char =
-    b"begin \0" as *const u8 as *const ::core::ffi::c_char;
+static uuenc_begin_text: php_zend_helpers::SyncStatic<*const ::core::ffi::c_char> = php_zend_helpers::SyncStatic(b"begin \0" as *const u8 as *const ::core::ffi::c_char);
 #[no_mangle]
 pub unsafe extern "C" fn mbfl_filt_conv_uudec(
     mut c: ::core::ffi::c_int,
@@ -236,7 +235,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_uudec(
         1 => {
             let fresh25 = (*filter).cache;
             (*filter).cache = (*filter).cache + 1;
-            if *uuenc_begin_text.offset(fresh25 as isize) as ::core::ffi::c_int != c {
+            if *(*uuenc_begin_text).offset(fresh25 as isize) as ::core::ffi::c_int != c {
                 (*filter).status = uudec_state_ground as ::core::ffi::c_int;
             } else if (*filter).cache == 5 as ::core::ffi::c_int {
                 (*filter).status = uudec_state_until_newline as ::core::ffi::c_int;
@@ -375,7 +374,7 @@ unsafe extern "C" fn mb_uuencode_to_wchar(
                     if e.offset_from(p) as ::core::ffi::c_long >= 5 as ::core::ffi::c_long
                         && memcmp(
                             p as *const ::core::ffi::c_void,
-                            uuenc_begin_text.offset(1 as ::core::ffi::c_int as isize)
+                            (*uuenc_begin_text).offset(1 as ::core::ffi::c_int as isize)
                                 as *const ::core::ffi::c_void,
                             5 as size_t,
                         ) == 0 as ::core::ffi::c_int

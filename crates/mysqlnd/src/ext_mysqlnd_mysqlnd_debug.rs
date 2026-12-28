@@ -534,8 +534,7 @@ pub const MYSQLND_DEBUG_TRACE_MEMORY_CALLS: ::core::ffi::c_int = 256 as ::core::
 pub const MYSQLND_DEBUG_PROFILE_CALLS: ::core::ffi::c_int = 512 as ::core::ffi::c_int;
 pub const MYSQLND_VERSION_ID: ::core::ffi::c_int = PHP_VERSION_ID;
 pub const MYSQLND_PLUGIN_API_VERSION: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-static mut mysqlnd_debug_default_trace_file: *const ::core::ffi::c_char =
-    b"/tmp/mysqlnd.trace\0" as *const u8 as *const ::core::ffi::c_char;
+static mysqlnd_debug_default_trace_file: php_zend_helpers::SyncStatic<*const ::core::ffi::c_char> = php_zend_helpers::SyncStatic(b"/tmp/mysqlnd.trace\0" as *const u8 as *const ::core::ffi::c_char);
 static mut mysqlnd_debug_empty_string: *const ::core::ffi::c_char =
     b"\0" as *const u8 as *const ::core::ffi::c_char;
 unsafe extern "C" fn mysqlnd_mysqlnd_debug_open_pub(
@@ -1241,7 +1240,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_free_pub(
     mut self_0: *mut MYSQLND_DEBUG,
 ) -> enum_func_status {
     if php_zend_type_core::ptr_is_present((*self_0).file_name.is_null())
-        && (*self_0).file_name != mysqlnd_debug_default_trace_file as *mut ::core::ffi::c_char
+        && (*self_0).file_name != (*mysqlnd_debug_default_trace_file) as *mut ::core::ffi::c_char
     {
         _efree((*self_0).file_name as *mut ::core::ffi::c_void);
         (*self_0).file_name = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1268,7 +1267,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_set_mode_pub(
     (*self_0).flags = 0 as ::core::ffi::c_uint;
     (*self_0).nest_level_limit = 0 as ::core::ffi::c_uint;
     if php_zend_type_core::ptr_is_present((*self_0).file_name.is_null())
-        && (*self_0).file_name != mysqlnd_debug_default_trace_file as *mut ::core::ffi::c_char
+        && (*self_0).file_name != (*mysqlnd_debug_default_trace_file) as *mut ::core::ffi::c_char
     {
         _efree((*self_0).file_name as *mut ::core::ffi::c_void);
         (*self_0).file_name = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1533,7 +1532,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_set_mode_pub(
                     i = j;
                 } else if php_zend_type_core::ptr_is_absent((*self_0).file_name.is_null()) {
                     (*self_0).file_name =
-                        mysqlnd_debug_default_trace_file as *mut ::core::ffi::c_char;
+                        (*mysqlnd_debug_default_trace_file) as *mut ::core::ffi::c_char;
                 }
                 state = PARSER_WAIT_COLON;
             }

@@ -1164,9 +1164,8 @@ pub unsafe extern "C" fn mysqlnd_local_infile_default(mut conn: *mut MYSQLND_CON
     (*conn).infile.local_infile_end =
         Some(mysqlnd_local_infile_end);
 }
-static mut lost_conn: *const ::core::ffi::c_char =
-    b"Lost connection to MySQL server during LOAD DATA of a local file\0" as *const u8
-        as *const ::core::ffi::c_char;
+static lost_conn: php_zend_helpers::SyncStatic<*const ::core::ffi::c_char> = php_zend_helpers::SyncStatic(b"Lost connection to MySQL server during LOAD DATA of a local file\0" as *const u8
+        as *const ::core::ffi::c_char);
 #[no_mangle]
 pub unsafe extern "C" fn mysqlnd_handle_local_infile(
     mut conn: *mut MYSQLND_CONN_DATA,
@@ -1349,7 +1348,7 @@ pub unsafe extern "C" fn mysqlnd_handle_local_infile(
                     b"Error during read : %d %s %s\0" as *const u8 as *const ::core::ffi::c_char,
                     CR_SERVER_LOST,
                     UNKNOWN_SQLSTATE.as_ptr(),
-                    lost_conn,
+                    (*lost_conn),
                 );
                 if 2013 as ::core::ffi::c_int != 0 {
                     (*(*(*conn).error_info).m)
@@ -1358,7 +1357,7 @@ pub unsafe extern "C" fn mysqlnd_handle_local_infile(
                         (*conn).error_info,
                         2013 as ::core::ffi::c_uint,
                         b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                        lost_conn,
+                        (*lost_conn),
                     );
                 } else {
                     (*(*(*conn).error_info).m)
@@ -1387,7 +1386,7 @@ pub unsafe extern "C" fn mysqlnd_handle_local_infile(
                                 (*conn).error_info,
                                 2013 as ::core::ffi::c_uint,
                                 b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                                lost_conn,
+                                (*lost_conn),
                             );
                         } else {
                             (*(*(*conn).error_info).m)
@@ -1405,7 +1404,7 @@ pub unsafe extern "C" fn mysqlnd_handle_local_infile(
                                 as *const ::core::ffi::c_char,
                             CR_SERVER_LOST,
                             UNKNOWN_SQLSTATE.as_ptr(),
-                            lost_conn,
+                            (*lost_conn),
                         );
                         tmp_error_no_0 = infile
                             .local_infile_error
