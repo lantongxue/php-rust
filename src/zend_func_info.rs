@@ -221,8 +221,7 @@ pub type zend_object_clone_obj_with_t = php_zend_layout::NominalObjectCloneObjWi
 pub type zend_object_clone_obj_t = php_zend_layout::ZendObjectCloneObjT<zend_object>;
 pub type zend_object_dtor_obj_t = php_zend_layout::NominalObjectDtorObj;
 pub type zend_object_free_obj_t = php_zend_layout::NominalObjectFreeObj;
-pub type zend_string_init_interned_func_t =
-    Option<unsafe extern "C" fn(*const ::core::ffi::c_char, size_t, bool) -> *mut zend_string>;
+pub type zend_string_init_interned_func_t = php_zend_layout::ZendStringInitInternedFuncT<zend_string>;
 pub type _zend_script = php_zend_layout::ZendScript<zend_string, HashTable, zend_op_array>;
 pub type zend_script = _zend_script;
 pub type _zend_basic_block = php_zend_layout::ZendBasicBlock;

@@ -116,35 +116,14 @@ pub type lexbor_mem = php_lexbor_layout::LexborMem;
 pub type lexbor_mem_chunk_t = lexbor_mem_chunk;
 pub type lexbor_mem_chunk = php_lexbor_layout::LexborMemChunk;
 pub type lxb_dom_document_node_cb_t = php_lexbor_layout::LxbDomDocumentNodeCb<lxb_dom_document_t>;
-pub type lxb_dom_node_cb_set_value_f = Option<
-    unsafe extern "C" fn(*mut lxb_dom_node_t, *const lxb_char_t, size_t) -> lxb_status_t,
->;
-pub type lxb_dom_node_cb_destroy_f = Option<
-    unsafe extern "C" fn(*mut lxb_dom_node_t) -> lxb_status_t,
->;
-pub type lxb_dom_node_cb_remove_f = Option<
-    unsafe extern "C" fn(*mut lxb_dom_node_t) -> lxb_status_t,
->;
-pub type lxb_dom_node_cb_insert_f = Option<
-    unsafe extern "C" fn(*mut lxb_dom_node_t) -> lxb_status_t,
->;
-pub type lxb_dom_interface_destroy_f = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void,
->;
+pub type lxb_dom_node_cb_set_value_f = php_zend_layout::LxbDomNodeCbSetValueF<lxb_dom_node_t, lxb_char_t, lxb_status_t>;
+pub type lxb_dom_node_cb_destroy_f = php_zend_layout::LxbDomNodeCbDestroyF<lxb_dom_node_t, lxb_status_t>;
+pub type lxb_dom_node_cb_remove_f = php_zend_layout::LxbDomNodeCbRemoveF<lxb_dom_node_t, lxb_status_t>;
+pub type lxb_dom_node_cb_insert_f = php_zend_layout::LxbDomNodeCbInsertF<lxb_dom_node_t, lxb_status_t>;
+pub type lxb_dom_interface_destroy_f = php_zend_layout::LxbDomInterfaceDestroyF;
 pub type lxb_dom_interface_t = ();
-pub type lxb_dom_interface_clone_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_dom_document_t,
-        *const ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_void,
->;
-pub type lxb_dom_interface_create_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_dom_document_t,
-        lxb_tag_id_t,
-        lxb_ns_id_t,
-    ) -> *mut ::core::ffi::c_void,
->;
+pub type lxb_dom_interface_clone_f = php_zend_layout::LxbDomInterfaceCloneF<lxb_dom_document_t>;
+pub type lxb_dom_interface_create_f = php_zend_layout::LxbDomInterfaceCreateF<lxb_dom_document_t, lxb_tag_id_t, lxb_ns_id_t>;
 pub type lxb_dom_element_t = lxb_dom_element;
 pub type lxb_dom_element = php_lexbor_layout::LxbDomElement<lxb_dom_document_t, php_lexbor_layout::LexborStr, php_lexbor_layout::LexborAvlNode>;
 pub type lxb_dom_element_custom_state_t = ::core::ffi::c_uint;
