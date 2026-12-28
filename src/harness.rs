@@ -2200,7 +2200,7 @@ pub unsafe fn request_startup() {
     // shared extension's MINIT registered (ext/zend_test) and reset
     // the extension handles zend_observer_post_startup froze.
     static OBSERVER_STARTUP: Once = Once::new();
-    OBSERVER_STARTUP.call_once(|| unsafe {
+    OBSERVER_STARTUP.call_once(|| {
         ob::zend_observer_startup();
     });
     // Round 549: zend_activate's observer steps (Zend/zend.c:1338):
@@ -2209,7 +2209,7 @@ pub unsafe fn request_startup() {
     // zend_init_internal_run_time_cache is not zeroed) and reset
     // the current observed frame. Both no-ops until an observer
     // registers.
-    unsafe {
+    {
         ze::zend_reset_internal_run_time_cache();
         ob::zend_observer_activate();
     }
@@ -2229,7 +2229,7 @@ pub unsafe fn request_startup() {
     // mangled UTF-8 paths and bug74589_utf8 failed. Once-guarded:
     // C runs it once at module startup, not per request.
     static LOCALE_INIT: std::sync::Once = std::sync::Once::new();
-    LOCALE_INIT.call_once(|| unsafe {
+    LOCALE_INIT.call_once(|| {
         zo::zend_reset_lc_ctype_locale();
         zo::zend_update_current_locale();
     });
@@ -2240,7 +2240,7 @@ pub unsafe fn request_startup() {
     // on strlen(zend_version). The base is strdup'd (round 22),
     // so zend_append_version_info can realloc it; length is 57.
     static ZEND_VERSION_INIT: std::sync::Once = std::sync::Once::new();
-    ZEND_VERSION_INIT.call_once(|| unsafe {
+    ZEND_VERSION_INIT.call_once(|| {
         // Round 22: strdup the base string (like C) instead of
         // pointing at the const: zend_append_version_info below
         // reallocs it, and realloc on the static const would
@@ -2398,7 +2398,7 @@ pub unsafe fn request_startup() {
     // via `ini_entries` anyway; a bare `php -n` would report
     // `get_cfg_var("display_errors")` as false instead of "1".
     static PHP_INIT_CONFIG: std::sync::Once = std::sync::Once::new();
-    PHP_INIT_CONFIG.call_once(|| unsafe {
+    PHP_INIT_CONFIG.call_once(|| {
         ini::php_init_config();
     });
     // Round 12: wire the real ini system. Mirror php_module_startup
@@ -2441,7 +2441,7 @@ pub unsafe fn request_startup() {
     // registers the entries in php_startup_sapi_content_types,
     // main.c:2368, after php_init_config).
     static KNOWN_POST_CONTENT_TYPES_INIT: Once = Once::new();
-    KNOWN_POST_CONTENT_TYPES_INIT.call_once(|| unsafe {
+    KNOWN_POST_CONTENT_TYPES_INIT.call_once(|| {
         h::_zend_hash_init(
             std::mem::transmute(&raw mut shim::sapi_globals.known_post_content_types),
             8,
@@ -2469,13 +2469,13 @@ pub unsafe fn request_startup() {
     // needs it before this Once runs — and register_main_symbols
     // is above.)
     static OUTPUT_INIT: Once = Once::new();
-    OUTPUT_INIT.call_once(|| unsafe {
+    OUTPUT_INIT.call_once(|| {
         mo::php_output_startup();
         shim::sapi_module.ub_write = Some(capture_write);
         mo::php_output_direct = Some(capture_write);
     });
     static INI_INIT: std::sync::Once = std::sync::Once::new();
-    INI_INIT.call_once(|| unsafe {
+    INI_INIT.call_once(|| {
         // Round 70: mirror zend_startup (Zend/zend.c:1059) — C sets
         // EG(error_reporting) = E_ALL & ~E_NOTICE before
         // php_init_config and before any ini registration, so a
@@ -3179,7 +3179,7 @@ pub unsafe fn request_startup() {
     // php_auto_globals_create_get calls sapi_module.treat_data,
     // which is None in the zeroed sapi_module.
     static SAPI_CONTENT_TYPES_INIT: Once = Once::new();
-    SAPI_CONTENT_TYPES_INIT.call_once(|| unsafe {
+    SAPI_CONTENT_TYPES_INIT.call_once(|| {
         mct::php_startup_sapi_content_types();
         // Round 19: register the post entries (urlencoded +
         // multipart) via php_setup_sapi_content_types. Without it
@@ -3335,7 +3335,7 @@ pub unsafe fn request_startup() {
     // what makes pfsockopen persistent across requests), unlike
     // the dtors table above which the harness re-inits per request.
     static PLIST_INIT: Once = Once::new();
-    PLIST_INIT.call_once(|| unsafe {
+    PLIST_INIT.call_once(|| {
         zl::zend_init_rsrc_plist();
     });
     // Round 18: image MINIT (ext/standard/image.c,
@@ -3349,7 +3349,7 @@ pub unsafe fn request_startup() {
     // note is gone with the optimizer call — SCCP no longer
     // evaluates @compile-time-eval calls at compile time here.)
     static IMAGE_INIT: Once = Once::new();
-    IMAGE_INIT.call_once(|| unsafe {
+    IMAGE_INIT.call_once(|| {
         let result = ei::zm_startup_image(0, STANDARD_MODULE_NUMBER);
         assert_eq!(result, ei::SUCCESS);
     });
@@ -3363,7 +3363,7 @@ pub unsafe fn request_startup() {
     // url_rewriter.hosts / session.trans_sid_hosts on_modify
     // handlers (in the table registered above) populate them.
     static URL_HOSTS_INIT: Once = Once::new();
-    URL_HOSTS_INIT.call_once(|| unsafe {
+    URL_HOSTS_INIT.call_once(|| {
         _zend_hash_init(
             &raw mut bf::basic_globals.url_adapt_session_hosts_ht,
             0,
@@ -3563,7 +3563,7 @@ pub unsafe fn request_startup() {
     // and the module registry is init'd + filled here, once —
     // without it `new ReflectionExtension(..)` segfaults in
     // zend_hash_str_find on the zero-initialised table.
-    MODULE_REGISTRY_INIT.call_once(|| unsafe {
+    MODULE_REGISTRY_INIT.call_once(|| {
         h::_zend_hash_init(
             std::mem::transmute::<*mut api::HashTable, *mut h::HashTable>(
                 &raw mut api::module_registry,
@@ -5594,7 +5594,7 @@ pub unsafe fn request_startup() {
     // calls), but no .so exists in the oracle's extension_dir, so the
     // success path is untestable here and only the failure path is covered.
     static EXTENSION_LOAD_INIT: Once = Once::new();
-    EXTENSION_LOAD_INIT.call_once(|| unsafe {
+    EXTENSION_LOAD_INIT.call_once(|| {
         ini::php_ini_register_extensions();
     });
 
@@ -5607,7 +5607,7 @@ pub unsafe fn request_startup() {
     // Round 12: exec MINIT (ext/standard/exec.c) — sets cmd_max_len
     // via sysconf(_SC_ARG_MAX). Once-only (it only writes a static).
     static EXEC_INIT: Once = Once::new();
-    EXEC_INIT.call_once(|| unsafe {
+    EXEC_INIT.call_once(|| {
         let result = exc::zm_startup_exec(0, STANDARD_MODULE_NUMBER);
         assert_eq!(result, exc::SUCCESS);
     });
@@ -5623,7 +5623,7 @@ pub unsafe fn request_startup() {
     // out of this C build, so only "2y" is registered
     // (password_algos() returns ["2y"]).
     static PASSWORD_INIT: Once = Once::new();
-    PASSWORD_INIT.call_once(|| unsafe {
+    PASSWORD_INIT.call_once(|| {
         let result = pw::zm_startup_password(0, STANDARD_MODULE_NUMBER);
         assert_eq!(result, pw::SUCCESS);
     });
@@ -5638,7 +5638,7 @@ pub unsafe fn request_startup() {
     // from the Zend ini table (`zend.assertions`, registered in
     // INI_INIT). Must run after INI_INIT (zend_ini_startup first).
     static ASSERT_INIT: Once = Once::new();
-    ASSERT_INIT.call_once(|| unsafe {
+    ASSERT_INIT.call_once(|| {
         let result = ast::zm_startup_assert(0, STANDARD_MODULE_NUMBER);
         assert_eq!(result, ast::SUCCESS);
     });
@@ -5654,7 +5654,7 @@ pub unsafe fn request_startup() {
     // directly with the standard module number (round 22: was 0,
     // which is Core's). Once-only: re-registering would fail.)
     static URL_SCANNER_INIT: Once = Once::new();
-    URL_SCANNER_INIT.call_once(|| unsafe {
+    URL_SCANNER_INIT.call_once(|| {
         let result = us::zm_startup_url_scanner_ex(
             crate::zend::MODULE_PERSISTENT,
             STANDARD_MODULE_NUMBER,
@@ -5720,7 +5720,7 @@ pub unsafe fn request_startup() {
     // system (up since INI_INIT) and pcre_globals, which the
     // GINIT in this same Once sets up first.
     static PCRE_INIT: Once = Once::new();
-    PCRE_INIT.call_once(|| unsafe {
+    PCRE_INIT.call_once(|| {
         pc::zm_globals_ctor_pcre(&raw mut pc::pcre_globals);
         let result = pc::zm_startup_pcre(0, PCRE_MODULE_NUMBER);
         assert_eq!(result, pc::SUCCESS);
@@ -5949,7 +5949,7 @@ pub unsafe fn request_startup() {
     // The RINIT stays with the table below; this also matches
     // C's sorted MINIT order (json, mbstring, uri).
     static MBSTRING_INIT: Once = Once::new();
-    MBSTRING_INIT.call_once(|| unsafe {
+    MBSTRING_INIT.call_once(|| {
         let result = mb::zm_startup_mbstring(0, MBSTRING_MODULE_NUMBER);
         assert_eq!(result, mb::SUCCESS);
     });
@@ -6085,7 +6085,7 @@ pub unsafe fn request_startup() {
     // block just above set it, now the table is in phase 1.
     set_current_module(std::mem::transmute(&raw mut hh::hash_module_entry));
     static HASH_INIT: Once = Once::new();
-    HASH_INIT.call_once(|| unsafe {
+    HASH_INIT.call_once(|| {
         let result = hh::zm_startup_hash(0, HASH_MODULE_NUMBER);
         assert_eq!(result, hh::SUCCESS);
     });
@@ -6438,7 +6438,7 @@ pub unsafe fn request_startup() {
     // build (debug-only: MYSQLND/PDO debug setup + PHP_DEBUG
     // RSHUTDOWN), so there is nothing to call for them.
     static MYSQLND_INIT: Once = Once::new();
-    MYSQLND_INIT.call_once(|| unsafe {
+    MYSQLND_INIT.call_once(|| {
         let result = mn::zm_startup_mysqlnd(0, MYSQLND_MODULE_NUMBER);
         assert_eq!(result, mn::SUCCESS);
     });
@@ -6658,7 +6658,7 @@ pub unsafe fn request_startup() {
     // the registry + wrappers, both ready here). Stripped from
     // the translated MINIT like the other tables.
     static PHAR_INI_INIT: Once = Once::new();
-    PHAR_INI_INIT.call_once(|| unsafe {
+    PHAR_INI_INIT.call_once(|| {
         let phar_ini = &raw const phar::ini_entries as *const zi::zend_ini_entry_def;
         let result = zi::zend_register_ini_entries_ex(
             phar_ini,
@@ -7078,7 +7078,7 @@ pub unsafe fn request_startup() {
     // recorded no-ops, PHP functions loud abort stubs
     // (deferred.rs), never claimed working.
     static XDEBUG_ZEND_STARTUP: Once = Once::new();
-    XDEBUG_ZEND_STARTUP.call_once(|| unsafe {
+    XDEBUG_ZEND_STARTUP.call_once(|| {
         // Globals + ini table here, not INI_INIT:
         // php_xdebug_init_globals calls
         // zend_get_module_version("standard"), which needs
@@ -7239,7 +7239,7 @@ pub unsafe fn request_startup() {
     // (destructors_004, oss-fuzz-471533782-001/002). Once, like
     // zend_post_startup; interned strings are already activated
     // by both callers of request_startup.
-    GC_INIT.call_once(|| unsafe { crate::zend_gc::gc_init() });
+    GC_INIT.call_once(|| { crate::zend_gc::gc_init() });
     // `zend_activate` (Zend/zend.c:1070) calls zend_init_exception_op()
     // after zend_vm_init (1008): it fills EG(exception_op)[0..2] with
     // ZEND_HANDLE_EXCEPTION ops. Without it the throw path sets
@@ -7362,7 +7362,7 @@ pub unsafe fn request_startup() {
     // `php_deactivate_ticks` (llist_clean) runs at the end of
     // run_script, mirroring RSHUTDOWN.
     static TICKS_INIT: Once = Once::new();
-    TICKS_INIT.call_once(|| unsafe {
+    TICKS_INIT.call_once(|| {
         mt::php_startup_ticks();
     });
     let run_ticks_fn: unsafe extern "C" fn(::core::ffi::c_int) = mt::php_run_ticks;
@@ -7423,7 +7423,7 @@ pub unsafe fn request_startup() {
     // via `zend_get_op_array_extension_handle`, and the context
     // must be initialized by then.
     static SYSTEM_ID_INIT: Once = Once::new();
-    SYSTEM_ID_INIT.call_once(|| unsafe {
+    SYSTEM_ID_INIT.call_once(|| {
         crate::zend_system_id::zend_startup_system_id();
     });
     // Round 10: mirror `zend_startup` (Zend/zend.c:1081) calling
@@ -7434,7 +7434,7 @@ pub unsafe fn request_startup() {
     // `zend_get_resource_handle` (zend_extensions.rs) only bumps a
     // static counter, so no executor state is needed here.
     static OPTIMIZER_INIT: Once = Once::new();
-    OPTIMIZER_INIT.call_once(|| unsafe {
+    OPTIMIZER_INIT.call_once(|| {
         let result = opt::zend_optimizer_startup();
         assert_eq!(result, opt::SUCCESS);
     });
@@ -7480,7 +7480,7 @@ pub unsafe fn request_startup() {
     // prev_observed_frame slot; with no observer registered it is
     // a no-op, so non-observer runs are unchanged.
     static OBSERVER_POST_STARTUP: Once = Once::new();
-    OBSERVER_POST_STARTUP.call_once(|| unsafe {
+    OBSERVER_POST_STARTUP.call_once(|| {
         ob::zend_observer_post_startup();
         // C's next step (main/main.c:2421): allocate the internal
         // functions' run_time_cache the observer handler slots live
@@ -7568,7 +7568,7 @@ pub unsafe fn request_startup() {
         let _ = ffi::ffi_fixup_temporaries();
     });
     static OPCACHE_STARTUP: Once = Once::new();
-    OPCACHE_STARTUP.call_once(|| unsafe {
+    OPCACHE_STARTUP.call_once(|| {
         // Round 610: register the Xdebug Zend extension
         // before OPcache so [Zend Modules] lists Xdebug
         // first, as the oracle does with zend_extension=
@@ -7770,7 +7770,7 @@ pub unsafe fn request_startup() {
     if accel::accel_startup_ok
         && !MODULE_STARTUP_ONLY.load(std::sync::atomic::Ordering::SeqCst)
     {
-        unsafe {
+        {
             let compile_fn: unsafe extern "C" fn(
                 *mut accel::zend_file_handle,
                 ::core::ffi::c_int,
@@ -7853,7 +7853,7 @@ pub unsafe fn request_startup() {
     {
         // Round 552: php-cgi FastCGI is the same long-lived
         // shape (module startup before the accept loop).
-        unsafe {
+        {
             *libc::__errno_location() = saved_errno;
         }
     }
@@ -7988,7 +7988,7 @@ pub unsafe fn request_startup() {
     // statement see the post-INI_INIT value, like C.
     let saved_errno = { *libc::__errno_location() };
     SIGNAL_STARTUP.call_once(|| zsig::zend_signal_startup());
-    unsafe {
+    {
         *libc::__errno_location() = saved_errno;
     }
     zsig::zend_signal_activate();
@@ -8486,7 +8486,7 @@ unsafe fn zstr_equal(a: *mut z::zend_string, b: *mut z::zend_string) -> bool {
     if crate::zend_type_core::ptr_is_absent(a.is_null()) || crate::zend_type_core::ptr_is_absent(b.is_null()) {
         return crate::zend_type_core::ptr_is_absent(a.is_null()) && crate::zend_type_core::ptr_is_absent(b.is_null());
     }
-    let (la, lb) = (unsafe { (*a).len }, unsafe { (*b).len });
+    let (la, lb) = ({ (*a).len }, { (*b).len });
     if la != lb {
         return false;
     }
@@ -8919,7 +8919,7 @@ unsafe extern "C" fn cli_error_cb(
             "<?xml version=\"1.0\"?><methodResponse><fault><value><struct><member><name>faultCode</name><value><int>{}</int></value></member><member><name>faultString</name><value><string>{label}:{msg} in {file} on line {error_lineno}{trace_suffix}</string></value></member></struct></value></fault></methodResponse>",
             mm::core_globals.xmlrpc_error_number
         );
-        unsafe {
+        {
             mo::php_output_write(
                 text.as_ptr() as *const ::core::ffi::c_char,
                 text.len(),
@@ -8976,13 +8976,13 @@ unsafe extern "C" fn cli_error_cb(
         let prepend: &[u8] = if crate::zend_type_core::ptr_is_absent(mm::core_globals.error_prepend_string.is_null()) {
             b""
         } else {
-            unsafe { ::std::ffi::CStr::from_ptr(mm::core_globals.error_prepend_string) }
+            { ::std::ffi::CStr::from_ptr(mm::core_globals.error_prepend_string) }
                 .to_bytes()
         };
         let append: &[u8] = if crate::zend_type_core::ptr_is_absent(mm::core_globals.error_append_string.is_null()) {
             b""
         } else {
-            unsafe { ::std::ffi::CStr::from_ptr(mm::core_globals.error_append_string) }
+            { ::std::ffi::CStr::from_ptr(mm::core_globals.error_append_string) }
                 .to_bytes()
         };
         if mm::core_globals.html_errors {
@@ -9000,7 +9000,7 @@ unsafe extern "C" fn cli_error_cb(
             let msg_raw: &[u8] = if crate::zend_type_core::ptr_is_absent(message.is_null()) {
                 b""
             } else {
-                unsafe {
+                {
                     std::slice::from_raw_parts(
                         (*message).val.as_ptr() as *const u8,
                         (*message).len,
@@ -9062,7 +9062,7 @@ unsafe extern "C" fn cli_error_cb(
             // fires for a plain write — a non-fatal error raised
             // while a handler runs (the "Producing output..."
             // deprecation) is still shown, like C.
-            unsafe {
+            {
                 mo::php_output_write(
                     out.as_ptr() as *const ::core::ffi::c_char,
                     out.len(),
@@ -9086,7 +9086,7 @@ unsafe extern "C" fn cli_error_cb(
                     .as_bytes(),
             );
             out.extend_from_slice(append);
-            unsafe {
+            {
                 mo::php_output_write(
                     out.as_ptr() as *const ::core::ffi::c_char,
                     out.len(),
@@ -10389,7 +10389,7 @@ unsafe fn expand_path(filename: &str) -> Option<String> {
         None
     } else {
         Some(
-            unsafe { ::std::ffi::CStr::from_ptr(real) }
+            { ::std::ffi::CStr::from_ptr(real) }
                 .to_string_lossy()
                 .into_owned(),
         )
@@ -10609,7 +10609,7 @@ unsafe fn execute_file_script(
         None
     };
     let (forced, declined) = execute_with_auto_files(
-        || unsafe {
+        || {
             eval_code_unit_full(code, filename, cli_mode, resolve_filename, stdin_bytes, via_filename, after_open_tag)
         },
         cli_mode,
@@ -10811,7 +10811,7 @@ unsafe fn eval_code_unit_full(
     // Unknown:" instead of "Warning: main():" (4 serialization
     // tests). Set it right after compile, before the optimizer
     // copies the struct (the optimizer preserves the type).
-    unsafe { (*op_array).type_0 = c::ZEND_USER_FUNCTION as u8; }
+    { (*op_array).type_0 = c::ZEND_USER_FUNCTION as u8; }
     // Round 19: mirror php_execute_script (main/main.c:2656) —
     // register the primary script's real path in EG(included_files),
     // so get_included_files() lists it first (the include machinery
@@ -11323,7 +11323,7 @@ unsafe fn run_script_inner(
     {
         // Round 547: CGI gates the shebang skip on
         // cgi.check_shebang_line (cgi_main.c do_repeat).
-        unsafe { crate::cgi::check_shebang_line() }
+        { crate::cgi::check_shebang_line() }
     } else {
         cli_mode && !SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
     };
@@ -11701,7 +11701,7 @@ unsafe fn run_script_inner(
         && !STARTUP_OUTPUT_SENT.load(std::sync::atomic::Ordering::SeqCst)
     {
         let version =
-            unsafe { std::ffi::CStr::from_ptr(mm::PHP_VERSION.as_ptr()) }
+            { std::ffi::CStr::from_ptr(mm::PHP_VERSION.as_ptr()) }
                 .to_str()
                 .unwrap_or("8.5.14-dev");
         let line = format!("X-Powered-By: PHP/{version}");
@@ -11745,10 +11745,10 @@ unsafe fn run_script_inner(
     // The oh zval is released after the call, like C's zval_ptr_dtor:
     // the handler holds its own copy of the name (fcall_info_init).
     if crate::zend_type_core::ptr_is_present(mm::core_globals.output_handler.is_null())
-        && unsafe { *mm::core_globals.output_handler } != 0
+        && { *mm::core_globals.output_handler } != 0
     {
         let handler =
-            unsafe { std::ffi::CStr::from_ptr(mm::core_globals.output_handler) };
+            { std::ffi::CStr::from_ptr(mm::core_globals.output_handler) };
         let mut oh = h::_zval_struct {
             value: h::_zend_value { lval: 0 },
             u1: h::C2RustUnnamed_0 { type_info: 0 },
@@ -12075,7 +12075,7 @@ unsafe fn run_script_inner(
                         // zend_eval_string and get none of this.
                         register_primary_included_file(path);
                         if let Some(forced) = execute_with_auto_files(
-                            || unsafe {
+                            || {
                                 eval_code_unit_full(contents, path, true, true, None, None, false)
                             },
                             true,

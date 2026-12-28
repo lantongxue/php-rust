@@ -972,7 +972,7 @@ pub unsafe extern "C" fn sapi_activate() {
         }
         let method0 = (*sg).request_info.request_method;
         (*sg).request_info.headers_only = crate::zend_type_core::ptr_is_present(method0.is_null())
-            && unsafe { ::std::ffi::CStr::from_ptr(method0) }.to_bytes()
+            && { ::std::ffi::CStr::from_ptr(method0) }.to_bytes()
                 == b"HEAD";
         if let Some(activate) = (*module).activate {
             activate();
@@ -980,7 +980,7 @@ pub unsafe extern "C" fn sapi_activate() {
         let method = (*sg).request_info.request_method;
         let content_type = (*sg).request_info.content_type;
         let is_post = crate::zend_type_core::ptr_is_present(method.is_null())
-            && unsafe { ::std::ffi::CStr::from_ptr(method) }.to_bytes() == b"POST";
+            && { ::std::ffi::CStr::from_ptr(method) }.to_bytes() == b"POST";
         if crate::main_main::core_globals.enable_post_data_reading
             && crate::zend_type_core::ptr_is_present(content_type.is_null())
             && is_post
@@ -1610,9 +1610,9 @@ pub unsafe extern "C" fn zif_header_register_callback(
     return_value: *mut crate::zend::zval,
 ) {
     let mut fci: crate::zend_API::zend_fcall_info =
-        unsafe { ::core::mem::zeroed() };
+        { ::core::mem::zeroed() };
     let mut fcc: crate::zend_API::zend_fcall_info_cache =
-        unsafe { ::core::mem::zeroed() };
+        { ::core::mem::zeroed() };
     let num_args = (*execute_data).This.u2.num_args as u32;
     if crate::zend_API::zend_parse_parameters(
         num_args,

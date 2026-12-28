@@ -3913,7 +3913,7 @@ pub unsafe extern "C" fn zend_get_call_trampoline_func(
         (*ce).__call as *mut zend_function
     };
     static mut dummy: *const ::core::ffi::c_void =
-        unsafe { 2 as ::core::ffi::c_int as intptr_t as *mut ::core::ffi::c_void };
+        { 2 as ::core::ffi::c_int as intptr_t as *mut ::core::ffi::c_void };
     static mut arg_info: [zend_arg_info; 1] = [_zend_arg_info {
         name: ::core::ptr::null::<zend_string>() as *mut zend_string,
         type_0: zend_type {

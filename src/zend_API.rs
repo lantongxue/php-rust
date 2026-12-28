@@ -12336,11 +12336,11 @@ impl<'a> VaListImpl<'a> {
     }
 
     pub unsafe fn arg<T: apple_va_arg::Arg>(&mut self) -> T {
-        unsafe { T::next(&mut self.0) }
+        { T::next(&mut self.0) }
     }
 
     pub unsafe fn arg_long_double(&mut self) -> f64 {
-        unsafe { self.0.next_arg() }
+        { self.0.next_arg() }
     }
 }
 
@@ -12358,7 +12358,7 @@ mod apple_va_arg {
         ($($t:ty),+ $(,)?) => {
             $(impl Arg for $t {
                 unsafe fn next(args: &mut VaList<'_>) -> Self {
-                    unsafe { args.next_arg::<$t>() }
+                    { args.next_arg::<$t>() }
                 }
             })+
         };
@@ -12368,13 +12368,13 @@ mod apple_va_arg {
 
     impl<T> Arg for *mut T {
         unsafe fn next(args: &mut VaList<'_>) -> Self {
-            unsafe { args.next_arg::<Self>() }
+            { args.next_arg::<Self>() }
         }
     }
 
     impl<T> Arg for *const T {
         unsafe fn next(args: &mut VaList<'_>) -> Self {
-            unsafe { args.next_arg::<Self>() }
+            { args.next_arg::<Self>() }
         }
     }
 }

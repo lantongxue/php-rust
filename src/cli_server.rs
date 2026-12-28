@@ -1432,7 +1432,7 @@ pub unsafe extern "C" fn sapi_cli_server_log_message(
     _syslog_type: ::core::ffi::c_int,
 ) {
     if crate::zend_type_core::ptr_is_present(message.is_null()) {
-        log_line(&unsafe { std::ffi::CStr::from_ptr(message) }.to_string_lossy());
+        log_line(&{ std::ffi::CStr::from_ptr(message) }.to_string_lossy());
     }
 }
 
@@ -1799,7 +1799,7 @@ pub fn run_server(cfg: ServerConfig) -> i32 {
     // Round 19: the harness serves as the cli-server SAPI for this
     // process (no header handler — headers are stored for us to
     // send; see harness::SERVER_MODE).
-    unsafe { crate::harness::set_server_mode(true) };
+    { crate::harness::set_server_mode(true) };
     // Round 67: run module startup here, before the banner — C's
     // main runs php_module_startup before do_cli_server
     // (sapi/cli/php_cli.c:1355), so -d extension warnings, the

@@ -177380,7 +177380,7 @@ pub unsafe extern "C" fn zend_vm_init() {
         ]
     };
     static mut handlers: *const zend_vm_opcode_handler_t =
-        unsafe { &raw const funcs as *const zend_vm_opcode_handler_t };
+        { &raw const funcs as *const zend_vm_opcode_handler_t };
     zend_handlers_count = (::core::mem::size_of::<[zend_vm_opcode_handler_func_t; 3494]>() as usize)
         .wrapping_div(::core::mem::size_of::<zend_vm_opcode_handler_func_t>() as usize)
         as ::core::ffi::c_int;

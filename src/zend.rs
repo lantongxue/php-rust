@@ -4561,14 +4561,14 @@ unsafe extern "C" fn zend_error_cb_default(
     let msg = if crate::zend_type_core::ptr_is_absent(message.is_null()) {
         String::new()
     } else {
-        unsafe { ::std::ffi::CStr::from_ptr((*message).val.as_ptr()) }
+        { ::std::ffi::CStr::from_ptr((*message).val.as_ptr()) }
             .to_string_lossy()
             .into_owned()
     };
     let file = if crate::zend_type_core::ptr_is_absent(error_filename.is_null()) {
         String::from("Unknown")
     } else {
-        unsafe { ::std::ffi::CStr::from_ptr((*error_filename).val.as_ptr()) }
+        { ::std::ffi::CStr::from_ptr((*error_filename).val.as_ptr()) }
             .to_string_lossy()
             .into_owned()
     };

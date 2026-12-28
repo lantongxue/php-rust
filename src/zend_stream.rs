@@ -603,7 +603,7 @@ pub unsafe extern "C" fn zend_stream_fixup(
         let saved_errno = { *libc::__errno_location() };
         (*file_handle).handle.stream.isatty =
             isatty(fileno((*file_handle).handle.stream.handle as *mut FILE));
-        unsafe { *libc::__errno_location() = saved_errno; }
+        { *libc::__errno_location() = saved_errno; }
         (*file_handle).handle.stream.reader = ::core::mem::transmute::<
             php_zend_layout::OptExternFn3<*mut ::core::ffi::c_void, *mut ::core::ffi::c_char, size_t, ssize_t>,
             zend_stream_reader_t,
