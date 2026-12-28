@@ -378,7 +378,7 @@ pub const AF_UNIX: ::core::ffi::c_int = PF_UNIX;
 pub const AF_INET: ::core::ffi::c_int = PF_INET;
 pub const INET6_ADDRSTRLEN: ::core::ffi::c_int = 46 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn fpm_array_init(
+unsafe fn fpm_array_init(
     mut a: *mut fpm_array_s,
     mut sz: ::core::ffi::c_uint,
     mut initial_num: ::core::ffi::c_uint,
@@ -416,7 +416,7 @@ unsafe extern "C" fn fpm_array_item(
     return ret as *mut ::core::ffi::c_void;
 }
 #[inline]
-unsafe extern "C" fn fpm_array_item_remove(
+unsafe fn fpm_array_item_remove(
     mut a: *mut fpm_array_s,
     mut n: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
@@ -477,7 +477,7 @@ static mut sockets_list: fpm_array_s = fpm_array_s {
     allocated: 0,
 };
 #[inline]
-unsafe extern "C" fn fpm_sockets_get_env_name(
+unsafe fn fpm_sockets_get_env_name(
     mut envname: *mut ::core::ffi::c_char,
     mut envname_length: size_t,
     mut idx: ::core::ffi::c_uint,
@@ -620,13 +620,13 @@ unsafe extern "C" fn fpm_sockets_cleanup(
     }
     fpm_array_free(&raw mut sockets_list);
 }
-unsafe extern "C" fn fpm_get_in_addr(mut sa: *mut sockaddr) -> *mut ::core::ffi::c_void {
+unsafe fn fpm_get_in_addr(mut sa: *mut sockaddr) -> *mut ::core::ffi::c_void {
     if (*sa).sa_family as ::core::ffi::c_int == AF_INET {
         return &raw mut (*(sa as *mut sockaddr_in)).sin_addr as *mut ::core::ffi::c_void;
     }
     return &raw mut (*(sa as *mut sockaddr_in6)).sin6_addr as *mut ::core::ffi::c_void;
 }
-unsafe extern "C" fn fpm_get_in_port(mut sa: *mut sockaddr) -> ::core::ffi::c_int {
+unsafe fn fpm_get_in_port(mut sa: *mut sockaddr) -> ::core::ffi::c_int {
     if (*sa).sa_family as ::core::ffi::c_int == AF_INET {
         return __bswap_16((*(sa as *mut sockaddr_in)).sin_port as __uint16_t)
             as ::core::ffi::c_int;
@@ -634,7 +634,7 @@ unsafe extern "C" fn fpm_get_in_port(mut sa: *mut sockaddr) -> ::core::ffi::c_in
     return __bswap_16((*(sa as *mut sockaddr_in6)).sin6_port as __uint16_t)
         as ::core::ffi::c_int;
 }
-unsafe extern "C" fn fpm_sockets_hash_op(
+unsafe fn fpm_sockets_hash_op(
     mut sock: ::core::ffi::c_int,
     mut sa: *mut sockaddr,
     mut key: *mut ::core::ffi::c_char,
@@ -844,7 +844,7 @@ unsafe extern "C" fn fpm_sockets_new_listening_socket(
     }
     return sock;
 }
-unsafe extern "C" fn fpm_sockets_get_listening_socket(
+unsafe fn fpm_sockets_get_listening_socket(
     mut wp: *mut fpm_worker_pool_s,
     mut sa: *mut sockaddr,
     mut socklen: ::core::ffi::c_int,

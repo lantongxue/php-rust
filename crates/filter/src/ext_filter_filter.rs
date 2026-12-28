@@ -801,7 +801,7 @@ use php_zend_helpers::zend_parse_arg_str;
 use php_zend_helpers::zend_parse_arg_array;
 
 #[inline(always)]
-unsafe extern "C" fn zend_parse_arg_array_ht_or_long(
+unsafe fn zend_parse_arg_array_ht_or_long(
     mut arg: *mut zval,
     mut dest_ht: *mut *mut HashTable,
     mut dest_long: *mut zend_long,
@@ -859,7 +859,7 @@ use php_zend_helpers::zend_hash_index_exists;
 use php_zend_helpers::_zend_handle_numeric_str;
 
 #[inline(always)]
-unsafe extern "C" fn zend_symtable_str_exists(
+unsafe fn zend_symtable_str_exists(
     mut ht: *mut HashTable,
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
@@ -1302,7 +1302,7 @@ pub unsafe extern "C" fn zm_info_filter(mut zend_module: *mut zend_module_entry)
     php_info_print_table_end();
     display_ini_entries(zend_module);
 }
-unsafe extern "C" fn php_find_filter(mut id: zend_long) -> filter_list_entry {
+unsafe fn php_find_filter(mut id: zend_long) -> filter_list_entry {
     let mut i: ::core::ffi::c_int = 0;
     let mut size: ::core::ffi::c_int = (::core::mem::size_of::<[filter_list_entry; 21]>()
         as usize)
@@ -1332,7 +1332,7 @@ unsafe extern "C" fn php_sapi_filter_init() -> ::core::ffi::c_uint {
     filter_globals.env_array.u1.type_info = IS_UNDEF as uint32_t;
     return SUCCESS as ::core::ffi::c_int as ::core::ffi::c_uint;
 }
-unsafe extern "C" fn php_zval_filter(
+unsafe fn php_zval_filter(
     mut value: *mut zval,
     mut filter: zend_long,
     mut flags: zend_long,
@@ -1726,7 +1726,7 @@ unsafe extern "C" fn php_sapi_filter(
     }
     return retval as ::core::ffi::c_uint;
 }
-unsafe extern "C" fn php_zval_filter_recursive(
+unsafe fn php_zval_filter_recursive(
     mut value: *mut zval,
     mut filter: zend_long,
     mut flags: zend_long,
@@ -1797,7 +1797,7 @@ unsafe extern "C" fn php_zval_filter_recursive(
         php_zval_filter(value, filter, flags, options, charset);
     };
 }
-unsafe extern "C" fn php_filter_get_storage(mut arg: zend_long) -> *mut zval {
+unsafe fn php_filter_get_storage(mut arg: zend_long) -> *mut zval {
     let mut array_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
     match arg {
         1 => {
@@ -1882,7 +1882,7 @@ pub unsafe extern "C" fn zif_filter_has_var(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-unsafe extern "C" fn php_filter_call(
+unsafe fn php_filter_call(
     mut filtered: *mut zval,
     mut filter: zend_long,
     mut filter_args_ht: *mut HashTable,
@@ -2032,7 +2032,7 @@ unsafe extern "C" fn php_filter_call(
         add_next_index_zval(filtered, &raw mut tmp);
     }
 }
-unsafe extern "C" fn php_filter_array_handler(
+unsafe fn php_filter_array_handler(
     mut input: *mut zval,
     mut op_ht: *mut HashTable,
     mut op_long: zend_long,
@@ -3215,7 +3215,7 @@ pub static mut ext_functions: [zend_function_entry; 8] = [_zend_function_entry {
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 8];
-unsafe extern "C" fn register_filter_symbols(mut module_number: ::core::ffi::c_int) {
+unsafe fn register_filter_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_long_constant(
         b"INPUT_POST\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
@@ -3764,7 +3764,7 @@ unsafe extern "C" fn register_filter_symbols(mut module_number: ::core::ffi::c_i
     *fresh3 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
 }
-unsafe extern "C" fn register_class_Filter_FilterException(
+unsafe fn register_class_Filter_FilterException(
     mut class_entry_Exception: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -3925,7 +3925,7 @@ unsafe extern "C" fn register_class_Filter_FilterException(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_Filter_FilterFailedException(
+unsafe fn register_class_Filter_FilterFailedException(
     mut class_entry_Filter_FilterException: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {

@@ -232,7 +232,7 @@ pub unsafe extern "C" fn fpm_stdio_init_main() -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;
 }
 #[inline]
-unsafe extern "C" fn fpm_use_error_log() -> ::core::ffi::c_int {
+unsafe fn fpm_use_error_log() -> ::core::ffi::c_int {
     if php_zend_type_core::value_is_nonzero(fpm_global_config.daemonize)
         || isatty(STDERR_FILENO) == 0 && php_zend_type_core::value_is_zero(fpm_globals.force_stderr)
     {

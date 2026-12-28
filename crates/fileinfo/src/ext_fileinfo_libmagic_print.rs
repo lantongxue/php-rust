@@ -572,7 +572,7 @@ pub unsafe extern "C" fn file_mdump(mut m: *mut magic) {
         &raw mut (*m).desc as *mut ::core::ffi::c_char,
     );
 }
-unsafe extern "C" fn file_vmagwarn(
+unsafe fn file_vmagwarn(
     mut f: *const ::core::ffi::c_char,
     mut va: ::core::ffi::VaList,
 ) {

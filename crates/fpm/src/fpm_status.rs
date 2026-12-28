@@ -506,7 +506,7 @@ pub unsafe extern "C" fn fpm_status_init_child(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn fpm_status_escape(
+unsafe fn fpm_status_escape(
     mut str: *const ::core::ffi::c_char,
     mut encode_html: bool,
     mut encode_json: bool,

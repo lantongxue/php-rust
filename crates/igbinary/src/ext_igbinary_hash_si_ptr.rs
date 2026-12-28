@@ -26,7 +26,7 @@ use php_zend_helpers::__bswap_64;
 
 pub const HASH_PTR_KEY_INVALID: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn inline_hash_of_address(mut ptr: uintptr_t) -> uint32_t {
+unsafe fn inline_hash_of_address(mut ptr: uintptr_t) -> uint32_t {
     let mut hash: uint64_t = ptr as uint64_t;
     hash = hash.wrapping_mul(0x5e2d58d8b3bce8d9 as uint64_t);
     hash = __bswap_64(hash as __uint64_t) as uint64_t;
@@ -60,7 +60,7 @@ pub unsafe extern "C" fn hash_si_ptr_deinit(mut h: *mut hash_si_ptr) {
     _efree((*h).data as *mut ::core::ffi::c_void);
 }
 #[inline]
-unsafe extern "C" fn hash_si_ptr_rehash(mut h: *mut hash_si_ptr) {
+unsafe fn hash_si_ptr_rehash(mut h: *mut hash_si_ptr) {
     let mut i: size_t = 0;
     let mut old_size: size_t = 0;
     let mut size: size_t = 0;

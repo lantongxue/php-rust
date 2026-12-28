@@ -85,7 +85,7 @@ unsafe extern "C" fn fpm_array_item(
     return ret as *mut ::core::ffi::c_void;
 }
 #[inline]
-unsafe extern "C" fn fpm_array_item_last(
+unsafe fn fpm_array_item_last(
     mut a: *mut fpm_array_s,
 ) -> *mut ::core::ffi::c_void {
     return fpm_array_item(a, (*a).used.wrapping_sub(1 as size_t) as ::core::ffi::c_uint);

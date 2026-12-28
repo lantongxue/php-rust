@@ -81,7 +81,7 @@ extern "C" fn json_isxdigit(mut uc: ::core::ffi::c_uchar) -> ::core::ffi::c_int 
         _ => return 0 as ::core::ffi::c_int,
     };
 }
-unsafe extern "C" fn json_skip_space(
+unsafe fn json_skip_space(
     mut uc: *const ::core::ffi::c_uchar,
     mut ue: *const ::core::ffi::c_uchar,
 ) -> *const ::core::ffi::c_uchar {
@@ -90,7 +90,7 @@ unsafe extern "C" fn json_skip_space(
     }
     return uc;
 }
-unsafe extern "C" fn json_parse_string(
+unsafe fn json_parse_string(
     mut ucp: *mut *const ::core::ffi::c_uchar,
     mut ue: *const ::core::ffi::c_uchar,
     mut lvl: size_t,
@@ -145,7 +145,7 @@ unsafe extern "C" fn json_parse_string(
     *ucp = uc;
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn json_parse_array(
+unsafe fn json_parse_array(
     mut ucp: *mut *const ::core::ffi::c_uchar,
     mut ue: *const ::core::ffi::c_uchar,
     mut st: *mut size_t,
@@ -183,7 +183,7 @@ unsafe extern "C" fn json_parse_array(
     *ucp = uc;
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn json_parse_object(
+unsafe fn json_parse_object(
     mut ucp: *mut *const ::core::ffi::c_uchar,
     mut ue: *const ::core::ffi::c_uchar,
     mut st: *mut size_t,
@@ -240,7 +240,7 @@ unsafe extern "C" fn json_parse_object(
     *ucp = uc;
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn json_parse_number(
+unsafe fn json_parse_number(
     mut ucp: *mut *const ::core::ffi::c_uchar,
     mut ue: *const ::core::ffi::c_uchar,
     mut lvl: size_t,
@@ -299,7 +299,7 @@ unsafe extern "C" fn json_parse_number(
     *ucp = uc;
     return got;
 }
-unsafe extern "C" fn json_parse_const(
+unsafe fn json_parse_const(
     mut ucp: *mut *const ::core::ffi::c_uchar,
     mut ue: *const ::core::ffi::c_uchar,
     mut str: *const ::core::ffi::c_char,
@@ -327,7 +327,7 @@ unsafe extern "C" fn json_parse_const(
     }
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn json_parse(
+unsafe fn json_parse(
     mut ucp: *mut *const ::core::ffi::c_uchar,
     mut ue: *const ::core::ffi::c_uchar,
     mut st: *mut size_t,

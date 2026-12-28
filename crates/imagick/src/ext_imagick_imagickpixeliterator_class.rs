@@ -904,7 +904,7 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_setIteratorRow(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-unsafe extern "C" fn s_pixelwands_to_zval(
+unsafe fn s_pixelwands_to_zval(
     mut wand_array: *mut *mut PixelWand,
     mut num_wands: ::core::ffi::c_ulong,
     mut return_value: *mut zval,

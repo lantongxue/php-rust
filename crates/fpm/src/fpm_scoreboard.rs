@@ -318,7 +318,7 @@ pub const FPM_SCOREBOARD_LOCK_NOHANG: ::core::ffi::c_int = 1 as ::core::ffi::c_i
 pub const FPM_SCOREBOARD_SPINLOCK_MAX_RETRIES: ::core::ffi::c_int = 50000
     as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn fpm_spinlock(
+unsafe fn fpm_spinlock(
     mut lock: *mut atomic_t,
     mut try_once: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -355,7 +355,7 @@ unsafe extern "C" fn fpm_spinlock(
     return 1 as ::core::ffi::c_int;
 }
 #[inline]
-unsafe extern "C" fn fpm_spinlock_with_max_retries(
+unsafe fn fpm_spinlock_with_max_retries(
     mut lock: *mut atomic_t,
     mut max_retries: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
@@ -455,7 +455,7 @@ pub unsafe extern "C" fn fpm_scoreboard_init_main() -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;
 }
 #[inline]
-unsafe extern "C" fn fpm_scoreboard_readers_decrement(
+unsafe fn fpm_scoreboard_readers_decrement(
     mut scoreboard: *mut fpm_scoreboard_s,
 ) {
     fpm_spinlock(&raw mut (*scoreboard).c2rust_unnamed.lock, 1 as ::core::ffi::c_int);
@@ -671,7 +671,7 @@ pub unsafe extern "C" fn fpm_scoreboard_get() -> *mut fpm_scoreboard_s {
     return fpm_scoreboard;
 }
 #[inline]
-unsafe extern "C" fn fpm_scoreboard_proc_get_ex(
+unsafe fn fpm_scoreboard_proc_get_ex(
     mut scoreboard: *mut fpm_scoreboard_s,
     mut child_index: ::core::ffi::c_int,
     mut nprocs: ::core::ffi::c_uint,

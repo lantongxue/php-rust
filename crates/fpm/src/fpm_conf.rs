@@ -1108,7 +1108,7 @@ static mut ini_fpm_pool_options: [ini_value_parser_s; 39] = [
         offset: 0 as intptr_t,
     },
 ];
-unsafe extern "C" fn fpm_conf_is_dir(
+unsafe fn fpm_conf_is_dir(
     mut path: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     let mut sb: stat = stat {
@@ -1134,7 +1134,7 @@ unsafe extern "C" fn fpm_conf_is_dir(
     return (sb.st_mode & S_IFMT as __mode_t == S_IFDIR as __mode_t)
         as ::core::ffi::c_int;
 }
-unsafe extern "C" fn fpm_conf_expand_pool_name(
+unsafe fn fpm_conf_expand_pool_name(
     mut value: *mut *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     let mut token: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -1905,7 +1905,7 @@ unsafe extern "C" fn fpm_conf_set_array(
     **parent = kv;
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
-unsafe extern "C" fn fpm_worker_pool_config_alloc() -> *mut ::core::ffi::c_void {
+unsafe fn fpm_worker_pool_config_alloc() -> *mut ::core::ffi::c_void {
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
     wp = fpm_worker_pool_alloc();
     if php_zend_type_core::ptr_is_absent(wp.is_null()) {
@@ -2002,7 +2002,7 @@ pub unsafe extern "C" fn fpm_worker_pool_config_free(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn fpm_conf_apply_kv_array_to_kv_array(
+unsafe fn fpm_conf_apply_kv_array_to_kv_array(
     mut src: *mut key_value_s,
     mut dest: *mut ::core::ffi::c_void,
 ) {
@@ -2046,7 +2046,7 @@ unsafe extern "C" fn fpm_conf_apply_kv_array_to_kv_array(
         kv = (*kv).next;
     }
 }
-unsafe extern "C" fn fpm_worker_pool_shared_status_alloc(
+unsafe fn fpm_worker_pool_shared_status_alloc(
     mut shared_wp: *mut fpm_worker_pool_s,
 ) -> ::core::ffi::c_int {
     let mut config: *mut fpm_worker_pool_config_s = ::core::ptr::null_mut::<

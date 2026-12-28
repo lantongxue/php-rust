@@ -348,7 +348,7 @@ static mut rcsid: [::core::ffi::c_char; 62] = { const __S: &[u8; 62] = b"@(#)$Fi
 pub unsafe extern "C" fn magic_open(mut flags: ::core::ffi::c_int) -> magic_t {
     return file_ms_alloc(flags) as magic_t;
 }
-unsafe extern "C" fn unreadable_info(
+unsafe fn unreadable_info(
     mut ms: *mut magic_set,
     mut md: mode_t,
     mut file: *const ::core::ffi::c_char,
@@ -472,7 +472,7 @@ pub unsafe extern "C" fn magic_stream(
     }
     return file_or_stream(ms, ::core::ptr::null::<::core::ffi::c_char>(), stream);
 }
-unsafe extern "C" fn file_or_stream(
+unsafe fn file_or_stream(
     mut ms: *mut magic_set,
     mut inname: *const ::core::ffi::c_char,
     mut stream: *mut php_stream,

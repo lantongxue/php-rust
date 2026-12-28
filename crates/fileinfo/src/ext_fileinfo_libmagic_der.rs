@@ -124,7 +124,7 @@ static mut der__tag: [*const ::core::ffi::c_char; 37] = [
     b"oid-iri\0" as *const u8 as *const ::core::ffi::c_char,
     b"rel-oid-iri\0" as *const u8 as *const ::core::ffi::c_char,
 ];
-unsafe extern "C" fn gettag(
+unsafe fn gettag(
     mut c: *const uint8_t,
     mut p: *mut size_t,
     mut l: size_t,
@@ -156,7 +156,7 @@ unsafe extern "C" fn gettag(
     }
     return tag;
 }
-unsafe extern "C" fn getlength(
+unsafe fn getlength(
     mut c: *const uint8_t,
     mut p: *mut size_t,
     mut l: size_t,
@@ -193,7 +193,7 @@ unsafe extern "C" fn getlength(
     }
     return len as uint32_t;
 }
-unsafe extern "C" fn der_tag(
+unsafe fn der_tag(
     mut buf: *mut ::core::ffi::c_char,
     mut len: size_t,
     mut tag: uint32_t,
@@ -210,7 +210,7 @@ unsafe extern "C" fn der_tag(
     }
     return buf;
 }
-unsafe extern "C" fn der_data(
+unsafe fn der_data(
     mut buf: *mut ::core::ffi::c_char,
     mut blen: size_t,
     mut tag: uint32_t,

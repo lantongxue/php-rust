@@ -2947,7 +2947,7 @@ unsafe extern "C" fn php_imagickkernel_object_free_storage(
     }
     zend_object_std_dtor(&raw mut (*intern).zo);
 }
-unsafe extern "C" fn php_imagick_object_new_ex(
+unsafe fn php_imagick_object_new_ex(
     mut class_type: *mut zend_class_entry,
     mut ptr: *mut *mut php_imagick_object,
     mut init_wand: zend_bool,
@@ -2990,7 +2990,7 @@ unsafe extern "C" fn php_imagick_object_new(
         true,
     );
 }
-unsafe extern "C" fn php_imagickdraw_object_new_ex(
+unsafe fn php_imagickdraw_object_new_ex(
     mut class_type: *mut zend_class_entry,
     mut ptr: *mut *mut php_imagickdraw_object,
     mut init_wand: zend_bool,
@@ -3049,7 +3049,7 @@ unsafe extern "C" fn php_imagickpixeliterator_object_new(
     object_properties_init(&raw mut (*intern).zo, class_type);
     return &raw mut (*intern).zo;
 }
-unsafe extern "C" fn php_imagickpixel_object_new_ex(
+unsafe fn php_imagickpixel_object_new_ex(
     mut class_type: *mut zend_class_entry,
     mut ptr: *mut *mut php_imagickpixel_object,
 ) -> *mut zend_object {
@@ -3078,7 +3078,7 @@ unsafe extern "C" fn php_imagickpixel_object_new(
         ::core::ptr::null_mut::<*mut php_imagickpixel_object>(),
     );
 }
-unsafe extern "C" fn php_imagickkernel_object_new_ex(
+unsafe fn php_imagickkernel_object_new_ex(
     mut class_type: *mut zend_class_entry,
     mut ptr: *mut *mut php_imagickkernel_object,
 ) -> *mut zend_object {
@@ -3369,7 +3369,7 @@ unsafe extern "C" fn php_imagick_clone_imagickkernel_object(
     }
     return new_zo;
 }
-unsafe extern "C" fn checkImagickVersion() {
+unsafe fn checkImagickVersion() {
     let mut imagickVersion: size_t = MagickLibVersion as size_t;
     let mut imageMagickLibraryVersion: size_t = 0;
     GetMagickVersion(&raw mut imageMagickLibraryVersion);
@@ -4084,7 +4084,7 @@ unsafe extern "C" fn php_imagickpixeliterator_fetch_object(
 use php_zend_helpers::php_imagickkernel_fetch_object;
 
 #[inline(always)]
-unsafe extern "C" fn smart_string_alloc(
+unsafe fn smart_string_alloc(
     mut str: *mut smart_string,
     mut len: size_t,
     mut persistent: bool,

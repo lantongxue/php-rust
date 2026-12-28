@@ -1497,7 +1497,7 @@ pub const PHP_JSON_THROW_ON_ERROR: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 22 as ::core::ffi::c_int;
 pub const PHP_JSON_PARSER_DEFAULT_DEPTH: ::core::ffi::c_int = 512 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn php_json_encode_init(mut encoder: *mut php_json_encoder) {
+unsafe fn php_json_encode_init(mut encoder: *mut php_json_encoder) {
     memset(
         encoder as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -1571,7 +1571,7 @@ static mut class_JsonSerializable_methods: [zend_function_entry; 2] = [_zend_fun
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 2];
-unsafe extern "C" fn register_json_symbols(mut module_number: ::core::ffi::c_int) {
+unsafe fn register_json_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_long_constant(
         b"JSON_HEX_TAG\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t).wrapping_sub(1 as size_t),
@@ -1776,7 +1776,7 @@ unsafe extern "C" fn register_json_symbols(mut module_number: ::core::ffi::c_int
         module_number,
     );
 }
-unsafe extern "C" fn register_class_JsonSerializable() -> *mut zend_class_entry {
+unsafe fn register_class_JsonSerializable() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -1928,7 +1928,7 @@ unsafe extern "C" fn register_class_JsonSerializable() -> *mut zend_class_entry 
     class_entry = zend_register_internal_interface(&raw mut ce);
     return class_entry;
 }
-unsafe extern "C" fn register_class_JsonException(
+unsafe fn register_class_JsonException(
     mut class_entry_Exception: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {

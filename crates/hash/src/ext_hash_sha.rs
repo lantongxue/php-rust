@@ -450,7 +450,7 @@ static mut PADDING: [::core::ffi::c_uchar; 128] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
 ];
-unsafe extern "C" fn SHAEncode32(
+unsafe fn SHAEncode32(
     mut output: *mut ::core::ffi::c_uchar,
     mut input: *mut uint32_t,
     mut len: ::core::ffi::c_uint,
@@ -474,7 +474,7 @@ unsafe extern "C" fn SHAEncode32(
         j = j.wrapping_add(4 as ::core::ffi::c_uint);
     }
 }
-unsafe extern "C" fn SHADecode32(
+unsafe fn SHADecode32(
     mut output: *mut uint32_t,
     mut input: *const ::core::ffi::c_uchar,
     mut len: ::core::ffi::c_uint,
@@ -567,7 +567,7 @@ pub unsafe extern "C" fn PHP_SHA256InitArgs(
     (*context).state[7 as ::core::ffi::c_int as usize] = 0x5be0cd19 as uint32_t;
 }
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-unsafe extern "C" fn SHA256Transform(
+unsafe fn SHA256Transform(
     mut state: *mut uint32_t,
     mut block: *const ::core::ffi::c_uchar,
 ) {
@@ -842,7 +842,7 @@ pub unsafe extern "C" fn PHP_SHA256Final(
         ::core::mem::size_of::<PHP_SHA256_CTX>() as size_t,
     );
 }
-unsafe extern "C" fn SHAEncode64(
+unsafe fn SHAEncode64(
     mut output: *mut ::core::ffi::c_uchar,
     mut input: *mut uint64_t,
     mut len: ::core::ffi::c_uint,
@@ -886,7 +886,7 @@ pub unsafe extern "C" fn PHP_SHA384InitArgs(
     (*context).count = [0; 2];
     (*context).state = php_hash_algorithms::sha512::SHA384_IV;
 }
-unsafe extern "C" fn SHA512Transform(state: *mut uint64_t, block: *const ::core::ffi::c_uchar) {
+unsafe fn SHA512Transform(state: *mut uint64_t, block: *const ::core::ffi::c_uchar) {
     let mut words = [0u64; 80];
     let state = &mut *state.cast::<[u64; 8]>();
     let block = &*block.cast::<[u8; 128]>();

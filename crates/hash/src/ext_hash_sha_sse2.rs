@@ -36,7 +36,7 @@ pub struct __storeu_si128 {
     pub __v: __m128i_u,
 }
 #[inline]
-unsafe extern "C" fn mm_bswap_epi32(mut a: __m128i) -> __m128i {
+unsafe fn mm_bswap_epi32(mut a: __m128i) -> __m128i {
     a = _mm_or_si128(
         _mm_slli_epi16(a, 8 as ::core::ffi::c_int),
         _mm_srli_epi16(a, 8 as ::core::ffi::c_int),
@@ -124,7 +124,7 @@ static mut Krnd: [uint32_t; 64] = [
     0xc67178f2 as ::core::ffi::c_uint,
 ];
 #[inline]
-unsafe extern "C" fn s1_128_high(mut a: __m128i) -> __m128i {
+unsafe fn s1_128_high(mut a: __m128i) -> __m128i {
     let mut b: __m128i = _mm_setzero_si128();
     let mut c: __m128i = _mm_setzero_si128();
     b = _mm_shuffle_epi32(

@@ -487,7 +487,7 @@ pub static mut IntlException_ce_ptr: *mut zend_class_entry = ::core::ptr::null::
 unsafe extern "C" fn intl_g_error_get() -> *mut intl_error {
     return &raw mut intl_globals.g_error;
 }
-unsafe extern "C" fn intl_free_custom_error_msg(mut err: *mut intl_error) {
+unsafe fn intl_free_custom_error_msg(mut err: *mut intl_error) {
     if php_zend_type_core::ptr_is_absent(err.is_null())
         && {
             err = intl_g_error_get();

@@ -1252,7 +1252,7 @@ pub unsafe extern "C" fn fpm_log_write(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn fpm_access_log_suppress(
+unsafe fn fpm_access_log_suppress(
     mut proc_0: *mut fpm_scoreboard_proc_s,
 ) -> ::core::ffi::c_int {
     if (*proc_0).query_string[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int
@@ -1295,7 +1295,7 @@ unsafe extern "C" fn fpm_access_log_suppress(
 }
 pub const ZLOG_ACCESS_LOG: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn zlog_stream_cstr(
+unsafe fn zlog_stream_cstr(
     mut stream: *mut zlog_stream,
     mut cstr: *const ::core::ffi::c_char,
 ) -> ssize_t {

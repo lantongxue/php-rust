@@ -876,7 +876,7 @@ pub const ZEND_ACC_ENUM: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
 pub const ZEND_ACC_HAS_AST_CONSTANTS: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 24 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn zend_get_unmangled_property_name(
+unsafe fn zend_get_unmangled_property_name(
     mut mangled_prop: *const zend_string,
 ) -> *const ::core::ffi::c_char {
     let mut class_name: *const ::core::ffi::c_char = ::core::ptr::null::<
@@ -903,7 +903,7 @@ pub const USING_ZTS: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const MODULE_DEP_REQUIRED: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const MODULE_DEP_OPTIONAL: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn zend_class_constants_table(
+unsafe fn zend_class_constants_table(
     mut ce: *mut zend_class_entry,
 ) -> *mut HashTable {
     if (*ce).ce_flags & ZEND_ACC_HAS_AST_CONSTANTS as uint32_t != 0
@@ -980,7 +980,7 @@ use php_zend_helpers::zend_string_tolower;
 use php_zend_helpers::zend_object_release;
 
 #[inline]
-unsafe extern "C" fn zend_get_property_info_for_slot(
+unsafe fn zend_get_property_info_for_slot(
     mut obj: *mut zend_object,
     mut slot: *mut zval,
 ) -> *mut zend_property_info {
@@ -999,7 +999,7 @@ unsafe extern "C" fn zend_get_property_info_for_slot(
     };
 }
 #[inline]
-unsafe extern "C" fn zend_get_typed_property_info_for_slot(
+unsafe fn zend_get_typed_property_info_for_slot(
     mut obj: *mut zend_object,
     mut slot: *mut zval,
 ) -> *mut zend_property_info {
@@ -1030,7 +1030,7 @@ use php_zend_helpers::zend_enum_fetch_case_name;
 
 pub const INCOMPLETE_CLASS: [::core::ffi::c_char; 23] = { const __S: &[u8; 23] = b"__PHP_Incomplete_Class\0"; let mut __a = [0 as ::core::ffi::c_char; 23]; let mut __i = 0usize; while __i < 23 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const APC_SERIALIZER_ABI: [::core::ffi::c_char; 2] = { const __S: &[u8; 2] = b"0\0"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe extern "C" fn apc_register_serializer(
+unsafe fn apc_register_serializer(
     mut name: *const ::core::ffi::c_char,
     mut serialize: apc_serialize_t,
     mut unserialize: apc_unserialize_t,
@@ -1060,7 +1060,7 @@ unsafe extern "C" fn apc_register_serializer(
     return retval;
 }
 #[inline(always)]
-unsafe extern "C" fn HASH_OF_OBJECT(mut p: *mut zval) -> *mut HashTable {
+unsafe fn HASH_OF_OBJECT(mut p: *mut zval) -> *mut HashTable {
     return (*(*(*p).value.obj).handlers)
         .get_properties
         .expect("non-null function pointer")((*p).value.obj as *mut zend_object);
@@ -1253,7 +1253,7 @@ pub unsafe extern "C" fn zm_info_igbinary(mut zend_module: *mut zend_module_entr
     display_ini_entries(zend_module);
 }
 #[inline(always)]
-unsafe extern "C" fn igsd_append_ref(
+unsafe fn igsd_append_ref(
     mut igsd: *mut igbinary_unserialize_data,
     mut v: igbinary_value_ref,
 ) -> size_t {
@@ -1280,7 +1280,7 @@ unsafe extern "C" fn igsd_append_ref(
     return ref_n;
 }
 #[inline(always)]
-unsafe extern "C" fn igsd_ensure_defer_capacity(
+unsafe fn igsd_ensure_defer_capacity(
     mut igsd: *mut igbinary_unserialize_data,
 ) -> ::core::ffi::c_int {
     if (*igsd).deferred_count as size_t >= (*igsd).deferred_capacity {
@@ -1448,7 +1448,7 @@ unsafe extern "C" fn igsd_ensure_defer_capacity(
     return 0 as ::core::ffi::c_int;
 }
 #[inline]
-unsafe extern "C" fn igsd_defer_wakeup(
+unsafe fn igsd_defer_wakeup(
     mut igsd: *mut igbinary_unserialize_data,
     mut object: *mut zend_object,
 ) -> ::core::ffi::c_int {
@@ -1467,7 +1467,7 @@ unsafe extern "C" fn igsd_defer_wakeup(
     return 0 as ::core::ffi::c_int;
 }
 #[inline]
-unsafe extern "C" fn igsd_defer_unserialize(
+unsafe fn igsd_defer_unserialize(
     mut igsd: *mut igbinary_unserialize_data,
     mut object: *mut zend_object,
     mut param: zval,
@@ -1488,7 +1488,7 @@ unsafe extern "C" fn igsd_defer_unserialize(
     (*c).is_unserialize = 1 as ::core::ffi::c_int != 0;
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn igbinary_finish_deferred_calls(
+unsafe fn igbinary_finish_deferred_calls(
     mut igsd: *mut igbinary_unserialize_data,
 ) -> ::core::ffi::c_int {
     let mut wakeup_name: zval = _zval_struct {
@@ -1604,7 +1604,7 @@ unsafe extern "C" fn igbinary_finish_deferred_calls(
     return delayed_call_failed as ::core::ffi::c_int;
 }
 #[inline]
-unsafe extern "C" fn igsd_ensure_deferred_dtor_capacity(
+unsafe fn igsd_ensure_deferred_dtor_capacity(
     mut tracker: *mut deferred_dtor_tracker,
 ) -> ::core::ffi::c_int {
     if (*tracker).count >= (*tracker).capacity {
@@ -1769,7 +1769,7 @@ unsafe extern "C" fn igsd_ensure_deferred_dtor_capacity(
     return 0 as ::core::ffi::c_int;
 }
 #[inline(always)]
-unsafe extern "C" fn free_deferred_dtors(mut tracker: *mut deferred_dtor_tracker) {
+unsafe fn free_deferred_dtors(mut tracker: *mut deferred_dtor_tracker) {
     let zvals: *mut zval = (*tracker).zvals;
     if !zvals.is_null() {
         let n: size_t = (*tracker).count;
@@ -1783,7 +1783,7 @@ unsafe extern "C" fn free_deferred_dtors(mut tracker: *mut deferred_dtor_tracker
     }
 }
 #[inline(always)]
-unsafe extern "C" fn igsd_addref_and_defer_dtor(
+unsafe fn igsd_addref_and_defer_dtor(
     mut tracker: *mut deferred_dtor_tracker,
     mut z: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -1809,7 +1809,7 @@ unsafe extern "C" fn igsd_addref_and_defer_dtor(
     return 0 as ::core::ffi::c_int;
 }
 #[inline]
-unsafe extern "C" fn igsd_defer_dtor(
+unsafe fn igsd_defer_dtor(
     mut tracker: *mut deferred_dtor_tracker,
     mut z: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -1951,7 +1951,7 @@ pub unsafe extern "C" fn igbinary_unserialize(
         -(1 as ::core::ffi::c_int) as zend_long,
     );
 }
-unsafe extern "C" fn igbinary_unserialize_with_options(
+unsafe fn igbinary_unserialize_with_options(
     mut buf: *const uint8_t,
     mut buf_len: size_t,
     mut z: *mut zval,
@@ -2031,7 +2031,7 @@ unsafe extern "C" fn igbinary_unserialize_with_options(
     }
     return ret;
 }
-unsafe extern "C" fn igbinary_parse_unserialize_options(
+unsafe fn igbinary_parse_unserialize_options(
     mut options: *mut HashTable,
     mut allowed_classes: *mut *mut HashTable,
     mut max_depth: *mut zend_long,
@@ -2706,7 +2706,7 @@ unsafe extern "C" fn igbinary_apc_unserializer(
     return 0 as ::core::ffi::c_int;
 }
 #[inline(always)]
-unsafe extern "C" fn igbinary_serialize_data_init(
+unsafe fn igbinary_serialize_data_init(
     mut igsd: *mut igbinary_serialize_data,
     mut scalar: bool,
 ) -> ::core::ffi::c_int {
@@ -2802,7 +2802,7 @@ unsafe extern "C" fn igbinary_serialize_data_init(
     return 0 as ::core::ffi::c_int;
 }
 #[inline(always)]
-unsafe extern "C" fn igbinary_serialize_data_deinit(
+unsafe fn igbinary_serialize_data_deinit(
     mut igsd: *mut igbinary_serialize_data,
 ) {
     let mut scalar: bool = (*igsd).scalar;
@@ -2816,7 +2816,7 @@ unsafe extern "C" fn igbinary_serialize_data_deinit(
     }
 }
 #[inline(always)]
-unsafe extern "C" fn igbinary_serialize_header(mut igsd: *mut igbinary_serialize_data) {
+unsafe fn igbinary_serialize_header(mut igsd: *mut igbinary_serialize_data) {
     let mut append_buffer: *mut uint8_t = (*igsd).buffer;
     *append_buffer.offset(0 as ::core::ffi::c_int as isize) = 0 as uint8_t;
     *append_buffer.offset(1 as ::core::ffi::c_int as isize) = 0 as uint8_t;
@@ -2825,7 +2825,7 @@ unsafe extern "C" fn igbinary_serialize_header(mut igsd: *mut igbinary_serialize
         as uint8_t;
     (*igsd).buffer_size = 4 as size_t;
 }
-unsafe extern "C" fn igbinary_raise_capacity(
+unsafe fn igbinary_raise_capacity(
     mut igsd: *mut igbinary_serialize_data,
     mut size: size_t,
 ) -> ::core::ffi::c_int {
@@ -2847,7 +2847,7 @@ unsafe extern "C" fn igbinary_raise_capacity(
     return 0 as ::core::ffi::c_int;
 }
 #[inline(always)]
-unsafe extern "C" fn igbinary_serialize_resize(
+unsafe fn igbinary_serialize_resize(
     mut igsd: *mut igbinary_serialize_data,
     mut size: size_t,
 ) -> ::core::ffi::c_int {
@@ -2857,7 +2857,7 @@ unsafe extern "C" fn igbinary_serialize_resize(
     return igbinary_raise_capacity(igsd, size);
 }
 #[inline(always)]
-unsafe extern "C" fn igbinary_serialize8(
+unsafe fn igbinary_serialize8(
     mut igsd: *mut igbinary_serialize_data,
     mut i: uint8_t,
 ) -> ::core::ffi::c_int {
@@ -2872,7 +2872,7 @@ unsafe extern "C" fn igbinary_serialize8(
     return 0 as ::core::ffi::c_int;
 }
 #[inline(always)]
-unsafe extern "C" fn igbinary_serialize8_and_8(
+unsafe fn igbinary_serialize8_and_8(
     mut igsd: *mut igbinary_serialize_data,
     mut i: uint8_t,
     mut v: uint8_t,
@@ -2890,7 +2890,7 @@ unsafe extern "C" fn igbinary_serialize8_and_8(
     return 0 as ::core::ffi::c_int;
 }
 #[inline(always)]
-unsafe extern "C" fn igbinary_serialize8_and_16(
+unsafe fn igbinary_serialize8_and_16(
     mut igsd: *mut igbinary_serialize_data,
     mut i: uint8_t,
     mut v: uint16_t,
@@ -2911,7 +2911,7 @@ unsafe extern "C" fn igbinary_serialize8_and_16(
     return 0 as ::core::ffi::c_int;
 }
 #[inline(always)]
-unsafe extern "C" fn igbinary_serialize8_and_32(
+unsafe fn igbinary_serialize8_and_32(
     mut igsd: *mut igbinary_serialize_data,
     mut i: uint8_t,
     mut v: uint32_t,
@@ -2936,7 +2936,7 @@ unsafe extern "C" fn igbinary_serialize8_and_32(
     return 0 as ::core::ffi::c_int;
 }
 #[inline]
-unsafe extern "C" fn igbinary_serialize8_and_64(
+unsafe fn igbinary_serialize8_and_64(
     mut igsd: *mut igbinary_serialize_data,
     mut i: uint8_t,
     mut v: uint64_t,
@@ -2969,7 +2969,7 @@ unsafe extern "C" fn igbinary_serialize8_and_64(
     return 0 as ::core::ffi::c_int;
 }
 #[inline(always)]
-unsafe extern "C" fn igbinary_serialize_null(
+unsafe fn igbinary_serialize_null(
     mut igsd: *mut igbinary_serialize_data,
 ) -> ::core::ffi::c_int {
     return igbinary_serialize8(
@@ -2978,7 +2978,7 @@ unsafe extern "C" fn igbinary_serialize_null(
     );
 }
 #[inline(always)]
-unsafe extern "C" fn igbinary_serialize_bool(
+unsafe fn igbinary_serialize_bool(
     mut igsd: *mut igbinary_serialize_data,
     mut b: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -2992,7 +2992,7 @@ unsafe extern "C" fn igbinary_serialize_bool(
     );
 }
 #[inline(always)]
-unsafe extern "C" fn igbinary_serialize_long(
+unsafe fn igbinary_serialize_long(
     mut igsd: *mut igbinary_serialize_data,
     mut l: zend_long,
 ) -> ::core::ffi::c_int {
@@ -3056,7 +3056,7 @@ unsafe extern "C" fn igbinary_serialize_long(
     return 0 as ::core::ffi::c_int;
 }
 #[inline(always)]
-unsafe extern "C" fn igbinary_serialize_double(
+unsafe fn igbinary_serialize_double(
     mut igsd: *mut igbinary_serialize_data,
     mut d: ::core::ffi::c_double,
 ) -> ::core::ffi::c_int {
@@ -3069,7 +3069,7 @@ unsafe extern "C" fn igbinary_serialize_double(
     );
 }
 #[inline(always)]
-unsafe extern "C" fn igbinary_serialize_string(
+unsafe fn igbinary_serialize_string(
     mut igsd: *mut igbinary_serialize_data,
     mut s: *mut zend_string,
 ) -> ::core::ffi::c_int {
@@ -3145,7 +3145,7 @@ unsafe extern "C" fn igbinary_serialize_string(
     );
 }
 #[inline(never)]
-unsafe extern "C" fn igbinary_serialize_extremely_long_chararray(
+unsafe fn igbinary_serialize_extremely_long_chararray(
     mut igsd: *mut igbinary_serialize_data,
     mut s: *const ::core::ffi::c_char,
     mut len: size_t,
@@ -3188,7 +3188,7 @@ unsafe extern "C" fn igbinary_serialize_extremely_long_chararray(
     return 0 as ::core::ffi::c_int;
 }
 #[inline(always)]
-unsafe extern "C" fn igbinary_serialize_chararray(
+unsafe fn igbinary_serialize_chararray(
     mut igsd: *mut igbinary_serialize_data,
     mut s: *const ::core::ffi::c_char,
     mut len: size_t,
@@ -3258,7 +3258,7 @@ unsafe extern "C" fn igbinary_serialize_chararray(
     return 0 as ::core::ffi::c_int;
 }
 #[inline(always)]
-unsafe extern "C" fn igbinary_serialize_scalar_or_zval(
+unsafe fn igbinary_serialize_scalar_or_zval(
     mut igsd: *mut igbinary_serialize_data,
     mut z: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -3275,7 +3275,7 @@ unsafe extern "C" fn igbinary_serialize_scalar_or_zval(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn igbinary_serialize_array(
+unsafe fn igbinary_serialize_array(
     mut igsd: *mut igbinary_serialize_data,
     mut z: *mut zval,
     mut object: bool,
@@ -3486,7 +3486,7 @@ unsafe extern "C" fn igbinary_serialize_array(
     return 1 as ::core::ffi::c_int;
 }
 #[inline(always)]
-unsafe extern "C" fn igbinary_serialize_array_ref(
+unsafe fn igbinary_serialize_array_ref(
     mut igsd: *mut igbinary_serialize_data,
     z: *mut zval,
     mut object: bool,
@@ -3561,7 +3561,7 @@ unsafe extern "C" fn igbinary_serialize_array_ref(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn igbinary_serialize_try_add_sleep_prop(
+unsafe fn igbinary_serialize_try_add_sleep_prop(
     mut ht: *mut HashTable,
     mut props: *mut HashTable,
     mut name: *mut zend_string,
@@ -3608,7 +3608,7 @@ unsafe extern "C" fn igbinary_serialize_try_add_sleep_prop(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn igbinary_serialize_try_add_mangled_sleep_prop(
+unsafe fn igbinary_serialize_try_add_mangled_sleep_prop(
     mut ht: *mut HashTable,
     mut props: *mut HashTable,
     mut scope: *const ::core::ffi::c_char,
@@ -3634,7 +3634,7 @@ unsafe extern "C" fn igbinary_serialize_try_add_mangled_sleep_prop(
     zend_string_release(mangled_name as *mut zend_string);
     return r;
 }
-unsafe extern "C" fn igbinary_serialize_get_sleep_props(
+unsafe fn igbinary_serialize_get_sleep_props(
     mut ht: *mut HashTable,
     mut z: *mut zval,
     mut ce: *mut zend_class_entry,
@@ -3866,7 +3866,7 @@ unsafe extern "C" fn igbinary_serialize_object_name(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn igbinary_serialize_object_as_null(
+unsafe fn igbinary_serialize_object_as_null(
     mut igsd: *mut igbinary_serialize_data,
     mut z: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -3995,7 +3995,7 @@ unsafe extern "C" fn igbinary_serialize_object_old_serializer_class(
     return r;
 }
 #[inline]
-unsafe extern "C" fn igbinary_var_serialize_call_magic_serialize(
+unsafe fn igbinary_var_serialize_call_magic_serialize(
     mut retval: *mut zval,
     mut obj: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -4022,7 +4022,7 @@ unsafe extern "C" fn igbinary_var_serialize_call_magic_serialize(
     return 0 as ::core::ffi::c_int;
 }
 #[inline]
-unsafe extern "C" fn igbinary_serialize_object_new_serializer(
+unsafe fn igbinary_serialize_object_new_serializer(
     mut igsd: *mut igbinary_serialize_data,
     mut z: *mut zval,
     mut ce: *mut zend_class_entry,
@@ -4060,7 +4060,7 @@ unsafe extern "C" fn igbinary_serialize_object_new_serializer(
         as ::core::ffi::c_int;
 }
 #[inline]
-unsafe extern "C" fn igbinary_serialize_object_enum_case(
+unsafe fn igbinary_serialize_object_enum_case(
     mut igsd: *mut igbinary_serialize_data,
     mut obj: *mut zend_object,
     mut ce: *mut zend_class_entry,
@@ -4080,7 +4080,7 @@ unsafe extern "C" fn igbinary_serialize_object_enum_case(
     let mut case_name: *mut zval = zend_enum_fetch_case_name(obj);
     return igbinary_serialize_string(igsd, (*case_name).value.str_0 as *mut zend_string);
 }
-unsafe extern "C" fn igbinary_serialize_object_declared_properties(
+unsafe fn igbinary_serialize_object_declared_properties(
     mut igsd: *mut igbinary_serialize_data,
     mut obj: *mut zend_object,
 ) -> ::core::ffi::c_int {
@@ -4167,7 +4167,7 @@ unsafe extern "C" fn igbinary_serialize_object_declared_properties(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn igbinary_serialize_object_sleep(
+unsafe fn igbinary_serialize_object_sleep(
     mut igsd: *mut igbinary_serialize_data,
     mut z: *mut zval,
     mut ce: *mut zend_class_entry,
@@ -4261,7 +4261,7 @@ unsafe extern "C" fn igbinary_serialize_object_sleep(
     return r;
 }
 #[inline(always)]
-unsafe extern "C" fn igbinary_serialize_object(
+unsafe fn igbinary_serialize_object(
     mut igsd: *mut igbinary_serialize_data,
     mut z: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -4357,7 +4357,7 @@ unsafe extern "C" fn igbinary_serialize_object(
         false_0 != 0,
     );
 }
-unsafe extern "C" fn igbinary_warn_serialize_resource(
+unsafe fn igbinary_warn_serialize_resource(
     mut z: *mut zval,
 ) -> ::core::ffi::c_int {
     let mut resource_type: *const ::core::ffi::c_char = ::core::ptr::null::<
@@ -4378,7 +4378,7 @@ unsafe extern "C" fn igbinary_warn_serialize_resource(
         as ::core::ffi::c_int;
 }
 #[inline(always)]
-unsafe extern "C" fn igbinary_serialize_check_stack_limit() -> bool {
+unsafe fn igbinary_serialize_check_stack_limit() -> bool {
     if zend_call_stack_overflowed(executor_globals.stack_limit) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -4502,7 +4502,7 @@ unsafe extern "C" fn igbinary_serialize_zval(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn igbinary_unserialize_data_init(
+unsafe fn igbinary_unserialize_data_init(
     mut igsd: *mut igbinary_unserialize_data,
 ) -> ::core::ffi::c_int {
     let mut references: *mut igbinary_value_ref = ::core::ptr::null_mut::<
@@ -4820,7 +4820,7 @@ unsafe extern "C" fn igbinary_unserialize_data_init(
     return 0 as ::core::ffi::c_int;
 }
 #[inline(always)]
-unsafe extern "C" fn igbinary_unserialize_data_deinit(
+unsafe fn igbinary_unserialize_data_deinit(
     mut igsd: *mut igbinary_unserialize_data,
 ) {
     if !(*igsd).strings.is_null() {
@@ -4949,7 +4949,7 @@ unsafe extern "C" fn igbinary_unserialize_data_deinit(
         }
     }
 }
-unsafe extern "C" fn igbinary_unserialize_header_emit_warning(
+unsafe fn igbinary_unserialize_header_emit_warning(
     mut igsd: *mut igbinary_unserialize_data,
     mut version: ::core::ffi::c_int,
 ) {
@@ -5046,7 +5046,7 @@ unsafe extern "C" fn igbinary_unserialize_header(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn igbinary_unserialize8(
+unsafe fn igbinary_unserialize8(
     mut igsd: *mut igbinary_unserialize_data,
 ) -> uint8_t {
     let fresh0 = (*igsd).buffer_ptr;
@@ -5054,7 +5054,7 @@ unsafe extern "C" fn igbinary_unserialize8(
     return *fresh0;
 }
 #[inline(always)]
-unsafe extern "C" fn igbinary_unserialize16(
+unsafe fn igbinary_unserialize16(
     mut igsd: *mut igbinary_unserialize_data,
 ) -> uint16_t {
     let mut ret: uint16_t = ((*(*igsd)
@@ -5067,7 +5067,7 @@ unsafe extern "C" fn igbinary_unserialize16(
     return ret;
 }
 #[inline(always)]
-unsafe extern "C" fn igbinary_unserialize32(
+unsafe fn igbinary_unserialize32(
     mut igsd: *mut igbinary_unserialize_data,
 ) -> uint32_t {
     let mut ret: uint32_t = (*(*igsd).buffer_ptr.offset(0 as ::core::ffi::c_int as isize)
@@ -5081,7 +5081,7 @@ unsafe extern "C" fn igbinary_unserialize32(
     return ret;
 }
 #[inline(always)]
-unsafe extern "C" fn igbinary_unserialize64(
+unsafe fn igbinary_unserialize64(
     mut igsd: *mut igbinary_unserialize_data,
 ) -> uint64_t {
     let mut ret: uint64_t = (*(*igsd).buffer_ptr.offset(0 as ::core::ffi::c_int as isize)
@@ -5314,7 +5314,7 @@ unsafe extern "C" fn igbinary_unserialize_string(
     return zstr;
 }
 #[inline(never)]
-unsafe extern "C" fn igbinary_unserialize_extremely_long_chararray(
+unsafe fn igbinary_unserialize_extremely_long_chararray(
     mut igsd: *mut igbinary_unserialize_data,
 ) -> *mut zend_string {
     if (((*igsd).buffer_end.offset_from((*igsd).buffer_ptr) as ::core::ffi::c_long
@@ -5487,7 +5487,7 @@ unsafe extern "C" fn igbinary_unserialize_chararray(
     return zstr;
 }
 #[inline(always)]
-unsafe extern "C" fn igbinary_unserialize_zval_fast(
+unsafe fn igbinary_unserialize_zval_fast(
     mut igsd: *mut igbinary_unserialize_data,
     z: *mut zval,
     mut flags: ::core::ffi::c_int,
@@ -5623,7 +5623,7 @@ unsafe extern "C" fn igbinary_unserialize_zval_fast(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn igbinary_unserialize_enter_nested(
+unsafe fn igbinary_unserialize_enter_nested(
     mut igsd: *mut igbinary_unserialize_data,
 ) -> ::core::ffi::c_int {
     if ((*igsd).max_depth > 0 as zend_long && (*igsd).cur_depth >= (*igsd).max_depth)
@@ -6235,7 +6235,7 @@ unsafe extern "C" fn igbinary_unserialize_array(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn igbinary_unserialize_restore_prop_default(
+unsafe fn igbinary_unserialize_restore_prop_default(
     mut igsd: *mut igbinary_unserialize_data,
     mut obj: *mut zend_object,
     mut info: *mut zend_property_info,
@@ -7013,7 +7013,7 @@ unsafe extern "C" fn igbinary_unserialize_object_enum_case(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn igbinary_unserialize_allowed_class(
+unsafe fn igbinary_unserialize_allowed_class(
     mut igsd: *mut igbinary_unserialize_data,
     mut class_name: *mut zend_string,
 ) -> bool {
@@ -7027,7 +7027,7 @@ unsafe extern "C" fn igbinary_unserialize_allowed_class(
     zend_string_release(lcname as *mut zend_string);
     return allowed;
 }
-unsafe extern "C" fn igbinary_unserialize_invalid_class_name(
+unsafe fn igbinary_unserialize_invalid_class_name(
     mut igsd: *mut igbinary_unserialize_data,
     mut class_name: *mut zend_string,
 ) -> ::core::ffi::c_int {
@@ -9104,14 +9104,14 @@ unsafe extern "C" fn igbinary_unserialize_zval(
 pub const IGBINARY_FORMAT_VERSION: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
 pub const PHP_IGBINARY_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"3.2.18-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline(always)]
-unsafe extern "C" fn igbinary_zend_hash_add_or_find(
+unsafe fn igbinary_zend_hash_add_or_find(
     mut ht: *mut HashTable,
     mut key: *mut zend_string,
 ) -> *mut zval {
     return zend_hash_lookup(ht, key as *mut zend_string) as *mut zval;
 }
 #[inline(always)]
-unsafe extern "C" fn igbinary_zend_hash_index_add_or_find(
+unsafe fn igbinary_zend_hash_index_add_or_find(
     mut ht: *mut HashTable,
     mut key: zend_long,
 ) -> *mut zval {

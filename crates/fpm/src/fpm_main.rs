@@ -931,16 +931,16 @@ pub const PHP_INI_STAGE_HTACCESS: ::core::ffi::c_int = ZEND_INI_STAGE_HTACCESS;
 pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
 pub const SAPI_HEADER_SENT_SUCCESSFULLY: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn php_ini_builder_init(mut b: *mut php_ini_builder) {
+unsafe fn php_ini_builder_init(mut b: *mut php_ini_builder) {
     (*b).value = ::core::ptr::null_mut::<::core::ffi::c_char>();
     (*b).length = 0 as size_t;
 }
 #[inline]
-unsafe extern "C" fn php_ini_builder_deinit(mut b: *mut php_ini_builder) {
+unsafe fn php_ini_builder_deinit(mut b: *mut php_ini_builder) {
     free((*b).value as *mut ::core::ffi::c_void);
 }
 #[inline]
-unsafe extern "C" fn php_ini_builder_finish(
+unsafe fn php_ini_builder_finish(
     mut b: *mut php_ini_builder,
 ) -> *mut ::core::ffi::c_char {
     if php_zend_type_core::ptr_is_present((*b).value.is_null()) {
@@ -1362,7 +1362,7 @@ unsafe extern "C" fn module_name_cmp(
         (*((*s).val.value.ptr as *mut zend_module_entry)).name,
     );
 }
-unsafe extern "C" fn print_modules() {
+unsafe fn print_modules() {
     let mut sorted_registry: HashTable = _zend_array {
         gc: _zend_refcounted_h {
             refcount: 0,
@@ -1446,7 +1446,7 @@ unsafe extern "C" fn extension_name_cmp(
         as *mut zend_extension;
     return strcmp((*fe).name, (*se).name);
 }
-unsafe extern "C" fn print_extensions() {
+unsafe fn print_extensions() {
     let mut sorted_exts: zend_llist = _zend_llist {
         head: ::core::ptr::null::<zend_llist_element>() as *mut zend_llist_element,
         tail: ::core::ptr::null::<zend_llist_element>() as *mut zend_llist_element,
@@ -1476,7 +1476,7 @@ unsafe extern "C" fn print_extensions() {
     zend_llist_destroy(&raw mut sorted_exts);
 }
 #[inline]
-unsafe extern "C" fn sapi_cgibin_single_write(
+unsafe fn sapi_cgibin_single_write(
     mut str: *const ::core::ffi::c_char,
     mut str_length: uint32_t,
 ) -> size_t {
@@ -2184,7 +2184,7 @@ unsafe extern "C" fn sapi_cgi_log_message(
         message,
     );
 }
-unsafe extern "C" fn php_cgi_ini_activate_user_config(
+unsafe fn php_cgi_ini_activate_user_config(
     mut path: *mut ::core::ffi::c_char,
     mut path_len: ::core::ffi::c_int,
     mut doc_root: *const ::core::ffi::c_char,
@@ -2833,7 +2833,7 @@ static mut cgi_sapi_module: sapi_module_struct = {
         pre_request_init: None,
     }
 };
-unsafe extern "C" fn php_cgi_usage(mut argv0: *mut ::core::ffi::c_char) {
+unsafe fn php_cgi_usage(mut argv0: *mut ::core::ffi::c_char) {
     let mut prog: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -2851,7 +2851,7 @@ unsafe extern "C" fn php_cgi_usage(mut argv0: *mut ::core::ffi::c_char) {
         PHP_PREFIX.as_ptr(),
     );
 }
-unsafe extern "C" fn is_valid_path(
+unsafe fn is_valid_path(
     mut path: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     let mut p: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
@@ -2891,7 +2891,7 @@ unsafe extern "C" fn is_valid_path(
     }
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn init_request_info() {
+unsafe fn init_request_info() {
     let mut request: *mut fcgi_request = sapi_globals.server_context
         as *mut fcgi_request;
     let mut env_script_filename: *mut ::core::ffi::c_char = fcgi_quick_getenv(
@@ -5745,7 +5745,7 @@ unsafe extern "C" fn init_request_info() {
 }
 pub const APACHE_PROXY_FCGI_PREFIX: [::core::ffi::c_char; 14] = { const __S: &[u8; 14] = b"proxy:fcgi://\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const APACHE_PROXY_BALANCER_PREFIX: [::core::ffi::c_char; 18] = { const __S: &[u8; 18] = b"proxy:balancer://\0"; let mut __a = [0 as ::core::ffi::c_char; 18]; let mut __i = 0usize; while __i < 18 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe extern "C" fn fpm_init_request(
+unsafe fn fpm_init_request(
     mut listen_fd: ::core::ffi::c_int,
 ) -> *mut fcgi_request {
     let mut req: *mut fcgi_request = fcgi_init_request(
@@ -5839,7 +5839,7 @@ static mut ini_entries: [zend_ini_entry_def; 9] = [_zend_ini_entry_def {
     name_length: 0,
     modifiable: 0,
 }; 9];
-unsafe extern "C" fn php_cgi_globals_ctor(
+unsafe fn php_cgi_globals_ctor(
     mut php_cgi_globals_0: *mut php_cgi_globals_struct,
 ) {
     (*php_cgi_globals_0).rfc2616_headers = false;

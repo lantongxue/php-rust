@@ -980,7 +980,7 @@ pub unsafe extern "C" fn zif_finfo_set_flags(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-unsafe extern "C" fn php_fileinfo_from_path(
+unsafe fn php_fileinfo_from_path(
     mut magic: *mut magic_set,
     mut path: *const zend_string,
     mut context: *mut php_stream_context,
@@ -1460,7 +1460,7 @@ static mut class_finfo_methods: [zend_function_entry; 5] = [_zend_function_entry
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 5];
-unsafe extern "C" fn register_fileinfo_symbols(mut module_number: ::core::ffi::c_int) {
+unsafe fn register_fileinfo_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_long_constant(
         b"FILEINFO_NONE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
@@ -1608,7 +1608,7 @@ unsafe extern "C" fn register_fileinfo_symbols(mut module_number: ::core::ffi::c
     *fresh1 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
 }
-unsafe extern "C" fn register_class_finfo() -> *mut zend_class_entry {
+unsafe fn register_class_finfo() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),

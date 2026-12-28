@@ -866,7 +866,7 @@ pub unsafe extern "C" fn zim_ImagickPixel_clear(
     ClearPixelWand((*internp).pixel_wand);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-unsafe extern "C" fn s_is_pixelwand_similar(
+unsafe fn s_is_pixelwand_similar(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut use_quantum: zend_bool,

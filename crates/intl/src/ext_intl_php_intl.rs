@@ -1970,7 +1970,7 @@ unsafe extern "C" fn register_php_intl_symbols(mut module_number: ::core::ffi::c
         }
     }
 }
-unsafe extern "C" fn register_class_IntlException(
+unsafe fn register_class_IntlException(
     mut class_entry_Exception: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {

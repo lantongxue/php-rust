@@ -241,7 +241,7 @@ static mut rcsid: [::core::ffi::c_char; 60] = { const __S: &[u8; 60] = b"@(#)$Fi
 pub const EFTYPE: ::core::ffi::c_int = EINVAL;
 pub const SIZE_T_MAX: size_t = !(0 as ::core::ffi::c_ulonglong) as size_t;
 static mut cdf_bo: C2RustUnnamed_1 = C2RustUnnamed_1 { s: [0; 4] };
-unsafe extern "C" fn cdf_malloc(
+unsafe fn cdf_malloc(
     mut file: *const ::core::ffi::c_char,
     mut line: size_t,
     mut n: size_t,
@@ -318,7 +318,7 @@ unsafe extern "C" fn cdf_malloc(
         _emalloc(n)
     };
 }
-unsafe extern "C" fn cdf_realloc(
+unsafe fn cdf_realloc(
     mut file: *const ::core::ffi::c_char,
     mut line: size_t,
     mut p: *mut ::core::ffi::c_void,
@@ -330,7 +330,7 @@ unsafe extern "C" fn cdf_realloc(
         _safe_erealloc(p, 1 as size_t, n, 0 as size_t)
     };
 }
-unsafe extern "C" fn cdf_calloc(
+unsafe fn cdf_calloc(
     mut file: *const ::core::ffi::c_char,
     mut line: size_t,
     mut n: size_t,
@@ -347,7 +347,7 @@ unsafe extern "C" fn cdf_calloc(
     memset(data, 0 as ::core::ffi::c_int, n.wrapping_mul(u));
     return data;
 }
-unsafe extern "C" fn _cdf_tole2(mut sv: uint16_t) -> uint16_t {
+unsafe fn _cdf_tole2(mut sv: uint16_t) -> uint16_t {
     let mut rv: uint16_t = 0;
     let mut s: *mut uint8_t = &raw mut sv as uintptr_t as *mut ::core::ffi::c_void
         as uintptr_t as *mut uint8_t;
@@ -359,7 +359,7 @@ unsafe extern "C" fn _cdf_tole2(mut sv: uint16_t) -> uint16_t {
         .offset(0 as ::core::ffi::c_int as isize);
     return rv;
 }
-unsafe extern "C" fn _cdf_tole4(mut sv: uint32_t) -> uint32_t {
+unsafe fn _cdf_tole4(mut sv: uint32_t) -> uint32_t {
     let mut rv: uint32_t = 0;
     let mut s: *mut uint8_t = &raw mut sv as uintptr_t as *mut ::core::ffi::c_void
         as uintptr_t as *mut uint8_t;
@@ -375,7 +375,7 @@ unsafe extern "C" fn _cdf_tole4(mut sv: uint32_t) -> uint32_t {
         .offset(0 as ::core::ffi::c_int as isize);
     return rv;
 }
-unsafe extern "C" fn _cdf_tole8(mut sv: uint64_t) -> uint64_t {
+unsafe fn _cdf_tole8(mut sv: uint64_t) -> uint64_t {
     let mut rv: uint64_t = 0;
     let mut s: *mut uint8_t = &raw mut sv as uintptr_t as *mut ::core::ffi::c_void
         as uintptr_t as *mut uint8_t;
@@ -399,7 +399,7 @@ unsafe extern "C" fn _cdf_tole8(mut sv: uint64_t) -> uint64_t {
         .offset(0 as ::core::ffi::c_int as isize);
     return rv;
 }
-unsafe extern "C" fn cdf_getuint32(mut p: *const uint8_t, mut offs: size_t) -> uint32_t {
+unsafe fn cdf_getuint32(mut p: *const uint8_t, mut offs: size_t) -> uint32_t {
     let mut rv: uint32_t = 0;
     memcpy(
         &raw mut rv as *mut ::core::ffi::c_void,
@@ -980,13 +980,13 @@ pub unsafe extern "C" fn cdf_zero_stream(
     (*scn).sst_tab = NULL;
     return -(1 as ::core::ffi::c_int);
 }
-unsafe extern "C" fn cdf_check_stream(
+unsafe fn cdf_check_stream(
     mut sst: *const cdf_stream_t,
     mut h: *const cdf_header_t,
 ) -> size_t {
     return (*sst).sst_ss;
 }
-unsafe extern "C" fn cdf_check_stream_offset(
+unsafe fn cdf_check_stream_offset(
     mut sst: *const cdf_stream_t,
     mut h: *const cdf_header_t,
     mut p: *const ::core::ffi::c_void,
@@ -1009,7 +1009,7 @@ unsafe extern "C" fn cdf_check_stream_offset(
     *__errno_location() = EFTYPE;
     return -(1 as ::core::ffi::c_int);
 }
-unsafe extern "C" fn cdf_read(
+unsafe fn cdf_read(
     mut info: *const cdf_info_t,
     mut off: zend_off_t,
     mut buf: *mut ::core::ffi::c_void,
@@ -1757,7 +1757,7 @@ pub unsafe extern "C" fn cdf_read_short_stream(
     cdf_zero_stream(scn);
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn cdf_namecmp(
+unsafe fn cdf_namecmp(
     mut d: *const ::core::ffi::c_char,
     mut s: *const uint16_t,
     mut l: size_t,
@@ -1899,13 +1899,13 @@ pub const CDF_PROP_LIMIT: usize = (UINT32_MAX as usize)
         (64 as usize)
             .wrapping_mul(::core::mem::size_of::<cdf_property_info_t>() as usize),
     );
-unsafe extern "C" fn cdf_offset(
+unsafe fn cdf_offset(
     mut p: *const ::core::ffi::c_void,
     mut l: size_t,
 ) -> *const ::core::ffi::c_void {
     return (p as *const uint8_t).offset(l as isize) as *const ::core::ffi::c_void;
 }
-unsafe extern "C" fn cdf_get_property_info_pos(
+unsafe fn cdf_get_property_info_pos(
     mut sst: *const cdf_stream_t,
     mut h: *const cdf_header_t,
     mut p: *const uint8_t,
@@ -1943,7 +1943,7 @@ unsafe extern "C" fn cdf_get_property_info_pos(
     }
     return cdf_offset(p as *const ::core::ffi::c_void, ofs) as *const uint8_t;
 }
-unsafe extern "C" fn cdf_grow_info(
+unsafe fn cdf_grow_info(
     mut info: *mut *mut cdf_property_info_t,
     mut maxcount: *mut size_t,
     mut incr: size_t,
@@ -1972,7 +1972,7 @@ unsafe extern "C" fn cdf_grow_info(
     *info = ::core::ptr::null_mut::<cdf_property_info_t>();
     return ::core::ptr::null_mut::<cdf_property_info_t>();
 }
-unsafe extern "C" fn cdf_copy_info(
+unsafe fn cdf_copy_info(
     mut inp: *mut cdf_property_info_t,
     mut p: *const ::core::ffi::c_void,
     mut e: *const ::core::ffi::c_void,

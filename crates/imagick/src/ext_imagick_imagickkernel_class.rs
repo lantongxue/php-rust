@@ -367,7 +367,7 @@ pub const QuantumRange: Quantum = 65535 as ::core::ffi::c_int as Quantum;
 pub const MagickEpsilon: ::core::ffi::c_double = 1.0e-12f64;
 use php_zend_helpers::php_imagickkernel_fetch_object;
 
-unsafe extern "C" fn php_imagickkernelvalues_to_zval(
+unsafe fn php_imagickkernelvalues_to_zval(
     mut zv: *mut zval,
     mut kernel_info: *mut KernelInfo,
 ) {
@@ -525,7 +525,7 @@ pub unsafe extern "C" fn php_imagickkernel_get_debug_info(
     }
     return debug_info;
 }
-unsafe extern "C" fn im_CalcKernelMetaData(mut kernel: *mut KernelInfo) {
+unsafe fn im_CalcKernelMetaData(mut kernel: *mut KernelInfo) {
     let mut i: size_t = 0;
     (*kernel).maximum = 0.0f64;
     (*kernel).minimum = (*kernel).maximum;
@@ -552,7 +552,7 @@ unsafe extern "C" fn im_CalcKernelMetaData(mut kernel: *mut KernelInfo) {
         i = i.wrapping_add(1);
     }
 }
-unsafe extern "C" fn imagick_createKernel(
+unsafe fn imagick_createKernel(
     mut values: *mut ::core::ffi::c_double,
     mut width: size_t,
     mut height: size_t,
@@ -575,7 +575,7 @@ unsafe extern "C" fn imagick_createKernel(
     im_CalcKernelMetaData(kernel_info);
     return kernel_info;
 }
-unsafe extern "C" fn createKernelZval(
+unsafe fn createKernelZval(
     mut pzval: *mut zval,
     mut kernel_info: *mut KernelInfo,
 ) {
@@ -870,7 +870,7 @@ pub unsafe extern "C" fn zim_ImagickKernel_fromMatrix(
         RelinquishAlignedMemory(values as *mut ::core::ffi::c_void);
     }
 }
-unsafe extern "C" fn imagick_fiddle_with_geometry_info(
+unsafe fn imagick_fiddle_with_geometry_info(
     mut type_0: ssize_t,
     mut flags: GeometryFlags,
     mut geometry_info: *mut GeometryInfo,

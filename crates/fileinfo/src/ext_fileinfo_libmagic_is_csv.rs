@@ -48,7 +48,7 @@ pub type out = php_zend_layout::Out;
 #[used]
 static mut rcsid: [::core::ffi::c_char; 62] = { const __S: &[u8; 62] = b"@(#)$File: is_csv.c,v 1.15 2024/05/18 15:16:13 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 62]; let mut __i = 0usize; while __i < 62 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const CSV_LINES: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
-unsafe extern "C" fn eatquote(
+unsafe fn eatquote(
     mut uc: *const ::core::ffi::c_uchar,
     mut ue: *const ::core::ffi::c_uchar,
 ) -> *const ::core::ffi::c_uchar {
@@ -70,7 +70,7 @@ unsafe extern "C" fn eatquote(
     }
     return ue;
 }
-unsafe extern "C" fn csv_parse(
+unsafe fn csv_parse(
     mut uc: *const ::core::ffi::c_uchar,
     mut ue: *const ::core::ffi::c_uchar,
 ) -> ::core::ffi::c_int {

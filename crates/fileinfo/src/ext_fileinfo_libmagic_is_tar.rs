@@ -244,7 +244,7 @@ unsafe extern "C" fn is_tar(
     }
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn from_oct(
+unsafe fn from_oct(
     mut where_0: *const ::core::ffi::c_char,
     mut digs: size_t,
 ) -> ::core::ffi::c_int {

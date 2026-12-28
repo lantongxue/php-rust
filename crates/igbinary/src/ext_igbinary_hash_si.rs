@@ -86,7 +86,7 @@ pub unsafe extern "C" fn hash_si_deinit(mut h: *mut hash_si) {
     _efree(data as *mut ::core::ffi::c_void);
 }
 #[inline(always)]
-unsafe extern "C" fn get_key_hash(mut key_zstr: *mut zend_string) -> uint32_t {
+unsafe fn get_key_hash(mut key_zstr: *mut zend_string) -> uint32_t {
     let mut key_hash: uint32_t = zend_string_hash_val(key_zstr as *mut zend_string)
         as uint32_t;
     if (key_hash == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -95,7 +95,7 @@ unsafe extern "C" fn get_key_hash(mut key_zstr: *mut zend_string) -> uint32_t {
     return key_hash;
 }
 #[inline(always)]
-unsafe extern "C" fn hash_si_rehash(mut h: *mut hash_si) {
+unsafe fn hash_si_rehash(mut h: *mut hash_si) {
     let mut i: size_t = 0;
     let mut old_size: size_t = 0;
     let mut new_size: size_t = 0;

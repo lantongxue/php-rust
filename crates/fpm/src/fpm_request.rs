@@ -124,7 +124,7 @@ pub const ZLOG_DEBUG: C2RustUnnamed_2 = 1;
 pub const FPM_SCOREBOARD_ACTION_SET: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const FPM_SCOREBOARD_ACTION_INC: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn str_purify_filename(
+unsafe fn str_purify_filename(
     mut dst: *mut ::core::ffi::c_char,
     mut src: *mut ::core::ffi::c_char,
     mut size: size_t,

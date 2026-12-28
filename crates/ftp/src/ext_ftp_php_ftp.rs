@@ -908,7 +908,7 @@ use php_zend_helpers::zend_object_properties_size;
 use php_zend_helpers::zend_object_alloc;
 
 #[inline(always)]
-unsafe extern "C" fn php_stream_zend_parse_arg_into_stream(
+unsafe fn php_stream_zend_parse_arg_into_stream(
     mut arg: *mut zval,
     mut destination_stream_ptr: *mut *mut php_stream,
     mut check_null: bool,
@@ -1016,14 +1016,14 @@ pub static mut php_ftp_module_entry: zend_module_entry = {
     }
 };
 #[inline]
-unsafe extern "C" fn ftp_object_to_zend_object(
+unsafe fn ftp_object_to_zend_object(
     mut obj: *mut php_ftp_object,
 ) -> *mut zend_object {
     return (obj.offset(1 as ::core::ffi::c_int as isize) as *mut zend_object)
         .offset(-(1 as ::core::ffi::c_int as isize));
 }
 #[inline]
-unsafe extern "C" fn ftp_object_from_zend_object(
+unsafe fn ftp_object_from_zend_object(
     mut zobj: *mut zend_object,
 ) -> *mut php_ftp_object {
     return (zobj.offset(1 as ::core::ffi::c_int as isize) as *mut php_ftp_object)
@@ -4517,7 +4517,7 @@ pub static mut ext_functions: [zend_function_entry; 37] = [_zend_function_entry 
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 37];
-unsafe extern "C" fn register_ftp_symbols(mut module_number: ::core::ffi::c_int) {
+unsafe fn register_ftp_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_long_constant(
         b"FTP_ASCII\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
@@ -4620,7 +4620,7 @@ unsafe extern "C" fn register_ftp_symbols(mut module_number: ::core::ffi::c_int)
         0 as uint32_t,
     );
 }
-unsafe extern "C" fn register_class_FTP_Connection() -> *mut zend_class_entry {
+unsafe fn register_class_FTP_Connection() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),

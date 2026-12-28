@@ -228,7 +228,7 @@ pub unsafe extern "C" fn zlog_set_buffering(
     return old_value;
 }
 #[inline]
-unsafe extern "C" fn zlog_truncate_buf(
+unsafe fn zlog_truncate_buf(
     mut buf: *mut ::core::ffi::c_char,
     mut buf_size: size_t,
     mut space_left: size_t,
@@ -249,7 +249,7 @@ unsafe extern "C" fn zlog_truncate_buf(
     return buf_size.wrapping_sub(space_left);
 }
 #[inline]
-unsafe extern "C" fn zlog_external(
+unsafe fn zlog_external(
     mut flags: ::core::ffi::c_int,
     mut buf: *mut ::core::ffi::c_char,
     mut buf_size: size_t,
@@ -266,7 +266,7 @@ unsafe extern "C" fn zlog_external(
     external_logger
         .expect("non-null function pointer")(flags & ZLOG_LEVEL_MASK, buf, len);
 }
-unsafe extern "C" fn zlog_buf_prefix(
+unsafe fn zlog_buf_prefix(
     mut function: *const ::core::ffi::c_char,
     mut line: ::core::ffi::c_int,
     mut flags: ::core::ffi::c_int,
@@ -521,7 +521,7 @@ pub unsafe extern "C" fn zlog_msg_ex(
     zlog_stream_finish(&raw mut stream);
     zlog_stream_destroy(&raw mut stream);
 }
-unsafe extern "C" fn zlog_stream_buf_alloc_ex(
+unsafe fn zlog_stream_buf_alloc_ex(
     mut stream: *mut zlog_stream,
     mut needed: size_t,
 ) -> zlog_bool {
@@ -574,7 +574,7 @@ unsafe extern "C" fn zlog_stream_buf_alloc_ex(
     return 1 as zlog_bool;
 }
 #[inline]
-unsafe extern "C" fn zlog_stream_buf_alloc(mut stream: *mut zlog_stream) -> zlog_bool {
+unsafe fn zlog_stream_buf_alloc(mut stream: *mut zlog_stream) -> zlog_bool {
     if php_zend_type_core::ptr_is_present((*stream).buf.data.is_null())
         && (*stream).buf.size
             >= (if (zlog_limit as size_t) < (*stream).buf_init_size {
@@ -588,7 +588,7 @@ unsafe extern "C" fn zlog_stream_buf_alloc(mut stream: *mut zlog_stream) -> zlog
     return zlog_stream_buf_alloc_ex(stream, 0 as size_t);
 }
 #[inline]
-unsafe extern "C" fn zlog_stream_direct_write_ex(
+unsafe fn zlog_stream_direct_write_ex(
     mut stream: *mut zlog_stream,
     mut buf: *const ::core::ffi::c_char,
     mut len: size_t,
@@ -633,7 +633,7 @@ unsafe extern "C" fn zlog_stream_direct_write_ex(
     }
     return len as ssize_t;
 }
-unsafe extern "C" fn zlog_stream_direct_write(
+unsafe fn zlog_stream_direct_write(
     mut stream: *mut zlog_stream,
     mut buf: *const ::core::ffi::c_char,
     mut len: size_t,
@@ -647,7 +647,7 @@ unsafe extern "C" fn zlog_stream_direct_write(
     );
 }
 #[inline]
-unsafe extern "C" fn zlog_stream_unbuffered_write(
+unsafe fn zlog_stream_unbuffered_write(
     mut stream: *mut zlog_stream,
     mut buf: *const ::core::ffi::c_char,
     mut len: size_t,
@@ -735,7 +735,7 @@ pub unsafe extern "C" fn zlog_stream_start(mut stream: *mut zlog_stream) {
     (*stream).set_full(0 as ::core::ffi::c_uint as ::core::ffi::c_uint);
     (*stream).set_over_limit(0 as ::core::ffi::c_uint as ::core::ffi::c_uint);
 }
-unsafe extern "C" fn zlog_stream_buf_copy_cstr(
+unsafe fn zlog_stream_buf_copy_cstr(
     mut stream: *mut zlog_stream,
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
@@ -757,7 +757,7 @@ unsafe extern "C" fn zlog_stream_buf_copy_cstr(
     (*stream).len = (*stream).len.wrapping_add(str_len);
     return str_len as ssize_t;
 }
-unsafe extern "C" fn zlog_stream_buf_copy_char(
+unsafe fn zlog_stream_buf_copy_char(
     mut stream: *mut zlog_stream,
     mut c: ::core::ffi::c_char,
 ) -> ssize_t {
@@ -775,7 +775,7 @@ unsafe extern "C" fn zlog_stream_buf_copy_char(
     *(*stream).buf.data.offset(fresh2 as isize) = c;
     return 1 as ssize_t;
 }
-unsafe extern "C" fn zlog_stream_buf_flush(mut stream: *mut zlog_stream) -> ssize_t {
+unsafe fn zlog_stream_buf_flush(mut stream: *mut zlog_stream) -> ssize_t {
     let mut written: ssize_t = 0;
     if (*stream).use_syslog() != 0 {
         zlog_stream_buf_copy_char(stream, '\0' as i32 as ::core::ffi::c_char);
@@ -801,7 +801,7 @@ unsafe extern "C" fn zlog_stream_buf_flush(mut stream: *mut zlog_stream) -> ssiz
     (*stream).len = 0 as size_t;
     return written;
 }
-unsafe extern "C" fn zlog_stream_buf_append(
+unsafe fn zlog_stream_buf_append(
     mut stream: *mut zlog_stream,
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
@@ -864,7 +864,7 @@ unsafe extern "C" fn zlog_stream_buf_append(
     return available_len as ssize_t;
 }
 #[inline]
-unsafe extern "C" fn zlog_stream_init_internal(
+unsafe fn zlog_stream_init_internal(
     mut stream: *mut zlog_stream,
     mut flags: ::core::ffi::c_int,
     mut capacity: size_t,
@@ -1318,7 +1318,7 @@ pub unsafe extern "C" fn zlog_stream_char(
     );
 }
 #[inline]
-unsafe extern "C" fn zlog_stream_finish_buffer_suffix(mut stream: *mut zlog_stream) {
+unsafe fn zlog_stream_finish_buffer_suffix(mut stream: *mut zlog_stream) {
     if (*stream).msg_quote() != 0 {
         zlog_stream_buf_copy_char(stream, '"' as i32 as ::core::ffi::c_char);
     }
@@ -1371,7 +1371,7 @@ unsafe extern "C" fn zlog_stream_finish_buffer_suffix(mut stream: *mut zlog_stre
     }
 }
 #[inline]
-unsafe extern "C" fn zlog_stream_finish_direct_suffix(mut stream: *mut zlog_stream) {
+unsafe fn zlog_stream_finish_direct_suffix(mut stream: *mut zlog_stream) {
     if (*stream).msg_quote() != 0 {
         zlog_stream_direct_write(
             stream,

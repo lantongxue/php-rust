@@ -304,7 +304,7 @@ unsafe extern "C" fn fpm_unix_check_listen_address(
     return false_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn fpm_unix_check_passwd(
+unsafe fn fpm_unix_check_passwd(
     mut wp: *mut fpm_worker_pool_s,
     mut name: *const ::core::ffi::c_char,
     mut flags: ::core::ffi::c_int,
@@ -339,7 +339,7 @@ unsafe extern "C" fn fpm_unix_get_group(
     return group;
 }
 #[inline]
-unsafe extern "C" fn fpm_unix_check_group(
+unsafe fn fpm_unix_check_group(
     mut wp: *mut fpm_worker_pool_s,
     mut name: *const ::core::ffi::c_char,
     mut flags: ::core::ffi::c_int,

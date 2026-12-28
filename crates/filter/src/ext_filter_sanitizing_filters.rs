@@ -471,7 +471,7 @@ unsafe extern "C" fn php_filter_strip(mut value: *mut zval, mut flags: zend_long
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-unsafe extern "C" fn filter_map_init(mut map: *mut filter_map) {
+unsafe fn filter_map_init(mut map: *mut filter_map) {
     memset(
         map as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,

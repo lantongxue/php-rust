@@ -441,7 +441,7 @@ pub const PHP_INI_STAGE_ACTIVATE: ::core::ffi::c_int = ZEND_INI_STAGE_ACTIVATE;
 static mut limit_extensions: *mut *mut ::core::ffi::c_char = ::core::ptr::null::<
     *mut ::core::ffi::c_char,
 >() as *mut *mut ::core::ffi::c_char;
-unsafe extern "C" fn fpm_php_zend_ini_alter_master(
+unsafe fn fpm_php_zend_ini_alter_master(
     mut name: *mut ::core::ffi::c_char,
     mut name_length: ::core::ffi::c_int,
     mut new_value: *mut ::core::ffi::c_char,
@@ -584,7 +584,7 @@ unsafe extern "C" fn fpm_php_apply_defines(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn fpm_php_set_allowed_clients(
+unsafe fn fpm_php_set_allowed_clients(
     mut wp: *mut fpm_worker_pool_s,
 ) -> ::core::ffi::c_int {
     if (*wp).listen_address_domain as ::core::ffi::c_uint

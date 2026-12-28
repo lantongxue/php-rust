@@ -882,7 +882,7 @@ use php_zend_helpers::zend_object_properties_size;
 use php_zend_helpers::zend_object_alloc;
 
 #[inline(always)]
-unsafe extern "C" fn php_stream_zend_parse_arg_into_stream(
+unsafe fn php_stream_zend_parse_arg_into_stream(
     mut arg: *mut zval,
     mut destination_stream_ptr: *mut *mut php_stream,
     mut check_null: bool,
@@ -923,14 +923,14 @@ pub const PHP_HASH_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 pub const PHP_HASH_HMAC: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const PHP_HASH_SERIALIZE_MAGIC_SPEC: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn php_hashcontext_from_object(
+unsafe fn php_hashcontext_from_object(
     mut obj: *mut zend_object,
 ) -> *mut php_hashcontext_object {
     return (obj.offset(1 as ::core::ffi::c_int as isize) as *mut php_hashcontext_object)
         .offset(-(1 as ::core::ffi::c_int as isize));
 }
 #[inline]
-unsafe extern "C" fn php_hash_alloc_context(
+unsafe fn php_hash_alloc_context(
     mut ops: *const php_hash_ops,
 ) -> *mut ::core::ffi::c_void {
     if php_zend_type_core::value_is_positive((*ops).context_align) {
@@ -947,7 +947,7 @@ unsafe extern "C" fn php_hash_alloc_context(
     return _ecalloc(1 as size_t, (*ops).context_size);
 }
 #[inline]
-unsafe extern "C" fn php_hash_free_context(
+unsafe fn php_hash_free_context(
     mut ops: *const php_hash_ops,
     mut ctx: *mut ::core::ffi::c_void,
 ) {
@@ -963,7 +963,7 @@ unsafe extern "C" fn php_hash_free_context(
     _efree(ctx);
 }
 #[inline]
-unsafe extern "C" fn php_hash_bin2hex(
+unsafe fn php_hash_bin2hex(
     mut out: *mut ::core::ffi::c_char,
     mut in_0: *const ::core::ffi::c_uchar,
     mut in_len: size_t,
@@ -1086,7 +1086,7 @@ extern "C" fn align_to(mut pos: size_t, mut alignment: size_t) -> size_t {
         }),
     );
 }
-unsafe extern "C" fn parse_serialize_spec(
+unsafe fn parse_serialize_spec(
     mut specp: *mut *const ::core::ffi::c_char,
     mut pos: *mut size_t,
     mut sz: *mut size_t,
@@ -1145,7 +1145,7 @@ unsafe extern "C" fn parse_serialize_spec(
     *specp = spec;
     return count;
 }
-unsafe extern "C" fn one_from_buffer(
+unsafe fn one_from_buffer(
     mut sz: size_t,
     mut buf: *const ::core::ffi::c_uchar,
 ) -> uint64_t {
@@ -1162,7 +1162,7 @@ unsafe extern "C" fn one_from_buffer(
         return *buf as uint64_t;
     };
 }
-unsafe extern "C" fn one_to_buffer(
+unsafe fn one_to_buffer(
     mut sz: size_t,
     mut buf: *mut ::core::ffi::c_uchar,
     mut val: uint64_t,
@@ -1372,7 +1372,7 @@ pub unsafe extern "C" fn php_hash_unserialize(
     }
     return HASH_SPEC_FAILURE;
 }
-unsafe extern "C" fn php_hash_do_hash(
+unsafe fn php_hash_do_hash(
     mut return_value: *mut zval,
     mut algo: *mut zend_string,
     mut data: *mut ::core::ffi::c_char,
@@ -1882,7 +1882,7 @@ pub unsafe extern "C" fn zif_hash_file(
     );
 }
 #[inline]
-unsafe extern "C" fn php_hash_string_xor_char(
+unsafe fn php_hash_string_xor_char(
     mut out: *mut ::core::ffi::c_uchar,
     mut in_0: *const ::core::ffi::c_uchar,
     xor_with: ::core::ffi::c_uchar,
@@ -1898,7 +1898,7 @@ unsafe extern "C" fn php_hash_string_xor_char(
     }
 }
 #[inline]
-unsafe extern "C" fn php_hash_string_xor(
+unsafe fn php_hash_string_xor(
     mut out: *mut ::core::ffi::c_uchar,
     mut in_0: *const ::core::ffi::c_uchar,
     mut xor_with: *const ::core::ffi::c_uchar,
@@ -1914,7 +1914,7 @@ unsafe extern "C" fn php_hash_string_xor(
     }
 }
 #[inline]
-unsafe extern "C" fn php_hash_hmac_prep_key(
+unsafe fn php_hash_hmac_prep_key(
     mut K: *mut ::core::ffi::c_uchar,
     mut ops: *const php_hash_ops,
     mut context: *mut ::core::ffi::c_void,
@@ -1943,7 +1943,7 @@ unsafe extern "C" fn php_hash_hmac_prep_key(
     php_hash_string_xor_char(K, K, 0x36 as ::core::ffi::c_uchar, (*ops).block_size);
 }
 #[inline]
-unsafe extern "C" fn php_hash_hmac_round(
+unsafe fn php_hash_hmac_round(
     mut final_0: *mut ::core::ffi::c_uchar,
     mut ops: *const php_hash_ops,
     mut context: *mut ::core::ffi::c_void,
@@ -1959,7 +1959,7 @@ unsafe extern "C" fn php_hash_hmac_round(
     (*ops).hash_update.expect("non-null function pointer")(context, data, data_size as size_t);
     (*ops).hash_final.expect("non-null function pointer")(final_0, context);
 }
-unsafe extern "C" fn php_hash_do_hash_hmac(
+unsafe fn php_hash_do_hash_hmac(
     mut return_value: *mut zval,
     mut algo: *mut zend_string,
     mut data: *mut ::core::ffi::c_char,
@@ -3911,7 +3911,7 @@ unsafe extern "C" fn php_hashcontext_create(mut ce: *mut zend_class_entry) -> *m
     (*zobj).handlers = &raw mut php_hashcontext_handlers;
     return zobj;
 }
-unsafe extern "C" fn php_hashcontext_dtor(mut obj: *mut zend_object) {
+unsafe fn php_hashcontext_dtor(mut obj: *mut zend_object) {
     let mut hash: *mut php_hashcontext_object = php_hashcontext_from_object(obj);
     if php_zend_type_core::ptr_is_present((*hash).context.is_null()) {
         php_hash_free_context((*hash).ops, (*hash).context);
@@ -4838,7 +4838,7 @@ pub unsafe extern "C" fn register_hash_symbols(mut module_number: ::core::ffi::c
         0 as uint32_t,
     );
 }
-unsafe extern "C" fn register_class_HashContext() -> *mut zend_class_entry {
+unsafe fn register_class_HashContext() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),

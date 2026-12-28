@@ -544,7 +544,7 @@ static mut text_chars: [::core::ffi::c_char; 256] = [
     I as ::core::ffi::c_char,
     I as ::core::ffi::c_char,
 ];
-unsafe extern "C" fn looks_ascii(
+unsafe fn looks_ascii(
     mut buf: *const ::core::ffi::c_uchar,
     mut nbytes: size_t,
     mut ubuf: *mut file_unichar_t,
@@ -566,7 +566,7 @@ unsafe extern "C" fn looks_ascii(
     }
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn looks_latin1(
+unsafe fn looks_latin1(
     mut buf: *const ::core::ffi::c_uchar,
     mut nbytes: size_t,
     mut ubuf: *mut file_unichar_t,
@@ -588,7 +588,7 @@ unsafe extern "C" fn looks_latin1(
     }
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn looks_extended(
+unsafe fn looks_extended(
     mut buf: *const ::core::ffi::c_uchar,
     mut nbytes: size_t,
     mut ubuf: *mut file_unichar_t,
@@ -1035,7 +1035,7 @@ pub unsafe extern "C" fn file_looks_utf8(
         1 as ::core::ffi::c_int
     };
 }
-unsafe extern "C" fn looks_utf8_with_BOM(
+unsafe fn looks_utf8_with_BOM(
     mut buf: *const ::core::ffi::c_uchar,
     mut nbytes: size_t,
     mut ubuf: *mut file_unichar_t,
@@ -1059,7 +1059,7 @@ unsafe extern "C" fn looks_utf8_with_BOM(
         return -(1 as ::core::ffi::c_int)
     };
 }
-unsafe extern "C" fn looks_utf7(
+unsafe fn looks_utf7(
     mut buf: *const ::core::ffi::c_uchar,
     mut nbytes: size_t,
     mut ubuf: *mut file_unichar_t,
@@ -1086,7 +1086,7 @@ unsafe extern "C" fn looks_utf7(
         return -(1 as ::core::ffi::c_int)
     };
 }
-unsafe extern "C" fn looks_ucs16(
+unsafe fn looks_ucs16(
     mut bf: *const ::core::ffi::c_uchar,
     mut nbytes: size_t,
     mut ubf: *mut file_unichar_t,
@@ -1165,7 +1165,7 @@ unsafe extern "C" fn looks_ucs16(
     }
     return 1 as ::core::ffi::c_int + bigend;
 }
-unsafe extern "C" fn looks_ucs32(
+unsafe fn looks_ucs32(
     mut bf: *const ::core::ffi::c_uchar,
     mut nbytes: size_t,
     mut ubf: *mut file_unichar_t,
@@ -1498,7 +1498,7 @@ static mut ebcdic_to_ascii: [::core::ffi::c_uchar; 256] = [
     254 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     255 as ::core::ffi::c_int as ::core::ffi::c_uchar,
 ];
-unsafe extern "C" fn from_ebcdic(
+unsafe fn from_ebcdic(
     mut buf: *const ::core::ffi::c_uchar,
     mut nbytes: size_t,
     mut out: *mut ::core::ffi::c_uchar,

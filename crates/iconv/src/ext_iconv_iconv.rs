@@ -835,7 +835,7 @@ pub const PHP_OUTPUT_HANDLER_FINAL: ::core::ffi::c_int = 0x8 as ::core::ffi::c_i
 pub const PHP_OUTPUT_SENT: ::core::ffi::c_int = 0x8 as ::core::ffi::c_int;
 pub const PSFS_FLAG_NORMAL: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const SAPI_DEFAULT_MIMETYPE: [::core::ffi::c_char; 10] = { const __S: &[u8; 10] = b"text/html\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe extern "C" fn get_iconv_version() -> *const ::core::ffi::c_char {
+unsafe fn get_iconv_version() -> *const ::core::ffi::c_char {
     let mut version: *const ::core::ffi::c_char = b"unknown\0" as *const u8
         as *const ::core::ffi::c_char;
     version = gnu_get_libc_version();
@@ -1077,7 +1077,7 @@ pub unsafe extern "C" fn zm_info_miconv(mut zend_module: *mut zend_module_entry)
     php_info_print_table_end();
     display_ini_entries(zend_module);
 }
-unsafe extern "C" fn get_internal_encoding() -> *const ::core::ffi::c_char {
+unsafe fn get_internal_encoding() -> *const ::core::ffi::c_char {
     if php_zend_type_core::ptr_is_present(iconv_globals.internal_encoding.is_null())
         && *iconv_globals.internal_encoding.offset(0 as ::core::ffi::c_int as isize)
             as ::core::ffi::c_int != 0
@@ -1086,7 +1086,7 @@ unsafe extern "C" fn get_internal_encoding() -> *const ::core::ffi::c_char {
     }
     return php_get_internal_encoding();
 }
-unsafe extern "C" fn get_input_encoding() -> *const ::core::ffi::c_char {
+unsafe fn get_input_encoding() -> *const ::core::ffi::c_char {
     if php_zend_type_core::ptr_is_present(iconv_globals.input_encoding.is_null())
         && *iconv_globals.input_encoding.offset(0 as ::core::ffi::c_int as isize)
             as ::core::ffi::c_int != 0
@@ -1095,7 +1095,7 @@ unsafe extern "C" fn get_input_encoding() -> *const ::core::ffi::c_char {
     }
     return php_get_input_encoding();
 }
-unsafe extern "C" fn get_output_encoding() -> *const ::core::ffi::c_char {
+unsafe fn get_output_encoding() -> *const ::core::ffi::c_char {
     if php_zend_type_core::ptr_is_present(iconv_globals.output_encoding.is_null())
         && *iconv_globals.output_encoding.offset(0 as ::core::ffi::c_int as isize)
             as ::core::ffi::c_int != 0
@@ -1271,7 +1271,7 @@ unsafe extern "C" fn php_iconv_output_handler(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn _php_iconv_appendl(
+unsafe fn _php_iconv_appendl(
     mut d: *mut smart_str,
     mut s: *const ::core::ffi::c_char,
     mut l: size_t,
@@ -1359,14 +1359,14 @@ unsafe extern "C" fn _php_iconv_appendl(
     }
     return PHP_ICONV_ERR_SUCCESS;
 }
-unsafe extern "C" fn _php_iconv_appendc(
+unsafe fn _php_iconv_appendc(
     mut d: *mut smart_str,
     c: ::core::ffi::c_char,
     mut cd: iconv_t,
 ) -> php_iconv_err_t {
     return _php_iconv_appendl(d, &raw const c, 1 as size_t, cd);
 }
-unsafe extern "C" fn _php_check_ignore(mut charset: *const ::core::ffi::c_char) -> bool {
+unsafe fn _php_check_ignore(mut charset: *const ::core::ffi::c_char) -> bool {
     let mut clen: size_t = strlen(charset);
     if clen >= 9 as size_t
         && strcmp(
@@ -1567,7 +1567,7 @@ pub unsafe extern "C" fn php_iconv_string(
         );
     };
 }
-unsafe extern "C" fn _php_iconv_strlen(
+unsafe fn _php_iconv_strlen(
     mut pretval: *mut size_t,
     mut str: *const ::core::ffi::c_char,
     mut nbytes: size_t,
@@ -1651,7 +1651,7 @@ unsafe extern "C" fn _php_iconv_strlen(
     iconv_close(cd);
     return err;
 }
-unsafe extern "C" fn _php_iconv_substr(
+unsafe fn _php_iconv_substr(
     mut pretval: *mut smart_str,
     mut str: *const ::core::ffi::c_char,
     mut nbytes: size_t,
@@ -1832,7 +1832,7 @@ unsafe extern "C" fn _php_iconv_substr(
     }
     return err;
 }
-unsafe extern "C" fn _php_iconv_strpos(
+unsafe fn _php_iconv_strpos(
     mut pretval: *mut size_t,
     mut haystk: *const ::core::ffi::c_char,
     mut haystk_nbytes: size_t,
@@ -2023,7 +2023,7 @@ unsafe extern "C" fn _php_iconv_strpos(
     }
     return err;
 }
-unsafe extern "C" fn _php_iconv_mime_encode(
+unsafe fn _php_iconv_mime_encode(
     mut pretval: *mut smart_str,
     mut fname: *const ::core::ffi::c_char,
     mut fname_nbytes: size_t,
@@ -2744,7 +2744,7 @@ unsafe extern "C" fn _php_iconv_mime_encode(
     }
     return err;
 }
-unsafe extern "C" fn _php_iconv_mime_decode(
+unsafe fn _php_iconv_mime_decode(
     mut pretval: *mut smart_str,
     mut str: *const ::core::ffi::c_char,
     mut str_nbytes: size_t,
@@ -3519,7 +3519,7 @@ unsafe extern "C" fn _php_iconv_mime_decode(
     }
     return err;
 }
-unsafe extern "C" fn _php_iconv_show_error(
+unsafe fn _php_iconv_show_error(
     mut err: php_iconv_err_t,
     mut out_charset: *const ::core::ffi::c_char,
     mut in_charset: *const ::core::ffi::c_char,
@@ -4596,7 +4596,7 @@ pub unsafe extern "C" fn zif_iconv_get_encoding(
         return;
     };
 }
-unsafe extern "C" fn php_iconv_stream_filter_dtor(
+unsafe fn php_iconv_stream_filter_dtor(
     mut self_0: *mut php_iconv_stream_filter,
 ) {
     iconv_close((*self_0).cd);
@@ -4611,7 +4611,7 @@ unsafe extern "C" fn php_iconv_stream_filter_dtor(
         _efree((*self_0).from_charset as *mut ::core::ffi::c_void);
     };
 }
-unsafe extern "C" fn php_iconv_stream_filter_ctor(
+unsafe fn php_iconv_stream_filter_ctor(
     mut self_0: *mut php_iconv_stream_filter,
     mut to_charset: *const ::core::ffi::c_char,
     mut to_charset_len: size_t,
@@ -4795,7 +4795,7 @@ unsafe extern "C" fn php_iconv_stream_filter_ctor(
     (*self_0).stub_len = 0 as size_t;
     return PHP_ICONV_ERR_SUCCESS;
 }
-unsafe extern "C" fn php_iconv_stream_filter_append_bucket(
+unsafe fn php_iconv_stream_filter_append_bucket(
     mut self_0: *mut php_iconv_stream_filter,
     mut stream: *mut php_stream,
     mut filter: *mut php_stream_filter,
@@ -5660,7 +5660,7 @@ unsafe extern "C" fn php_iconv_stream_filter_factory_create(
         persistent,
     );
 }
-unsafe extern "C" fn php_iconv_stream_filter_register_factory() -> php_iconv_err_t {
+unsafe fn php_iconv_stream_filter_register_factory() -> php_iconv_err_t {
     static mut filter_factory: php_stream_filter_factory = {
         _php_stream_filter_factory {
             create_filter: Some(
@@ -5679,7 +5679,7 @@ unsafe extern "C" fn php_iconv_stream_filter_register_factory() -> php_iconv_err
     }
     return PHP_ICONV_ERR_SUCCESS;
 }
-unsafe extern "C" fn php_iconv_stream_filter_unregister_factory() -> php_iconv_err_t {
+unsafe fn php_iconv_stream_filter_unregister_factory() -> php_iconv_err_t {
     if FAILURE as ::core::ffi::c_int
         == php_stream_filter_unregister_factory(php_iconv_stream_filter_ops.label)
             as ::core::ffi::c_int
@@ -5814,7 +5814,7 @@ pub static mut ext_functions: [zend_function_entry; 11] = [_zend_function_entry 
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 11];
-unsafe extern "C" fn register_iconv_symbols(mut module_number: ::core::ffi::c_int) {
+unsafe fn register_iconv_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_string_constant(
         b"ICONV_IMPL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)

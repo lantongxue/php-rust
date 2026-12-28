@@ -12961,7 +12961,7 @@ pub unsafe extern "C" fn zim_Imagick_sepiaToneImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-unsafe extern "C" fn s_set_image_bias(
+unsafe fn s_set_image_bias(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut use_quantum: zend_bool,
@@ -16998,7 +16998,7 @@ pub unsafe extern "C" fn zim_Imagick_getNumberImages(
     (*__z).value.lval = num_images as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-unsafe extern "C" fn s_resize_bounding_box(
+unsafe fn s_resize_bounding_box(
     mut magick_wand: *mut MagickWand,
     mut box_width: zend_long,
     mut box_height: zend_long,
@@ -17140,7 +17140,7 @@ pub unsafe extern "C" fn zim_Imagick_thumbnailImage(
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
 #[inline]
-unsafe extern "C" fn im_round_helper_class(
+unsafe fn im_round_helper_class(
     mut value: ::core::ffi::c_double,
 ) -> ::core::ffi::c_double {
     if value >= 0.0f64 {
@@ -17149,7 +17149,7 @@ unsafe extern "C" fn im_round_helper_class(
         return ceil(value - 0.5f64)
     };
 }
-unsafe extern "C" fn s_calculate_crop(
+unsafe fn s_calculate_crop(
     mut orig_width: zend_long,
     mut orig_height: zend_long,
     mut desired_width: zend_long,
@@ -17275,7 +17275,7 @@ pub unsafe extern "C" fn zim_Imagick_calculateCrop(
         offset_y,
     );
 }
-unsafe extern "C" fn s_crop_thumbnail_image(
+unsafe fn s_crop_thumbnail_image(
     mut magick_wand: *mut MagickWand,
     mut desired_width: zend_long,
     mut desired_height: zend_long,
@@ -17940,7 +17940,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageSize(
         as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-unsafe extern "C" fn s_image_has_format(mut magick_wand: *mut MagickWand) -> zend_bool {
+unsafe fn s_image_has_format(mut magick_wand: *mut MagickWand) -> zend_bool {
     let mut buffer: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -18240,7 +18240,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageMimeType(
         mime_type = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
 }
-unsafe extern "C" fn s_add_assoc_str(
+unsafe fn s_add_assoc_str(
     mut array: *mut zval,
     mut key: *const ::core::ffi::c_char,
     mut value: *const ::core::ffi::c_char,
@@ -18255,7 +18255,7 @@ unsafe extern "C" fn s_add_assoc_str(
         }) as *mut ::core::ffi::c_char,
     );
 }
-unsafe extern "C" fn s_add_named_strings(
+unsafe fn s_add_named_strings(
     mut array: *mut zval,
     mut haystack: *const ::core::ffi::c_char,
 ) {
@@ -24524,7 +24524,7 @@ pub unsafe extern "C" fn zim_Imagick_brightnessContrastImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-unsafe extern "C" fn php_imagick_getKernelInfo(
+unsafe fn php_imagick_getKernelInfo(
     mut color_matrix: *const ::core::ffi::c_double,
     order: size_t,
 ) -> *mut KernelInfo {

@@ -191,7 +191,7 @@ unsafe extern "C" fn fpm_children_cleanup(
 ) {
     free(last_faults as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn fpm_child_alloc() -> *mut fpm_child_s {
+unsafe fn fpm_child_alloc() -> *mut fpm_child_s {
     let mut ret: *mut fpm_child_s = ::core::ptr::null_mut::<fpm_child_s>();
     ret = malloc(::core::mem::size_of::<fpm_child_s>() as size_t) as *mut fpm_child_s;
     if php_zend_type_core::ptr_is_absent(ret.is_null()) {
@@ -205,7 +205,7 @@ unsafe extern "C" fn fpm_child_alloc() -> *mut fpm_child_s {
     (*ret).scoreboard_i = -(1 as ::core::ffi::c_int);
     return ret;
 }
-unsafe extern "C" fn fpm_child_free(mut child: *mut fpm_child_s) {
+unsafe fn fpm_child_free(mut child: *mut fpm_child_s) {
     if php_zend_type_core::ptr_is_present((*child).log_stream.is_null()) {
         zlog_stream_close((*child).log_stream);
         free((*child).log_stream as *mut ::core::ffi::c_void);
@@ -228,7 +228,7 @@ unsafe extern "C" fn fpm_postponed_child_free(
     }
     fpm_child_free(child);
 }
-unsafe extern "C" fn fpm_child_close(
+unsafe fn fpm_child_close(
     mut child: *mut fpm_child_s,
     mut in_event_loop: ::core::ffi::c_int,
 ) {
@@ -274,7 +274,7 @@ unsafe extern "C" fn fpm_child_close(
         fpm_child_free(child);
     };
 }
-unsafe extern "C" fn fpm_child_link(mut child: *mut fpm_child_s) {
+unsafe fn fpm_child_link(mut child: *mut fpm_child_s) {
     let mut wp: *mut fpm_worker_pool_s = (*child).wp;
     (*wp).running_children += 1;
     fpm_globals.running_children += 1;
@@ -285,7 +285,7 @@ unsafe extern "C" fn fpm_child_link(mut child: *mut fpm_child_s) {
     (*child).prev = ::core::ptr::null_mut::<fpm_child_s>();
     (*wp).children = child;
 }
-unsafe extern "C" fn fpm_child_unlink(mut child: *mut fpm_child_s) {
+unsafe fn fpm_child_unlink(mut child: *mut fpm_child_s) {
     (*(*child).wp).running_children -= 1;
     fpm_globals.running_children -= 1;
     if php_zend_type_core::ptr_is_present((*child).prev.is_null()) {
@@ -606,12 +606,12 @@ unsafe extern "C" fn fpm_resources_prepare(
     }
     return c;
 }
-unsafe extern "C" fn fpm_resources_discard(mut child: *mut fpm_child_s) {
+unsafe fn fpm_resources_discard(mut child: *mut fpm_child_s) {
     fpm_scoreboard_proc_free(child);
     fpm_stdio_discard_pipes(child);
     fpm_child_free(child);
 }
-unsafe extern "C" fn fpm_child_resources_use(mut child: *mut fpm_child_s) {
+unsafe fn fpm_child_resources_use(mut child: *mut fpm_child_s) {
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
     wp = fpm_worker_all_pools;
     while php_zend_type_core::ptr_is_present(wp.is_null()) {
@@ -624,7 +624,7 @@ unsafe extern "C" fn fpm_child_resources_use(mut child: *mut fpm_child_s) {
     fpm_stdio_child_use_pipes(child);
     fpm_child_free(child);
 }
-unsafe extern "C" fn fpm_parent_resources_use(mut child: *mut fpm_child_s) {
+unsafe fn fpm_parent_resources_use(mut child: *mut fpm_child_s) {
     fpm_stdio_parent_use_pipes(child);
     fpm_child_link(child);
 }

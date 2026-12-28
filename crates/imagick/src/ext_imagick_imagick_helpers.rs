@@ -1159,7 +1159,7 @@ pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
 use php_zend_helpers::zend_hash_num_elements;
 
 #[inline(always)]
-unsafe extern "C" fn zval_copy_ctor(mut zvalue: *mut zval) {
+unsafe fn zval_copy_ctor(mut zvalue: *mut zval) {
     if zval_get_type(zvalue) as ::core::ffi::c_int == IS_ARRAY {
         let mut __arr: *mut zend_array = zend_array_dup((*zvalue).value.arr)
             as *mut zend_array;
@@ -1303,7 +1303,7 @@ pub unsafe extern "C" fn php_imagick_progress_monitor_callable(
     return MagickTrue;
 }
 #[inline]
-unsafe extern "C" fn im_round_helper(
+unsafe fn im_round_helper(
     mut value: ::core::ffi::c_double,
 ) -> ::core::ffi::c_double {
     if value >= 0.0f64 {
@@ -1642,7 +1642,7 @@ pub unsafe extern "C" fn php_imagick_file_access_check(
     }
     return IMAGICK_RW_OK;
 }
-unsafe extern "C" fn s_rw_fail_to_exception(
+unsafe fn s_rw_fail_to_exception(
     mut rc: php_imagick_rw_result_t,
     mut filename: *const ::core::ffi::c_char,
 ) {
@@ -1999,7 +1999,7 @@ pub unsafe extern "C" fn php_imagick_throw_exception(
     }
     zend_throw_exception(ce, description, code as zend_long);
 }
-unsafe extern "C" fn s_convert_exception(
+unsafe fn s_convert_exception(
     mut description: *mut ::core::ffi::c_char,
     mut default_message: *const ::core::ffi::c_char,
     mut severity: ::core::ffi::c_long,

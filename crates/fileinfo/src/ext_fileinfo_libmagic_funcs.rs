@@ -472,12 +472,12 @@ pub unsafe extern "C" fn file_copystr(
     *buf.offset(width as isize) = '\0' as i32 as ::core::ffi::c_char;
     return buf;
 }
-unsafe extern "C" fn file_clearbuf(mut ms: *mut magic_set) {
+unsafe fn file_clearbuf(mut ms: *mut magic_set) {
     _efree((*ms).o.buf as *mut ::core::ffi::c_void);
     (*ms).o.buf = ::core::ptr::null_mut::<::core::ffi::c_char>();
     (*ms).o.blen = 0 as size_t;
 }
-unsafe extern "C" fn file_checkfield(
+unsafe fn file_checkfield(
     mut msg: *mut ::core::ffi::c_char,
     mut mlen: size_t,
     mut what: *const ::core::ffi::c_char,
@@ -668,7 +668,7 @@ pub unsafe extern "C" fn file_printf(
     rv = file_vprintf(ms, fmt, ap.clone());
     return rv;
 }
-unsafe extern "C" fn file_error_core(
+unsafe fn file_error_core(
     mut ms: *mut magic_set,
     mut error: ::core::ffi::c_int,
     mut f: *const ::core::ffi::c_char,
@@ -751,7 +751,7 @@ pub const FILE_SEPARATOR: [::core::ffi::c_char; 4] = { const __S: &[u8; 4] = b"\
 pub unsafe extern "C" fn file_separator(mut ms: *mut magic_set) -> ::core::ffi::c_int {
     return file_printf(ms, FILE_SEPARATOR.as_ptr());
 }
-unsafe extern "C" fn trim_separator(mut ms: *mut magic_set) {
+unsafe fn trim_separator(mut ms: *mut magic_set) {
     let mut l: size_t = 0;
     if php_zend_type_core::ptr_is_absent((*ms).o.buf.is_null()) {
         return;
@@ -772,7 +772,7 @@ unsafe extern "C" fn trim_separator(mut ms: *mut magic_set) {
     }
     *(*ms).o.buf.offset(l as isize) = '\0' as i32 as ::core::ffi::c_char;
 }
-unsafe extern "C" fn checkdone(
+unsafe fn checkdone(
     mut ms: *mut magic_set,
     mut rv: *mut ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {

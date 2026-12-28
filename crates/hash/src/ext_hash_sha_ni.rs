@@ -28,7 +28,7 @@ pub struct __storeu_si128 {
     pub __v: __m128i_u,
 }
 #[target_feature(enable = "ssse3")]
-unsafe extern "C" fn be32dec_128(mut src: *const uint8_t) -> __m128i {
+unsafe fn be32dec_128(mut src: *const uint8_t) -> __m128i {
     let SHUF: __m128i = _mm_set_epi8(
         12 as ::core::ffi::c_char,
         13 as ::core::ffi::c_char,

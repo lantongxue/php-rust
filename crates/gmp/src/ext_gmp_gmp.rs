@@ -759,7 +759,7 @@ pub const GMP_LIMB_BITS: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
 pub const GMP_NAIL_BITS: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const GMP_NUMB_BITS: ::core::ffi::c_int = GMP_LIMB_BITS - GMP_NAIL_BITS;
 #[inline]
-unsafe extern "C" fn __gmpz_abs(mut __gmp_w: mpz_ptr, mut __gmp_u: mpz_srcptr) {
+unsafe fn __gmpz_abs(mut __gmp_w: mpz_ptr, mut __gmp_u: mpz_srcptr) {
     if __gmp_w != __gmp_u as mpz_ptr {
         __gmpz_set(__gmp_w, __gmp_u);
     }
@@ -770,7 +770,7 @@ unsafe extern "C" fn __gmpz_abs(mut __gmp_w: mpz_ptr, mut __gmp_u: mpz_srcptr) {
     };
 }
 #[inline]
-unsafe extern "C" fn __gmpz_get_ui(mut __gmp_z: mpz_srcptr) -> ::core::ffi::c_ulong {
+unsafe fn __gmpz_get_ui(mut __gmp_z: mpz_srcptr) -> ::core::ffi::c_ulong {
     let mut __gmp_p: mp_ptr = (*__gmp_z)._mp_d as mp_ptr;
     let mut __gmp_n: mp_size_t = (*__gmp_z)._mp_size as mp_size_t;
     let mut __gmp_l: mp_limb_t = *__gmp_p.offset(0 as ::core::ffi::c_int as isize);
@@ -781,14 +781,14 @@ unsafe extern "C" fn __gmpz_get_ui(mut __gmp_z: mpz_srcptr) -> ::core::ffi::c_ul
     };
 }
 #[inline]
-unsafe extern "C" fn __gmpz_neg(mut __gmp_w: mpz_ptr, mut __gmp_u: mpz_srcptr) {
+unsafe fn __gmpz_neg(mut __gmp_w: mpz_ptr, mut __gmp_u: mpz_srcptr) {
     if __gmp_w != __gmp_u as mpz_ptr {
         __gmpz_set(__gmp_w, __gmp_u);
     }
     (*__gmp_w)._mp_size = -(*__gmp_w)._mp_size;
 }
 #[inline]
-unsafe extern "C" fn __gmpz_perfect_square_p(
+unsafe fn __gmpz_perfect_square_p(
     mut __gmp_a: mpz_srcptr,
 ) -> ::core::ffi::c_int {
     let mut __gmp_asize: mp_size_t = 0;
@@ -805,7 +805,7 @@ unsafe extern "C" fn __gmpz_perfect_square_p(
     return __gmp_result;
 }
 #[inline]
-unsafe extern "C" fn __gmpz_popcount(mut __gmp_u: mpz_srcptr) -> mp_bitcnt_t {
+unsafe fn __gmpz_popcount(mut __gmp_u: mpz_srcptr) -> mp_bitcnt_t {
     let mut __gmp_usize: mp_size_t = 0;
     let mut __gmp_result: mp_bitcnt_t = 0;
     __gmp_usize = (*__gmp_u)._mp_size as mp_size_t;
@@ -941,7 +941,7 @@ pub unsafe extern "C" fn php_gmp_class_entry() -> *mut zend_class_entry {
     return gmp_ce;
 }
 pub const GMP_MAX_BASE: ::core::ffi::c_int = 62 as ::core::ffi::c_int;
-unsafe extern "C" fn gmp_zend_parse_arg_into_mpz_ex(
+unsafe fn gmp_zend_parse_arg_into_mpz_ex(
     mut arg: *mut zval,
     mut destination_mpz_ptr: *mut mpz_ptr,
     mut arg_num: uint32_t,
@@ -996,7 +996,7 @@ unsafe extern "C" fn gmp_zend_parse_arg_into_mpz_ex(
     }
     return false_0 != 0;
 }
-unsafe extern "C" fn gmp_zend_parse_arg_into_mpz(
+unsafe fn gmp_zend_parse_arg_into_mpz(
     mut arg: *mut zval,
     mut destination_mpz_ptr: *mut mpz_ptr,
     mut arg_num: uint32_t,
@@ -1014,7 +1014,7 @@ unsafe extern "C" fn gmp_free_object_storage(mut obj: *mut zend_object) {
     zend_object_std_dtor(&raw mut (*intern).std);
 }
 #[inline]
-unsafe extern "C" fn gmp_create_object_ex(
+unsafe fn gmp_create_object_ex(
     mut ce: *mut zend_class_entry,
     mut gmpnum_target: *mut mpz_ptr,
 ) -> *mut zend_object {
@@ -1035,7 +1035,7 @@ unsafe extern "C" fn gmp_create_object(
     return gmp_create_object_ex(ce, &raw mut gmpnum_dummy);
 }
 #[inline]
-unsafe extern "C" fn gmp_create(mut target: *mut zval, mut gmpnum_target: *mut mpz_ptr) {
+unsafe fn gmp_create(mut target: *mut zval, mut gmpnum_target: *mut mpz_ptr) {
     let mut __z: *mut zval = target;
     (*__z).value.obj = gmp_create_object_ex(gmp_ce, gmpnum_target) as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
@@ -1146,7 +1146,7 @@ unsafe extern "C" fn gmp_clone_obj(mut obj: *mut zend_object) -> *mut zend_objec
     );
     return &raw mut (*new_object).std;
 }
-unsafe extern "C" fn binop_operator_helper(
+unsafe fn binop_operator_helper(
     mut gmp_op: gmp_binary_op_t,
     mut return_value: *mut zval,
     mut op1: *mut zval,
@@ -1234,7 +1234,7 @@ unsafe extern "C" fn binop_operator_helper(
         )(gmp_result, gmp_op1 as mpz_srcptr, gmp_op2 as mpz_srcptr);
     return SUCCESS;
 }
-unsafe extern "C" fn shift_operator_helper(
+unsafe fn shift_operator_helper(
     mut op: gmp_binary_ui_op_t,
     mut return_value: *mut zval,
     mut op1: *mut zval,
@@ -1378,7 +1378,7 @@ unsafe extern "C" fn shift_operator_helper(
     );
     return FAILURE;
 }
-unsafe extern "C" fn gmp_do_operation_ex(
+unsafe fn gmp_do_operation_ex(
     mut opcode: uint8_t,
     mut result: *mut zval,
     mut op1: *mut zval,
@@ -1813,7 +1813,7 @@ pub unsafe extern "C" fn zm_info_gmp(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
 }
-unsafe extern "C" fn convert_zstr_to_gmp(
+unsafe fn convert_zstr_to_gmp(
     mut gmp_number: *mut __mpz_struct,
     mut val: *const zend_string,
     mut base: zend_long,
@@ -1924,7 +1924,7 @@ unsafe extern "C" fn gmp_strval(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-unsafe extern "C" fn gmp_verify_base(
+unsafe fn gmp_verify_base(
     mut base: zend_long,
     mut arg_num: uint32_t,
 ) -> bool {
@@ -1939,7 +1939,7 @@ unsafe extern "C" fn gmp_verify_base(
     }
     return true_0 != 0;
 }
-unsafe extern "C" fn gmp_initialize_number(
+unsafe fn gmp_initialize_number(
     mut gmp_number: mpz_ptr,
     mut arg_str: *const zend_string,
     mut arg_l: zend_long,
@@ -2080,7 +2080,7 @@ pub unsafe extern "C" fn zif_gmp_init(
         return;
     }
 }
-unsafe extern "C" fn gmp_import_export_validate(
+unsafe fn gmp_import_export_validate(
     mut size: zend_long,
     mut options: zend_long,
     mut order: *mut ::core::ffi::c_int,
@@ -6672,7 +6672,7 @@ pub unsafe extern "C" fn zif_gmp_sign(
     }) as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-unsafe extern "C" fn gmp_init_random() {
+unsafe fn gmp_init_random() {
     if !gmp_globals.rand_initialized {
         __gmp_randinit_mt(&raw mut gmp_globals.rand_state as gmp_randstate_ptr);
         let mut seed: ::core::ffi::c_ulong = 0 as ::core::ffi::c_ulong;
@@ -8137,7 +8137,7 @@ static mut class_GMP_methods: [zend_function_entry; 4] = [_zend_function_entry {
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 4];
-unsafe extern "C" fn register_gmp_symbols(mut module_number: ::core::ffi::c_int) {
+unsafe fn register_gmp_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_long_constant(
         b"GMP_ROUND_ZERO\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
@@ -8211,7 +8211,7 @@ unsafe extern "C" fn register_gmp_symbols(mut module_number: ::core::ffi::c_int)
         module_number,
     );
 }
-unsafe extern "C" fn register_class_GMP() -> *mut zend_class_entry {
+unsafe fn register_class_GMP() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),

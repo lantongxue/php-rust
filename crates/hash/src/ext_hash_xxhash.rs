@@ -557,7 +557,7 @@ pub static mut php_hash_xxh3_64_ops: php_hash_ops = _php_hash_ops {
     c2rust_padding: [0; 7],
     context_align: 0,
 };
-unsafe extern "C" fn _PHP_XXH3_Init(
+unsafe fn _PHP_XXH3_Init(
     mut ctx: *mut PHP_XXH3_64_CTX,
     mut args: *mut HashTable,
     mut func_init_seed: xxh3_reset_with_seed_func_t,
@@ -793,14 +793,14 @@ pub unsafe extern "C" fn PHP_XXH3_128_Copy(
 pub const XXH3_SECRET_SIZE_MIN: ::core::ffi::c_int = 136 as ::core::ffi::c_int;
 pub const XXH3_INTERNALBUFFER_SIZE: ::core::ffi::c_int = 256 as ::core::ffi::c_int;
 pub const XXH32_ENDJMP: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-unsafe extern "C" fn XXH_memcpy(
+unsafe fn XXH_memcpy(
     mut dest: *mut ::core::ffi::c_void,
     mut src: *const ::core::ffi::c_void,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
     return memcpy(dest, src, size);
 }
-unsafe extern "C" fn XXH_read32(mut memPtr: *const ::core::ffi::c_void) -> xxh_u32 {
+unsafe fn XXH_read32(mut memPtr: *const ::core::ffi::c_void) -> xxh_u32 {
     let mut val: xxh_u32 = 0;
     XXH_memcpy(
         &raw mut val as *mut ::core::ffi::c_void,
@@ -817,7 +817,7 @@ extern "C" fn XXH_swap32(mut x: xxh_u32) -> xxh_u32 {
         | x >> 24 as ::core::ffi::c_int & 0xff as xxh_u32;
 }
 #[inline(always)]
-unsafe extern "C" fn XXH_readLE32(mut ptr: *const ::core::ffi::c_void) -> xxh_u32 {
+unsafe fn XXH_readLE32(mut ptr: *const ::core::ffi::c_void) -> xxh_u32 {
     return if php_zend_type_core::value_is_nonzero(XXH_CPU_LITTLE_ENDIAN) {
         XXH_read32(ptr)
     } else {
@@ -825,7 +825,7 @@ unsafe extern "C" fn XXH_readLE32(mut ptr: *const ::core::ffi::c_void) -> xxh_u3
     };
 }
 #[inline(always)]
-unsafe extern "C" fn XXH_readLE32_align(
+unsafe fn XXH_readLE32_align(
     mut ptr: *const ::core::ffi::c_void,
     mut align: XXH_alignment,
 ) -> xxh_u32 {
@@ -844,7 +844,7 @@ pub const XXH_PRIME32_2: ::core::ffi::c_uint = 0x85ebca77 as ::core::ffi::c_uint
 pub const XXH_PRIME32_3: ::core::ffi::c_uint = 0xc2b2ae3d as ::core::ffi::c_uint;
 pub const XXH_PRIME32_4: ::core::ffi::c_uint = 0x27d4eb2f as ::core::ffi::c_uint;
 pub const XXH_PRIME32_5: ::core::ffi::c_uint = 0x165667b1 as ::core::ffi::c_uint;
-unsafe extern "C" fn XXH_read64(mut memPtr: *const ::core::ffi::c_void) -> xxh_u64 {
+unsafe fn XXH_read64(mut memPtr: *const ::core::ffi::c_void) -> xxh_u64 {
     let mut val: xxh_u64 = 0;
     XXH_memcpy(
         &raw mut val as *mut ::core::ffi::c_void,
@@ -872,7 +872,7 @@ extern "C" fn XXH_swap64(mut x: xxh_u64) -> xxh_u64 {
             & 0xff as ::core::ffi::c_ulonglong) as xxh_u64;
 }
 #[inline(always)]
-unsafe extern "C" fn XXH_readLE64(mut ptr: *const ::core::ffi::c_void) -> xxh_u64 {
+unsafe fn XXH_readLE64(mut ptr: *const ::core::ffi::c_void) -> xxh_u64 {
     return if php_zend_type_core::value_is_nonzero(XXH_CPU_LITTLE_ENDIAN) {
         XXH_read64(ptr)
     } else {
@@ -880,7 +880,7 @@ unsafe extern "C" fn XXH_readLE64(mut ptr: *const ::core::ffi::c_void) -> xxh_u6
     };
 }
 #[inline(always)]
-unsafe extern "C" fn XXH_readLE64_align(
+unsafe fn XXH_readLE64_align(
     mut ptr: *const ::core::ffi::c_void,
     mut align: XXH_alignment,
 ) -> xxh_u64 {
@@ -1116,7 +1116,7 @@ fn XXH_xorshift64(value: u64, shift: u32) -> u64 {
     value ^ (value >> shift)
 }
 #[inline(always)]
-unsafe extern "C" fn XXH3_len_1to3_64b(
+unsafe fn XXH3_len_1to3_64b(
     mut input: *const xxh_u8,
     mut len: size_t,
     mut secret: *const xxh_u8,
@@ -1138,7 +1138,7 @@ unsafe extern "C" fn XXH3_len_1to3_64b(
     return php_hash_algorithms::xxh64::avalanche64(keyed) as XXH64_hash_t;
 }
 #[inline(always)]
-unsafe extern "C" fn XXH3_len_4to8_64b(
+unsafe fn XXH3_len_4to8_64b(
     mut input: *const xxh_u8,
     mut len: size_t,
     mut secret: *const xxh_u8,
@@ -1164,7 +1164,7 @@ unsafe extern "C" fn XXH3_len_4to8_64b(
     return XXH3_rrmxmx(keyed, len as xxh_u64);
 }
 #[inline(always)]
-unsafe extern "C" fn XXH3_len_9to16_64b(
+unsafe fn XXH3_len_9to16_64b(
     mut input: *const xxh_u8,
     mut len: size_t,
     mut secret: *const xxh_u8,
@@ -1198,7 +1198,7 @@ unsafe extern "C" fn XXH3_len_9to16_64b(
     return XXH3_avalanche(acc);
 }
 #[inline(always)]
-unsafe extern "C" fn XXH3_len_0to16_64b(
+unsafe fn XXH3_len_0to16_64b(
     mut input: *const xxh_u8,
     mut len: size_t,
     mut secret: *const xxh_u8,
@@ -1223,7 +1223,7 @@ unsafe extern "C" fn XXH3_len_0to16_64b(
     ) as XXH64_hash_t;
 }
 #[inline(always)]
-unsafe extern "C" fn XXH3_mix16B(
+unsafe fn XXH3_mix16B(
     mut input: *const xxh_u8,
     mut secret: *const xxh_u8,
     mut seed64: xxh_u64,
@@ -1242,7 +1242,7 @@ unsafe extern "C" fn XXH3_mix16B(
     );
 }
 #[inline(always)]
-unsafe extern "C" fn XXH3_len_17to128_64b(
+unsafe fn XXH3_len_17to128_64b(
     mut input: *const xxh_u8,
     mut len: size_t,
     mut secret: *const xxh_u8,
@@ -1308,7 +1308,7 @@ unsafe extern "C" fn XXH3_len_17to128_64b(
 }
 pub const XXH3_MIDSIZE_MAX: ::core::ffi::c_int = 240 as ::core::ffi::c_int;
 #[inline(never)]
-unsafe extern "C" fn XXH3_len_129to240_64b(
+unsafe fn XXH3_len_129to240_64b(
     mut input: *const xxh_u8,
     mut len: size_t,
     mut secret: *const xxh_u8,
@@ -1430,7 +1430,7 @@ unsafe extern "C" fn XXH3_initCustomSecret_sse2(
     }
 }
 #[inline(always)]
-unsafe extern "C" fn XXH3_accumulate(
+unsafe fn XXH3_accumulate(
     mut acc: *mut xxh_u64,
     mut input: *const xxh_u8,
     mut secret: *const xxh_u8,
@@ -1451,7 +1451,7 @@ unsafe extern "C" fn XXH3_accumulate(
     }
 }
 #[inline(always)]
-unsafe extern "C" fn XXH3_hashLong_internal_loop(
+unsafe fn XXH3_hashLong_internal_loop(
     mut acc: *mut xxh_u64,
     mut input: *const xxh_u8,
     mut len: size_t,
@@ -1508,7 +1508,7 @@ unsafe extern "C" fn XXH3_hashLong_internal_loop(
 }
 pub const XXH_SECRET_LASTACC_START: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn XXH3_mix2Accs(mut acc: *const xxh_u64, mut secret: *const xxh_u8) -> xxh_u64 {
+unsafe fn XXH3_mix2Accs(mut acc: *const xxh_u64, mut secret: *const xxh_u8) -> xxh_u64 {
     return XXH3_mul128_fold64(
         *acc.offset(0 as ::core::ffi::c_int as isize)
             ^ XXH_readLE64(secret as *const ::core::ffi::c_void),
@@ -1518,7 +1518,7 @@ unsafe extern "C" fn XXH3_mix2Accs(mut acc: *const xxh_u64, mut secret: *const x
             ),
     );
 }
-unsafe extern "C" fn XXH3_mergeAccs(
+unsafe fn XXH3_mergeAccs(
     mut acc: *const xxh_u64,
     mut secret: *const xxh_u8,
     mut start: xxh_u64,
@@ -1536,7 +1536,7 @@ unsafe extern "C" fn XXH3_mergeAccs(
     return XXH3_avalanche(result64);
 }
 #[inline(always)]
-unsafe extern "C" fn XXH3_hashLong_64b_internal(
+unsafe fn XXH3_hashLong_64b_internal(
     mut input: *const ::core::ffi::c_void,
     mut len: size_t,
     mut secret: *const ::core::ffi::c_void,
@@ -1594,7 +1594,7 @@ unsafe extern "C" fn XXH3_hashLong_64b_withSecret(
     );
 }
 #[inline(always)]
-unsafe extern "C" fn XXH3_hashLong_64b_withSeed_internal(
+unsafe fn XXH3_hashLong_64b_withSeed_internal(
     mut input: *const ::core::ffi::c_void,
     mut len: size_t,
     mut seed: XXH64_hash_t,
@@ -1653,7 +1653,7 @@ unsafe extern "C" fn XXH3_hashLong_64b_withSeed(
     );
 }
 #[inline(always)]
-unsafe extern "C" fn XXH3_64bits_internal(
+unsafe fn XXH3_64bits_internal(
     mut input: *const ::core::ffi::c_void,
     mut len: size_t,
     mut seed64: XXH64_hash_t,
@@ -1691,7 +1691,7 @@ unsafe extern "C" fn XXH3_64bits_internal(
     );
 }
 #[inline]
-unsafe extern "C" fn XXH_INLINE_XXH3_64bits_withSecret(
+unsafe fn XXH_INLINE_XXH3_64bits_withSecret(
     mut input: *const ::core::ffi::c_void,
     mut len: size_t,
     mut secret: *const ::core::ffi::c_void,
@@ -1710,7 +1710,7 @@ unsafe extern "C" fn XXH_INLINE_XXH3_64bits_withSecret(
     );
 }
 #[inline]
-unsafe extern "C" fn XXH_INLINE_XXH3_64bits_withSeed(
+unsafe fn XXH_INLINE_XXH3_64bits_withSeed(
     mut input: *const ::core::ffi::c_void,
     mut len: size_t,
     mut seed: XXH64_hash_t,
@@ -1727,7 +1727,7 @@ unsafe extern "C" fn XXH_INLINE_XXH3_64bits_withSeed(
         ),
     );
 }
-unsafe extern "C" fn XXH3_reset_internal(
+unsafe fn XXH3_reset_internal(
     mut statePtr: *mut XXH_NAMESPACEXXH3_state_t,
     mut seed: XXH64_hash_t,
     mut secret: *const ::core::ffi::c_void,
@@ -1758,7 +1758,7 @@ unsafe extern "C" fn XXH3_reset_internal(
         .wrapping_div(XXH_SECRET_CONSUME_RATE as size_t);
 }
 #[inline]
-unsafe extern "C" fn XXH_INLINE_XXH3_64bits_reset(
+unsafe fn XXH_INLINE_XXH3_64bits_reset(
     mut statePtr: *mut XXH_NAMESPACEXXH3_state_t,
 ) -> XXH_NAMESPACEXXH_errorcode {
     if php_zend_type_core::ptr_is_absent(statePtr.is_null()) {
@@ -1817,7 +1817,7 @@ unsafe extern "C" fn XXH_INLINE_XXH3_64bits_reset_withSeed(
     return XXH_NAMESPACEXXH_OK;
 }
 #[inline(always)]
-unsafe extern "C" fn XXH3_consumeStripes(
+unsafe fn XXH3_consumeStripes(
     mut acc: *mut xxh_u64,
     mut nbStripesSoFarPtr: *mut size_t,
     mut nbStripesPerBlock: size_t,
@@ -1868,7 +1868,7 @@ unsafe extern "C" fn XXH3_consumeStripes(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn XXH3_update(
+unsafe fn XXH3_update(
     state: *mut XXH_NAMESPACEXXH3_state_t,
     mut input: *const xxh_u8,
     mut len: size_t,
@@ -2021,7 +2021,7 @@ unsafe extern "C" fn XXH3_update(
 pub const XXH3_INTERNALBUFFER_STRIPES: ::core::ffi::c_int =
     XXH3_INTERNALBUFFER_SIZE / XXH_STRIPE_LEN;
 #[inline]
-unsafe extern "C" fn XXH_INLINE_XXH3_64bits_update(
+unsafe fn XXH_INLINE_XXH3_64bits_update(
     mut state: *mut XXH_NAMESPACEXXH3_state_t,
     mut input: *const ::core::ffi::c_void,
     mut len: size_t,
@@ -2041,7 +2041,7 @@ unsafe extern "C" fn XXH_INLINE_XXH3_64bits_update(
     );
 }
 #[inline(always)]
-unsafe extern "C" fn XXH3_digest_long(
+unsafe fn XXH3_digest_long(
     mut acc: *mut XXH64_hash_t,
     mut state: *const XXH_NAMESPACEXXH3_state_t,
     mut secret: *const ::core::ffi::c_uchar,
@@ -2112,7 +2112,7 @@ unsafe extern "C" fn XXH3_digest_long(
     };
 }
 #[inline]
-unsafe extern "C" fn XXH_INLINE_XXH3_64bits_digest(
+unsafe fn XXH_INLINE_XXH3_64bits_digest(
     mut state: *const XXH_NAMESPACEXXH3_state_t,
 ) -> XXH64_hash_t {
     let secret: *const ::core::ffi::c_uchar = if php_zend_type_core::ptr_is_absent((*state).extSecret.is_null()) {
@@ -2144,7 +2144,7 @@ unsafe extern "C" fn XXH_INLINE_XXH3_64bits_digest(
     );
 }
 #[inline(always)]
-unsafe extern "C" fn XXH3_len_1to3_128b(
+unsafe fn XXH3_len_1to3_128b(
     mut input: *const xxh_u8,
     mut len: size_t,
     mut secret: *const xxh_u8,
@@ -2181,7 +2181,7 @@ unsafe extern "C" fn XXH3_len_1to3_128b(
     return h128;
 }
 #[inline(always)]
-unsafe extern "C" fn XXH3_len_4to8_128b(
+unsafe fn XXH3_len_4to8_128b(
     mut input: *const xxh_u8,
     mut len: size_t,
     mut secret: *const xxh_u8,
@@ -2222,7 +2222,7 @@ unsafe extern "C" fn XXH3_len_4to8_128b(
     return m128;
 }
 #[inline(always)]
-unsafe extern "C" fn XXH3_len_9to16_128b(
+unsafe fn XXH3_len_9to16_128b(
     mut input: *const xxh_u8,
     mut len: size_t,
     mut secret: *const xxh_u8,
@@ -2284,7 +2284,7 @@ unsafe extern "C" fn XXH3_len_9to16_128b(
     return h128;
 }
 #[inline(always)]
-unsafe extern "C" fn XXH3_len_0to16_128b(
+unsafe fn XXH3_len_0to16_128b(
     mut input: *const xxh_u8,
     mut len: size_t,
     mut secret: *const xxh_u8,
@@ -2320,7 +2320,7 @@ unsafe extern "C" fn XXH3_len_0to16_128b(
     return h128;
 }
 #[inline(always)]
-unsafe extern "C" fn XXH128_mix32B(
+unsafe fn XXH128_mix32B(
     mut acc: XXH_NAMESPACEXXH128_hash_t,
     mut input_1: *const xxh_u8,
     mut input_2: *const xxh_u8,
@@ -2346,7 +2346,7 @@ unsafe extern "C" fn XXH128_mix32B(
     return acc;
 }
 #[inline(always)]
-unsafe extern "C" fn XXH3_len_17to128_128b(
+unsafe fn XXH3_len_17to128_128b(
     mut input: *const xxh_u8,
     mut len: size_t,
     mut secret: *const xxh_u8,
@@ -2419,7 +2419,7 @@ unsafe extern "C" fn XXH3_len_17to128_128b(
     return h128;
 }
 #[inline(never)]
-unsafe extern "C" fn XXH3_len_129to240_128b(
+unsafe fn XXH3_len_129to240_128b(
     mut input: *const xxh_u8,
     mut len: size_t,
     mut secret: *const xxh_u8,
@@ -2497,7 +2497,7 @@ unsafe extern "C" fn XXH3_len_129to240_128b(
     return h128;
 }
 #[inline(always)]
-unsafe extern "C" fn XXH3_hashLong_128b_internal(
+unsafe fn XXH3_hashLong_128b_internal(
     mut input: *const ::core::ffi::c_void,
     mut len: size_t,
     mut secret: *const xxh_u8,
@@ -2567,7 +2567,7 @@ unsafe extern "C" fn XXH3_hashLong_128b_withSecret(
     );
 }
 #[inline(always)]
-unsafe extern "C" fn XXH3_hashLong_128b_withSeed_internal(
+unsafe fn XXH3_hashLong_128b_withSeed_internal(
     mut input: *const ::core::ffi::c_void,
     mut len: size_t,
     mut seed64: XXH64_hash_t,
@@ -2626,7 +2626,7 @@ unsafe extern "C" fn XXH3_hashLong_128b_withSeed(
     );
 }
 #[inline(always)]
-unsafe extern "C" fn XXH3_128bits_internal(
+unsafe fn XXH3_128bits_internal(
     mut input: *const ::core::ffi::c_void,
     mut len: size_t,
     mut seed64: XXH64_hash_t,
@@ -2658,7 +2658,7 @@ unsafe extern "C" fn XXH3_128bits_internal(
     return f_hl128.expect("non-null function pointer")(input, len, seed64, secret, secretLen);
 }
 #[inline]
-unsafe extern "C" fn XXH_INLINE_XXH3_128bits_withSecret(
+unsafe fn XXH_INLINE_XXH3_128bits_withSecret(
     mut input: *const ::core::ffi::c_void,
     mut len: size_t,
     mut secret: *const ::core::ffi::c_void,
@@ -2677,7 +2677,7 @@ unsafe extern "C" fn XXH_INLINE_XXH3_128bits_withSecret(
     );
 }
 #[inline]
-unsafe extern "C" fn XXH_INLINE_XXH3_128bits_withSeed(
+unsafe fn XXH_INLINE_XXH3_128bits_withSeed(
     mut input: *const ::core::ffi::c_void,
     mut len: size_t,
     mut seed: XXH64_hash_t,
@@ -2710,7 +2710,7 @@ unsafe extern "C" fn XXH_INLINE_XXH3_128bits_reset_withSeed(
     return XXH_INLINE_XXH3_64bits_reset_withSeed(statePtr, seed);
 }
 #[inline]
-unsafe extern "C" fn XXH_INLINE_XXH3_128bits_update(
+unsafe fn XXH_INLINE_XXH3_128bits_update(
     mut state: *mut XXH_NAMESPACEXXH3_state_t,
     mut input: *const ::core::ffi::c_void,
     mut len: size_t,
@@ -2730,7 +2730,7 @@ unsafe extern "C" fn XXH_INLINE_XXH3_128bits_update(
     );
 }
 #[inline]
-unsafe extern "C" fn XXH_INLINE_XXH3_128bits_digest(
+unsafe fn XXH_INLINE_XXH3_128bits_digest(
     mut state: *const XXH_NAMESPACEXXH3_state_t,
 ) -> XXH_NAMESPACEXXH128_hash_t {
     let secret: *const ::core::ffi::c_uchar = if php_zend_type_core::ptr_is_absent((*state).extSecret.is_null()) {
@@ -2776,7 +2776,7 @@ unsafe extern "C" fn XXH_INLINE_XXH3_128bits_digest(
     );
 }
 #[inline(always)]
-unsafe extern "C" fn XXH_INLINE_XXH128_canonicalFromHash(
+unsafe fn XXH_INLINE_XXH128_canonicalFromHash(
     mut dst: *mut XXH_NAMESPACEXXH128_canonical_t,
     mut hash: XXH_NAMESPACEXXH128_hash_t,
 ) {

@@ -663,7 +663,7 @@ pub unsafe extern "C" fn file_softmagic(
     }
     return rv;
 }
-unsafe extern "C" fn match_0(
+unsafe fn match_0(
     mut ms: *mut magic_set,
     mut magic: *mut magic,
     mut nmagic: size_t,
@@ -1069,7 +1069,7 @@ unsafe extern "C" fn match_0(
     return *returnval;
 }
 pub const FLT: ::core::ffi::c_int = STRING_BINTEST | STRING_TEXTTEST;
-unsafe extern "C" fn check_fmt(
+unsafe fn check_fmt(
     mut ms: *mut magic_set,
     mut fmt: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
@@ -1109,7 +1109,7 @@ unsafe extern "C" fn check_fmt(
     zend_string_release_ex(pattern as *mut zend_string, false);
     return rv;
 }
-unsafe extern "C" fn varexpand(
+unsafe fn varexpand(
     mut ms: *mut magic_set,
     mut buf: *mut ::core::ffi::c_char,
     mut len: size_t,
@@ -1188,7 +1188,7 @@ unsafe extern "C" fn varexpand(
     *buf.offset(l as isize) = '\0' as i32 as ::core::ffi::c_char;
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn mprint(
+unsafe fn mprint(
     mut ms: *mut magic_set,
     mut m: *mut magic,
 ) -> ::core::ffi::c_int {
@@ -1702,7 +1702,7 @@ unsafe extern "C" fn mprint(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn moffset(
+unsafe fn moffset(
     mut ms: *mut magic_set,
     mut m: *mut magic,
     mut b: *const buffer,
@@ -1851,7 +1851,7 @@ unsafe extern "C" fn moffset(
     *op = o;
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn cvt_id3(mut ms: *mut magic_set, mut v: uint32_t) -> uint32_t {
+unsafe fn cvt_id3(mut ms: *mut magic_set, mut v: uint32_t) -> uint32_t {
     v = (v >> 0 as ::core::ffi::c_int & 0x7f as uint32_t) << 0 as ::core::ffi::c_int
         | (v >> 8 as ::core::ffi::c_int & 0x7f as uint32_t) << 7 as ::core::ffi::c_int
         | (v >> 16 as ::core::ffi::c_int & 0x7f as uint32_t) << 14 as ::core::ffi::c_int
@@ -1896,7 +1896,7 @@ extern "C" fn cvt_flip(
         _ => return type_0,
     };
 }
-unsafe extern "C" fn cvt_8(
+unsafe fn cvt_8(
     mut p: *mut VALUETYPE,
     mut m: *const magic,
 ) -> ::core::ffi::c_int {
@@ -1952,7 +1952,7 @@ unsafe extern "C" fn cvt_8(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn cvt_16(
+unsafe fn cvt_16(
     mut p: *mut VALUETYPE,
     mut m: *const magic,
 ) -> ::core::ffi::c_int {
@@ -2008,7 +2008,7 @@ unsafe extern "C" fn cvt_16(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn cvt_32(
+unsafe fn cvt_32(
     mut p: *mut VALUETYPE,
     mut m: *const magic,
 ) -> ::core::ffi::c_int {
@@ -2052,7 +2052,7 @@ unsafe extern "C" fn cvt_32(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn cvt_64(
+unsafe fn cvt_64(
     mut p: *mut VALUETYPE,
     mut m: *const magic,
 ) -> ::core::ffi::c_int {
@@ -2096,7 +2096,7 @@ unsafe extern "C" fn cvt_64(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn cvt_float(
+unsafe fn cvt_float(
     mut p: *mut VALUETYPE,
     mut m: *const magic,
 ) -> ::core::ffi::c_int {
@@ -2124,7 +2124,7 @@ unsafe extern "C" fn cvt_float(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn cvt_double(
+unsafe fn cvt_double(
     mut p: *mut VALUETYPE,
     mut m: *const magic,
 ) -> ::core::ffi::c_int {
@@ -2152,7 +2152,7 @@ unsafe extern "C" fn cvt_double(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn mconvert(
+unsafe fn mconvert(
     mut ms: *mut magic_set,
     mut m: *mut magic,
     mut flip: ::core::ffi::c_int,
@@ -2424,7 +2424,7 @@ unsafe extern "C" fn mconvert(
     );
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn mdebug(
+unsafe fn mdebug(
     mut offset: uint32_t,
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
@@ -2439,7 +2439,7 @@ unsafe extern "C" fn mdebug(
     fputc('\n' as i32, stderr);
     fputc('\n' as i32, stderr);
 }
-unsafe extern "C" fn mcopy(
+unsafe fn mcopy(
     mut ms: *mut magic_set,
     mut p: *mut VALUETYPE,
     mut type_0: ::core::ffi::c_int,
@@ -2646,7 +2646,7 @@ unsafe extern "C" fn mcopy(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn do_ops(
+unsafe fn do_ops(
     mut ms: *mut magic_set,
     mut m: *mut magic,
     mut rv: *mut uint32_t,
@@ -2715,7 +2715,7 @@ unsafe extern "C" fn do_ops(
     *rv = offset as uint32_t;
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn msetoffset(
+unsafe fn msetoffset(
     mut ms: *mut magic_set,
     mut m: *mut magic,
     mut bb: *mut buffer,
@@ -2809,7 +2809,7 @@ unsafe extern "C" fn msetoffset(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn save_cont(
+unsafe fn save_cont(
     mut ms: *mut magic_set,
     mut c: *mut cont,
 ) -> ::core::ffi::c_int {
@@ -2903,7 +2903,7 @@ unsafe extern "C" fn save_cont(
     );
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn restore_cont(mut ms: *mut magic_set, mut c: *mut cont) {
+unsafe fn restore_cont(mut ms: *mut magic_set, mut c: *mut cont) {
     _efree((*ms).c.li as *mut ::core::ffi::c_void);
     (*ms).c = *c;
 }
@@ -3990,7 +3990,7 @@ unsafe extern "C" fn mget(
     }
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn file_strncmp(
+unsafe fn file_strncmp(
     mut s1: *const ::core::ffi::c_char,
     mut s2: *const ::core::ffi::c_char,
     mut len: size_t,
@@ -4199,7 +4199,7 @@ unsafe extern "C" fn file_strncmp(
     }
     return v;
 }
-unsafe extern "C" fn file_strncmp16(
+unsafe fn file_strncmp16(
     mut a: *const ::core::ffi::c_char,
     mut b: *const ::core::ffi::c_char,
     mut len: size_t,
@@ -4209,7 +4209,7 @@ unsafe extern "C" fn file_strncmp16(
     flags = 0 as uint32_t;
     return file_strncmp(a, b, len, maxlen, flags);
 }
-unsafe extern "C" fn magiccheck(
+unsafe fn magiccheck(
     mut ms: *mut magic_set,
     mut m: *mut magic,
 ) -> ::core::ffi::c_int {
@@ -4720,7 +4720,7 @@ unsafe extern "C" fn magiccheck(
     }
     return matched;
 }
-unsafe extern "C" fn handle_annotation(
+unsafe fn handle_annotation(
     mut ms: *mut magic_set,
     mut m: *mut magic,
     mut firstline: ::core::ffi::c_int,
@@ -4787,7 +4787,7 @@ unsafe extern "C" fn handle_annotation(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn print_sep(
+unsafe fn print_sep(
     mut ms: *mut magic_set,
     mut firstline: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {

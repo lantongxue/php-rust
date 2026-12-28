@@ -790,7 +790,7 @@ pub const PHP_STREAM_FREE_CLOSE: ::core::ffi::c_int = PHP_STREAM_FREE_CALL_DTOR
 pub const PF_INET6: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
 pub const AF_INET6: ::core::ffi::c_int = PF_INET6;
 #[inline(always)]
-unsafe extern "C" fn zend_hrtime() -> zend_hrtime_t {
+unsafe fn zend_hrtime() -> zend_hrtime_t {
     let mut ts: timespec = timespec {
         tv_sec: 0 as __time_t,
         tv_nsec: 0 as __syscall_slong_t,
@@ -827,7 +827,7 @@ pub const STREAM_SOCKOP_NONE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 0 as ::core::ffi::c_int;
 pub const PHP_POLLREADABLE: ::core::ffi::c_int = POLLIN | POLLERR | POLLHUP;
 #[inline]
-unsafe extern "C" fn php_pollfd_for_ms(
+unsafe fn php_pollfd_for_ms(
     mut fd: php_socket_t,
     mut events: ::core::ffi::c_int,
     mut timeout: ::core::ffi::c_int,
@@ -1750,7 +1750,7 @@ pub unsafe extern "C" fn ftp_mlsd_parse_line(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn ftp_type(mut ftp: *mut ftpbuf_t, mut type_0: ftptype_t) -> bool {
+unsafe fn ftp_type(mut ftp: *mut ftpbuf_t, mut type_0: ftptype_t) -> bool {
     let mut typechar: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -2097,7 +2097,7 @@ pub unsafe extern "C" fn ftp_get(
     (*ftp).in_use = false_0 != 0;
     return false_0 != 0;
 }
-unsafe extern "C" fn ftp_send_stream_to_data_socket(
+unsafe fn ftp_send_stream_to_data_socket(
     mut ftp: *mut ftpbuf_t,
     mut data: *mut databuf_t,
     mut instream: *mut php_stream,
@@ -2580,7 +2580,7 @@ pub unsafe extern "C" fn ftp_site(
     }
     return true_0 != 0;
 }
-unsafe extern "C" fn ftp_putcmd(
+unsafe fn ftp_putcmd(
     mut ftp: *mut ftpbuf_t,
     mut cmd: *const ::core::ffi::c_char,
     cmd_len: size_t,
@@ -2635,7 +2635,7 @@ unsafe extern "C" fn ftp_putcmd(
     }
     return true_0 != 0;
 }
-unsafe extern "C" fn ftp_readline(mut ftp: *mut ftpbuf_t) -> bool {
+unsafe fn ftp_readline(mut ftp: *mut ftpbuf_t) -> bool {
     let mut size: ::core::ffi::c_long = 0;
     let mut rcvd: ::core::ffi::c_long = 0;
     let mut data: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -2711,7 +2711,7 @@ unsafe extern "C" fn ftp_readline(mut ftp: *mut ftpbuf_t) -> bool {
     *data = 0 as ::core::ffi::c_char;
     return false_0 != 0;
 }
-unsafe extern "C" fn ftp_getresp(mut ftp: *mut ftpbuf_t) -> bool {
+unsafe fn ftp_getresp(mut ftp: *mut ftpbuf_t) -> bool {
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return false_0 != 0;
     }
@@ -2790,7 +2790,7 @@ unsafe extern "C" fn ftp_getresp(mut ftp: *mut ftpbuf_t) -> bool {
     }
     return true_0 != 0;
 }
-unsafe extern "C" fn my_send_wrapper_with_restart(
+unsafe fn my_send_wrapper_with_restart(
     mut fd: php_socket_t,
     mut buf: *const ::core::ffi::c_void,
     mut size: size_t,
@@ -2806,7 +2806,7 @@ unsafe extern "C" fn my_send_wrapper_with_restart(
     }
     return n;
 }
-unsafe extern "C" fn my_recv_wrapper_with_restart(
+unsafe fn my_recv_wrapper_with_restart(
     mut fd: php_socket_t,
     mut buf: *mut ::core::ffi::c_void,
     mut size: size_t,
@@ -2822,7 +2822,7 @@ unsafe extern "C" fn my_recv_wrapper_with_restart(
     }
     return n;
 }
-unsafe extern "C" fn single_send(
+unsafe fn single_send(
     mut ftp: *mut ftpbuf_t,
     mut s: php_socket_t,
     mut buf: *mut ::core::ffi::c_void,
@@ -2887,7 +2887,7 @@ unsafe extern "C" fn single_send(
     }
     return sent as ::core::ffi::c_int;
 }
-unsafe extern "C" fn my_poll(
+unsafe fn my_poll(
     mut fd: php_socket_t,
     mut events: ::core::ffi::c_int,
     mut timeout: ::core::ffi::c_int,
@@ -2918,7 +2918,7 @@ unsafe extern "C" fn my_poll(
     }
     return n;
 }
-unsafe extern "C" fn my_send(
+unsafe fn my_send(
     mut ftp: *mut ftpbuf_t,
     mut s: php_socket_t,
     mut buf: *mut ::core::ffi::c_void,
@@ -2961,7 +2961,7 @@ unsafe extern "C" fn my_send(
     }
     return len as ::core::ffi::c_int;
 }
-unsafe extern "C" fn my_recv(
+unsafe fn my_recv(
     mut ftp: *mut ftpbuf_t,
     mut s: php_socket_t,
     mut buf: *mut ::core::ffi::c_void,
@@ -3051,7 +3051,7 @@ unsafe extern "C" fn my_recv(
     }
     return nr_bytes;
 }
-unsafe extern "C" fn data_available(
+unsafe fn data_available(
     mut ftp: *mut ftpbuf_t,
     mut s: php_socket_t,
     mut silent: bool,
@@ -3080,7 +3080,7 @@ unsafe extern "C" fn data_available(
     }
     return true_0 != 0;
 }
-unsafe extern "C" fn data_writeable(
+unsafe fn data_writeable(
     mut ftp: *mut ftpbuf_t,
     mut s: php_socket_t,
 ) -> bool {
@@ -3105,7 +3105,7 @@ unsafe extern "C" fn data_writeable(
     }
     return true_0 != 0;
 }
-unsafe extern "C" fn my_accept(
+unsafe fn my_accept(
     mut ftp: *mut ftpbuf_t,
     mut s: php_socket_t,
     mut addr: *mut sockaddr,
@@ -3142,7 +3142,7 @@ unsafe extern "C" fn my_accept(
         addrlen,
     );
 }
-unsafe extern "C" fn ftp_getdata(mut ftp: *mut ftpbuf_t) -> *mut databuf_t {
+unsafe fn ftp_getdata(mut ftp: *mut ftpbuf_t) -> *mut databuf_t {
     let mut fd: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
     let mut data: *mut databuf_t = ::core::ptr::null_mut::<databuf_t>();
     let mut addr: php_sockaddr_storage = sockaddr_storage {
@@ -3470,7 +3470,7 @@ unsafe extern "C" fn data_accept(
     }
     return data;
 }
-unsafe extern "C" fn ftp_ssl_shutdown(
+unsafe fn ftp_ssl_shutdown(
     mut ftp: *mut ftpbuf_t,
     mut fd: php_socket_t,
     mut ssl_handle: *mut SSL,
@@ -3543,7 +3543,7 @@ unsafe extern "C" fn ftp_ssl_shutdown(
     }
     SSL_free(ssl_handle);
 }
-unsafe extern "C" fn data_close(mut ftp: *mut ftpbuf_t) {
+unsafe fn data_close(mut ftp: *mut ftpbuf_t) {
     let mut data: *mut databuf_t = (*ftp).data;
     if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return;
@@ -3565,7 +3565,7 @@ unsafe extern "C" fn data_close(mut ftp: *mut ftpbuf_t) {
     (*ftp).data = ::core::ptr::null_mut::<databuf_t>();
     _efree(data as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn ftp_genlist(
+unsafe fn ftp_genlist(
     mut ftp: *mut ftpbuf_t,
     mut cmd: *const ::core::ffi::c_char,
     cmd_len: size_t,

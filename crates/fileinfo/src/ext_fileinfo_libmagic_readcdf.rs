@@ -442,7 +442,7 @@ static mut clsid2desc: [cv; 2] = [
         mime: ::core::ptr::null::<::core::ffi::c_char>(),
     },
 ];
-unsafe extern "C" fn cdf_clsid_to_mime(
+unsafe fn cdf_clsid_to_mime(
     mut clsid: *const uint64_t,
     mut cv: *const cv,
 ) -> *const ::core::ffi::c_char {
@@ -460,7 +460,7 @@ unsafe extern "C" fn cdf_clsid_to_mime(
     }
     return ::core::ptr::null::<::core::ffi::c_char>();
 }
-unsafe extern "C" fn cdf_app_to_mime(
+unsafe fn cdf_app_to_mime(
     mut vbuf: *const ::core::ffi::c_char,
     mut nv: *const nv,
 ) -> *const ::core::ffi::c_char {
@@ -493,7 +493,7 @@ unsafe extern "C" fn cdf_app_to_mime(
     _efree(vbuf_lower as *mut ::core::ffi::c_void);
     return rv;
 }
-unsafe extern "C" fn cdf_file_property_info(
+unsafe fn cdf_file_property_info(
     mut ms: *mut magic_set,
     mut info: *const cdf_property_info_t,
     mut count: size_t,
@@ -737,7 +737,7 @@ unsafe extern "C" fn cdf_file_property_info(
     }
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn cdf_file_catalog(
+unsafe fn cdf_file_catalog(
     mut ms: *mut magic_set,
     mut h: *const cdf_header_t,
     mut sst: *const cdf_stream_t,
@@ -794,7 +794,7 @@ unsafe extern "C" fn cdf_file_catalog(
     }
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn cdf_file_summary_info(
+unsafe fn cdf_file_summary_info(
     mut ms: *mut magic_set,
     mut h: *const cdf_header_t,
     mut sst: *const cdf_stream_t,
@@ -907,7 +907,7 @@ unsafe extern "C" fn cdf_file_summary_info(
     _efree(info as *mut ::core::ffi::c_void);
     return if m == -(1 as ::core::ffi::c_int) { -(2 as ::core::ffi::c_int) } else { m };
 }
-unsafe extern "C" fn cdf_file_catalog_info(
+unsafe fn cdf_file_catalog_info(
     mut ms: *mut magic_set,
     mut info: *const cdf_info_t,
     mut h: *const cdf_header_t,
@@ -937,7 +937,7 @@ unsafe extern "C" fn cdf_file_catalog_info(
     }
     return i;
 }
-unsafe extern "C" fn cdf_check_summary_info(
+unsafe fn cdf_check_summary_info(
     mut ms: *mut magic_set,
     mut info: *const cdf_info_t,
     mut h: *const cdf_header_t,
@@ -1120,7 +1120,7 @@ static mut sectioninfo: [sinfo; 6] = [
         ],
     },
 ];
-unsafe extern "C" fn cdf_file_dir_info(
+unsafe fn cdf_file_dir_info(
     mut ms: *mut magic_set,
     mut dir: *const cdf_dir_t,
 ) -> ::core::ffi::c_int {

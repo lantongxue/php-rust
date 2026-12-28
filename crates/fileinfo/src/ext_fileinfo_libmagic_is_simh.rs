@@ -71,7 +71,7 @@ unsafe extern "C" fn swap4(mut sv: uint32_t) -> uint32_t {
     d.s[3 as ::core::ffi::c_int as usize] = s.s[0 as ::core::ffi::c_int as usize];
     return d.u;
 }
-unsafe extern "C" fn getlen(mut uc: *mut *const ::core::ffi::c_uchar) -> uint32_t {
+unsafe fn getlen(mut uc: *mut *const ::core::ffi::c_uchar) -> uint32_t {
     let mut n: uint32_t = 0;
     memcpy(
         &raw mut n as *mut ::core::ffi::c_void,
@@ -91,7 +91,7 @@ unsafe extern "C" fn getlen(mut uc: *mut *const ::core::ffi::c_uchar) -> uint32_
     }
     return n;
 }
-unsafe extern "C" fn simh_parse(
+unsafe fn simh_parse(
     mut uc: *const ::core::ffi::c_uchar,
     mut ue: *const ::core::ffi::c_uchar,
 ) -> ::core::ffi::c_int {
