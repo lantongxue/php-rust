@@ -1009,14 +1009,8 @@ unsafe extern "C" fn _zend_hash_append_ind(
         .offset(nIndex as int32_t as isize) = idx;
     (*ht).nNumOfElements = (*ht).nNumOfElements.wrapping_add(1);
 }
-#[inline(always)]
-unsafe extern "C" fn zval_ptr_dtor_str(mut zval_ptr: *mut zval) {
-    if crate::zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero()
-        && zval_delref_p(zval_ptr) == 0
-    {
-        _efree((*zval_ptr).value.str_0 as *mut ::core::ffi::c_void);
-    }
-}
+use php_zend_helpers::zval_ptr_dtor_str;
+
 #[inline(always)]
 unsafe extern "C" fn gc_check_possible_root_no_ref(mut ref_0: *mut zend_refcounted) {
     if ((*ref_0).gc.u.type_info
@@ -6290,14 +6284,8 @@ pub static mut std_object_handlers: zend_object_handlers = unsafe {
         get_properties_for: None,
     }
 };
-#[inline(always)]
-unsafe extern "C" fn instanceof_function(
-    mut instance_ce: *const zend_class_entry,
-    mut ce: *const zend_class_entry,
-) -> bool {
-    return instance_ce == ce
-        || crate::zend_type_core::value_is_nonzero(instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int);
-}
+use php_zend_helpers::instanceof_function;
+
 #[inline(always)]
 unsafe extern "C" fn i_zend_is_true(mut op: *const zval) -> bool {
     // pure-Rust line: truthiness logic in forbid php-zend-type-core.
@@ -6632,19 +6620,8 @@ unsafe extern "C" fn zend_assign_to_variable_ex(
 unsafe extern "C" fn zend_object_store_ctor_failed(mut obj: *mut zend_object) {
     (*obj).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*obj).gc.u.type_info).with_gc_flags_set(1 << 8).bits();
 }
-#[inline(always)]
-unsafe extern "C" fn zend_object_release(mut obj: *mut zend_object) {
-    if zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t {
-        zend_objects_store_del(obj);
-    } else if ((*(obj as *mut zend_refcounted)).gc.u.type_info
-        & (0xfffffc00 as uint32_t
-            | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
-                as uint32_t)
-        == 0 as uint32_t)
-    {
-        gc_possible_root(obj as *mut zend_refcounted);
-    }
-}
+use php_zend_helpers::zend_object_release;
+
 #[inline(always)]
 unsafe extern "C" fn zend_check_method_accessible(
     mut fn_0: *const zend_function,

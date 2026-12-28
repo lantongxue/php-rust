@@ -1249,14 +1249,8 @@ unsafe extern "C" fn i_zval_ptr_dtor(mut zval_ptr: *mut zval) {
         }
     }
 }
-#[inline(always)]
-unsafe extern "C" fn zval_ptr_dtor_str(mut zval_ptr: *mut zval) {
-    if crate::zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero()
-        && zval_delref_p(zval_ptr) == 0
-    {
-        _efree((*zval_ptr).value.str_0 as *mut ::core::ffi::c_void);
-    }
-}
+use php_zend_helpers::zval_ptr_dtor_str;
+
 #[inline(always)]
 unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
     if ((*ref_0).gc.u.type_info
@@ -7982,20 +7976,8 @@ unsafe extern "C" fn zval_get_double(mut op: *const zval) -> ::core::ffi::c_doub
         zval_get_double_func(op as *const zval)
     };
 }
-#[inline(always)]
-unsafe extern "C" fn zval_get_tmp_string(
-    mut op: *mut zval,
-    mut tmp: *mut *mut zend_string,
-) -> *mut zend_string {
-    if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-    {
-        *tmp = ::core::ptr::null_mut::<zend_string>();
-        return (*op).value.str_0 as *mut zend_string;
-    } else {
-        *tmp = zval_get_string_func(op as *mut zval);
-        return *tmp;
-    };
-}
+use php_zend_helpers::zval_get_tmp_string;
+
 use php_zend_helpers::zend_tmp_string_release;
 
 #[inline(always)]
@@ -8262,18 +8244,8 @@ unsafe extern "C" fn zend_unwrap_reference(mut op: *mut zval) {
         }
     };
 }
-#[inline(always)]
-unsafe extern "C" fn zend_object_release(mut obj: *mut zend_object) {
-    if zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t {
-        zend_objects_store_del(obj);
-    } else if ((*(obj as *mut zend_refcounted)).gc.u.type_info
-        & (0xfffffc00 as uint32_t
-            | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int)
-                << 0 as ::core::ffi::c_int) as uint32_t) == 0 as uint32_t)
-    {
-        gc_possible_root(obj as *mut zend_refcounted);
-    }
-}
+use php_zend_helpers::zend_object_release;
+
 pub const LC_CTYPE: ::core::ffi::c_int = __LC_CTYPE;
 pub const SCHAR_MIN: ::core::ffi::c_int = -__SCHAR_MAX__ - 1 as ::core::ffi::c_int;
 pub const E_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int)

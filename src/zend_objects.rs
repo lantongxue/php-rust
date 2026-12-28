@@ -519,14 +519,8 @@ unsafe extern "C" fn i_zval_ptr_dtor(mut zval_ptr: *mut zval) {
         }
     }
 }
-#[inline(always)]
-unsafe extern "C" fn zval_ptr_dtor_str(mut zval_ptr: *mut zval) {
-    if crate::zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero()
-        && zval_delref_p(zval_ptr) == 0
-    {
-        _efree((*zval_ptr).value.str_0 as *mut ::core::ffi::c_void);
-    }
-}
+use php_zend_helpers::zval_ptr_dtor_str;
+
 #[inline(always)]
 unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
     if ((*ref_0).gc.u.type_info
@@ -550,30 +544,10 @@ unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
         gc_possible_root(ref_0);
     }
 }
-#[inline(always)]
-unsafe extern "C" fn zend_object_release(mut obj: *mut zend_object) {
-    if zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t {
-        zend_objects_store_del(obj);
-    } else if ((*(obj as *mut zend_refcounted)).gc.u.type_info
-        & (0xfffffc00 as uint32_t
-            | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
-                as uint32_t)
-        == 0 as uint32_t)
-    {
-        gc_possible_root(obj as *mut zend_refcounted);
-    }
-}
-#[inline(always)]
-unsafe extern "C" fn zend_object_properties_size(mut ce: *mut zend_class_entry) -> size_t {
-    return (::core::mem::size_of::<zval>() as size_t).wrapping_mul(
-        ((*ce).default_properties_count
-            - (if crate::zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_USE_GUARDS as uint32_t) {
-                0 as ::core::ffi::c_int
-            } else {
-                1 as ::core::ffi::c_int
-            })) as size_t,
-    );
-}
+use php_zend_helpers::zend_object_release;
+
+use php_zend_helpers::zend_object_properties_size;
+
 #[inline]
 unsafe extern "C" fn zend_get_property_info_for_slot_self(
     mut obj: *mut zend_object,
