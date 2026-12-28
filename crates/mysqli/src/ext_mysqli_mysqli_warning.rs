@@ -1056,11 +1056,8 @@ use php_zend_helpers::zend_string_init;
 
 use php_zend_helpers::zval_ptr_dtor_str;
 
-#[inline]
-unsafe extern "C" fn php_mysqli_fetch_object(mut obj: *mut zend_object) -> *mut mysqli_object {
-    return (obj as *mut ::core::ffi::c_char).offset(-(16 as ::core::ffi::c_ulong as isize))
-        as *mut mysqli_object;
-}
+use php_zend_helpers::php_mysqli_fetch_object;
+
 #[no_mangle]
 pub unsafe extern "C" fn php_clear_warnings(mut w: *mut MYSQLI_WARNING) {
     let mut n: *mut MYSQLI_WARNING = ::core::ptr::null_mut::<MYSQLI_WARNING>();

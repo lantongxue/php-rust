@@ -384,13 +384,8 @@ use php_zend_helpers::zend_string_alloc;
 use php_zend_helpers::zend_string_init;
 
 pub const QuantumRange: Quantum = 65535 as ::core::ffi::c_int as Quantum;
-#[inline]
-unsafe extern "C" fn php_imagickpixel_fetch_object(
-    mut obj: *mut zend_object,
-) -> *mut php_imagickpixel_object {
-    return (obj as *mut ::core::ffi::c_char)
-        .offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut php_imagickpixel_object;
-}
+use php_zend_helpers::php_imagickpixel_fetch_object;
+
 #[no_mangle]
 pub unsafe extern "C" fn zim_ImagickPixel_getHSL(
     mut execute_data: *mut zend_execute_data,

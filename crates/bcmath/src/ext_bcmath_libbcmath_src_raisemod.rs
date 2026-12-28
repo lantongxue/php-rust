@@ -108,8 +108,5 @@ pub unsafe extern "C" fn bc_raisemod(
     return OK;
 }
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn bc_copy_num(mut num: bc_num) -> bc_num {
-    (*num).n_refs = (*num).n_refs.wrapping_add(1);
-    return num;
-}
+use php_zend_helpers::bc_copy_num;
+

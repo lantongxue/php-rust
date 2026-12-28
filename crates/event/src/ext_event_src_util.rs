@@ -435,11 +435,8 @@ pub const PF_INET6: ::core::ffi::c_int = 10;
 pub const AF_UNIX: ::core::ffi::c_int = PF_UNIX;
 pub const AF_INET: ::core::ffi::c_int = PF_INET;
 pub const AF_INET6: ::core::ffi::c_int = PF_INET6;
-#[inline]
-unsafe extern "C" fn socket_from_obj(mut obj: *mut zend_object) -> *mut php_socket {
-    return (obj as *mut ::core::ffi::c_char)
-        .offset(-(32 as ::core::ffi::c_ulong as isize)) as *mut php_socket;
-}
+use php_zend_helpers::socket_from_obj;
+
 #[no_mangle]
 pub unsafe extern "C" fn php_event_zval_to_fd(mut pfd: *mut zval) -> php_socket_t {
     let mut file_desc: php_socket_t = -(1 as php_socket_t);

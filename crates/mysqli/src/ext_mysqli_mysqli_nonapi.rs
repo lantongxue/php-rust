@@ -1293,11 +1293,8 @@ use php_zend_helpers::zend_string_release_ex;
 use php_zend_helpers::zval_ptr_dtor_nogc;
 
 pub const MYSQLND_VERSION_ID: ::core::ffi::c_int = PHP_VERSION_ID;
-#[inline]
-unsafe extern "C" fn php_mysqli_fetch_object(mut obj: *mut zend_object) -> *mut mysqli_object {
-    return (obj as *mut ::core::ffi::c_char).offset(-(16 as ::core::ffi::c_ulong as isize))
-        as *mut mysqli_object;
-}
+use php_zend_helpers::php_mysqli_fetch_object;
+
 pub const MYSQLI_STORE_RESULT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const MYSQLI_USE_RESULT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const MYSQLI_ASYNC: ::core::ffi::c_int = 8 as ::core::ffi::c_int;

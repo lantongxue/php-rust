@@ -342,40 +342,12 @@ pub const EVDNS_BASE_DISABLE_WHEN_INACTIVE: ::core::ffi::c_int = 0x8000
     as ::core::ffi::c_int;
 pub const EVDNS_BASE_NAMESERVERS_NO_DEFAULT: ::core::ffi::c_int = 0x10000
     as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn php_event_base_fetch_object(
-    mut obj: *mut zend_object,
-) -> *mut php_event_base_t {
-    return if !obj.is_null() {
-        (obj as *mut ::core::ffi::c_char).offset(-(32 as ::core::ffi::c_ulong as isize))
-            as *mut php_event_base_t
-    } else {
-        ::core::ptr::null_mut::<php_event_base_t>()
-    };
-}
-#[inline(always)]
-unsafe extern "C" fn php_event_dns_base_fetch_object(
-    mut obj: *mut zend_object,
-) -> *mut php_event_dns_base_t {
-    return if !obj.is_null() {
-        (obj as *mut ::core::ffi::c_char).offset(-(24 as ::core::ffi::c_ulong as isize))
-            as *mut php_event_dns_base_t
-    } else {
-        ::core::ptr::null_mut::<php_event_dns_base_t>()
-    };
-}
-#[inline(always)]
-unsafe extern "C" fn php_event_release_base(mut base_obj: *mut zend_object) {
-    let mut b: *mut php_event_base_t = php_event_base_fetch_object(base_obj);
-    (*b).bound_events = (*b).bound_events.wrapping_sub(1);
-    if (*b).bound_events == 0 && !(*b).deferred.is_null()
-        && php_zend_type_core::flags_any_set(zval_gc_flags((*base_obj).gc.u.type_info), IS_OBJ_FREE_CALLED as uint32_t)
-    {
-        event_base_free((*b).deferred);
-        (*b).deferred = ::core::ptr::null_mut::<event_base>();
-    }
-    zend_object_release(base_obj);
-}
+use php_zend_helpers::php_event_base_fetch_object;
+
+use php_zend_helpers::php_event_dns_base_fetch_object;
+
+use php_zend_helpers::php_event_release_base;
+
 #[inline(always)]
 unsafe extern "C" fn php_event_bind_base_obj(
     mut slot: *mut *mut zend_object,

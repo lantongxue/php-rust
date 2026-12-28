@@ -798,17 +798,8 @@ pub static mut event_ssl_context_property_entries: [php_event_property_entry_t; 
     write_func: None,
     get_ptr_ptr_func: None,
 }; 3];
-#[inline(always)]
-unsafe extern "C" fn php_event_buffer_fetch_object(
-    mut obj: *mut zend_object,
-) -> *mut php_event_buffer_t {
-    return if !obj.is_null() {
-        (obj as *mut ::core::ffi::c_char).offset(-(24 as ::core::ffi::c_ulong as isize))
-            as *mut php_event_buffer_t
-    } else {
-        ::core::ptr::null_mut::<php_event_buffer_t>()
-    };
-}
+use php_zend_helpers::php_event_buffer_fetch_object;
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

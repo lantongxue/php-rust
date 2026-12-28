@@ -289,11 +289,8 @@ use php_zend_helpers::zend_string_alloc;
 
 use php_zend_helpers::zend_string_init;
 
-#[inline]
-unsafe extern "C" fn socket_from_obj(mut obj: *mut zend_object) -> *mut php_socket {
-    return (obj as *mut ::core::ffi::c_char)
-        .offset(-(32 as ::core::ffi::c_ulong as isize)) as *mut php_socket;
-}
+use php_zend_helpers::socket_from_obj;
+
 #[no_mangle]
 pub unsafe extern "C" fn zim_EventUtil___construct(
     mut execute_data: *mut zend_execute_data,

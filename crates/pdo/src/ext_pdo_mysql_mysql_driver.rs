@@ -1463,21 +1463,8 @@ use php_zend_helpers::zval_try_get_string;
 pub const PDO_DRIVER_API: ::core::ffi::c_int = 20240423 as ::core::ffi::c_int;
 pub const PDO_ERR_NONE: [::core::ffi::c_char; 6] =
     unsafe { ::core::mem::transmute::<[u8; 6], [::core::ffi::c_char; 6]>(*b"00000\0") };
-#[inline]
-unsafe extern "C" fn pdo_attr_lval(
-    mut options: *mut zval,
-    mut option_name: ::core::ffi::c_uint,
-    mut defval: zend_long,
-) -> zend_long {
-    let mut v: *mut zval = ::core::ptr::null_mut::<zval>();
-    if php_zend_type_core::ptr_is_present(options.is_null()) && {
-        v = zend_hash_index_find((*options).value.arr, option_name as zend_ulong) as *mut zval;
-        php_zend_type_core::ptr_is_present(v.is_null())
-    } {
-        return zval_get_long(v);
-    }
-    return defval;
-}
+use php_zend_helpers::pdo_attr_lval;
+
 #[inline]
 unsafe extern "C" fn pdo_attr_strval(
     mut options: *mut zval,

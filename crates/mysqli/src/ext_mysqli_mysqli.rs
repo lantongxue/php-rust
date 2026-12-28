@@ -3360,11 +3360,8 @@ pub unsafe extern "C" fn php_mysqli_fetch_into_hash(
         }
     }
 }
-#[inline]
-unsafe extern "C" fn php_mysqli_fetch_object(mut obj: *mut zend_object) -> *mut mysqli_object {
-    return (obj as *mut ::core::ffi::c_char).offset(-(16 as ::core::ffi::c_ulong as isize))
-        as *mut mysqli_object;
-}
+use php_zend_helpers::php_mysqli_fetch_object;
+
 pub const MYSQLI_STORE_RESULT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const MYSQLI_USE_RESULT: zend_long = 1 as zend_long;
 pub const MYSQLI_ASSOC: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

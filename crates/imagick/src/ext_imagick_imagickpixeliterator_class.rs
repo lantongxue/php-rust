@@ -264,20 +264,10 @@ pub const IS_ARRAY_EX: ::core::ffi::c_int = IS_ARRAY
     | IS_TYPE_COLLECTABLE << Z_TYPE_FLAGS_SHIFT;
 use php_zend_helpers::add_next_index_zval;
 
-#[inline]
-unsafe extern "C" fn php_imagick_fetch_object(
-    mut obj: *mut zend_object,
-) -> *mut php_imagick_object {
-    return (obj as *mut ::core::ffi::c_char)
-        .offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut php_imagick_object;
-}
-#[inline]
-unsafe extern "C" fn php_imagickpixel_fetch_object(
-    mut obj: *mut zend_object,
-) -> *mut php_imagickpixel_object {
-    return (obj as *mut ::core::ffi::c_char)
-        .offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut php_imagickpixel_object;
-}
+use php_zend_helpers::php_imagick_fetch_object;
+
+use php_zend_helpers::php_imagickpixel_fetch_object;
+
 #[inline]
 unsafe extern "C" fn php_imagickpixeliterator_fetch_object(
     mut obj: *mut zend_object,

@@ -4607,3 +4607,798 @@ pub type _zend_ssa_type_constraint = php_zend_layout::ZendSsaTypeConstraint<zend
 // support decls copied from TU definitions (round 114)
 pub type zend_ssa_negative_lat = _zend_ssa_negative_lat;
 pub type _zend_ssa_negative_lat = ::core::ffi::c_uint;
+
+pub unsafe extern "C" fn bc_copy_num(mut num: bc_num) -> bc_num {
+    (*num).n_refs = (*num).n_refs.wrapping_add(1);
+    return num;
+}
+
+pub unsafe extern "C" fn php_event_base_fetch_object(
+    mut obj: *mut zend_object,
+) -> *mut php_event_base_t {
+    return if !obj.is_null() {
+        (obj as *mut ::core::ffi::c_char).offset(-(32 as ::core::ffi::c_ulong as isize))
+            as *mut php_event_base_t
+    } else {
+        ::core::ptr::null_mut::<php_event_base_t>()
+    };
+}
+
+pub unsafe extern "C" fn pdo_attr_lval(
+    mut options: *mut zval,
+    mut option_name: ::core::ffi::c_uint,
+    mut defval: zend_long,
+) -> zend_long {
+    let mut v: *mut zval = ::core::ptr::null_mut::<zval>();
+    if php_zend_type_core::ptr_is_present(options.is_null())
+        && {
+            v = zend_hash_index_find((*options).value.arr, option_name as zend_ulong)
+                as *mut zval;
+            php_zend_type_core::ptr_is_present(v.is_null())
+        }
+    {
+        return zval_get_long(v);
+    }
+    return defval;
+}
+
+pub unsafe extern "C" fn php_event_free_callback(mut cb: *mut php_event_callback_t) {
+    if !(zval_get_type(&raw mut (*cb).func_name) as ::core::ffi::c_int == IS_UNDEF) {
+        zval_ptr_dtor(&raw mut (*cb).func_name);
+    }
+}
+
+pub unsafe extern "C" fn php_event_copy_callback(
+    mut cb: *mut php_event_callback_t,
+    mut zcb: *mut zval,
+) {
+    let mut _z1: *mut zval = &raw mut (*cb).func_name;
+    let mut _z2: *const zval = zcb;
+    let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
+    let mut _t: uint32_t = (*_z2).u1.type_info;
+    (*_z1).value.counted = _gc;
+    (*_z1).u1.type_info = _t;
+    if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
+        zend_gc_addref(&raw mut (*_gc).gc);
+    }
+    (*cb).fci_cache = empty_fcall_info_cache;
+}
+
+pub unsafe extern "C" fn php_imagickpixel_fetch_object(
+    mut obj: *mut zend_object,
+) -> *mut php_imagickpixel_object {
+    return (obj as *mut ::core::ffi::c_char)
+        .offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut php_imagickpixel_object;
+}
+
+pub unsafe extern "C" fn redis_strncmp(
+    mut s1: *const ::core::ffi::c_char,
+    mut s2: *const ::core::ffi::c_char,
+    mut n: size_t,
+) -> ::core::ffi::c_int {
+    return strncmp(s1, s2, n);
+}
+
+pub unsafe extern "C" fn redis_cmd_free(mut cmd: *mut RedisCmd) {
+    redis_cmd_free_ex(cmd, 0 as ::core::ffi::c_int);
+}
+
+pub unsafe extern "C" fn php_event_buffer_fetch_object(
+    mut obj: *mut zend_object,
+) -> *mut php_event_buffer_t {
+    return if !obj.is_null() {
+        (obj as *mut ::core::ffi::c_char).offset(-(24 as ::core::ffi::c_ulong as isize))
+            as *mut php_event_buffer_t
+    } else {
+        ::core::ptr::null_mut::<php_event_buffer_t>()
+    };
+}
+
+pub unsafe extern "C" fn php_event_replace_callback(
+    mut cb: *mut php_event_callback_t,
+    mut zcb: *mut zval,
+) {
+    php_event_free_callback(cb);
+    php_event_copy_callback(cb, zcb);
+}
+
+pub unsafe extern "C" fn php_event_release_base(mut base_obj: *mut zend_object) {
+    let mut b: *mut php_event_base_t = php_event_base_fetch_object(base_obj);
+    (*b).bound_events = (*b).bound_events.wrapping_sub(1);
+    if (*b).bound_events == 0 && !(*b).deferred.is_null()
+        && php_zend_type_core::flags_any_set(zval_gc_flags((*base_obj).gc.u.type_info), IS_OBJ_FREE_CALLED as uint32_t)
+    {
+        event_base_free((*b).deferred);
+        (*b).deferred = ::core::ptr::null_mut::<event_base>();
+    }
+    zend_object_release(base_obj);
+}
+
+pub unsafe extern "C" fn php_event_ssl_context_fetch_object(
+    mut obj: *mut zend_object,
+) -> *mut php_event_ssl_context_t {
+    return if !obj.is_null() {
+        (obj as *mut ::core::ffi::c_char).offset(-(32 as ::core::ffi::c_ulong as isize))
+            as *mut php_event_ssl_context_t
+    } else {
+        ::core::ptr::null_mut::<php_event_ssl_context_t>()
+    };
+}
+
+pub unsafe extern "C" fn socket_from_obj(mut obj: *mut zend_object) -> *mut php_socket {
+    return (obj as *mut ::core::ffi::c_char)
+        .offset(-(32 as ::core::ffi::c_ulong as isize)) as *mut php_socket;
+}
+
+pub unsafe extern "C" fn php_mysqli_fetch_object(mut obj: *mut zend_object) -> *mut mysqli_object {
+    return (obj as *mut ::core::ffi::c_char).offset(-(16 as ::core::ffi::c_ulong as isize))
+        as *mut mysqli_object;
+}
+
+pub unsafe extern "C" fn php_random_engine_from_obj(
+    mut object: *mut zend_object,
+) -> *mut php_random_engine {
+    return (object as *mut ::core::ffi::c_char).offset(-(16 as ::core::ffi::c_ulong as isize))
+        as *mut php_random_engine;
+}
+
+pub unsafe extern "C" fn phpredis_zval_object(mut zv: *mut zval) -> *mut zend_object {
+    return (*zv).value.obj as *mut zend_object;
+}
+
+pub unsafe extern "C" fn xdebug_vector_element_get(
+    mut v: *mut xdebug_vector,
+    mut index: size_t,
+) -> *mut ::core::ffi::c_void {
+    if php_zend_type_core::ptr_is_absent(v.is_null()) || index >= (*v).count {
+        return NULL;
+    }
+    return ((*v).data as *mut ::core::ffi::c_char)
+        .offset(index.wrapping_mul((*v).element_size) as isize)
+        as *mut ::core::ffi::c_void;
+}
+
+pub unsafe extern "C" fn php_event_dns_base_fetch_object(
+    mut obj: *mut zend_object,
+) -> *mut php_event_dns_base_t {
+    return if !obj.is_null() {
+        (obj as *mut ::core::ffi::c_char).offset(-(24 as ::core::ffi::c_ulong as isize))
+            as *mut php_event_dns_base_t
+    } else {
+        ::core::ptr::null_mut::<php_event_dns_base_t>()
+    };
+}
+
+pub unsafe extern "C" fn php_event_http_req_fetch_object(
+    mut obj: *mut zend_object,
+) -> *mut php_event_http_req_t {
+    return if !obj.is_null() {
+        (obj as *mut ::core::ffi::c_char).offset(-(112 as ::core::ffi::c_ulong as isize))
+            as *mut php_event_http_req_t
+    } else {
+        ::core::ptr::null_mut::<php_event_http_req_t>()
+    };
+}
+
+pub unsafe extern "C" fn php_imagick_fetch_object(
+    mut obj: *mut zend_object,
+) -> *mut php_imagick_object {
+    return (obj as *mut ::core::ffi::c_char)
+        .offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut php_imagick_object;
+}
+
+pub unsafe extern "C" fn mb_convert_buf_add3(
+    mut out: *mut ::core::ffi::c_uchar,
+    mut c1: ::core::ffi::c_char,
+    mut c2: ::core::ffi::c_char,
+    mut c3: ::core::ffi::c_char,
+) -> *mut ::core::ffi::c_uchar {
+    let fresh3 = out;
+    out = out.offset(1);
+    *fresh3 = c1 as ::core::ffi::c_uchar;
+    let fresh4 = out;
+    out = out.offset(1);
+    *fresh4 = c2 as ::core::ffi::c_uchar;
+    let fresh5 = out;
+    out = out.offset(1);
+    *fresh5 = c3 as ::core::ffi::c_uchar;
+    return out;
+}
+
+pub unsafe extern "C" fn mysqlnd_set_string(
+    mut buf: *mut MYSQLND_STRING,
+    mut string: *const ::core::ffi::c_char,
+    mut len: size_t,
+) {
+    if php_zend_type_core::ptr_is_present((*buf).s.is_null()) {
+        mysqlnd_allocator
+            .m_efree
+            .expect("non-null function pointer")((*buf).s as *mut ::core::ffi::c_void);
+        (*buf).s = ::core::ptr::null_mut::<::core::ffi::c_char>();
+        (*buf).l = 0 as size_t;
+    }
+    if php_zend_type_core::ptr_is_present(string.is_null()) {
+        (*buf).s = mysqlnd_allocator
+            .m_pestrndup
+            .expect("non-null function pointer")(
+            string, len, false
+        );
+        (*buf).l = len;
+    }
+}
+
+pub unsafe extern "C" fn php_pdo_dbh_fetch_inner(mut obj: *mut zend_object) -> *mut pdo_dbh_t {
+    return (*((obj as *mut ::core::ffi::c_char).offset(-(8 as ::core::ffi::c_ulong as isize))
+        as *mut pdo_dbh_object_t))
+        .inner;
+}
+
+pub unsafe extern "C" fn phar_validate_alias(
+    mut alias: *const ::core::ffi::c_char,
+    mut alias_len: size_t,
+) -> bool {
+    return !(!memchr(alias as *const ::core::ffi::c_void, '/' as i32, alias_len)
+        .is_null()
+        || !memchr(alias as *const ::core::ffi::c_void, '\\' as i32, alias_len).is_null()
+        || !memchr(alias as *const ::core::ffi::c_void, ':' as i32, alias_len).is_null()
+        || !memchr(alias as *const ::core::ffi::c_void, ';' as i32, alias_len).is_null()
+        || !memchr(alias as *const ::core::ffi::c_void, '\n' as i32, alias_len).is_null()
+        || !memchr(alias as *const ::core::ffi::c_void, '\r' as i32, alias_len)
+            .is_null());
+}
+
+pub unsafe extern "C" fn phar_set_inode(mut entry: *mut phar_entry_info) {
+    let mut tmp: [::core::ffi::c_char; 4096] = [0; 4096];
+    let mut tmp_len: size_t = 0;
+    let mut len1: size_t = 0;
+    let mut len2: size_t = 0;
+    tmp_len = if (4096 as size_t)
+        < (*(*entry).filename).len.wrapping_add((*(*entry).phar).fname_len as size_t)
+    {
+        4096 as size_t
+    } else {
+        (*(*entry).filename).len.wrapping_add((*(*entry).phar).fname_len as size_t)
+    };
+    len1 = if ((*(*entry).phar).fname_len as size_t) < tmp_len {
+        (*(*entry).phar).fname_len as size_t
+    } else {
+        tmp_len
+    };
+    if !(*(*entry).phar).fname.is_null() {
+        memcpy(
+            &raw mut tmp as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
+            (*(*entry).phar).fname as *const ::core::ffi::c_void,
+            len1,
+        );
+    }
+    len2 = if tmp_len.wrapping_sub(len1) < (*(*entry).filename).len {
+        tmp_len.wrapping_sub(len1)
+    } else {
+        (*(*entry).filename).len
+    };
+    memcpy(
+        (&raw mut tmp as *mut ::core::ffi::c_char).offset(len1 as isize)
+            as *mut ::core::ffi::c_void,
+        &raw mut (*(*entry).filename).val as *mut ::core::ffi::c_char
+            as *const ::core::ffi::c_void,
+        len2,
+    );
+    (*entry).inode = zend_hash_func(&raw mut tmp as *mut ::core::ffi::c_char, tmp_len)
+        as ::core::ffi::c_ushort;
+}
+
+pub unsafe extern "C" fn redis_cmd_ctx_free(mut ctx: RedisCmdCtx) {
+    if ctx.dtor.is_some() {
+        ctx.dtor.expect("non-null function pointer")(ctx.c2rust_unnamed.ptr);
+    }
+}
+
+pub unsafe extern "C" fn redis_class_deny_serialization(mut ce: *mut zend_class_entry) {}
+
+pub unsafe extern "C" fn bc_partial_convert_to_vector(
+    mut n: *const ::core::ffi::c_char,
+    mut len: size_t,
+) -> BC_VECTOR {
+    if len == BC_VECTOR_SIZE as size_t {
+        return bc_parse_chunk_chars(
+            n.offset(-(BC_VECTOR_SIZE as isize)).offset(1 as ::core::ffi::c_int as isize),
+        );
+    }
+    let mut num: BC_VECTOR = 0 as BC_VECTOR;
+    let mut digit_base_value: BC_VECTOR = 1 as BC_VECTOR;
+    let mut i: size_t = 0 as size_t;
+    while i < len {
+        num = num.wrapping_add((*n as BC_VECTOR).wrapping_mul(digit_base_value));
+        digit_base_value = digit_base_value.wrapping_mul(BASE as BC_VECTOR);
+        n = n.offset(-1);
+        i = i.wrapping_add(1);
+    }
+    return num;
+}
+
+pub unsafe extern "C" fn bc_convert_to_vector(
+    mut n_vector: *mut BC_VECTOR,
+    mut nend: *const ::core::ffi::c_char,
+    mut nlen: size_t,
+) {
+    let mut i: size_t = 0 as size_t;
+    while php_zend_type_core::value_is_positive(nlen) {
+        let mut len: size_t = if 8 as size_t > nlen { nlen } else { 8 as size_t };
+        *n_vector.offset(i as isize) = bc_partial_convert_to_vector(nend, len);
+        nend = nend.offset(-(len as isize));
+        nlen = nlen.wrapping_sub(len);
+        i = i.wrapping_add(1);
+    }
+}
+
+pub unsafe extern "C" fn bc_convert_vector_to_char(
+    mut vector: *const BC_VECTOR,
+    mut nptr: *mut ::core::ffi::c_char,
+    mut nend: *mut ::core::ffi::c_char,
+    mut arr_size: size_t,
+) {
+    let mut i: size_t = 0 as size_t;
+    while i < arr_size.wrapping_sub(1 as size_t) {
+        bc_write_bcd_representation(
+            (*vector.offset(i as isize)).wrapping_div(10000 as BC_VECTOR) as uint32_t,
+            nend.offset(-(7 as ::core::ffi::c_int as isize)),
+        );
+        bc_write_bcd_representation(
+            (*vector.offset(i as isize)).wrapping_rem(10000 as BC_VECTOR) as uint32_t,
+            nend.offset(-(3 as ::core::ffi::c_int as isize)),
+        );
+        nend = nend.offset(-(8 as ::core::ffi::c_int as isize));
+        i = i.wrapping_add(1);
+    }
+    let mut last: BC_VECTOR = *vector.offset(i as isize);
+    while nend >= nptr {
+        let fresh0 = nend;
+        nend = nend.offset(-1);
+        *fresh0 = last.wrapping_rem(BASE as BC_VECTOR) as ::core::ffi::c_char;
+        last = last.wrapping_div(BASE as BC_VECTOR);
+    }
+}
+
+pub unsafe extern "C" fn zend_string_safe_frealloc(
+    mut s: *mut zend_string,
+    mut n: size_t,
+    mut m: size_t,
+    mut l: size_t,
+    mut persistent: bool,
+    mut fallible: bool,
+) -> *mut zend_string {
+    let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
+        if zend_gc_refcount(&raw mut (*s).gc) == 1 as uint32_t {
+            ret = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
+                _safe_realloc(
+                    s as *mut ::core::ffi::c_void,
+                    n,
+                    m,
+                    (24 as size_t)
+                        .wrapping_add(l)
+                        .wrapping_add(1 as size_t)
+                        .wrapping_add(8 as ::core::ffi::c_int as size_t)
+                        .wrapping_sub(1 as size_t)
+                        & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
+                )
+            } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
+                _safe_ferealloc(
+                    s as *mut ::core::ffi::c_void,
+                    n,
+                    m,
+                    (24 as size_t)
+                        .wrapping_add(l)
+                        .wrapping_add(1 as size_t)
+                        .wrapping_add(8 as ::core::ffi::c_int as size_t)
+                        .wrapping_sub(1 as size_t)
+                        & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
+                )
+            } else {
+                _safe_erealloc(
+                    s as *mut ::core::ffi::c_void,
+                    n,
+                    m,
+                    (24 as size_t)
+                        .wrapping_add(l)
+                        .wrapping_add(1 as size_t)
+                        .wrapping_add(8 as ::core::ffi::c_int as size_t)
+                        .wrapping_sub(1 as size_t)
+                        & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
+                )
+            }) as *mut zend_string;
+            if (if false {
+                fallible as ::core::ffi::c_int
+            } else {
+                1 as ::core::ffi::c_int
+            }) != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
+            {
+                return ::core::ptr::null_mut::<zend_string>();
+            }
+            (*ret).len = n.wrapping_mul(m).wrapping_add(l);
+            zend_string_forget_hash_val(ret);
+            return ret;
+        }
+    }
+    ret = zend_string_safe_falloc(n, m, l, persistent, fallible);
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
+    {
+        return ::core::ptr::null_mut::<zend_string>();
+    }
+    memcpy(
+        &raw mut (*ret).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
+        &raw mut (*s).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
+        (if n.wrapping_mul(m).wrapping_add(l) < (*s).len {
+            n.wrapping_mul(m).wrapping_add(l)
+        } else {
+            (*s).len
+        })
+            .wrapping_add(1 as size_t),
+    );
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
+        zend_gc_delref(&raw mut (*s).gc);
+    }
+    return ret;
+}
+
+pub unsafe extern "C" fn zend_parse_arg_number(
+    mut arg: *mut zval,
+    mut dest: *mut *mut zval,
+    mut check_null: bool,
+    mut arg_num: uint32_t,
+) -> bool {
+    if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int
+        || zval_get_type(arg) as ::core::ffi::c_int == 5 as ::core::ffi::c_int)
+    {
+        *dest = arg;
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
+        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
+    {
+        *dest = ::core::ptr::null_mut::<zval>();
+    } else {
+        return zend_parse_arg_number_slow(arg, dest, arg_num);
+    }
+    return true;
+}
+
+
+
+
+
+
+
+
+// support decls copied from TU definitions (round 114)
+pub const BASE: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
+pub type BC_VECTOR = uint64_t;
+pub const BC_VECTOR_SIZE: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
+pub const ERANGE: ::core::ffi::c_int = 34 as ::core::ffi::c_int;
+pub const IS_OBJ_FREE_CALLED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
+    << 9 as ::core::ffi::c_int;
+pub type MYSQLND_STRING = st_mysqlnd_string;
+pub type RedisCmd = php_zend_layout::Rediscmd<RedisSock, smart_string, RedisCmdCtx>;
+pub type RedisCmdCtx = php_zend_layout::Rediscmdctx<C2RustUnnamed_15, RedisCmdCtxDtor>;
+pub type Scanner = _Scanner;
+pub const TIMELIB_ERR_NUMBER_OUT_OF_RANGE: ::core::ffi::c_int = 0x226
+    as ::core::ffi::c_int;
+pub const TIMELIB_ERR_UNEXPECTED_DATA: ::core::ffi::c_int = 0x207 as ::core::ffi::c_int;
+pub const TIMELIB_UNSET: ::core::ffi::c_int = -(9999999 as ::core::ffi::c_int);
+pub const Z_TYPE_FLAGS_MASK: ::core::ffi::c_int = 0xff00 as ::core::ffi::c_int;
+extern "C" {
+    fn __errno_location() -> *mut ::core::ffi::c_int;
+}
+extern "C" {
+    fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
+}
+pub type bc_num = *mut bc_struct;
+extern "C" {
+    fn bc_parse_chunk_chars(str: *const ::core::ffi::c_char) -> BC_VECTOR;
+}
+extern "C" {
+    fn bc_write_bcd_representation(value: uint32_t, str: *mut ::core::ffi::c_char);
+}
+pub type event_base = php_zend_layout::EventBase;
+extern "C" {
+    fn event_base_free(_: *mut event_base);
+}
+pub type mysqli_object = _mysqli_object;
+pub type pdo_dbh_object_t = _pdo_dbh_object_t;
+pub type pdo_dbh_t = _pdo_dbh_t;
+pub type phar_entry_info = _phar_entry_info;
+pub type php_event_base_t = _php_event_base_t;
+pub type php_event_buffer_t = _php_event_buffer_t;
+pub type php_event_callback_t = _php_event_callback_t;
+pub type php_event_dns_base_t = _php_event_dns_base_t;
+pub type php_event_http_req_t = php_zend_layout::PhpEventHttpReq<zval, HashTable, evhttp_request, php_event_callback_t, zend_object>;
+pub type php_event_ssl_context_t = _php_event_ssl_context_t;
+pub type php_imagick_object = _php_imagick_object;
+pub type php_imagickpixel_object = _php_imagickpixel_object;
+pub type php_random_engine = _php_random_engine;
+pub type php_socket = php_zend_layout::PhpSocket<zval, PHP_SOCKET, zend_object>;
+extern "C" {
+    fn redis_cmd_free_ex(cmd: *mut RedisCmd, free_ctx: ::core::ffi::c_int);
+}
+extern "C" {
+    fn strncmp(
+        __s1: *const ::core::ffi::c_char,
+        __s2: *const ::core::ffi::c_char,
+        __n: size_t,
+    ) -> ::core::ffi::c_int;
+}
+pub type timelib_long = int64_t;
+pub type timelib_lookup_table = _timelib_lookup_table;
+pub type timelib_relunit = _timelib_relunit;
+pub type timelib_sll = ::core::ffi::c_longlong;
+extern "C" {
+    fn timelib_strcasecmp(
+        s1: *const ::core::ffi::c_char,
+        s2: *const ::core::ffi::c_char,
+    ) -> ::core::ffi::c_int;
+}
+pub type timelib_ull = ::core::ffi::c_ulonglong;
+pub type xdebug_vector = _xdebug_vector;
+extern "C" {
+    fn zend_hash_func(str: *const ::core::ffi::c_char, len: size_t) -> zend_ulong;
+}
+extern "C" {
+    fn zend_parse_arg_number_slow(arg: *mut zval, dest: *mut *mut zval, arg_num: uint32_t) -> bool;
+}
+extern "C" {
+    fn zval_ptr_dtor(zval_ptr: *mut zval);
+}
+pub type uint64_t = __uint64_t;
+pub type st_mysqlnd_string = php_zend_layout::StMysqlndString;
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V8<RedisCtxMode>;
+pub type RedisCmdCtxDtor = php_zend_layout::RedisCmdCtxDtor;
+pub type _Scanner = php_zend_layout::Scanner<uchar, timelib_error_container, timelib_time, timelib_tzdb>;
+pub type bc_struct = php_zend_layout::BcStruct<sign>;
+pub type _mysqli_object = php_zend_layout::MysqliObject<HashTable, zend_object>;
+pub type _pdo_dbh_object_t = php_zend_layout::PdoDbhObject<pdo_dbh_t, zend_object>;
+pub type _phar_entry_info = php_zend_layout::PharEntryInfo<zend_string, phar_metadata_tracker, phar_fp_type, php_stream, phar_archive_data>;
+pub type _php_event_base_t = php_zend_layout::PhpEventBase<HashTable, event_base, zend_object>;
+pub type _php_event_buffer_t = php_zend_layout::PhpEventBuffer<HashTable, evbuffer, zend_object>;
+pub type _php_event_callback_t = php_zend_layout::PhpEventCallback<zval, zend_fcall_info_cache>;
+pub type _php_event_dns_base_t = php_zend_layout::PhpEventDnsBase<HashTable, evdns_base, zend_object>;
+pub type evhttp_request = php_zend_layout::EvhttpRequest;
+pub type _php_event_ssl_context_t = php_zend_layout::PhpEventSslContext<HashTable, SSL_CTX, zend_object>;
+pub type _php_imagick_object = php_zend_layout::PhpImagickObject<MagickWand, zend_object>;
+pub type _php_imagickpixel_object = php_zend_layout::PhpImagickpixelObject<PixelWand, zend_object>;
+pub type _php_random_engine = php_zend_layout::PhpRandomEngine<php_random_algo_with_state, zend_object>;
+pub type PHP_SOCKET = ::core::ffi::c_int;
+pub type int64_t = __int64_t;
+pub type _timelib_lookup_table = php_zend_layout::TimelibLookupTable;
+pub type _timelib_relunit = php_zend_layout::TimelibRelunit;
+pub type _xdebug_vector = php_zend_layout::XdebugVector;
+pub type C2RustUnnamed_24 = php_zend_layout::C2rustunnamed24V2<__pid_t, __uid_t>;
+pub type C2RustUnnamed_23 = php_zend_layout::C2rustunnamed23V2<__sigval_t>;
+pub type C2RustUnnamed_22 = php_zend_layout::C2rustunnamed22V4<__pid_t, __uid_t, __sigval_t>;
+pub type C2RustUnnamed_21 = php_zend_layout::C2rustunnamed21V4<__pid_t, __uid_t, __clock_t>;
+pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V3<C2RustUnnamed_19>;
+pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V5;
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V9;
+pub type uchar = ::core::ffi::c_uchar;
+pub type timelib_error_container = _timelib_error_container;
+pub type timelib_time = _timelib_time;
+pub type timelib_tzdb = _timelib_tzdb;
+pub type sign = ::core::ffi::c_uint;
+pub type phar_metadata_tracker = _phar_metadata_tracker;
+pub type phar_fp_type = ::core::ffi::c_uint;
+pub type phar_archive_data = _phar_archive_data;
+pub type evbuffer = php_zend_layout::Evbuffer;
+pub type evdns_base = php_zend_layout::EvdnsBase;
+pub type SSL_CTX = ssl_ctx_st;
+pub type MagickWand = _MagickWand;
+pub type PixelWand = _PixelWand;
+pub type php_random_algo_with_state = _php_random_algo_with_state;
+pub type __int64_t = i64;
+pub type __pid_t = ::core::ffi::c_int;
+pub type __uid_t = ::core::ffi::c_uint;
+pub type __sigval_t = sigval;
+pub type __clock_t = ::core::ffi::c_long;
+pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V3<C2RustUnnamed_20, __uint32_t>;
+pub type _timelib_error_container = php_zend_layout::TimelibErrorContainer<timelib_error_message>;
+pub type _timelib_time = php_zend_layout::TimelibTime<timelib_sll, timelib_tzinfo, timelib_rel_time>;
+pub type _timelib_tzdb = php_zend_layout::TimelibTzdb<timelib_tzdb_index_entry>;
+pub type _phar_metadata_tracker = php_zend_layout::PharMetadataTracker<zend_string, zval>;
+pub type _phar_archive_data = php_zend_layout::PharArchiveData<HashTable, php_stream, phar_metadata_tracker>;
+pub type ssl_ctx_st = php_zend_layout::SslCtxSt;
+pub type _MagickWand = php_zend_layout::Magickwand;
+pub type _PixelWand = php_zend_layout::Pixelwand;
+pub type _php_random_algo_with_state = php_zend_layout::PhpRandomAlgoWithState<php_random_algo>;
+pub type sigval = php_zend_layout::Sigval;
+pub type C2RustUnnamed_20 = php_zend_layout::C2rustunnamed20V4;
+pub type timelib_error_message = _timelib_error_message;
+pub type timelib_tzinfo = _timelib_tzinfo;
+pub type timelib_rel_time = _timelib_rel_time;
+pub type timelib_tzdb_index_entry = _timelib_tzdb_index_entry;
+pub type php_random_algo = _php_random_algo;
+pub type _timelib_error_message = php_zend_layout::TimelibErrorMessage;
+pub type _timelib_tzinfo = php_zend_layout::TimelibTzinfo<C2RustUnnamed_18, C2RustUnnamed_17, ttinfo, tlinfo, tlocinfo, timelib_posix_str>;
+pub type _timelib_rel_time = php_zend_layout::TimelibRelTime<C2RustUnnamed_19, timelib_sll>;
+pub type _timelib_tzdb_index_entry = php_zend_layout::TimelibTzdbIndexEntry;
+pub type _php_random_algo = php_zend_layout::PhpRandomAlgo<HashTable, php_random_result>;
+pub type ttinfo = _ttinfo;
+pub type tlinfo = _tlinfo;
+pub type tlocinfo = _tlocinfo;
+pub type timelib_posix_str = _timelib_posix_str;
+pub type php_random_result = _php_random_result;
+pub type _ttinfo = php_zend_layout::Ttinfo;
+pub type _tlinfo = php_zend_layout::Tlinfo;
+pub type _tlocinfo = php_zend_layout::Tlocinfo;
+pub type _timelib_posix_str = php_zend_layout::TimelibPosixStr<timelib_sll, timelib_posix_trans_info>;
+pub type _php_random_result = php_zend_layout::PhpRandomResult;
+pub type timelib_posix_trans_info = _timelib_posix_trans_info;
+pub type _timelib_posix_trans_info = php_zend_layout::TimelibPosixTransInfo<C2RustUnnamed_15>;
+
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct RedisSock {
+    pub type_0: RedisSockType,
+    pub stream: *mut php_stream,
+    pub host: *mut zend_string,
+    pub port: ::core::ffi::c_int,
+    pub user: *mut zend_string,
+    pub pass: *mut zend_string,
+    pub context: *mut HashTable,
+    pub timeout: ::core::ffi::c_double,
+    pub read_timeout: ::core::ffi::c_double,
+    pub retry_interval: ::core::ffi::c_long,
+    pub max_retries: ::core::ffi::c_int,
+    pub backoff: RedisBackoff,
+    pub status: redis_sock_status,
+    pub persistent: zend_bool,
+    pub watching: zend_bool,
+    pub persistent_id: *mut zend_string,
+    pub subs: [*mut HashTable; 3],
+    pub serializer: redis_serializer,
+    pub pack_ignore_numbers: zend_bool,
+    pub compression: ::core::ffi::c_int,
+    pub compression_level: ::core::ffi::c_int,
+    pub dbNumber: ::core::ffi::c_long,
+    pub prefix: *mut zend_string,
+    pub hello: RedisHello,
+    pub mode: ::core::ffi::c_short,
+    pub reply_callback: *mut fold_item,
+    pub reply_callback_count: size_t,
+    pub reply_callback_capacity: size_t,
+    pub pipeline_cmd: smart_string,
+    pub err: *mut zend_string,
+    pub scan: ::core::ffi::c_int,
+    pub readonly: zend_bool,
+    pub reply_literal: zend_bool,
+    pub null_mbulk_as_null: zend_bool,
+    pub tcp_keepalive: zend_bool,
+    pub txBytes: size_t,
+    pub rxBytes: size_t,
+    pub flags: uint8_t,
+}
+
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct _pdo_dbh_t {
+    pub methods: *const pdo_dbh_methods,
+    pub driver_data: *mut ::core::ffi::c_void,
+    pub username: *mut ::core::ffi::c_char,
+    pub password: *mut ::core::ffi::c_char,
+                            pub is_persistent_auto_commit_is_closed_alloc_own_columns_in_txn_stringify: [u8; 1],
+    pub skip_param_evt: uint8_t,
+    pub error_mode: uint8_t,
+    pub oracle_nulls: uint8_t,
+    pub native_case: uint8_t,
+    pub desired_case: uint8_t,
+    pub max_escaped_char_length: uint8_t,
+    pub data_source: *const ::core::ffi::c_char,
+    pub data_source_len: size_t,
+    pub error_code: pdo_error_type,
+    pub default_fetch_type: uint16_t,
+    pub persistent_id: *const ::core::ffi::c_char,
+    pub persistent_id_len: size_t,
+    pub refcount: uint32_t,
+    pub cls_methods: [*mut HashTable; 2],
+    pub driver: *mut pdo_driver_t,
+    pub def_stmt_ce: *mut zend_class_entry,
+    pub def_stmt_ctor_args: zval,
+    pub query_stmt: *mut pdo_stmt_t,
+    pub query_stmt_obj: *mut zend_object,
+}
+extern "C" {
+    static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
+    static mut timelib_month_lookup: [timelib_lookup_table; 0];
+    static mut timelib_relunit_lookup: [timelib_relunit; 0];
+}
+
+// support decls copied from TU definitions (round 114)
+pub type RedisBackoff = php_zend_layout::Redisbackoff;
+pub type RedisHello = php_zend_layout::Redishello<zend_string>;
+pub type RedisSockType = ::core::ffi::c_uint;
+pub type fold_item = php_zend_layout::FoldItem<FailableResultCallback, RedisCmdCtx>;
+pub type pdo_dbh_methods = php_zend_layout::PdoDbhMethods<pdo_dbh_close_func, pdo_dbh_prepare_func, pdo_dbh_do_func, pdo_dbh_quote_func, pdo_dbh_txn_func, pdo_dbh_set_attr_func, pdo_dbh_last_id_func, pdo_dbh_fetch_error_func, pdo_dbh_get_attr_func, pdo_dbh_check_liveness_func, pdo_dbh_get_driver_methods_func, pdo_dbh_request_shutdown, pdo_dbh_get_gc_func, pdo_dbh_sql_scanner>;
+pub type pdo_driver_t = php_zend_layout::PdoDriver<zval, pdo_dbh_t>;
+pub type pdo_error_type = [::core::ffi::c_char; 6];
+pub type pdo_stmt_t = _pdo_stmt_t;
+pub type redis_serializer = ::core::ffi::c_uint;
+pub type redis_sock_status = ::core::ffi::c_int;
+pub type st_mysqlnd_allocator_methods = php_zend_layout::StMysqlndAllocatorMethods;
+pub type uint16_t = __uint16_t;
+pub type zend_bool = bool;
+pub type FailableResultCallback = php_zend_layout::FailableResultCallback<zend_execute_data, zval, RedisSock, RedisCmdCtx>;
+pub type pdo_dbh_close_func = php_zend_layout::PdoDbhCloseFunc<pdo_dbh_t>;
+pub type pdo_dbh_prepare_func = php_zend_layout::PdoDbhPrepareFunc<pdo_dbh_t, zend_string, pdo_stmt_t, zval>;
+pub type pdo_dbh_do_func = php_zend_layout::PdoDbhDoFunc<pdo_dbh_t, zend_string>;
+pub type pdo_dbh_quote_func = php_zend_layout::PdoDbhQuoteFunc<pdo_dbh_t, zend_string, pdo_param_type>;
+pub type pdo_dbh_txn_func = php_zend_layout::PdoDbhTxnFunc<pdo_dbh_t>;
+pub type pdo_dbh_set_attr_func = php_zend_layout::PdoDbhSetAttrFunc<pdo_dbh_t, zval>;
+pub type pdo_dbh_last_id_func = php_zend_layout::PdoDbhLastIdFunc<pdo_dbh_t, zend_string>;
+pub type pdo_dbh_fetch_error_func = php_zend_layout::PdoDbhFetchErrorFunc<pdo_dbh_t, pdo_stmt_t, zval>;
+pub type pdo_dbh_get_attr_func = php_zend_layout::PdoDbhGetAttrFunc<pdo_dbh_t, zval>;
+pub type pdo_dbh_check_liveness_func = php_zend_layout::PdoDbhCheckLivenessFunc<pdo_dbh_t>;
+pub type pdo_dbh_get_driver_methods_func = php_zend_layout::PdoDbhGetDriverMethodsFunc<pdo_dbh_t, zend_function_entry>;
+pub type pdo_dbh_request_shutdown = php_zend_layout::PdoDbhRequestShutdown<pdo_dbh_t>;
+pub type pdo_dbh_get_gc_func = php_zend_layout::PdoDbhGetGcFunc<pdo_dbh_t, zend_get_gc_buffer>;
+pub type pdo_dbh_sql_scanner = php_zend_layout::PdoDbhSqlScanner<pdo_scanner_t>;
+pub type pdo_param_type = ::core::ffi::c_uint;
+pub type zend_function_entry = php_zend_layout::NominalFunctionEntry;
+pub type pdo_scanner_t = _pdo_scanner_t;
+pub type NominalFunctionEntry = php_zend_layout::NominalFunctionEntry;
+pub type _pdo_scanner_t = php_zend_layout::PdoScanner;
+
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct _pdo_stmt_t {
+    pub methods: *const pdo_stmt_methods,
+    pub driver_data: *mut ::core::ffi::c_void,
+    pub error_code: pdo_error_type,
+                            pub executed_in_fetch_supports_placeholders_in_param_event_execute_incomplete_reserved: [u8; 2],
+    pub bound_params: *mut HashTable,
+    pub bound_param_map: *mut HashTable,
+    pub bound_columns: *mut HashTable,
+    pub columns: *mut pdo_column_data,
+    pub column_count: int32_t,
+    pub default_fetch_type: pdo_fetch_type,
+    pub fetch: C2RustUnnamed_15,
+    pub lazy_object_ref: *mut zend_object,
+    pub dbh: *mut pdo_dbh_t,
+    pub database_object_handle: *mut zend_object,
+    pub row_count: zend_long,
+    pub query_string: *mut zend_string,
+    pub active_query_string: *mut zend_string,
+    pub named_rewrite_template: *const ::core::ffi::c_char,
+    pub std: zend_object,
+}
+
+// support decls copied from TU definitions (round 114)
+pub type pdo_column_data = php_zend_layout::PdoColumnData<zend_string>;
+pub type pdo_fetch_type = ::core::ffi::c_uint;
+pub type pdo_stmt_methods = php_zend_layout::PdoStmtMethods<pdo_stmt_dtor_func, pdo_stmt_execute_func, pdo_stmt_fetch_func, pdo_stmt_describe_col_func, pdo_stmt_get_col_data_func, pdo_stmt_param_hook_func, pdo_stmt_set_attr_func, pdo_stmt_get_attr_func, pdo_stmt_get_column_meta_func, pdo_stmt_next_rowset_func, pdo_stmt_cursor_closer_func>;
+pub type pdo_stmt_dtor_func = php_zend_layout::PdoStmtDtorFunc<pdo_stmt_t>;
+pub type pdo_stmt_execute_func = php_zend_layout::PdoStmtExecuteFunc<pdo_stmt_t>;
+pub type pdo_stmt_fetch_func = php_zend_layout::PdoStmtFetchFunc<pdo_stmt_t, pdo_fetch_orientation>;
+pub type pdo_stmt_describe_col_func = php_zend_layout::PdoStmtDescribeColFunc<pdo_stmt_t>;
+pub type pdo_stmt_get_col_data_func = php_zend_layout::PdoStmtGetColDataFunc<pdo_stmt_t, zval, pdo_param_type>;
+pub type pdo_stmt_param_hook_func = php_zend_layout::PdoStmtParamHookFunc<pdo_stmt_t, pdo_bound_param_data, pdo_param_event>;
+pub type pdo_stmt_set_attr_func = php_zend_layout::PdoStmtSetAttrFunc<pdo_stmt_t, zval>;
+pub type pdo_stmt_get_attr_func = php_zend_layout::PdoStmtGetAttrFunc<pdo_stmt_t, zval>;
+pub type pdo_stmt_get_column_meta_func = php_zend_layout::PdoStmtGetColumnMetaFunc<pdo_stmt_t, zval>;
+pub type pdo_stmt_next_rowset_func = php_zend_layout::PdoStmtNextRowsetFunc<pdo_stmt_t>;
+pub type pdo_stmt_cursor_closer_func = php_zend_layout::PdoStmtCursorCloserFunc<pdo_stmt_t>;
+pub type pdo_fetch_orientation = ::core::ffi::c_uint;
+pub type pdo_bound_param_data = php_zend_layout::PdoBoundParamData<zend_string, zval, pdo_stmt_t, pdo_param_type>;
+pub type pdo_param_event = ::core::ffi::c_uint;
+
+
+// support decls copied from TU definitions (round 114)
+pub type RedisCtxMode = ::core::ffi::c_uint;
+pub const TIMELIB_MAX_ERRORS: ::core::ffi::c_int = 1000 as ::core::ffi::c_int;
+extern "C" {
+    fn _estrdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
+}
+
+
+// support decls copied from TU definitions (round 114)
+extern "C" {
+    fn _erealloc(
+        ptr: *mut ::core::ffi::c_void,
+        size: size_t,
+    ) -> *mut ::core::ffi::c_void;
+}

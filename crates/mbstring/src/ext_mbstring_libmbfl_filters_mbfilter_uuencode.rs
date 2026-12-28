@@ -166,24 +166,8 @@ use php_zend_helpers::mb_convert_buf_add;
 
 use php_zend_helpers::mb_convert_buf_add2;
 
-#[inline]
-unsafe extern "C" fn mb_convert_buf_add3(
-    mut out: *mut ::core::ffi::c_uchar,
-    mut c1: ::core::ffi::c_char,
-    mut c2: ::core::ffi::c_char,
-    mut c3: ::core::ffi::c_char,
-) -> *mut ::core::ffi::c_uchar {
-    let fresh3 = out;
-    out = out.offset(1);
-    *fresh3 = c1 as ::core::ffi::c_uchar;
-    let fresh4 = out;
-    out = out.offset(1);
-    *fresh4 = c2 as ::core::ffi::c_uchar;
-    let fresh5 = out;
-    out = out.offset(1);
-    *fresh5 = c3 as ::core::ffi::c_uchar;
-    return out;
-}
+use php_zend_helpers::mb_convert_buf_add3;
+
 #[inline]
 unsafe extern "C" fn mb_convert_buf_add4(
     mut out: *mut ::core::ffi::c_uchar,

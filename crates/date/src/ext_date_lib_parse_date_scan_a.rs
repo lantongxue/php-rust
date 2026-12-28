@@ -7922,6 +7922,7 @@ unsafe extern "C" fn alloc_error_message(
     *count = *count + 1;
     return (*messages).offset(fresh0 as isize);
 }
+
 unsafe extern "C" fn add_warning(
     mut s: *mut Scanner,
     mut error_code: ::core::ffi::c_int,
@@ -7986,6 +7987,7 @@ unsafe extern "C" fn add_error(
     }) as ::core::ffi::c_char;
     (*message).message = _estrdup(error);
 }
+
 unsafe extern "C" fn timelib_meridian(
     mut ptr: *mut *const ::core::ffi::c_char,
     mut h: timelib_sll,
@@ -8091,6 +8093,7 @@ unsafe extern "C" fn timelib_string(mut s: *mut Scanner) -> *mut ::core::ffi::c_
     );
     return tmp;
 }
+
 unsafe extern "C" fn timelib_get_nr_ex(
     mut ptr: *mut *const ::core::ffi::c_char,
     mut max_length: ::core::ffi::c_int,
@@ -8159,6 +8162,7 @@ unsafe extern "C" fn timelib_get_nr_ex(
     _efree(str as *mut ::core::ffi::c_void);
     return tmp_nr;
 }
+
 unsafe extern "C" fn timelib_get_nr(
     mut ptr: *mut *const ::core::ffi::c_char,
     mut max_length: ::core::ffi::c_int,
@@ -8169,6 +8173,7 @@ unsafe extern "C" fn timelib_get_nr(
         ::core::ptr::null_mut::<::core::ffi::c_int>(),
     );
 }
+
 unsafe extern "C" fn timelib_skip_day_suffix(mut ptr: *mut *const ::core::ffi::c_char) {
     let mut current_block_1: u64;
     if *(*__ctype_b_loc())
@@ -8395,6 +8400,7 @@ unsafe extern "C" fn timelib_get_signed_nr(
     _efree(str as *mut ::core::ffi::c_void);
     return tmp_nr as timelib_ull;
 }
+
 unsafe extern "C" fn timelib_lookup_month(
     mut ptr: *mut *const ::core::ffi::c_char,
 ) -> timelib_long {
@@ -8444,6 +8450,7 @@ unsafe extern "C" fn timelib_lookup_month(
     _efree(word as *mut ::core::ffi::c_void);
     return value;
 }
+
 unsafe extern "C" fn timelib_get_month(
     mut ptr: *mut *const ::core::ffi::c_char,
 ) -> timelib_long {
@@ -8502,6 +8509,7 @@ unsafe extern "C" fn timelib_eat_spaces(mut ptr: *mut *const ::core::ffi::c_char
         }
     };
 }
+
 unsafe extern "C" fn timelib_lookup_relunit(
     mut ptr: *mut *const ::core::ffi::c_char,
 ) -> *const timelib_relunit {
@@ -8558,6 +8566,7 @@ unsafe extern "C" fn timelib_lookup_relunit(
     _efree(word as *mut ::core::ffi::c_void);
     return value;
 }
+
 unsafe extern "C" fn add_with_overflow(
     mut s: *mut Scanner,
     mut e: *mut timelib_sll,

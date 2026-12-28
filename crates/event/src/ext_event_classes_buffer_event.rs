@@ -521,36 +521,12 @@ unsafe extern "C" fn php_event_init_callback(mut cb: *mut php_event_callback_t) 
     (*cb).func_name.u1.type_info = IS_UNDEF as uint32_t;
     (*cb).fci_cache = empty_fcall_info_cache;
 }
-#[inline(always)]
-unsafe extern "C" fn php_event_free_callback(mut cb: *mut php_event_callback_t) {
-    if !(zval_get_type(&raw mut (*cb).func_name) as ::core::ffi::c_int == IS_UNDEF) {
-        zval_ptr_dtor(&raw mut (*cb).func_name);
-    }
-}
-#[inline(always)]
-unsafe extern "C" fn php_event_copy_callback(
-    mut cb: *mut php_event_callback_t,
-    mut zcb: *mut zval,
-) {
-    let mut _z1: *mut zval = &raw mut (*cb).func_name;
-    let mut _z2: *const zval = zcb;
-    let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
-    let mut _t: uint32_t = (*_z2).u1.type_info;
-    (*_z1).value.counted = _gc;
-    (*_z1).u1.type_info = _t;
-    if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc).gc);
-    }
-    (*cb).fci_cache = empty_fcall_info_cache;
-}
-#[inline(always)]
-unsafe extern "C" fn php_event_replace_callback(
-    mut cb: *mut php_event_callback_t,
-    mut zcb: *mut zval,
-) {
-    php_event_free_callback(cb);
-    php_event_copy_callback(cb, zcb);
-}
+use php_zend_helpers::php_event_free_callback;
+
+use php_zend_helpers::php_event_copy_callback;
+
+use php_zend_helpers::php_event_replace_callback;
+
 #[inline(always)]
 unsafe extern "C" fn php_event_copy_zval(mut zdst: *mut zval, mut zsrc: *mut zval) {
     if !zsrc.is_null() {
@@ -576,28 +552,10 @@ unsafe extern "C" fn php_event_replace_zval(mut zdst: *mut zval, mut zsrc: *mut 
         php_event_copy_zval(zdst, zsrc);
     }
 }
-#[inline(always)]
-unsafe extern "C" fn php_event_base_fetch_object(
-    mut obj: *mut zend_object,
-) -> *mut php_event_base_t {
-    return if !obj.is_null() {
-        (obj as *mut ::core::ffi::c_char).offset(-(32 as ::core::ffi::c_ulong as isize))
-            as *mut php_event_base_t
-    } else {
-        ::core::ptr::null_mut::<php_event_base_t>()
-    };
-}
-#[inline(always)]
-unsafe extern "C" fn php_event_buffer_fetch_object(
-    mut obj: *mut zend_object,
-) -> *mut php_event_buffer_t {
-    return if !obj.is_null() {
-        (obj as *mut ::core::ffi::c_char).offset(-(24 as ::core::ffi::c_ulong as isize))
-            as *mut php_event_buffer_t
-    } else {
-        ::core::ptr::null_mut::<php_event_buffer_t>()
-    };
-}
+use php_zend_helpers::php_event_base_fetch_object;
+
+use php_zend_helpers::php_event_buffer_fetch_object;
+
 #[inline(always)]
 unsafe extern "C" fn php_event_bevent_fetch_object(
     mut obj: *mut zend_object,
@@ -609,29 +567,10 @@ unsafe extern "C" fn php_event_bevent_fetch_object(
         ::core::ptr::null_mut::<php_event_bevent_t>()
     };
 }
-#[inline(always)]
-unsafe extern "C" fn php_event_dns_base_fetch_object(
-    mut obj: *mut zend_object,
-) -> *mut php_event_dns_base_t {
-    return if !obj.is_null() {
-        (obj as *mut ::core::ffi::c_char).offset(-(24 as ::core::ffi::c_ulong as isize))
-            as *mut php_event_dns_base_t
-    } else {
-        ::core::ptr::null_mut::<php_event_dns_base_t>()
-    };
-}
-#[inline(always)]
-unsafe extern "C" fn php_event_release_base(mut base_obj: *mut zend_object) {
-    let mut b: *mut php_event_base_t = php_event_base_fetch_object(base_obj);
-    (*b).bound_events = (*b).bound_events.wrapping_sub(1);
-    if (*b).bound_events == 0 && !(*b).deferred.is_null()
-        && php_zend_type_core::flags_any_set(zval_gc_flags((*base_obj).gc.u.type_info), IS_OBJ_FREE_CALLED as uint32_t)
-    {
-        event_base_free((*b).deferred);
-        (*b).deferred = ::core::ptr::null_mut::<event_base>();
-    }
-    zend_object_release(base_obj);
-}
+use php_zend_helpers::php_event_dns_base_fetch_object;
+
+use php_zend_helpers::php_event_release_base;
+
 #[inline(always)]
 unsafe extern "C" fn php_event_base_zval_copy(mut dst: *mut zval, mut zbase: *mut zval) {
     let mut _z1: *mut zval = dst;
@@ -659,17 +598,8 @@ unsafe extern "C" fn php_event_base_zval_release(mut zv: *mut zval) {
         php_event_release_base(base_obj);
     }
 }
-#[inline(always)]
-unsafe extern "C" fn php_event_ssl_context_fetch_object(
-    mut obj: *mut zend_object,
-) -> *mut php_event_ssl_context_t {
-    return if !obj.is_null() {
-        (obj as *mut ::core::ffi::c_char).offset(-(32 as ::core::ffi::c_ulong as isize))
-            as *mut php_event_ssl_context_t
-    } else {
-        ::core::ptr::null_mut::<php_event_ssl_context_t>()
-    };
-}
+use php_zend_helpers::php_event_ssl_context_fetch_object;
+
 #[inline(always)]
 unsafe extern "C" fn get_base(mut bev: *mut php_event_bevent_t) -> *mut event_base {
     let mut b: *mut php_event_base_t = ::core::ptr::null_mut::<php_event_base_t>();

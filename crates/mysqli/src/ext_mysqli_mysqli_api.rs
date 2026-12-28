@@ -1298,11 +1298,8 @@ use php_zend_helpers::zend_string_ftruncate;
 use php_zend_helpers::zend_string_truncate;
 
 pub const TRANS_COR_NO_OPT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn php_mysqli_fetch_object(mut obj: *mut zend_object) -> *mut mysqli_object {
-    return (obj as *mut ::core::ffi::c_char).offset(-(16 as ::core::ffi::c_ulong as isize))
-        as *mut mysqli_object;
-}
+use php_zend_helpers::php_mysqli_fetch_object;
+
 #[no_mangle]
 pub unsafe extern "C" fn zif_mysqli_affected_rows(
     mut execute_data: *mut zend_execute_data,

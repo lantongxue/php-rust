@@ -306,17 +306,8 @@ pub const EV_TIMEOUT: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const EV_READ: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
 pub const EV_WRITE: ::core::ffi::c_int = 0x4 as ::core::ffi::c_int;
 pub const EV_SIGNAL: ::core::ffi::c_int = 0x8 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn php_event_base_fetch_object(
-    mut obj: *mut zend_object,
-) -> *mut php_event_base_t {
-    return if !obj.is_null() {
-        (obj as *mut ::core::ffi::c_char).offset(-(32 as ::core::ffi::c_ulong as isize))
-            as *mut php_event_base_t
-    } else {
-        ::core::ptr::null_mut::<php_event_base_t>()
-    };
-}
+use php_zend_helpers::php_event_base_fetch_object;
+
 #[inline(always)]
 unsafe extern "C" fn php_event_event_fetch_object(
     mut obj: *mut zend_object,

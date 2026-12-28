@@ -3243,28 +3243,8 @@ pub unsafe extern "C" fn mysqlnd_result_buffered_init(
     }
     return ret;
 }
-#[inline]
-unsafe extern "C" fn mysqlnd_set_string(
-    mut buf: *mut MYSQLND_STRING,
-    mut string: *const ::core::ffi::c_char,
-    mut len: size_t,
-) {
-    if php_zend_type_core::ptr_is_present((*buf).s.is_null()) {
-        mysqlnd_allocator
-            .m_efree
-            .expect("non-null function pointer")((*buf).s as *mut ::core::ffi::c_void);
-        (*buf).s = ::core::ptr::null_mut::<::core::ffi::c_char>();
-        (*buf).l = 0 as size_t;
-    }
-    if php_zend_type_core::ptr_is_present(string.is_null()) {
-        (*buf).s = mysqlnd_allocator
-            .m_pestrndup
-            .expect("non-null function pointer")(
-            string, len, false
-        );
-        (*buf).l = len;
-    }
-}
+use php_zend_helpers::mysqlnd_set_string;
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_long;
 

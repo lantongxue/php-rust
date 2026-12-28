@@ -6380,11 +6380,8 @@ pub unsafe extern "C" fn zim_BcMath_Number___unserialize(
         &raw mut (*(*bcmath_number_ce).name).val as *mut ::core::ffi::c_char,
     );
 }
-#[inline]
-unsafe extern "C" fn bc_copy_num(mut num: bc_num) -> bc_num {
-    (*num).n_refs = (*num).n_refs.wrapping_add(1);
-    return num;
-}
+use php_zend_helpers::bc_copy_num;
+
 pub const PHP_ROUND_HALF_UP: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const PHP_ROUND_HALF_DOWN: zend_long = 2 as zend_long;
 pub const PHP_ROUND_HALF_EVEN: zend_long = 3 as zend_long;

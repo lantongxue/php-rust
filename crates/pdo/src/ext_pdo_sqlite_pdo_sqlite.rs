@@ -1043,6 +1043,7 @@ unsafe extern "C" fn php_pdo_dbh_fetch_inner(mut obj: *mut zend_object) -> *mut 
         as *mut pdo_dbh_object_t))
         .inner;
 }
+
 static mut pdosqlite_ce: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 static mut pdo_sqlite_deps: [zend_module_dep; 2] = [

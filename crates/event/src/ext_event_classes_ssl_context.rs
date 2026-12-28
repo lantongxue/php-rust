@@ -373,17 +373,8 @@ pub const SSL_VERIFY_FAIL_IF_NO_PEER_CERT: ::core::ffi::c_int = 0x2
 pub const SSL_VERIFY_CLIENT_ONCE: ::core::ffi::c_int = 0x4 as ::core::ffi::c_int;
 pub const SSL_CTRL_SET_MIN_PROTO_VERSION: ::core::ffi::c_int = 123 as ::core::ffi::c_int;
 pub const SSL_CTRL_SET_MAX_PROTO_VERSION: ::core::ffi::c_int = 124 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn php_event_ssl_context_fetch_object(
-    mut obj: *mut zend_object,
-) -> *mut php_event_ssl_context_t {
-    return if !obj.is_null() {
-        (obj as *mut ::core::ffi::c_char).offset(-(32 as ::core::ffi::c_ulong as isize))
-            as *mut php_event_ssl_context_t
-    } else {
-        ::core::ptr::null_mut::<php_event_ssl_context_t>()
-    };
-}
+use php_zend_helpers::php_event_ssl_context_fetch_object;
+
 pub const X509_V_ERR_DEPTH_ZERO_SELF_SIGNED_CERT: ::core::ffi::c_int = 18
     as ::core::ffi::c_int;
 pub const X509_V_ERR_SELF_SIGNED_CERT_IN_CHAIN: ::core::ffi::c_int = 19

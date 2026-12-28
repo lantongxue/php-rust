@@ -356,75 +356,14 @@ pub unsafe extern "C" fn bc_raise_bc_exponent(
     bc_raise(base, exponent, result, scale);
 }
 pub const BC_VECTOR_SIZE: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn bc_partial_convert_to_vector(
-    mut n: *const ::core::ffi::c_char,
-    mut len: size_t,
-) -> BC_VECTOR {
-    if len == BC_VECTOR_SIZE as size_t {
-        return bc_parse_chunk_chars(
-            n.offset(-(BC_VECTOR_SIZE as isize)).offset(1 as ::core::ffi::c_int as isize),
-        );
-    }
-    let mut num: BC_VECTOR = 0 as BC_VECTOR;
-    let mut digit_base_value: BC_VECTOR = 1 as BC_VECTOR;
-    let mut i: size_t = 0 as size_t;
-    while i < len {
-        num = num.wrapping_add((*n as BC_VECTOR).wrapping_mul(digit_base_value));
-        digit_base_value = digit_base_value.wrapping_mul(BASE as BC_VECTOR);
-        n = n.offset(-1);
-        i = i.wrapping_add(1);
-    }
-    return num;
-}
-#[inline]
-unsafe extern "C" fn bc_convert_to_vector(
-    mut n_vector: *mut BC_VECTOR,
-    mut nend: *const ::core::ffi::c_char,
-    mut nlen: size_t,
-) {
-    let mut i: size_t = 0 as size_t;
-    while php_zend_type_core::value_is_positive(nlen) {
-        let mut len: size_t = if 8 as size_t > nlen { nlen } else { 8 as size_t };
-        *n_vector.offset(i as isize) = bc_partial_convert_to_vector(nend, len);
-        nend = nend.offset(-(len as isize));
-        nlen = nlen.wrapping_sub(len);
-        i = i.wrapping_add(1);
-    }
-}
-#[inline]
-unsafe extern "C" fn bc_convert_vector_to_char(
-    mut vector: *const BC_VECTOR,
-    mut nptr: *mut ::core::ffi::c_char,
-    mut nend: *mut ::core::ffi::c_char,
-    mut arr_size: size_t,
-) {
-    let mut i: size_t = 0 as size_t;
-    while i < arr_size.wrapping_sub(1 as size_t) {
-        bc_write_bcd_representation(
-            (*vector.offset(i as isize)).wrapping_div(10000 as BC_VECTOR) as uint32_t,
-            nend.offset(-(7 as ::core::ffi::c_int as isize)),
-        );
-        bc_write_bcd_representation(
-            (*vector.offset(i as isize)).wrapping_rem(10000 as BC_VECTOR) as uint32_t,
-            nend.offset(-(3 as ::core::ffi::c_int as isize)),
-        );
-        nend = nend.offset(-(8 as ::core::ffi::c_int as isize));
-        i = i.wrapping_add(1);
-    }
-    let mut last: BC_VECTOR = *vector.offset(i as isize);
-    while nend >= nptr {
-        let fresh0 = nend;
-        nend = nend.offset(-1);
-        *fresh0 = last.wrapping_rem(BASE as BC_VECTOR) as ::core::ffi::c_char;
-        last = last.wrapping_div(BASE as BC_VECTOR);
-    }
-}
+use php_zend_helpers::bc_partial_convert_to_vector;
+
+use php_zend_helpers::bc_convert_to_vector;
+
+use php_zend_helpers::bc_convert_vector_to_char;
+
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const BASE: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn bc_copy_num(mut num: bc_num) -> bc_num {
-    (*num).n_refs = (*num).n_refs.wrapping_add(1);
-    return num;
-}
+use php_zend_helpers::bc_copy_num;
+

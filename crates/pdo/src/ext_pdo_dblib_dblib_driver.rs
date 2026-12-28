@@ -751,24 +751,8 @@ use php_zend_helpers::zend_string_init;
 use php_zend_helpers::zval_get_long;
 
 pub const PDO_DRIVER_API: ::core::ffi::c_int = 20240423 as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn pdo_attr_lval(
-    mut options: *mut zval,
-    mut option_name: ::core::ffi::c_uint,
-    mut defval: zend_long,
-) -> zend_long {
-    let mut v: *mut zval = ::core::ptr::null_mut::<zval>();
-    if php_zend_type_core::ptr_is_present(options.is_null())
-        && {
-            v = zend_hash_index_find((*options).value.arr, option_name as zend_ulong)
-                as *mut zval;
-            php_zend_type_core::ptr_is_present(v.is_null())
-        }
-    {
-        return zval_get_long(v);
-    }
-    return defval;
-}
+use php_zend_helpers::pdo_attr_lval;
+
 pub const DBVERSION_46: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const DBVERSION_100: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const DBVERSION_42: ::core::ffi::c_int = 3 as ::core::ffi::c_int;

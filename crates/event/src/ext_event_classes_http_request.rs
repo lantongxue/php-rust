@@ -407,33 +407,10 @@ use php_zend_helpers::zend_string_init;
 use php_zend_helpers::zend_string_release;
 
 pub const TRUE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn php_event_copy_callback(
-    mut cb: *mut php_event_callback_t,
-    mut zcb: *mut zval,
-) {
-    let mut _z1: *mut zval = &raw mut (*cb).func_name;
-    let mut _z2: *const zval = zcb;
-    let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
-    let mut _t: uint32_t = (*_z2).u1.type_info;
-    (*_z1).value.counted = _gc;
-    (*_z1).u1.type_info = _t;
-    if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc).gc);
-    }
-    (*cb).fci_cache = empty_fcall_info_cache;
-}
-#[inline(always)]
-unsafe extern "C" fn php_event_buffer_fetch_object(
-    mut obj: *mut zend_object,
-) -> *mut php_event_buffer_t {
-    return if !obj.is_null() {
-        (obj as *mut ::core::ffi::c_char).offset(-(24 as ::core::ffi::c_ulong as isize))
-            as *mut php_event_buffer_t
-    } else {
-        ::core::ptr::null_mut::<php_event_buffer_t>()
-    };
-}
+use php_zend_helpers::php_event_copy_callback;
+
+use php_zend_helpers::php_event_buffer_fetch_object;
+
 #[inline(always)]
 unsafe extern "C" fn php_event_bevent_fetch_object(
     mut obj: *mut zend_object,
@@ -456,17 +433,8 @@ unsafe extern "C" fn php_event_http_conn_fetch_object(
         ::core::ptr::null_mut::<php_event_http_conn_t>()
     };
 }
-#[inline(always)]
-unsafe extern "C" fn php_event_http_req_fetch_object(
-    mut obj: *mut zend_object,
-) -> *mut php_event_http_req_t {
-    return if !obj.is_null() {
-        (obj as *mut ::core::ffi::c_char).offset(-(112 as ::core::ffi::c_ulong as isize))
-            as *mut php_event_http_req_t
-    } else {
-        ::core::ptr::null_mut::<php_event_http_req_t>()
-    };
-}
+use php_zend_helpers::php_event_http_req_fetch_object;
+
 #[inline(always)]
 unsafe extern "C" fn _get_http_req_headers(
     mut http_req: *const php_event_http_req_t,

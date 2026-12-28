@@ -1181,13 +1181,8 @@ pub const LC_NUMERIC: ::core::ffi::c_int = __LC_NUMERIC;
 pub const IMAGICK_LC_NUMERIC_LOCALE: [::core::ffi::c_char; 2] = unsafe {
     ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"C\0")
 };
-#[inline]
-unsafe extern "C" fn php_imagickpixel_fetch_object(
-    mut obj: *mut zend_object,
-) -> *mut php_imagickpixel_object {
-    return (obj as *mut ::core::ffi::c_char)
-        .offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut php_imagickpixel_object;
-}
+use php_zend_helpers::php_imagickpixel_fetch_object;
+
 #[no_mangle]
 pub unsafe extern "C" fn php_imagick_progress_monitor(
     mut text: *const ::core::ffi::c_char,

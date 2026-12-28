@@ -150,24 +150,8 @@ use php_zend_helpers::mb_convert_buf_add;
 
 use php_zend_helpers::mb_convert_buf_add2;
 
-#[inline]
-unsafe extern "C" fn mb_convert_buf_add3(
-    mut out: *mut ::core::ffi::c_uchar,
-    mut c1: ::core::ffi::c_char,
-    mut c2: ::core::ffi::c_char,
-    mut c3: ::core::ffi::c_char,
-) -> *mut ::core::ffi::c_uchar {
-    let fresh3 = out;
-    out = out.offset(1);
-    *fresh3 = c1 as ::core::ffi::c_uchar;
-    let fresh4 = out;
-    out = out.offset(1);
-    *fresh4 = c2 as ::core::ffi::c_uchar;
-    let fresh5 = out;
-    out = out.offset(1);
-    *fresh5 = c3 as ::core::ffi::c_uchar;
-    return out;
-}
+use php_zend_helpers::mb_convert_buf_add3;
+
 static mut mbfl_encoding_qprint_aliases: [*const ::core::ffi::c_char; 2] = [
     b"qprint\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),

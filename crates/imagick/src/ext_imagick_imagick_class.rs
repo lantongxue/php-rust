@@ -2905,13 +2905,8 @@ pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
 use php_zend_helpers::zend_hash_num_elements;
 
 pub const QuantumRange: Quantum = 65535 as ::core::ffi::c_int as Quantum;
-#[inline]
-unsafe extern "C" fn php_imagick_fetch_object(
-    mut obj: *mut zend_object,
-) -> *mut php_imagick_object {
-    return (obj as *mut ::core::ffi::c_char)
-        .offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut php_imagick_object;
-}
+use php_zend_helpers::php_imagick_fetch_object;
+
 #[inline]
 unsafe extern "C" fn php_imagickdraw_fetch_object(
     mut obj: *mut zend_object,
@@ -2919,13 +2914,8 @@ unsafe extern "C" fn php_imagickdraw_fetch_object(
     return (obj as *mut ::core::ffi::c_char)
         .offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut php_imagickdraw_object;
 }
-#[inline]
-unsafe extern "C" fn php_imagickpixel_fetch_object(
-    mut obj: *mut zend_object,
-) -> *mut php_imagickpixel_object {
-    return (obj as *mut ::core::ffi::c_char)
-        .offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut php_imagickpixel_object;
-}
+use php_zend_helpers::php_imagickpixel_fetch_object;
+
 #[inline]
 unsafe extern "C" fn php_imagickkernel_fetch_object(
     mut obj: *mut zend_object,

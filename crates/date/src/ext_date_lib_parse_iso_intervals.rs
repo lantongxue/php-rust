@@ -173,8 +173,8 @@ unsafe extern "C" fn add_error(mut s: *mut Scanner, mut error: *const ::core::ff
 unsafe extern "C" fn timelib_string(mut s: *mut Scanner) -> *mut ::core::ffi::c_char {
     let mut tmp: *mut ::core::ffi::c_char = _ecalloc(
         1 as size_t,
-        ((*s).cur.offset_from((*s).tok) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
-            as size_t,
+        ((*s).cur.offset_from((*s).tok) as ::core::ffi::c_long
+            + 1 as ::core::ffi::c_long) as size_t,
     ) as *mut ::core::ffi::c_char;
     memcpy(
         tmp as *mut ::core::ffi::c_void,
@@ -183,6 +183,7 @@ unsafe extern "C" fn timelib_string(mut s: *mut Scanner) -> *mut ::core::ffi::c_
     );
     return tmp;
 }
+
 unsafe extern "C" fn timelib_get_nr(
     mut ptr: *mut *const ::core::ffi::c_char,
     mut max_length: ::core::ffi::c_int,
