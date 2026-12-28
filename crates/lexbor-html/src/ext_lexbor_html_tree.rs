@@ -752,7 +752,7 @@ use php_lexbor_helpers::lexbor_hash_entry_str;
 use php_lexbor_helpers::lexbor_array_obj_length;
 
 #[inline]
-unsafe extern "C" fn lexbor_array_obj_last(
+unsafe fn lexbor_array_obj_last(
     mut array: *mut lexbor_array_obj_t,
 ) -> *mut ::core::ffi::c_void {
     if php_zend_type_core::value_is_zero((*array).length) {
@@ -1274,7 +1274,7 @@ unsafe extern "C" fn lxb_html_tree_open_elements_pop(
     return lexbor_array_pop((*tree).open_elements) as *mut lxb_dom_node_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_open_elements_insert_after(
+unsafe fn lxb_html_tree_open_elements_insert_after(
     mut tree: *mut lxb_html_tree_t,
     mut node: *mut lxb_dom_node_t,
     mut idx: size_t,
@@ -1286,7 +1286,7 @@ unsafe extern "C" fn lxb_html_tree_open_elements_insert_after(
     );
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_active_formatting_insert(
+unsafe fn lxb_html_tree_active_formatting_insert(
     mut tree: *mut lxb_html_tree_t,
     mut node: *mut lxb_dom_node_t,
     mut idx: size_t,
@@ -1305,7 +1305,7 @@ unsafe extern "C" fn lxb_html_tree_active_formatting_remove(
     lexbor_array_delete((*tree).active_formatting, idx, 1 as size_t);
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_template_insertion_current(
+unsafe fn lxb_html_tree_template_insertion_current(
     mut tree: *mut lxb_html_tree_t,
 ) -> lxb_html_tree_insertion_mode_f {
     if lexbor_array_obj_length((*tree).template_insertion_modes) == 0 as size_t {
@@ -1546,7 +1546,7 @@ pub unsafe extern "C" fn lxb_html_tree_construction_dispatcher(
     }
     return lxb_html_tree_insertion_mode_foreign_content(tree, token);
 }
-unsafe extern "C" fn lxb_html_tree_insertion_mode(
+unsafe fn lxb_html_tree_insertion_mode(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> lxb_status_t {

@@ -6045,7 +6045,7 @@ pub unsafe extern "C" fn lxb_css_value_hue_sr(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-unsafe extern "C" fn lxb_css_value_color_hex_sr(
+unsafe fn lxb_css_value_color_hex_sr(
     mut hex: *const lxb_css_value_color_hex_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
@@ -6156,7 +6156,7 @@ unsafe extern "C" fn lxb_css_value_color_hex_sr(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-unsafe extern "C" fn lxb_css_value_color_rgb_sr(
+unsafe fn lxb_css_value_color_rgb_sr(
     mut rgb: *const lxb_css_value_color_rgba_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
@@ -6226,7 +6226,7 @@ unsafe extern "C" fn lxb_css_value_color_rgb_sr(
     return cb
         .expect("non-null function pointer")(lxb_str_rp.data, lxb_str_rp.length, ctx);
 }
-unsafe extern "C" fn lxb_css_value_color_hsl_sr(
+unsafe fn lxb_css_value_color_hsl_sr(
     mut hsl: *const lxb_css_value_color_hsla_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
@@ -6303,7 +6303,7 @@ unsafe extern "C" fn lxb_css_value_color_hsl_sr(
     return cb
         .expect("non-null function pointer")(lxb_str_rp.data, lxb_str_rp.length, ctx);
 }
-unsafe extern "C" fn lxb_css_value_color_lab_sr(
+unsafe fn lxb_css_value_color_lab_sr(
     mut lab: *const lxb_css_value_color_lab_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
@@ -6374,7 +6374,7 @@ unsafe extern "C" fn lxb_css_value_color_lab_sr(
     return cb
         .expect("non-null function pointer")(lxb_str_rp.data, lxb_str_rp.length, ctx);
 }
-unsafe extern "C" fn lxb_css_value_color_lch_sr(
+unsafe fn lxb_css_value_color_lch_sr(
     mut lch: *const lxb_css_value_color_lch_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,

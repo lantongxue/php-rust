@@ -472,7 +472,7 @@ unsafe extern "C" fn lxb_html_tree_current_node(
         .offset((*(*tree).open_elements).length.wrapping_sub(1 as size_t) as isize)
         as *mut lxb_dom_node_t;
 }
-unsafe extern "C" fn lxb_html_tree_close_cell(
+unsafe fn lxb_html_tree_close_cell(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) {
@@ -498,7 +498,7 @@ unsafe extern "C" fn lxb_html_tree_close_cell(
     );
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_cell_tdth_closed(
+unsafe fn lxb_html_tree_insertion_mode_in_cell_tdth_closed(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -537,7 +537,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_cell_tdth_closed(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_cell_ct(
+unsafe fn lxb_html_tree_insertion_mode_in_cell_ct(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -551,7 +551,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_cell_ct(
     return false_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_cell_bch_closed(
+unsafe fn lxb_html_tree_insertion_mode_in_cell_bch_closed(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -559,7 +559,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_cell_bch_closed(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_cell_t_closed(
+unsafe fn lxb_html_tree_insertion_mode_in_cell_t_closed(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -579,14 +579,14 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_cell_t_closed(
     return false_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_cell_anything_else(
+unsafe fn lxb_html_tree_insertion_mode_in_cell_anything_else(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
     return lxb_html_tree_insertion_mode_in_body(tree, token);
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_cell_anything_else_closed(
+unsafe fn lxb_html_tree_insertion_mode_in_cell_anything_else_closed(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {

@@ -702,7 +702,7 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_in_head(
     }
     return lxb_html_tree_insertion_mode_in_head_open(tree, token);
 }
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_head_open(
+unsafe fn lxb_html_tree_insertion_mode_in_head_open(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -855,7 +855,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_head_open(
     }
     return true_0 != 0;
 }
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_head_closed(
+unsafe fn lxb_html_tree_insertion_mode_in_head_closed(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -876,7 +876,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_head_closed(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_head_script(
+unsafe fn lxb_html_tree_insertion_mode_in_head_script(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -931,7 +931,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_head_script(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_head_template(
+unsafe fn lxb_html_tree_insertion_mode_in_head_template(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -972,7 +972,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_head_template(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_head_template_closed(
+unsafe fn lxb_html_tree_insertion_mode_in_head_template_closed(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -1012,7 +1012,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_head_template_closed(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_head_anything_else(
+unsafe fn lxb_html_tree_insertion_mode_in_head_anything_else(
     mut tree: *mut lxb_html_tree_t,
 ) -> bool {
     lxb_html_tree_open_elements_pop(tree);

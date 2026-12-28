@@ -83,13 +83,13 @@ extern "C" fn lexbor_mem_align(mut size: size_t) -> size_t {
 use php_lexbor_helpers::lexbor_array_length;
 
 #[inline]
-unsafe extern "C" fn lexbor_dobject_allocated(
+unsafe fn lexbor_dobject_allocated(
     mut dobject: *mut lexbor_dobject_t,
 ) -> size_t {
     return (*dobject).allocated;
 }
 #[inline]
-unsafe extern "C" fn lexbor_dobject_cache_length(
+unsafe fn lexbor_dobject_cache_length(
     mut dobject: *mut lexbor_dobject_t,
 ) -> size_t {
     return lexbor_array_length((*dobject).cache);

@@ -480,7 +480,7 @@ pub const LXB_CSS_SELECTOR_SP_B_MAX: ::core::ffi::c_int = ((1 as ::core::ffi::c_
 pub const LXB_CSS_SELECTOR_SP_C_MAX: ::core::ffi::c_int = ((1 as ::core::ffi::c_int)
     << 9 as ::core::ffi::c_int) - 1 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn lxb_css_selectors_append_next(
+unsafe fn lxb_css_selectors_append_next(
     mut selectors: *mut lxb_css_selectors_t,
     mut selector: *mut lxb_css_selector_t,
 ) {
@@ -492,7 +492,7 @@ unsafe extern "C" fn lxb_css_selectors_append_next(
     (*(*selectors).list_last).last = selector;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_selectors_list_append_next(
+unsafe fn lxb_css_selectors_list_append_next(
     mut selectors: *mut lxb_css_selectors_t,
     mut list: *mut lxb_css_selector_list_t,
 ) {
@@ -575,12 +575,12 @@ unsafe extern "C" fn lxb_css_parser_states_current(
 }
 static mut lxb_css_selectors_module_name: [::core::ffi::c_char; 10] = { const __S: &[u8; 10] = b"Selectors\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline]
-unsafe extern "C" fn lxb_css_selectors_done(mut parser: *mut lxb_css_parser_t) -> bool {
+unsafe fn lxb_css_selectors_done(mut parser: *mut lxb_css_parser_t) -> bool {
     lxb_css_parser_states_pop(parser);
     return lxb_css_parser_states_set_back(parser);
 }
 #[inline]
-unsafe extern "C" fn lxb_css_selectors_state_specificity_set_b(
+unsafe fn lxb_css_selectors_state_specificity_set_b(
     mut selectors: *mut lxb_css_selectors_t,
 ) {
     let mut last: *mut lxb_css_selector_list_t = (*selectors).list_last;
@@ -629,7 +629,7 @@ unsafe extern "C" fn lxb_css_selectors_state_specificity_set_b(
     };
 }
 #[inline]
-unsafe extern "C" fn lxb_css_selectors_state_specificity_set_c(
+unsafe fn lxb_css_selectors_state_specificity_set_c(
     mut selectors: *mut lxb_css_selectors_t,
 ) {
     let mut last: *mut lxb_css_selector_list_t = (*selectors).list_last;
@@ -673,7 +673,7 @@ unsafe extern "C" fn lxb_css_selectors_state_specificity_set_c(
     };
 }
 #[inline]
-unsafe extern "C" fn lxb_css_selectors_state_func_specificity(
+unsafe fn lxb_css_selectors_state_func_specificity(
     mut selectors: *mut lxb_css_selectors_t,
 ) {
     let mut prev: *mut lxb_css_selector_list_t = ::core::ptr::null_mut::<
@@ -824,7 +824,7 @@ unsafe extern "C" fn lxb_css_selectors_state_relative_wo_root(
         false_0 != 0,
     );
 }
-unsafe extern "C" fn lxb_css_selectors_state_relative_handler(
+unsafe fn lxb_css_selectors_state_relative_handler(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -1074,7 +1074,7 @@ unsafe extern "C" fn lxb_css_selectors_state_complex_wo_root(
 ) -> bool {
     return lxb_css_selectors_state_complex_handler(parser, token, ctx, false_0 != 0);
 }
-unsafe extern "C" fn lxb_css_selectors_state_complex_handler(
+unsafe fn lxb_css_selectors_state_complex_handler(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -1893,7 +1893,7 @@ unsafe extern "C" fn lxb_css_selectors_state_simple_back(
 ) -> bool {
     return lxb_css_parser_states_set_back(parser);
 }
-unsafe extern "C" fn lxb_css_selectors_state_hash(
+unsafe fn lxb_css_selectors_state_hash(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
 ) -> lxb_status_t {
@@ -1955,7 +1955,7 @@ unsafe extern "C" fn lxb_css_selectors_state_hash(
     lxb_css_syntax_parser_consume(parser);
     return status;
 }
-unsafe extern "C" fn lxb_css_selectors_state_class(
+unsafe fn lxb_css_selectors_state_class(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
 ) -> lxb_status_t {
@@ -1993,7 +1993,7 @@ unsafe extern "C" fn lxb_css_selectors_state_class(
     }
     return lxb_css_parser_unexpected_status(parser);
 }
-unsafe extern "C" fn lxb_css_selectors_state_element_ns(
+unsafe fn lxb_css_selectors_state_element_ns(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
 ) -> lxb_status_t {
@@ -2031,7 +2031,7 @@ unsafe extern "C" fn lxb_css_selectors_state_element_ns(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_selectors_state_ns_ident(parser, selector);
 }
-unsafe extern "C" fn lxb_css_selectors_state_element(
+unsafe fn lxb_css_selectors_state_element(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
 ) -> lxb_status_t {
@@ -2063,7 +2063,7 @@ unsafe extern "C" fn lxb_css_selectors_state_element(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_selectors_state_ns(parser, selector);
 }
-unsafe extern "C" fn lxb_css_selectors_state_attribute(
+unsafe fn lxb_css_selectors_state_attribute(
     mut parser: *mut lxb_css_parser_t,
 ) -> lxb_status_t {
     let mut current_block: u64;
@@ -2754,7 +2754,7 @@ unsafe extern "C" fn lxb_css_selectors_state_attribute(
         }
     };
 }
-unsafe extern "C" fn lxb_css_selectors_state_ns(
+unsafe fn lxb_css_selectors_state_ns(
     mut parser: *mut lxb_css_parser_t,
     mut selector: *mut lxb_css_selector_t,
 ) -> lxb_status_t {
@@ -2775,7 +2775,7 @@ unsafe extern "C" fn lxb_css_selectors_state_ns(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-unsafe extern "C" fn lxb_css_selectors_state_ns_ident(
+unsafe fn lxb_css_selectors_state_ns_ident(
     mut parser: *mut lxb_css_parser_t,
     mut selector: *mut lxb_css_selector_t,
 ) -> lxb_status_t {
@@ -2828,7 +2828,7 @@ unsafe extern "C" fn lxb_css_selectors_state_ns_ident(
     }
     return lxb_css_parser_unexpected_status(parser);
 }
-unsafe extern "C" fn lxb_css_selectors_state_pseudo_class(
+unsafe fn lxb_css_selectors_state_pseudo_class(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
 ) -> lxb_status_t {
@@ -2889,7 +2889,7 @@ unsafe extern "C" fn lxb_css_selectors_state_pseudo_class(
     lxb_css_syntax_parser_consume(parser);
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-unsafe extern "C" fn lxb_css_selectors_state_pseudo_class_function(
+unsafe fn lxb_css_selectors_state_pseudo_class_function(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut success: lxb_css_parser_state_f,
@@ -2980,7 +2980,7 @@ unsafe extern "C" fn lxb_css_selectors_state_pseudo_class_function(
     lxb_css_parser_memory_fail(parser);
     return (*parser).status;
 }
-unsafe extern "C" fn lxb_css_selectors_state_pseudo_element(
+unsafe fn lxb_css_selectors_state_pseudo_element(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
 ) -> lxb_status_t {
@@ -3041,7 +3041,7 @@ unsafe extern "C" fn lxb_css_selectors_state_pseudo_element(
     lxb_css_syntax_parser_consume(parser);
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-unsafe extern "C" fn lxb_css_selectors_state_pseudo_element_function(
+unsafe fn lxb_css_selectors_state_pseudo_element_function(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut success: lxb_css_parser_state_f,
@@ -3103,7 +3103,7 @@ unsafe extern "C" fn lxb_css_selectors_state_pseudo_element_function(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_selectors_state_restore_combinator(
+unsafe fn lxb_css_selectors_state_restore_combinator(
     mut selectors: *mut lxb_css_selectors_t,
 ) {
     let mut parent: *mut lxb_css_selector_t = ::core::ptr::null_mut::<
@@ -3227,7 +3227,7 @@ pub unsafe extern "C" fn lxb_css_selectors_state_function_forgiving_relative(
         failed,
     );
 }
-unsafe extern "C" fn lxb_css_selectors_state_forgiving_cb(
+unsafe fn lxb_css_selectors_state_forgiving_cb(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -3291,7 +3291,7 @@ unsafe extern "C" fn lxb_css_selectors_state_forgiving_cb(
         return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     };
 }
-unsafe extern "C" fn lxb_css_selectors_state_restore_parent(
+unsafe fn lxb_css_selectors_state_restore_parent(
     mut selectors: *mut lxb_css_selectors_t,
     mut last: *mut lxb_css_selector_list_t,
 ) {
@@ -3362,7 +3362,7 @@ unsafe extern "C" fn lxb_css_selectors_state_restore_parent(
     (*selectors).parent = (*last).parent;
     lxb_css_selectors_state_restore_combinator(selectors);
 }
-unsafe extern "C" fn lxb_css_selectors_state_list_end(
+unsafe fn lxb_css_selectors_state_list_end(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut state: lxb_css_parser_state_f,
@@ -3466,7 +3466,7 @@ unsafe extern "C" fn lxb_css_selectors_state_end(
     }
     return lxb_css_selectors_done(parser);
 }
-unsafe extern "C" fn lxb_css_selectors_state_function_error(
+unsafe fn lxb_css_selectors_state_function_error(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
 ) -> *const lxb_css_syntax_token_t {

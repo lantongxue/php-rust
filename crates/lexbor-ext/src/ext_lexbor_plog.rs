@@ -50,16 +50,16 @@ pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 use php_lexbor_helpers::lexbor_array_obj_length;
 
 #[inline]
-unsafe extern "C" fn lexbor_plog_create() -> *mut lexbor_plog_t {
+unsafe fn lexbor_plog_create() -> *mut lexbor_plog_t {
     return lexbor_calloc(1 as size_t, ::core::mem::size_of::<lexbor_plog_t>() as size_t)
         as *mut lexbor_plog_t;
 }
 #[inline]
-unsafe extern "C" fn lexbor_plog_clean(mut plog: *mut lexbor_plog_t) {
+unsafe fn lexbor_plog_clean(mut plog: *mut lexbor_plog_t) {
     lexbor_array_obj_clean(&raw mut (*plog).list);
 }
 #[inline]
-unsafe extern "C" fn lexbor_plog_push(
+unsafe fn lexbor_plog_push(
     mut plog: *mut lexbor_plog_t,
     mut data: *const lxb_char_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -81,7 +81,7 @@ unsafe extern "C" fn lexbor_plog_push(
     return entry as *mut ::core::ffi::c_void;
 }
 #[inline]
-unsafe extern "C" fn lexbor_plog_length(mut plog: *mut lexbor_plog_t) -> size_t {
+unsafe fn lexbor_plog_length(mut plog: *mut lexbor_plog_t) -> size_t {
     return lexbor_array_obj_length(&raw mut (*plog).list);
 }
 #[no_mangle]

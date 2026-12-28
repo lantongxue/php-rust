@@ -625,7 +625,7 @@ pub unsafe extern "C" fn lxb_css_selectors_parse_relative_list(
         length,
     );
 }
-unsafe extern "C" fn lxb_css_selectors_parse_prepare(
+unsafe fn lxb_css_selectors_parse_prepare(
     mut parser: *mut lxb_css_parser_t,
 ) -> lxb_status_t {
     if (*parser).stage as ::core::ffi::c_uint
@@ -642,7 +642,7 @@ unsafe extern "C" fn lxb_css_selectors_parse_prepare(
     (*parser).stage = LXB_CSS_PARSER_RUN;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-unsafe extern "C" fn lxb_css_selectors_parse_process(
+unsafe fn lxb_css_selectors_parse_process(
     mut parser: *mut lxb_css_parser_t,
     mut components: *const lxb_css_syntax_cb_components_t,
     mut data: *const lxb_char_t,
@@ -668,10 +668,10 @@ unsafe extern "C" fn lxb_css_selectors_parse_process(
     }
     return (*(*parser).selectors).list;
 }
-unsafe extern "C" fn lxb_css_selectors_parse_finish(mut parser: *mut lxb_css_parser_t) {
+unsafe fn lxb_css_selectors_parse_finish(mut parser: *mut lxb_css_parser_t) {
     (*parser).stage = LXB_CSS_PARSER_END;
 }
-unsafe extern "C" fn lxb_css_selectors_parse_list(
+unsafe fn lxb_css_selectors_parse_list(
     mut parser: *mut lxb_css_parser_t,
     mut components: *const lxb_css_syntax_cb_components_t,
     mut data: *const lxb_char_t,

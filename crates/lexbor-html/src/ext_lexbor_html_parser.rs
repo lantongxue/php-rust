@@ -476,21 +476,21 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn lxb_html_tokenizer_tags_set(
+unsafe fn lxb_html_tokenizer_tags_set(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut tags: *mut lexbor_hash_t,
 ) {
     (*tkz).tags = tags;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tokenizer_attrs_set(
+unsafe fn lxb_html_tokenizer_attrs_set(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut attrs: *mut lexbor_hash_t,
 ) {
     (*tkz).attrs = attrs;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tokenizer_attrs_mraw_set(
+unsafe fn lxb_html_tokenizer_attrs_mraw_set(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut mraw: *mut lexbor_mraw_t,
 ) {
@@ -539,7 +539,7 @@ unsafe extern "C" fn lxb_html_document_is_original(
         == &raw mut (*document).dom_document;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_begin(
+unsafe fn lxb_html_tree_begin(
     mut tree: *mut lxb_html_tree_t,
     mut document: *mut lxb_html_document_t,
 ) -> lxb_status_t {
@@ -547,7 +547,7 @@ unsafe extern "C" fn lxb_html_tree_begin(
     return lxb_html_tokenizer_begin((*tree).tkz_ref);
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_chunk(
+unsafe fn lxb_html_tree_chunk(
     mut tree: *mut lxb_html_tree_t,
     mut html: *const lxb_char_t,
     mut size: size_t,
@@ -555,44 +555,44 @@ unsafe extern "C" fn lxb_html_tree_chunk(
     return lxb_html_tokenizer_chunk((*tree).tkz_ref, html, size);
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_end(mut tree: *mut lxb_html_tree_t) -> lxb_status_t {
+unsafe fn lxb_html_tree_end(mut tree: *mut lxb_html_tree_t) -> lxb_status_t {
     if (*(*tree).document).done.is_some() {
         (*(*tree).document).done.expect("non-null function pointer")((*tree).document);
     }
     return lxb_html_tokenizer_end((*tree).tkz_ref);
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_scripting(mut tree: *mut lxb_html_tree_t) -> bool {
+unsafe fn lxb_html_tree_scripting(mut tree: *mut lxb_html_tree_t) -> bool {
     return (*tree).scripting;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_scripting_set(
+unsafe fn lxb_html_tree_scripting_set(
     mut tree: *mut lxb_html_tree_t,
     mut scripting: bool,
 ) {
     (*tree).scripting = scripting;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_attach_document(
+unsafe fn lxb_html_tree_attach_document(
     mut tree: *mut lxb_html_tree_t,
     mut doc: *mut lxb_html_document_t,
 ) {
     (*tree).document = doc;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_parser_tokenizer(
+unsafe fn lxb_html_parser_tokenizer(
     mut parser: *mut lxb_html_parser_t,
 ) -> *mut lxb_html_tokenizer_t {
     return (*parser).tkz;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_parser_tree(
+unsafe fn lxb_html_parser_tree(
     mut parser: *mut lxb_html_parser_t,
 ) -> *mut lxb_html_tree_t {
     return (*parser).tree;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_parser_status(
+unsafe fn lxb_html_parser_status(
     mut parser: *mut lxb_html_parser_t,
 ) -> lxb_status_t {
     return (*parser).status;
@@ -604,13 +604,13 @@ unsafe extern "C" fn lxb_html_parser_state(
     return (*parser).state as lxb_status_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_parser_scripting(
+unsafe fn lxb_html_parser_scripting(
     mut parser: *mut lxb_html_parser_t,
 ) -> bool {
     return lxb_html_tree_scripting((*parser).tree);
 }
 #[inline]
-unsafe extern "C" fn lxb_html_parser_scripting_set(
+unsafe fn lxb_html_parser_scripting_set(
     mut parser: *mut lxb_html_parser_t,
     mut scripting: bool,
 ) {
@@ -958,7 +958,7 @@ pub unsafe extern "C" fn lxb_html_parse_fragment_chunk_end(
     (*parser).state = LXB_HTML_PARSER_STATE_END;
     return (*parser).root;
 }
-unsafe extern "C" fn lxb_html_parse_fragment_chunk_destroy(
+unsafe fn lxb_html_parse_fragment_chunk_destroy(
     mut parser: *mut lxb_html_parser_t,
 ) {
     let mut doc: *mut lxb_dom_document_t = ::core::ptr::null_mut::<lxb_dom_document_t>();

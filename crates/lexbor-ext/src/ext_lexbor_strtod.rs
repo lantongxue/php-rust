@@ -43,7 +43,7 @@ extern "C" fn lexbor_diyfp_leading_zeros64(mut x: uint64_t) -> uint64_t {
     return n;
 }
 #[inline]
-unsafe extern "C" fn lexbor_diyfp_2d(mut v: lexbor_diyfp_t) -> ::core::ffi::c_double {
+unsafe fn lexbor_diyfp_2d(mut v: lexbor_diyfp_t) -> ::core::ffi::c_double {
     let mut exp: ::core::ffi::c_int = 0;
     let mut significand: uint64_t = 0;
     let mut biased_exp: uint64_t = 0;
@@ -149,7 +149,7 @@ pub const LEXBOR_DENOM_LOG: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const LEXBOR_DENOM: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << LEXBOR_DENOM_LOG;
 #[inline]
-unsafe extern "C" fn lexbor_strtod_read_uint64(
+unsafe fn lexbor_strtod_read_uint64(
     mut start: *const lxb_char_t,
     mut length: size_t,
     mut ndigits: *mut size_t,
@@ -175,7 +175,7 @@ unsafe extern "C" fn lexbor_strtod_read_uint64(
     *ndigits = p.offset_from(start) as ::core::ffi::c_long as size_t;
     return value;
 }
-unsafe extern "C" fn lexbor_strtod_diyfp_read(
+unsafe fn lexbor_strtod_diyfp_read(
     mut start: *const lxb_char_t,
     mut length: size_t,
     mut remaining: *mut ::core::ffi::c_int,
@@ -275,7 +275,7 @@ extern "C" fn lexbor_strtod_diyfp_sgnd_size(
     }
     return order - LEXBOR_DBL_EXPONENT_DENORMAL;
 }
-unsafe extern "C" fn lexbor_strtod_diyfp_strtod(
+unsafe fn lexbor_strtod_diyfp_strtod(
     mut start: *const lxb_char_t,
     mut length: size_t,
     mut exp: ::core::ffi::c_int,

@@ -383,7 +383,7 @@ static mut lxb_css_selectors_comp: lxb_css_syntax_cb_components_t = {
     }
 };
 #[inline]
-unsafe extern "C" fn lxb_css_selectors_state_pseudo_anb_begin(
+unsafe fn lxb_css_selectors_state_pseudo_anb_begin(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -735,7 +735,7 @@ pub unsafe extern "C" fn lxb_css_selectors_state_pseudo_class_function_lexbor_co
         }
     };
 }
-unsafe extern "C" fn lxb_css_selectors_state_pseudo_anb(
+unsafe fn lxb_css_selectors_state_pseudo_anb(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -767,7 +767,7 @@ unsafe extern "C" fn lxb_css_selectors_state_pseudo_anb(
     (*anbof).of = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
     return true_0 != 0;
 }
-unsafe extern "C" fn lxb_css_selectors_state_pseudo_of_begin(
+unsafe fn lxb_css_selectors_state_pseudo_of_begin(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,

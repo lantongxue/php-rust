@@ -609,48 +609,48 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn lxb_dom_collection_append(
+unsafe fn lxb_dom_collection_append(
     mut col: *mut lxb_dom_collection_t,
     mut value: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
     return lexbor_array_push(&raw mut (*col).array, value);
 }
 #[inline]
-unsafe extern "C" fn lxb_dom_node_tag_id(mut node: *mut lxb_dom_node_t) -> lxb_tag_id_t {
+unsafe fn lxb_dom_node_tag_id(mut node: *mut lxb_dom_node_t) -> lxb_tag_id_t {
     return (*node).local_name as lxb_tag_id_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_dom_node_next(
+unsafe fn lxb_dom_node_next(
     mut node: *mut lxb_dom_node_t,
 ) -> *mut lxb_dom_node_t {
     return (*node).next;
 }
 #[inline]
-unsafe extern "C" fn lxb_dom_node_prev(
+unsafe fn lxb_dom_node_prev(
     mut node: *mut lxb_dom_node_t,
 ) -> *mut lxb_dom_node_t {
     return (*node).prev;
 }
 #[inline]
-unsafe extern "C" fn lxb_dom_node_parent(
+unsafe fn lxb_dom_node_parent(
     mut node: *mut lxb_dom_node_t,
 ) -> *mut lxb_dom_node_t {
     return (*node).parent;
 }
 #[inline]
-unsafe extern "C" fn lxb_dom_node_first_child(
+unsafe fn lxb_dom_node_first_child(
     mut node: *mut lxb_dom_node_t,
 ) -> *mut lxb_dom_node_t {
     return (*node).first_child;
 }
 #[inline]
-unsafe extern "C" fn lxb_dom_node_last_child(
+unsafe fn lxb_dom_node_last_child(
     mut node: *mut lxb_dom_node_t,
 ) -> *mut lxb_dom_node_t {
     return (*node).last_child;
 }
 #[inline]
-unsafe extern "C" fn lxb_dom_node_type(
+unsafe fn lxb_dom_node_type(
     mut node: *mut lxb_dom_node_t,
 ) -> lxb_dom_node_type_t {
     return (*node).type_0;
@@ -1265,7 +1265,7 @@ pub unsafe extern "C" fn lxb_dom_node_pre_insert(
     return lxb_dom_node_insert(parent, node, child, false_0 != 0);
 }
 #[inline]
-unsafe extern "C" fn lxb_dom_node_insert_node(
+unsafe fn lxb_dom_node_insert_node(
     mut parent: *mut lxb_dom_node_t,
     mut node: *mut lxb_dom_node_t,
     mut child: *mut lxb_dom_node_t,
@@ -1490,7 +1490,7 @@ pub unsafe extern "C" fn lxb_dom_node_simple_walk(
     }
 }
 #[inline]
-unsafe extern "C" fn lxb_dom_node_prepare_by_attr(
+unsafe fn lxb_dom_node_prepare_by_attr(
     mut document: *mut lxb_dom_document_t,
     mut cb_ctx: *mut lxb_dom_node_cb_ctx_t,
     mut qname: *const lxb_char_t,
@@ -1532,7 +1532,7 @@ unsafe extern "C" fn lxb_dom_node_prepare_by_attr(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_dom_node_prepare_by(
+unsafe fn lxb_dom_node_prepare_by(
     mut document: *mut lxb_dom_document_t,
     mut cb_ctx: *mut lxb_dom_node_cb_ctx_t,
     mut qname: *const lxb_char_t,

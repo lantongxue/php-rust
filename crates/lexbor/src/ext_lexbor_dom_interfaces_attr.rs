@@ -276,7 +276,7 @@ use php_lexbor_helpers::lexbor_str_size;
 use php_lexbor_helpers::lxb_dom_document_owner;
 
 #[inline]
-unsafe extern "C" fn lxb_dom_attr_local_name(
+unsafe fn lxb_dom_attr_local_name(
     mut attr: *mut lxb_dom_attr_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {

@@ -372,13 +372,13 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn lxb_css_syntax_token_create(
+unsafe fn lxb_css_syntax_token_create(
     mut dobj: *mut lexbor_dobject_t,
 ) -> *mut lxb_css_syntax_token_t {
     return lexbor_dobject_calloc(dobj) as *mut lxb_css_syntax_token_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_syntax_token_clean(mut token: *mut lxb_css_syntax_token_t) {
+unsafe fn lxb_css_syntax_token_clean(mut token: *mut lxb_css_syntax_token_t) {
     memset(
         token as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -386,7 +386,7 @@ unsafe extern "C" fn lxb_css_syntax_token_clean(mut token: *mut lxb_css_syntax_t
     );
 }
 #[inline]
-unsafe extern "C" fn lxb_css_syntax_token_destroy(
+unsafe fn lxb_css_syntax_token_destroy(
     mut token: *mut lxb_css_syntax_token_t,
     mut dobj: *mut lexbor_dobject_t,
 ) -> *mut lxb_css_syntax_token_t {
@@ -394,13 +394,13 @@ unsafe extern "C" fn lxb_css_syntax_token_destroy(
         as *mut lxb_css_syntax_token_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_syntax_token_type_name(
+unsafe fn lxb_css_syntax_token_type_name(
     mut token: *const lxb_css_syntax_token_t,
 ) -> *const lxb_char_t {
     return lxb_css_syntax_token_type_name_by_id((*token).type_0);
 }
 #[inline]
-unsafe extern "C" fn lxb_css_syntax_token_type(
+unsafe fn lxb_css_syntax_token_type(
     mut token: *const lxb_css_syntax_token_t,
 ) -> lxb_css_syntax_token_type_t {
     return (*token).type_0;
@@ -2128,7 +2128,7 @@ pub unsafe extern "C" fn lxb_css_syntax_token_error(
     lexbor_free(name as *mut ::core::ffi::c_void);
     return msg;
 }
-unsafe extern "C" fn lxb_css_syntax_token_encode_utf_8(
+unsafe fn lxb_css_syntax_token_encode_utf_8(
     mut data: *mut lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {

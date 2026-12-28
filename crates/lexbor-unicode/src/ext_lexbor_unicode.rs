@@ -562,7 +562,7 @@ pub unsafe extern "C" fn lxb_unicode_flush_cp(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_unicode_check_buf(
+unsafe fn lxb_unicode_check_buf(
     mut uc: *mut lxb_unicode_normalizer_t,
     mut p: *mut *mut lxb_unicode_buffer_t,
     mut end: *mut *const lxb_unicode_buffer_t,
@@ -604,7 +604,7 @@ unsafe extern "C" fn lxb_unicode_check_buf(
     }
 }
 #[inline]
-unsafe extern "C" fn lxb_unicode_reorder(
+unsafe fn lxb_unicode_reorder(
     mut p: *mut lxb_unicode_buffer_t,
     mut starter: *mut lxb_unicode_buffer_t,
 ) {
@@ -629,7 +629,7 @@ unsafe extern "C" fn lxb_unicode_reorder(
     }
 }
 #[inline]
-unsafe extern "C" fn lxb_unicode_restore(
+unsafe fn lxb_unicode_restore(
     mut uc: *mut lxb_unicode_normalizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -706,7 +706,7 @@ pub unsafe extern "C" fn lxb_unicode_normalize_cp(
         true_0 != 0,
     );
 }
-unsafe extern "C" fn lxb_unicode_normalize_body(
+unsafe fn lxb_unicode_normalize_body(
     mut uc: *mut lxb_unicode_normalizer_t,
     mut data: *const ::core::ffi::c_void,
     mut length: size_t,
@@ -1105,7 +1105,7 @@ unsafe extern "C" fn lxb_unicode_compatibility(
 ) {
     lxb_unicode_reorder(op, starter);
 }
-unsafe extern "C" fn lxb_unicode_canonical_composition(
+unsafe fn lxb_unicode_canonical_composition(
     mut p: *mut lxb_unicode_buffer_t,
     mut end: *const lxb_unicode_buffer_t,
 ) {
@@ -1191,7 +1191,7 @@ unsafe extern "C" fn lxb_unicode_compatibility_decomposition(
             as lxb_unicode_decomposition_type_t,
     );
 }
-unsafe extern "C" fn lxb_unicode_decomposition(
+unsafe fn lxb_unicode_decomposition(
     mut uc: *mut lxb_unicode_normalizer_t,
     mut cp: lxb_codepoint_t,
     mut buf: *mut *mut lxb_unicode_buffer_t,
@@ -1248,7 +1248,7 @@ unsafe extern "C" fn lxb_unicode_decomposition(
     }
     return p;
 }
-unsafe extern "C" fn lxb_unicode_entry_decomposition_hangul(
+unsafe fn lxb_unicode_entry_decomposition_hangul(
     mut uc: *mut lxb_unicode_normalizer_t,
     mut buf: *mut *mut lxb_unicode_buffer_t,
     mut end: *mut *const lxb_unicode_buffer_t,
@@ -1288,7 +1288,7 @@ unsafe extern "C" fn lxb_unicode_entry_decomposition_hangul(
     }
     return p;
 }
-unsafe extern "C" fn lxb_unicode_entry_compose_hangul(
+unsafe fn lxb_unicode_entry_compose_hangul(
     mut first: lxb_codepoint_t,
     mut second: lxb_codepoint_t,
 ) -> lxb_codepoint_t {

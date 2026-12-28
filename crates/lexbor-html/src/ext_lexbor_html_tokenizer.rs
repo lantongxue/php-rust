@@ -540,14 +540,14 @@ pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 use php_lexbor_helpers::lxb_html_token_clean;
 
 #[inline]
-unsafe extern "C" fn lxb_html_tokenizer_status_set(
+unsafe fn lxb_html_tokenizer_status_set(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut status: lxb_status_t,
 ) {
     (*tkz).status = status;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tokenizer_tags(
+unsafe fn lxb_html_tokenizer_tags(
     mut tkz: *mut lxb_html_tokenizer_t,
 ) -> *mut lexbor_hash_t {
     return (*tkz).tags;
@@ -562,7 +562,7 @@ unsafe extern "C" fn lxb_html_tokenizer_callback_token_done_set(
     (*tkz).callback_token_ctx = ctx;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tokenizer_callback_token_done_ctx(
+unsafe fn lxb_html_tokenizer_callback_token_done_ctx(
     mut tkz: *mut lxb_html_tokenizer_t,
 ) -> *mut ::core::ffi::c_void {
     return (*tkz).callback_token_ctx;
@@ -595,13 +595,13 @@ unsafe extern "C" fn lxb_html_tokenizer_tree_set(
     (*tkz).tree = tree;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tokenizer_mraw(
+unsafe fn lxb_html_tokenizer_mraw(
     mut tkz: *mut lxb_html_tokenizer_t,
 ) -> *mut lexbor_mraw_t {
     return (*tkz).mraw;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tokenizer_input_validation_set(
+unsafe fn lxb_html_tokenizer_input_validation_set(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut enabled: bool,
 ) {
@@ -1176,7 +1176,7 @@ static mut lxb_html_tkz_validate_ctl: [lxb_char_t; 256] = [
     0 as ::core::ffi::c_int as lxb_char_t,
     0 as ::core::ffi::c_int as lxb_char_t,
 ];
-unsafe extern "C" fn lxb_html_tokenizer_validate_codepoint(
+unsafe fn lxb_html_tokenizer_validate_codepoint(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut cp: uint32_t,
     mut pos: *const lxb_char_t,
@@ -1213,7 +1213,7 @@ unsafe extern "C" fn lxb_html_tokenizer_validate_codepoint(
         );
     }
 }
-unsafe extern "C" fn lxb_html_tokenizer_validate_flush_utf8(
+unsafe fn lxb_html_tokenizer_validate_flush_utf8(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut pos: *const lxb_char_t,
 ) {
@@ -1264,7 +1264,7 @@ unsafe extern "C" fn lxb_html_tokenizer_validate_flush_utf8(
     }
     (*tkz).utf8_buf_len = 0 as ::core::ffi::c_uint;
 }
-unsafe extern "C" fn lxb_html_tokenizer_validate_input(
+unsafe fn lxb_html_tokenizer_validate_input(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut size: size_t,

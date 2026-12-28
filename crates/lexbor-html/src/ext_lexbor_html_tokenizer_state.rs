@@ -433,7 +433,7 @@ pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const SIZE_MAX: usize = usize::MAX;
 pub const LEXBOR_STR_RES_SLIP: ::core::ffi::c_int = 0xff as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn lexbor_sbst_entry_static_find(
+unsafe fn lexbor_sbst_entry_static_find(
     mut strt: *const lexbor_sbst_entry_static_t,
     mut root: *const lexbor_sbst_entry_static_t,
     key: lxb_char_t,
@@ -518,7 +518,7 @@ pub const LEXBOR_SWAR_ONES: size_t = (!(0 as ::core::ffi::c_int as size_t))
     .wrapping_div(0xff as size_t);
 pub const LEXBOR_SWAR_IS_LITTLE_ENDIAN: ::core::ffi::c_uchar = 1;
 #[inline]
-unsafe extern "C" fn lexbor_swar_seek4(
+unsafe fn lexbor_swar_seek4(
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
     mut c1: lxb_char_t,
@@ -88276,7 +88276,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_char_ref_attr(
     (*tkz).is_attribute = true_0 != 0;
     return _lxb_html_tokenizer_state_char_ref(tkz, data, end);
 }
-unsafe extern "C" fn _lxb_html_tokenizer_state_char_ref(
+unsafe fn _lxb_html_tokenizer_state_char_ref(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -88640,7 +88640,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_char_ref_decimal(
     }
     return data;
 }
-unsafe extern "C" fn lxb_html_tokenizer_state_char_ref_numeric_end(
+unsafe fn lxb_html_tokenizer_state_char_ref_numeric_end(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -88736,7 +88736,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_char_ref_numeric_end(
         .offset(-(1 as ::core::ffi::c_int as isize));
     return data;
 }
-unsafe extern "C" fn lxb_html_tokenizer_state_to_ascii_utf_8(
+unsafe fn lxb_html_tokenizer_state_to_ascii_utf_8(
     mut codepoint: size_t,
     mut data: *mut lxb_char_t,
 ) -> size_t {

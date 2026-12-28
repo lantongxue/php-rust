@@ -345,7 +345,7 @@ static mut lxb_css_err_rc: lexbor_str_t = lexbor_str_t {
     length: 0,
 };
 #[inline]
-unsafe extern "C" fn lxb_css_syntax_parser_failed(
+unsafe fn lxb_css_syntax_parser_failed(
     mut parser: *mut lxb_css_parser_t,
     mut status: lxb_status_t,
 ) -> *const lxb_css_syntax_token_t {
@@ -353,14 +353,14 @@ unsafe extern "C" fn lxb_css_syntax_parser_failed(
     return ::core::ptr::null::<lxb_css_syntax_token_t>();
 }
 #[inline]
-unsafe extern "C" fn lxb_css_syntax_token_parser_do_phase_again(
+unsafe fn lxb_css_syntax_token_parser_do_phase_again(
     mut parser: *mut lxb_css_parser_t,
 ) -> *const lxb_css_syntax_token_t {
     (*parser).fake_null = true_0 != 0;
     return ::core::ptr::null::<lxb_css_syntax_token_t>();
 }
 #[inline]
-unsafe extern "C" fn lxb_css_syntax_parser_call_back(
+unsafe fn lxb_css_syntax_parser_call_back(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
 ) -> *const lxb_css_syntax_token_t {
@@ -847,7 +847,7 @@ pub unsafe extern "C" fn lxb_css_syntax_parser_pipe_push(
     };
     return rule;
 }
-unsafe extern "C" fn lxb_css_syntax_parser_stack_pop(
+unsafe fn lxb_css_syntax_parser_stack_pop(
     mut parser: *mut lxb_css_parser_t,
 ) -> *mut lxb_css_syntax_rule_t {
     let fresh0 = (*parser).rules;
@@ -998,7 +998,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_list_rules_back(
     (*rule).skip_consume = true_0 != 0;
     return token;
 }
-unsafe extern "C" fn lxb_css_syntax_parser_at_begin(
+unsafe fn lxb_css_syntax_parser_at_begin(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -1990,7 +1990,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_back_to_prelude(
     (*rule).skip_consume = false_0 != 0;
     return token;
 }
-unsafe extern "C" fn lxb_css_syntax_parser_block_begin(
+unsafe fn lxb_css_syntax_parser_block_begin(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -3416,7 +3416,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declaration_end(
         false_0 != 0,
     );
 }
-unsafe extern "C" fn lxb_css_syntax_parser_declaration_end_handler(
+unsafe fn lxb_css_syntax_parser_declaration_end_handler(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -3457,7 +3457,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_end(
 ) -> *const lxb_css_syntax_token_t {
     return lxb_css_syntax_parser_declarations_end_h(parser, token, rule, false_0 != 0);
 }
-unsafe extern "C" fn lxb_css_syntax_parser_declarations_end_h(
+unsafe fn lxb_css_syntax_parser_declarations_end_h(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,

@@ -68,24 +68,24 @@ pub const SIZE_MAX: size_t = size_t::MAX;
 use php_lexbor_helpers::lexbor_mraw_data_size;
 
 #[inline]
-unsafe extern "C" fn lexbor_str_data(mut str: *mut lexbor_str_t) -> *mut lxb_char_t {
+unsafe fn lexbor_str_data(mut str: *mut lexbor_str_t) -> *mut lxb_char_t {
     return (*str).data;
 }
 #[inline]
-unsafe extern "C" fn lexbor_str_length(mut str: *mut lexbor_str_t) -> size_t {
+unsafe fn lexbor_str_length(mut str: *mut lexbor_str_t) -> size_t {
     return (*str).length;
 }
 use php_lexbor_helpers::lexbor_str_size;
 
 #[inline]
-unsafe extern "C" fn lexbor_str_data_set(
+unsafe fn lexbor_str_data_set(
     mut str: *mut lexbor_str_t,
     mut data: *mut lxb_char_t,
 ) {
     (*str).data = data;
 }
 #[inline]
-unsafe extern "C" fn lexbor_str_length_set(
+unsafe fn lexbor_str_length_set(
     mut str: *mut lexbor_str_t,
     mut mraw: *mut lexbor_mraw_t,
     mut length: size_t,

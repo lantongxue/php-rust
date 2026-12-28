@@ -509,7 +509,7 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_after_head(
     }
     return lxb_html_tree_insertion_mode_after_head_open(tree, token);
 }
-unsafe extern "C" fn lxb_html_tree_insertion_mode_after_head_open(
+unsafe fn lxb_html_tree_insertion_mode_after_head_open(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -643,7 +643,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_after_head_open(
     }
     return true_0 != 0;
 }
-unsafe extern "C" fn lxb_html_tree_insertion_mode_after_head_closed(
+unsafe fn lxb_html_tree_insertion_mode_after_head_closed(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -659,7 +659,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_after_head_closed(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_after_head_anything_else(
+unsafe fn lxb_html_tree_insertion_mode_after_head_anything_else(
     mut tree: *mut lxb_html_tree_t,
 ) -> bool {
     let mut element: *mut lxb_html_element_t = ::core::ptr::null_mut::<
@@ -696,7 +696,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_after_head_anything_else(
     return false_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_after_head_create_body(
+unsafe fn lxb_html_tree_insertion_mode_after_head_create_body(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> *mut lxb_html_element_t {

@@ -31857,7 +31857,7 @@ pub unsafe extern "C" fn lxb_html_interface_clone(
         }
     };
 }
-unsafe extern "C" fn lxb_html_interface_clone_element(
+unsafe fn lxb_html_interface_clone_element(
     mut document: *mut lxb_dom_document_t,
     mut element: *const lxb_dom_element_t,
 ) -> *mut lxb_dom_element_t {

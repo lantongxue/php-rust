@@ -135,7 +135,7 @@ unsafe extern "C" fn lexbor_mraw_data_size(
         ) as *mut size_t);
 }
 #[inline]
-unsafe extern "C" fn lexbor_mraw_data_size_set(
+unsafe fn lexbor_mraw_data_size_set(
     mut data: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) {
@@ -163,7 +163,7 @@ unsafe extern "C" fn lexbor_mraw_data_size_set(
     );
 }
 #[inline]
-unsafe extern "C" fn lexbor_mraw_dup(
+unsafe fn lexbor_mraw_dup(
     mut mraw: *mut lexbor_mraw_t,
     mut src: *const ::core::ffi::c_void,
     mut size: size_t,
@@ -247,7 +247,7 @@ pub unsafe extern "C" fn lexbor_mraw_destroy(
     return mraw;
 }
 #[inline]
-unsafe extern "C" fn lexbor_mraw_mem_alloc(
+unsafe fn lexbor_mraw_mem_alloc(
     mut mraw: *mut lexbor_mraw_t,
     mut length: size_t,
 ) -> *mut ::core::ffi::c_void {
@@ -425,7 +425,7 @@ pub unsafe extern "C" fn lexbor_mraw_calloc(
     return data;
 }
 #[inline]
-unsafe extern "C" fn lexbor_mraw_realloc_tail(
+unsafe fn lexbor_mraw_realloc_tail(
     mut mraw: *mut lexbor_mraw_t,
     mut data: *mut ::core::ffi::c_void,
     mut begin: *mut ::core::ffi::c_void,

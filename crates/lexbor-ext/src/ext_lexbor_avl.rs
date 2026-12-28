@@ -155,7 +155,7 @@ pub unsafe extern "C" fn lexbor_avl_node_destroy(
     return node;
 }
 #[inline]
-unsafe extern "C" fn lexbor_avl_node_height(
+unsafe fn lexbor_avl_node_height(
     mut node: *mut lexbor_avl_node_t,
 ) -> ::core::ffi::c_short {
     return (if php_zend_type_core::ptr_is_present(node.is_null()) {
@@ -165,7 +165,7 @@ unsafe extern "C" fn lexbor_avl_node_height(
     }) as ::core::ffi::c_short;
 }
 #[inline]
-unsafe extern "C" fn lexbor_avl_node_balance_factor(
+unsafe fn lexbor_avl_node_balance_factor(
     mut node: *mut lexbor_avl_node_t,
 ) -> ::core::ffi::c_short {
     return (lexbor_avl_node_height((*node).right) as ::core::ffi::c_int
@@ -173,7 +173,7 @@ unsafe extern "C" fn lexbor_avl_node_balance_factor(
         as ::core::ffi::c_short;
 }
 #[inline]
-unsafe extern "C" fn lexbor_avl_node_set_height(mut node: *mut lexbor_avl_node_t) {
+unsafe fn lexbor_avl_node_set_height(mut node: *mut lexbor_avl_node_t) {
     let mut left_height: ::core::ffi::c_short = lexbor_avl_node_height((*node).left);
     let mut right_height: ::core::ffi::c_short = lexbor_avl_node_height((*node).right);
     (*node).height = ((if left_height as ::core::ffi::c_int
@@ -184,7 +184,7 @@ unsafe extern "C" fn lexbor_avl_node_set_height(mut node: *mut lexbor_avl_node_t
         right_height as ::core::ffi::c_int
     }) + 1 as ::core::ffi::c_int) as ::core::ffi::c_short;
 }
-unsafe extern "C" fn lexbor_avl_node_rotate_right(
+unsafe fn lexbor_avl_node_rotate_right(
     mut pos: *mut lexbor_avl_node_t,
 ) -> *mut lexbor_avl_node_t {
     let mut node: *mut lexbor_avl_node_t = (*pos).left;
@@ -199,7 +199,7 @@ unsafe extern "C" fn lexbor_avl_node_rotate_right(
     lexbor_avl_node_set_height(node);
     return node;
 }
-unsafe extern "C" fn lexbor_avl_node_rotate_left(
+unsafe fn lexbor_avl_node_rotate_left(
     mut pos: *mut lexbor_avl_node_t,
 ) -> *mut lexbor_avl_node_t {
     let mut node: *mut lexbor_avl_node_t = (*pos).right;
@@ -214,7 +214,7 @@ unsafe extern "C" fn lexbor_avl_node_rotate_left(
     lexbor_avl_node_set_height(node);
     return node;
 }
-unsafe extern "C" fn lexbor_avl_node_balance(
+unsafe fn lexbor_avl_node_balance(
     mut node: *mut lexbor_avl_node_t,
     mut scope: *mut *mut lexbor_avl_node_t,
 ) -> *mut lexbor_avl_node_t {
@@ -323,7 +323,7 @@ pub unsafe extern "C" fn lexbor_avl_insert(
     return new_node;
 }
 #[inline]
-unsafe extern "C" fn lexbor_avl_find_min(
+unsafe fn lexbor_avl_find_min(
     mut node: *mut lexbor_avl_node_t,
 ) -> *mut lexbor_avl_node_t {
     if php_zend_type_core::ptr_is_absent(node.is_null()) {
@@ -335,7 +335,7 @@ unsafe extern "C" fn lexbor_avl_find_min(
     return node;
 }
 #[inline]
-unsafe extern "C" fn lexbor_avl_rotate_for_delete(
+unsafe fn lexbor_avl_rotate_for_delete(
     mut delete_node: *mut lexbor_avl_node_t,
     mut node: *mut lexbor_avl_node_t,
     mut scope: *mut *mut lexbor_avl_node_t,

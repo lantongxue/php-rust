@@ -537,7 +537,7 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_in_table_text(
     (*tree).mode = (*tree).original_mode;
     return false_0 != 0;
 }
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_table_text_erase(
+unsafe fn lxb_html_tree_insertion_mode_in_table_text_erase(
     mut tree: *mut lxb_html_tree_t,
 ) {
     let mut text: *mut lexbor_str_t = ::core::ptr::null_mut::<lexbor_str_t>();

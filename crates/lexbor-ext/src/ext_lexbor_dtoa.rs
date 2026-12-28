@@ -57,7 +57,7 @@ extern "C" fn lexbor_diyfp_leading_zeros64(mut x: uint64_t) -> uint64_t {
     return n;
 }
 #[inline]
-unsafe extern "C" fn lexbor_diyfp_from_d2(
+unsafe fn lexbor_diyfp_from_d2(
     mut d: ::core::ffi::c_double,
 ) -> lexbor_diyfp_t {
     let mut biased_exp: ::core::ffi::c_int = 0;
@@ -145,7 +145,7 @@ extern "C" fn lexbor_diyfp_normalize(mut v: lexbor_diyfp_t) -> lexbor_diyfp_t {
     );
 }
 #[inline]
-unsafe extern "C" fn lexbor_grisu2_round(
+unsafe fn lexbor_grisu2_round(
     mut start: *mut lxb_char_t,
     mut len: size_t,
     mut delta: uint64_t,
@@ -194,7 +194,7 @@ extern "C" fn lexbor_dec_count(mut n: uint32_t) -> ::core::ffi::c_int {
     return 10 as ::core::ffi::c_int;
 }
 #[inline]
-unsafe extern "C" fn lexbor_grisu2_gen(
+unsafe fn lexbor_grisu2_gen(
     mut W: lexbor_diyfp_t,
     mut Mp: lexbor_diyfp_t,
     mut delta: uint64_t,
@@ -355,7 +355,7 @@ extern "C" fn lexbor_diyfp_normalize_boundary(
     );
 }
 #[inline]
-unsafe extern "C" fn lexbor_diyfp_normalize_boundaries(
+unsafe fn lexbor_diyfp_normalize_boundaries(
     mut v: lexbor_diyfp_t,
     mut minus: *mut lexbor_diyfp_t,
     mut plus: *mut lexbor_diyfp_t,
@@ -392,7 +392,7 @@ unsafe extern "C" fn lexbor_diyfp_normalize_boundaries(
     *minus = mi;
 }
 #[inline]
-unsafe extern "C" fn lexbor_grisu2(
+unsafe fn lexbor_grisu2(
     mut value: ::core::ffi::c_double,
     mut begin: *mut lxb_char_t,
     mut end: *mut lxb_char_t,
@@ -444,7 +444,7 @@ unsafe extern "C" fn lexbor_grisu2(
     );
 }
 #[inline]
-unsafe extern "C" fn lexbor_write_exponent(
+unsafe fn lexbor_write_exponent(
     mut exp: ::core::ffi::c_int,
     mut begin: *mut lxb_char_t,
     mut end: *mut lxb_char_t,
@@ -496,7 +496,7 @@ unsafe extern "C" fn lexbor_write_exponent(
     return len.wrapping_add(1 as size_t);
 }
 #[inline]
-unsafe extern "C" fn lexbor_prettify(
+unsafe fn lexbor_prettify(
     mut begin: *mut lxb_char_t,
     mut end: *mut lxb_char_t,
     mut len: size_t,

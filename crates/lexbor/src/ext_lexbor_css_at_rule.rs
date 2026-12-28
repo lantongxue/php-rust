@@ -530,7 +530,7 @@ unsafe extern "C" fn lxb_css_rule_create(
     return rule;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_rule_at_create(
+unsafe fn lxb_css_rule_at_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut lxb_css_rule_at_t {
     return lxb_css_rule_create(

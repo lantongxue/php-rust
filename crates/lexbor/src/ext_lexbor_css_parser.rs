@@ -347,32 +347,32 @@ unsafe extern "C" fn lxb_css_syntax_tokenizer_buffer_set(
     (*tkz).in_end = data.offset(size as isize);
 }
 #[inline]
-unsafe extern "C" fn lxb_css_parser_status(
+unsafe fn lxb_css_parser_status(
     mut parser: *mut lxb_css_parser_t,
 ) -> lxb_status_t {
     return (*parser).status;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_parser_memory(
+unsafe fn lxb_css_parser_memory(
     mut parser: *mut lxb_css_parser_t,
 ) -> *mut lxb_css_memory_t {
     return (*parser).memory;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_parser_memory_set(
+unsafe fn lxb_css_parser_memory_set(
     mut parser: *mut lxb_css_parser_t,
     mut memory: *mut lxb_css_memory_t,
 ) {
     (*parser).memory = memory;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_parser_selectors(
+unsafe fn lxb_css_parser_selectors(
     mut parser: *mut lxb_css_parser_t,
 ) -> *mut lxb_css_selectors_t {
     return (*parser).selectors;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_parser_selectors_set(
+unsafe fn lxb_css_parser_selectors_set(
     mut parser: *mut lxb_css_parser_t,
     mut selectors: *mut lxb_css_selectors_t,
 ) {
@@ -386,7 +386,7 @@ unsafe extern "C" fn lxb_css_parser_is_running(
         == LXB_CSS_PARSER_RUN as ::core::ffi::c_int as ::core::ffi::c_uint;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_parser_status_is_unexpected_data(
+unsafe fn lxb_css_parser_status_is_unexpected_data(
     mut parser: *mut lxb_css_parser_t,
 ) -> bool {
     return (*parser).status
@@ -422,7 +422,7 @@ unsafe extern "C" fn lxb_css_parser_set_ok(mut parser: *mut lxb_css_parser_t) {
     (*parser).status = LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_parser_buffer(
+unsafe fn lxb_css_parser_buffer(
     mut parser: *mut lxb_css_parser_t,
     mut length: *mut size_t,
 ) -> *const lxb_char_t {
@@ -495,7 +495,7 @@ unsafe extern "C" fn lxb_css_parser_states_set_back(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_parser_states_clean(mut parser: *mut lxb_css_parser_t) {
+unsafe fn lxb_css_parser_states_clean(mut parser: *mut lxb_css_parser_t) {
     (*parser).states = (*parser).states_begin;
 }
 #[inline]
@@ -505,7 +505,7 @@ unsafe extern "C" fn lxb_css_parser_states_current(
     return (*parser).states;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_parser_states_set(
+unsafe fn lxb_css_parser_states_set(
     mut states: *mut lxb_css_parser_state_t,
     mut state: lxb_css_parser_state_f,
     mut context: *mut ::core::ffi::c_void,
@@ -514,15 +514,15 @@ unsafe extern "C" fn lxb_css_parser_states_set(
     (*states).context = context;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_parser_states_up(mut parser: *mut lxb_css_parser_t) {
+unsafe fn lxb_css_parser_states_up(mut parser: *mut lxb_css_parser_t) {
     (*parser).states = (*parser).states.offset(1);
 }
 #[inline]
-unsafe extern "C" fn lxb_css_parser_states_down(mut parser: *mut lxb_css_parser_t) {
+unsafe fn lxb_css_parser_states_down(mut parser: *mut lxb_css_parser_t) {
     (*parser).states = (*parser).states.offset(-1);
 }
 #[inline]
-unsafe extern "C" fn lxb_css_parser_log(
+unsafe fn lxb_css_parser_log(
     mut parser: *mut lxb_css_parser_t,
 ) -> *mut lxb_css_log_t {
     return (*parser).log;

@@ -305,7 +305,7 @@ unsafe extern "C" fn lxb_dom_document_type_name(
     return lexbor_hash_entry_str(&raw const (*data).entry);
 }
 #[inline]
-unsafe extern "C" fn lxb_dom_document_type_public_id(
+unsafe fn lxb_dom_document_type_public_id(
     mut doc_type: *mut lxb_dom_document_type_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
@@ -315,7 +315,7 @@ unsafe extern "C" fn lxb_dom_document_type_public_id(
     return (*doc_type).public_id.data;
 }
 #[inline]
-unsafe extern "C" fn lxb_dom_document_type_system_id(
+unsafe fn lxb_dom_document_type_system_id(
     mut doc_type: *mut lxb_dom_document_type_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {

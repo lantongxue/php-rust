@@ -213,7 +213,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 use php_lexbor_helpers::lxb_html_token_clean;
 
 #[inline]
-unsafe extern "C" fn lxb_html_token_create_eof(
+unsafe fn lxb_html_token_create_eof(
     mut dobj: *mut lexbor_dobject_t,
 ) -> *mut lxb_html_token_t {
     return lexbor_dobject_calloc(dobj) as *mut lxb_html_token_t;

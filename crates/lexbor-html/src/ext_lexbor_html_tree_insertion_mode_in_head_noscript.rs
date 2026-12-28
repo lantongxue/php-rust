@@ -460,7 +460,7 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_in_head_noscript(
     }
     return lxb_html_tree_insertion_mode_in_head_noscript_open(tree, token);
 }
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_head_noscript_open(
+unsafe fn lxb_html_tree_insertion_mode_in_head_noscript_open(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -531,7 +531,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_head_noscript_open(
     }
     return true_0 != 0;
 }
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_head_noscript_closed(
+unsafe fn lxb_html_tree_insertion_mode_in_head_noscript_closed(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -550,7 +550,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_head_noscript_closed(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_head_noscript_anything_else(
+unsafe fn lxb_html_tree_insertion_mode_in_head_noscript_anything_else(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {

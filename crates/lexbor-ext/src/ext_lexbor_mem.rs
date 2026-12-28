@@ -47,15 +47,15 @@ pub const LEXBOR_MEM_ALIGN_STEP: usize = ::core::mem::size_of::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const SIZE_MAX: size_t = size_t::MAX;
 #[inline]
-unsafe extern "C" fn lexbor_mem_current_length(mut mem: *mut lexbor_mem_t) -> size_t {
+unsafe fn lexbor_mem_current_length(mut mem: *mut lexbor_mem_t) -> size_t {
     return (*(*mem).chunk).length;
 }
 #[inline]
-unsafe extern "C" fn lexbor_mem_current_size(mut mem: *mut lexbor_mem_t) -> size_t {
+unsafe fn lexbor_mem_current_size(mut mem: *mut lexbor_mem_t) -> size_t {
     return (*(*mem).chunk).size;
 }
 #[inline]
-unsafe extern "C" fn lexbor_mem_chunk_length(mut mem: *mut lexbor_mem_t) -> size_t {
+unsafe fn lexbor_mem_chunk_length(mut mem: *mut lexbor_mem_t) -> size_t {
     return (*mem).chunk_length;
 }
 use php_lexbor_helpers::lexbor_mem_align;

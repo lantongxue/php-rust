@@ -235,7 +235,7 @@ pub static mut lexbor_hash_search_upper: *const lexbor_hash_search_t = {
     &raw const lexbor_hash_search_upper_var
 };
 #[inline]
-unsafe extern "C" fn lexbor_hash_table_create(
+unsafe fn lexbor_hash_table_create(
     mut hash: *mut lexbor_hash_t,
 ) -> *mut *mut lexbor_hash_entry_t {
     return lexbor_calloc(
@@ -244,7 +244,7 @@ unsafe extern "C" fn lexbor_hash_table_create(
     ) as *mut *mut lexbor_hash_entry_t;
 }
 #[inline]
-unsafe extern "C" fn lexbor_hash_table_clean(mut hash: *mut lexbor_hash_t) {
+unsafe fn lexbor_hash_table_clean(mut hash: *mut lexbor_hash_t) {
     memset(
         (*hash).table as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -253,7 +253,7 @@ unsafe extern "C" fn lexbor_hash_table_clean(mut hash: *mut lexbor_hash_t) {
     );
 }
 #[inline]
-unsafe extern "C" fn lexbor_hash_table_destroy(
+unsafe fn lexbor_hash_table_destroy(
     mut hash: *mut lexbor_hash_t,
 ) -> *mut *mut lexbor_hash_entry_t {
     if php_zend_type_core::ptr_is_present((*hash).table.is_null()) {
@@ -263,7 +263,7 @@ unsafe extern "C" fn lexbor_hash_table_destroy(
     return ::core::ptr::null_mut::<*mut lexbor_hash_entry_t>();
 }
 #[inline]
-unsafe extern "C" fn _lexbor_hash_entry_create(
+unsafe fn _lexbor_hash_entry_create(
     mut hash: *mut lexbor_hash_t,
     copy_func: lexbor_hash_copy_f,
     mut key: *const lxb_char_t,

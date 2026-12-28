@@ -226,7 +226,7 @@ unsafe extern "C" fn lxb_html_tree_insert_html_element(
     );
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_active_formatting_push(
+unsafe fn lxb_html_tree_active_formatting_push(
     mut tree: *mut lxb_html_tree_t,
     mut node: *mut lxb_dom_node_t,
 ) -> lxb_status_t {

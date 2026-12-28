@@ -761,11 +761,11 @@ unsafe extern "C" fn lxb_html_tree_acknowledge_token_self_closing(
     }
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_is_fragment(mut tree: *mut lxb_html_tree_t) -> bool {
+unsafe fn lxb_html_tree_is_fragment(mut tree: *mut lxb_html_tree_t) -> bool {
     return php_zend_type_core::ptr_is_present((*tree).fragment.is_null());
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_is_fragment_element(
+unsafe fn lxb_html_tree_is_fragment_element(
     mut tree: *mut lxb_html_tree_t,
     mut tag_id: lxb_tag_id_t,
     mut ns: lxb_ns_id_t,
@@ -839,7 +839,7 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_skip_new_line_text
     return false_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_text(
+unsafe fn lxb_html_tree_insertion_mode_in_body_text(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -912,7 +912,7 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_text_append(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_comment(
+unsafe fn lxb_html_tree_insertion_mode_in_body_comment(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -932,7 +932,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_comment(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_doctype(
+unsafe fn lxb_html_tree_insertion_mode_in_body_doctype(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -940,7 +940,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_doctype(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_html(
+unsafe fn lxb_html_tree_insertion_mode_in_body_html(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -969,14 +969,14 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_html(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_blmnst(
+unsafe fn lxb_html_tree_insertion_mode_in_body_blmnst(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
     return lxb_html_tree_insertion_mode_in_head(tree, token);
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_body(
+unsafe fn lxb_html_tree_insertion_mode_in_body_body(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -1013,7 +1013,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_body(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_frameset(
+unsafe fn lxb_html_tree_insertion_mode_in_body_frameset(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -1047,7 +1047,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_frameset(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_eof(
+unsafe fn lxb_html_tree_insertion_mode_in_body_eof(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -1065,7 +1065,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_eof(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_body_closed(
+unsafe fn lxb_html_tree_insertion_mode_in_body_body_closed(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -1091,7 +1091,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_body_closed(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_html_closed(
+unsafe fn lxb_html_tree_insertion_mode_in_body_html_closed(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -1117,7 +1117,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_html_closed(
     return false_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_abcdfhmnopsu(
+unsafe fn lxb_html_tree_insertion_mode_in_body_abcdfhmnopsu(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -1144,7 +1144,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_abcdfhmnopsu(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_h123456(
+unsafe fn lxb_html_tree_insertion_mode_in_body_h123456(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -1179,7 +1179,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_h123456(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_pre_listing(
+unsafe fn lxb_html_tree_insertion_mode_in_body_pre_listing(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -1212,7 +1212,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_pre_listing(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_form(
+unsafe fn lxb_html_tree_insertion_mode_in_body_form(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -1253,7 +1253,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_form(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_li(
+unsafe fn lxb_html_tree_insertion_mode_in_body_li(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -1340,7 +1340,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_li(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_dd_dt(
+unsafe fn lxb_html_tree_insertion_mode_in_body_dd_dt(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -1455,7 +1455,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_dd_dt(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_plaintext(
+unsafe fn lxb_html_tree_insertion_mode_in_body_plaintext(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -1489,7 +1489,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_plaintext(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_button(
+unsafe fn lxb_html_tree_insertion_mode_in_body_button(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -1531,7 +1531,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_button(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_abcdfhlmnopsu_closed(
+unsafe fn lxb_html_tree_insertion_mode_in_body_abcdfhlmnopsu_closed(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -1564,7 +1564,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_abcdfhlmnopsu_closed(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_form_closed(
+unsafe fn lxb_html_tree_insertion_mode_in_body_form_closed(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -1634,7 +1634,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_form_closed(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_p_closed(
+unsafe fn lxb_html_tree_insertion_mode_in_body_p_closed(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -1677,7 +1677,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_p_closed(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_li_closed(
+unsafe fn lxb_html_tree_insertion_mode_in_body_li_closed(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -1713,7 +1713,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_li_closed(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_dd_dt_closed(
+unsafe fn lxb_html_tree_insertion_mode_in_body_dd_dt_closed(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -1746,7 +1746,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_dd_dt_closed(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_h123456_closed(
+unsafe fn lxb_html_tree_insertion_mode_in_body_h123456_closed(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -1769,7 +1769,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_h123456_closed(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_a(
+unsafe fn lxb_html_tree_insertion_mode_in_body_a(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -1806,7 +1806,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_a(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_bcefistu(
+unsafe fn lxb_html_tree_insertion_mode_in_body_bcefistu(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -1829,7 +1829,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_bcefistu(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_nobr(
+unsafe fn lxb_html_tree_insertion_mode_in_body_nobr(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -1869,7 +1869,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_nobr(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_abcefinstu_closed(
+unsafe fn lxb_html_tree_insertion_mode_in_body_abcefinstu_closed(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -1880,7 +1880,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_abcefinstu_closed(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_amo(
+unsafe fn lxb_html_tree_insertion_mode_in_body_amo(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -1905,7 +1905,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_amo(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_amo_closed(
+unsafe fn lxb_html_tree_insertion_mode_in_body_amo_closed(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -1939,7 +1939,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_amo_closed(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_table(
+unsafe fn lxb_html_tree_insertion_mode_in_body_table(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -1976,7 +1976,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_table(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_abeikw(
+unsafe fn lxb_html_tree_insertion_mode_in_body_abeikw(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -1999,7 +1999,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_abeikw(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_br_closed(
+unsafe fn lxb_html_tree_insertion_mode_in_body_br_closed(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -2011,7 +2011,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_br_closed(
     return lxb_html_tree_insertion_mode_in_body_abeikw(tree, token);
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_option_closed(
+unsafe fn lxb_html_tree_insertion_mode_in_body_option_closed(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -2043,7 +2043,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_option_closed(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_input(
+unsafe fn lxb_html_tree_insertion_mode_in_body_input(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -2104,7 +2104,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_input(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_pst(
+unsafe fn lxb_html_tree_insertion_mode_in_body_pst(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -2122,7 +2122,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_pst(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_hr(
+unsafe fn lxb_html_tree_insertion_mode_in_body_hr(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -2169,7 +2169,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_hr(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_image(
+unsafe fn lxb_html_tree_insertion_mode_in_body_image(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -2178,7 +2178,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_image(
     return false_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_textarea(
+unsafe fn lxb_html_tree_insertion_mode_in_body_textarea(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -2211,7 +2211,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_textarea(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_xmp(
+unsafe fn lxb_html_tree_insertion_mode_in_body_xmp(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -2243,7 +2243,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_xmp(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_iframe(
+unsafe fn lxb_html_tree_insertion_mode_in_body_iframe(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -2260,7 +2260,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_iframe(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_noembed(
+unsafe fn lxb_html_tree_insertion_mode_in_body_noembed(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -2276,7 +2276,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_noembed(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_select(
+unsafe fn lxb_html_tree_insertion_mode_in_body_select(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -2319,7 +2319,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_select(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_option(
+unsafe fn lxb_html_tree_insertion_mode_in_body_option(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -2370,7 +2370,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_option(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_optgroup(
+unsafe fn lxb_html_tree_insertion_mode_in_body_optgroup(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -2416,7 +2416,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_optgroup(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_rbrtc(
+unsafe fn lxb_html_tree_insertion_mode_in_body_rbrtc(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -2452,7 +2452,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_rbrtc(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_rprt(
+unsafe fn lxb_html_tree_insertion_mode_in_body_rprt(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -2492,7 +2492,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_rprt(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_math(
+unsafe fn lxb_html_tree_insertion_mode_in_body_math(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -2528,7 +2528,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_math(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_svg(
+unsafe fn lxb_html_tree_insertion_mode_in_body_svg(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -2564,7 +2564,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_svg(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_cfht(
+unsafe fn lxb_html_tree_insertion_mode_in_body_cfht(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -2572,7 +2572,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_cfht(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_anything_else(
+unsafe fn lxb_html_tree_insertion_mode_in_body_anything_else(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -2592,7 +2592,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_anything_else(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_noscript(
+unsafe fn lxb_html_tree_insertion_mode_in_body_noscript(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -2610,7 +2610,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_noscript(
     }
     return true_0 != 0;
 }
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_anything_else_closed(
+unsafe fn lxb_html_tree_insertion_mode_in_body_anything_else_closed(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {

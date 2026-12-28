@@ -508,7 +508,7 @@ unsafe extern "C" fn lxb_html_tree_template_insertion_pop(
     return (*tmp_ins).mode;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_template_ct(
+unsafe fn lxb_html_tree_insertion_mode_in_template_ct(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -530,7 +530,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_template_ct(
     return false_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_template_col(
+unsafe fn lxb_html_tree_insertion_mode_in_template_col(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -552,7 +552,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_template_col(
     return false_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_template_tr(
+unsafe fn lxb_html_tree_insertion_mode_in_template_tr(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -574,7 +574,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_template_tr(
     return false_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_template_tdth(
+unsafe fn lxb_html_tree_insertion_mode_in_template_tdth(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -596,7 +596,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_template_tdth(
     return false_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_template_end_of_file(
+unsafe fn lxb_html_tree_insertion_mode_in_template_end_of_file(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -627,7 +627,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_template_end_of_file(
     return false_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_in_template_anything_else(
+unsafe fn lxb_html_tree_insertion_mode_in_template_anything_else(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {

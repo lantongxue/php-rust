@@ -469,7 +469,7 @@ extern "C" fn lxb_css_syntax_anb_end(
 ) -> lxb_status_t {
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-unsafe extern "C" fn lxb_css_syntax_anb_fail(
+unsafe fn lxb_css_syntax_anb_fail(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
 ) -> *mut lxb_css_log_message_t {
@@ -566,7 +566,7 @@ pub unsafe extern "C" fn lxb_css_syntax_anb_handler(
     data = data.offset(1);
     return lxb_css_syntax_anb_state_ident_data(parser, anb, token, data, end);
 }
-unsafe extern "C" fn lxb_css_syntax_anb_state_ident(
+unsafe fn lxb_css_syntax_anb_state_ident(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut anb: *mut lxb_css_syntax_anb_t,
@@ -634,7 +634,7 @@ unsafe extern "C" fn lxb_css_syntax_anb_state_ident(
     }
     return lxb_css_syntax_anb_state_ident_data(parser, anb, token, data, end);
 }
-unsafe extern "C" fn lxb_css_syntax_anb_state_ident_data(
+unsafe fn lxb_css_syntax_anb_state_ident_data(
     mut parser: *mut lxb_css_parser_t,
     mut anb: *mut lxb_css_syntax_anb_t,
     mut token: *const lxb_css_syntax_token_t,

@@ -1929,7 +1929,7 @@ unsafe extern "C" fn lxb_css_selector_serialize_class(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-unsafe extern "C" fn lxb_css_selector_serialize_escape_write(
+unsafe fn lxb_css_selector_serialize_escape_write(
     mut p: *mut lxb_char_t,
     mut end: *mut lxb_char_t,
     mut cb: lexbor_serialize_cb_f,
@@ -2314,7 +2314,7 @@ extern "C" fn lxb_css_selector_serialize_pseudo_element_function(
 ) -> lxb_status_t {
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-unsafe extern "C" fn lxb_css_selector_serialize_pseudo_single(
+unsafe fn lxb_css_selector_serialize_pseudo_single(
     mut selector: *mut lxb_css_selector_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,

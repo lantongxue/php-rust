@@ -521,7 +521,7 @@ pub unsafe extern "C" fn lxb_html_tokenizer_state_doctype_before(
     (*(*tkz).token).tag_id = LXB_TAG__EM_DOCTYPE as ::core::ffi::c_int as lxb_tag_id_t;
     return lxb_html_tokenizer_state_doctype(tkz, data, end);
 }
-unsafe extern "C" fn lxb_html_tokenizer_state_doctype(
+unsafe fn lxb_html_tokenizer_state_doctype(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,

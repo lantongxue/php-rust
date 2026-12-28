@@ -880,7 +880,7 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_initial(
     }
     return true_0 != 0;
 }
-unsafe extern "C" fn lxb_html_tree_insertion_mode_initial_doctype(
+unsafe fn lxb_html_tree_insertion_mode_initial_doctype(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -914,7 +914,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_initial_doctype(
     lxb_dom_document_attach_doctype(&raw mut (*(*tree).document).dom_document, doc_type);
     return true_0 != 0;
 }
-unsafe extern "C" fn lxb_html_tree_insertion_mode_initial_doctype_ckeck(
+unsafe fn lxb_html_tree_insertion_mode_initial_doctype_ckeck(
     mut tree: *mut lxb_html_tree_t,
     mut doc_type: *mut lxb_dom_document_type_t,
     mut token: *mut lxb_html_token_t,
@@ -997,7 +997,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_initial_doctype_ckeck(
     }
     (*document).compat_mode = LXB_DOM_DOCUMENT_CMODE_QUIRKS;
 }
-unsafe extern "C" fn lxb_html_tree_insertion_mode_initial_doctype_ckeck_public(
+unsafe fn lxb_html_tree_insertion_mode_initial_doctype_ckeck_public(
     mut doc_type: *mut lxb_dom_document_type_t,
 ) -> bool {
     let mut size: size_t = 0;
@@ -1048,7 +1048,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_initial_doctype_ckeck_public(
     }
     return false_0 != 0;
 }
-unsafe extern "C" fn lxb_html_tree_insertion_mode_initial_doctype_ckeck_system(
+unsafe fn lxb_html_tree_insertion_mode_initial_doctype_ckeck_system(
     mut doc_type: *mut lxb_dom_document_type_t,
 ) -> bool {
     let mut size: size_t = 0;
@@ -1077,7 +1077,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_initial_doctype_ckeck_system(
     }
     return false_0 != 0;
 }
-unsafe extern "C" fn lxb_html_tree_insertion_mode_initial_doctype_ckeck_pubsys(
+unsafe fn lxb_html_tree_insertion_mode_initial_doctype_ckeck_pubsys(
     mut doc_type: *mut lxb_dom_document_type_t,
 ) -> bool {
     let mut size: size_t = 0;
@@ -1107,7 +1107,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_initial_doctype_ckeck_pubsys(
     }
     return false_0 != 0;
 }
-unsafe extern "C" fn lxb_html_tree_insertion_mode_initial_doctype_check_limq(
+unsafe fn lxb_html_tree_insertion_mode_initial_doctype_check_limq(
     mut doc_type: *mut lxb_dom_document_type_t,
 ) -> bool {
     let mut quirks: bool = false;

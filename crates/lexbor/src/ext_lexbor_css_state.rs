@@ -698,7 +698,7 @@ pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const SIZE_MAX: usize = usize::MAX;
 #[inline]
-unsafe extern "C" fn lxb_css_rule_insert_next(
+unsafe fn lxb_css_rule_insert_next(
     mut root: *mut lxb_css_rule_t,
     mut rule: *mut lxb_css_rule_t,
 ) {
@@ -734,7 +734,7 @@ unsafe extern "C" fn lxb_css_rule_list_create(
     ) as *mut lxb_css_rule_list_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_rule_ref_inc(
+unsafe fn lxb_css_rule_ref_inc(
     mut rule: *mut lxb_css_rule_t,
 ) -> lxb_status_t {
     if (SIZE_MAX as size_t).wrapping_sub((*rule).ref_count) == 0 as size_t {
@@ -744,7 +744,7 @@ unsafe extern "C" fn lxb_css_rule_ref_inc(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_rule_list_append(
+unsafe fn lxb_css_rule_list_append(
     mut list: *mut lxb_css_rule_list_t,
     mut rule: *mut lxb_css_rule_t,
 ) {
@@ -758,7 +758,7 @@ unsafe extern "C" fn lxb_css_rule_list_append(
     lxb_css_rule_ref_inc(rule);
 }
 #[inline]
-unsafe extern "C" fn lxb_css_rule_style_create(
+unsafe fn lxb_css_rule_style_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut lxb_css_rule_style_t {
     return lxb_css_rule_create(
@@ -768,7 +768,7 @@ unsafe extern "C" fn lxb_css_rule_style_create(
     ) as *mut lxb_css_rule_style_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_rule_bad_style_create(
+unsafe fn lxb_css_rule_bad_style_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut lxb_css_rule_bad_style_t {
     return lxb_css_rule_create(
@@ -788,7 +788,7 @@ unsafe extern "C" fn lxb_css_rule_declaration_list_create(
     ) as *mut lxb_css_rule_declaration_list_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_rule_declaration_list_append(
+unsafe fn lxb_css_rule_declaration_list_append(
     mut list: *mut lxb_css_rule_declaration_list_t,
     mut rule: *mut lxb_css_rule_t,
 ) {

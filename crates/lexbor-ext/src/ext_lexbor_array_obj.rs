@@ -49,7 +49,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const SIZE_MAX: size_t = size_t::MAX;
 #[inline]
-unsafe extern "C" fn lexbor_array_obj_erase(mut array: *mut lexbor_array_obj_t) {
+unsafe fn lexbor_array_obj_erase(mut array: *mut lexbor_array_obj_t) {
     memset(
         array as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -61,19 +61,19 @@ use php_lexbor_helpers::lexbor_array_obj_get;
 use php_lexbor_helpers::lexbor_array_obj_length;
 
 #[inline]
-unsafe extern "C" fn lexbor_array_obj_size(
+unsafe fn lexbor_array_obj_size(
     mut array: *mut lexbor_array_obj_t,
 ) -> size_t {
     return (*array).size;
 }
 #[inline]
-unsafe extern "C" fn lexbor_array_obj_struct_size(
+unsafe fn lexbor_array_obj_struct_size(
     mut array: *mut lexbor_array_obj_t,
 ) -> size_t {
     return (*array).struct_size;
 }
 #[inline]
-unsafe extern "C" fn lexbor_array_obj_last(
+unsafe fn lexbor_array_obj_last(
     mut array: *mut lexbor_array_obj_t,
 ) -> *mut ::core::ffi::c_void {
     if php_zend_type_core::value_is_zero((*array).length) {

@@ -555,7 +555,7 @@ use php_lexbor_helpers::lxb_dom_document_owner;
 use php_lexbor_helpers::lxb_dom_attr_value;
 
 #[inline]
-unsafe extern "C" fn lxb_dom_element_id(
+unsafe fn lxb_dom_element_id(
     mut element: *mut lxb_dom_element_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
@@ -568,7 +568,7 @@ unsafe extern "C" fn lxb_dom_element_id(
     return lxb_dom_attr_value((*element).attr_id, len);
 }
 #[inline]
-unsafe extern "C" fn lxb_dom_element_class(
+unsafe fn lxb_dom_element_class(
     mut element: *mut lxb_dom_element_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
@@ -581,14 +581,14 @@ unsafe extern "C" fn lxb_dom_element_class(
     return lxb_dom_attr_value((*element).attr_class, len);
 }
 #[inline]
-unsafe extern "C" fn lxb_dom_element_is_custom(
+unsafe fn lxb_dom_element_is_custom(
     mut element: *mut lxb_dom_element_t,
 ) -> bool {
     return (*element).custom_state as ::core::ffi::c_uint & LXB_DOM_ELEMENT_CUSTOM_STATE_CUSTOM as ::core::ffi::c_int
             as ::core::ffi::c_uint != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_dom_element_custom_is_defined(
+unsafe fn lxb_dom_element_custom_is_defined(
     mut element: *mut lxb_dom_element_t,
 ) -> bool {
     return (*element).custom_state as ::core::ffi::c_uint & LXB_DOM_ELEMENT_CUSTOM_STATE_CUSTOM as ::core::ffi::c_int
@@ -597,37 +597,37 @@ unsafe extern "C" fn lxb_dom_element_custom_is_defined(
                 as ::core::ffi::c_uint != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_dom_element_first_attribute(
+unsafe fn lxb_dom_element_first_attribute(
     mut element: *mut lxb_dom_element_t,
 ) -> *mut lxb_dom_attr_t {
     return (*element).first_attr;
 }
 #[inline]
-unsafe extern "C" fn lxb_dom_element_next_attribute(
+unsafe fn lxb_dom_element_next_attribute(
     mut attr: *mut lxb_dom_attr_t,
 ) -> *mut lxb_dom_attr_t {
     return (*attr).next;
 }
 #[inline]
-unsafe extern "C" fn lxb_dom_element_prev_attribute(
+unsafe fn lxb_dom_element_prev_attribute(
     mut attr: *mut lxb_dom_attr_t,
 ) -> *mut lxb_dom_attr_t {
     return (*attr).prev;
 }
 #[inline]
-unsafe extern "C" fn lxb_dom_element_last_attribute(
+unsafe fn lxb_dom_element_last_attribute(
     mut element: *mut lxb_dom_element_t,
 ) -> *mut lxb_dom_attr_t {
     return (*element).last_attr;
 }
 #[inline]
-unsafe extern "C" fn lxb_dom_element_id_attribute(
+unsafe fn lxb_dom_element_id_attribute(
     mut element: *mut lxb_dom_element_t,
 ) -> *mut lxb_dom_attr_t {
     return (*element).attr_id;
 }
 #[inline]
-unsafe extern "C" fn lxb_dom_element_class_attribute(
+unsafe fn lxb_dom_element_class_attribute(
     mut element: *mut lxb_dom_element_t,
 ) -> *mut lxb_dom_attr_t {
     return (*element).attr_class;
@@ -1308,7 +1308,7 @@ pub unsafe extern "C" fn lxb_dom_element_qualified_name_upper(
     }
     return lexbor_hash_entry_str(&raw mut (*data).entry);
 }
-unsafe extern "C" fn lxb_dom_element_upper_update(
+unsafe fn lxb_dom_element_upper_update(
     mut element: *mut lxb_dom_element_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {

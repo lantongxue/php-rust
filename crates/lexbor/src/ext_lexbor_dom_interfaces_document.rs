@@ -457,14 +457,14 @@ unsafe extern "C" fn lxb_dom_document_create_interface(
 use php_lexbor_helpers::lxb_dom_document_destroy_interface;
 
 #[inline]
-unsafe extern "C" fn lxb_dom_document_create_struct(
+unsafe fn lxb_dom_document_create_struct(
     mut document: *mut lxb_dom_document_t,
     mut struct_size: size_t,
 ) -> *mut ::core::ffi::c_void {
     return lexbor_mraw_calloc((*document).mraw, struct_size);
 }
 #[inline]
-unsafe extern "C" fn lxb_dom_document_destroy_struct(
+unsafe fn lxb_dom_document_destroy_struct(
     mut document: *mut lxb_dom_document_t,
     mut structure: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
@@ -480,19 +480,19 @@ unsafe extern "C" fn lxb_dom_document_destroy_text(
     return lexbor_mraw_free((*document).text, text as *mut ::core::ffi::c_void);
 }
 #[inline]
-unsafe extern "C" fn lxb_dom_document_element(
+unsafe fn lxb_dom_document_element(
     mut document: *mut lxb_dom_document_t,
 ) -> *mut lxb_dom_element_t {
     return (*document).element;
 }
 #[inline]
-unsafe extern "C" fn lxb_dom_document_scripting(
+unsafe fn lxb_dom_document_scripting(
     mut document: *mut lxb_dom_document_t,
 ) -> bool {
     return (*document).scripting;
 }
 #[inline]
-unsafe extern "C" fn lxb_dom_document_scripting_set(
+unsafe fn lxb_dom_document_scripting_set(
     mut document: *mut lxb_dom_document_t,
     mut scripting: bool,
 ) {

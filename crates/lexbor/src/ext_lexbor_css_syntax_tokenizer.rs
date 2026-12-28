@@ -329,7 +329,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn lxb_css_syntax_tokenizer_status(
+unsafe fn lxb_css_syntax_tokenizer_status(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
 ) -> lxb_status_t {
     return (*tkz).status;
@@ -1608,7 +1608,7 @@ pub unsafe extern "C" fn lxb_css_syntax_tokenizer_lookup_important(
     }
     return lxb_css_syntax_tokenizer_lookup_important_ch(tkz, p, end, stop_ch);
 }
-unsafe extern "C" fn lxb_css_syntax_tokenizer_lookup_important_ch(
+unsafe fn lxb_css_syntax_tokenizer_lookup_important_ch(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut p: *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -1630,7 +1630,7 @@ unsafe extern "C" fn lxb_css_syntax_tokenizer_lookup_important_ch(
         stop_ch,
     );
 }
-unsafe extern "C" fn lxb_css_syntax_tokenizer_lookup_important_end(
+unsafe fn lxb_css_syntax_tokenizer_lookup_important_end(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut p: *const lxb_char_t,
     mut end: *const lxb_char_t,

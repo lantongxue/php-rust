@@ -51,7 +51,7 @@ use php_lexbor_helpers::lexbor_array_get;
 use php_lexbor_helpers::lexbor_array_length;
 
 #[inline]
-unsafe extern "C" fn lexbor_array_size(mut array: *mut lexbor_array_t) -> size_t {
+unsafe fn lexbor_array_size(mut array: *mut lexbor_array_t) -> size_t {
     return (*array).size;
 }
 #[no_mangle]

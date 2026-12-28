@@ -597,7 +597,7 @@ unsafe extern "C" fn lxb_html_tree_open_elements_pop(
     return lexbor_array_pop((*tree).open_elements) as *mut lxb_dom_node_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_foreign_content_anything_else_closed(
+unsafe fn lxb_html_tree_insertion_mode_foreign_content_anything_else_closed(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -629,7 +629,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_foreign_content_anything_else_
     return (*tree).mode.expect("non-null function pointer")(tree, token);
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_foreign_content_script_closed(
+unsafe fn lxb_html_tree_insertion_mode_foreign_content_script_closed(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -646,7 +646,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_foreign_content_script_closed(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_foreign_content_anything_else(
+unsafe fn lxb_html_tree_insertion_mode_foreign_content_anything_else(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -710,7 +710,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_foreign_content_anything_else(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_foreign_content_text(
+unsafe fn lxb_html_tree_insertion_mode_foreign_content_text(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -789,7 +789,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_foreign_content_text(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_foreign_content_comment(
+unsafe fn lxb_html_tree_insertion_mode_foreign_content_comment(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -809,7 +809,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_foreign_content_comment(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_foreign_content_doctype(
+unsafe fn lxb_html_tree_insertion_mode_foreign_content_doctype(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -817,7 +817,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_foreign_content_doctype(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insertion_mode_foreign_content_all(
+unsafe fn lxb_html_tree_insertion_mode_foreign_content_all(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
