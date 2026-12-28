@@ -305,7 +305,7 @@ pub type zend_ast_attr = uint16_t;
 pub type zend_ast_kind = uint16_t;
 pub type _zend_llist_element = php_zend_layout::ZendLlistElement;
 pub type zend_llist_element = _zend_llist_element;
-pub type llist_dtor_func_t = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
+pub type llist_dtor_func_t = php_zend_layout::LlistDtorFuncT;
 pub type _zend_llist = php_zend_layout::ZendLlist;
 pub type zend_llist = _zend_llist;
 pub type _zend_known_string_id = ::core::ffi::c_uint;
@@ -528,11 +528,11 @@ pub type _zend_ast_zval = php_zend_layout::ZendAstZval<zval, zend_ast_kind, zend
 pub type zend_ast_zval = _zend_ast_zval;
 pub type _zend_ast_decl = php_zend_layout::ZendAstDecl<zend_string, zend_ast_kind, zend_ast_attr, zend_ast>;
 pub type zend_ast_decl = _zend_ast_decl;
-pub type zend_stream_fsizer_t = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> size_t>;
+pub type zend_stream_fsizer_t = php_zend_layout::ZendStreamFsizerT;
 pub type zend_stream_reader_t = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_char, size_t) -> ssize_t,
 >;
-pub type zend_stream_closer_t = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
+pub type zend_stream_closer_t = php_zend_layout::ZendStreamCloserT;
 pub type _zend_stream = php_zend_layout::ZendStream;
 pub type zend_stream = _zend_stream;
 pub type _zend_file_handle = php_zend_layout::ZendFileHandle<C2RustUnnamed_15, zend_string>;
