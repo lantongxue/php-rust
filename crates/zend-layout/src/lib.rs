@@ -21935,3 +21935,39 @@ impl PhpOutputBufferV3 {
         self.free__reserved = bits.to_le_bytes();
     }
 }
+
+/// _zend_accel_hash (shared layout, round 83).
+#[repr(C)]
+pub struct ZendAccelHash<Uintptr, ZendAccelHashEntry> {
+    
+    pub hash_table: *mut Uintptr,
+    pub hash_entries: *mut ZendAccelHashEntry,
+    pub num_entries: u32,
+    pub max_num_entries: u32,
+    pub num_direct_entries: u32,
+}
+impl<Uintptr, ZendAccelHashEntry> Copy for ZendAccelHash<Uintptr, ZendAccelHashEntry> {}
+impl<Uintptr, ZendAccelHashEntry> Clone for ZendAccelHash<Uintptr, ZendAccelHashEntry> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_accel_hash_entry (shared layout, round 83).
+#[repr(C)]
+pub struct ZendAccelHashEntry<Str, Uintptr> {
+    pub hash_value: u64,
+    pub key: *mut Str,
+    pub next: *mut Self,
+    
+    pub data: Uintptr,
+}
+impl<Str, Uintptr: Copy> Copy for ZendAccelHashEntry<Str, Uintptr> {}
+impl<Str, Uintptr: Copy> Clone for ZendAccelHashEntry<Str, Uintptr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+
+

@@ -762,28 +762,9 @@ pub type php_stream_ops = _php_stream_ops;
 pub type _php_stream_ops = php_zend_layout::PhpStreamOps<zval, zend_resource, zend_string, ssize_t>;
 pub type _zend_script = php_zend_layout::ZendScript<zend_string, HashTable, zend_op_array>;
 pub type zend_script = _zend_script;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_accel_hash_entry {
-    pub hash_value: zend_ulong,
-    pub key: *mut zend_string,
-    pub next: *mut zend_accel_hash_entry,
-    /* Tagged pointer: bit 0 (ZEND_ACCEL_HASH_INDIRECT) selects an
-     * indirect entry; otherwise a script. Published/consumed with
-     * atomic release/acquire (zend_accelerator_hash.h, gh24319). */
-    pub data: uintptr_t,
-}
+pub type _zend_accel_hash_entry = php_zend_layout::ZendAccelHashEntry<zend_string, uintptr_t>;
 pub type zend_accel_hash_entry = _zend_accel_hash_entry;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_accel_hash {
-    /* Bucket heads are untagged entry addresses. */
-    pub hash_table: *mut uintptr_t,
-    pub hash_entries: *mut zend_accel_hash_entry,
-    pub num_entries: uint32_t,
-    pub max_num_entries: uint32_t,
-    pub num_direct_entries: uint32_t,
-}
+pub type _zend_accel_hash = php_zend_layout::ZendAccelHash<uintptr_t, zend_accel_hash_entry>;
 pub type zend_accel_hash = _zend_accel_hash;
 // zend_accelerator_hash.h (gh24319): entry.data is a tagged
 // uintptr_t; bit 0 set means indirect (points at another entry,
