@@ -1530,17 +1530,7 @@ pub const PSFS_FEED_ME: php_stream_filter_status_t = 1;
 pub const PSFS_ERR_FATAL: php_stream_filter_status_t = 0;
 pub type php_stream_ops = _php_stream_ops;
 pub type _php_stream_ops = php_zend_layout::PhpStreamOps<zval, zend_resource, zend_string, ssize_t>;
-pub type php_stream_transport_factory_func = unsafe extern "C" fn(
-    *const ::core::ffi::c_char,
-    size_t,
-    *const ::core::ffi::c_char,
-    size_t,
-    *const ::core::ffi::c_char,
-    ::core::ffi::c_int,
-    ::core::ffi::c_int,
-    *mut timeval,
-    *mut php_stream_context,
-) -> *mut php_stream;
+pub type php_stream_transport_factory_func = php_zend_layout::PhpStreamTransportFactoryFunc<timeval, php_stream_context, php_stream>;
 pub type php_stream_transport_factory = Option<php_stream_transport_factory_func>;
 pub type zend_openssl_globals = _zend_openssl_globals;
 #[derive(Copy, Clone)]
@@ -1843,12 +1833,7 @@ pub struct conf_method_st {
         ) -> ::core::ffi::c_int,
     >,
 }
-pub type pem_password_cb = unsafe extern "C" fn(
-    *mut ::core::ffi::c_char,
-    ::core::ffi::c_int,
-    ::core::ffi::c_int,
-    *mut ::core::ffi::c_void,
-) -> ::core::ffi::c_int;
+pub type pem_password_cb = php_zend_layout::PemPasswordCb;
 pub type X509_NAME = X509_name_st;
 pub type X509V3_CTX = v3_ext_ctx;
 #[derive(Copy, Clone)]

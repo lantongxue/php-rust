@@ -352,9 +352,7 @@ pub const EH_THROW: zend_error_handling_t = 1;
 pub const EH_NORMAL: zend_error_handling_t = 0;
 pub type zend_vm_stack = *mut _zend_vm_stack;
 pub type zend_executor_globals = _zend_executor_globals;
-pub type binary_op_type = Option<
-    unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> zend_result,
->;
+pub type binary_op_type = php_zend_layout::BinaryOpType<zval>;
 pub type _zend_script = php_zend_layout::ZendScript<zend_string, HashTable, zend_op_array>;
 pub type zend_script = _zend_script;
 pub type _zend_basic_block = php_zend_layout::ZendBasicBlock;

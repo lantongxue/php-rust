@@ -931,9 +931,7 @@ pub type _zend_objects_store = php_zend_layout::ZendObjectsStore<zend_object>;
 pub type zend_vm_stack = *mut _zend_vm_stack;
 pub type _zend_vm_stack = php_zend_layout::ZendVmStack<zval>;
 pub type zend_executor_globals = _zend_executor_globals;
-pub type zend_auto_global_callback = Option<
-    unsafe extern "C" fn(*mut zend_string) -> bool,
->;
+pub type zend_auto_global_callback = php_zend_layout::ZendAutoGlobalCallback<zend_string>;
 pub type zend_module_dep = _zend_module_dep;
 pub type _zend_constant = php_zend_layout::ZendConstant<zval, zend_string, HashTable>;
 pub type zend_constant = _zend_constant;

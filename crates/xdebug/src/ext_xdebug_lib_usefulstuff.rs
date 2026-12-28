@@ -301,9 +301,7 @@ pub type arg_separators = _arg_separators;
 pub type _arg_separators = php_zend_layout::ArgSeparators<zend_string>;
 pub type _cwd_state = php_zend_layout::CwdState;
 pub type cwd_state = _cwd_state;
-pub type verify_path_func = Option<
-    unsafe extern "C" fn(*const cwd_state) -> ::core::ffi::c_int,
->;
+pub type verify_path_func = php_zend_layout::VerifyPathFunc<cwd_state>;
 pub type zend_bool = bool;
 pub type xdebug_str = php_zend_layout::XdebugStr;
 pub type xdebug_llist_dtor = php_zend_layout::XdebugLlistDtor;

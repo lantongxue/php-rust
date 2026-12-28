@@ -494,9 +494,7 @@ pub type zend_module_dep = _zend_module_dep;
 pub type _zend_constant = php_zend_layout::ZendConstant<zval, zend_string, HashTable>;
 pub type zend_constant = _zend_constant;
 pub type zend_function_entry = php_zend_layout::NominalFunctionEntry;
-pub type xmlGenericErrorFunc = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *const ::core::ffi::c_char, ...) -> (),
->;
+pub type xmlGenericErrorFunc = php_zend_layout::XmlGenericErrorFunc;
 pub type xmlChar = ::core::ffi::c_uchar;
 pub type php_libxml_error_level = ::core::ffi::c_uint;
 pub const PHP_LIBXML_CTX_WARNING: php_libxml_error_level = 2;
@@ -626,40 +624,19 @@ pub const XML_ERR_NONE: xmlErrorLevel = 0;
 pub type xmlStructuredErrorFunc = php_zend_layout::XmlStructuredErrorFunc<xmlErrorPtr>;
 pub type xmlErrorPtr = *mut xmlError;
 pub type xmlNsPtr = *mut xmlNs;
-pub type xmlXPathFuncLookupFunc = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *const xmlChar,
-        *const xmlChar,
-    ) -> xmlXPathFunction,
->;
-pub type xmlXPathFunction = Option<
-    unsafe extern "C" fn(xmlXPathParserContextPtr, ::core::ffi::c_int) -> (),
->;
-pub type xmlXPathVariableLookupFunc = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *const xmlChar,
-        *const xmlChar,
-    ) -> xmlXPathObjectPtr,
->;
+pub type xmlXPathFuncLookupFunc = php_zend_layout::XmlXPathFuncLookupFunc<xmlChar, xmlXPathFunction>;
+pub type xmlXPathFunction = php_zend_layout::XmlXPathFunction<xmlXPathParserContextPtr>;
+pub type xmlXPathVariableLookupFunc = php_zend_layout::XmlXPathVariableLookupFunc<xmlChar, xmlXPathObjectPtr>;
 pub type xmlHashTablePtr = *mut xmlHashTable;
 pub type xmlHashTable = _xmlHashTable;
 pub type xmlXPathAxisPtr = *mut xmlXPathAxis;
 pub type xmlXPathAxis = _xmlXPathAxis;
 pub type _xmlXPathAxis = php_xml_layout::Xmlxpathaxis<xmlChar, xmlXPathAxisFunc>;
-pub type xmlXPathAxisFunc = Option<
-    unsafe extern "C" fn(
-        xmlXPathParserContextPtr,
-        xmlXPathObjectPtr,
-    ) -> xmlXPathObjectPtr,
->;
+pub type xmlXPathAxisFunc = php_zend_layout::XmlXPathAxisFunc<xmlXPathParserContextPtr, xmlXPathObjectPtr>;
 pub type xmlXPathTypePtr = *mut xmlXPathType;
 pub type xmlXPathType = _xmlXPathType;
 pub type _xmlXPathType = php_xml_layout::Xmlxpathtype<xmlChar, xmlXPathConvertFunc>;
-pub type xmlXPathConvertFunc = Option<
-    unsafe extern "C" fn(xmlXPathObjectPtr, ::core::ffi::c_int) -> ::core::ffi::c_int,
->;
+pub type xmlXPathConvertFunc = php_zend_layout::XmlXPathConvertFunc<xmlXPathObjectPtr>;
 pub type xmlDocPtr = *mut xmlDoc;
 pub type xmlDoc = _xmlDoc;
 #[derive(Copy, Clone)]

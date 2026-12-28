@@ -730,8 +730,7 @@ pub type _zend_objects_store = php_zend_layout::ZendObjectsStore<zend_object>;
 pub type zend_vm_stack = *mut _zend_vm_stack;
 pub type _zend_vm_stack = php_zend_layout::ZendVmStack<zval>;
 pub type zend_executor_globals = _zend_executor_globals;
-pub type binary_op_type =
-    Option<unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> zend_result>;
+pub type binary_op_type = php_zend_layout::BinaryOpType<zval>;
 pub type _zend_expected_type = ::core::ffi::c_uint;
 pub const Z_EXPECTED_LAST: _zend_expected_type = 34;
 pub const Z_EXPECTED_OBJECT_OR_STRING_OR_NULL: _zend_expected_type = 33;

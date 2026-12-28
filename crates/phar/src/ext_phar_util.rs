@@ -632,12 +632,7 @@ pub type EVP_MD_CTX = evp_md_ctx_st;
 pub type EVP_PKEY = evp_pkey_st;
 pub type EVP_MD = evp_md_st;
 pub type BIO = bio_st;
-pub type pem_password_cb = unsafe extern "C" fn(
-    *mut ::core::ffi::c_char,
-    ::core::ffi::c_int,
-    ::core::ffi::c_int,
-    *mut ::core::ffi::c_void,
-) -> ::core::ffi::c_int;
+pub type pem_password_cb = php_zend_layout::PemPasswordCb;
 pub const pcr_is_ok: phar_path_check_result = 1;
 pub type phar_path_check_result = ::core::ffi::c_uint;
 pub const pcr_err_empty_entry: phar_path_check_result = 8;

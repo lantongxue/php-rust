@@ -32,12 +32,7 @@ extern "C" {
     fn xdebug_llist_destroy(l: *mut xdebug_llist, user: *mut ::core::ffi::c_void);
 }
 pub type size_t = usize;
-pub type __compar_fn_t = Option<
-    unsafe extern "C" fn(
-        *const ::core::ffi::c_void,
-        *const ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int,
->;
+pub type __compar_fn_t = php_zend_layout::ComparFnT;
 pub type xdebug_llist_dtor = php_zend_layout::XdebugLlistDtor;
 pub type _xdebug_llist_element = php_zend_layout::XdebugLlistElement;
 pub type xdebug_llist_element = _xdebug_llist_element;

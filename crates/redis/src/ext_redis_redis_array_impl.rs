@@ -245,12 +245,7 @@ pub type gid_t = __gid_t;
 pub type uid_t = __uid_t;
 pub type ssize_t = isize;
 pub type timespec = php_zend_layout::Timespec;
-pub type __compar_fn_t = Option<
-    unsafe extern "C" fn(
-        *const ::core::ffi::c_void,
-        *const ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int,
->;
+pub type __compar_fn_t = php_zend_layout::ComparFnT;
 pub type _IO_FILE = php_zend_layout::IoFile;
 pub type _IO_lock_t = ();
 pub type FILE = _IO_FILE;

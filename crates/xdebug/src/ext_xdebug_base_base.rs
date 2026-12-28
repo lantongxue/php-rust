@@ -674,9 +674,7 @@ pub type zend_xdebug_globals = _zend_xdebug_globals;
 pub struct xdebug_fiber_entry {
     pub stack: *mut xdebug_vector,
 }
-pub type zend_observer_fcall_begin_handler = Option<
-    unsafe extern "C" fn(*mut zend_execute_data) -> (),
->;
+pub type zend_observer_fcall_begin_handler = php_zend_layout::ZendObserverFcallBeginHandler<zend_execute_data>;
 pub type zend_observer_fcall_end_handler = Option<
     unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
 >;
@@ -685,9 +683,7 @@ pub type zend_observer_fcall_handlers = _zend_observer_fcall_handlers;
 pub type zend_observer_fcall_init = Option<
     unsafe extern "C" fn(*mut zend_execute_data) -> zend_observer_fcall_handlers,
 >;
-pub type zend_observer_fiber_switch_handler = Option<
-    unsafe extern "C" fn(*mut zend_fiber_context, *mut zend_fiber_context) -> (),
->;
+pub type zend_observer_fiber_switch_handler = php_zend_layout::ZendObserverFiberSwitchHandler<zend_fiber_context>;
 pub const _ZEND_TYPE_EXTRA_FLAGS_SHIFT: ::core::ffi::c_int = 25 as ::core::ffi::c_int;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

@@ -306,9 +306,8 @@ pub type llist_dtor_func_t = php_zend_layout::LlistDtorFuncT;
 pub type llist_apply_with_args_func_t = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void, ::core::ffi::c_int, ::core::ffi::VaList) -> (),
 >;
-pub type llist_apply_with_arg_func_t =
-    Option<unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_void) -> ()>;
-pub type llist_apply_func_t = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
+pub type llist_apply_with_arg_func_t = php_zend_layout::LlistApplyWithArgFuncT;
+pub type llist_apply_func_t = php_zend_layout::LlistApplyFuncT;
 pub type _zend_llist = php_zend_layout::ZendLlist;
 pub type zend_llist = _zend_llist;
 pub type zend_property_hook_kind = ::core::ffi::c_uint;

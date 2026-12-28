@@ -952,9 +952,8 @@ pub const T_FUNC_C: zendtokentype = 352;
 pub const T_DIR: zendtokentype = 348;
 pub const T_FILE: zendtokentype = 347;
 pub const T_LINE: zendtokentype = 346;
-pub type binary_op_type =
-    Option<unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> zend_result>;
-pub type unary_op_type = Option<unsafe extern "C" fn(*mut zval, *mut zval) -> zend_result>;
+pub type binary_op_type = php_zend_layout::BinaryOpType<zval>;
+pub type unary_op_type = php_zend_layout::UnaryOpType<zval>;
 pub type func_decl_level = ::core::ffi::c_uint;
 pub const FUNC_DECL_LEVEL_CONSTEXPR: func_decl_level = 2;
 pub const FUNC_DECL_LEVEL_NESTED: func_decl_level = 1;
@@ -1025,7 +1024,7 @@ pub struct _builtin_type_info {
 }
 pub type zend_auto_global = _zend_auto_global;
 pub type _zend_auto_global = php_zend_layout::ZendAutoGlobal<zend_string, zend_auto_global_callback>;
-pub type zend_auto_global_callback = Option<unsafe extern "C" fn(*mut zend_string) -> bool>;
+pub type zend_auto_global_callback = php_zend_layout::ZendAutoGlobalCallback<zend_string>;
 pub type zend_loop_var = _zend_loop_var;
 #[derive(Copy, Clone)]
 #[repr(C)]

@@ -435,43 +435,14 @@ pub type _zend_objects_store = php_zend_layout::ZendObjectsStore<zend_object>;
 pub type zend_vm_stack = *mut _zend_vm_stack;
 pub type _zend_vm_stack = php_zend_layout::ZendVmStack<zval>;
 pub type zend_executor_globals = _zend_executor_globals;
-pub type zend_encoding_fetcher =
-    Option<unsafe extern "C" fn(*const ::core::ffi::c_char) -> *const zend_encoding>;
-pub type zend_encoding_name_getter =
-    Option<unsafe extern "C" fn(*const zend_encoding) -> *const ::core::ffi::c_char>;
-pub type zend_encoding_lexer_compatibility_checker =
-    Option<unsafe extern "C" fn(*const zend_encoding) -> bool>;
-pub type zend_encoding_detector = Option<
-    unsafe extern "C" fn(
-        *const ::core::ffi::c_uchar,
-        size_t,
-        *mut *const zend_encoding,
-        size_t,
-    ) -> *const zend_encoding,
->;
-pub type zend_encoding_converter = Option<
-    unsafe extern "C" fn(
-        *mut *mut ::core::ffi::c_uchar,
-        *mut size_t,
-        *const ::core::ffi::c_uchar,
-        size_t,
-        *const zend_encoding,
-        *const zend_encoding,
-    ) -> size_t,
->;
-pub type zend_encoding_list_parser = Option<
-    unsafe extern "C" fn(
-        *const ::core::ffi::c_char,
-        size_t,
-        *mut *mut *const zend_encoding,
-        *mut size_t,
-        bool,
-    ) -> zend_result,
->;
-pub type zend_encoding_internal_encoding_getter =
-    Option<unsafe extern "C" fn() -> *const zend_encoding>;
-pub type zend_encoding_internal_encoding_setter =
-    Option<unsafe extern "C" fn(*const zend_encoding) -> zend_result>;
+pub type zend_encoding_fetcher = php_zend_layout::ZendEncodingFetcher<zend_encoding>;
+pub type zend_encoding_name_getter = php_zend_layout::ZendEncodingNameGetter<zend_encoding>;
+pub type zend_encoding_lexer_compatibility_checker = php_zend_layout::ZendEncodingLexerCompatibilityChecker<zend_encoding>;
+pub type zend_encoding_detector = php_zend_layout::ZendEncodingDetector<zend_encoding>;
+pub type zend_encoding_converter = php_zend_layout::ZendEncodingConverter<zend_encoding>;
+pub type zend_encoding_list_parser = php_zend_layout::ZendEncodingListParser<zend_encoding>;
+pub type zend_encoding_internal_encoding_getter = php_zend_layout::ZendEncodingInternalEncodingGetter<zend_encoding>;
+pub type zend_encoding_internal_encoding_setter = php_zend_layout::ZendEncodingInternalEncodingSetter<zend_encoding>;
 pub type _zend_multibyte_functions = php_zend_layout::ZendMultibyteFunctions<zend_encoding_fetcher, zend_encoding_name_getter, zend_encoding_lexer_compatibility_checker, zend_encoding_detector, zend_encoding_converter, zend_encoding_list_parser, zend_encoding_internal_encoding_getter, zend_encoding_internal_encoding_setter>;
 pub type zend_multibyte_functions = _zend_multibyte_functions;
 pub type zend_function_entry = php_zend_layout::NominalFunctionEntry;

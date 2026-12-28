@@ -408,18 +408,14 @@ pub type zend_observer_function_declared_cb = Option<
 pub type zend_observer_fiber_destroy_handler = Option<
     unsafe extern "C" fn(*mut zend_fiber_context) -> (),
 >;
-pub type zend_observer_fiber_switch_handler = Option<
-    unsafe extern "C" fn(*mut zend_fiber_context, *mut zend_fiber_context) -> (),
->;
+pub type zend_observer_fiber_switch_handler = php_zend_layout::ZendObserverFiberSwitchHandler<zend_fiber_context>;
 pub type zend_observer_fiber_init_handler = Option<
     unsafe extern "C" fn(*mut zend_fiber_context) -> (),
 >;
 pub type zend_observer_fcall_end_handler = Option<
     unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
 >;
-pub type zend_observer_fcall_begin_handler = Option<
-    unsafe extern "C" fn(*mut zend_execute_data) -> (),
->;
+pub type zend_observer_fcall_begin_handler = php_zend_layout::ZendObserverFcallBeginHandler<zend_execute_data>;
 pub type zend_observer_fcall_handlers = _zend_observer_fcall_handlers;
 pub type _zend_observer_fcall_handlers = php_zend_layout::ZendObserverFcallHandlers<zend_observer_fcall_begin_handler, zend_observer_fcall_end_handler>;
 pub type zend_observer_fcall_init = Option<

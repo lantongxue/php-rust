@@ -916,12 +916,7 @@ pub struct conf_method_st {
 pub type CONF = conf_st;
 pub type ENGINE = engine_st;
 pub type GENERAL_NAMES = stack_st_GENERAL_NAME;
-pub type pem_password_cb = unsafe extern "C" fn(
-    *mut ::core::ffi::c_char,
-    ::core::ffi::c_int,
-    ::core::ffi::c_int,
-    *mut ::core::ffi::c_void,
-) -> ::core::ffi::c_int;
+pub type pem_password_cb = php_zend_layout::PemPasswordCb;
 pub type BIO_METHOD = bio_method_st;
 #[derive(Copy, Clone)]
 #[repr(C)]

@@ -425,9 +425,8 @@ pub type _zend_objects_store = php_zend_layout::ZendObjectsStore<zend_object>;
 pub type zend_vm_stack = *mut _zend_vm_stack;
 pub type _zend_vm_stack = php_zend_layout::ZendVmStack<zval>;
 pub type zend_executor_globals = _zend_executor_globals;
-pub type unary_op_type = Option<unsafe extern "C" fn(*mut zval, *mut zval) -> zend_result>;
-pub type binary_op_type =
-    Option<unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> zend_result>;
+pub type unary_op_type = php_zend_layout::UnaryOpType<zval>;
+pub type binary_op_type = php_zend_layout::BinaryOpType<zval>;
 pub type zend_needs_live_range_cb =
     Option<unsafe extern "C" fn(*mut zend_op_array, *mut zend_op) -> bool>;
 pub type _zend_script = php_zend_layout::ZendScript<zend_string, HashTable, zend_op_array>;

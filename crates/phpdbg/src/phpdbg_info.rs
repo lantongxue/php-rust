@@ -343,9 +343,7 @@ pub const ZEND_COMPILE_POSITION_AFTER_OPEN_TAG: _zend_compile_position = 2;
 pub const ZEND_COMPILE_POSITION_AT_OPEN_TAG: _zend_compile_position = 1;
 pub const ZEND_COMPILE_POSITION_AT_SHEBANG: _zend_compile_position = 0;
 pub type zend_compile_position = _zend_compile_position;
-pub type zend_auto_global_callback = Option<
-    unsafe extern "C" fn(*mut zend_string) -> bool,
->;
+pub type zend_auto_global_callback = php_zend_layout::ZendAutoGlobalCallback<zend_string>;
 pub type _zend_auto_global = php_zend_layout::ZendAutoGlobal<zend_string, zend_auto_global_callback>;
 pub type zend_auto_global = _zend_auto_global;
 pub type _zend_constant = php_zend_layout::ZendConstant<zval, zend_string, HashTable>;

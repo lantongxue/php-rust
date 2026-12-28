@@ -830,17 +830,7 @@ pub type C2RustUnnamed_17 = ::core::ffi::c_uint;
 pub const SHUT_RDWR: C2RustUnnamed_17 = 2;
 pub const SHUT_WR: C2RustUnnamed_17 = 1;
 pub const SHUT_RD: C2RustUnnamed_17 = 0;
-pub type php_stream_transport_factory_func = unsafe extern "C" fn(
-    *const ::core::ffi::c_char,
-    size_t,
-    *const ::core::ffi::c_char,
-    size_t,
-    *const ::core::ffi::c_char,
-    ::core::ffi::c_int,
-    ::core::ffi::c_int,
-    *mut timeval,
-    *mut php_stream_context,
-) -> *mut php_stream;
+pub type php_stream_transport_factory_func = php_zend_layout::PhpStreamTransportFactoryFunc<timeval, php_stream_context, php_stream>;
 pub type stream_shutdown_t = ::core::ffi::c_uint;
 pub const STREAM_SHUT_RDWR: stream_shutdown_t = 2;
 pub const STREAM_SHUT_WR: stream_shutdown_t = 1;
@@ -939,12 +929,7 @@ pub type X509_STORE_CTX = x509_store_ctx_st;
 pub type SSL = ssl_st;
 pub type SSL_CTX = ssl_ctx_st;
 pub type GENERAL_NAMES = stack_st_GENERAL_NAME;
-pub type pem_password_cb = unsafe extern "C" fn(
-    *mut ::core::ffi::c_char,
-    ::core::ffi::c_int,
-    ::core::ffi::c_int,
-    *mut ::core::ffi::c_void,
-) -> ::core::ffi::c_int;
+pub type pem_password_cb = php_zend_layout::PemPasswordCb;
 pub type BIO_METHOD = bio_method_st;
 pub type php_openssl_netstream_data_t = _php_openssl_netstream_data_t;
 #[derive(Copy, Clone)]

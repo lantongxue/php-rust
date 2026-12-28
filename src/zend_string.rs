@@ -237,8 +237,7 @@ pub type _zend_llist = php_zend_layout::ZendLlist;
 pub type zend_llist = _zend_llist;
 pub type zend_new_interned_string_func_t = php_zend_layout::ZendNewInternedStringFuncT<zend_string>;
 pub type zend_string_init_interned_func_t = php_zend_layout::ZendStringInitInternedFuncT<zend_string>;
-pub type zend_string_init_existing_interned_func_t =
-    Option<unsafe extern "C" fn(*const ::core::ffi::c_char, size_t, bool) -> *mut zend_string>;
+pub type zend_string_init_existing_interned_func_t = php_zend_layout::ZendStringInitExistingInternedFuncT<zend_string>;
 pub type _zend_compiler_globals = php_zend_layout::ZendCompilerGlobals<zend_class_entry, zend_string, zend_op_array, HashTable, _zend_ini_parser_param>;
 pub type zend_stack = _zend_stack;
 pub type _zend_stack = php_zend_layout::ZendStack;

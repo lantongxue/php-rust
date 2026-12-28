@@ -467,12 +467,7 @@ pub type _php_output_buffer = php_zend_layout::PhpOutputBufferV3;
 pub type php_output_buffer = _php_output_buffer;
 pub type _php_output_context = php_zend_layout::PhpOutputContext<php_output_buffer>;
 pub type php_output_context = _php_output_context;
-pub type php_output_handler_context_func_t = Option<
-    unsafe extern "C" fn(
-        *mut *mut ::core::ffi::c_void,
-        *mut php_output_context,
-    ) -> zend_result,
->;
+pub type php_output_handler_context_func_t = php_zend_layout::PhpOutputHandlerContextFuncT<php_output_context>;
 pub type _php_output_handler = php_zend_layout::PhpOutputHandler<C2RustUnnamed_27, zend_string, php_output_buffer>;
 pub type C2RustUnnamed_27 = php_zend_layout::C2rustunnamed27V6<php_output_handler_user_func_t, php_output_handler_context_func_t>;
 pub type php_output_handler_user_func_t = _php_output_handler_user_func_t;

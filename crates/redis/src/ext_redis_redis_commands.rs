@@ -805,14 +805,7 @@ pub struct clusterFoldItem {
     pub next: *mut clusterFoldItem,
     pub flags: uint8_t,
 }
-pub type cluster_cb = Option<
-    unsafe extern "C" fn(
-        *mut zend_execute_data,
-        *mut zval,
-        *mut redisCluster,
-        RedisCmdCtx,
-    ) -> (),
->;
+pub type cluster_cb = php_zend_layout::ClusterCb<zend_execute_data, zval, redisCluster, RedisCmdCtx>;
 pub type redisCluster = php_zend_layout::Rediscluster<zend_string, zval, HashTable, RedisSock, redisClusterNode, clusterFoldItem, REDIS_REPLY_TYPE, CLUSTER_REDIR_TYPE, zend_object>;
 pub type subscribeCallback = php_zend_layout::Subscribecallback<zend_fcall_info, zend_fcall_info_cache>;
 pub type subscribeContext = php_zend_layout::Subscribecontext<subscribeCallback>;

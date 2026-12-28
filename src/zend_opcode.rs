@@ -336,8 +336,7 @@ pub struct zend_property_info_list {
 pub type _zend_llist_element = php_zend_layout::ZendLlistElement;
 pub type zend_llist_element = _zend_llist_element;
 pub type llist_dtor_func_t = php_zend_layout::LlistDtorFuncT;
-pub type llist_apply_with_arg_func_t =
-    Option<unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_void) -> ()>;
+pub type llist_apply_with_arg_func_t = php_zend_layout::LlistApplyWithArgFuncT;
 pub type _zend_llist = php_zend_layout::ZendLlist;
 pub type zend_llist = _zend_llist;
 pub type zend_property_hook_kind = ::core::ffi::c_uint;
@@ -363,9 +362,8 @@ pub const ZEND_MEMOIZE_NONE: zend_memoize_mode = 0;
 pub type zend_arena = _zend_arena;
 pub type _zend_arena = php_zend_layout::ZendArena;
 pub type zend_encoding = _zend_encoding;
-pub type unary_op_type = Option<unsafe extern "C" fn(*mut zval, *mut zval) -> zend_result>;
-pub type binary_op_type =
-    Option<unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> zend_result>;
+pub type unary_op_type = php_zend_layout::UnaryOpType<zval>;
+pub type binary_op_type = php_zend_layout::BinaryOpType<zval>;
 pub type zend_extension = _zend_extension;
 #[derive(Copy, Clone)]
 #[repr(C)]

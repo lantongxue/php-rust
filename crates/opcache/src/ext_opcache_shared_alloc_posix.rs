@@ -32,16 +32,8 @@ pub type __pid_t = ::core::ffi::c_int;
 pub type mode_t = __mode_t;
 pub type _zend_shared_segment = php_zend_layout::ZendSharedSegment;
 pub type zend_shared_segment = _zend_shared_segment;
-pub type create_segments_t = Option<
-    unsafe extern "C" fn(
-        size_t,
-        *mut *mut *mut zend_shared_segment,
-        *mut ::core::ffi::c_int,
-        *mut *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int,
->;
-pub type detach_segment_t =
-    Option<unsafe extern "C" fn(*mut zend_shared_segment) -> ::core::ffi::c_int>;
+pub type create_segments_t = php_zend_layout::CreateSegmentsT<zend_shared_segment>;
+pub type detach_segment_t = php_zend_layout::DetachSegmentT<zend_shared_segment>;
 pub type zend_shared_memory_handlers = php_zend_layout::ZendSharedMemoryHandlers<create_segments_t, detach_segment_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]

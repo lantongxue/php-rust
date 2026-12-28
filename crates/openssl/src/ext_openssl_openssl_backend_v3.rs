@@ -727,12 +727,7 @@ pub struct ossl_param_st {
 }
 pub type OSSL_PARAM = ossl_param_st;
 pub type OSSL_PARAM_BLD = ossl_param_bld_st;
-pub type pem_password_cb = unsafe extern "C" fn(
-    *mut ::core::ffi::c_char,
-    ::core::ffi::c_int,
-    ::core::ffi::c_int,
-    *mut ::core::ffi::c_void,
-) -> ::core::ffi::c_int;
+pub type pem_password_cb = php_zend_layout::PemPasswordCb;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct php_openssl_errors {

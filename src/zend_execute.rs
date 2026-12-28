@@ -788,8 +788,7 @@ pub type zend_oom_info = _zend_oom_info;
 pub type _zend_llist_element = php_zend_layout::ZendLlistElement;
 pub type zend_llist_element = _zend_llist_element;
 pub type llist_dtor_func_t = php_zend_layout::LlistDtorFuncT;
-pub type llist_apply_with_arg_func_t =
-    Option<unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_void) -> ()>;
+pub type llist_apply_with_arg_func_t = php_zend_layout::LlistApplyWithArgFuncT;
 pub type _zend_llist = php_zend_layout::ZendLlist;
 pub type zend_llist = _zend_llist;
 pub type zend_get_gc_buffer = php_zend_layout::ZendGetGcBuffer<zval>;
@@ -985,8 +984,7 @@ pub const ZEND_COMPILE_POSITION_AFTER_OPEN_TAG: _zend_compile_position = 2;
 pub const ZEND_COMPILE_POSITION_AT_OPEN_TAG: _zend_compile_position = 1;
 pub const ZEND_COMPILE_POSITION_AT_SHEBANG: _zend_compile_position = 0;
 pub type zend_compile_position = _zend_compile_position;
-pub type binary_op_type =
-    Option<unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> zend_result>;
+pub type binary_op_type = php_zend_layout::BinaryOpType<zval>;
 pub type _zend_constant = php_zend_layout::ZendConstant<zval, zend_string, HashTable>;
 pub type zend_constant = _zend_constant;
 pub type zend_attribute = _zend_attribute;
@@ -997,8 +995,7 @@ pub const ZEND_VERIFY_PROP_ASSIGNABLE_BY_REF_CONTEXT_MAGIC_GET:
     zend_verify_prop_assignable_by_ref_context = 1;
 pub const ZEND_VERIFY_PROP_ASSIGNABLE_BY_REF_CONTEXT_ASSIGNMENT:
     zend_verify_prop_assignable_by_ref_context = 0;
-pub type zend_observer_fcall_begin_handler =
-    Option<unsafe extern "C" fn(*mut zend_execute_data) -> ()>;
+pub type zend_observer_fcall_begin_handler = php_zend_layout::ZendObserverFcallBeginHandler<zend_execute_data>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _zend_extension {

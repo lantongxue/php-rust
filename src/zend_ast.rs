@@ -599,9 +599,8 @@ pub type sigjmp_buf = [__jmp_buf_tag; 1];
 pub type __jmp_buf_tag = php_zend_layout::JmpBufTag;
 pub type __jmp_buf = [::core::ffi::c_long; 8];
 pub const ZEND_STR_SCALAR: _zend_known_string_id = 18;
-pub type unary_op_type = Option<unsafe extern "C" fn(*mut zval, *mut zval) -> zend_result>;
-pub type binary_op_type =
-    Option<unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> zend_result>;
+pub type unary_op_type = php_zend_layout::UnaryOpType<zval>;
+pub type binary_op_type = php_zend_layout::BinaryOpType<zval>;
 pub type smart_str = php_zend_layout::SmartStr<zend_string>;
 pub type zend_modifier_target = ::core::ffi::c_uint;
 pub const ZEND_MODIFIER_TARGET_PROPERTY_HOOK: zend_modifier_target = 4;

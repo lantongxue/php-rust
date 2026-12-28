@@ -658,9 +658,7 @@ pub struct xdebug_coverage_function {
 pub struct xdebug_fiber_entry {
     pub path_info: *mut xdebug_path_info,
 }
-pub type zend_observer_fiber_switch_handler = Option<
-    unsafe extern "C" fn(*mut zend_fiber_context, *mut zend_fiber_context) -> (),
->;
+pub type zend_observer_fiber_switch_handler = php_zend_layout::ZendObserverFiberSwitchHandler<zend_fiber_context>;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_TRUE: ::core::ffi::c_int = 3;
 pub const IS_LONG: ::core::ffi::c_int = 4;

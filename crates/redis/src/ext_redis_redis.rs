@@ -2002,14 +2002,7 @@ pub struct clusterFoldItem {
     pub next: *mut clusterFoldItem,
     pub flags: uint8_t,
 }
-pub type cluster_cb = Option<
-    unsafe extern "C" fn(
-        *mut zend_execute_data,
-        *mut zval,
-        *mut redisCluster,
-        RedisCmdCtx,
-    ) -> (),
->;
+pub type cluster_cb = php_zend_layout::ClusterCb<zend_execute_data, zval, redisCluster, RedisCmdCtx>;
 pub type redisClusterNode = php_zend_layout::Redisclusternode<HashTable, RedisSock, zend_llist>;
 pub type redisCachedCluster = php_zend_layout::Rediscachedcluster<zend_string, redisCachedMaster>;
 pub type redisCachedMaster = php_zend_layout::Rediscachedmaster<redisCachedHost, redisSlotRange>;

@@ -1057,9 +1057,7 @@ pub type utimbuf = php_zend_layout::Utimbuf<__time_t>;
 pub type dirent = php_zend_layout::Dirent<__ino_t, __off_t>;
 pub type _cwd_state = php_zend_layout::CwdState;
 pub type cwd_state = _cwd_state;
-pub type verify_path_func = Option<
-    unsafe extern "C" fn(*const cwd_state) -> ::core::ffi::c_int,
->;
+pub type verify_path_func = php_zend_layout::VerifyPathFunc<cwd_state>;
 pub type PCRE2_UCHAR8 = uint8_t;
 pub type PCRE2_SPTR8 = *const PCRE2_UCHAR8;
 pub type pcre2_match_context_8 = pcre2_real_match_context_8;

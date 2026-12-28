@@ -692,9 +692,7 @@ pub type zend_mm_heap = _zend_mm_heap;
 pub type _zend_llist_element = php_zend_layout::ZendLlistElement;
 pub type zend_llist_element = _zend_llist_element;
 pub type llist_dtor_func_t = php_zend_layout::LlistDtorFuncT;
-pub type llist_apply_func_t = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
->;
+pub type llist_apply_func_t = php_zend_layout::LlistApplyFuncT;
 pub type _zend_llist = php_zend_layout::ZendLlist;
 pub type zend_llist = _zend_llist;
 pub type __sigval_t = sigval;
@@ -893,12 +891,7 @@ pub type _php_output_buffer = php_zend_layout::PhpOutputBufferV3;
 pub type php_output_buffer = _php_output_buffer;
 pub type _php_output_context = php_zend_layout::PhpOutputContext<php_output_buffer>;
 pub type php_output_context = _php_output_context;
-pub type php_output_handler_context_func_t = Option<
-    unsafe extern "C" fn(
-        *mut *mut ::core::ffi::c_void,
-        *mut php_output_context,
-    ) -> zend_result,
->;
+pub type php_output_handler_context_func_t = php_zend_layout::PhpOutputHandlerContextFuncT<php_output_context>;
 pub type _php_output_handler = php_zend_layout::PhpOutputHandler<C2RustUnnamed_30, zend_string, php_output_buffer>;
 pub type C2RustUnnamed_30 = php_zend_layout::C2rustunnamed30V5<php_output_handler_user_func_t, php_output_handler_context_func_t>;
 pub type php_output_handler_user_func_t = _php_output_handler_user_func_t;

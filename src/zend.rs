@@ -1077,7 +1077,7 @@ pub const EH_NORMAL: zend_error_handling_t = 0;
 pub type sigjmp_buf = [__jmp_buf_tag; 1];
 pub type __jmp_buf_tag = php_zend_layout::JmpBufTag;
 pub type __jmp_buf = [::core::ffi::c_long; 8];
-pub type zend_auto_global_callback = Option<unsafe extern "C" fn(*mut zend_string) -> bool>;
+pub type zend_auto_global_callback = php_zend_layout::ZendAutoGlobalCallback<zend_string>;
 pub type zend_php_scanner_globals = _zend_php_scanner_globals;
 pub type _zend_php_scanner_globals = php_zend_layout::ZendPhpScannerGlobals<zend_file_handle, zend_stack, zend_ptr_stack, zend_encoding_filter, zend_encoding, zend_php_scanner_event>;
 pub type zend_php_scanner_event = ::core::ffi::c_uint;
@@ -1096,43 +1096,14 @@ pub const ZEND_COMPILE_POSITION_AT_OPEN_TAG: _zend_compile_position = 1;
 pub const ZEND_COMPILE_POSITION_AT_SHEBANG: _zend_compile_position = 0;
 pub type zend_multibyte_functions = _zend_multibyte_functions;
 pub type _zend_multibyte_functions = php_zend_layout::ZendMultibyteFunctions<zend_encoding_fetcher, zend_encoding_name_getter, zend_encoding_lexer_compatibility_checker, zend_encoding_detector, zend_encoding_converter, zend_encoding_list_parser, zend_encoding_internal_encoding_getter, zend_encoding_internal_encoding_setter>;
-pub type zend_encoding_internal_encoding_setter =
-    Option<unsafe extern "C" fn(*const zend_encoding) -> zend_result>;
-pub type zend_encoding_internal_encoding_getter =
-    Option<unsafe extern "C" fn() -> *const zend_encoding>;
-pub type zend_encoding_list_parser = Option<
-    unsafe extern "C" fn(
-        *const ::core::ffi::c_char,
-        size_t,
-        *mut *mut *const zend_encoding,
-        *mut size_t,
-        bool,
-    ) -> zend_result,
->;
-pub type zend_encoding_converter = Option<
-    unsafe extern "C" fn(
-        *mut *mut ::core::ffi::c_uchar,
-        *mut size_t,
-        *const ::core::ffi::c_uchar,
-        size_t,
-        *const zend_encoding,
-        *const zend_encoding,
-    ) -> size_t,
->;
-pub type zend_encoding_detector = Option<
-    unsafe extern "C" fn(
-        *const ::core::ffi::c_uchar,
-        size_t,
-        *mut *const zend_encoding,
-        size_t,
-    ) -> *const zend_encoding,
->;
-pub type zend_encoding_lexer_compatibility_checker =
-    Option<unsafe extern "C" fn(*const zend_encoding) -> bool>;
-pub type zend_encoding_name_getter =
-    Option<unsafe extern "C" fn(*const zend_encoding) -> *const ::core::ffi::c_char>;
-pub type zend_encoding_fetcher =
-    Option<unsafe extern "C" fn(*const ::core::ffi::c_char) -> *const zend_encoding>;
+pub type zend_encoding_internal_encoding_setter = php_zend_layout::ZendEncodingInternalEncodingSetter<zend_encoding>;
+pub type zend_encoding_internal_encoding_getter = php_zend_layout::ZendEncodingInternalEncodingGetter<zend_encoding>;
+pub type zend_encoding_list_parser = php_zend_layout::ZendEncodingListParser<zend_encoding>;
+pub type zend_encoding_converter = php_zend_layout::ZendEncodingConverter<zend_encoding>;
+pub type zend_encoding_detector = php_zend_layout::ZendEncodingDetector<zend_encoding>;
+pub type zend_encoding_lexer_compatibility_checker = php_zend_layout::ZendEncodingLexerCompatibilityChecker<zend_encoding>;
+pub type zend_encoding_name_getter = php_zend_layout::ZendEncodingNameGetter<zend_encoding>;
+pub type zend_encoding_fetcher = php_zend_layout::ZendEncodingFetcher<zend_encoding>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _zend_extension {

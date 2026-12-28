@@ -202,16 +202,8 @@ pub type zend_object_dtor_obj_t = php_zend_layout::NominalObjectDtorObj;
 pub type zend_object_free_obj_t = php_zend_layout::NominalObjectFreeObj;
 pub type _zend_shared_segment = php_zend_layout::ZendSharedSegment;
 pub type zend_shared_segment = _zend_shared_segment;
-pub type create_segments_t = Option<
-    unsafe extern "C" fn(
-        size_t,
-        *mut *mut *mut zend_shared_segment,
-        *mut ::core::ffi::c_int,
-        *mut *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int,
->;
-pub type detach_segment_t =
-    Option<unsafe extern "C" fn(*mut zend_shared_segment) -> ::core::ffi::c_int>;
+pub type create_segments_t = php_zend_layout::CreateSegmentsT<zend_shared_segment>;
+pub type detach_segment_t = php_zend_layout::DetachSegmentT<zend_shared_segment>;
 pub type zend_shared_memory_handlers = php_zend_layout::ZendSharedMemoryHandlers<create_segments_t, detach_segment_t>;
 pub type zend_jit_globals = _zend_jit_globals;
 pub type _zend_jit_globals = php_zend_layout::ZendJitGlobals<zend_sym_node, zend_jit_trace_rec, zend_jit_trace_stack_frame, zend_op>;

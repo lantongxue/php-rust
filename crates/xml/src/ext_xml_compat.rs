@@ -289,9 +289,7 @@ pub type xmlParserCtxtPtr = *mut xmlParserCtxt;
 pub type xmlSAXHandler = _xmlSAXHandler;
 pub type xmlSAXHandlerPtr = *mut xmlSAXHandler;
 pub type xmlFreeFunc = php_zend_layout::XmlFreeFunc;
-pub type xmlMallocFunc = Option<
-    unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void,
->;
+pub type xmlMallocFunc = php_zend_layout::XmlMallocFunc;
 pub type C2RustUnnamed = ::core::ffi::c_uint;
 pub const XML_PARSE_BIG_LINES: C2RustUnnamed = 4194304;
 pub const XML_PARSE_IGNORE_ENC: C2RustUnnamed = 2097152;
