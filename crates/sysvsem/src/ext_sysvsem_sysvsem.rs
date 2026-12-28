@@ -371,7 +371,7 @@ pub static mut ext_functions: [zend_function_entry; 5] = [_zend_function_entry {
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 5];
-unsafe extern "C" fn register_class_SysvSemaphore() -> *mut zend_class_entry {
+unsafe fn register_class_SysvSemaphore() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -601,7 +601,7 @@ static mut sysvsem_object_handlers: zend_object_handlers = _zend_object_handlers
     get_properties_for: None,
 };
 #[inline]
-unsafe extern "C" fn sysvsem_from_obj(mut obj: *mut zend_object) -> *mut sysvsem_sem {
+unsafe fn sysvsem_from_obj(mut obj: *mut zend_object) -> *mut sysvsem_sem {
     return (obj as *mut ::core::ffi::c_char)
         .offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut sysvsem_sem;
 }
@@ -819,7 +819,7 @@ pub unsafe extern "C" fn zif_sem_get(
     (*sem_ptr).count = 0 as ::core::ffi::c_int;
     (*sem_ptr).auto_release = auto_release as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_sysvsem_semop(
+unsafe fn php_sysvsem_semop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut acquire: bool,

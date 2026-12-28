@@ -633,7 +633,7 @@ static mut sysvmsg_queue_object_handlers: zend_object_handlers = _zend_object_ha
     get_properties_for: None,
 };
 #[inline]
-unsafe extern "C" fn sysvmsg_queue_from_obj(
+unsafe fn sysvmsg_queue_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut sysvmsg_queue_t {
     return (obj as *mut ::core::ffi::c_char)
@@ -1598,7 +1598,7 @@ pub static mut ext_functions: [zend_function_entry; 8] = [_zend_function_entry {
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 8];
-unsafe extern "C" fn register_sysvmsg_symbols(mut module_number: ::core::ffi::c_int) {
+unsafe fn register_sysvmsg_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_long_constant(
         b"MSG_IPC_NOWAIT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
@@ -1640,7 +1640,7 @@ unsafe extern "C" fn register_sysvmsg_symbols(mut module_number: ::core::ffi::c_
         module_number,
     );
 }
-unsafe extern "C" fn register_class_SysvMessageQueue() -> *mut zend_class_entry {
+unsafe fn register_class_SysvMessageQueue() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),

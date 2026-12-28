@@ -722,13 +722,13 @@ pub const ZEND_CALL_FRAME_SLOT: ::core::ffi::c_int = (::core::mem::size_of::<zen
 pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn add_property_null(mut arg: *mut zval, mut key: *const ::core::ffi::c_char) {
+unsafe fn add_property_null(mut arg: *mut zval, mut key: *const ::core::ffi::c_char) {
     add_property_null_ex(arg, key, strlen(key));
 }
 use php_zend_helpers::add_property_string;
 
 #[inline(always)]
-unsafe extern "C" fn add_property_zval(
+unsafe fn add_property_zval(
     mut arg: *mut zval,
     mut key: *const ::core::ffi::c_char,
     mut value: *mut zval,
@@ -880,7 +880,7 @@ pub unsafe extern "C" fn zm_deactivate_user_filters(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn userfilter_release_brigade(mut brigade: *mut php_stream_bucket_brigade) {
+unsafe fn userfilter_release_brigade(mut brigade: *mut php_stream_bucket_brigade) {
     let mut bucket: *mut php_stream_bucket = ::core::ptr::null_mut::<php_stream_bucket>();
     loop {
         bucket = (*brigade).head;
@@ -1485,7 +1485,7 @@ pub unsafe extern "C" fn zif_stream_bucket_make_writeable(
         (*return_value).u1.type_info = IS_NULL as uint32_t;
     };
 }
-unsafe extern "C" fn php_stream_bucket_attach(
+unsafe fn php_stream_bucket_attach(
     mut append: ::core::ffi::c_int,
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2268,7 +2268,7 @@ static mut class_php_user_filter_methods: [zend_function_entry; 4] = [_zend_func
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 4];
-unsafe extern "C" fn register_user_filters_symbols(mut module_number: ::core::ffi::c_int) {
+unsafe fn register_user_filters_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_long_constant(
         b"PSFS_PASS_ON\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t).wrapping_sub(1 as size_t),
@@ -2312,7 +2312,7 @@ unsafe extern "C" fn register_user_filters_symbols(mut module_number: ::core::ff
         module_number,
     );
 }
-unsafe extern "C" fn register_class_php_user_filter() -> *mut zend_class_entry {
+unsafe fn register_class_php_user_filter() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -2552,7 +2552,7 @@ unsafe extern "C" fn register_class_php_user_filter() -> *mut zend_class_entry {
     zend_string_release(property_stream_name as *mut zend_string);
     return class_entry;
 }
-unsafe extern "C" fn register_class_StreamBucket() -> *mut zend_class_entry {
+unsafe fn register_class_StreamBucket() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),

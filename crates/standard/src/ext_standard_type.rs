@@ -551,7 +551,7 @@ pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
 use php_zend_helpers::zend_hash_num_elements;
 
 #[inline(always)]
-unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
+unsafe fn zend_array_is_list(mut array: *const zend_array) -> bool {
     let mut expected_idx: zend_ulong = 0 as zend_ulong;
     let mut num_idx: zend_ulong = 0;
     let mut str_idx: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -2233,7 +2233,7 @@ pub unsafe extern "C" fn zif_strval(
     }) as uint32_t;
 }
 #[inline]
-unsafe extern "C" fn php_is_type(
+unsafe fn php_is_type(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut type_0: ::core::ffi::c_int,
@@ -2701,7 +2701,7 @@ pub unsafe extern "C" fn zif_is_object(
     php_is_type(execute_data, return_value, IS_OBJECT);
 }
 #[inline]
-unsafe extern "C" fn _zend_is_numeric(mut return_value: *mut zval, mut arg: *mut zval) {
+unsafe fn _zend_is_numeric(mut return_value: *mut zval, mut arg: *mut zval) {
     let mut current_block_26: u64;
     match zval_get_type(arg) as ::core::ffi::c_int {
         IS_LONG => {

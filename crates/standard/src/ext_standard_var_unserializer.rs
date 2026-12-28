@@ -736,7 +736,7 @@ use php_zend_helpers::zend_get_unmangled_property_name;
 use php_zend_helpers::zend_object_is_lazy_proxy;
 
 #[inline(always)]
-unsafe extern "C" fn zend_class_constants_table(mut ce: *mut zend_class_entry) -> *mut HashTable {
+unsafe fn zend_class_constants_table(mut ce: *mut zend_class_entry) -> *mut HashTable {
     if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_HAS_AST_CONSTANTS as uint32_t)
         && php_zend_type_core::ptr_is_present((*ce).mutable_data__ptr.is_null())
     {
@@ -760,7 +760,7 @@ use php_zend_helpers::zend_call_known_instance_method;
 use php_zend_helpers::zend_call_known_instance_method_with_1_params;
 
 #[inline(always)]
-unsafe extern "C" fn ZVAL_FSTRINGL(
+unsafe fn ZVAL_FSTRINGL(
     mut z: *mut zval,
     mut s: *const ::core::ffi::c_char,
     mut l: size_t,
@@ -822,7 +822,7 @@ use php_zend_helpers::zval_ptr_dtor_str;
 use php_zend_helpers::gc_check_possible_root;
 
 #[inline(always)]
-unsafe extern "C" fn zend_string_ftolower(mut str: *mut zend_string) -> *mut zend_string {
+unsafe fn zend_string_ftolower(mut str: *mut zend_string) -> *mut zend_string {
     return zend_string_ftolower_ex(str, php_zend_type_core::value_is_nonzero(false_0));
 }
 use php_zend_helpers::zend_get_property_info_for_slot;
@@ -989,7 +989,7 @@ pub unsafe extern "C" fn php_var_unserialize_get_cur_depth(
     return (*d).cur_depth;
 }
 #[inline]
-unsafe extern "C" fn var_push(mut var_hashx: *mut php_unserialize_data_t, mut rval: *mut zval) {
+unsafe fn var_push(mut var_hashx: *mut php_unserialize_data_t, mut rval: *mut zval) {
     let mut var_hash: *mut var_entries = (**var_hashx).last;
     if (*var_hash).used_slots == VAR_ENTRIES_MAX as zend_long {
         var_hash = (if false {
@@ -1092,7 +1092,7 @@ pub unsafe extern "C" fn var_push_dtor(
     }
 }
 #[inline(never)]
-unsafe extern "C" fn var_push_dtor_value(
+unsafe fn var_push_dtor_value(
     mut var_hashx: *mut php_unserialize_data_t,
     mut rval: *mut zval,
 ) {
@@ -1110,7 +1110,7 @@ unsafe extern "C" fn var_push_dtor_value(
     }
 }
 #[inline(always)]
-unsafe extern "C" fn tmp_var(
+unsafe fn tmp_var(
     mut var_hashx: *mut php_unserialize_data_t,
     mut num: zend_long,
 ) -> *mut zval {
@@ -1233,7 +1233,7 @@ pub unsafe extern "C" fn var_replace(
         var_hash = (*var_hash).next as *mut var_entries;
     }
 }
-unsafe extern "C" fn var_access(
+unsafe fn var_access(
     mut var_hashx: *mut php_unserialize_data_t,
     mut id: zend_long,
 ) -> *mut zval {
@@ -1601,7 +1601,7 @@ pub unsafe extern "C" fn var_destroy(mut var_hashx: *mut php_unserialize_data_t)
         }
     }
 }
-unsafe extern "C" fn unserialize_str(
+unsafe fn unserialize_str(
     mut p: *mut *const ::core::ffi::c_uchar,
     mut len: size_t,
     mut maxlen: size_t,
@@ -1665,7 +1665,7 @@ unsafe extern "C" fn unserialize_str(
     return str;
 }
 #[inline]
-unsafe extern "C" fn unserialize_allowed_class(
+unsafe fn unserialize_allowed_class(
     mut lcname: *mut zend_string,
     mut var_hashx: *mut php_unserialize_data_t,
 ) -> ::core::ffi::c_int {
@@ -1679,7 +1679,7 @@ unsafe extern "C" fn unserialize_allowed_class(
     return zend_hash_exists(classes, lcname as *mut zend_string) as ::core::ffi::c_int;
 }
 #[inline]
-unsafe extern "C" fn parse_iv2(
+unsafe fn parse_iv2(
     mut p: *const ::core::ffi::c_uchar,
     mut q: *mut *const ::core::ffi::c_uchar,
 ) -> zend_long {
@@ -1737,11 +1737,11 @@ unsafe extern "C" fn parse_iv2(
     }) as zend_long;
 }
 #[inline]
-unsafe extern "C" fn parse_iv(mut p: *const ::core::ffi::c_uchar) -> zend_long {
+unsafe fn parse_iv(mut p: *const ::core::ffi::c_uchar) -> zend_long {
     return parse_iv2(p, ::core::ptr::null_mut::<*const ::core::ffi::c_uchar>());
 }
 #[inline]
-unsafe extern "C" fn parse_uiv(mut p: *const ::core::ffi::c_uchar) -> size_t {
+unsafe fn parse_uiv(mut p: *const ::core::ffi::c_uchar) -> size_t {
     let mut cursor: ::core::ffi::c_uchar = 0;
     let mut result: size_t = 0 as size_t;
     loop {
@@ -1760,7 +1760,7 @@ unsafe extern "C" fn parse_uiv(mut p: *const ::core::ffi::c_uchar) -> size_t {
     return result;
 }
 #[inline(always)]
-unsafe extern "C" fn process_nested_array_data(
+unsafe fn process_nested_array_data(
     mut rval: *mut zval,
     mut p: *mut *const ::core::ffi::c_uchar,
     mut max: *const ::core::ffi::c_uchar,
@@ -1888,7 +1888,7 @@ unsafe extern "C" fn process_nested_array_data(
         }
     };
 }
-unsafe extern "C" fn is_property_visibility_changed(
+unsafe fn is_property_visibility_changed(
     mut ce: *mut zend_class_entry,
     mut key: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -1963,7 +1963,7 @@ unsafe extern "C" fn is_property_visibility_changed(
     return 0 as ::core::ffi::c_int;
 }
 #[inline(always)]
-unsafe extern "C" fn is_incomplete_class_reserved_member(mut name: *const zend_string) -> bool {
+unsafe fn is_incomplete_class_reserved_member(mut name: *const zend_string) -> bool {
     return zend_string_equals_cstr(
         name as *const zend_string,
         b"__PHP_Incomplete_Class_Name\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1986,7 +1986,7 @@ unsafe extern "C" fn is_incomplete_class_reserved_member(mut name: *const zend_s
             != 0;
 }
 #[inline(always)]
-unsafe extern "C" fn process_nested_object_data(
+unsafe fn process_nested_object_data(
     mut rval: *mut zval,
     mut p: *mut *const ::core::ffi::c_uchar,
     mut max: *const ::core::ffi::c_uchar,
@@ -2367,7 +2367,7 @@ unsafe extern "C" fn process_nested_object_data(
     };
 }
 #[inline]
-unsafe extern "C" fn finish_nested_data(
+unsafe fn finish_nested_data(
     mut rval: *mut zval,
     mut p: *mut *const ::core::ffi::c_uchar,
     mut max: *const ::core::ffi::c_uchar,
@@ -2380,7 +2380,7 @@ unsafe extern "C" fn finish_nested_data(
     return 1 as ::core::ffi::c_int;
 }
 #[inline]
-unsafe extern "C" fn object_custom(
+unsafe fn object_custom(
     mut rval: *mut zval,
     mut p: *mut *const ::core::ffi::c_uchar,
     mut max: *const ::core::ffi::c_uchar,
@@ -2467,7 +2467,7 @@ unsafe extern "C" fn object_custom(
     return 1 as ::core::ffi::c_int;
 }
 #[inline]
-unsafe extern "C" fn object_common(
+unsafe fn object_common(
     mut rval: *mut zval,
     mut p: *mut *const ::core::ffi::c_uchar,
     mut max: *const ::core::ffi::c_uchar,
@@ -2634,7 +2634,7 @@ pub unsafe extern "C" fn php_var_unserialize(
     }
     return result;
 }
-unsafe extern "C" fn php_var_unserialize_internal(
+unsafe fn php_var_unserialize_internal(
     mut rval: *mut zval,
     mut p: *mut *const ::core::ffi::c_uchar,
     mut max: *const ::core::ffi::c_uchar,

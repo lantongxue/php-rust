@@ -2716,7 +2716,7 @@ pub unsafe extern "C" fn zif_var_export(
     };
 }
 #[inline]
-unsafe extern "C" fn php_add_var_hash(
+unsafe fn php_add_var_hash(
     mut data: php_serialize_data_t,
     mut var: *mut zval,
     mut in_rcn_array: bool,
@@ -2868,7 +2868,7 @@ unsafe extern "C" fn php_var_serialize_class_name(
     zend_string_release_ex(class_name as *mut zend_string, false);
     return incomplete_class;
 }
-unsafe extern "C" fn php_var_serialize_incomplete_raw(
+unsafe fn php_var_serialize_incomplete_raw(
     mut buf: *mut smart_str,
     mut struc: *mut zval,
 ) -> bool {
@@ -2957,7 +2957,7 @@ unsafe extern "C" fn php_var_serialize_incomplete_raw(
     }
     return php_zend_type_core::value_is_nonzero(false_0);
 }
-unsafe extern "C" fn php_var_serialize_call_sleep(
+unsafe fn php_var_serialize_call_sleep(
     mut obj: *mut zend_object,
     mut fn_0: *mut zend_function,
 ) -> *mut HashTable {
@@ -2994,7 +2994,7 @@ unsafe extern "C" fn php_var_serialize_call_sleep(
     }
     return retval.value.arr as *mut HashTable;
 }
-unsafe extern "C" fn php_var_serialize_call_magic_serialize(
+unsafe fn php_var_serialize_call_magic_serialize(
     mut retval: *mut zval,
     mut obj: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -3019,7 +3019,7 @@ unsafe extern "C" fn php_var_serialize_call_magic_serialize(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_var_serialize_try_add_sleep_prop(
+unsafe fn php_var_serialize_try_add_sleep_prop(
     mut ht: *mut HashTable,
     mut props: *mut HashTable,
     mut name: *mut zend_string,
@@ -3057,7 +3057,7 @@ unsafe extern "C" fn php_var_serialize_try_add_sleep_prop(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_var_serialize_get_sleep_props(
+unsafe fn php_var_serialize_get_sleep_props(
     mut ht: *mut HashTable,
     mut struc: *mut zval,
     mut sleep_retval: *mut HashTable,
@@ -3194,7 +3194,7 @@ unsafe extern "C" fn php_var_serialize_get_sleep_props(
     }
     return retval;
 }
-unsafe extern "C" fn php_var_serialize_nested_data(
+unsafe fn php_var_serialize_nested_data(
     mut buf: *mut smart_str,
     mut struc: *mut zval,
     mut ht: *mut HashTable,
@@ -3304,7 +3304,7 @@ unsafe extern "C" fn php_var_serialize_nested_data(
     }
     smart_str_appendc(buf, '}' as i32 as ::core::ffi::c_char);
 }
-unsafe extern "C" fn php_var_serialize_class(
+unsafe fn php_var_serialize_class(
     mut buf: *mut smart_str,
     mut struc: *mut zval,
     mut ht: *mut HashTable,
@@ -3350,7 +3350,7 @@ unsafe extern "C" fn php_var_serialize_class(
     zend_hash_destroy(&raw mut props);
 }
 #[inline(always)]
-unsafe extern "C" fn php_serialize_check_stack_limit() -> bool {
+unsafe fn php_serialize_check_stack_limit() -> bool {
     if zend_call_stack_overflowed(executor_globals.stack_limit) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0

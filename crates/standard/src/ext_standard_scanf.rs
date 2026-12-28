@@ -385,7 +385,7 @@ unsafe extern "C" fn BuildCharSet(
     (*cset).nranges = nranges as ::core::ffi::c_int;
     format.offset(consumed as isize)
 }
-unsafe extern "C" fn CharInSet(
+unsafe fn CharInSet(
     mut cset: *mut CharSet,
     mut c: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -405,7 +405,7 @@ unsafe extern "C" fn CharInSet(
     crate::scanf_core::char_in_set(php_zend_type_core::value_is_nonzero((*cset).exclude), chars, ranges, c)
         as ::core::ffi::c_int
 }
-unsafe extern "C" fn ReleaseCharSet(mut cset: *mut CharSet) {
+unsafe fn ReleaseCharSet(mut cset: *mut CharSet) {
     _efree((*cset).chars as *mut ::core::ffi::c_void);
     if php_zend_type_core::ptr_is_present((*cset).ranges.is_null()) {
         _efree((*cset).ranges as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void);
@@ -1468,7 +1468,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
     return result;
 }
 #[inline]
-unsafe extern "C" fn scan_set_error_return(
+unsafe fn scan_set_error_return(
     mut numVars: ::core::ffi::c_int,
     mut return_value: *mut zval,
 ) {

@@ -1259,7 +1259,7 @@ unsafe extern "C" fn php_url_encode_impl(
     crate::url_core::url_encode(src, raw, out) as size_t
 }
 #[inline(always)]
-unsafe extern "C" fn php_url_encode_helper(
+unsafe fn php_url_encode_helper(
     mut s: *const ::core::ffi::c_char,
     mut len: size_t,
     mut raw: bool,

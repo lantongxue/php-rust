@@ -636,7 +636,7 @@ pub const PHP_OUTPUT_HANDLER_STDFLAGS: ::core::ffi::c_int = 0x70 as ::core::ffi:
 unsafe extern "C" fn tag_dtor(mut zv: *mut zval) {
     free((*zv).value.ptr);
 }
-unsafe extern "C" fn php_ini_on_update_tags(
+unsafe fn php_ini_on_update_tags(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -782,7 +782,7 @@ unsafe extern "C" fn OnUpdateOutputTags(
         php_zend_type_core::value_is_nonzero(false_0),
     ) as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_ini_on_update_hosts(
+unsafe fn php_ini_on_update_hosts(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -913,7 +913,7 @@ static mut ini_entries: [zend_ini_entry_def; 5] = [_zend_ini_entry_def {
     modifiable: 0,
 }; 5];
 #[inline]
-unsafe extern "C" fn append_modified_url(
+unsafe fn append_modified_url(
     mut url: *mut smart_str,
     mut dest: *mut smart_str,
     mut url_app: *mut smart_str,
@@ -1056,7 +1056,7 @@ unsafe extern "C" fn append_modified_url(
     php_url_free(url_parts);
 }
 #[inline]
-unsafe extern "C" fn tag_arg(
+unsafe fn tag_arg(
     mut ctx: *mut url_adapt_state_ex_t,
     mut quotes: ::core::ffi::c_char,
     mut type_0: ::core::ffi::c_char,
@@ -1101,7 +1101,7 @@ unsafe extern "C" fn passthru(
         xp.offset_from(start) as ::core::ffi::c_long as size_t,
     );
 }
-unsafe extern "C" fn check_http_host(mut target: *mut ::core::ffi::c_char) -> zend_result {
+unsafe fn check_http_host(mut target: *mut ::core::ffi::c_char) -> zend_result {
     let mut host: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut tmp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut host_tmp: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -1147,7 +1147,7 @@ unsafe extern "C" fn check_http_host(mut target: *mut ::core::ffi::c_char) -> ze
     }
     return FAILURE;
 }
-unsafe extern "C" fn check_host_whitelist(mut ctx: *mut url_adapt_state_ex_t) -> zend_result {
+unsafe fn check_host_whitelist(mut ctx: *mut url_adapt_state_ex_t) -> zend_result {
     let mut url_parts: *mut php_url = ::core::ptr::null_mut::<php_url>();
     let mut allowed_hosts: *mut HashTable = if php_zend_type_core::value_is_nonzero((*ctx).type_0) {
         &raw mut basic_globals.url_adapt_session_hosts_ht
@@ -1210,7 +1210,7 @@ unsafe extern "C" fn check_host_whitelist(mut ctx: *mut url_adapt_state_ex_t) ->
     php_url_free(url_parts);
     return SUCCESS;
 }
-unsafe extern "C" fn handle_form(
+unsafe fn handle_form(
     mut ctx: *mut url_adapt_state_ex_t,
     mut start: *mut ::core::ffi::c_char,
     mut xp: *mut ::core::ffi::c_char,
@@ -1238,7 +1238,7 @@ unsafe extern "C" fn handle_form(
     }
 }
 #[inline]
-unsafe extern "C" fn handle_tag(
+unsafe fn handle_tag(
     mut ctx: *mut url_adapt_state_ex_t,
     mut start: *mut ::core::ffi::c_char,
     mut xp: *mut ::core::ffi::c_char,
@@ -1315,7 +1315,7 @@ unsafe extern "C" fn handle_tag(
     };
 }
 #[inline]
-unsafe extern "C" fn handle_arg(
+unsafe fn handle_arg(
     mut ctx: *mut url_adapt_state_ex_t,
     mut start: *mut ::core::ffi::c_char,
     mut xp: *mut ::core::ffi::c_char,
@@ -1341,7 +1341,7 @@ unsafe extern "C" fn handle_arg(
     };
 }
 #[inline]
-unsafe extern "C" fn handle_val(
+unsafe fn handle_val(
     mut ctx: *mut url_adapt_state_ex_t,
     mut start: *mut ::core::ffi::c_char,
     mut xp: *mut ::core::ffi::c_char,
@@ -1369,7 +1369,7 @@ unsafe extern "C" fn handle_val(
     tag_arg(ctx, quotes, type_0);
 }
 #[inline]
-unsafe extern "C" fn xx_mainloop(
+unsafe fn xx_mainloop(
     mut ctx: *mut url_adapt_state_ex_t,
     mut newdata: *const ::core::ffi::c_char,
     mut newlen: size_t,
@@ -3466,7 +3466,7 @@ pub unsafe extern "C" fn php_url_scanner_adapt_single_url(
     smart_str_free(&raw mut buf);
     return result;
 }
-unsafe extern "C" fn url_adapt_ext(
+unsafe fn url_adapt_ext(
     mut src: *const ::core::ffi::c_char,
     mut srclen: size_t,
     mut newlen: *mut size_t,
@@ -3500,7 +3500,7 @@ unsafe extern "C" fn url_adapt_ext(
     smart_str_free(&raw mut (*ctx).result);
     return retval;
 }
-unsafe extern "C" fn php_url_scanner_ex_activate(mut is_session: bool) {
+unsafe fn php_url_scanner_ex_activate(mut is_session: bool) {
     let mut ctx: *mut url_adapt_state_ex_t = ::core::ptr::null_mut::<url_adapt_state_ex_t>();
     if is_session {
         ctx = &raw mut basic_globals.url_adapt_session_ex;
@@ -3513,7 +3513,7 @@ unsafe extern "C" fn php_url_scanner_ex_activate(mut is_session: bool) {
         160 as size_t,
     );
 }
-unsafe extern "C" fn php_url_scanner_ex_deactivate(mut is_session: bool) {
+unsafe fn php_url_scanner_ex_deactivate(mut is_session: bool) {
     let mut ctx: *mut url_adapt_state_ex_t = ::core::ptr::null_mut::<url_adapt_state_ex_t>();
     if is_session {
         ctx = &raw mut basic_globals.url_adapt_session_ex;
@@ -3532,7 +3532,7 @@ pub unsafe extern "C" fn php_url_scanner_early_rinit() {
     php_url_scanner_ex_activate(false);
 }
 #[inline]
-unsafe extern "C" fn php_url_scanner_session_handler_impl(
+unsafe fn php_url_scanner_session_handler_impl(
     mut output: *mut ::core::ffi::c_char,
     mut output_len: size_t,
     mut handled_output: *mut *mut ::core::ffi::c_char,
@@ -3624,7 +3624,7 @@ unsafe extern "C" fn php_url_scanner_output_handler(
     );
 }
 #[inline]
-unsafe extern "C" fn php_url_scanner_add_var_impl(
+unsafe fn php_url_scanner_add_var_impl(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
     mut value: *const ::core::ffi::c_char,
@@ -3786,7 +3786,7 @@ pub unsafe extern "C" fn php_url_scanner_add_var(
     return SUCCESS;
 }
 #[inline]
-unsafe extern "C" fn php_url_scanner_reset_vars_impl(mut is_session: bool) {
+unsafe fn php_url_scanner_reset_vars_impl(mut is_session: bool) {
     let mut url_state: *mut url_adapt_state_ex_t = ::core::ptr::null_mut::<url_adapt_state_ex_t>();
     if is_session {
         url_state = &raw mut basic_globals.url_adapt_session_ex;
@@ -3811,7 +3811,7 @@ pub unsafe extern "C" fn php_url_scanner_reset_vars() -> zend_result {
     return SUCCESS;
 }
 #[inline]
-unsafe extern "C" fn php_url_scanner_reset_var_impl(
+unsafe fn php_url_scanner_reset_var_impl(
     mut name: *mut zend_string,
     mut encode: ::core::ffi::c_int,
     mut is_session: bool,
@@ -4140,14 +4140,14 @@ use php_zend_helpers::smart_str_append;
 use php_zend_helpers::smart_str_appendc;
 
 #[inline(always)]
-unsafe extern "C" fn smart_str_append_smart_str(
+unsafe fn smart_str_append_smart_str(
     mut dest: *mut smart_str,
     mut src: *const smart_str,
 ) {
     smart_str_append_smart_str_ex(dest, src, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
-unsafe extern "C" fn smart_str_setl(
+unsafe fn smart_str_setl(
     mut dest: *mut smart_str,
     mut src: *const ::core::ffi::c_char,
     mut len: size_t,

@@ -1306,7 +1306,7 @@ use php_zend_helpers::zend_string_forget_hash_val;
 use php_zend_helpers::zend_string_addref;
 
 #[inline(always)]
-unsafe extern "C" fn zend_string_delref(mut s: *mut zend_string) -> uint32_t {
+unsafe fn zend_string_delref(mut s: *mut zend_string) -> uint32_t {
     if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         return zend_gc_delref(&raw mut (*s).gc);
     }
@@ -1351,7 +1351,7 @@ use php_zend_helpers::zend_string_equals_cstr;
 use php_zend_helpers::zend_string_starts_with_cstr;
 
 #[inline(always)]
-unsafe extern "C" fn zend_string_starts_with(
+unsafe fn zend_string_starts_with(
     mut str: *const zend_string,
     mut prefix: *const zend_string,
 ) -> bool {
@@ -1378,7 +1378,7 @@ use php_zend_helpers::zend_memnstr;
 use php_zend_helpers::zend_memrchr;
 
 #[inline(always)]
-unsafe extern "C" fn zend_memnrstr(
+unsafe fn zend_memnrstr(
     mut haystack: *const ::core::ffi::c_char,
     mut needle: *const ::core::ffi::c_char,
     mut needle_len: size_t,
@@ -1466,7 +1466,7 @@ use php_zend_helpers::zend_print_ulong_to_buf;
 use php_zend_helpers::zend_print_long_to_buf;
 
 #[inline(always)]
-unsafe extern "C" fn zend_strnieq(
+unsafe fn zend_strnieq(
     mut ptr1: *const ::core::ffi::c_char,
     mut ptr2: *const ::core::ffi::c_char,
     mut num: size_t,
@@ -1486,7 +1486,7 @@ unsafe extern "C" fn zend_strnieq(
     return true;
 }
 #[inline(always)]
-unsafe extern "C" fn zend_memnistr(
+unsafe fn zend_memnistr(
     mut haystack: *const ::core::ffi::c_char,
     mut needle: *const ::core::ffi::c_char,
     mut needle_len: size_t,
@@ -1583,7 +1583,7 @@ unsafe extern "C" fn php_random_default_engine() -> php_random_algo_with_state {
     raws.state = php_random_default_status();
     return raws;
 }
-unsafe extern "C" fn php_bin2hex(
+unsafe fn php_bin2hex(
     old: *const ::core::ffi::c_uchar,
     oldlen: size_t,
 ) -> *mut zend_string {
@@ -1802,7 +1802,7 @@ pub unsafe extern "C" fn zif_hex2bin(
             IS_STRING_EX
         }) as uint32_t;
 }
-unsafe extern "C" fn php_spn_common_handler(
+unsafe fn php_spn_common_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut is_strspn: bool,
@@ -2287,7 +2287,7 @@ unsafe fn php_charmask(input: *const u8, len: usize, mask: &mut [u8; 256]) -> ze
 
 
 #[inline(always)]
-unsafe extern "C" fn php_trim_int(
+unsafe fn php_trim_int(
     str: *mut zend_string,
     what: *const ::core::ffi::c_char,
     what_len: size_t,
@@ -2329,7 +2329,7 @@ pub unsafe extern "C" fn php_trim(
     return php_trim_int(str, what, what_len, mode);
 }
 #[inline(always)]
-unsafe extern "C" fn php_do_trim(
+unsafe fn php_do_trim(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut mode: ::core::ffi::c_int,
@@ -4445,7 +4445,7 @@ pub unsafe extern "C" fn php_dirname(
     return zend_dirname(path, len);
 }
 #[inline]
-unsafe extern "C" fn _zend_dirname(
+unsafe fn _zend_dirname(
     return_value: *mut zval,
     str: *mut zend_string,
     levels: zend_long,
@@ -5175,7 +5175,7 @@ pub unsafe extern "C" fn zif_stristr(
     (*__z_3).u1.type_info = IS_STRING_EX as uint32_t;
 }
 #[inline]
-unsafe extern "C" fn _zend_strstr(
+unsafe fn _zend_strstr(
     mut return_value: *mut zval,
     mut haystack: *mut zend_string,
     mut needle: *mut zend_string,
@@ -6085,7 +6085,7 @@ pub unsafe extern "C" fn zif_str_ends_with(
     }) as uint32_t;
 }
 #[inline]
-unsafe extern "C" fn _zend_strpos(
+unsafe fn _zend_strpos(
     mut return_value: *mut zval,
     mut haystack: *mut zend_string,
     mut needle: *mut zend_string,
@@ -7478,7 +7478,7 @@ pub unsafe extern "C" fn zif_chunk_split(
         }) as uint32_t;
 }
 #[inline]
-unsafe extern "C" fn _zend_substr(
+unsafe fn _zend_substr(
     mut return_value: *mut zval,
     mut str: *mut zend_string,
     mut f: zend_long,
@@ -8615,7 +8615,7 @@ pub unsafe extern "C" fn zif_chr(
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
 }
-unsafe extern "C" fn php_ucfirst(mut str: *mut zend_string) -> *mut zend_string {
+unsafe fn php_ucfirst(mut str: *mut zend_string) -> *mut zend_string {
     let ch: ::core::ffi::c_uchar = *(&raw mut (*str).val as *mut ::core::ffi::c_char)
         .offset(0 as ::core::ffi::c_int as isize)
         as ::core::ffi::c_uchar;
@@ -8713,7 +8713,7 @@ pub unsafe extern "C" fn zif_ucfirst(
             IS_STRING_EX
         }) as uint32_t;
 }
-unsafe extern "C" fn php_lcfirst(mut str: *mut zend_string) -> *mut zend_string {
+unsafe fn php_lcfirst(mut str: *mut zend_string) -> *mut zend_string {
     let mut r: ::core::ffi::c_uchar = crate::string_codec_core::lcfirst_byte(
         *(&raw mut (*str).val as *mut ::core::ffi::c_char)
             .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_uchar,
@@ -8980,7 +8980,7 @@ pub unsafe extern "C" fn php_strtr(
     str
 }
 
-unsafe extern "C" fn php_strtr_ex(
+unsafe fn php_strtr_ex(
     str: *mut zend_string,
     str_from: *const ::core::ffi::c_char,
     str_to: *const ::core::ffi::c_char,
@@ -9017,7 +9017,7 @@ unsafe extern "C" fn php_strtr_ex(
     output[len].write(0);
     result
 }
-unsafe extern "C" fn php_strtr_array_ex(
+unsafe fn php_strtr_array_ex(
     mut return_value: *mut zval,
     mut input: *mut zend_string,
     mut pats: *mut HashTable,
@@ -9353,7 +9353,7 @@ unsafe extern "C" fn count_chars(
     }
     return count;
 }
-unsafe extern "C" fn php_char_to_str_ex(
+unsafe fn php_char_to_str_ex(
     mut str: *mut zend_string,
     mut from: ::core::ffi::c_char,
     mut to: *mut ::core::ffi::c_char,
@@ -9471,7 +9471,7 @@ unsafe extern "C" fn php_char_to_str_ex(
     *target = 0 as ::core::ffi::c_char;
     return result;
 }
-unsafe extern "C" fn php_str_to_str_ex(
+unsafe fn php_str_to_str_ex(
     mut haystack: *mut zend_string,
     mut needle: *const ::core::ffi::c_char,
     mut needle_len: size_t,
@@ -9595,7 +9595,7 @@ unsafe extern "C" fn php_str_to_str_ex(
     }
     return zend_string_copy(haystack as *mut zend_string) as *mut zend_string;
 }
-unsafe extern "C" fn php_str_to_str_i_ex(
+unsafe fn php_str_to_str_i_ex(
     mut haystack: *mut zend_string,
     mut lc_haystack: *const ::core::ffi::c_char,
     mut needle: *mut zend_string,
@@ -9804,7 +9804,7 @@ pub unsafe extern "C" fn php_str_to_str(
         '\0' as i32 as ::core::ffi::c_char;
     zend_string_truncate(new_str, written, false) as *mut zend_string
 }
-unsafe extern "C" fn php_strtr_array(
+unsafe fn php_strtr_array(
     mut return_value: *mut zval,
     mut str: *mut zend_string,
     mut from_ht: *mut HashTable,
@@ -11248,7 +11248,7 @@ pub unsafe extern "C" fn php_stripslashes(str: *mut zend_string) {
 }
 pub const _HEB_BLOCK_TYPE_ENG: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const _HEB_BLOCK_TYPE_HEB: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-unsafe extern "C" fn php_str_replace_in_subject(
+unsafe fn php_str_replace_in_subject(
     mut search_str: *mut zend_string,
     mut search_ht: *mut HashTable,
     mut replace_str: *mut zend_string,
@@ -11551,7 +11551,7 @@ unsafe extern "C" fn php_str_replace_in_subject(
     }
     return replace_count;
 }
-unsafe extern "C" fn _php_str_replace_common(
+unsafe fn _php_str_replace_common(
     mut return_value: *mut zval,
     mut search_ht: *mut HashTable,
     mut search_str: *mut zend_string,
@@ -11740,7 +11740,7 @@ unsafe extern "C" fn _php_str_replace_common(
         }
     }
 }
-unsafe extern "C" fn php_str_replace_common(
+unsafe fn php_str_replace_common(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut case_sensitivity: bool,
@@ -12556,7 +12556,7 @@ pub unsafe extern "C" fn zif_strip_tags(
     (*__z_1).value.str_0 = __s as *mut zend_string;
     (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
 }
-unsafe extern "C" fn try_setlocale_str(
+unsafe fn try_setlocale_str(
     mut cat: zend_long,
     mut loc: *mut zend_string,
 ) -> *mut zend_string {
@@ -12618,7 +12618,7 @@ unsafe extern "C" fn try_setlocale_str(
     return zend_string_init(retval, strlen(retval), false)
         as *mut zend_string;
 }
-unsafe extern "C" fn try_setlocale_zval(
+unsafe fn try_setlocale_zval(
     mut cat: zend_long,
     mut loc_zv: *mut zval,
 ) -> *mut zend_string {
@@ -13665,7 +13665,7 @@ pub unsafe extern "C" fn zif_count_chars(
         (*return_value).u1.type_info = IS_STRING_EX as uint32_t;
     }
 }
-unsafe extern "C" fn php_strnatcmp(
+unsafe fn php_strnatcmp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut is_case_insensitive: bool,
@@ -14620,7 +14620,7 @@ pub unsafe extern "C" fn zif_sscanf(
         return;
     }
 }
-unsafe extern "C" fn php_str_rot13(str: *mut zend_string) -> *mut zend_string {
+unsafe fn php_str_rot13(str: *mut zend_string) -> *mut zend_string {
     if php_zend_type_core::value_is_zero((*str).len) {
         return zend_empty_string as *mut zend_string;
     }
@@ -15621,7 +15621,7 @@ pub unsafe extern "C" fn zif_substr_compare(
     (*return_value).value.lval = result as zend_long;
     (*return_value).u1.type_info = IS_LONG as uint32_t;
 }
-unsafe extern "C" fn php_utf8_encode(
+unsafe fn php_utf8_encode(
     s: *const ::core::ffi::c_char,
     len: size_t,
 ) -> *mut zend_string {

@@ -889,7 +889,7 @@ pub const STREAM_XPORT_BIND: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const STREAM_XPORT_LISTEN: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const SOCK_ERR: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 #[inline]
-unsafe extern "C" fn _php_check_fd_setsize(
+unsafe fn _php_check_fd_setsize(
     mut max_fd: *mut php_socket_t,
     mut setsize: ::core::ffi::c_int,
 ) -> bool {
@@ -3543,7 +3543,7 @@ pub unsafe extern "C" fn zif_stream_get_wrappers(
         _p = _p.offset(1);
     }
 }
-unsafe extern "C" fn stream_array_to_fd_set(
+unsafe fn stream_array_to_fd_set(
     mut stream_array: *const HashTable,
     mut fds: *mut fd_set,
     mut max_fd: *mut php_socket_t,
@@ -3609,7 +3609,7 @@ unsafe extern "C" fn stream_array_to_fd_set(
         0 as ::core::ffi::c_int
     };
 }
-unsafe extern "C" fn stream_array_from_fd_set(
+unsafe fn stream_array_from_fd_set(
     mut stream_array: *mut zval,
     mut fds: *const fd_set,
 ) -> ::core::ffi::c_int {
@@ -3718,7 +3718,7 @@ unsafe extern "C" fn stream_array_from_fd_set(
     (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
     return ret;
 }
-unsafe extern "C" fn stream_array_emulate_read_fd_set(
+unsafe fn stream_array_emulate_read_fd_set(
     mut stream_array: *mut zval,
 ) -> ::core::ffi::c_int {
     let mut elem: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -4291,7 +4291,7 @@ unsafe extern "C" fn user_space_stream_notifier_dtor(mut notifier: *mut php_stre
     _efree((*notifier).ptr);
     (*notifier).ptr = NULL_1;
 }
-unsafe extern "C" fn parse_context_options(
+unsafe fn parse_context_options(
     mut context: *mut php_stream_context,
     mut options: *const HashTable,
 ) -> zend_result {
@@ -4388,7 +4388,7 @@ unsafe extern "C" fn parse_context_options(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn parse_context_params(
+unsafe fn parse_context_params(
     mut context: *mut php_stream_context,
     mut params: *const HashTable,
 ) -> zend_result {
@@ -4522,7 +4522,7 @@ unsafe extern "C" fn parse_context_params(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn decode_context_param(
+unsafe fn decode_context_param(
     mut contextresource: *mut zval,
 ) -> *mut php_stream_context {
     let mut context: *mut php_stream_context = ::core::ptr::null_mut::<php_stream_context>();
@@ -5521,7 +5521,7 @@ pub unsafe extern "C" fn zif_stream_context_create(
     (*__z_1).value.res = (*context).res;
     (*__z_1).u1.type_info = IS_RESOURCE_EX as uint32_t;
 }
-unsafe extern "C" fn apply_filter_to_stream(
+unsafe fn apply_filter_to_stream(
     mut append: bool,
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

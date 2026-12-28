@@ -454,7 +454,7 @@ static mut sysvshm_object_handlers: zend_object_handlers = _zend_object_handlers
     get_properties_for: None,
 };
 #[inline]
-unsafe extern "C" fn sysvshm_from_obj(mut obj: *mut zend_object) -> *mut sysvshm_shm {
+unsafe fn sysvshm_from_obj(mut obj: *mut zend_object) -> *mut sysvshm_shm {
     return (obj as *mut ::core::ffi::c_char)
         .offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut sysvshm_shm;
 }
@@ -1047,7 +1047,7 @@ pub unsafe extern "C" fn zif_shm_remove_var(
     php_remove_shm_data((*shm_list_ptr).ptr, shm_varpos as size_t);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-unsafe extern "C" fn php_put_shm_data(
+unsafe fn php_put_shm_data(
     mut ptr: *mut sysvshm_chunk_head,
     mut key: zend_long,
     mut data: *const zend_string,
@@ -1083,7 +1083,7 @@ unsafe extern "C" fn php_put_shm_data(
     (*ptr).free = (*ptr).free.wrapping_sub(total_size);
     return true_0 != 0;
 }
-unsafe extern "C" fn php_check_shm_data(
+unsafe fn php_check_shm_data(
     mut ptr: *mut sysvshm_chunk_head,
     mut key: zend_long,
 ) -> ssize_t {
@@ -1104,7 +1104,7 @@ unsafe extern "C" fn php_check_shm_data(
         }
     };
 }
-unsafe extern "C" fn php_remove_shm_data(
+unsafe fn php_remove_shm_data(
     mut ptr: *mut sysvshm_chunk_head,
     mut shm_varpos: size_t,
 ) {
@@ -1189,7 +1189,7 @@ pub static mut ext_functions: [zend_function_entry; 8] = [_zend_function_entry {
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 8];
-unsafe extern "C" fn register_class_SysvSharedMemory() -> *mut zend_class_entry {
+unsafe fn register_class_SysvSharedMemory() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
