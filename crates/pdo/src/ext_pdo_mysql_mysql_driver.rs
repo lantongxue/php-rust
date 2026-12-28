@@ -3723,60 +3723,51 @@ unsafe extern "C" fn pdo_mysql_in_transaction(mut dbh: *mut pdo_dbh_t) -> bool {
 }
 static mut mysql_methods: pdo_dbh_methods = unsafe {
     pdo_dbh_methods {
-        closer: Some(mysql_handle_closer as unsafe extern "C" fn(*mut pdo_dbh_t) -> ()),
+        closer: Some(mysql_handle_closer),
         preparer: Some(
             mysql_handle_preparer
-                as unsafe extern "C" fn(
-                    *mut pdo_dbh_t,
-                    *mut zend_string,
-                    *mut pdo_stmt_t,
-                    *mut zval,
-                ) -> bool,
+               ,
         ),
         doer: Some(
             mysql_handle_doer
-                as unsafe extern "C" fn(*mut pdo_dbh_t, *const zend_string) -> zend_long,
+               ,
         ),
         quoter: Some(
             mysql_handle_quoter
-                as unsafe extern "C" fn(
-                    *mut pdo_dbh_t,
-                    *const zend_string,
-                    pdo_param_type,
-                ) -> *mut zend_string,
+               ,
         ),
-        begin: Some(mysql_handle_begin as unsafe extern "C" fn(*mut pdo_dbh_t) -> bool),
-        commit: Some(mysql_handle_commit as unsafe extern "C" fn(*mut pdo_dbh_t) -> bool),
-        rollback: Some(mysql_handle_rollback as unsafe extern "C" fn(*mut pdo_dbh_t) -> bool),
+        begin: Some(mysql_handle_begin),
+        commit: Some(mysql_handle_commit),
+        rollback: Some(mysql_handle_rollback),
         set_attribute: Some(
             pdo_mysql_set_attribute
-                as unsafe extern "C" fn(*mut pdo_dbh_t, zend_long, *mut zval) -> bool,
+               ,
         ),
         last_id: Some(
             pdo_mysql_last_insert_id
-                as unsafe extern "C" fn(*mut pdo_dbh_t, *const zend_string) -> *mut zend_string,
+               ,
         ),
         fetch_err: Some(
             pdo_mysql_fetch_error_func
-                as unsafe extern "C" fn(*mut pdo_dbh_t, *mut pdo_stmt_t, *mut zval) -> (),
+               ,
         ),
         get_attribute: Some(
             pdo_mysql_get_attribute
-                as unsafe extern "C" fn(*mut pdo_dbh_t, zend_long, *mut zval) -> ::core::ffi::c_int,
+               ,
         ),
         check_liveness: Some(
-            pdo_mysql_check_liveness as unsafe extern "C" fn(*mut pdo_dbh_t) -> zend_result,
+            pdo_mysql_check_liveness,
         ),
         get_driver_methods: None,
         persistent_shutdown: Some(
-            pdo_mysql_request_shutdown as unsafe extern "C" fn(*mut pdo_dbh_t) -> (),
+            pdo_mysql_request_shutdown,
         ),
         in_transaction: Some(
-            pdo_mysql_in_transaction as unsafe extern "C" fn(*mut pdo_dbh_t) -> bool,
+            pdo_mysql_in_transaction,
         ),
         get_gc: None,
         scanner: Some(
-            pdo_mysql_scanner as unsafe extern "C" fn(*mut pdo_scanner_t) -> ::core::ffi::c_int,
+            pdo_mysql_scanner,
         ),
     }
 };
@@ -4461,7 +4452,7 @@ unsafe extern "C" fn run_static_initializers() {
         api_version: PDO_DRIVER_API as zend_ulong,
         db_handle_factory: Some(
             pdo_mysql_handle_factory
-                as unsafe extern "C" fn(*mut pdo_dbh_t, *mut zval) -> ::core::ffi::c_int,
+               ,
         ),
     };
 }

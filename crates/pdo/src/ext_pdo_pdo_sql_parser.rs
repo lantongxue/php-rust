@@ -1792,10 +1792,10 @@ pub unsafe extern "C" fn pdo_parse_params(
     };
     scan = (if (*(*(*stmt).dbh).methods).scanner.is_some() {
         (*(*(*stmt).dbh).methods).scanner
-            as Option<unsafe extern "C" fn(*mut pdo_scanner_t) -> ::core::ffi::c_int>
+           
     } else {
-        Some(default_scanner as unsafe extern "C" fn(*mut pdo_scanner_t) -> ::core::ffi::c_int)
-    }) as Option<unsafe extern "C" fn(*mut pdo_scanner_t) -> ::core::ffi::c_int>;
+        Some(default_scanner)
+    });
     s.cur = &raw mut (*inquery).val as *mut ::core::ffi::c_char;
     s.end = s
         .cur
@@ -2433,7 +2433,7 @@ pub unsafe extern "C" fn pdo_parse_params(
                                         13 as uint32_t,
                                         Some(
                                             free_param_name
-                                                as unsafe extern "C" fn(*mut zval) -> (),
+                                               ,
                                         ),
                                         false,
                                     );
@@ -2645,7 +2645,7 @@ pub unsafe extern "C" fn pdo_parse_params(
                                         13 as uint32_t,
                                         Some(
                                             free_param_name
-                                                as unsafe extern "C" fn(*mut zval) -> (),
+                                               ,
                                         ),
                                         false,
                                     );

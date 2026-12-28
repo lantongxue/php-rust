@@ -1137,16 +1137,13 @@ pub static mut shmop_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_shmop
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: None,
         request_startup_func: None,
         request_shutdown_func: None,
         info_func: Some(
-            zm_info_shmop as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_shmop,
         ),
         version: PHP_SHMOP_VERSION.as_ptr(),
         globals_size: 0 as size_t,
@@ -1231,8 +1228,8 @@ pub unsafe extern "C" fn zm_startup_shmop(
     shmop_ce = register_class_Shmop();
     (*shmop_ce).c2rust_unnamed_0.create_object = Some(
         shmop_create_object
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*shmop_ce).default_object_handlers = &raw mut shmop_object_handlers;
     memcpy(
         &raw mut shmop_object_handlers as *mut ::core::ffi::c_void,
@@ -1241,17 +1238,17 @@ pub unsafe extern "C" fn zm_startup_shmop(
     );
     shmop_object_handlers.offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     shmop_object_handlers.free_obj = Some(
-        shmop_free_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        shmop_free_obj,
+    );
     shmop_object_handlers.get_constructor = Some(
         shmop_get_constructor
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_function,
-    ) as zend_object_get_constructor_t;
+           ,
+    );
     shmop_object_handlers.clone_obj = None;
     shmop_object_handlers.compare = Some(
         zend_objects_not_comparable
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
     register_shmop_symbols(module_number);
     return SUCCESS;
 }

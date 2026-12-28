@@ -2168,28 +2168,19 @@ pub static mut sockets_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_sockets
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_sockets
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_startup_func: None,
         request_shutdown_func: Some(
             zm_deactivate_sockets
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         info_func: Some(
-            zm_info_sockets as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_sockets,
         ),
         version: PHP_SOCKETS_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_sockets_globals>() as size_t,
@@ -2201,7 +2192,7 @@ pub static mut sockets_module_entry: zend_module_entry = unsafe {
         >(
             Some(
                 zm_globals_ctor_sockets
-                    as unsafe extern "C" fn(*mut zend_sockets_globals) -> (),
+                   ,
             ),
         ),
         globals_dtor: ::core::mem::transmute::<
@@ -2210,7 +2201,7 @@ pub static mut sockets_module_entry: zend_module_entry = unsafe {
         >(
             Some(
                 zm_globals_dtor_sockets
-                    as unsafe extern "C" fn(*mut zend_sockets_globals) -> (),
+                   ,
             ),
         ),
         post_deactivate_func: None,
@@ -2448,8 +2439,8 @@ pub unsafe extern "C" fn zm_startup_sockets(
     socket_ce = register_class_Socket();
     (*socket_ce).c2rust_unnamed_0.create_object = Some(
         socket_create_object
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*socket_ce).default_object_handlers = &raw mut socket_object_handlers;
     memcpy(
         &raw mut socket_object_handlers as *mut ::core::ffi::c_void,
@@ -2458,30 +2449,26 @@ pub unsafe extern "C" fn zm_startup_sockets(
     );
     socket_object_handlers.offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     socket_object_handlers.free_obj = Some(
-        socket_free_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        socket_free_obj,
+    );
     socket_object_handlers.get_constructor = Some(
         socket_get_constructor
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_function,
-    ) as zend_object_get_constructor_t;
+           ,
+    );
     socket_object_handlers.clone_obj = None;
     socket_object_handlers.get_gc = Some(
         socket_get_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
     socket_object_handlers.compare = Some(
         zend_objects_not_comparable
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
     address_info_ce = register_class_AddressInfo();
     (*address_info_ce).c2rust_unnamed_0.create_object = Some(
         address_info_create_object
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*address_info_ce).default_object_handlers = &raw mut address_info_object_handlers;
     memcpy(
         &raw mut address_info_object_handlers as *mut ::core::ffi::c_void,
@@ -2491,17 +2478,17 @@ pub unsafe extern "C" fn zm_startup_sockets(
     address_info_object_handlers.offset = 48 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
     address_info_object_handlers.free_obj = Some(
-        address_info_free_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        address_info_free_obj,
+    );
     address_info_object_handlers.get_constructor = Some(
         address_info_get_constructor
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_function,
-    ) as zend_object_get_constructor_t;
+           ,
+    );
     address_info_object_handlers.clone_obj = None;
     address_info_object_handlers.compare = Some(
         zend_objects_not_comparable
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
     register_sockets_symbols(module_number);
     php_socket_sendrecvmsg_init(type_0, module_number);
     return SUCCESS;

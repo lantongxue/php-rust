@@ -1769,15 +1769,7 @@ pub unsafe extern "C" fn phpdbg_parse_variable(
         >(
             Some(
                 phpdbg_parse_variable_arg_wrapper
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_char,
-                        size_t,
-                        *mut ::core::ffi::c_char,
-                        size_t,
-                        *mut HashTable,
-                        *mut zval,
-                        phpdbg_parse_var_func,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
         ),
         None,

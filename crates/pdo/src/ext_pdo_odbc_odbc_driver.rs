@@ -2129,46 +2129,37 @@ unsafe extern "C" fn odbc_handle_check_liveness(mut dbh: *mut pdo_dbh_t) -> zend
 }
 static mut odbc_methods: pdo_dbh_methods = unsafe {
     pdo_dbh_methods {
-        closer: Some(odbc_handle_closer as unsafe extern "C" fn(*mut pdo_dbh_t) -> ()),
+        closer: Some(odbc_handle_closer),
         preparer: Some(
             odbc_handle_preparer
-                as unsafe extern "C" fn(
-                    *mut pdo_dbh_t,
-                    *mut zend_string,
-                    *mut pdo_stmt_t,
-                    *mut zval,
-                ) -> bool,
+               ,
         ),
         doer: Some(
             odbc_handle_doer
-                as unsafe extern "C" fn(*mut pdo_dbh_t, *const zend_string) -> zend_long,
+               ,
         ),
         quoter: None,
-        begin: Some(odbc_handle_begin as unsafe extern "C" fn(*mut pdo_dbh_t) -> bool),
-        commit: Some(odbc_handle_commit as unsafe extern "C" fn(*mut pdo_dbh_t) -> bool),
+        begin: Some(odbc_handle_begin),
+        commit: Some(odbc_handle_commit),
         rollback: Some(
-            odbc_handle_rollback as unsafe extern "C" fn(*mut pdo_dbh_t) -> bool,
+            odbc_handle_rollback,
         ),
         set_attribute: Some(
             odbc_handle_set_attr
-                as unsafe extern "C" fn(*mut pdo_dbh_t, zend_long, *mut zval) -> bool,
+               ,
         ),
         last_id: None,
         fetch_err: Some(
             pdo_odbc_fetch_error_func
-                as unsafe extern "C" fn(*mut pdo_dbh_t, *mut pdo_stmt_t, *mut zval) -> (),
+               ,
         ),
         get_attribute: Some(
             odbc_handle_get_attr
-                as unsafe extern "C" fn(
-                    *mut pdo_dbh_t,
-                    zend_long,
-                    *mut zval,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         check_liveness: Some(
             odbc_handle_check_liveness
-                as unsafe extern "C" fn(*mut pdo_dbh_t) -> zend_result,
+               ,
         ),
         get_driver_methods: None,
         persistent_shutdown: None,
@@ -2949,7 +2940,7 @@ unsafe extern "C" fn run_static_initializers() {
         api_version: PDO_DRIVER_API as zend_ulong,
         db_handle_factory: Some(
             pdo_odbc_handle_factory
-                as unsafe extern "C" fn(*mut pdo_dbh_t, *mut zval) -> ::core::ffi::c_int,
+               ,
         ),
     };
 }

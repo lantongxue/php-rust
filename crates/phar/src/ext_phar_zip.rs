@@ -2052,7 +2052,7 @@ pub unsafe extern "C" fn phar_parse_zipfile(
                 | (locator.count[1 as ::core::ffi::c_int as usize] as uint16_t
                     as ::core::ffi::c_int & 0xff as ::core::ffi::c_int)
                     << 8 as ::core::ffi::c_int) as uint16_t as uint32_t,
-            Some(destroy_phar_manifest_entry as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(destroy_phar_manifest_entry),
             (*mydata).is_persistent() != 0,
         );
         _zend_hash_init(
@@ -6533,10 +6533,7 @@ pub unsafe extern "C" fn phar_zip_flush(
                 &raw mut (*phar).manifest,
                 Some(
                     phar_zip_changed_apply
-                        as unsafe extern "C" fn(
-                            *mut zval,
-                            *mut ::core::ffi::c_void,
-                        ) -> ::core::ffi::c_int,
+                       ,
                 ),
                 &raw mut pass as *mut ::core::ffi::c_void,
             );

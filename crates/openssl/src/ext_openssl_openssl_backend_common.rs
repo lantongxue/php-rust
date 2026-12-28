@@ -3013,8 +3013,8 @@ pub unsafe extern "C" fn openssl_x509v3_subjectAltName(
     OPENSSL_sk_pop_free(
         ossl_check_GENERAL_NAME_sk_type(names as *mut stack_st_GENERAL_NAME),
         ossl_check_GENERAL_NAME_freefunc_type(
-            Some(GENERAL_NAME_free as unsafe extern "C" fn(*mut GENERAL_NAME) -> ()),
-        ) as Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+            Some(GENERAL_NAME_free),
+        ),
     );
     return 0 as ::core::ffi::c_int;
 }
@@ -3123,14 +3123,14 @@ pub unsafe extern "C" fn php_openssl_load_all_certs_from_file(
     OPENSSL_sk_pop_free(
         ossl_check_X509_INFO_sk_type(sk),
         ossl_check_X509_INFO_freefunc_type(
-            Some(X509_INFO_free as unsafe extern "C" fn(*mut X509_INFO) -> ()),
-        ) as Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+            Some(X509_INFO_free),
+        ),
     );
     OPENSSL_sk_pop_free(
         ossl_check_X509_sk_type(stack),
         ossl_check_X509_freefunc_type(
-            Some(X509_free as unsafe extern "C" fn(*mut X509) -> ()),
-        ) as Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+            Some(X509_free),
+        ),
     );
     return ret;
 }
@@ -4225,12 +4225,7 @@ pub unsafe extern "C" fn php_openssl_pkey_from_zval(
                     in_1,
                     Some(
                         php_openssl_pem_password_cb
-                            as unsafe extern "C" fn(
-                                *mut ::core::ffi::c_char,
-                                ::core::ffi::c_int,
-                                ::core::ffi::c_int,
-                                *mut ::core::ffi::c_void,
-                            ) -> ::core::ffi::c_int,
+                           ,
                     ),
                     &raw mut password as *mut ::core::ffi::c_void,
                 );
@@ -4621,18 +4616,12 @@ pub unsafe extern "C" fn php_openssl_get_md_methods(
         if php_zend_type_core::value_is_nonzero(aliases as ::core::ffi::c_int) {
             Some(
                 php_openssl_add_method_or_alias
-                    as unsafe extern "C" fn(
-                        *const OBJ_NAME,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
+                   ,
             )
         } else {
             Some(
                 php_openssl_add_method
-                    as unsafe extern "C" fn(
-                        *const OBJ_NAME,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
+                   ,
             )
         },
         return_value as *mut ::core::ffi::c_void,

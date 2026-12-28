@@ -206,21 +206,16 @@ pub static mut zend_alloc_shm_handlers: zend_shared_memory_handlers = unsafe {
             create_segments_t,
         >(Some(
             create_segments
-                as unsafe extern "C" fn(
-                    size_t,
-                    *mut *mut *mut zend_shared_segment_shm,
-                    *mut ::core::ffi::c_int,
-                    *mut *const ::core::ffi::c_char,
-                ) -> ::core::ffi::c_int,
+               ,
         )),
         detach_segment: ::core::mem::transmute::<
             Option<unsafe extern "C" fn(*mut zend_shared_segment_shm) -> ::core::ffi::c_int>,
             detach_segment_t,
         >(Some(
             detach_segment
-                as unsafe extern "C" fn(*mut zend_shared_segment_shm) -> ::core::ffi::c_int,
+               ,
         )),
-        segment_type_size: Some(segment_type_size as unsafe extern "C" fn() -> size_t),
+        segment_type_size: Some(segment_type_size),
     }
 };
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

@@ -8307,7 +8307,7 @@ pub unsafe extern "C" fn redis_subscribe_cmd(
     redis_cmd_set_ctx_ex(
         cmd,
         sctx as *mut ::core::ffi::c_void,
-        Some(redis_cmd_ctx_efree as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()),
+        Some(redis_cmd_ctx_efree),
     );
     if shardslot as ::core::ffi::c_int != REDIS_CLUSTER_SLOTS {
         (*cmd).slot = shardslot as ::core::ffi::c_short;
@@ -8408,7 +8408,7 @@ pub unsafe extern "C" fn redis_unsubscribe_cmd(
     redis_cmd_set_ctx_ex(
         cmd,
         sctx as *mut ::core::ffi::c_void,
-        Some(redis_cmd_ctx_efree as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()),
+        Some(redis_cmd_ctx_efree),
     );
     let mut __ht: *const HashTable = channels;
     let mut _count: uint32_t = (*__ht).nNumUsed;
@@ -14106,7 +14106,7 @@ unsafe extern "C" fn build_hash_context_ht(
     _zend_hash_init(
         ht,
         zend_hash_num_elements(htsrc),
-        Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(zval_ptr_dtor),
         false,
     );
     let mut __ht: *const HashTable = htsrc;
@@ -14412,7 +14412,7 @@ pub unsafe extern "C" fn redis_hmget_cmd(
     }
     htctx = build_hash_context_ht(
         fields,
-        Some(hmget_filter as unsafe extern "C" fn(*const zval) -> zend_bool),
+        Some(hmget_filter),
     );
     if php_zend_type_core::ptr_is_absent(htctx.is_null()) {
         php_error_docref(
@@ -14435,7 +14435,7 @@ pub unsafe extern "C" fn redis_hmget_cmd(
         htctx as *mut ::core::ffi::c_void,
         Some(
             redis_cmd_ctx_hash_dtor
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+               ,
         ),
     );
     return cmd;
@@ -23836,7 +23836,7 @@ pub unsafe extern "C" fn redis_hgetex_cmd(
     }
     htctx = build_hash_context_ht(
         fields,
-        Some(hmget_filter as unsafe extern "C" fn(*const zval) -> zend_bool),
+        Some(hmget_filter),
     );
     if php_zend_type_core::ptr_is_absent(htctx.is_null()) {
         php_error_docref(
@@ -23873,7 +23873,7 @@ pub unsafe extern "C" fn redis_hgetex_cmd(
         htctx as *mut ::core::ffi::c_void,
         Some(
             redis_cmd_ctx_hash_dtor
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+               ,
         ),
     );
     return cmd;
@@ -24395,7 +24395,7 @@ pub unsafe extern "C" fn redis_hgetdel_cmd(
     }
     htctx = build_hash_context_ht(
         fields,
-        Some(hmget_filter as unsafe extern "C" fn(*const zval) -> zend_bool),
+        Some(hmget_filter),
     );
     if php_zend_type_core::ptr_is_absent(htctx.is_null()) {
         php_error_docref(
@@ -24426,7 +24426,7 @@ pub unsafe extern "C" fn redis_hgetdel_cmd(
         htctx as *mut ::core::ffi::c_void,
         Some(
             redis_cmd_ctx_hash_dtor
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+               ,
         ),
     );
     return cmd;

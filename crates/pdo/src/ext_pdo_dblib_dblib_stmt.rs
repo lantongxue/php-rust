@@ -2008,54 +2008,38 @@ pub static mut dblib_stmt_methods: pdo_stmt_methods = unsafe {
     pdo_stmt_methods {
         dtor: Some(
             pdo_dblib_stmt_dtor
-                as unsafe extern "C" fn(*mut pdo_stmt_t) -> ::core::ffi::c_int,
+               ,
         ),
         executer: Some(
             pdo_dblib_stmt_execute
-                as unsafe extern "C" fn(*mut pdo_stmt_t) -> ::core::ffi::c_int,
+               ,
         ),
         fetcher: Some(
             pdo_dblib_stmt_fetch
-                as unsafe extern "C" fn(
-                    *mut pdo_stmt_t,
-                    pdo_fetch_orientation,
-                    zend_long,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         describer: Some(
             pdo_dblib_stmt_describe
-                as unsafe extern "C" fn(
-                    *mut pdo_stmt_t,
-                    ::core::ffi::c_int,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         get_col: Some(
             pdo_dblib_stmt_get_col
-                as unsafe extern "C" fn(
-                    *mut pdo_stmt_t,
-                    ::core::ffi::c_int,
-                    *mut zval,
-                    *mut pdo_param_type,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         param_hook: None,
         set_attribute: None,
         get_attribute: None,
         get_column_meta: Some(
             pdo_dblib_stmt_get_column_meta
-                as unsafe extern "C" fn(
-                    *mut pdo_stmt_t,
-                    zend_long,
-                    *mut zval,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         next_rowset: Some(
             pdo_dblib_stmt_next_rowset
-                as unsafe extern "C" fn(*mut pdo_stmt_t) -> ::core::ffi::c_int,
+               ,
         ),
         cursor_closer: Some(
             pdo_dblib_stmt_cursor_closer
-                as unsafe extern "C" fn(*mut pdo_stmt_t) -> ::core::ffi::c_int,
+               ,
         ),
     }
 };

@@ -86,7 +86,7 @@ unsafe extern "C" fn run_static_initializers() {
             alias: '@' as i32 as ::core::ffi::c_char,
             handler: Some(
                 phpdbg_do_break_at
-                    as unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
+                   ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
             args: b"*c\0" as *const u8 as *const ::core::ffi::c_char
@@ -106,7 +106,7 @@ unsafe extern "C" fn run_static_initializers() {
             alias: '~' as i32 as ::core::ffi::c_char,
             handler: Some(
                 phpdbg_do_break_del
-                    as unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
+                   ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
             args: b"n\0" as *const u8 as *const ::core::ffi::c_char

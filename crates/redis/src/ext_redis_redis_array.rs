@@ -1504,8 +1504,8 @@ unsafe extern "C" fn redis_array_init_object_handlers() {
     );
     redis_array_object_handlers.offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     redis_array_object_handlers.free_obj = Some(
-        free_redis_array_object as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        free_redis_array_object,
+    );
     redis_array_object_handlers.clone_obj = None;
 }
 #[no_mangle]
@@ -1531,8 +1531,8 @@ pub unsafe extern "C" fn zm_startup_redis_array(
     redis_array_ce = register_class_RedisArray();
     (*redis_array_ce).c2rust_unnamed_0.create_object = Some(
         create_redis_array_object
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     redis_class_deny_serialization(redis_array_ce);
     redis_array_init_object_handlers();
     return SUCCESS;

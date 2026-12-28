@@ -2502,7 +2502,7 @@ pub unsafe extern "C" fn cluster_dist_create() -> *mut HashTable {
     _zend_hash_init(
         ret,
         0 as uint32_t,
-        Some(cluster_dist_free_ht as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(cluster_dist_free_ht),
         false,
     );
     return ret;
@@ -3202,7 +3202,7 @@ pub unsafe extern "C" fn cluster_node_add_slave(
         _zend_hash_init(
             (*master).slaves,
             0 as uint32_t,
-            Some(ht_free_slave as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(ht_free_slave),
             false,
         );
         index = 1 as zend_ulong;
@@ -3746,7 +3746,7 @@ pub unsafe extern "C" fn cluster_create(
     _zend_hash_init(
         (*c).seeds,
         0 as uint32_t,
-        Some(ht_free_seed as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(ht_free_seed),
         false,
     );
     (*c).nodes = (if false {
@@ -3822,7 +3822,7 @@ pub unsafe extern "C" fn cluster_create(
     _zend_hash_init(
         (*c).nodes,
         0 as uint32_t,
-        Some(ht_free_node as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(ht_free_node),
         false,
     );
     return c;
@@ -6305,12 +6305,7 @@ pub unsafe extern "C" fn cluster_sub_resp(
                 pull,
                 Some(
                     mbulk_resp_loop_raw
-                        as unsafe extern "C" fn(
-                            *mut RedisSock,
-                            *mut zval,
-                            ::core::ffi::c_longlong,
-                            RedisCmdCtx,
-                        ) -> ::core::ffi::c_int,
+                       ,
                 ),
                 &raw mut z_tab,
             )
@@ -6360,12 +6355,7 @@ pub unsafe extern "C" fn cluster_sub_resp(
                 1 as ::core::ffi::c_int,
                 Some(
                     mbulk_resp_loop
-                        as unsafe extern "C" fn(
-                            *mut RedisSock,
-                            *mut zval,
-                            ::core::ffi::c_longlong,
-                            RedisCmdCtx,
-                        ) -> ::core::ffi::c_int,
+                       ,
                 ),
                 &raw mut z_tab,
             )
@@ -6489,12 +6479,7 @@ pub unsafe extern "C" fn cluster_unsub_resp(
                 pull,
                 Some(
                     mbulk_resp_loop_raw
-                        as unsafe extern "C" fn(
-                            *mut RedisSock,
-                            *mut zval,
-                            ::core::ffi::c_longlong,
-                            RedisCmdCtx,
-                        ) -> ::core::ffi::c_int,
+                       ,
                 ),
                 &raw mut z_tab,
             )
@@ -6797,22 +6782,12 @@ pub unsafe extern "C" fn cluster_zrange_resp(
     {
         Some(
             cluster_mbulk_zipdbl_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         )
     } else {
         Some(
             cluster_mbulk_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         )
     };
     cb.expect("non-null function pointer")(execute_data, return_value, c, ctx);
@@ -8041,11 +8016,7 @@ pub unsafe extern "C" fn cluster_acl_getuser_resp(
         ctx,
         Some(
             redis_read_acl_getuser_reply
-                as unsafe extern "C" fn(
-                    *mut RedisSock,
-                    *mut zval,
-                    ::core::ffi::c_long,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
     );
 }
@@ -8063,11 +8034,7 @@ pub unsafe extern "C" fn cluster_acl_log_resp(
         ctx,
         Some(
             redis_read_acl_log_reply
-                as unsafe extern "C" fn(
-                    *mut RedisSock,
-                    *mut zval,
-                    ::core::ffi::c_long,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
     );
 }
@@ -8442,12 +8409,7 @@ pub unsafe extern "C" fn cluster_mbulk_raw_resp(
         true,
         Some(
             mbulk_resp_loop_raw
-                as unsafe extern "C" fn(
-                    *mut RedisSock,
-                    *mut zval,
-                    ::core::ffi::c_longlong,
-                    RedisCmdCtx,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         redis_empty_ctx,
     );
@@ -8466,12 +8428,7 @@ pub unsafe extern "C" fn cluster_mbulk_resp(
         true,
         Some(
             mbulk_resp_loop
-                as unsafe extern "C" fn(
-                    *mut RedisSock,
-                    *mut zval,
-                    ::core::ffi::c_longlong,
-                    RedisCmdCtx,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         redis_empty_ctx,
     );
@@ -8490,12 +8447,7 @@ pub unsafe extern "C" fn cluster_mbulk_zipstr_resp(
         true,
         Some(
             mbulk_resp_loop_zipstr
-                as unsafe extern "C" fn(
-                    *mut RedisSock,
-                    *mut zval,
-                    ::core::ffi::c_longlong,
-                    RedisCmdCtx,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         redis_empty_ctx,
     );
@@ -8514,12 +8466,7 @@ pub unsafe extern "C" fn cluster_mbulk_zipdbl_resp(
         true,
         Some(
             mbulk_resp_loop_zipdbl
-                as unsafe extern "C" fn(
-                    *mut RedisSock,
-                    *mut zval,
-                    ::core::ffi::c_longlong,
-                    RedisCmdCtx,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         redis_empty_ctx,
     );
@@ -8538,12 +8485,7 @@ pub unsafe extern "C" fn cluster_mbulk_dbl_resp(
         true,
         Some(
             mbulk_resp_loop_dbl
-                as unsafe extern "C" fn(
-                    *mut RedisSock,
-                    *mut zval,
-                    ::core::ffi::c_longlong,
-                    RedisCmdCtx,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         ctx,
     );
@@ -8562,12 +8504,7 @@ pub unsafe extern "C" fn cluster_mbulk_assoc_resp(
         false,
         Some(
             mbulk_resp_loop_assoc
-                as unsafe extern "C" fn(
-                    *mut RedisSock,
-                    *mut zval,
-                    ::core::ffi::c_longlong,
-                    RedisCmdCtx,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         ctx,
     );
@@ -9197,17 +9134,11 @@ pub unsafe extern "C" fn cluster_hash_seeds(
         ::core::mem::size_of::<*mut zend_string>() as size_t,
         Some(
             cluster_cmp_seeds
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_void,
-                    *const ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         Some(
             cluster_swap_seeds
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
     );
     smart_str_appendl(

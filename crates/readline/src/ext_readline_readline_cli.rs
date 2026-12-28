@@ -2094,10 +2094,7 @@ unsafe extern "C" fn cli_code_completion(
         text,
         Some(
             cli_completion_generator
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
     );
 }
@@ -2230,21 +2227,13 @@ unsafe extern "C" fn readline_shell_run() -> ::core::ffi::c_int {
     if rl_attempted_completion_function
         != Some(
             php_readline_completion_cb
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> *mut *mut ::core::ffi::c_char,
+               ,
         )
     {
         rl_attempted_completion_function = Some(
             cli_code_completion
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> *mut *mut ::core::ffi::c_char,
-        ) as Option<rl_completion_func_t>;
+               ,
+        );
     }
     rl_special_prefixes = b"$\0" as *const u8 as *const ::core::ffi::c_char;
     read_history(history_file);
@@ -2438,15 +2427,15 @@ pub unsafe extern "C" fn zm_startup_cli_readline(
     if php_zend_type_core::ptr_is_present(cb.is_null()) {
         (*cb).cli_shell_write = Some(
             readline_shell_write
-                as unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> size_t,
-        ) as Option<unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> size_t>;
+               ,
+        );
         (*cb).cli_shell_ub_write = Some(
             readline_shell_ub_write
-                as unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> size_t,
-        ) as Option<unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> size_t>;
+               ,
+        );
         (*cb).cli_shell_run = Some(
-            readline_shell_run as unsafe extern "C" fn() -> ::core::ffi::c_int,
-        ) as Option<unsafe extern "C" fn() -> ::core::ffi::c_int>;
+            readline_shell_run,
+        );
     }
     return SUCCESS;
 }
@@ -2527,14 +2516,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"cli.pager\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateString
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: &raw mut cli_readline_globals as *mut ::core::ffi::c_void,
@@ -2553,14 +2535,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"cli.prompt\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateString
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut cli_readline_globals as *mut ::core::ffi::c_void,

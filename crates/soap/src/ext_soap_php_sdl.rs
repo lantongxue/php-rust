@@ -2489,10 +2489,10 @@ pub unsafe extern "C" fn get_encoder(
                     if php_zend_type_core::value_is_nonzero((*sdl).is_persistent as ::core::ffi::c_int) {
                         Some(
                             delete_encoder_persistent
-                                as unsafe extern "C" fn(*mut zval) -> (),
+                               ,
                         )
                     } else {
-                        Some(delete_encoder as unsafe extern "C" fn(*mut zval) -> ())
+                        Some(delete_encoder)
                     },
                     (*sdl).is_persistent,
                 );
@@ -3590,7 +3590,7 @@ unsafe extern "C" fn wsdl_soap_binding_header(
                     _zend_hash_init(
                         (*h).headerfaults,
                         0 as uint32_t,
-                        Some(delete_header as unsafe extern "C" fn(*mut zval) -> ()),
+                        Some(delete_header),
                         false,
                     );
                 }
@@ -3711,7 +3711,7 @@ unsafe extern "C" fn wsdl_soap_binding_body(
                 _zend_hash_init(
                     &raw mut ht,
                     0 as uint32_t,
-                    Some(delete_parameter as unsafe extern "C" fn(*mut zval) -> ()),
+                    Some(delete_parameter),
                     false,
                 );
                 while *parts != 0 {
@@ -4098,7 +4098,7 @@ unsafe extern "C" fn wsdl_soap_binding_body(
                 _zend_hash_init(
                     (*binding).headers,
                     0 as uint32_t,
-                    Some(delete_header as unsafe extern "C" fn(*mut zval) -> ()),
+                    Some(delete_header),
                     false,
                 );
             }
@@ -4239,7 +4239,7 @@ unsafe extern "C" fn wsdl_message(
     _zend_hash_init(
         parameters,
         0 as uint32_t,
-        Some(delete_parameter as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(delete_parameter),
         false,
     );
     let mut trav: xmlNodePtr = (*message).children as xmlNodePtr;
@@ -4661,13 +4661,13 @@ unsafe extern "C" fn load_wsdl(
     _zend_hash_init(
         &raw mut (*ctx.sdl).functions,
         0 as uint32_t,
-        Some(delete_function as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(delete_function),
         false,
     );
     _zend_hash_init(
         &raw mut ctx.docs,
         0 as uint32_t,
-        Some(delete_document as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(delete_document),
         false,
     );
     _zend_hash_init(
@@ -6732,7 +6732,7 @@ unsafe extern "C" fn load_wsdl(
                                         _zend_hash_init(
                                             (*function).faults,
                                             0 as uint32_t,
-                                            Some(delete_fault as unsafe extern "C" fn(*mut zval) -> ()),
+                                            Some(delete_fault),
                                             false,
                                         );
                                     }
@@ -7077,7 +7077,7 @@ unsafe extern "C" fn load_wsdl(
                             (*ctx.sdl).bindings,
                             0 as uint32_t,
                             Some(
-                                delete_binding as unsafe extern "C" fn(*mut zval) -> (),
+                                delete_binding,
                             ),
                             false,
                         );
@@ -7352,7 +7352,7 @@ unsafe extern "C" fn sdl_deserialize_attribute(
         _zend_hash_init(
             (*attr).extraAttributes,
             i as uint32_t,
-            Some(delete_extra_attribute as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(delete_extra_attribute),
             false,
         );
         while php_zend_type_core::value_is_positive(i) {
@@ -7980,7 +7980,7 @@ unsafe extern "C" fn sdl_deserialize_model(
             _zend_hash_init(
                 (*model).u.content,
                 i as uint32_t,
-                Some(delete_model as unsafe extern "C" fn(*mut zval) -> ()),
+                Some(delete_model),
                 false,
             );
             while php_zend_type_core::value_is_positive(i) {
@@ -8236,7 +8236,7 @@ unsafe extern "C" fn sdl_deserialize_type(
                 (*(*type_0).restrictions).enumeration,
                 i as uint32_t,
                 Some(
-                    delete_restriction_var_char as unsafe extern "C" fn(*mut zval) -> (),
+                    delete_restriction_var_char,
                 ),
                 false,
             );
@@ -8346,7 +8346,7 @@ unsafe extern "C" fn sdl_deserialize_type(
         _zend_hash_init(
             (*type_0).elements,
             i as uint32_t,
-            Some(delete_type as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(delete_type),
             false,
         );
         while php_zend_type_core::value_is_positive(i) {
@@ -8517,7 +8517,7 @@ unsafe extern "C" fn sdl_deserialize_type(
         _zend_hash_init(
             (*type_0).attributes,
             i as uint32_t,
-            Some(delete_attribute as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(delete_attribute),
             false,
         );
         while php_zend_type_core::value_is_positive(i) {
@@ -8689,25 +8689,13 @@ unsafe extern "C" fn sdl_deserialize_encoder(
     (*enc).details.sdl_type = *types.offset(i as isize);
     (*enc).to_xml = Some(
         sdl_guess_convert_xml
-            as unsafe extern "C" fn(
-                encodeTypePtr,
-                *mut zval,
-                ::core::ffi::c_int,
-                xmlNodePtr,
-            ) -> xmlNodePtr,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                encodeTypePtr,
-                *mut zval,
-                ::core::ffi::c_int,
-                xmlNodePtr,
-            ) -> xmlNodePtr,
-        >;
+       ;
     (*enc).to_zval = Some(
         sdl_guess_convert_zval
-            as unsafe extern "C" fn(*mut zval, encodeTypePtr, xmlNodePtr) -> *mut zval,
-    ) as Option<unsafe extern "C" fn(*mut zval, encodeTypePtr, xmlNodePtr) -> *mut zval>;
+           ,
+    );
     if php_zend_type_core::ptr_is_absent((*enc).details.sdl_type.is_null()) {
         let mut ns_len: size_t = strlen((*enc).details.ns);
         let mut type_len: size_t = strlen((*enc).details.type_str);
@@ -8940,7 +8928,7 @@ unsafe extern "C" fn sdl_deserialize_soap_body(
         _zend_hash_init(
             (*body).headers,
             i as uint32_t,
-            Some(delete_header as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(delete_header),
             false,
         );
         while php_zend_type_core::value_is_positive(i) {
@@ -9260,7 +9248,7 @@ unsafe extern "C" fn sdl_deserialize_soap_body(
                 _zend_hash_init(
                     (*tmp).headerfaults,
                     j as uint32_t,
-                    Some(delete_header as unsafe extern "C" fn(*mut zval) -> ()),
+                    Some(delete_header),
                     false,
                 );
                 while php_zend_type_core::value_is_positive(j) {
@@ -9551,7 +9539,7 @@ unsafe extern "C" fn sdl_deserialize_parameters(
     _zend_hash_init(
         ht,
         i as uint32_t,
-        Some(delete_parameter as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(delete_parameter),
         false,
     );
     while php_zend_type_core::value_is_positive(i) {
@@ -10214,7 +10202,7 @@ unsafe extern "C" fn get_sdl_from_cache(
         _zend_hash_init(
             (*sdl).groups,
             num_groups as uint32_t,
-            Some(delete_type as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(delete_type),
             false,
         );
         while i < num_groups + 1 as ::core::ffi::c_int {
@@ -10307,7 +10295,7 @@ unsafe extern "C" fn get_sdl_from_cache(
         _zend_hash_init(
             (*sdl).types,
             num_types as uint32_t,
-            Some(delete_type as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(delete_type),
             false,
         );
         while i < num_groups + num_types + 1 as ::core::ffi::c_int {
@@ -10400,7 +10388,7 @@ unsafe extern "C" fn get_sdl_from_cache(
         _zend_hash_init(
             (*sdl).elements,
             num_elements as uint32_t,
-            Some(delete_type as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(delete_type),
             false,
         );
         while i < num_groups + num_types + num_elements + 1 as ::core::ffi::c_int {
@@ -10494,7 +10482,7 @@ unsafe extern "C" fn get_sdl_from_cache(
         _zend_hash_init(
             (*sdl).encoders,
             num_encoders as uint32_t,
-            Some(delete_encoder as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(delete_encoder),
             false,
         );
         while i < num_encoders + 1 as ::core::ffi::c_int {
@@ -10596,7 +10584,7 @@ unsafe extern "C" fn get_sdl_from_cache(
         _zend_hash_init(
             (*sdl).bindings,
             num_bindings as uint32_t,
-            Some(delete_binding as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(delete_binding),
             false,
         );
         i = 0 as ::core::ffi::c_int;
@@ -10854,7 +10842,7 @@ unsafe extern "C" fn get_sdl_from_cache(
     _zend_hash_init(
         &raw mut (*sdl).functions,
         num_func as uint32_t,
-        Some(delete_function as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(delete_function),
         false,
     );
     if num_func > 0 as ::core::ffi::c_int {
@@ -11294,7 +11282,7 @@ unsafe extern "C" fn get_sdl_from_cache(
                 _zend_hash_init(
                     (*func).faults,
                     num_faults as uint32_t,
-                    Some(delete_fault as unsafe extern "C" fn(*mut zval) -> ()),
+                    Some(delete_fault),
                     false,
                 );
                 j = 0 as ::core::ffi::c_int;
@@ -13879,7 +13867,7 @@ unsafe extern "C" fn make_persistent_sdl_function_headers(
     _zend_hash_init(
         pheaders,
         zend_hash_num_elements(headers),
-        Some(delete_header_persistent as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(delete_header_persistent),
         true,
     );
     let mut __ht: *const HashTable = headers;
@@ -13986,7 +13974,7 @@ unsafe extern "C" fn make_persistent_sdl_parameters(
     _zend_hash_init(
         pparams,
         zend_hash_num_elements(params),
-        Some(delete_parameter_persistent as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(delete_parameter_persistent),
         true,
     );
     let mut __ht: *const HashTable = params;
@@ -14089,7 +14077,7 @@ unsafe extern "C" fn make_persistent_sdl_function_faults(
     _zend_hash_init(
         pfaults,
         zend_hash_num_elements(faults),
-        Some(delete_fault_persistent as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(delete_fault_persistent),
         true,
     );
     let mut __ht: *const HashTable = faults;
@@ -14215,7 +14203,7 @@ unsafe extern "C" fn make_persistent_sdl_attribute(
             zend_hash_num_elements((*attr).extraAttributes),
             Some(
                 delete_extra_attribute_persistent
-                    as unsafe extern "C" fn(*mut zval) -> (),
+                   ,
             ),
             true,
         );
@@ -14300,7 +14288,7 @@ unsafe extern "C" fn make_persistent_sdl_model(
             _zend_hash_init(
                 (*pmodel).u.content,
                 zend_hash_num_elements((*model).u.content),
-                Some(delete_model_persistent as unsafe extern "C" fn(*mut zval) -> ()),
+                Some(delete_model_persistent),
                 true,
             );
             let mut __ht: *const HashTable = (*model).u.content;
@@ -14471,7 +14459,7 @@ unsafe extern "C" fn make_persistent_sdl_type(
                 zend_hash_num_elements((*(*type_0).restrictions).enumeration),
                 Some(
                     delete_restriction_var_char_persistent
-                        as unsafe extern "C" fn(*mut zval) -> (),
+                       ,
                 ),
                 true,
             );
@@ -14516,7 +14504,7 @@ unsafe extern "C" fn make_persistent_sdl_type(
         _zend_hash_init(
             (*ptype).elements,
             zend_hash_num_elements((*type_0).elements),
-            Some(delete_type_persistent as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(delete_type_persistent),
             true,
         );
         let mut __ht_0: *const HashTable = (*type_0).elements;
@@ -14590,7 +14578,7 @@ unsafe extern "C" fn make_persistent_sdl_type(
         _zend_hash_init(
             (*ptype).attributes,
             zend_hash_num_elements((*type_0).attributes),
-            Some(delete_attribute_persistent as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(delete_attribute_persistent),
             true,
         );
         let mut __ht_1: *const HashTable = (*type_0).attributes;
@@ -14918,7 +14906,7 @@ unsafe extern "C" fn make_persistent_sdl(mut sdl: sdlPtr) -> sdlPtr {
         _zend_hash_init(
             (*psdl).groups,
             zend_hash_num_elements((*sdl).groups),
-            Some(delete_type_persistent as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(delete_type_persistent),
             true,
         );
         let mut __ht: *const HashTable = (*sdl).groups;
@@ -14978,7 +14966,7 @@ unsafe extern "C" fn make_persistent_sdl(mut sdl: sdlPtr) -> sdlPtr {
         _zend_hash_init(
             (*psdl).types,
             zend_hash_num_elements((*sdl).types),
-            Some(delete_type_persistent as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(delete_type_persistent),
             true,
         );
         let mut __ht_0: *const HashTable = (*sdl).types;
@@ -15057,7 +15045,7 @@ unsafe extern "C" fn make_persistent_sdl(mut sdl: sdlPtr) -> sdlPtr {
         _zend_hash_init(
             (*psdl).elements,
             zend_hash_num_elements((*sdl).elements),
-            Some(delete_type_persistent as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(delete_type_persistent),
             true,
         );
         let mut __ht_1: *const HashTable = (*sdl).elements;
@@ -15117,7 +15105,7 @@ unsafe extern "C" fn make_persistent_sdl(mut sdl: sdlPtr) -> sdlPtr {
         _zend_hash_init(
             (*psdl).encoders,
             zend_hash_num_elements((*sdl).encoders),
-            Some(delete_encoder_persistent as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(delete_encoder_persistent),
             true,
         );
         let mut __ht_2: *const HashTable = (*sdl).encoders;
@@ -15260,7 +15248,7 @@ unsafe extern "C" fn make_persistent_sdl(mut sdl: sdlPtr) -> sdlPtr {
         _zend_hash_init(
             (*psdl).bindings,
             zend_hash_num_elements((*sdl).bindings),
-            Some(delete_binding_persistent as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(delete_binding_persistent),
             true,
         );
         let mut __ht_5: *const HashTable = (*sdl).bindings;
@@ -15310,7 +15298,7 @@ unsafe extern "C" fn make_persistent_sdl(mut sdl: sdlPtr) -> sdlPtr {
     _zend_hash_init(
         &raw mut (*psdl).functions,
         zend_hash_num_elements(&raw mut (*sdl).functions),
-        Some(delete_function_persistent as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(delete_function_persistent),
         true,
     );
     if zend_hash_num_elements(&raw mut (*sdl).functions) != 0 {
@@ -16281,7 +16269,7 @@ pub unsafe extern "C" fn get_sdl(
                 _zend_hash_init(
                     soap_globals.mem_cache,
                     0 as uint32_t,
-                    Some(delete_psdl as unsafe extern "C" fn(*mut zval) -> ()),
+                    Some(delete_psdl),
                     true,
                 );
             } else if php_zend_type_core::value_is_positive(soap_globals.cache_limit)

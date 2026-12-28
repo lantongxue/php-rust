@@ -3498,7 +3498,7 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_file(
         _zend_hash_init(
             &raw mut breaks,
             8 as uint32_t,
-            Some(phpdbg_file_breaks_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(phpdbg_file_breaks_dtor),
             false,
         );
         broken = zend_hash_add_mem(
@@ -3675,7 +3675,7 @@ pub unsafe extern "C" fn phpdbg_resolve_pending_file_break_ex(
             _zend_hash_init(
                 &raw mut new_ht,
                 8 as uint32_t,
-                Some(phpdbg_file_breaks_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+                Some(phpdbg_file_breaks_dtor),
                 false,
             );
             master = zend_hash_str_add_mem(
@@ -3899,7 +3899,7 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_method(
         _zend_hash_init(
             &raw mut class_breaks,
             8 as uint32_t,
-            Some(phpdbg_class_breaks_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(phpdbg_class_breaks_dtor),
             false,
         );
         class_table = zend_hash_str_update_mem(
@@ -4453,7 +4453,7 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_method_opline(
             &raw mut class_breaks,
             8 as uint32_t,
             Some(
-                phpdbg_opline_class_breaks_dtor as unsafe extern "C" fn(*mut zval) -> (),
+                phpdbg_opline_class_breaks_dtor,
             ),
             false,
         );
@@ -4475,7 +4475,7 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_method_opline(
         _zend_hash_init(
             &raw mut method_breaks,
             8 as uint32_t,
-            Some(phpdbg_opline_breaks_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(phpdbg_opline_breaks_dtor),
             false,
         );
         method_table = zend_hash_str_update_mem(
@@ -4610,7 +4610,7 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_function_opline(
         _zend_hash_init(
             &raw mut func_breaks,
             8 as uint32_t,
-            Some(phpdbg_opline_breaks_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(phpdbg_opline_breaks_dtor),
             false,
         );
         func_table = zend_hash_str_update_mem(
@@ -4742,7 +4742,7 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_file_opline(
         _zend_hash_init(
             &raw mut file_breaks,
             8 as uint32_t,
-            Some(phpdbg_opline_breaks_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(phpdbg_opline_breaks_dtor),
             false,
         );
         file_table = zend_hash_str_update_mem(

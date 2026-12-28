@@ -2622,88 +2622,42 @@ pub static mut mysqlnd_mysqlnd_protocol_packet_frame_codec_methods:
     st_mysqlnd_protocol_packet_frame_codec_methods {
         init: Some(
             mysqlnd_mysqlnd_pfc_init_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_PFC,
-                    *mut MYSQLND_STATS,
-                    *mut MYSQLND_ERROR_INFO,
-                ) -> (),
+               ,
         ),
         dtor: Some(
             mysqlnd_mysqlnd_pfc_dtor_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_PFC,
-                    *mut MYSQLND_STATS,
-                    *mut MYSQLND_ERROR_INFO,
-                ) -> (),
+               ,
         ),
         reset: Some(
             mysqlnd_mysqlnd_pfc_reset_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_PFC,
-                    *mut MYSQLND_STATS,
-                    *mut MYSQLND_ERROR_INFO,
-                ) -> (),
+               ,
         ),
         set_client_option: Some(
             mysqlnd_mysqlnd_pfc_set_client_option_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_PFC,
-                    enum_mysqlnd_client_option,
-                    *const ::core::ffi::c_char,
-                ) -> enum_func_status,
+               ,
         ),
         decode: Some(
             mysqlnd_mysqlnd_pfc_decode_pub
-                as unsafe extern "C" fn(
-                    *mut zend_uchar,
-                    size_t,
-                    *const zend_uchar,
-                    size_t,
-                ) -> enum_func_status,
+               ,
         ),
         encode: Some(
             mysqlnd_mysqlnd_pfc_encode_pub
-                as unsafe extern "C" fn(
-                    *mut zend_uchar,
-                    *mut size_t,
-                    *const zend_uchar,
-                    size_t,
-                ) -> enum_func_status,
+               ,
         ),
         send: Some(
             mysqlnd_mysqlnd_pfc_send_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_PFC,
-                    *mut MYSQLND_VIO,
-                    *mut zend_uchar,
-                    size_t,
-                    *mut MYSQLND_STATS,
-                    *mut MYSQLND_ERROR_INFO,
-                ) -> size_t,
+               ,
         ),
         receive: Some(
             mysqlnd_mysqlnd_pfc_receive_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_PFC,
-                    *mut MYSQLND_VIO,
-                    *mut zend_uchar,
-                    size_t,
-                    *mut MYSQLND_STATS,
-                    *mut MYSQLND_ERROR_INFO,
-                ) -> enum_func_status,
+               ,
         ),
         read_compressed_packet_from_stream_and_fill_read_buffer: Some(
             mysqlnd_mysqlnd_pfc_read_compressed_packet_from_stream_and_fill_read_buffer_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_PFC,
-                    *mut MYSQLND_VIO,
-                    size_t,
-                    *mut MYSQLND_STATS,
-                    *mut MYSQLND_ERROR_INFO,
-                ) -> enum_func_status,
+               ,
         ),
         free_contents: Some(
-            mysqlnd_mysqlnd_pfc_free_contents_pub as unsafe extern "C" fn(*mut MYSQLND_PFC) -> (),
+            mysqlnd_mysqlnd_pfc_free_contents_pub,
         ),
     }
 };

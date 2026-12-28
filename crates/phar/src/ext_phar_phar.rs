@@ -2109,10 +2109,7 @@ pub unsafe extern "C" fn phar_ini_modify_handler(
                 &raw mut phar_globals.phar_fname_map,
                 Some(
                     phar_set_writeable_bit
-                        as unsafe extern "C" fn(
-                            *mut zval,
-                            *mut ::core::ffi::c_void,
-                        ) -> ::core::ffi::c_int,
+                       ,
                 ),
                 &raw mut ini as *mut ::core::ffi::c_void,
             );
@@ -2214,7 +2211,7 @@ unsafe extern "C" fn phar_split_cache_list() {
     _zend_hash_init(
         &raw mut cached_phars,
         ::core::mem::size_of::<*mut phar_archive_data>() as uint32_t,
-        Some(destroy_phar_data as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(destroy_phar_data),
         true,
     );
     _zend_hash_init(
@@ -2226,7 +2223,7 @@ unsafe extern "C" fn phar_split_cache_list() {
     _zend_hash_init(
         &raw mut phar_globals.phar_fname_map,
         ::core::mem::size_of::<*mut phar_archive_data>() as uint32_t,
-        Some(destroy_phar_data as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(destroy_phar_data),
         true,
     );
     _zend_hash_init(
@@ -2605,7 +2602,7 @@ unsafe extern "C" fn destroy_phar_data(mut zv: *mut zval) {
             &raw mut (*phar_data).manifest,
             Some(
                 phar_tmpclose_apply
-                    as unsafe extern "C" fn(*mut zval) -> ::core::ffi::c_int,
+                   ,
             ),
         );
         destroy_phar_data_only(zv);
@@ -2615,10 +2612,7 @@ unsafe extern "C" fn destroy_phar_data(mut zv: *mut zval) {
         &raw mut phar_globals.phar_alias_map,
         Some(
             phar_unalias_apply
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         phar_data as *mut ::core::ffi::c_void,
     );
@@ -4286,7 +4280,7 @@ unsafe extern "C" fn phar_parse_pharfile(
     _zend_hash_init(
         &raw mut (*mydata).manifest,
         manifest_count,
-        Some(destroy_phar_manifest_entry as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(destroy_phar_manifest_entry),
         (*mydata).is_persistent() != 0,
     );
     _zend_hash_init(
@@ -5142,7 +5136,7 @@ pub unsafe extern "C" fn phar_create_or_parse_filename(
     _zend_hash_init(
         &raw mut (*mydata).manifest,
         ::core::mem::size_of::<phar_entry_info>() as uint32_t,
-        Some(destroy_phar_manifest_entry as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(destroy_phar_manifest_entry),
         false,
     );
     _zend_hash_init(
@@ -7413,7 +7407,7 @@ pub unsafe extern "C" fn phar_flush_ex(
         &raw mut (*phar).manifest,
         Some(
             phar_flush_clean_deleted_apply
-                as unsafe extern "C" fn(*mut zval) -> ::core::ffi::c_int,
+               ,
         ),
     );
     main_metadata_str.s = ::core::ptr::null_mut::<zend_string>();
@@ -8629,17 +8623,13 @@ pub unsafe extern "C" fn phar_compile_file(
                 (*file_handle).handle.stream.handle = phar as *mut ::core::ffi::c_void;
                 (*file_handle).handle.stream.reader = Some(
                     phar_zend_stream_reader
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            *mut ::core::ffi::c_char,
-                            size_t,
-                        ) -> ssize_t,
-                ) as zend_stream_reader_t;
+                       ,
+                );
                 (*file_handle).handle.stream.closer = None;
                 (*file_handle).handle.stream.fsizer = Some(
                     phar_zend_stream_fsizer
-                        as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> size_t,
-                ) as zend_stream_fsizer_t;
+                       ,
+                );
                 (*file_handle).handle.stream.isatty = 0 as ::core::ffi::c_int;
                 if (*phar).is_persistent() as ::core::ffi::c_int != 0 {
                     _php_stream_seek(
@@ -8709,7 +8699,7 @@ pub unsafe extern "C" fn zm_globals_ctor_phar(
     _zend_hash_init(
         &raw mut (*phar_globals_0).mime_types,
         0 as uint32_t,
-        Some(mime_type_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(mime_type_dtor),
         true,
     );
     mime.mime = b"text/html\0" as *const u8 as *const ::core::ffi::c_char
@@ -9280,21 +9270,13 @@ pub unsafe extern "C" fn zm_startup_phar(
     phar_orig_compile_file = zend_compile_file;
     zend_compile_file = Some(
         phar_compile_file
-            as unsafe extern "C" fn(
-                *mut zend_file_handle,
-                ::core::ffi::c_int,
-            ) -> *mut zend_op_array,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_file_handle,
-                ::core::ffi::c_int,
-            ) -> *mut zend_op_array,
-        >;
+       ;
     phar_save_resolve_path = zend_resolve_path;
     zend_resolve_path = Some(
-        phar_resolve_path as unsafe extern "C" fn(*mut zend_string) -> *mut zend_string,
-    ) as Option<unsafe extern "C" fn(*mut zend_string) -> *mut zend_string>;
+        phar_resolve_path,
+    );
     phar_object_init();
     phar_intercept_functions_init();
     phar_save_orig_functions();
@@ -9315,10 +9297,7 @@ pub unsafe extern "C" fn zm_shutdown_phar(
     if zend_compile_file
         == Some(
             phar_compile_file
-                as unsafe extern "C" fn(
-                    *mut zend_file_handle,
-                    ::core::ffi::c_int,
-                ) -> *mut zend_op_array,
+               ,
         )
     {
         zend_compile_file = phar_orig_compile_file;
@@ -9354,7 +9333,7 @@ pub unsafe extern "C" fn phar_request_initialize() {
         _zend_hash_init(
             &raw mut phar_globals.phar_fname_map,
             5 as uint32_t,
-            Some(destroy_phar_data as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(destroy_phar_data),
             false,
         );
         _zend_hash_init(
@@ -9616,28 +9595,19 @@ pub static mut phar_module_entry: zend_module_entry = unsafe {
         functions: ::core::ptr::null::<_zend_function_entry>(),
         module_startup_func: Some(
             zm_startup_phar
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_phar
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_startup_func: None,
         request_shutdown_func: Some(
             zm_deactivate_phar
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         info_func: Some(
-            zm_info_phar as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_phar,
         ),
         version: PHP_PHAR_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_phar_globals>() as size_t,
@@ -9649,7 +9619,7 @@ pub static mut phar_module_entry: zend_module_entry = unsafe {
         >(
             Some(
                 zm_globals_ctor_phar
-                    as unsafe extern "C" fn(*mut zend_phar_globals) -> (),
+                   ,
             ),
         ),
         globals_dtor: ::core::mem::transmute::<
@@ -9658,7 +9628,7 @@ pub static mut phar_module_entry: zend_module_entry = unsafe {
         >(
             Some(
                 zm_globals_dtor_phar
-                    as unsafe extern "C" fn(*mut zend_phar_globals) -> (),
+                   ,
             ),
         ),
         post_deactivate_func: None,
@@ -9860,14 +9830,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"phar.readonly\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 phar_ini_modify_handler
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 192 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut phar_globals as *mut ::core::ffi::c_void,
@@ -9875,10 +9838,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -9892,14 +9852,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"phar.require_hash\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 phar_ini_modify_handler
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 201 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut phar_globals as *mut ::core::ffi::c_void,
@@ -9907,10 +9860,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -9924,14 +9874,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"phar.cache_list\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 phar_ini_cache_list
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 184 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut phar_globals as *mut ::core::ffi::c_void,

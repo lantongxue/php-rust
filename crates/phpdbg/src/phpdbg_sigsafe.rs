@@ -491,19 +491,11 @@ pub unsafe extern "C" fn phpdbg_set_sigsafe_mem(mut buffer: *mut ::core::ffi::c_
     let phpdbg_handlers: zend_mm_handlers = _zend_mm_handlers {
         chunk_alloc: Some(
             zend_mm_mem_alloc
-                as unsafe extern "C" fn(
-                    *mut zend_mm_storage,
-                    size_t,
-                    size_t,
-                ) -> *mut ::core::ffi::c_void,
+               ,
         ),
         chunk_free: Some(
             zend_mm_mem_free
-                as unsafe extern "C" fn(
-                    *mut zend_mm_storage,
-                    *mut ::core::ffi::c_void,
-                    size_t,
-                ) -> (),
+               ,
         ),
         chunk_truncate: None,
         chunk_extend: None,

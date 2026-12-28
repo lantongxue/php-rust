@@ -3502,129 +3502,74 @@ pub static mut mysqlnd_mysqlnd_vio_methods: st_mysqlnd_vio_methods = unsafe {
     st_mysqlnd_vio_methods {
         init: Some(
             mysqlnd_mysqlnd_vio_init_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_VIO,
-                    *mut MYSQLND_STATS,
-                    *mut MYSQLND_ERROR_INFO,
-                ) -> (),
+               ,
         ),
         dtor: Some(
             mysqlnd_mysqlnd_vio_dtor_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_VIO,
-                    *mut MYSQLND_STATS,
-                    *mut MYSQLND_ERROR_INFO,
-                ) -> (),
+               ,
         ),
         connect: Some(
             mysqlnd_mysqlnd_vio_connect_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_VIO,
-                    MYSQLND_CSTRING,
-                    bool,
-                    *mut MYSQLND_STATS,
-                    *mut MYSQLND_ERROR_INFO,
-                ) -> enum_func_status,
+               ,
         ),
         close_stream: Some(
             mysqlnd_mysqlnd_vio_close_stream_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_VIO,
-                    *mut MYSQLND_STATS,
-                    *mut MYSQLND_ERROR_INFO,
-                ) -> (),
+               ,
         ),
         open_pipe: Some(
             mysqlnd_mysqlnd_vio_open_pipe_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_VIO,
-                    MYSQLND_CSTRING,
-                    bool,
-                    *mut MYSQLND_STATS,
-                    *mut MYSQLND_ERROR_INFO,
-                ) -> *mut php_stream,
+               ,
         ),
         open_tcp_or_unix: Some(
             mysqlnd_mysqlnd_vio_open_tcp_or_unix_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_VIO,
-                    MYSQLND_CSTRING,
-                    bool,
-                    *mut MYSQLND_STATS,
-                    *mut MYSQLND_ERROR_INFO,
-                ) -> *mut php_stream,
+               ,
         ),
         get_stream: Some(
             mysqlnd_mysqlnd_vio_get_stream_pub
-                as unsafe extern "C" fn(*const MYSQLND_VIO) -> *mut php_stream,
+               ,
         ),
         set_stream: Some(
             mysqlnd_mysqlnd_vio_set_stream_pub
-                as unsafe extern "C" fn(*mut MYSQLND_VIO, *mut php_stream) -> enum_func_status,
+               ,
         ),
         has_valid_stream: Some(
             mysqlnd_mysqlnd_vio_has_valid_stream_pub
-                as unsafe extern "C" fn(*const MYSQLND_VIO) -> bool,
+               ,
         ),
         get_open_stream: Some(
             mysqlnd_mysqlnd_vio_get_open_stream_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_VIO,
-                    MYSQLND_CSTRING,
-                    *mut MYSQLND_ERROR_INFO,
-                ) -> func_mysqlnd_vio__open_stream,
+               ,
         ),
         set_client_option: Some(
             mysqlnd_mysqlnd_vio_set_client_option_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_VIO,
-                    enum_mysqlnd_client_option,
-                    *const ::core::ffi::c_char,
-                ) -> enum_func_status,
+               ,
         ),
         post_connect_set_opt: Some(
             mysqlnd_mysqlnd_vio_post_connect_set_opt_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_VIO,
-                    MYSQLND_CSTRING,
-                    *mut MYSQLND_STATS,
-                    *mut MYSQLND_ERROR_INFO,
-                ) -> (),
+               ,
         ),
         enable_ssl: Some(
             mysqlnd_mysqlnd_vio_enable_ssl_pub
-                as unsafe extern "C" fn(*mut MYSQLND_VIO) -> enum_func_status,
+               ,
         ),
         disable_ssl: Some(
             mysqlnd_mysqlnd_vio_disable_ssl_pub
-                as unsafe extern "C" fn(*mut MYSQLND_VIO) -> enum_func_status,
+               ,
         ),
         network_read: Some(
             mysqlnd_mysqlnd_vio_network_read_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_VIO,
-                    *mut zend_uchar,
-                    size_t,
-                    *mut MYSQLND_STATS,
-                    *mut MYSQLND_ERROR_INFO,
-                ) -> enum_func_status,
+               ,
         ),
         network_write: Some(
             mysqlnd_mysqlnd_vio_network_write_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_VIO,
-                    *const zend_uchar,
-                    size_t,
-                    *mut MYSQLND_STATS,
-                    *mut MYSQLND_ERROR_INFO,
-                ) -> ssize_t,
+               ,
         ),
         consume_uneaten_data: Some(
             mysqlnd_mysqlnd_vio_consume_uneaten_data_pub
-                as unsafe extern "C" fn(*mut MYSQLND_VIO, php_mysqlnd_server_command) -> size_t,
+               ,
         ),
         free_contents: Some(
-            mysqlnd_mysqlnd_vio_free_contents_pub as unsafe extern "C" fn(*mut MYSQLND_VIO) -> (),
+            mysqlnd_mysqlnd_vio_free_contents_pub,
         ),
     }
 };

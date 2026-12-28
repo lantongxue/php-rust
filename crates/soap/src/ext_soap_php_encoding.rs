@@ -2163,20 +2163,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 guess_zval_convert
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 guess_xml_convert
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -2191,20 +2182,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_null
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_null
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -2218,20 +2200,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_string
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_string
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -2245,20 +2218,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_long
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_long
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -2272,20 +2236,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_double
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_double
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -2299,20 +2254,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_bool
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_bool
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -2326,20 +2272,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_bool
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_bool
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -2353,20 +2290,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_array
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 guess_array_map
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -2380,20 +2308,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_object
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_object
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -2407,20 +2326,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_array
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 guess_array_map
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -2434,20 +2344,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_object
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_object
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -2461,20 +2362,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_string
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_string
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -2488,20 +2380,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_bool
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_bool
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -2515,20 +2398,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_stringc
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_string
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -2542,20 +2416,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_double
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_double
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -2569,20 +2434,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_double
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_double
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -2596,20 +2452,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_stringc
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_datetime
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -2623,20 +2470,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_stringc
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_time
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -2650,20 +2488,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_stringc
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_date
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -2677,20 +2506,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_stringc
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_gyearmonth
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -2704,20 +2524,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_stringc
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_gyear
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -2731,20 +2542,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_stringc
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_gmonthday
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -2758,20 +2560,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_stringc
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_gday
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -2785,20 +2578,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_stringc
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_gmonth
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -2812,20 +2596,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_stringc
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_duration
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -2839,20 +2614,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_hexbin
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_hexbin
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -2866,20 +2632,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_base64
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_base64
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -2893,20 +2650,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_long
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_long
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -2920,20 +2668,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_long
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_long
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -2947,20 +2686,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_long
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_long
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -2974,20 +2704,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_long
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_long
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -3002,20 +2723,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_long
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_long
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -3030,20 +2742,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_long
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_long
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -3058,20 +2761,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_long
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_long
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -3086,20 +2780,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_long
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_long
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -3113,20 +2798,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_long
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_long
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -3140,20 +2816,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_long
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_long
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -3167,20 +2834,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_long
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_long
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -3194,20 +2852,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_long
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_long
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -3221,20 +2870,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_long
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_long
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -3248,20 +2888,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 guess_zval_convert
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 guess_xml_convert
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -3275,20 +2906,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 guess_zval_convert
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 guess_xml_convert
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -3302,20 +2924,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_stringc
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_string
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -3329,20 +2942,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_stringc
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_string
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -3356,20 +2960,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_stringc
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_string
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -3384,20 +2979,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_stringr
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_string
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -3411,20 +2997,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_stringc
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_string
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -3438,20 +3015,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_stringc
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_string
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -3465,20 +3033,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_stringc
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_string
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -3492,20 +3051,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_stringc
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_list1
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -3519,20 +3069,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_stringc
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_string
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -3546,20 +3087,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_stringc
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_string
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -3573,20 +3105,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_stringc
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_string
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -3600,20 +3123,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_stringc
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_string
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -3627,20 +3141,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_stringc
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_list1
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -3654,20 +3159,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_stringc
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_string
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -3681,20 +3177,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_stringc
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_list1
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -3708,20 +3195,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_map
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_map
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -3735,20 +3213,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_object
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_object
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -3762,20 +3231,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_array
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_array
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -3789,20 +3249,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_object
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_object
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -3816,20 +3267,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_array
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_array
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -3843,20 +3285,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_string
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_string
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -3870,20 +3303,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_bool
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_bool
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -3897,20 +3321,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_stringc
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_string
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -3924,20 +3339,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_double
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_double
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -3951,20 +3357,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_double
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_double
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -3978,20 +3375,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_long
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_long
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -4005,20 +3393,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_long
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_long
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -4032,20 +3411,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_long
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_long
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -4059,20 +3429,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_long
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_long
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -4087,20 +3448,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_stringc
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_string
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -4116,20 +3468,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 to_zval_any
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 to_xml_any
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
         _encode {
@@ -4145,20 +3488,11 @@ pub static mut defaultEncoding: [encode; 74] = unsafe {
             },
             to_zval: Some(
                 guess_zval_convert
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        encodeTypePtr,
-                        xmlNodePtr,
-                    ) -> *mut zval,
+                   ,
             ),
             to_xml: Some(
                 guess_xml_convert
-                    as unsafe extern "C" fn(
-                        encodeTypePtr,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        xmlNodePtr,
-                    ) -> xmlNodePtr,
+                   ,
             ),
         },
     ]
@@ -6946,11 +6280,7 @@ unsafe extern "C" fn to_zval_object_ex(
                     && (*(*sdlType).encode).to_zval
                         == Some(
                             sdl_guess_convert_zval
-                                as unsafe extern "C" fn(
-                                    *mut zval,
-                                    encodeTypePtr,
-                                    xmlNodePtr,
-                                ) -> *mut zval,
+                               ,
                         ) && !(*(*sdlType).encode).details.sdl_type.is_null()
                     && ((*(*(*sdlType).encode).details.sdl_type).kind
                         as ::core::ffi::c_uint
@@ -11978,7 +11308,7 @@ pub unsafe extern "C" fn encode_reset_ns() {
     _zend_hash_init(
         soap_globals.ref_map,
         0 as uint32_t,
-        Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(zval_ptr_dtor),
         false,
     );
 }

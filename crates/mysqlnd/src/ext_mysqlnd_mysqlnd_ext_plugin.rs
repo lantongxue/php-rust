@@ -1863,66 +1863,39 @@ pub static mut mysqlnd_plugin_area_getters: st_mysqlnd_plugin__plugin_area_gette
     st_mysqlnd_plugin__plugin_area_getters {
         get_connection_area: Some(
             mysqlnd_plugin__get_plugin_connection_data
-                as unsafe extern "C" fn(
-                    *const MYSQLND,
-                    ::core::ffi::c_uint,
-                ) -> *mut *mut ::core::ffi::c_void,
+               ,
         ),
         get_connection_data_area: Some(
             mysqlnd_plugin__get_plugin_connection_data_data
-                as unsafe extern "C" fn(
-                    *const MYSQLND_CONN_DATA,
-                    ::core::ffi::c_uint,
-                ) -> *mut *mut ::core::ffi::c_void,
+               ,
         ),
         get_result_area: Some(
             mysqlnd_plugin__get_plugin_result_data
-                as unsafe extern "C" fn(
-                    *const MYSQLND_RES,
-                    ::core::ffi::c_uint,
-                ) -> *mut *mut ::core::ffi::c_void,
+               ,
         ),
         get_unbuffered_area: Some(
             mysqlnd_plugin__get_plugin_result_unbuffered_data
-                as unsafe extern "C" fn(
-                    *const MYSQLND_RES_UNBUFFERED,
-                    ::core::ffi::c_uint,
-                ) -> *mut *mut ::core::ffi::c_void,
+               ,
         ),
         get_result_buffered_aread: Some(
             mysqlnd_plugin__get_plugin_result_buffered_data
-                as unsafe extern "C" fn(
-                    *const MYSQLND_RES_BUFFERED,
-                    ::core::ffi::c_uint,
-                ) -> *mut *mut ::core::ffi::c_void,
+               ,
         ),
         get_stmt_area: Some(
             mysqlnd_plugin__get_plugin_stmt_data
-                as unsafe extern "C" fn(
-                    *const MYSQLND_STMT,
-                    ::core::ffi::c_uint,
-                ) -> *mut *mut ::core::ffi::c_void,
+               ,
         ),
         get_protocol_decoder_area: Some(
             mysqlnd_plugin__get_plugin_protocol_data
-                as unsafe extern "C" fn(
-                    *const MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY,
-                    ::core::ffi::c_uint,
-                ) -> *mut *mut ::core::ffi::c_void,
+               ,
         ),
         get_pfc_area: Some(
             mysqlnd_plugin__get_plugin_pfc_data
-                as unsafe extern "C" fn(
-                    *const MYSQLND_PFC,
-                    ::core::ffi::c_uint,
-                ) -> *mut *mut ::core::ffi::c_void,
+               ,
         ),
         get_vio_area: Some(
             mysqlnd_plugin__get_plugin_vio_data
-                as unsafe extern "C" fn(
-                    *const MYSQLND_VIO,
-                    ::core::ffi::c_uint,
-                ) -> *mut *mut ::core::ffi::c_void,
+               ,
         ),
     }
 };
@@ -2023,129 +1996,121 @@ pub static mut mysqlnd_plugin_methods_xetters: st_mysqlnd_plugin_methods_xetters
         object_factory: st_mnd_object_factory_xetters {
             get: Some(
                 _mysqlnd_object_factory_get_methods
-                    as unsafe extern "C" fn() -> *mut st_mysqlnd_object_factory_methods,
+                   ,
             ),
             set: Some(
                 _mysqlnd_object_factory_set_methods
-                    as unsafe extern "C" fn(*mut st_mysqlnd_object_factory_methods) -> (),
+                   ,
             ),
         },
         connection: st_mnd_connection_xetters {
             get: Some(
                 _mysqlnd_conn_get_methods
-                    as unsafe extern "C" fn() -> *mut st_mysqlnd_conn_methods,
+                   ,
             ),
             set: Some(
                 _mysqlnd_conn_set_methods
-                    as unsafe extern "C" fn(*mut st_mysqlnd_conn_methods) -> (),
+                   ,
             ),
         },
         connection_data: st_mnd_connection_data_xetters {
             get: Some(
                 _mysqlnd_conn_data_get_methods
-                    as unsafe extern "C" fn() -> *mut st_mysqlnd_conn_data_methods,
+                   ,
             ),
             set: Some(
                 _mysqlnd_conn_data_set_methods
-                    as unsafe extern "C" fn(*mut st_mysqlnd_conn_data_methods) -> (),
+                   ,
             ),
         },
         result: st_mnd_result_xetters {
             get: Some(
                 _mysqlnd_result_get_methods
-                    as unsafe extern "C" fn() -> *mut st_mysqlnd_res_methods,
+                   ,
             ),
             set: Some(
                 _mysqlnd_result_set_methods
-                    as unsafe extern "C" fn(*mut st_mysqlnd_res_methods) -> (),
+                   ,
             ),
         },
         unbuffered_result: st_mnd_unbuffered_result_xetters {
             get: Some(
                 _mysqlnd_result_unbuffered_get_methods
-                    as unsafe extern "C" fn() -> *mut st_mysqlnd_result_unbuffered_methods,
+                   ,
             ),
             set: Some(
                 _mysqlnd_result_unbuffered_set_methods
-                    as unsafe extern "C" fn(
-                        *mut st_mysqlnd_result_unbuffered_methods,
-                    ) -> (),
+                   ,
             ),
         },
         buffered_result: st_mnd_buffered_result_xetters {
             get: Some(
                 _mysqlnd_result_buffered_get_methods
-                    as unsafe extern "C" fn() -> *mut st_mysqlnd_result_buffered_methods,
+                   ,
             ),
             set: Some(
                 _mysqlnd_result_buffered_set_methods
-                    as unsafe extern "C" fn(
-                        *mut st_mysqlnd_result_buffered_methods,
-                    ) -> (),
+                   ,
             ),
         },
         statement: st_mnd_stmt_xetters {
             get: Some(
                 _mysqlnd_stmt_get_methods
-                    as unsafe extern "C" fn() -> *mut st_mysqlnd_stmt_methods,
+                   ,
             ),
             set: Some(
                 _mysqlnd_stmt_set_methods
-                    as unsafe extern "C" fn(*mut st_mysqlnd_stmt_methods) -> (),
+                   ,
             ),
         },
         protocol: st_mnd_protocol_xetters {
             get: Some(
                 _mysqlnd_protocol_payload_decoder_factory_get_methods
-                    as unsafe extern "C" fn() -> *mut st_mysqlnd_protocol_payload_decoder_factory_methods,
+                   ,
             ),
             set: Some(
                 _mysqlnd_protocol_payload_decoder_factory_set_methods
-                    as unsafe extern "C" fn(
-                        *mut st_mysqlnd_protocol_payload_decoder_factory_methods,
-                    ) -> (),
+                   ,
             ),
         },
         pfc: st_mnd_pfc_xetters {
             get: Some(
                 _mysqlnd_pfc_get_methods
-                    as unsafe extern "C" fn() -> *mut st_mysqlnd_protocol_packet_frame_codec_methods,
+                   ,
             ),
             set: Some(
                 _mysqlnd_pfc_set_methods
-                    as unsafe extern "C" fn(
-                        *mut st_mysqlnd_protocol_packet_frame_codec_methods,
-                    ) -> (),
+                   ,
             ),
         },
         vio: st_mnd_vio_xetters {
             get: Some(
                 _mysqlnd_vio_get_methods
-                    as unsafe extern "C" fn() -> *mut st_mysqlnd_vio_methods,
+                   ,
             ),
             set: Some(
                 _mysqlnd_vio_set_methods
-                    as unsafe extern "C" fn(*mut st_mysqlnd_vio_methods) -> (),
+                   ,
             ),
         },
         error_info: st_mnd_error_info_xetters {
             get: Some(
                 _mysqlnd_error_info_get_methods
-                    as unsafe extern "C" fn() -> *mut st_mysqlnd_error_info_methods,
+                   ,
             ),
             set: Some(
                 _mysqlnd_error_info_set_methods
-                    as unsafe extern "C" fn(*mut st_mysqlnd_error_info_methods) -> (),
+                   ,
             ),
         },
         command: st_mnd_command_xetters {
             get: Some(
                 _mysqlnd_command_factory_get
-                    as unsafe extern "C" fn() -> *mut st_mysqlnd_command_methods,
+                   ,
             ),
             set: Some(
                 _mysqlnd_command_factory_set
-                    as unsafe extern "C" fn(*mut st_mysqlnd_command_methods) -> (),
+                   ,
             ),
         },
     }

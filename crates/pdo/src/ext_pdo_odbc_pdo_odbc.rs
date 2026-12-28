@@ -849,22 +849,16 @@ pub static mut pdo_odbc_module_entry: zend_module_entry = unsafe {
         functions: ::core::ptr::null::<_zend_function_entry>(),
         module_startup_func: Some(
             zm_startup_pdo_odbc
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_pdo_odbc
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_startup_func: None,
         request_shutdown_func: None,
         info_func: Some(
-            zm_info_pdo_odbc as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_pdo_odbc,
         ),
         version: PHP_PDO_ODBC_VERSION.as_ptr(),
         globals_size: 0 as size_t,
@@ -989,8 +983,8 @@ pub unsafe extern "C" fn zm_startup_pdo_odbc(
     );
     pdo_odbc_ce = register_class_Pdo_Odbc(pdo_dbh_ce);
     (*pdo_odbc_ce).c2rust_unnamed_0.create_object = Some(
-        pdo_dbh_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+        pdo_dbh_new,
+    );
     return php_pdo_register_driver_specific_ce(&raw const pdo_odbc_driver, pdo_odbc_ce);
 }
 #[no_mangle]

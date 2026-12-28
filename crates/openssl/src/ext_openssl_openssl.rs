@@ -3534,22 +3534,16 @@ pub static mut openssl_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_openssl
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_openssl
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_startup_func: None,
         request_shutdown_func: None,
         info_func: Some(
-            zm_info_openssl as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_openssl,
         ),
         version: PHP_OPENSSL_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_openssl_globals>() as size_t,
@@ -3561,7 +3555,7 @@ pub static mut openssl_module_entry: zend_module_entry = unsafe {
         >(
             Some(
                 zm_globals_ctor_openssl
-                    as unsafe extern "C" fn(*mut zend_openssl_globals) -> (),
+                   ,
             ),
         ),
         globals_dtor: ::core::mem::transmute::<
@@ -3570,7 +3564,7 @@ pub static mut openssl_module_entry: zend_module_entry = unsafe {
         >(
             Some(
                 zm_globals_dtor_openssl
-                    as unsafe extern "C" fn(*mut zend_openssl_globals) -> (),
+                   ,
             ),
         ),
         post_deactivate_func: None,
@@ -3873,8 +3867,8 @@ pub unsafe extern "C" fn zm_startup_openssl(
     php_openssl_certificate_ce = register_class_OpenSSLCertificate();
     (*php_openssl_certificate_ce).c2rust_unnamed_0.create_object = Some(
         php_openssl_certificate_create_object
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*php_openssl_certificate_ce).default_object_handlers = &raw mut php_openssl_certificate_object_handlers;
     memcpy(
         &raw mut php_openssl_certificate_object_handlers as *mut ::core::ffi::c_void,
@@ -3884,22 +3878,22 @@ pub unsafe extern "C" fn zm_startup_openssl(
     php_openssl_certificate_object_handlers.offset = 8 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
     php_openssl_certificate_object_handlers.free_obj = Some(
-        php_openssl_certificate_free_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        php_openssl_certificate_free_obj,
+    );
     php_openssl_certificate_object_handlers.get_constructor = Some(
         php_openssl_certificate_get_constructor
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_function,
-    ) as zend_object_get_constructor_t;
+           ,
+    );
     php_openssl_certificate_object_handlers.clone_obj = None;
     php_openssl_certificate_object_handlers.compare = Some(
         zend_objects_not_comparable
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
     php_openssl_request_ce = register_class_OpenSSLCertificateSigningRequest();
     (*php_openssl_request_ce).c2rust_unnamed_0.create_object = Some(
         php_openssl_request_create_object
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*php_openssl_request_ce).default_object_handlers = &raw mut php_openssl_request_object_handlers;
     memcpy(
         &raw mut php_openssl_request_object_handlers as *mut ::core::ffi::c_void,
@@ -3909,22 +3903,22 @@ pub unsafe extern "C" fn zm_startup_openssl(
     php_openssl_request_object_handlers.offset = 8 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
     php_openssl_request_object_handlers.free_obj = Some(
-        php_openssl_request_free_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        php_openssl_request_free_obj,
+    );
     php_openssl_request_object_handlers.get_constructor = Some(
         php_openssl_request_get_constructor
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_function,
-    ) as zend_object_get_constructor_t;
+           ,
+    );
     php_openssl_request_object_handlers.clone_obj = None;
     php_openssl_request_object_handlers.compare = Some(
         zend_objects_not_comparable
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
     php_openssl_pkey_ce = register_class_OpenSSLAsymmetricKey();
     (*php_openssl_pkey_ce).c2rust_unnamed_0.create_object = Some(
         php_openssl_pkey_create_object
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*php_openssl_pkey_ce).default_object_handlers = &raw mut php_openssl_pkey_object_handlers;
     memcpy(
         &raw mut php_openssl_pkey_object_handlers as *mut ::core::ffi::c_void,
@@ -3934,17 +3928,17 @@ pub unsafe extern "C" fn zm_startup_openssl(
     php_openssl_pkey_object_handlers.offset = 16 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
     php_openssl_pkey_object_handlers.free_obj = Some(
-        php_openssl_pkey_free_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        php_openssl_pkey_free_obj,
+    );
     php_openssl_pkey_object_handlers.get_constructor = Some(
         php_openssl_pkey_get_constructor
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_function,
-    ) as zend_object_get_constructor_t;
+           ,
+    );
     php_openssl_pkey_object_handlers.clone_obj = None;
     php_openssl_pkey_object_handlers.compare = Some(
         zend_objects_not_comparable
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
     register_openssl_symbols(module_number);
     php_openssl_backend_init();
     ssl_stream_data_index = CRYPTO_get_ex_new_index(
@@ -3960,119 +3954,49 @@ pub unsafe extern "C" fn zm_startup_openssl(
         b"ssl\0" as *const u8 as *const ::core::ffi::c_char,
         Some(
             php_openssl_ssl_socket_factory
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    size_t,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                    *mut timeval,
-                    *mut php_stream_context,
-                ) -> *mut php_stream,
+               ,
         ),
     );
     php_stream_xport_register(
         b"tls\0" as *const u8 as *const ::core::ffi::c_char,
         Some(
             php_openssl_ssl_socket_factory
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    size_t,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                    *mut timeval,
-                    *mut php_stream_context,
-                ) -> *mut php_stream,
+               ,
         ),
     );
     php_stream_xport_register(
         b"tlsv1.0\0" as *const u8 as *const ::core::ffi::c_char,
         Some(
             php_openssl_ssl_socket_factory
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    size_t,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                    *mut timeval,
-                    *mut php_stream_context,
-                ) -> *mut php_stream,
+               ,
         ),
     );
     php_stream_xport_register(
         b"tlsv1.1\0" as *const u8 as *const ::core::ffi::c_char,
         Some(
             php_openssl_ssl_socket_factory
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    size_t,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                    *mut timeval,
-                    *mut php_stream_context,
-                ) -> *mut php_stream,
+               ,
         ),
     );
     php_stream_xport_register(
         b"tlsv1.2\0" as *const u8 as *const ::core::ffi::c_char,
         Some(
             php_openssl_ssl_socket_factory
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    size_t,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                    *mut timeval,
-                    *mut php_stream_context,
-                ) -> *mut php_stream,
+               ,
         ),
     );
     php_stream_xport_register(
         b"tlsv1.3\0" as *const u8 as *const ::core::ffi::c_char,
         Some(
             php_openssl_ssl_socket_factory
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    size_t,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                    *mut timeval,
-                    *mut php_stream_context,
-                ) -> *mut php_stream,
+               ,
         ),
     );
     php_stream_xport_register(
         b"tcp\0" as *const u8 as *const ::core::ffi::c_char,
         Some(
             php_openssl_ssl_socket_factory
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    size_t,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                    *mut timeval,
-                    *mut php_stream_context,
-                ) -> *mut php_stream,
+               ,
         ),
     );
     php_register_url_stream_wrapper(
@@ -4163,17 +4087,7 @@ pub unsafe extern "C" fn zm_shutdown_openssl(
         b"tcp\0" as *const u8 as *const ::core::ffi::c_char,
         Some(
             php_stream_generic_socket_factory
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    size_t,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                    *mut timeval,
-                    *mut php_stream_context,
-                ) -> *mut php_stream,
+               ,
         ),
     );
     zend_unregister_ini_entries_ex(module_number, type_0);
@@ -6487,8 +6401,8 @@ pub unsafe extern "C" fn zif_openssl_x509_checkpurpose(
         OPENSSL_sk_pop_free(
             ossl_check_X509_sk_type(untrustedchain),
             ossl_check_X509_freefunc_type(
-                Some(X509_free as unsafe extern "C" fn(*mut X509) -> ()),
-            ) as Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+                Some(X509_free),
+            ),
         );
     }
 }
@@ -7527,8 +7441,8 @@ pub unsafe extern "C" fn zif_openssl_pkcs12_read(
             OPENSSL_sk_pop_free(
                 ossl_check_X509_sk_type(ca),
                 ossl_check_X509_freefunc_type(
-                    Some(X509_free as unsafe extern "C" fn(*mut X509) -> ()),
-                ) as Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+                    Some(X509_free),
+                ),
             );
         } else {
             if php_zend_type_core::ptr_is_present(cert.is_null()) {
@@ -10358,8 +10272,8 @@ pub unsafe extern "C" fn zif_openssl_pkcs7_verify(
     OPENSSL_sk_pop_free(
         ossl_check_X509_sk_type(others),
         ossl_check_X509_freefunc_type(
-            Some(X509_free as unsafe extern "C" fn(*mut X509) -> ()),
-        ) as Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+            Some(X509_free),
+        ),
     );
 }
 #[no_mangle]
@@ -10666,8 +10580,8 @@ pub unsafe extern "C" fn zif_openssl_pkcs7_encrypt(
         OPENSSL_sk_pop_free(
             ossl_check_X509_sk_type(recipcerts),
             ossl_check_X509_freefunc_type(
-                Some(X509_free as unsafe extern "C" fn(*mut X509) -> ()),
-            ) as Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+                Some(X509_free),
+            ),
         );
     }
     php_openssl_release_evp_cipher(cipher);
@@ -11352,8 +11266,8 @@ pub unsafe extern "C" fn zif_openssl_pkcs7_sign(
         OPENSSL_sk_pop_free(
             ossl_check_X509_sk_type(others),
             ossl_check_X509_freefunc_type(
-                Some(X509_free as unsafe extern "C" fn(*mut X509) -> ()),
-            ) as Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+                Some(X509_free),
+            ),
         );
     }
     EVP_PKEY_free(privkey);
@@ -11907,8 +11821,8 @@ pub unsafe extern "C" fn zif_openssl_cms_verify(
         OPENSSL_sk_pop_free(
             ossl_check_X509_sk_type(others),
             ossl_check_X509_freefunc_type(
-                Some(X509_free as unsafe extern "C" fn(*mut X509) -> ()),
-            ) as Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+                Some(X509_free),
+            ),
         );
     }
 }
@@ -12582,8 +12496,8 @@ pub unsafe extern "C" fn zif_openssl_cms_encrypt(
         OPENSSL_sk_pop_free(
             ossl_check_X509_sk_type(recipcerts),
             ossl_check_X509_freefunc_type(
-                Some(X509_free as unsafe extern "C" fn(*mut X509) -> ()),
-            ) as Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+                Some(X509_free),
+            ),
         );
     }
     php_openssl_release_evp_cipher(cipher);
@@ -12736,16 +12650,16 @@ pub unsafe extern "C" fn zif_openssl_cms_read(
         OPENSSL_sk_pop_free(
             ossl_check_X509_sk_type(certs),
             ossl_check_X509_freefunc_type(
-                Some(X509_free as unsafe extern "C" fn(*mut X509) -> ()),
-            ) as Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+                Some(X509_free),
+            ),
         );
     }
     if php_zend_type_core::ptr_is_present(crls.is_null()) {
         OPENSSL_sk_pop_free(
             ossl_check_X509_CRL_sk_type(crls),
             ossl_check_X509_CRL_freefunc_type(
-                Some(X509_CRL_free as unsafe extern "C" fn(*mut X509_CRL) -> ()),
-            ) as Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+                Some(X509_CRL_free),
+            ),
         );
     }
 }
@@ -13427,8 +13341,8 @@ pub unsafe extern "C" fn zif_openssl_cms_sign(
         OPENSSL_sk_pop_free(
             ossl_check_X509_sk_type(others),
             ossl_check_X509_freefunc_type(
-                Some(X509_free as unsafe extern "C" fn(*mut X509) -> ()),
-            ) as Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+                Some(X509_free),
+            ),
         );
     }
     EVP_PKEY_free(privkey);
@@ -18957,14 +18871,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"openssl.libctx\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateLibCtx
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),

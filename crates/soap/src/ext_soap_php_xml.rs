@@ -680,16 +680,12 @@ unsafe extern "C" fn soap_xmlParse_ex(mut ctxt: xmlParserCtxtPtr) -> xmlDocPtr {
         (*ctxt).options |= XML_PARSE_HUGE as ::core::ffi::c_int;
         (*(*ctxt).sax).ignorableWhitespace = Some(
             soap_ignorableWhitespace
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const xmlChar,
-                    ::core::ffi::c_int,
-                ) -> (),
-        ) as ignorableWhitespaceSAXFunc;
+               ,
+        );
         (*(*ctxt).sax).comment = Some(
             soap_Comment
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void, *const xmlChar) -> (),
-        ) as commentSAXFunc;
+               ,
+        );
         (*(*ctxt).sax).warning = None;
         (*(*ctxt).sax).error = None;
         let mut old: bool = php_libxml_disable_entity_loader(true_0 != 0);

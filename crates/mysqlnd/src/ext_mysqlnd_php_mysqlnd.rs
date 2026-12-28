@@ -1883,7 +1883,7 @@ pub unsafe extern "C" fn zm_info_mysqlnd(mut zend_module: *mut zend_module_entry
     mysqlnd_plugin_apply_with_argument(
         Some(
             mysqlnd_minfo_dump_loaded_plugins
-                as unsafe extern "C" fn(*mut zval, *mut ::core::ffi::c_void) -> ::core::ffi::c_int,
+               ,
         ),
         &raw mut tmp_str as *mut ::core::ffi::c_void,
     );
@@ -2027,15 +2027,15 @@ pub static mut mysqlnd_module_entry: zend_module_entry = unsafe {
         functions: ::core::ptr::null::<_zend_function_entry>(),
         module_startup_func: Some(
             zm_startup_mysqlnd
-                as unsafe extern "C" fn(::core::ffi::c_int, ::core::ffi::c_int) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_mysqlnd
-                as unsafe extern "C" fn(::core::ffi::c_int, ::core::ffi::c_int) -> zend_result,
+               ,
         ),
         request_startup_func: None,
         request_shutdown_func: None,
-        info_func: Some(zm_info_mysqlnd as unsafe extern "C" fn(*mut zend_module_entry) -> ()),
+        info_func: Some(zm_info_mysqlnd),
         version: b"mysqlnd 8.5.14-dev\0" as *const u8 as *const ::core::ffi::c_char,
         globals_size: ::core::mem::size_of::<zend_mysqlnd_globals>() as size_t,
         globals_ptr: &raw const mysqlnd_globals as *mut zend_mysqlnd_globals
@@ -2044,7 +2044,7 @@ pub static mut mysqlnd_module_entry: zend_module_entry = unsafe {
             Option<unsafe extern "C" fn(*mut zend_mysqlnd_globals) -> ()>,
             Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
         >(Some(
-            zm_globals_ctor_mysqlnd as unsafe extern "C" fn(*mut zend_mysqlnd_globals) -> (),
+            zm_globals_ctor_mysqlnd,
         )),
         globals_dtor: None,
         post_deactivate_func: None,
@@ -2200,14 +2200,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"mysqlnd.collect_statistics\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 80 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut mysqlnd_globals as *mut ::core::ffi::c_void,
@@ -2215,7 +2208,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(*mut zend_ini_entry, ::core::ffi::c_int) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -2230,14 +2223,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"mysqlnd.collect_memory_statistics\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 81 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut mysqlnd_globals as *mut ::core::ffi::c_void,
@@ -2245,7 +2231,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(*mut zend_ini_entry, ::core::ffi::c_int) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -2257,14 +2243,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"mysqlnd.debug\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateString
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: &raw mut mysqlnd_globals as *mut ::core::ffi::c_void,
@@ -2281,14 +2260,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"mysqlnd.trace_alloc\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateString
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut mysqlnd_globals as *mut ::core::ffi::c_void,
@@ -2305,14 +2277,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"mysqlnd.net_cmd_buffer_size\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateNetCmdBufferSize
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 32 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut mysqlnd_globals as *mut ::core::ffi::c_void,
@@ -2332,14 +2297,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"mysqlnd.net_read_buffer_size\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 40 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut mysqlnd_globals as *mut ::core::ffi::c_void,
@@ -2359,14 +2317,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"mysqlnd.net_read_timeout\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 56 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut mysqlnd_globals as *mut ::core::ffi::c_void,
@@ -2386,14 +2337,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"mysqlnd.log_mask\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 48 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut mysqlnd_globals as *mut ::core::ffi::c_void,
@@ -2413,14 +2357,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"mysqlnd.mempool_default_size\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 64 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut mysqlnd_globals as *mut ::core::ffi::c_void,
@@ -2440,14 +2377,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"mysqlnd.sha256_server_public_key\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateString
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 72 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut mysqlnd_globals as *mut ::core::ffi::c_void,

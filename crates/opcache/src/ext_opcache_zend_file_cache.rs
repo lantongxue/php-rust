@@ -1730,12 +1730,7 @@ unsafe extern "C" fn zend_file_cache_serialize_zval(
                     buf,
                     Some(
                         zend_file_cache_serialize_zval
-                            as unsafe extern "C" fn(
-                                *mut zval,
-                                *mut zend_persistent_script,
-                                *mut zend_file_cache_metainfo,
-                                *mut ::core::ffi::c_void,
-                            ) -> (),
+                           ,
                     ),
                 );
             }
@@ -2067,12 +2062,7 @@ unsafe extern "C" fn zend_file_cache_serialize_op_array(
                     buf,
                     Some(
                         zend_file_cache_serialize_attribute
-                            as unsafe extern "C" fn(
-                                *mut zval,
-                                *mut zend_persistent_script,
-                                *mut zend_file_cache_metainfo,
-                                *mut ::core::ffi::c_void,
-                            ) -> (),
+                           ,
                     ),
                 );
             }
@@ -2125,12 +2115,7 @@ unsafe extern "C" fn zend_file_cache_serialize_op_array(
             buf,
             Some(
                 zend_file_cache_serialize_zval
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        *mut zend_persistent_script,
-                        *mut zend_file_cache_metainfo,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
+                   ,
             ),
         );
     }
@@ -2204,12 +2189,7 @@ unsafe extern "C" fn zend_file_cache_serialize_op_array(
                     buf,
                     Some(
                         zend_file_cache_serialize_attribute
-                            as unsafe extern "C" fn(
-                                *mut zval,
-                                *mut zend_persistent_script,
-                                *mut zend_file_cache_metainfo,
-                                *mut ::core::ffi::c_void,
-                            ) -> (),
+                           ,
                     ),
                 );
             }
@@ -2435,12 +2415,7 @@ unsafe extern "C" fn zend_file_cache_serialize_op_array(
             buf,
             Some(
                 zend_file_cache_serialize_attribute
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        *mut zend_persistent_script,
-                        *mut zend_file_cache_metainfo,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
+                   ,
             ),
         );
     }
@@ -2569,12 +2544,7 @@ unsafe extern "C" fn zend_file_cache_serialize_prop_info(
                     buf,
                     Some(
                         zend_file_cache_serialize_attribute
-                            as unsafe extern "C" fn(
-                                *mut zval,
-                                *mut zend_persistent_script,
-                                *mut zend_file_cache_metainfo,
-                                *mut ::core::ffi::c_void,
-                            ) -> (),
+                           ,
                     ),
                 );
             }
@@ -2702,12 +2672,7 @@ unsafe extern "C" fn zend_file_cache_serialize_class_constant(
                     buf,
                     Some(
                         zend_file_cache_serialize_attribute
-                            as unsafe extern "C" fn(
-                                *mut zval,
-                                *mut zend_persistent_script,
-                                *mut zend_file_cache_metainfo,
-                                *mut ::core::ffi::c_void,
-                            ) -> (),
+                           ,
                     ),
                 );
             }
@@ -2780,12 +2745,7 @@ unsafe extern "C" fn zend_file_cache_serialize_class(
         buf,
         Some(
             zend_file_cache_serialize_func
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut zend_persistent_script,
-                    *mut zend_file_cache_metainfo,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
     );
     if php_zend_type_core::ptr_is_present((*ce).default_properties_table.is_null()) {
@@ -2835,12 +2795,7 @@ unsafe extern "C" fn zend_file_cache_serialize_class(
         buf,
         Some(
             zend_file_cache_serialize_class_constant
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut zend_persistent_script,
-                    *mut zend_file_cache_metainfo,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
     );
     if php_zend_type_core::ptr_is_present((*ce).info.user.filename.is_null()) {
@@ -2898,12 +2853,7 @@ unsafe extern "C" fn zend_file_cache_serialize_class(
             buf,
             Some(
                 zend_file_cache_serialize_attribute
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        *mut zend_persistent_script,
-                        *mut zend_file_cache_metainfo,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
+                   ,
             ),
         );
     }
@@ -2914,12 +2864,7 @@ unsafe extern "C" fn zend_file_cache_serialize_class(
         buf,
         Some(
             zend_file_cache_serialize_prop_info
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut zend_persistent_script,
-                    *mut zend_file_cache_metainfo,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
     );
     if php_zend_type_core::ptr_is_present((*ce).properties_info_table.is_null()) {
@@ -3691,12 +3636,7 @@ unsafe extern "C" fn zend_file_cache_serialize(
         buf,
         Some(
             zend_file_cache_serialize_class
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut zend_persistent_script,
-                    *mut zend_file_cache_metainfo,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
     );
     zend_file_cache_serialize_hash(
@@ -3706,12 +3646,7 @@ unsafe extern "C" fn zend_file_cache_serialize(
         buf,
         Some(
             zend_file_cache_serialize_func
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut zend_persistent_script,
-                    *mut zend_file_cache_metainfo,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
     );
     zend_file_cache_serialize_op_array(
@@ -4474,13 +4409,9 @@ unsafe extern "C" fn zend_file_cache_unserialize_zval(
                     buf,
                     Some(
                         zend_file_cache_unserialize_zval
-                            as unsafe extern "C" fn(
-                                *mut zval,
-                                *mut zend_persistent_script,
-                                *mut ::core::ffi::c_void,
-                            ) -> (),
+                           ,
                     ),
-                    Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+                    Some(zval_ptr_dtor),
                 );
             }
         }
@@ -4848,11 +4779,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
                 buf,
                 Some(
                     zend_file_cache_unserialize_attribute
-                        as unsafe extern "C" fn(
-                            *mut zval,
-                            *mut zend_persistent_script,
-                            *mut ::core::ffi::c_void,
-                        ) -> (),
+                       ,
                 ),
                 None,
             );
@@ -4890,13 +4817,9 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
             buf,
             Some(
                 zend_file_cache_unserialize_zval
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        *mut zend_persistent_script,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
+                   ,
             ),
-            Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(zval_ptr_dtor),
         );
     }
     if php_zend_type_core::ptr_is_present((*op_array).literals.is_null()) {
@@ -4969,11 +4892,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
                     buf,
                     Some(
                         zend_file_cache_unserialize_attribute
-                            as unsafe extern "C" fn(
-                                *mut zval,
-                                *mut zend_persistent_script,
-                                *mut ::core::ffi::c_void,
-                            ) -> (),
+                           ,
                     ),
                     None,
                 );
@@ -5197,11 +5116,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
             buf,
             Some(
                 zend_file_cache_unserialize_attribute
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        *mut zend_persistent_script,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
+                   ,
             ),
             None,
         );
@@ -5337,11 +5252,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_prop_info(
                     buf,
                     Some(
                         zend_file_cache_unserialize_attribute
-                            as unsafe extern "C" fn(
-                                *mut zval,
-                                *mut zend_persistent_script,
-                                *mut ::core::ffi::c_void,
-                            ) -> (),
+                           ,
                     ),
                     None,
                 );
@@ -5464,11 +5375,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_class_constant(
                     buf,
                     Some(
                         zend_file_cache_unserialize_attribute
-                            as unsafe extern "C" fn(
-                                *mut zval,
-                                *mut zend_persistent_script,
-                                *mut ::core::ffi::c_void,
-                            ) -> (),
+                           ,
                     ),
                     None,
                 );
@@ -5547,13 +5454,9 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
         buf,
         Some(
             zend_file_cache_unserialize_func
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut zend_persistent_script,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
-        Some(zend_function_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(zend_function_dtor),
     );
     if php_zend_type_core::ptr_is_present((*ce).default_properties_table.is_null()) {
         let mut p: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -5593,11 +5496,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
         buf,
         Some(
             zend_file_cache_unserialize_class_constant
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut zend_persistent_script,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         None,
     );
@@ -5662,11 +5561,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
             buf,
             Some(
                 zend_file_cache_unserialize_attribute
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        *mut zend_persistent_script,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
+                   ,
             ),
             None,
         );
@@ -5677,11 +5572,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
         buf,
         Some(
             zend_file_cache_unserialize_prop_info
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut zend_persistent_script,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         None,
     );
@@ -6311,19 +6202,9 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
     if (*ce).get_iterator.is_some() {
         (*ce).get_iterator = Some(
             zend_hooked_object_get_iterator
-                as unsafe extern "C" fn(
-                    *mut zend_class_entry,
-                    *mut zval,
-                    ::core::ffi::c_int,
-                ) -> *mut zend_object_iterator,
+               ,
         )
-            as Option<
-                unsafe extern "C" fn(
-                    *mut zend_class_entry,
-                    *mut zval,
-                    ::core::ffi::c_int,
-                ) -> *mut zend_object_iterator,
-            >;
+           ;
     }
     (*ce).default_object_handlers = if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_ENUM as uint32_t) {
         &raw mut zend_enum_object_handlers as *const zend_object_handlers
@@ -6630,13 +6511,9 @@ unsafe extern "C" fn zend_file_cache_unserialize(
         buf,
         Some(
             zend_file_cache_unserialize_class
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut zend_persistent_script,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
-        Some(destroy_zend_class as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(destroy_zend_class),
     );
     zend_file_cache_unserialize_hash(
         &raw mut (*script).script.function_table,
@@ -6644,13 +6521,9 @@ unsafe extern "C" fn zend_file_cache_unserialize(
         buf,
         Some(
             zend_file_cache_unserialize_func
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut zend_persistent_script,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
-        Some(zend_function_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(zend_function_dtor),
     );
     zend_file_cache_unserialize_op_array(&raw mut (*script).script.main_op_array, script, buf);
     zend_file_cache_unserialize_warnings(script, buf);

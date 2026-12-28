@@ -1600,61 +1600,35 @@ pub static mut mysqlnd_mysqlnd_debug_methods: st_mysqlnd_debug_methods = unsafe 
     st_mysqlnd_debug_methods {
         open: Some(
             mysqlnd_mysqlnd_debug_open_pub
-                as unsafe extern "C" fn(*mut MYSQLND_DEBUG, bool) -> enum_func_status,
+               ,
         ),
         set_mode: Some(
             mysqlnd_mysqlnd_debug_set_mode_pub
-                as unsafe extern "C" fn(*mut MYSQLND_DEBUG, *const ::core::ffi::c_char) -> (),
+               ,
         ),
         log: Some(
             mysqlnd_mysqlnd_debug_log_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_DEBUG,
-                    ::core::ffi::c_uint,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_uint,
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                ) -> enum_func_status,
+               ,
         ),
         log_va: Some(
             mysqlnd_mysqlnd_debug_log_va_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_DEBUG,
-                    ::core::ffi::c_uint,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_uint,
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                    ...
-                ) -> enum_func_status,
+               ,
         ),
         func_enter: Some(
             mysqlnd_mysqlnd_debug_func_enter_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_DEBUG,
-                    ::core::ffi::c_uint,
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_uint,
-                ) -> bool,
+               ,
         ),
         func_leave: Some(
             mysqlnd_mysqlnd_debug_func_leave_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_DEBUG,
-                    ::core::ffi::c_uint,
-                    *const ::core::ffi::c_char,
-                    uint64_t,
-                ) -> enum_func_status,
+               ,
         ),
         close: Some(
             mysqlnd_mysqlnd_debug_close_pub
-                as unsafe extern "C" fn(*mut MYSQLND_DEBUG) -> enum_func_status,
+               ,
         ),
         free_handle: Some(
             mysqlnd_mysqlnd_debug_free_pub
-                as unsafe extern "C" fn(*mut MYSQLND_DEBUG) -> enum_func_status,
+               ,
         ),
     }
 };
@@ -1688,7 +1662,7 @@ pub unsafe extern "C" fn mysqlnd_debug_init(
     _zend_hash_init(
         &raw mut (*ret).function_profiles,
         0 as uint32_t,
-        Some(free_ptr as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(free_ptr),
         false,
     );
     (*ret).m = &raw mut mysqlnd_mysqlnd_debug_methods;
@@ -1720,9 +1694,7 @@ static mut mysqlnd_plugin_trace_log_plugin: st_mysqlnd_plugin_trace_log = unsafe
         methods: C2RustUnnamed_17 {
             trace_instance_init: Some(
                 mysqlnd_debug_init
-                    as unsafe extern "C" fn(
-                        *mut *const ::core::ffi::c_char,
-                    ) -> *mut MYSQLND_DEBUG,
+                   ,
             ),
         },
     }

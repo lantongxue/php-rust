@@ -2174,42 +2174,27 @@ pub static mut mysqlnd_mysqlnd_object_factory_methods: st_mysqlnd_object_factory
     st_mysqlnd_object_factory_methods {
         get_connection: Some(
             mysqlnd_mysqlnd_object_factory_get_connection_pub
-                as unsafe extern "C" fn(
-                    *mut st_mysqlnd_object_factory_methods,
-                    bool,
-                ) -> *mut MYSQLND,
+               ,
         ),
         clone_connection_object: Some(
             mysqlnd_mysqlnd_object_factory_clone_connection_object_pub
-                as unsafe extern "C" fn(*mut MYSQLND) -> *mut MYSQLND,
+               ,
         ),
         get_prepared_statement: Some(
             mysqlnd_mysqlnd_object_factory_get_prepared_statement_pub
-                as unsafe extern "C" fn(*mut MYSQLND_CONN_DATA) -> *mut MYSQLND_STMT,
+               ,
         ),
         get_protocol_frame_codec: Some(
             mysqlnd_mysqlnd_object_factory_get_pfc_pub
-                as unsafe extern "C" fn(
-                    bool,
-                    *mut MYSQLND_STATS,
-                    *mut MYSQLND_ERROR_INFO,
-                ) -> *mut MYSQLND_PFC,
+               ,
         ),
         get_vio: Some(
             mysqlnd_mysqlnd_object_factory_get_vio_pub
-                as unsafe extern "C" fn(
-                    bool,
-                    *mut MYSQLND_STATS,
-                    *mut MYSQLND_ERROR_INFO,
-                ) -> *mut MYSQLND_VIO,
+               ,
         ),
         get_protocol_payload_decoder_factory: Some(
             mysqlnd_mysqlnd_object_factory_get_protocol_payload_decoder_factory_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_CONN_DATA,
-                    bool,
-                )
-                    -> *mut MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY,
+               ,
         ),
     }
 };

@@ -972,25 +972,19 @@ static mut sodium_algo_argon2i: php_password_algo = unsafe {
         name: b"argon2i\0" as *const u8 as *const ::core::ffi::c_char,
         hash: Some(
             php_sodium_argon2i_hash
-                as unsafe extern "C" fn(
-                    *const zend_string,
-                    *mut zend_array,
-                ) -> *mut zend_string,
+               ,
         ),
         verify: Some(
             php_sodium_argon2_verify
-                as unsafe extern "C" fn(*const zend_string, *const zend_string) -> bool,
+               ,
         ),
         needs_rehash: Some(
             php_sodium_argon2_needs_rehash
-                as unsafe extern "C" fn(*const zend_string, *mut zend_array) -> bool,
+               ,
         ),
         get_info: Some(
             php_sodium_argon2_get_info
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *const zend_string,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         valid: None,
     }
@@ -1006,25 +1000,19 @@ static mut sodium_algo_argon2id: php_password_algo = unsafe {
         name: b"argon2id\0" as *const u8 as *const ::core::ffi::c_char,
         hash: Some(
             php_sodium_argon2id_hash
-                as unsafe extern "C" fn(
-                    *const zend_string,
-                    *mut zend_array,
-                ) -> *mut zend_string,
+               ,
         ),
         verify: Some(
             php_sodium_argon2_verify
-                as unsafe extern "C" fn(*const zend_string, *const zend_string) -> bool,
+               ,
         ),
         needs_rehash: Some(
             php_sodium_argon2_needs_rehash
-                as unsafe extern "C" fn(*const zend_string, *mut zend_array) -> bool,
+               ,
         ),
         get_info: Some(
             php_sodium_argon2_get_info
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *const zend_string,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         valid: None,
     }

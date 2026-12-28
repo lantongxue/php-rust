@@ -375,15 +375,11 @@ pub static mut php_random_algo_user: php_random_algo = unsafe {
     _php_random_algo {
         state_size: ::core::mem::size_of::<php_random_status_state_user>() as size_t,
         generate: Some(
-            generate as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> php_random_result,
+            generate,
         ),
         range: Some(
             range
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    zend_long,
-                    zend_long,
-                ) -> zend_long,
+               ,
         ),
         serialize: None,
         unserialize: None,

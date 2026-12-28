@@ -2137,19 +2137,11 @@ static mut descriptors_sockaddr_in: [field_descriptor; 4] = unsafe {
             field_offset: 0 as size_t,
             from_zval: Some(
                 from_zval_write_sa_family
-                    as unsafe extern "C" fn(
-                        *const zval,
-                        *mut ::core::ffi::c_char,
-                        *mut ser_context,
-                    ) -> (),
+                   ,
             ),
             to_zval: Some(
                 to_zval_read_sa_family
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_char,
-                        *mut zval,
-                        *mut res_context,
-                    ) -> (),
+                   ,
             ),
         },
         field_descriptor {
@@ -2160,19 +2152,11 @@ static mut descriptors_sockaddr_in: [field_descriptor; 4] = unsafe {
             field_offset: 4 as size_t,
             from_zval: Some(
                 from_zval_write_sin_addr
-                    as unsafe extern "C" fn(
-                        *const zval,
-                        *mut ::core::ffi::c_char,
-                        *mut ser_context,
-                    ) -> (),
+                   ,
             ),
             to_zval: Some(
                 to_zval_read_sin_addr
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_char,
-                        *mut zval,
-                        *mut res_context,
-                    ) -> (),
+                   ,
             ),
         },
         field_descriptor {
@@ -2183,19 +2167,11 @@ static mut descriptors_sockaddr_in: [field_descriptor; 4] = unsafe {
             field_offset: 2 as size_t,
             from_zval: Some(
                 from_zval_write_net_uint16
-                    as unsafe extern "C" fn(
-                        *const zval,
-                        *mut ::core::ffi::c_char,
-                        *mut ser_context,
-                    ) -> (),
+                   ,
             ),
             to_zval: Some(
                 to_zval_read_net_uint16
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_char,
-                        *mut zval,
-                        *mut res_context,
-                    ) -> (),
+                   ,
             ),
         },
         field_descriptor {
@@ -2329,19 +2305,11 @@ static mut descriptors_sockaddr_in6: [field_descriptor; 6] = unsafe {
             field_offset: 0 as size_t,
             from_zval: Some(
                 from_zval_write_sa_family
-                    as unsafe extern "C" fn(
-                        *const zval,
-                        *mut ::core::ffi::c_char,
-                        *mut ser_context,
-                    ) -> (),
+                   ,
             ),
             to_zval: Some(
                 to_zval_read_sa_family
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_char,
-                        *mut zval,
-                        *mut res_context,
-                    ) -> (),
+                   ,
             ),
         },
         field_descriptor {
@@ -2352,19 +2320,11 @@ static mut descriptors_sockaddr_in6: [field_descriptor; 6] = unsafe {
             field_offset: 8 as size_t,
             from_zval: Some(
                 from_zval_write_sin6_addr
-                    as unsafe extern "C" fn(
-                        *const zval,
-                        *mut ::core::ffi::c_char,
-                        *mut ser_context,
-                    ) -> (),
+                   ,
             ),
             to_zval: Some(
                 to_zval_read_sin6_addr
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_char,
-                        *mut zval,
-                        *mut res_context,
-                    ) -> (),
+                   ,
             ),
         },
         field_descriptor {
@@ -2375,19 +2335,11 @@ static mut descriptors_sockaddr_in6: [field_descriptor; 6] = unsafe {
             field_offset: 2 as size_t,
             from_zval: Some(
                 from_zval_write_net_uint16
-                    as unsafe extern "C" fn(
-                        *const zval,
-                        *mut ::core::ffi::c_char,
-                        *mut ser_context,
-                    ) -> (),
+                   ,
             ),
             to_zval: Some(
                 to_zval_read_net_uint16
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_char,
-                        *mut zval,
-                        *mut res_context,
-                    ) -> (),
+                   ,
             ),
         },
         field_descriptor {
@@ -2398,19 +2350,11 @@ static mut descriptors_sockaddr_in6: [field_descriptor; 6] = unsafe {
             field_offset: 4 as size_t,
             from_zval: Some(
                 from_zval_write_uint32
-                    as unsafe extern "C" fn(
-                        *const zval,
-                        *mut ::core::ffi::c_char,
-                        *mut ser_context,
-                    ) -> (),
+                   ,
             ),
             to_zval: Some(
                 to_zval_read_uint32
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_char,
-                        *mut zval,
-                        *mut res_context,
-                    ) -> (),
+                   ,
             ),
         },
         field_descriptor {
@@ -2421,19 +2365,11 @@ static mut descriptors_sockaddr_in6: [field_descriptor; 6] = unsafe {
             field_offset: 24 as size_t,
             from_zval: Some(
                 from_zval_write_uint32
-                    as unsafe extern "C" fn(
-                        *const zval,
-                        *mut ::core::ffi::c_char,
-                        *mut ser_context,
-                    ) -> (),
+                   ,
             ),
             to_zval: Some(
                 to_zval_read_uint32
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_char,
-                        *mut zval,
-                        *mut res_context,
-                    ) -> (),
+                   ,
             ),
         },
         field_descriptor {
@@ -2550,19 +2486,11 @@ static mut descriptors_sockaddr_un: [field_descriptor; 3] = unsafe {
             field_offset: 0 as size_t,
             from_zval: Some(
                 from_zval_write_sa_family
-                    as unsafe extern "C" fn(
-                        *const zval,
-                        *mut ::core::ffi::c_char,
-                        *mut ser_context,
-                    ) -> (),
+                   ,
             ),
             to_zval: Some(
                 to_zval_read_sa_family
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_char,
-                        *mut zval,
-                        *mut res_context,
-                    ) -> (),
+                   ,
             ),
         },
         field_descriptor {
@@ -2573,19 +2501,11 @@ static mut descriptors_sockaddr_un: [field_descriptor; 3] = unsafe {
             field_offset: 0 as size_t,
             from_zval: Some(
                 from_zval_write_sun_path
-                    as unsafe extern "C" fn(
-                        *const zval,
-                        *mut ::core::ffi::c_char,
-                        *mut ser_context,
-                    ) -> (),
+                   ,
             ),
             to_zval: Some(
                 to_zval_read_sun_path
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_char,
-                        *mut zval,
-                        *mut res_context,
-                    ) -> (),
+                   ,
             ),
         },
         field_descriptor {
@@ -2843,11 +2763,7 @@ unsafe extern "C" fn from_zval_write_control(
                 field_offset: 0 as size_t,
                 from_zval: Some(
                     from_zval_write_int
-                        as unsafe extern "C" fn(
-                            *const zval,
-                            *mut ::core::ffi::c_char,
-                            *mut ser_context,
-                        ) -> (),
+                       ,
                 ),
                 to_zval: None,
             },
@@ -2871,11 +2787,7 @@ unsafe extern "C" fn from_zval_write_control(
                 field_offset: 0 as size_t,
                 from_zval: Some(
                     from_zval_write_int
-                        as unsafe extern "C" fn(
-                            *const zval,
-                            *mut ::core::ffi::c_char,
-                            *mut ser_context,
-                        ) -> (),
+                       ,
                 ),
                 to_zval: None,
             },
@@ -3223,11 +3135,7 @@ unsafe extern "C" fn to_zval_read_control(
                 from_zval: None,
                 to_zval: Some(
                     to_zval_read_int
-                        as unsafe extern "C" fn(
-                            *const ::core::ffi::c_char,
-                            *mut zval,
-                            *mut res_context,
-                        ) -> (),
+                       ,
                 ),
             },
             field_descriptor {
@@ -3239,11 +3147,7 @@ unsafe extern "C" fn to_zval_read_control(
                 from_zval: None,
                 to_zval: Some(
                     to_zval_read_int
-                        as unsafe extern "C" fn(
-                            *const ::core::ffi::c_char,
-                            *mut zval,
-                            *mut res_context,
-                        ) -> (),
+                       ,
                 ),
             },
             field_descriptor {
@@ -3255,11 +3159,7 @@ unsafe extern "C" fn to_zval_read_control(
                 from_zval: None,
                 to_zval: Some(
                     to_zval_read_cmsg_data
-                        as unsafe extern "C" fn(
-                            *const ::core::ffi::c_char,
-                            *mut zval,
-                            *mut res_context,
-                        ) -> (),
+                       ,
                 ),
             },
             field_descriptor {
@@ -3474,12 +3374,7 @@ unsafe extern "C" fn from_zval_write_iov_array(
         arr,
         Some(
             from_zval_write_iov_array_aux
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    ::core::ffi::c_uint,
-                    *mut *mut ::core::ffi::c_void,
-                    *mut ser_context,
-                ) -> (),
+               ,
         ),
         &raw mut msg as *mut *mut ::core::ffi::c_void,
         ctx,
@@ -3522,11 +3417,7 @@ pub unsafe extern "C" fn from_zval_write_msghdr_send(
                 field_offset: 0 as size_t,
                 from_zval: Some(
                     from_zval_write_name
-                        as unsafe extern "C" fn(
-                            *const zval,
-                            *mut ::core::ffi::c_char,
-                            *mut ser_context,
-                        ) -> (),
+                       ,
                 ),
                 to_zval: None,
             },
@@ -3538,11 +3429,7 @@ pub unsafe extern "C" fn from_zval_write_msghdr_send(
                 field_offset: 0 as size_t,
                 from_zval: Some(
                     from_zval_write_iov_array
-                        as unsafe extern "C" fn(
-                            *const zval,
-                            *mut ::core::ffi::c_char,
-                            *mut ser_context,
-                        ) -> (),
+                       ,
                 ),
                 to_zval: None,
             },
@@ -3554,11 +3441,7 @@ pub unsafe extern "C" fn from_zval_write_msghdr_send(
                 field_offset: 0 as size_t,
                 from_zval: Some(
                     from_zval_write_control_array
-                        as unsafe extern "C" fn(
-                            *const zval,
-                            *mut ::core::ffi::c_char,
-                            *mut ser_context,
-                        ) -> (),
+                       ,
                 ),
                 to_zval: None,
             },
@@ -3595,11 +3478,7 @@ pub unsafe extern "C" fn from_zval_write_msghdr_recv(
                 field_offset: 0 as size_t,
                 from_zval: Some(
                     from_zval_write_name
-                        as unsafe extern "C" fn(
-                            *const zval,
-                            *mut ::core::ffi::c_char,
-                            *mut ser_context,
-                        ) -> (),
+                       ,
                 ),
                 to_zval: None,
             },
@@ -3611,11 +3490,7 @@ pub unsafe extern "C" fn from_zval_write_msghdr_recv(
                 field_offset: 0 as size_t,
                 from_zval: Some(
                     from_zval_write_msghdr_buffer_size
-                        as unsafe extern "C" fn(
-                            *const zval,
-                            *mut ::core::ffi::c_char,
-                            *mut ser_context,
-                        ) -> (),
+                       ,
                 ),
                 to_zval: None,
             },
@@ -3627,11 +3502,7 @@ pub unsafe extern "C" fn from_zval_write_msghdr_recv(
                 field_offset: 0 as size_t,
                 from_zval: Some(
                     from_zval_write_controllen
-                        as unsafe extern "C" fn(
-                            *const zval,
-                            *mut ::core::ffi::c_char,
-                            *mut ser_context,
-                        ) -> (),
+                       ,
                 ),
                 to_zval: None,
             },
@@ -3791,11 +3662,7 @@ pub unsafe extern "C" fn to_zval_read_msghdr(
                 from_zval: None,
                 to_zval: Some(
                     to_zval_read_name
-                        as unsafe extern "C" fn(
-                            *const ::core::ffi::c_char,
-                            *mut zval,
-                            *mut res_context,
-                        ) -> (),
+                       ,
                 ),
             },
             field_descriptor {
@@ -3807,11 +3674,7 @@ pub unsafe extern "C" fn to_zval_read_msghdr(
                 from_zval: None,
                 to_zval: Some(
                     to_zval_read_control_array
-                        as unsafe extern "C" fn(
-                            *const ::core::ffi::c_char,
-                            *mut zval,
-                            *mut res_context,
-                        ) -> (),
+                       ,
                 ),
             },
             field_descriptor {
@@ -3823,11 +3686,7 @@ pub unsafe extern "C" fn to_zval_read_msghdr(
                 from_zval: None,
                 to_zval: Some(
                     to_zval_read_iov
-                        as unsafe extern "C" fn(
-                            *const ::core::ffi::c_char,
-                            *mut zval,
-                            *mut res_context,
-                        ) -> (),
+                       ,
                 ),
             },
             field_descriptor {
@@ -3839,11 +3698,7 @@ pub unsafe extern "C" fn to_zval_read_msghdr(
                 from_zval: None,
                 to_zval: Some(
                     to_zval_read_int
-                        as unsafe extern "C" fn(
-                            *const ::core::ffi::c_char,
-                            *mut zval,
-                            *mut res_context,
-                        ) -> (),
+                       ,
                 ),
             },
             field_descriptor {
@@ -3928,19 +3783,11 @@ static mut descriptors_in6_pktinfo: [field_descriptor; 3] = unsafe {
             field_offset: 0 as size_t,
             from_zval: Some(
                 from_zval_write_sin6_addr
-                    as unsafe extern "C" fn(
-                        *const zval,
-                        *mut ::core::ffi::c_char,
-                        *mut ser_context,
-                    ) -> (),
+                   ,
             ),
             to_zval: Some(
                 to_zval_read_sin6_addr
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_char,
-                        *mut zval,
-                        *mut res_context,
-                    ) -> (),
+                   ,
             ),
         },
         field_descriptor {
@@ -3951,19 +3798,11 @@ static mut descriptors_in6_pktinfo: [field_descriptor; 3] = unsafe {
             field_offset: 16 as size_t,
             from_zval: Some(
                 from_zval_write_ifindex
-                    as unsafe extern "C" fn(
-                        *const zval,
-                        *mut ::core::ffi::c_char,
-                        *mut ser_context,
-                    ) -> (),
+                   ,
             ),
             to_zval: Some(
                 to_zval_read_unsigned
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_char,
-                        *mut zval,
-                        *mut res_context,
-                    ) -> (),
+                   ,
             ),
         },
         field_descriptor {
@@ -4024,19 +3863,11 @@ static mut descriptors_ucred: [field_descriptor; 4] = unsafe {
             field_offset: 0 as size_t,
             from_zval: Some(
                 from_zval_write_pid_t
-                    as unsafe extern "C" fn(
-                        *const zval,
-                        *mut ::core::ffi::c_char,
-                        *mut ser_context,
-                    ) -> (),
+                   ,
             ),
             to_zval: Some(
                 to_zval_read_pid_t
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_char,
-                        *mut zval,
-                        *mut res_context,
-                    ) -> (),
+                   ,
             ),
         },
         field_descriptor {
@@ -4047,19 +3878,11 @@ static mut descriptors_ucred: [field_descriptor; 4] = unsafe {
             field_offset: 4 as size_t,
             from_zval: Some(
                 from_zval_write_uid_t
-                    as unsafe extern "C" fn(
-                        *const zval,
-                        *mut ::core::ffi::c_char,
-                        *mut ser_context,
-                    ) -> (),
+                   ,
             ),
             to_zval: Some(
                 to_zval_read_uid_t
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_char,
-                        *mut zval,
-                        *mut res_context,
-                    ) -> (),
+                   ,
             ),
         },
         field_descriptor {
@@ -4070,19 +3893,11 @@ static mut descriptors_ucred: [field_descriptor; 4] = unsafe {
             field_offset: 8 as size_t,
             from_zval: Some(
                 from_zval_write_uid_t
-                    as unsafe extern "C" fn(
-                        *const zval,
-                        *mut ::core::ffi::c_char,
-                        *mut ser_context,
-                    ) -> (),
+                   ,
             ),
             to_zval: Some(
                 to_zval_read_uid_t
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_char,
-                        *mut zval,
-                        *mut res_context,
-                    ) -> (),
+                   ,
             ),
         },
         field_descriptor {
@@ -4241,12 +4056,7 @@ pub unsafe extern "C" fn from_zval_write_fd_array(
         arr,
         Some(
             from_zval_write_fd_array_aux
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    ::core::ffi::c_uint,
-                    *mut *mut ::core::ffi::c_void,
-                    *mut ser_context,
-                ) -> (),
+               ,
         ),
         &raw mut int_arr as *mut *mut ::core::ffi::c_void,
         ctx,
@@ -4469,7 +4279,7 @@ pub unsafe extern "C" fn from_zval_run_conversions(
         ::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t,
         Some(
             free_from_zval_allocation
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+               ,
         ),
         0 as ::core::ffi::c_uchar,
     );

@@ -3090,28 +3090,19 @@ pub static mut soap_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_soap
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_soap
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_startup_func: Some(
             zm_activate_soap
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_shutdown_func: None,
         info_func: Some(
-            zm_info_soap as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_soap,
         ),
         version: PHP_SOAP_VERSION.as_ptr(),
         globals_size: 0 as size_t,
@@ -3536,8 +3527,8 @@ pub unsafe extern "C" fn zm_startup_soap(
     soap_server_class_entry = register_class_SoapServer();
     (*soap_server_class_entry).c2rust_unnamed_0.create_object = Some(
         soap_server_object_create
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*soap_server_class_entry).default_object_handlers = &raw mut soap_server_object_handlers;
     memcpy(
         &raw mut soap_server_object_handlers as *mut ::core::ffi::c_void,
@@ -3546,8 +3537,8 @@ pub unsafe extern "C" fn zm_startup_soap(
     );
     soap_server_object_handlers.offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     soap_server_object_handlers.free_obj = Some(
-        soap_server_object_free as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        soap_server_object_free,
+    );
     soap_server_object_handlers.clone_obj = None;
     soap_fault_class_entry = register_class_SoapFault(zend_ce_exception);
     soap_param_class_entry = register_class_SoapParam();
@@ -3555,8 +3546,8 @@ pub unsafe extern "C" fn zm_startup_soap(
     soap_url_class_entry = register_class_Soap_Url();
     (*soap_url_class_entry).c2rust_unnamed_0.create_object = Some(
         soap_url_object_create
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*soap_url_class_entry).default_object_handlers = &raw mut soap_url_object_handlers;
     memcpy(
         &raw mut soap_url_object_handlers as *mut ::core::ffi::c_void,
@@ -3565,30 +3556,26 @@ pub unsafe extern "C" fn zm_startup_soap(
     );
     soap_url_object_handlers.offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     soap_url_object_handlers.free_obj = Some(
-        soap_url_object_free as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        soap_url_object_free,
+    );
     soap_url_object_handlers.get_constructor = Some(
         soap_url_object_get_constructor
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_function,
-    ) as zend_object_get_constructor_t;
+           ,
+    );
     soap_url_object_handlers.clone_obj = None;
     soap_url_object_handlers.cast_object = Some(
         soap_url_cast_object
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> zend_result,
-    ) as zend_object_cast_t;
+           ,
+    );
     soap_url_object_handlers.compare = Some(
         zend_objects_not_comparable
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
     soap_sdl_class_entry = register_class_Soap_Sdl();
     (*soap_sdl_class_entry).c2rust_unnamed_0.create_object = Some(
         soap_sdl_object_create
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*soap_sdl_class_entry).default_object_handlers = &raw mut soap_sdl_object_handlers;
     memcpy(
         &raw mut soap_sdl_object_handlers as *mut ::core::ffi::c_void,
@@ -3597,25 +3584,21 @@ pub unsafe extern "C" fn zm_startup_soap(
     );
     soap_sdl_object_handlers.offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     soap_sdl_object_handlers.free_obj = Some(
-        soap_sdl_object_free as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        soap_sdl_object_free,
+    );
     soap_sdl_object_handlers.get_constructor = Some(
         soap_sdl_object_get_constructor
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_function,
-    ) as zend_object_get_constructor_t;
+           ,
+    );
     soap_sdl_object_handlers.clone_obj = None;
     soap_url_object_handlers.cast_object = Some(
         soap_sdl_cast_object
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> zend_result,
-    ) as zend_object_cast_t;
+           ,
+    );
     soap_sdl_object_handlers.compare = Some(
         zend_objects_not_comparable
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
     register_soap_symbols(module_number);
     // Round 531: see above; in CLI mode the harness resets
     // zend_error_cb to cli_error_cb before each request, so the
@@ -3629,7 +3612,7 @@ pub unsafe extern "C" fn zm_startup_soap(
     // on the second request of a lib-test process). C runs
     // MINIT once, before Xdebug's RINIT ever installs its cb.
     if zend_error_cb.map(|f| f as usize)
-        != Some(soap_error_handler as unsafe extern "C" fn(::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string) -> () as usize)
+        != Some(soap_error_handler as usize)
         && zend_error_cb.map(|f| f as usize)
             != xdebug_new_error_cb.map(|f| f as usize)
     {
@@ -3637,21 +3620,9 @@ pub unsafe extern "C" fn zm_startup_soap(
     }
     zend_error_cb = Some(
         soap_error_handler
-            as unsafe extern "C" fn(
-                ::core::ffi::c_int,
-                *mut zend_string,
-                uint32_t,
-                *mut zend_string,
-            ) -> (),
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                ::core::ffi::c_int,
-                *mut zend_string,
-                uint32_t,
-                *mut zend_string,
-            ) -> (),
-        >;
+       ;
     // Round 531: persistent interned "en", created once (C MINIT
     // runs once; re-creating per request would leak/replace it).
     // Round 550: under the real startup path (phpdbg cleaning
@@ -5164,21 +5135,9 @@ unsafe extern "C" fn soap_create_typemap(
                     }
                     (*new_enc).to_xml = Some(
                         to_xml_user
-                            as unsafe extern "C" fn(
-                                encodeTypePtr,
-                                *mut zval,
-                                ::core::ffi::c_int,
-                                xmlNodePtr,
-                            ) -> xmlNodePtr,
+                           ,
                     )
-                        as Option<
-                            unsafe extern "C" fn(
-                                encodeTypePtr,
-                                *mut zval,
-                                ::core::ffi::c_int,
-                                xmlNodePtr,
-                            ) -> xmlNodePtr,
-                        >;
+                       ;
                 } else if php_zend_type_core::ptr_is_present((*enc).details.map.is_null())
                     && zval_get_type(&raw mut (*(*enc).details.map).to_xml)
                         as ::core::ffi::c_int != IS_UNDEF
@@ -5206,19 +5165,9 @@ unsafe extern "C" fn soap_create_typemap(
                     }
                     (*new_enc).to_zval = Some(
                         to_zval_user
-                            as unsafe extern "C" fn(
-                                *mut zval,
-                                encodeTypePtr,
-                                xmlNodePtr,
-                            ) -> *mut zval,
+                           ,
                     )
-                        as Option<
-                            unsafe extern "C" fn(
-                                *mut zval,
-                                encodeTypePtr,
-                                xmlNodePtr,
-                            ) -> *mut zval,
-                        >;
+                       ;
                 } else if php_zend_type_core::ptr_is_present((*enc).details.map.is_null())
                     && zval_get_type(&raw mut (*(*enc).details.map).to_zval)
                         as ::core::ffi::c_int != IS_UNDEF
@@ -5367,7 +5316,7 @@ unsafe extern "C" fn soap_create_typemap(
                     _zend_hash_init(
                         typemap,
                         0 as uint32_t,
-                        Some(delete_encoder as unsafe extern "C" fn(*mut zval) -> ()),
+                        Some(delete_encoder),
                         false,
                     );
                 }
@@ -22782,14 +22731,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 50 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut soap_globals as *mut ::core::ffi::c_void,
@@ -22797,10 +22739,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -22814,14 +22753,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"soap.wsdl_cache_dir\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateCacheDir
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 56 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut soap_globals as *mut ::core::ffi::c_void,
@@ -22840,14 +22772,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"soap.wsdl_cache_ttl\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 64 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut soap_globals as *mut ::core::ffi::c_void,
@@ -22866,14 +22791,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"soap.wsdl_cache\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateCacheMode
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 49 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut soap_globals as *mut ::core::ffi::c_void,
@@ -22892,14 +22810,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"soap.wsdl_cache_limit\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 72 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut soap_globals as *mut ::core::ffi::c_void,

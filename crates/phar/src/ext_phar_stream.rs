@@ -1194,48 +1194,29 @@ static mut phar_ops: php_stream_ops = unsafe {
     _php_stream_ops {
         write: Some(
             phar_stream_write
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> ssize_t,
+               ,
         ),
         read: Some(
             phar_stream_read
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *mut ::core::ffi::c_char,
-                    size_t,
-                ) -> ssize_t,
+               ,
         ),
         close: Some(
             phar_stream_close
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    ::core::ffi::c_int,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         flush: Some(
             phar_stream_flush
-                as unsafe extern "C" fn(*mut php_stream) -> ::core::ffi::c_int,
+               ,
         ),
         label: b"phar stream\0" as *const u8 as *const ::core::ffi::c_char,
         seek: Some(
             phar_stream_seek
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    zend_off_t,
-                    ::core::ffi::c_int,
-                    *mut zend_off_t,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         cast: None,
         stat: Some(
             phar_stream_stat
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *mut php_stream_statbuf,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         set_option: None,
     }
@@ -1244,76 +1225,34 @@ static mut phar_stream_wops: php_stream_wrapper_ops = unsafe {
     _php_stream_wrapper_ops {
         stream_opener: Some(
             phar_wrapper_open_url
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    *mut *mut zend_string,
-                    *mut php_stream_context,
-                ) -> *mut php_stream,
+               ,
         ),
         stream_closer: None,
         stream_stat: None,
         url_stat: Some(
             phar_wrapper_stat
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    *mut php_stream_statbuf,
-                    *mut php_stream_context,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         dir_opener: Some(
             phar_wrapper_open_dir
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    *mut *mut zend_string,
-                    *mut php_stream_context,
-                ) -> *mut php_stream,
+               ,
         ),
         label: b"phar\0" as *const u8 as *const ::core::ffi::c_char,
         unlink: Some(
             phar_wrapper_unlink
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    *mut php_stream_context,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         rename: Some(
             phar_wrapper_rename
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    *mut php_stream_context,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         stream_mkdir: Some(
             phar_wrapper_mkdir
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                    *mut php_stream_context,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         stream_rmdir: Some(
             phar_wrapper_rmdir
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    *mut php_stream_context,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         stream_metadata: None,
     }

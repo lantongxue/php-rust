@@ -59,21 +59,21 @@ pub unsafe extern "C" fn mysqlnd_create_read_buffer(count: size_t) -> *mut MYSQL
     ) as *mut MYSQLND_READ_BUFFER;
     DBG_ENTER(b"mysqlnd_create_read_buffer\0" as *const u8 as *const ::core::ffi::c_char);
     (*ret).is_empty = Some(
-        mysqlnd_read_buffer_is_empty as unsafe extern "C" fn(*const MYSQLND_READ_BUFFER) -> bool,
-    ) as Option<unsafe extern "C" fn(*const st_mysqlnd_read_buffer) -> bool>;
+        mysqlnd_read_buffer_is_empty,
+    );
     (*ret).read = Some(
         mysqlnd_read_buffer_read
-            as unsafe extern "C" fn(*mut MYSQLND_READ_BUFFER, size_t, *mut zend_uchar) -> (),
+           ,
     )
-        as Option<unsafe extern "C" fn(*mut st_mysqlnd_read_buffer, size_t, *mut zend_uchar) -> ()>;
+       ;
     (*ret).bytes_left = Some(
         mysqlnd_read_buffer_bytes_left
-            as unsafe extern "C" fn(*const MYSQLND_READ_BUFFER) -> size_t,
+           ,
     )
-        as Option<unsafe extern "C" fn(*const st_mysqlnd_read_buffer) -> size_t>;
+       ;
     (*ret).free_buffer =
-        Some(mysqlnd_read_buffer_free as unsafe extern "C" fn(*mut *mut MYSQLND_READ_BUFFER) -> ())
-            as Option<unsafe extern "C" fn(*mut *mut st_mysqlnd_read_buffer) -> ()>;
+        Some(mysqlnd_read_buffer_free)
+           ;
     (*ret).data = mysqlnd_allocator
         .m_emalloc
         .expect("non-null function pointer")(count) as *mut zend_uchar;

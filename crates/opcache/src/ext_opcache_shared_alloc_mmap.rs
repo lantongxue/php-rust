@@ -286,7 +286,7 @@ unsafe extern "C" fn find_preferred_mmap_base(
             Option<unsafe extern "C" fn(*mut zend_execute_data) -> ()>,
             uintptr_t,
         >(Some(
-            execute_ex as unsafe extern "C" fn(*mut zend_execute_data) -> (),
+            execute_ex,
         )) >= start
         {
             if last_free_addr.wrapping_add(requested_size as uintptr_t) <= start {
@@ -308,7 +308,7 @@ unsafe extern "C" fn find_preferred_mmap_base(
                 Option<unsafe extern "C" fn(*mut zend_execute_data) -> ()>,
                 uintptr_t,
             >(Some(
-                execute_ex as unsafe extern "C" fn(*mut zend_execute_data) -> (),
+                execute_ex,
             )) < end
             {
                 if last_candidate != MAP_FAILED as uintptr_t {
@@ -537,17 +537,12 @@ pub static mut zend_alloc_mmap_handlers: zend_shared_memory_handlers = unsafe {
     zend_shared_memory_handlers {
         create_segments: Some(
             create_segments
-                as unsafe extern "C" fn(
-                    size_t,
-                    *mut *mut *mut zend_shared_segment,
-                    *mut ::core::ffi::c_int,
-                    *mut *const ::core::ffi::c_char,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         detach_segment: Some(
-            detach_segment as unsafe extern "C" fn(*mut zend_shared_segment) -> ::core::ffi::c_int,
+            detach_segment,
         ),
-        segment_type_size: Some(segment_type_size as unsafe extern "C" fn() -> size_t),
+        segment_type_size: Some(segment_type_size),
     }
 };
 pub const MAP_HUGETLB: ::core::ffi::c_int = 0x40000 as ::core::ffi::c_int;

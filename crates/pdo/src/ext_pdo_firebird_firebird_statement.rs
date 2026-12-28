@@ -3681,72 +3681,44 @@ pub static mut firebird_stmt_methods: pdo_stmt_methods = unsafe {
     pdo_stmt_methods {
         dtor: Some(
             pdo_firebird_stmt_dtor
-                as unsafe extern "C" fn(*mut pdo_stmt_t) -> ::core::ffi::c_int,
+               ,
         ),
         executer: Some(
             pdo_firebird_stmt_execute
-                as unsafe extern "C" fn(*mut pdo_stmt_t) -> ::core::ffi::c_int,
+               ,
         ),
         fetcher: Some(
             pdo_firebird_stmt_fetch
-                as unsafe extern "C" fn(
-                    *mut pdo_stmt_t,
-                    pdo_fetch_orientation,
-                    zend_long,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         describer: Some(
             pdo_firebird_stmt_describe
-                as unsafe extern "C" fn(
-                    *mut pdo_stmt_t,
-                    ::core::ffi::c_int,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         get_col: Some(
             pdo_firebird_stmt_get_col
-                as unsafe extern "C" fn(
-                    *mut pdo_stmt_t,
-                    ::core::ffi::c_int,
-                    *mut zval,
-                    *mut pdo_param_type,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         param_hook: Some(
             pdo_firebird_stmt_param_hook
-                as unsafe extern "C" fn(
-                    *mut pdo_stmt_t,
-                    *mut pdo_bound_param_data,
-                    pdo_param_event,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         set_attribute: Some(
             pdo_firebird_stmt_set_attribute
-                as unsafe extern "C" fn(
-                    *mut pdo_stmt_t,
-                    zend_long,
-                    *mut zval,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         get_attribute: Some(
             pdo_firebird_stmt_get_attribute
-                as unsafe extern "C" fn(
-                    *mut pdo_stmt_t,
-                    zend_long,
-                    *mut zval,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         get_column_meta: Some(
             pdo_firebird_stmt_get_column_meta
-                as unsafe extern "C" fn(
-                    *mut pdo_stmt_t,
-                    zend_long,
-                    *mut zval,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         next_rowset: None,
         cursor_closer: Some(
             pdo_firebird_stmt_cursor_closer
-                as unsafe extern "C" fn(*mut pdo_stmt_t) -> ::core::ffi::c_int,
+               ,
         ),
     }
 };

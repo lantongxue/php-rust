@@ -1320,70 +1320,39 @@ pub static mut ps_mod_redis: ps_module = unsafe {
         s_name: b"redis\0" as *const u8 as *const ::core::ffi::c_char,
         s_open: Some(
             ps_open_redis
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                ) -> zend_result,
+               ,
         ),
         s_close: Some(
             ps_close_redis
-                as unsafe extern "C" fn(*mut *mut ::core::ffi::c_void) -> zend_result,
+               ,
         ),
         s_read: Some(
             ps_read_redis
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_void,
-                    *mut zend_string,
-                    *mut *mut zend_string,
-                    zend_long,
-                ) -> zend_result,
+               ,
         ),
         s_write: Some(
             ps_write_redis
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_void,
-                    *mut zend_string,
-                    *mut zend_string,
-                    zend_long,
-                ) -> zend_result,
+               ,
         ),
         s_destroy: Some(
             ps_delete_redis
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_void,
-                    *mut zend_string,
-                ) -> zend_result,
+               ,
         ),
         s_gc: Some(
             ps_gc_redis
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_void,
-                    zend_long,
-                    *mut zend_long,
-                ) -> zend_long,
+               ,
         ),
         s_create_sid: Some(
             ps_create_sid_redis
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_void,
-                ) -> *mut zend_string,
+               ,
         ),
         s_validate_sid: Some(
             ps_validate_sid_redis
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_void,
-                    *mut zend_string,
-                ) -> zend_result,
+               ,
         ),
         s_update_timestamp: Some(
             ps_update_timestamp_redis
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_void,
-                    *mut zend_string,
-                    *mut zend_string,
-                    zend_long,
-                ) -> zend_result,
+               ,
         ),
     }
 };
@@ -1393,70 +1362,39 @@ pub static mut ps_mod_redis_cluster: ps_module = unsafe {
         s_name: b"rediscluster\0" as *const u8 as *const ::core::ffi::c_char,
         s_open: Some(
             ps_open_rediscluster
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                ) -> zend_result,
+               ,
         ),
         s_close: Some(
             ps_close_rediscluster
-                as unsafe extern "C" fn(*mut *mut ::core::ffi::c_void) -> zend_result,
+               ,
         ),
         s_read: Some(
             ps_read_rediscluster
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_void,
-                    *mut zend_string,
-                    *mut *mut zend_string,
-                    zend_long,
-                ) -> zend_result,
+               ,
         ),
         s_write: Some(
             ps_write_rediscluster
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_void,
-                    *mut zend_string,
-                    *mut zend_string,
-                    zend_long,
-                ) -> zend_result,
+               ,
         ),
         s_destroy: Some(
             ps_delete_rediscluster
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_void,
-                    *mut zend_string,
-                ) -> zend_result,
+               ,
         ),
         s_gc: Some(
             ps_gc_rediscluster
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_void,
-                    zend_long,
-                    *mut zend_long,
-                ) -> zend_long,
+               ,
         ),
         s_create_sid: Some(
             ps_create_sid_rediscluster
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_void,
-                ) -> *mut zend_string,
+               ,
         ),
         s_validate_sid: Some(
             ps_validate_sid_rediscluster
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_void,
-                    *mut zend_string,
-                ) -> zend_result,
+               ,
         ),
         s_update_timestamp: Some(
             ps_update_timestamp_rediscluster
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_void,
-                    *mut zend_string,
-                    *mut zend_string,
-                    zend_long,
-                ) -> zend_result,
+               ,
         ),
     }
 };

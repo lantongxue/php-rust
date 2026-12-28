@@ -1773,30 +1773,18 @@ unsafe extern "C" fn mysqlnd_local_infile_end(mut ptr: *mut ::core::ffi::c_void)
 pub unsafe extern "C" fn mysqlnd_local_infile_default(mut conn: *mut MYSQLND_CONN_DATA) {
     (*conn).infile.local_infile_init = Some(
         mysqlnd_local_infile_init
-            as unsafe extern "C" fn(
-                *mut *mut ::core::ffi::c_void,
-                *const ::core::ffi::c_char,
-            ) -> ::core::ffi::c_int,
-    ) as func_mysqlnd_local_infile__init;
+           ,
+    );
     (*conn).infile.local_infile_read = Some(
         mysqlnd_local_infile_read
-            as unsafe extern "C" fn(
-                *mut ::core::ffi::c_void,
-                *mut zend_uchar,
-                ::core::ffi::c_uint,
-            ) -> ::core::ffi::c_int,
-    ) as func_mysqlnd_local_infile__read;
+           ,
+    );
     (*conn).infile.local_infile_error = Some(
         mysqlnd_local_infile_error
-            as unsafe extern "C" fn(
-                *mut ::core::ffi::c_void,
-                *mut ::core::ffi::c_char,
-                ::core::ffi::c_uint,
-            ) -> ::core::ffi::c_int,
-    ) as func_mysqlnd_local_infile__error;
+           ,
+    );
     (*conn).infile.local_infile_end =
-        Some(mysqlnd_local_infile_end as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ())
-            as func_mysqlnd_local_infile__end;
+        Some(mysqlnd_local_infile_end);
 }
 static mut lost_conn: *const ::core::ffi::c_char =
     b"Lost connection to MySQL server during LOAD DATA of a local file\0" as *const u8

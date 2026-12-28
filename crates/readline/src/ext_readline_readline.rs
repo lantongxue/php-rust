@@ -880,28 +880,19 @@ pub static mut readline_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_readline
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_readline
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_startup_func: None,
         request_shutdown_func: Some(
             zm_deactivate_readline
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         info_func: Some(
-            zm_info_readline as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_readline,
         ),
         version: PHP_READLINE_VERSION.as_ptr(),
         globals_size: 0 as size_t,
@@ -1678,10 +1669,7 @@ pub unsafe extern "C" fn php_readline_completion_cb(
                     text,
                     Some(
                         _readline_command_generator
-                            as unsafe extern "C" fn(
-                                *const ::core::ffi::c_char,
-                                ::core::ffi::c_int,
-                            ) -> *mut ::core::ffi::c_char,
+                           ,
                     ),
                 );
             } else {
@@ -1751,12 +1739,8 @@ pub unsafe extern "C" fn zif_readline_completion_function(
     }
     rl_attempted_completion_function = Some(
         php_readline_completion_cb
-            as unsafe extern "C" fn(
-                *const ::core::ffi::c_char,
-                ::core::ffi::c_int,
-                ::core::ffi::c_int,
-            ) -> *mut *mut ::core::ffi::c_char,
-    ) as Option<rl_completion_func_t>;
+           ,
+    );
     if rl_attempted_completion_function.is_none() {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
@@ -1852,7 +1836,7 @@ pub unsafe extern "C" fn zif_readline_callback_handler_install(
         prompt,
         Some(
             php_rl_callback_handler
-                as unsafe extern "C" fn(*mut ::core::ffi::c_char) -> (),
+               ,
         ),
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;

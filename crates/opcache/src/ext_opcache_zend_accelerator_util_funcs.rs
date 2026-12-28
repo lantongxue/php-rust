@@ -691,13 +691,13 @@ pub unsafe extern "C" fn create_persistent_script() -> *mut zend_persistent_scri
     _zend_hash_init(
         &raw mut (*persistent_script).script.function_table,
         0 as uint32_t,
-        Some(zend_function_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(zend_function_dtor),
         false,
     );
     _zend_hash_init(
         &raw mut (*persistent_script).script.class_table,
         0 as uint32_t,
-        Some(destroy_zend_class as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(destroy_zend_class),
         false,
     );
     return persistent_script;

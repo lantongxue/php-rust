@@ -3608,116 +3608,86 @@ pub static mut mysqlnd_mysqlnd_res_methods: st_mysqlnd_res_methods = unsafe {
     st_mysqlnd_res_methods {
         fetch_row: Some(
             mysqlnd_mysqlnd_res_fetch_row_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_RES,
-                    *mut *mut zval,
-                    ::core::ffi::c_uint,
-                    *mut bool,
-                ) -> enum_func_status,
+               ,
         ),
         use_result: Some(
             mysqlnd_mysqlnd_res_use_result_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_RES,
-                    *mut MYSQLND_STMT_DATA,
-                ) -> *mut MYSQLND_RES,
+               ,
         ),
         store_result: Some(
             mysqlnd_mysqlnd_res_store_result_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_RES,
-                    *mut MYSQLND_CONN_DATA,
-                    *mut MYSQLND_STMT_DATA,
-                ) -> *mut MYSQLND_RES,
+               ,
         ),
         fetch_into: Some(
             mysqlnd_mysqlnd_res_fetch_into_pub
-                as unsafe extern "C" fn(*mut MYSQLND_RES, ::core::ffi::c_uint, *mut zval) -> (),
+               ,
         ),
         fetch_row_c: Some(
             mysqlnd_mysqlnd_res_fetch_row_c_pub
-                as unsafe extern "C" fn(*mut MYSQLND_RES) -> MYSQLND_ROW_C,
+               ,
         ),
         num_rows: Some(
             mysqlnd_mysqlnd_res_num_rows_pub
-                as unsafe extern "C" fn(*const MYSQLND_RES) -> uint64_t,
+               ,
         ),
         num_fields: Some(
             mysqlnd_mysqlnd_res_num_fields_pub
-                as unsafe extern "C" fn(*const MYSQLND_RES) -> ::core::ffi::c_uint,
+               ,
         ),
         skip_result: Some(
-            mysqlnd_mysqlnd_res_skip_result_pub as unsafe extern "C" fn(*mut MYSQLND_RES) -> (),
+            mysqlnd_mysqlnd_res_skip_result_pub,
         ),
         seek_data: Some(
             mysqlnd_mysqlnd_res_data_seek_pub
-                as unsafe extern "C" fn(*mut MYSQLND_RES, uint64_t) -> enum_func_status,
+               ,
         ),
         seek_field: Some(
             mysqlnd_mysqlnd_res_field_seek_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_RES,
-                    MYSQLND_FIELD_OFFSET,
-                ) -> MYSQLND_FIELD_OFFSET,
+               ,
         ),
         field_tell: Some(
             mysqlnd_mysqlnd_res_field_tell_pub
-                as unsafe extern "C" fn(*const MYSQLND_RES) -> MYSQLND_FIELD_OFFSET,
+               ,
         ),
         fetch_field: Some(
             mysqlnd_mysqlnd_res_fetch_field_pub
-                as unsafe extern "C" fn(*mut MYSQLND_RES) -> *const MYSQLND_FIELD,
+               ,
         ),
         fetch_field_direct: Some(
             mysqlnd_mysqlnd_res_fetch_field_direct_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_RES,
-                    MYSQLND_FIELD_OFFSET,
-                ) -> *const MYSQLND_FIELD,
+               ,
         ),
         fetch_fields: Some(
             mysqlnd_mysqlnd_res_fetch_fields_pub
-                as unsafe extern "C" fn(*mut MYSQLND_RES) -> *const MYSQLND_FIELD,
+               ,
         ),
         read_result_metadata: Some(
             mysqlnd_mysqlnd_res_read_result_metadata_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_RES,
-                    *mut MYSQLND_CONN_DATA,
-                ) -> enum_func_status,
+               ,
         ),
         fetch_lengths: Some(
             mysqlnd_mysqlnd_res_fetch_lengths_pub
-                as unsafe extern "C" fn(*const MYSQLND_RES) -> *const size_t,
+               ,
         ),
         store_result_fetch_data: Some(
             mysqlnd_mysqlnd_res_store_result_fetch_data_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_CONN_DATA,
-                    *mut MYSQLND_RES,
-                    *mut MYSQLND_RES_METADATA,
-                    *mut *mut MYSQLND_ROW_BUFFER,
-                    bool,
-                ) -> enum_func_status,
+               ,
         ),
         free_result_buffers: Some(
             mysqlnd_mysqlnd_res_free_result_buffers_pub
-                as unsafe extern "C" fn(*mut MYSQLND_RES) -> (),
+               ,
         ),
         free_result: Some(
             mysqlnd_mysqlnd_res_free_result_pub
-                as unsafe extern "C" fn(*mut MYSQLND_RES, bool) -> enum_func_status,
+               ,
         ),
         free_result_contents: Some(
             mysqlnd_mysqlnd_res_free_result_contents_internal_pub
-                as unsafe extern "C" fn(*mut MYSQLND_RES) -> (),
+               ,
         ),
         result_meta_init: Some(
             mysqlnd_result_meta_init
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_RES,
-                    ::core::ffi::c_uint,
-                ) -> *mut MYSQLND_RES_METADATA,
+               ,
         ),
         unused1: NULL,
         unused2: NULL,
@@ -3731,25 +3701,20 @@ pub static mut mysqlnd_mysqlnd_result_unbuffered_methods: st_mysqlnd_result_unbu
     st_mysqlnd_result_unbuffered_methods {
         fetch_row: Some(
             mysqlnd_mysqlnd_result_unbuffered_fetch_row_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_RES,
-                    *mut *mut zval,
-                    ::core::ffi::c_uint,
-                    *mut bool,
-                ) -> enum_func_status,
+               ,
         ),
         row_decoder: None,
         num_rows: Some(
             mysqlnd_mysqlnd_result_unbuffered_num_rows_pub
-                as unsafe extern "C" fn(*const MYSQLND_RES_UNBUFFERED) -> uint64_t,
+               ,
         ),
         fetch_lengths: Some(
             mysqlnd_mysqlnd_result_unbuffered_fetch_lengths_pub
-                as unsafe extern "C" fn(*const MYSQLND_RES_UNBUFFERED) -> *const size_t,
+               ,
         ),
         free_result: Some(
             mysqlnd_mysqlnd_result_unbuffered_free_result_pub
-                as unsafe extern "C" fn(*mut MYSQLND_RES_UNBUFFERED, *mut MYSQLND_STATS) -> (),
+               ,
         ),
     }
 };
@@ -3758,29 +3723,24 @@ pub static mut mysqlnd_mysqlnd_result_buffered_methods: st_mysqlnd_result_buffer
     st_mysqlnd_result_buffered_methods {
         fetch_row: Some(
             mysqlnd_mysqlnd_result_buffered_fetch_row_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_RES,
-                    *mut *mut zval,
-                    ::core::ffi::c_uint,
-                    *mut bool,
-                ) -> enum_func_status,
+               ,
         ),
         row_decoder: None,
         num_rows: Some(
             mysqlnd_mysqlnd_result_buffered_num_rows_pub
-                as unsafe extern "C" fn(*const MYSQLND_RES_BUFFERED) -> uint64_t,
+               ,
         ),
         fetch_lengths: Some(
             mysqlnd_mysqlnd_result_buffered_fetch_lengths_pub
-                as unsafe extern "C" fn(*const MYSQLND_RES_BUFFERED) -> *const size_t,
+               ,
         ),
         data_seek: Some(
             mysqlnd_mysqlnd_result_buffered_data_seek_pub
-                as unsafe extern "C" fn(*mut MYSQLND_RES_BUFFERED, uint64_t) -> enum_func_status,
+               ,
         ),
         free_result: Some(
             mysqlnd_mysqlnd_result_buffered_free_result_pub
-                as unsafe extern "C" fn(*mut MYSQLND_RES_BUFFERED) -> (),
+               ,
         ),
     }
 };
@@ -3849,29 +3809,15 @@ pub unsafe extern "C" fn mysqlnd_result_unbuffered_init(
     if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         (*ret).m.row_decoder = Some(
             php_mysqlnd_rowp_read_binary_protocol
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_ROW_BUFFER,
-                    *mut zval,
-                    ::core::ffi::c_uint,
-                    *const MYSQLND_FIELD,
-                    bool,
-                    *mut MYSQLND_STATS,
-                ) -> enum_func_status,
-        ) as func_mysqlnd_res__row_decoder;
+               ,
+        );
         (*ret).m.fetch_lengths = None;
         (*ret).lengths = ::core::ptr::null_mut::<size_t>();
     } else {
         (*ret).m.row_decoder = Some(
             php_mysqlnd_rowp_read_text_protocol
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_ROW_BUFFER,
-                    *mut zval,
-                    ::core::ffi::c_uint,
-                    *const MYSQLND_FIELD,
-                    bool,
-                    *mut MYSQLND_STATS,
-                ) -> enum_func_status,
-        ) as func_mysqlnd_res__row_decoder;
+               ,
+        );
         (*ret).lengths = (*pool).get_chunk.expect("non-null function pointer")(
             pool,
             (field_count as size_t).wrapping_mul(::core::mem::size_of::<size_t>() as size_t),
@@ -3916,29 +3862,15 @@ pub unsafe extern "C" fn mysqlnd_result_buffered_init(
     if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         (*ret).m.row_decoder = Some(
             php_mysqlnd_rowp_read_binary_protocol
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_ROW_BUFFER,
-                    *mut zval,
-                    ::core::ffi::c_uint,
-                    *const MYSQLND_FIELD,
-                    bool,
-                    *mut MYSQLND_STATS,
-                ) -> enum_func_status,
-        ) as func_mysqlnd_res__row_decoder;
+               ,
+        );
         (*ret).m.fetch_lengths = None;
         (*ret).lengths = ::core::ptr::null_mut::<size_t>();
     } else {
         (*ret).m.row_decoder = Some(
             php_mysqlnd_rowp_read_text_protocol
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_ROW_BUFFER,
-                    *mut zval,
-                    ::core::ffi::c_uint,
-                    *const MYSQLND_FIELD,
-                    bool,
-                    *mut MYSQLND_STATS,
-                ) -> enum_func_status,
-        ) as func_mysqlnd_res__row_decoder;
+               ,
+        );
         (*ret).lengths = (*pool).get_chunk.expect("non-null function pointer")(
             pool,
             (field_count as size_t).wrapping_mul(::core::mem::size_of::<size_t>() as size_t),

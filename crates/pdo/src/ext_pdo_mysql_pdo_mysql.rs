@@ -2275,7 +2275,7 @@ static mut pdo_mysql_reverse_api: MYSQLND_REVERSE_API = unsafe {
     st_mysqlnd_reverse_api {
         module: &raw const pdo_mysql_module_entry as *mut zend_module_entry,
         conversion_cb: Some(
-            pdo_mysql_convert_zv_to_mysqlnd as unsafe extern "C" fn(*mut zval) -> *mut MYSQLND,
+            pdo_mysql_convert_zv_to_mysqlnd,
         ),
     }
 };
@@ -2478,8 +2478,8 @@ pub unsafe extern "C" fn zm_startup_pdo_mysql(
     mysqlnd_reverse_api_register_api(&raw const pdo_mysql_reverse_api);
     pdo_mysql_ce = register_class_Pdo_Mysql(pdo_dbh_ce);
     (*pdo_mysql_ce).c2rust_unnamed_0.create_object =
-        Some(pdo_dbh_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object)
-            as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+        Some(pdo_dbh_new)
+           ;
     if php_pdo_register_driver(&raw const pdo_mysql_driver) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -2548,15 +2548,15 @@ pub static mut pdo_mysql_module_entry: zend_module_entry = unsafe {
         functions: ::core::ptr::null::<_zend_function_entry>(),
         module_startup_func: Some(
             zm_startup_pdo_mysql
-                as unsafe extern "C" fn(::core::ffi::c_int, ::core::ffi::c_int) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_pdo_mysql
-                as unsafe extern "C" fn(::core::ffi::c_int, ::core::ffi::c_int) -> zend_result,
+               ,
         ),
         request_startup_func: None,
         request_shutdown_func: None,
-        info_func: Some(zm_info_pdo_mysql as unsafe extern "C" fn(*mut zend_module_entry) -> ()),
+        info_func: Some(zm_info_pdo_mysql),
         version: PHP_PDO_MYSQL_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_pdo_mysql_globals>() as size_t,
         globals_ptr: &raw const pdo_mysql_globals as *mut zend_pdo_mysql_globals
@@ -2565,7 +2565,7 @@ pub static mut pdo_mysql_module_entry: zend_module_entry = unsafe {
             Option<unsafe extern "C" fn(*mut zend_pdo_mysql_globals) -> ()>,
             Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
         >(Some(
-            zm_globals_ctor_pdo_mysql as unsafe extern "C" fn(*mut zend_pdo_mysql_globals) -> (),
+            zm_globals_ctor_pdo_mysql,
         )),
         globals_dtor: None,
         post_deactivate_func: None,
@@ -3251,14 +3251,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"pdo_mysql.default_socket\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateStringUnempty
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: &raw mut pdo_mysql_globals as *mut ::core::ffi::c_void,

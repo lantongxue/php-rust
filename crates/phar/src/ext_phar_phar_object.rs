@@ -4668,14 +4668,11 @@ static mut phar_spl_foreign_handler: spl_other_handler = unsafe {
     _spl_other_handler {
         dtor: Some(
             phar_spl_foreign_dtor
-                as unsafe extern "C" fn(*mut spl_filesystem_object) -> (),
+               ,
         ),
         clone: Some(
             phar_spl_foreign_clone
-                as unsafe extern "C" fn(
-                    *mut spl_filesystem_object,
-                    *mut spl_filesystem_object,
-                ) -> (),
+               ,
         ),
     }
 };
@@ -6028,10 +6025,7 @@ pub unsafe extern "C" fn zim_Phar_buildFromDirectory(
             >(
                 Some(
                     phar_build
-                        as unsafe extern "C" fn(
-                            *mut zend_object_iterator,
-                            *mut ::core::ffi::c_void,
-                        ) -> ::core::ffi::c_int,
+                       ,
                 ),
             ),
             &raw mut pass as *mut ::core::ffi::c_void,
@@ -6168,10 +6162,7 @@ pub unsafe extern "C" fn zim_Phar_buildFromIterator(
             >(
                 Some(
                     phar_build
-                        as unsafe extern "C" fn(
-                            *mut zend_object_iterator,
-                            *mut ::core::ffi::c_void,
-                        ) -> ::core::ffi::c_int,
+                       ,
                 ),
             ),
             &raw mut pass as *mut ::core::ffi::c_void,
@@ -6932,7 +6923,7 @@ unsafe extern "C" fn phar_convert_to_other(
     _zend_hash_init(
         &raw mut (*phar).manifest,
         ::core::mem::size_of::<phar_entry_info>() as uint32_t,
-        Some(destroy_phar_manifest_entry as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(destroy_phar_manifest_entry),
         false,
     );
     _zend_hash_init(
@@ -8685,10 +8676,7 @@ unsafe extern "C" fn pharobj_set_compression(
         manifest,
         Some(
             phar_decompress_for_compression_change
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         &raw mut args as *mut ::core::ffi::c_void,
     );
@@ -8700,10 +8688,7 @@ unsafe extern "C" fn pharobj_set_compression(
         manifest,
         Some(
             phar_set_compression
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         &raw mut compress as *mut ::core::ffi::c_void,
     );
@@ -8718,10 +8703,7 @@ unsafe extern "C" fn pharobj_cancompress(
         manifest,
         Some(
             phar_test_compression
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         &raw mut test as *mut ::core::ffi::c_void,
     );

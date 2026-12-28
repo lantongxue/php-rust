@@ -2826,7 +2826,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                                 8 as uint32_t,
                                 Some(
                                     odbc_free_out_buffer
-                                        as unsafe extern "C" fn(*mut zval) -> (),
+                                       ,
                                 ),
                                 false,
                             );
@@ -4147,75 +4147,47 @@ unsafe extern "C" fn odbc_stmt_close_cursor(
 pub static mut odbc_stmt_methods: pdo_stmt_methods = unsafe {
     pdo_stmt_methods {
         dtor: Some(
-            odbc_stmt_dtor as unsafe extern "C" fn(*mut pdo_stmt_t) -> ::core::ffi::c_int,
+            odbc_stmt_dtor,
         ),
         executer: Some(
             odbc_stmt_execute
-                as unsafe extern "C" fn(*mut pdo_stmt_t) -> ::core::ffi::c_int,
+               ,
         ),
         fetcher: Some(
             odbc_stmt_fetch
-                as unsafe extern "C" fn(
-                    *mut pdo_stmt_t,
-                    pdo_fetch_orientation,
-                    zend_long,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         describer: Some(
             odbc_stmt_describe
-                as unsafe extern "C" fn(
-                    *mut pdo_stmt_t,
-                    ::core::ffi::c_int,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         get_col: Some(
             odbc_stmt_get_col
-                as unsafe extern "C" fn(
-                    *mut pdo_stmt_t,
-                    ::core::ffi::c_int,
-                    *mut zval,
-                    *mut pdo_param_type,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         param_hook: Some(
             odbc_stmt_param_hook
-                as unsafe extern "C" fn(
-                    *mut pdo_stmt_t,
-                    *mut pdo_bound_param_data,
-                    pdo_param_event,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         set_attribute: Some(
             odbc_stmt_set_param
-                as unsafe extern "C" fn(
-                    *mut pdo_stmt_t,
-                    zend_long,
-                    *mut zval,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         get_attribute: Some(
             odbc_stmt_get_attr
-                as unsafe extern "C" fn(
-                    *mut pdo_stmt_t,
-                    zend_long,
-                    *mut zval,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         get_column_meta: Some(
             odbc_stmt_get_column_meta
-                as unsafe extern "C" fn(
-                    *mut pdo_stmt_t,
-                    zend_long,
-                    *mut zval,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         next_rowset: Some(
             odbc_stmt_next_rowset
-                as unsafe extern "C" fn(*mut pdo_stmt_t) -> ::core::ffi::c_int,
+               ,
         ),
         cursor_closer: Some(
             odbc_stmt_close_cursor
-                as unsafe extern "C" fn(*mut pdo_stmt_t) -> ::core::ffi::c_int,
+               ,
         ),
     }
 };

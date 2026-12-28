@@ -3305,10 +3305,7 @@ unsafe extern "C" fn pdo_firebird_get_attribute(
                 &raw mut (*H).db,
                 Some(
                     php_firebird_info_cb
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            *const ::core::ffi::c_char,
-                        ) -> (),
+                       ,
                 ),
                 ::core::ptr::null_mut::<::core::ffi::c_void>(),
             ) == 0
@@ -3339,10 +3336,7 @@ unsafe extern "C" fn pdo_firebird_get_attribute(
                 &raw mut (*H).db,
                 Some(
                     php_firebird_info_cb
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            *const ::core::ffi::c_char,
-                        ) -> (),
+                       ,
                 ),
                 &raw mut tmp as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
             ) == 0
@@ -3476,67 +3470,54 @@ unsafe extern "C" fn pdo_firebird_in_manually_transaction(
 static mut firebird_methods: pdo_dbh_methods = unsafe {
     pdo_dbh_methods {
         closer: Some(
-            firebird_handle_closer as unsafe extern "C" fn(*mut pdo_dbh_t) -> (),
+            firebird_handle_closer,
         ),
         preparer: Some(
             firebird_handle_preparer
-                as unsafe extern "C" fn(
-                    *mut pdo_dbh_t,
-                    *mut zend_string,
-                    *mut pdo_stmt_t,
-                    *mut zval,
-                ) -> bool,
+               ,
         ),
         doer: Some(
             firebird_handle_doer
-                as unsafe extern "C" fn(*mut pdo_dbh_t, *const zend_string) -> zend_long,
+               ,
         ),
         quoter: Some(
             firebird_handle_quoter
-                as unsafe extern "C" fn(
-                    *mut pdo_dbh_t,
-                    *const zend_string,
-                    pdo_param_type,
-                ) -> *mut zend_string,
+               ,
         ),
         begin: Some(
             firebird_handle_manually_begin
-                as unsafe extern "C" fn(*mut pdo_dbh_t) -> bool,
+               ,
         ),
         commit: Some(
             firebird_handle_manually_commit
-                as unsafe extern "C" fn(*mut pdo_dbh_t) -> bool,
+               ,
         ),
         rollback: Some(
             firebird_handle_manually_rollback
-                as unsafe extern "C" fn(*mut pdo_dbh_t) -> bool,
+               ,
         ),
         set_attribute: Some(
             pdo_firebird_set_attribute
-                as unsafe extern "C" fn(*mut pdo_dbh_t, zend_long, *mut zval) -> bool,
+               ,
         ),
         last_id: None,
         fetch_err: Some(
             pdo_firebird_fetch_error_func
-                as unsafe extern "C" fn(*mut pdo_dbh_t, *mut pdo_stmt_t, *mut zval) -> (),
+               ,
         ),
         get_attribute: Some(
             pdo_firebird_get_attribute
-                as unsafe extern "C" fn(
-                    *mut pdo_dbh_t,
-                    zend_long,
-                    *mut zval,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         check_liveness: Some(
             pdo_firebird_check_liveness
-                as unsafe extern "C" fn(*mut pdo_dbh_t) -> zend_result,
+               ,
         ),
         get_driver_methods: None,
         persistent_shutdown: None,
         in_transaction: Some(
             pdo_firebird_in_manually_transaction
-                as unsafe extern "C" fn(*mut pdo_dbh_t) -> bool,
+               ,
         ),
         get_gc: None,
         scanner: None,
@@ -4052,7 +4033,7 @@ unsafe extern "C" fn run_static_initializers() {
         api_version: PDO_DRIVER_API as zend_ulong,
         db_handle_factory: Some(
             pdo_firebird_handle_factory
-                as unsafe extern "C" fn(*mut pdo_dbh_t, *mut zval) -> ::core::ffi::c_int,
+               ,
         ),
     };
 }

@@ -117,52 +117,31 @@ static mut redis_backoff_algorithms: [redis_backoff_algorithm; 7] = unsafe {
     [
         Some(
             redis_default_backoff
-                as unsafe extern "C" fn(
-                    *mut RedisBackoff,
-                    ::core::ffi::c_uint,
-                ) -> zend_ulong,
+               ,
         ),
         Some(
             redis_decorrelated_jitter_backoff
-                as unsafe extern "C" fn(
-                    *mut RedisBackoff,
-                    ::core::ffi::c_uint,
-                ) -> zend_ulong,
+               ,
         ),
         Some(
             redis_full_jitter_backoff
-                as unsafe extern "C" fn(
-                    *mut RedisBackoff,
-                    ::core::ffi::c_uint,
-                ) -> zend_ulong,
+               ,
         ),
         Some(
             redis_equal_jitter_backoff
-                as unsafe extern "C" fn(
-                    *mut RedisBackoff,
-                    ::core::ffi::c_uint,
-                ) -> zend_ulong,
+               ,
         ),
         Some(
             redis_exponential_backoff
-                as unsafe extern "C" fn(
-                    *mut RedisBackoff,
-                    ::core::ffi::c_uint,
-                ) -> zend_ulong,
+               ,
         ),
         Some(
             redis_uniform_backoff
-                as unsafe extern "C" fn(
-                    *mut RedisBackoff,
-                    ::core::ffi::c_uint,
-                ) -> zend_ulong,
+               ,
         ),
         Some(
             redis_constant_backoff
-                as unsafe extern "C" fn(
-                    *mut RedisBackoff,
-                    ::core::ffi::c_uint,
-                ) -> zend_ulong,
+               ,
         ),
     ]
 };

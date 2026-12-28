@@ -1805,15 +1805,15 @@ pub static mut pdo_sqlite_module_entry: zend_module_entry = unsafe {
         functions: ::core::ptr::null::<_zend_function_entry>(),
         module_startup_func: Some(
             zm_startup_pdo_sqlite
-                as unsafe extern "C" fn(::core::ffi::c_int, ::core::ffi::c_int) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_pdo_sqlite
-                as unsafe extern "C" fn(::core::ffi::c_int, ::core::ffi::c_int) -> zend_result,
+               ,
         ),
         request_startup_func: None,
         request_shutdown_func: None,
-        info_func: Some(zm_info_pdo_sqlite as unsafe extern "C" fn(*mut zend_module_entry) -> ()),
+        info_func: Some(zm_info_pdo_sqlite),
         version: PHP_PDO_SQLITE_VERSION.as_ptr(),
         globals_size: 0 as size_t,
         globals_ptr: NULL_0,
@@ -2090,52 +2090,32 @@ static mut php_stream_pdosqlite3_ops: php_stream_ops = unsafe {
     _php_stream_ops {
         write: Some(
             php_pdosqlite3_stream_write
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> ssize_t,
+               ,
         ),
         read: Some(
             php_pdosqlite3_stream_read
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *mut ::core::ffi::c_char,
-                    size_t,
-                ) -> ssize_t,
+               ,
         ),
         close: Some(
             php_pdosqlite3_stream_close
-                as unsafe extern "C" fn(*mut php_stream, ::core::ffi::c_int) -> ::core::ffi::c_int,
+               ,
         ),
         flush: Some(
             php_pdosqlite3_stream_flush
-                as unsafe extern "C" fn(*mut php_stream) -> ::core::ffi::c_int,
+               ,
         ),
         label: b"PDOSQLite\0" as *const u8 as *const ::core::ffi::c_char,
         seek: Some(
             php_pdosqlite3_stream_seek
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    zend_off_t,
-                    ::core::ffi::c_int,
-                    *mut zend_off_t,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         cast: Some(
             php_pdosqlite3_stream_cast
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    ::core::ffi::c_int,
-                    *mut *mut ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         stat: Some(
             php_pdosqlite3_stream_stat
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *mut php_stream_statbuf,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         set_option: None,
     }
@@ -2521,13 +2501,7 @@ pub unsafe extern "C" fn zim_Pdo_Sqlite_createCollation(
         return_value,
         Some(
             php_sqlite_collation_callback
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    ::core::ffi::c_int,
-                    *const ::core::ffi::c_void,
-                    ::core::ffi::c_int,
-                    *const ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
     );
 }
@@ -2596,8 +2570,8 @@ pub unsafe extern "C" fn zm_startup_pdo_sqlite(
     );
     pdosqlite_ce = register_class_Pdo_Sqlite(pdo_dbh_ce);
     (*pdosqlite_ce).c2rust_unnamed_0.create_object =
-        Some(pdo_dbh_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object)
-            as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+        Some(pdo_dbh_new)
+           ;
     if php_pdo_register_driver(&raw const pdo_sqlite_driver) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {

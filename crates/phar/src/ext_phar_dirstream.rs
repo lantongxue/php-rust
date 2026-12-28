@@ -990,13 +990,7 @@ unsafe extern "C" fn zend_hash_sort(
         ht,
         Some(
             zend_sort
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    size_t,
-                    size_t,
-                    compare_func_t,
-                    swap_func_t,
-                ) -> (),
+               ,
         ),
         compare_func,
         renumber,
@@ -1166,39 +1160,23 @@ static mut phar_dir_ops: php_stream_ops = unsafe {
     _php_stream_ops {
         write: Some(
             phar_dir_write
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> ssize_t,
+               ,
         ),
         read: Some(
             phar_dir_read
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *mut ::core::ffi::c_char,
-                    size_t,
-                ) -> ssize_t,
+               ,
         ),
         close: Some(
             phar_dir_close
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    ::core::ffi::c_int,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         flush: Some(
-            phar_dir_flush as unsafe extern "C" fn(*mut php_stream) -> ::core::ffi::c_int,
+            phar_dir_flush,
         ),
         label: b"phar dir\0" as *const u8 as *const ::core::ffi::c_char,
         seek: Some(
             phar_dir_seek
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    zend_off_t,
-                    ::core::ffi::c_int,
-                    *mut zend_off_t,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         cast: None,
         stat: None,
@@ -1664,10 +1642,7 @@ unsafe extern "C" fn phar_make_dirstream(
             data,
             Some(
                 phar_compare_dir_name
-                    as unsafe extern "C" fn(
-                        *mut Bucket,
-                        *mut Bucket,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             false,
         );

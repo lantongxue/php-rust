@@ -1576,22 +1576,16 @@ pub static mut pdo_pgsql_module_entry: zend_module_entry = unsafe {
         functions: ::core::ptr::null::<_zend_function_entry>(),
         module_startup_func: Some(
             zm_startup_pdo_pgsql
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_pdo_pgsql
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_startup_func: None,
         request_shutdown_func: None,
         info_func: Some(
-            zm_info_pdo_pgsql as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_pdo_pgsql,
         ),
         version: PHP_PDO_PGSQL_VERSION.as_ptr(),
         globals_size: 0 as size_t,
@@ -1983,8 +1977,8 @@ pub unsafe extern "C" fn zm_startup_pdo_pgsql(
     );
     PdoPgsql_ce = register_class_Pdo_Pgsql(pdo_dbh_ce);
     (*PdoPgsql_ce).c2rust_unnamed_0.create_object = Some(
-        pdo_dbh_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+        pdo_dbh_new,
+    );
     if php_pdo_register_driver(&raw const pdo_pgsql_driver) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {

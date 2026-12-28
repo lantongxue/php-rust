@@ -3472,13 +3472,13 @@ unsafe extern "C" fn accel_use_shm_interned_strings() {
     zend_shared_alloc_lock();
     if php_zend_type_core::ptr_is_absent((*accel_shared_globals).interned_strings.saved_top.is_null()) {
         accel_copy_permanent_strings(Some(
-            accel_new_interned_string as unsafe extern "C" fn(*mut zend_string) -> *mut zend_string,
+            accel_new_interned_string,
         ));
     } else {
         accel_globals.counted = true_0 != 0;
         accel_copy_permanent_strings(Some(
             accel_replace_string_by_shm_permanent
-                as unsafe extern "C" fn(*mut zend_string) -> *mut zend_string,
+               ,
         ));
         accel_globals.counted = false_0 != 0;
     }
@@ -6465,23 +6465,15 @@ unsafe extern "C" fn zend_accel_init_shm() -> zend_result {
     zend_interned_strings_set_request_storage_handlers(
         Some(
             accel_new_interned_string_for_php
-                as unsafe extern "C" fn(*mut zend_string) -> *mut zend_string,
+               ,
         ),
         Some(
             accel_init_interned_string_for_php
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    size_t,
-                    bool,
-                ) -> *mut zend_string,
+               ,
         ),
         Some(
             accel_init_interned_string_for_php
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    size_t,
-                    bool,
-                ) -> *mut zend_string,
+               ,
         ),
     );
     zend_reset_cache_vars();
@@ -6614,11 +6606,7 @@ unsafe extern "C" fn accel_find_program_section(mut section: *mut Elf64_Shdr) ->
     if dl_iterate_phdr(
         Some(
             accel_dl_iterate_phdr_callback
-                as unsafe extern "C" fn(
-                    *mut dl_phdr_info,
-                    size_t,
-                    *mut ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         &raw mut base_addr as *mut ::core::ffi::c_void,
     ) != 1 as ::core::ffi::c_int
@@ -6736,20 +6724,20 @@ unsafe extern "C" fn accel_find_program_section(mut section: *mut Elf64_Shdr) ->
                 Option<unsafe extern "C" fn(*mut Elf64_Shdr) -> zend_result>,
                 uintptr_t,
             >(Some(
-                accel_find_program_section as unsafe extern "C" fn(*mut Elf64_Shdr) -> zend_result,
+                accel_find_program_section,
             )),
         );
         if ::core::mem::transmute::<
             Option<unsafe extern "C" fn(*mut Elf64_Shdr) -> zend_result>,
             uintptr_t,
         >(Some(
-            accel_find_program_section as unsafe extern "C" fn(*mut Elf64_Shdr) -> zend_result,
+            accel_find_program_section,
         )) >= start
             && ::core::mem::transmute::<
                 Option<unsafe extern "C" fn(*mut Elf64_Shdr) -> zend_result>,
                 uintptr_t,
             >(Some(
-                accel_find_program_section as unsafe extern "C" fn(*mut Elf64_Shdr) -> zend_result,
+                accel_find_program_section,
             )) < start.wrapping_add((*sh).sh_size as uintptr_t)
         {
             *section = *sh;
@@ -6845,10 +6833,7 @@ unsafe extern "C" fn accel_startup(mut extension: *mut zend_extension) -> ::core
             ::core::ptr::null::<::core::ffi::c_char>(),
             Some(
                 accelerator_remove_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_extension,
-                        *mut zend_extension,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
         );
         return SUCCESS as ::core::ffi::c_int;
@@ -6857,8 +6842,8 @@ unsafe extern "C" fn accel_startup(mut extension: *mut zend_extension) -> ::core
         return SUCCESS as ::core::ffi::c_int;
     }
     orig_post_startup_cb = zend_post_startup_cb;
-    zend_post_startup_cb = Some(accel_post_startup as unsafe extern "C" fn() -> zend_result)
-        as Option<unsafe extern "C" fn() -> zend_result>;
+    zend_post_startup_cb = Some(accel_post_startup)
+       ;
     (*extension).handle = ::core::ptr::null_mut::<::core::ffi::c_void>();
     return SUCCESS as ::core::ffi::c_int;
 }
@@ -6923,11 +6908,7 @@ unsafe extern "C" fn accel_post_startup() -> zend_result {
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     Some(
                         accelerator_remove_cb
-                            as unsafe extern "C" fn(
-                                *mut zend_extension,
-                                *mut zend_extension,
-                            )
-                                -> ::core::ffi::c_int,
+                           ,
                     ),
                 );
                 return SUCCESS;
@@ -6940,25 +6921,15 @@ unsafe extern "C" fn accel_post_startup() -> zend_result {
                 zend_interned_strings_set_request_storage_handlers(
                     Some(
                         accel_new_interned_string_for_php
-                            as unsafe extern "C" fn(*mut zend_string) -> *mut zend_string,
+                           ,
                     ),
                     Some(
                         accel_init_interned_string_for_php
-                            as unsafe extern "C" fn(
-                                *const ::core::ffi::c_char,
-                                size_t,
-                                bool,
-                            )
-                                -> *mut zend_string,
+                           ,
                     ),
                     Some(
                         accel_init_interned_string_for_php
-                            as unsafe extern "C" fn(
-                                *const ::core::ffi::c_char,
-                                size_t,
-                                bool,
-                            )
-                                -> *mut zend_string,
+                           ,
                     ),
                 );
                 zend_shared_alloc_unlock();
@@ -7085,24 +7056,19 @@ unsafe extern "C" fn accel_post_startup() -> zend_result {
     accelerator_orig_compile_file = zend_compile_file;
     zend_compile_file = Some(
         persistent_compile_file
-            as unsafe extern "C" fn(
-                *mut zend_file_handle,
-                ::core::ffi::c_int,
-            ) -> *mut zend_op_array,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(*mut zend_file_handle, ::core::ffi::c_int) -> *mut zend_op_array,
-        >;
+       ;
     accelerator_orig_zend_stream_open_function = zend_stream_open_function;
     zend_stream_open_function = Some(
         persistent_stream_open_function
-            as unsafe extern "C" fn(*mut zend_file_handle) -> zend_result,
+           ,
     )
-        as Option<unsafe extern "C" fn(*mut zend_file_handle) -> zend_result>;
+       ;
     accelerator_orig_zend_resolve_path = zend_resolve_path;
     zend_resolve_path = Some(
-        persistent_zend_resolve_path as unsafe extern "C" fn(*mut zend_string) -> *mut zend_string,
-    ) as Option<unsafe extern "C" fn(*mut zend_string) -> *mut zend_string>;
+        persistent_zend_resolve_path,
+    );
     func = zend_hash_str_find_ptr(
         compiler_globals.function_table,
         b"chdir\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7125,25 +7091,9 @@ unsafe extern "C" fn accel_post_startup() -> zend_result {
         orig_include_path_on_modify = (*ini_entry).on_modify;
         (*ini_entry).on_modify = Some(
             accel_include_path_on_modify
-                as unsafe extern "C" fn(
-                    *mut zend_ini_entry,
-                    *mut zend_string,
-                    *mut ::core::ffi::c_void,
-                    *mut ::core::ffi::c_void,
-                    *mut ::core::ffi::c_void,
-                    ::core::ffi::c_int,
-                ) -> ::core::ffi::c_int,
+               ,
         )
-            as Option<
-                unsafe extern "C" fn(
-                    *mut zend_ini_entry,
-                    *mut zend_string,
-                    *mut ::core::ffi::c_void,
-                    *mut ::core::ffi::c_void,
-                    *mut ::core::ffi::c_void,
-                    ::core::ffi::c_int,
-                ) -> ::core::ffi::c_int,
-            >;
+           ;
     }
     accel_startup_ok = true_0 != 0;
     zend_accel_override_file_functions();
@@ -7175,38 +7125,14 @@ unsafe extern "C" fn accel_post_startup() -> zend_result {
         accelerator_orig_inheritance_cache_add = zend_inheritance_cache_add;
         zend_inheritance_cache_get = Some(
             zend_accel_inheritance_cache_get
-                as unsafe extern "C" fn(
-                    *mut zend_class_entry,
-                    *mut zend_class_entry,
-                    *mut *mut zend_class_entry,
-                ) -> *mut zend_class_entry,
+               ,
         )
-            as Option<
-                unsafe extern "C" fn(
-                    *mut zend_class_entry,
-                    *mut zend_class_entry,
-                    *mut *mut zend_class_entry,
-                ) -> *mut zend_class_entry,
-            >;
+           ;
         zend_inheritance_cache_add = Some(
             zend_accel_inheritance_cache_add
-                as unsafe extern "C" fn(
-                    *mut zend_class_entry,
-                    *mut zend_class_entry,
-                    *mut zend_class_entry,
-                    *mut *mut zend_class_entry,
-                    *mut HashTable,
-                ) -> *mut zend_class_entry,
+               ,
         )
-            as Option<
-                unsafe extern "C" fn(
-                    *mut zend_class_entry,
-                    *mut zend_class_entry,
-                    *mut zend_class_entry,
-                    *mut *mut zend_class_entry,
-                    *mut HashTable,
-                ) -> *mut zend_class_entry,
-            >;
+           ;
     }
     return SUCCESS;
 }
@@ -7235,8 +7161,8 @@ pub unsafe extern "C" fn accel_shutdown() {
     accel_globals_dtor(&raw mut accel_globals);
     if !_file_cache_only {
         orig_post_shutdown_cb = zend_post_shutdown_cb;
-        zend_post_shutdown_cb = Some(accel_post_shutdown as unsafe extern "C" fn() -> ())
-            as Option<unsafe extern "C" fn() -> ()>;
+        zend_post_shutdown_cb = Some(accel_post_shutdown)
+           ;
     } else {
         free(accel_shared_globals as *mut ::core::ffi::c_void);
     }
@@ -8275,23 +8201,9 @@ unsafe extern "C" fn preload_link() {
                                     orig_error_cb = zend_error_cb;
                                     zend_error_cb = Some(
                                         preload_error_cb
-                                            as unsafe extern "C" fn(
-                                                ::core::ffi::c_int,
-                                                *mut zend_string,
-                                                uint32_t,
-                                                *mut zend_string,
-                                            )
-                                                -> (),
+                                           ,
                                     )
-                                        as Option<
-                                            unsafe extern "C" fn(
-                                                ::core::ffi::c_int,
-                                                *mut zend_string,
-                                                uint32_t,
-                                                *mut zend_string,
-                                            )
-                                                -> (),
-                                        >;
+                                       ;
                                     zend_begin_record_errors();
                                     compiler_globals.in_compilation = true_0 != 0;
                                     compiler_globals.compiled_filename = (*ce).info.user.filename;
@@ -9780,14 +9692,9 @@ unsafe extern "C" fn accel_preload(
     preload_orig_compile_file = accelerator_orig_compile_file;
     accelerator_orig_compile_file = Some(
         preload_compile_file
-            as unsafe extern "C" fn(
-                *mut zend_file_handle,
-                ::core::ffi::c_int,
-            ) -> *mut zend_op_array,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(*mut zend_file_handle, ::core::ffi::c_int) -> *mut zend_op_array,
-        >;
+       ;
     orig_map_ptr_last = compiler_globals.map_ptr_last;
     orig_map_ptr_static_last = zend_map_ptr_static_last;
     zend_stream_init_filename(&raw mut file_handle, config as *mut ::core::ffi::c_char);
@@ -10093,7 +10000,7 @@ unsafe extern "C" fn accel_preload(
         _zend_hash_init(
             &raw mut executor_globals.symbol_table,
             0 as uint32_t,
-            Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(zval_ptr_dtor),
             false,
         );
         compiler_globals.map_ptr_last = orig_map_ptr_last;
@@ -10200,13 +10107,7 @@ unsafe extern "C" fn accel_preload(
                     &raw mut (*script).script.class_table,
                     Some(
                         preload_sort_classes
-                            as unsafe extern "C" fn(
-                                *mut ::core::ffi::c_void,
-                                size_t,
-                                size_t,
-                                compare_func_t,
-                                swap_func_t,
-                            ) -> (),
+                           ,
                     ),
                     None,
                     false,
@@ -10269,14 +10170,7 @@ unsafe extern "C" fn accel_preload(
                                 &raw mut (*script).script.class_table,
                                 Some(
                                     preload_sort_classes
-                                        as unsafe extern "C" fn(
-                                            *mut ::core::ffi::c_void,
-                                            size_t,
-                                            size_t,
-                                            compare_func_t,
-                                            swap_func_t,
-                                        )
-                                            -> (),
+                                       ,
                                 ),
                                 None,
                                 false,
@@ -10395,36 +10289,26 @@ unsafe extern "C" fn accel_finish_startup_preload(mut in_child: bool) -> zend_re
     sapi_module.register_server_variables = None;
     sapi_module.header_handler = Some(
         preload_header_handler
-            as unsafe extern "C" fn(
-                *mut sapi_header_struct,
-                sapi_header_op_enum,
-                *mut sapi_headers_struct,
-            ) -> ::core::ffi::c_int,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut sapi_header_struct,
-                sapi_header_op_enum,
-                *mut sapi_headers_struct,
-            ) -> ::core::ffi::c_int,
-        >;
+       ;
     sapi_module.send_headers = Some(
         preload_send_headers
-            as unsafe extern "C" fn(*mut sapi_headers_struct) -> ::core::ffi::c_int,
+           ,
     )
-        as Option<unsafe extern "C" fn(*mut sapi_headers_struct) -> ::core::ffi::c_int>;
+       ;
     sapi_module.send_header = Some(
         preload_send_header
-            as unsafe extern "C" fn(*mut sapi_header_struct, *mut ::core::ffi::c_void) -> (),
+           ,
     )
-        as Option<unsafe extern "C" fn(*mut sapi_header_struct, *mut ::core::ffi::c_void) -> ()>;
+       ;
     sapi_module.getenv = None;
     sapi_module.ub_write = Some(
-        preload_ub_write as unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> size_t,
+        preload_ub_write,
     )
-        as Option<unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> size_t>;
-    sapi_module.flush = Some(preload_flush as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ())
-        as Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
+       ;
+    sapi_module.flush = Some(preload_flush)
+       ;
     zend_interned_strings_switch_storage(true);
     zend_signal_globals.reset = false_0 != 0;
     orig_error_reporting = executor_globals.error_reporting;
@@ -10752,11 +10636,11 @@ static mut opcache_extension_entry: zend_extension = unsafe {
         URL: b"http://www.zend.com/\0" as *const u8 as *const ::core::ffi::c_char,
         copyright: b"Copyright (c)\0" as *const u8 as *const ::core::ffi::c_char,
         startup: Some(
-            accel_startup as unsafe extern "C" fn(*mut zend_extension) -> ::core::ffi::c_int,
+            accel_startup,
         ),
         shutdown: None,
-        activate: Some(accel_activate as unsafe extern "C" fn() -> ()),
-        deactivate: Some(accel_deactivate as unsafe extern "C" fn() -> ()),
+        activate: Some(accel_activate),
+        deactivate: Some(accel_deactivate),
         message_handler: None,
         op_array_handler: None,
         statement_handler: None,

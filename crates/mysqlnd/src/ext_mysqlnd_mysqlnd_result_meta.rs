@@ -2105,48 +2105,35 @@ static mut mysqlnd_mysqlnd_res_meta_methods: st_mysqlnd_res_meta_methods = unsaf
     st_mysqlnd_res_meta_methods {
         fetch_field: Some(
             mysqlnd_mysqlnd_res_meta_fetch_field_pub
-                as unsafe extern "C" fn(*mut MYSQLND_RES_METADATA) -> *const MYSQLND_FIELD,
+               ,
         ),
         fetch_field_direct: Some(
             mysqlnd_mysqlnd_res_meta_fetch_field_direct_pub
-                as unsafe extern "C" fn(
-                    *const MYSQLND_RES_METADATA,
-                    MYSQLND_FIELD_OFFSET,
-                ) -> *const MYSQLND_FIELD,
+               ,
         ),
         fetch_fields: Some(
             mysqlnd_mysqlnd_res_meta_fetch_fields_pub
-                as unsafe extern "C" fn(*mut MYSQLND_RES_METADATA) -> *const MYSQLND_FIELD,
+               ,
         ),
         field_tell: Some(
             mysqlnd_mysqlnd_res_meta_field_tell_pub
-                as unsafe extern "C" fn(*const MYSQLND_RES_METADATA) -> MYSQLND_FIELD_OFFSET,
+               ,
         ),
         field_seek: Some(
             mysqlnd_mysqlnd_res_meta_field_seek_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_RES_METADATA,
-                    MYSQLND_FIELD_OFFSET,
-                ) -> MYSQLND_FIELD_OFFSET,
+               ,
         ),
         read_metadata: Some(
             mysqlnd_mysqlnd_res_meta_read_metadata_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_RES_METADATA,
-                    *mut MYSQLND_CONN_DATA,
-                    *mut MYSQLND_RES,
-                ) -> enum_func_status,
+               ,
         ),
         clone_metadata: Some(
             mysqlnd_mysqlnd_res_meta_clone_metadata_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_RES,
-                    *const MYSQLND_RES_METADATA,
-                ) -> *mut MYSQLND_RES_METADATA,
+               ,
         ),
         free_metadata: Some(
             mysqlnd_mysqlnd_res_meta_free_pub
-                as unsafe extern "C" fn(*mut MYSQLND_RES_METADATA) -> (),
+               ,
         ),
     }
 };

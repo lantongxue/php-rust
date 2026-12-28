@@ -3278,13 +3278,8 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_use_result_pub(
     if (*stmt).cursor_exists {
         (*(*result).unbuf).m.fetch_row = Some(
             mysqlnd_fetch_stmt_row_cursor
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_RES,
-                    *mut *mut zval,
-                    ::core::ffi::c_uint,
-                    *mut bool,
-                ) -> enum_func_status,
-        ) as mysqlnd_fetch_row_func;
+               ,
+        );
     }
     (*stmt).state = MYSQLND_STMT_USE_OR_STORE_CALLED;
     DBG_INF_FMT(b"%p\0" as *const u8 as *const ::core::ffi::c_char, result);
@@ -5136,212 +5131,171 @@ pub static mut mysqlnd_mysqlnd_stmt_methods: st_mysqlnd_stmt_methods = unsafe {
     st_mysqlnd_stmt_methods {
         prepare: Some(
             mysqlnd_mysqlnd_stmt_prepare_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_STMT,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> enum_func_status,
+               ,
         ),
         send_execute: Some(
             mysqlnd_mysqlnd_stmt_send_execute_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_STMT,
-                    enum_mysqlnd_send_execute_type,
-                    *mut zval,
-                    *mut zval,
-                ) -> enum_func_status,
+               ,
         ),
         execute: Some(
             mysqlnd_mysqlnd_stmt_execute_pub
-                as unsafe extern "C" fn(*mut MYSQLND_STMT) -> enum_func_status,
+               ,
         ),
         use_result: Some(
             mysqlnd_mysqlnd_stmt_use_result_pub
-                as unsafe extern "C" fn(*mut MYSQLND_STMT) -> *mut MYSQLND_RES,
+               ,
         ),
         store_result: Some(
             mysqlnd_mysqlnd_stmt_store_result_pub
-                as unsafe extern "C" fn(*mut MYSQLND_STMT) -> *mut MYSQLND_RES,
+               ,
         ),
         get_result: Some(
             mysqlnd_mysqlnd_stmt_get_result_pub
-                as unsafe extern "C" fn(*mut MYSQLND_STMT) -> *mut MYSQLND_RES,
+               ,
         ),
         more_results: Some(
             mysqlnd_mysqlnd_stmt_more_results_pub
-                as unsafe extern "C" fn(*const MYSQLND_STMT) -> bool,
+               ,
         ),
         next_result: Some(
             mysqlnd_mysqlnd_stmt_next_result_pub
-                as unsafe extern "C" fn(*mut MYSQLND_STMT) -> enum_func_status,
+               ,
         ),
         free_result: Some(
             mysqlnd_mysqlnd_stmt_free_result_pub
-                as unsafe extern "C" fn(*mut MYSQLND_STMT) -> enum_func_status,
+               ,
         ),
         seek_data: Some(
             mysqlnd_mysqlnd_stmt_data_seek_pub
-                as unsafe extern "C" fn(*const MYSQLND_STMT, uint64_t) -> enum_func_status,
+               ,
         ),
         reset: Some(
             mysqlnd_mysqlnd_stmt_reset_pub
-                as unsafe extern "C" fn(*mut MYSQLND_STMT) -> enum_func_status,
+               ,
         ),
         close_on_server: Some(
             mysqlnd_mysqlnd_stmt_close_on_server_priv
-                as unsafe extern "C" fn(*mut MYSQLND_STMT, bool) -> enum_func_status,
+               ,
         ),
         dtor: Some(
             mysqlnd_mysqlnd_stmt_dtor_pub
-                as unsafe extern "C" fn(*mut MYSQLND_STMT, bool) -> enum_func_status,
+               ,
         ),
         fetch: Some(
             mysqlnd_mysqlnd_stmt_fetch_pub
-                as unsafe extern "C" fn(*mut MYSQLND_STMT, *mut bool) -> enum_func_status,
+               ,
         ),
         bind_parameters: Some(
             mysqlnd_mysqlnd_stmt_bind_parameters_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_STMT,
-                    *mut MYSQLND_PARAM_BIND,
-                ) -> enum_func_status,
+               ,
         ),
         bind_one_parameter: Some(
             mysqlnd_mysqlnd_stmt_bind_one_parameter_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_STMT,
-                    ::core::ffi::c_uint,
-                    *mut zval,
-                    zend_uchar,
-                ) -> enum_func_status,
+               ,
         ),
         refresh_bind_param: Some(
             mysqlnd_mysqlnd_stmt_refresh_bind_param_pub
-                as unsafe extern "C" fn(*mut MYSQLND_STMT) -> enum_func_status,
+               ,
         ),
         bind_result: Some(
             mysqlnd_mysqlnd_stmt_bind_result_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_STMT,
-                    *mut MYSQLND_RESULT_BIND,
-                ) -> enum_func_status,
+               ,
         ),
         bind_one_result: Some(
             mysqlnd_mysqlnd_stmt_bind_one_result_pub
-                as unsafe extern "C" fn(*mut MYSQLND_STMT, ::core::ffi::c_uint) -> enum_func_status,
+               ,
         ),
         send_long_data: Some(
             mysqlnd_mysqlnd_stmt_send_long_data_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_STMT,
-                    ::core::ffi::c_uint,
-                    *const ::core::ffi::c_char,
-                    zend_ulong,
-                ) -> enum_func_status,
+               ,
         ),
         get_result_metadata: Some(
             mysqlnd_mysqlnd_stmt_result_metadata_pub
-                as unsafe extern "C" fn(*mut MYSQLND_STMT) -> *mut MYSQLND_RES,
+               ,
         ),
         get_last_insert_id: Some(
             mysqlnd_mysqlnd_stmt_insert_id_pub
-                as unsafe extern "C" fn(*const MYSQLND_STMT) -> uint64_t,
+               ,
         ),
         get_affected_rows: Some(
             mysqlnd_mysqlnd_stmt_affected_rows_pub
-                as unsafe extern "C" fn(*const MYSQLND_STMT) -> uint64_t,
+               ,
         ),
         get_num_rows: Some(
             mysqlnd_mysqlnd_stmt_num_rows_pub
-                as unsafe extern "C" fn(*const MYSQLND_STMT) -> uint64_t,
+               ,
         ),
         get_param_count: Some(
             mysqlnd_mysqlnd_stmt_param_count_pub
-                as unsafe extern "C" fn(*const MYSQLND_STMT) -> ::core::ffi::c_uint,
+               ,
         ),
         get_field_count: Some(
             mysqlnd_mysqlnd_stmt_field_count_pub
-                as unsafe extern "C" fn(*const MYSQLND_STMT) -> ::core::ffi::c_uint,
+               ,
         ),
         get_warning_count: Some(
             mysqlnd_mysqlnd_stmt_warning_count_pub
-                as unsafe extern "C" fn(*const MYSQLND_STMT) -> ::core::ffi::c_uint,
+               ,
         ),
         get_error_no: Some(
             mysqlnd_mysqlnd_stmt_errno_pub
-                as unsafe extern "C" fn(*const MYSQLND_STMT) -> ::core::ffi::c_uint,
+               ,
         ),
         get_error_str: Some(
             mysqlnd_mysqlnd_stmt_error_pub
-                as unsafe extern "C" fn(*const MYSQLND_STMT) -> *const ::core::ffi::c_char,
+               ,
         ),
         get_sqlstate: Some(
             mysqlnd_mysqlnd_stmt_sqlstate_pub
-                as unsafe extern "C" fn(*const MYSQLND_STMT) -> *const ::core::ffi::c_char,
+               ,
         ),
         get_attribute: Some(
             mysqlnd_mysqlnd_stmt_attr_get_pub
-                as unsafe extern "C" fn(
-                    *const MYSQLND_STMT,
-                    mysqlnd_stmt_attr,
-                    *mut ::core::ffi::c_void,
-                ) -> enum_func_status,
+               ,
         ),
         set_attribute: Some(
             mysqlnd_mysqlnd_stmt_attr_set_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_STMT,
-                    mysqlnd_stmt_attr,
-                    *const ::core::ffi::c_void,
-                ) -> enum_func_status,
+               ,
         ),
         alloc_parameter_bind: Some(
             mysqlnd_mysqlnd_stmt_alloc_param_bind_pub
-                as unsafe extern "C" fn(*mut MYSQLND_STMT) -> *mut MYSQLND_PARAM_BIND,
+               ,
         ),
         alloc_result_bind: Some(
             mysqlnd_mysqlnd_stmt_alloc_result_bind_pub
-                as unsafe extern "C" fn(*mut MYSQLND_STMT) -> *mut MYSQLND_RESULT_BIND,
+               ,
         ),
         free_parameter_bind: Some(
             mysqlnd_mysqlnd_stmt_free_parameter_bind_pub
-                as unsafe extern "C" fn(*mut MYSQLND_STMT, *mut MYSQLND_PARAM_BIND) -> (),
+               ,
         ),
         free_result_bind: Some(
             mysqlnd_mysqlnd_stmt_free_result_bind_pub
-                as unsafe extern "C" fn(*mut MYSQLND_STMT, *mut MYSQLND_RESULT_BIND) -> (),
+               ,
         ),
         get_server_status: Some(
             mysqlnd_mysqlnd_stmt_server_status_pub
-                as unsafe extern "C" fn(*const MYSQLND_STMT) -> ::core::ffi::c_uint,
+               ,
         ),
         generate_execute_request: Some(
             mysqlnd_stmt_execute_generate_request
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_STMT,
-                    *mut *mut zend_uchar,
-                    *mut size_t,
-                    *mut bool,
-                ) -> enum_func_status,
+               ,
         ),
         parse_execute_response: Some(
             mysqlnd_stmt_execute_parse_response
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_STMT,
-                    enum_mysqlnd_parse_exec_response_type,
-                ) -> enum_func_status,
+               ,
         ),
         free_stmt_content: Some(
             mysqlnd_mysqlnd_stmt_free_stmt_content_pub
-                as unsafe extern "C" fn(*mut MYSQLND_STMT) -> (),
+               ,
         ),
         flush: Some(
             mysqlnd_mysqlnd_stmt_flush_pub
-                as unsafe extern "C" fn(*mut MYSQLND_STMT) -> enum_func_status,
+               ,
         ),
         free_stmt_result: Some(
             mysqlnd_mysqlnd_stmt_free_stmt_result_pub
-                as unsafe extern "C" fn(*mut MYSQLND_STMT) -> (),
+               ,
         ),
     }
 };

@@ -305,7 +305,7 @@ pub unsafe extern "C" fn mysqlnd_plugin_subsystem_end() {
     zend_hash_apply(
         &raw mut mysqlnd_registered_plugins,
         Some(
-            mysqlnd_plugin_end_apply_func as unsafe extern "C" fn(*mut zval) -> ::core::ffi::c_int,
+            mysqlnd_plugin_end_apply_func,
         ),
     );
     zend_hash_destroy(&raw mut mysqlnd_registered_plugins);

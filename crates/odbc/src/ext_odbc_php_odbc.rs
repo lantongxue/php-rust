@@ -2608,34 +2608,22 @@ pub static mut odbc_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_odbc
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_odbc
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_startup_func: Some(
             zm_activate_odbc
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_shutdown_func: Some(
             zm_deactivate_odbc
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         info_func: Some(
-            zm_info_odbc as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_odbc,
         ),
         version: PHP_ODBC_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_odbc_globals>() as size_t,
@@ -2647,7 +2635,7 @@ pub static mut odbc_module_entry: zend_module_entry = unsafe {
         >(
             Some(
                 zm_globals_ctor_odbc
-                    as unsafe extern "C" fn(*mut zend_odbc_globals) -> (),
+                   ,
             ),
         ),
         globals_dtor: ::core::mem::transmute::<
@@ -2656,7 +2644,7 @@ pub static mut odbc_module_entry: zend_module_entry = unsafe {
         >(
             Some(
                 zm_globals_dtor_odbc
-                    as unsafe extern "C" fn(*mut zend_odbc_globals) -> (),
+                   ,
             ),
         ),
         post_deactivate_func: None,
@@ -2892,7 +2880,7 @@ pub unsafe extern "C" fn zm_startup_odbc(
     // extensions.
     le_pconn = zend_register_list_destructors_ex(
         None,
-        Some(_close_odbc_pconn as unsafe extern "C" fn(*mut zend_resource) -> ()),
+        Some(_close_odbc_pconn),
         b"odbc link persistent\0" as *const u8 as *const ::core::ffi::c_char,
         module_number,
     );
@@ -2901,8 +2889,8 @@ pub unsafe extern "C" fn zm_startup_odbc(
     odbc_connection_ce = register_class_Odbc_Connection();
     (*odbc_connection_ce).c2rust_unnamed_0.create_object = Some(
         odbc_connection_create_object
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*odbc_connection_ce).default_object_handlers = &raw mut odbc_connection_object_handlers;
     memcpy(
         &raw mut odbc_connection_object_handlers as *mut ::core::ffi::c_void,
@@ -2912,30 +2900,26 @@ pub unsafe extern "C" fn zm_startup_odbc(
     odbc_connection_object_handlers.offset = 24 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
     odbc_connection_object_handlers.free_obj = Some(
-        odbc_connection_free_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        odbc_connection_free_obj,
+    );
     odbc_connection_object_handlers.get_constructor = Some(
         odbc_connection_get_constructor
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_function,
-    ) as zend_object_get_constructor_t;
+           ,
+    );
     odbc_connection_object_handlers.clone_obj = None;
     odbc_connection_object_handlers.cast_object = Some(
         odbc_connection_cast_object
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> zend_result,
-    ) as zend_object_cast_t;
+           ,
+    );
     odbc_connection_object_handlers.compare = Some(
         zend_objects_not_comparable
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
     odbc_result_ce = register_class_Odbc_Result();
     (*odbc_result_ce).c2rust_unnamed_0.create_object = Some(
         odbc_result_create_object
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*odbc_result_ce).default_object_handlers = &raw mut odbc_result_object_handlers;
     memcpy(
         &raw mut odbc_result_object_handlers as *mut ::core::ffi::c_void,
@@ -2945,25 +2929,21 @@ pub unsafe extern "C" fn zm_startup_odbc(
     odbc_result_object_handlers.offset = 64 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
     odbc_result_object_handlers.free_obj = Some(
-        odbc_result_free_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        odbc_result_free_obj,
+    );
     odbc_result_object_handlers.get_constructor = Some(
         odbc_result_get_constructor
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_function,
-    ) as zend_object_get_constructor_t;
+           ,
+    );
     odbc_result_object_handlers.clone_obj = None;
     odbc_result_object_handlers.cast_object = Some(
         odbc_result_cast_object
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> zend_result,
-    ) as zend_object_cast_t;
+           ,
+    );
     odbc_result_object_handlers.compare = Some(
         zend_objects_not_comparable
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
     return SUCCESS;
 }
 #[no_mangle]
@@ -3629,7 +3609,7 @@ pub unsafe extern "C" fn zif_odbc_close_all(
     zend_hash_clean(&raw mut odbc_globals.connections);
     zend_hash_apply(
         &raw mut executor_globals.persistent_list,
-        Some(_close_pconn as unsafe extern "C" fn(*mut zval) -> ::core::ffi::c_int),
+        Some(_close_pconn),
     );
 }
 #[no_mangle]
@@ -7377,10 +7357,7 @@ pub unsafe extern "C" fn zif_odbc_close(
             &raw mut executor_globals.persistent_list,
             Some(
                 _close_pconn_with_res
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        *mut ::core::ffi::c_void,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             connection as *mut ::core::ffi::c_void,
         );
@@ -10669,14 +10646,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"odbc.allow_persistent\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: &raw mut odbc_globals as *mut ::core::ffi::c_void,
@@ -10684,10 +10654,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -10699,14 +10666,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"odbc.max_persistent\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut odbc_globals as *mut ::core::ffi::c_void,
@@ -10714,10 +10674,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"-1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 display_link_nums
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -10729,14 +10686,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"odbc.max_links\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 16 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut odbc_globals as *mut ::core::ffi::c_void,
@@ -10744,10 +10694,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"-1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 display_link_nums
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -10759,14 +10706,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"odbc.defaultlrl\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 40 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut odbc_globals as *mut ::core::ffi::c_void,
@@ -10774,10 +10714,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"4096\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 display_lrl
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -10791,14 +10728,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"odbc.defaultbinmode\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 48 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut odbc_globals as *mut ::core::ffi::c_void,
@@ -10806,10 +10736,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 display_binmode
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -10823,14 +10750,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"odbc.check_persistent\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 1 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut odbc_globals as *mut ::core::ffi::c_void,
@@ -10838,10 +10758,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -10854,14 +10771,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 56 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut odbc_globals as *mut ::core::ffi::c_void,
@@ -10869,10 +10779,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"3\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 display_cursortype
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,

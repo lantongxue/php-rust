@@ -2097,64 +2097,28 @@ pub unsafe extern "C" fn phpdbg_compile_string(
 #[no_mangle]
 pub unsafe extern "C" fn phpdbg_init_list() {
     phpdbg_globals.compile_file = zend_compile_file
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_file_handle,
-                ::core::ffi::c_int,
-            ) -> *mut zend_op_array,
-        >;
+       ;
     phpdbg_globals.compile_string = zend_compile_string;
     zend_compile_file = Some(
         phpdbg_compile_file
-            as unsafe extern "C" fn(
-                *mut zend_file_handle,
-                ::core::ffi::c_int,
-            ) -> *mut zend_op_array,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_file_handle,
-                ::core::ffi::c_int,
-            ) -> *mut zend_op_array,
-        >;
+       ;
     zend_compile_string = Some(
         phpdbg_compile_string
-            as unsafe extern "C" fn(
-                *mut zend_string,
-                *const ::core::ffi::c_char,
-                zend_compile_position,
-            ) -> *mut zend_op_array,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_string,
-                *const ::core::ffi::c_char,
-                zend_compile_position,
-            ) -> *mut zend_op_array,
-        >;
+       ;
 }
 #[no_mangle]
 pub unsafe extern "C" fn phpdbg_list_update() {
     phpdbg_globals.init_compile_file = zend_compile_file
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_file_handle,
-                ::core::ffi::c_int,
-            ) -> *mut zend_op_array,
-        >;
+       ;
     zend_compile_file = Some(
         phpdbg_init_compile_file
-            as unsafe extern "C" fn(
-                *mut zend_file_handle,
-                ::core::ffi::c_int,
-            ) -> *mut zend_op_array,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_file_handle,
-                ::core::ffi::c_int,
-            ) -> *mut zend_op_array,
-        >;
+       ;
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
@@ -2183,7 +2147,7 @@ unsafe extern "C" fn run_static_initializers() {
             alias: 'l' as i32 as ::core::ffi::c_char,
             handler: Some(
                 phpdbg_do_list_lines
-                    as unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
+                   ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
             args: b"l\0" as *const u8 as *const ::core::ffi::c_char
@@ -2203,7 +2167,7 @@ unsafe extern "C" fn run_static_initializers() {
             alias: 'c' as i32 as ::core::ffi::c_char,
             handler: Some(
                 phpdbg_do_list_class
-                    as unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
+                   ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
             args: b"s\0" as *const u8 as *const ::core::ffi::c_char
@@ -2223,7 +2187,7 @@ unsafe extern "C" fn run_static_initializers() {
             alias: 'm' as i32 as ::core::ffi::c_char,
             handler: Some(
                 phpdbg_do_list_method
-                    as unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
+                   ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
             args: b"m\0" as *const u8 as *const ::core::ffi::c_char
@@ -2243,7 +2207,7 @@ unsafe extern "C" fn run_static_initializers() {
             alias: 'f' as i32 as ::core::ffi::c_char,
             handler: Some(
                 phpdbg_do_list_func
-                    as unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
+                   ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
             args: b"s\0" as *const u8 as *const ::core::ffi::c_char

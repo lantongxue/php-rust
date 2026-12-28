@@ -2421,17 +2421,11 @@ unsafe extern "C" fn php_pcre_init_pcre2(mut jit: uint8_t) {
         gctx = php_pcre2_general_context_create(
             Some(
                 php_pcre_malloc
-                    as unsafe extern "C" fn(
-                        size_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             Some(
                 php_pcre_free
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
+                   ,
             ),
             NULL_0,
         );
@@ -2501,7 +2495,7 @@ pub unsafe extern "C" fn zm_globals_ctor_pcre(mut pcre_globals_0: *mut zend_pcre
     _zend_hash_init(
         &raw mut (*pcre_globals_0).pcre_cache,
         0 as uint32_t,
-        Some(php_free_pcre_cache as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(php_free_pcre_cache),
         true,
     );
     (*pcre_globals_0).backtrack_limit = 0 as zend_long;
@@ -2514,7 +2508,7 @@ pub unsafe extern "C" fn zm_globals_ctor_pcre(mut pcre_globals_0: *mut zend_pcre
     _zend_hash_init(
         &raw mut char_tables,
         1 as uint32_t,
-        Some(php_pcre_free_char_table as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(php_pcre_free_char_table),
         true,
     );
 }
@@ -2693,14 +2687,11 @@ pub unsafe extern "C" fn zm_activate_pcre(
     pcre_globals.gctx_zmm = php_pcre2_general_context_create(
         Some(
             php_pcre_emalloc
-                as unsafe extern "C" fn(
-                    size_t,
-                    *mut ::core::ffi::c_void,
-                ) -> *mut ::core::ffi::c_void,
+               ,
         ),
         Some(
             php_pcre_efree
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_void) -> (),
+               ,
         ),
         NULL_0,
     );
@@ -3243,10 +3234,7 @@ pub unsafe extern "C" fn pcre_get_compiled_regex_cache_ex(
             &raw mut pcre_globals.pcre_cache,
             Some(
                 pcre_clean_cache
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        *mut ::core::ffi::c_void,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             &raw mut num_clean as *mut ::core::ffi::c_void,
         );
@@ -8512,21 +8500,21 @@ pub static mut pcre_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_pcre
-                as unsafe extern "C" fn(::core::ffi::c_int, ::core::ffi::c_int) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_pcre
-                as unsafe extern "C" fn(::core::ffi::c_int, ::core::ffi::c_int) -> zend_result,
+               ,
         ),
         request_startup_func: Some(
             zm_activate_pcre
-                as unsafe extern "C" fn(::core::ffi::c_int, ::core::ffi::c_int) -> zend_result,
+               ,
         ),
         request_shutdown_func: Some(
             zm_deactivate_pcre
-                as unsafe extern "C" fn(::core::ffi::c_int, ::core::ffi::c_int) -> zend_result,
+               ,
         ),
-        info_func: Some(zm_info_pcre as unsafe extern "C" fn(*mut zend_module_entry) -> ()),
+        info_func: Some(zm_info_pcre),
         version: PHP_PCRE_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_pcre_globals>() as size_t,
         globals_ptr: &raw const pcre_globals as *mut zend_pcre_globals as *mut ::core::ffi::c_void,
@@ -8534,13 +8522,13 @@ pub static mut pcre_module_entry: zend_module_entry = unsafe {
             Option<unsafe extern "C" fn(*mut zend_pcre_globals) -> ()>,
             Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
         >(Some(
-            zm_globals_ctor_pcre as unsafe extern "C" fn(*mut zend_pcre_globals) -> (),
+            zm_globals_ctor_pcre,
         )),
         globals_dtor: ::core::mem::transmute::<
             Option<unsafe extern "C" fn(*mut zend_pcre_globals) -> ()>,
             Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
         >(Some(
-            zm_globals_dtor_pcre as unsafe extern "C" fn(*mut zend_pcre_globals) -> (),
+            zm_globals_dtor_pcre,
         )),
         post_deactivate_func: None,
         module_started: 0 as ::core::ffi::c_int,
@@ -8655,7 +8643,7 @@ static mut frameless_function_infos_preg_match: [zend_frameless_function_info; 2
                 Option<unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> ()>,
                 *mut ::core::ffi::c_void,
             >(Some(
-                zflf_preg_match_2 as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> (),
+                zflf_preg_match_2,
             )),
             num_args: 2 as uint32_t,
         },
@@ -8673,7 +8661,7 @@ static mut frameless_function_infos_preg_replace: [zend_frameless_function_info;
                 *mut ::core::ffi::c_void,
             >(Some(
                 zflf_preg_replace_3
-                    as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval, *mut zval) -> (),
+                   ,
             )),
             num_args: 3 as uint32_t,
         },
@@ -8856,14 +8844,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"pcre.backtrack_limit\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBacktrackLimit
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 56 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut pcre_globals as *mut ::core::ffi::c_void,
@@ -8883,14 +8864,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"pcre.recursion_limit\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateRecursionLimit
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 64 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut pcre_globals as *mut ::core::ffi::c_void,
@@ -8910,14 +8884,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"pcre.jit\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateJit
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 72 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut pcre_globals as *mut ::core::ffi::c_void,
@@ -8925,7 +8892,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(*mut zend_ini_entry, ::core::ffi::c_int) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,

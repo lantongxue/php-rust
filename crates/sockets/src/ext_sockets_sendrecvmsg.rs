@@ -665,7 +665,7 @@ unsafe extern "C" fn init_ancillary_registry() {
     _zend_hash_init(
         &raw mut ancillary_registry.ht,
         32 as uint32_t,
-        Some(ancillary_registery_free_elem as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(ancillary_registery_free_elem),
         true,
     );
     entry.size = ::core::mem::size_of::<in6_pktinfo>() as socklen_t;
@@ -673,20 +673,12 @@ unsafe extern "C" fn init_ancillary_registry() {
     entry.calc_space = None;
     entry.from_array = Some(
         from_zval_write_in6_pktinfo
-            as unsafe extern "C" fn(
-                *const zval,
-                *mut ::core::ffi::c_char,
-                *mut ser_context,
-            ) -> (),
-    ) as Option<from_zval_write_field>;
+           ,
+    );
     entry.to_array = Some(
         to_zval_read_in6_pktinfo
-            as unsafe extern "C" fn(
-                *const ::core::ffi::c_char,
-                *mut zval,
-                *mut res_context,
-            ) -> (),
-    ) as Option<to_zval_read_field>;
+           ,
+    );
     key.cmsg_level = IPPROTO_IPV6 as ::core::ffi::c_int;
     key.cmsg_type = 50 as ::core::ffi::c_int;
     zend_hash_str_update_mem(
@@ -701,20 +693,12 @@ unsafe extern "C" fn init_ancillary_registry() {
     entry.calc_space = None;
     entry.from_array = Some(
         from_zval_write_int
-            as unsafe extern "C" fn(
-                *const zval,
-                *mut ::core::ffi::c_char,
-                *mut ser_context,
-            ) -> (),
-    ) as Option<from_zval_write_field>;
+           ,
+    );
     entry.to_array = Some(
         to_zval_read_int
-            as unsafe extern "C" fn(
-                *const ::core::ffi::c_char,
-                *mut zval,
-                *mut res_context,
-            ) -> (),
-    ) as Option<to_zval_read_field>;
+           ,
+    );
     key.cmsg_level = IPPROTO_IPV6 as ::core::ffi::c_int;
     key.cmsg_type = 52 as ::core::ffi::c_int;
     zend_hash_str_update_mem(
@@ -729,20 +713,12 @@ unsafe extern "C" fn init_ancillary_registry() {
     entry.calc_space = None;
     entry.from_array = Some(
         from_zval_write_int
-            as unsafe extern "C" fn(
-                *const zval,
-                *mut ::core::ffi::c_char,
-                *mut ser_context,
-            ) -> (),
-    ) as Option<from_zval_write_field>;
+           ,
+    );
     entry.to_array = Some(
         to_zval_read_int
-            as unsafe extern "C" fn(
-                *const ::core::ffi::c_char,
-                *mut zval,
-                *mut res_context,
-            ) -> (),
-    ) as Option<to_zval_read_field>;
+           ,
+    );
     key.cmsg_level = IPPROTO_IPV6 as ::core::ffi::c_int;
     key.cmsg_type = 67 as ::core::ffi::c_int;
     zend_hash_str_update_mem(
@@ -757,20 +733,12 @@ unsafe extern "C" fn init_ancillary_registry() {
     entry.calc_space = None;
     entry.from_array = Some(
         from_zval_write_ucred
-            as unsafe extern "C" fn(
-                *const zval,
-                *mut ::core::ffi::c_char,
-                *mut ser_context,
-            ) -> (),
-    ) as Option<from_zval_write_field>;
+           ,
+    );
     entry.to_array = Some(
         to_zval_read_ucred
-            as unsafe extern "C" fn(
-                *const ::core::ffi::c_char,
-                *mut zval,
-                *mut res_context,
-            ) -> (),
-    ) as Option<to_zval_read_field>;
+           ,
+    );
     key.cmsg_level = 1 as ::core::ffi::c_int;
     key.cmsg_type = SCM_CREDENTIALS as ::core::ffi::c_int;
     zend_hash_str_update_mem(
@@ -784,24 +752,16 @@ unsafe extern "C" fn init_ancillary_registry() {
     entry.var_el_size = ::core::mem::size_of::<::core::ffi::c_int>() as socklen_t;
     entry.calc_space = Some(
         calculate_scm_rights_space
-            as unsafe extern "C" fn(*const zval, *mut ser_context) -> size_t,
-    ) as Option<calculate_req_space>;
+           ,
+    );
     entry.from_array = Some(
         from_zval_write_fd_array
-            as unsafe extern "C" fn(
-                *const zval,
-                *mut ::core::ffi::c_char,
-                *mut ser_context,
-            ) -> (),
-    ) as Option<from_zval_write_field>;
+           ,
+    );
     entry.to_array = Some(
         to_zval_read_fd_array
-            as unsafe extern "C" fn(
-                *const ::core::ffi::c_char,
-                *mut zval,
-                *mut res_context,
-            ) -> (),
-    ) as Option<to_zval_read_field>;
+           ,
+    );
     key.cmsg_level = 1 as ::core::ffi::c_int;
     key.cmsg_type = SCM_RIGHTS as ::core::ffi::c_int;
     zend_hash_str_update_mem(
@@ -896,11 +856,7 @@ pub unsafe extern "C" fn zif_socket_sendmsg(
         php_sock,
         Some(
             from_zval_write_msghdr_send
-                as unsafe extern "C" fn(
-                    *const zval,
-                    *mut ::core::ffi::c_char,
-                    *mut ser_context,
-                ) -> (),
+               ,
         ),
         ::core::mem::size_of::<msghdr>() as size_t,
         b"msghdr\0" as *const u8 as *const ::core::ffi::c_char,
@@ -991,11 +947,7 @@ pub unsafe extern "C" fn zif_socket_recvmsg(
         php_sock,
         Some(
             from_zval_write_msghdr_recv
-                as unsafe extern "C" fn(
-                    *const zval,
-                    *mut ::core::ffi::c_char,
-                    *mut ser_context,
-                ) -> (),
+               ,
         ),
         ::core::mem::size_of::<msghdr>() as size_t,
         b"msghdr\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1036,11 +988,7 @@ pub unsafe extern "C" fn zif_socket_recvmsg(
             msghdr as *mut ::core::ffi::c_char,
             Some(
                 to_zval_read_msghdr
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_char,
-                        *mut zval,
-                        *mut res_context,
-                    ) -> (),
+                   ,
             ),
             b"msghdr\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut kv as *mut key_value,
@@ -1212,11 +1160,7 @@ pub unsafe extern "C" fn php_do_setsockopt_ipv6_rfc3542(
                 php_sock,
                 Some(
                     from_zval_write_in6_pktinfo
-                        as unsafe extern "C" fn(
-                            *const zval,
-                            *mut ::core::ffi::c_char,
-                            *mut ser_context,
-                        ) -> (),
+                       ,
                 ),
                 ::core::mem::size_of::<in6_pktinfo>() as size_t,
                 b"in6_pktinfo\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1285,12 +1229,8 @@ pub unsafe extern "C" fn php_do_getsockopt_ipv6_rfc3542(
             size = ::core::mem::size_of::<in6_pktinfo>() as socklen_t;
             reader = Some(
                 to_zval_read_in6_pktinfo
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_char,
-                        *mut zval,
-                        *mut res_context,
-                    ) -> (),
-            ) as Option<to_zval_read_field>;
+                   ,
+            );
         }
         _ => return 1 as ::core::ffi::c_int,
     }

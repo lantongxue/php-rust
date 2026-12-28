@@ -1169,7 +1169,7 @@ unsafe extern "C" fn run_static_initializers() {
             alias: 'a' as i32 as ::core::ffi::c_char,
             handler: Some(
                 phpdbg_do_help_aliases
-                    as unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
+                   ,
             ),
             subs: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
                 .offset(16 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,

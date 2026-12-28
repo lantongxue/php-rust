@@ -3143,7 +3143,7 @@ pub unsafe extern "C" fn redis_subscribe_response(
     _zend_hash_init(
         subs,
         0 as uint32_t,
-        Some(ht_free_subs as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(ht_free_subs),
         false,
     );
     loop {
@@ -4269,26 +4269,14 @@ pub unsafe extern "C" fn redis_config_response(
     {
         Some(
             redis_boolean_response
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *mut zval,
-                    RedisCmdCtx,
-                ) -> ::core::ffi::c_int,
+               ,
         )
     } else {
         Some(
             redis_mbulk_reply_zipped_raw
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *mut zval,
-                    RedisCmdCtx,
-                ) -> ::core::ffi::c_int,
+               ,
         )
-    }) as FailableResultCallback;
+    });
     return cb
         .expect(
             "non-null function pointer",
@@ -4308,26 +4296,14 @@ pub unsafe extern "C" fn redis_zrange_response(
     {
         Some(
             redis_mbulk_reply_zipped_keys_dbl
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *mut zval,
-                    RedisCmdCtx,
-                ) -> ::core::ffi::c_int,
+               ,
         )
     } else {
         Some(
             redis_sock_read_multibulk_reply
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *mut zval,
-                    RedisCmdCtx,
-                ) -> ::core::ffi::c_int,
+               ,
         )
-    }) as FailableResultCallback;
+    });
     return cb
         .expect(
             "non-null function pointer",
@@ -4347,26 +4323,14 @@ pub unsafe extern "C" fn redis_randmember_response(
     {
         Some(
             redis_sock_read_multibulk_reply
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *mut zval,
-                    RedisCmdCtx,
-                ) -> ::core::ffi::c_int,
+               ,
         )
     } else {
         Some(
             redis_string_response
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *mut zval,
-                    RedisCmdCtx,
-                ) -> ::core::ffi::c_int,
+               ,
         )
-    }) as FailableResultCallback;
+    });
     return cb
         .expect(
             "non-null function pointer",
@@ -4756,26 +4720,14 @@ pub unsafe extern "C" fn redis_zadd_response(
     {
         Some(
             redis_bulk_double_response
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *mut zval,
-                    RedisCmdCtx,
-                ) -> ::core::ffi::c_int,
+               ,
         )
     } else {
         Some(
             redis_long_response
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *mut zval,
-                    RedisCmdCtx,
-                ) -> ::core::ffi::c_int,
+               ,
         )
-    }) as FailableResultCallback;
+    });
     return cb
         .expect(
             "non-null function pointer",
@@ -4795,26 +4747,14 @@ pub unsafe extern "C" fn redis_increx_response(
     {
         Some(
             redis_mbulk_reply_double
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *mut zval,
-                    RedisCmdCtx,
-                ) -> ::core::ffi::c_int,
+               ,
         )
     } else {
         Some(
             redis_read_variant_reply
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *mut zval,
-                    RedisCmdCtx,
-                ) -> ::core::ffi::c_int,
+               ,
         )
-    }) as FailableResultCallback;
+    });
     return cb
         .expect(
             "non-null function pointer",
@@ -9028,11 +8968,7 @@ pub unsafe extern "C" fn redis_acl_getuser_reply(
         ctx,
         Some(
             redis_read_acl_getuser_reply
-                as unsafe extern "C" fn(
-                    *mut RedisSock,
-                    *mut zval,
-                    ::core::ffi::c_long,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
     );
 }
@@ -9052,11 +8988,7 @@ pub unsafe extern "C" fn redis_acl_log_reply(
         ctx,
         Some(
             redis_read_acl_log_reply
-                as unsafe extern "C" fn(
-                    *mut RedisSock,
-                    *mut zval,
-                    ::core::ffi::c_long,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
     );
 }

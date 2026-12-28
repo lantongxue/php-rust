@@ -3105,12 +3105,7 @@ unsafe extern "C" fn php_session_save_current_state(mut write: ::core::ffi::c_in
                         && (*ps_globals.mod_0).s_update_timestamp
                             != Some(
                                 php_session_update_timestamp
-                                    as unsafe extern "C" fn(
-                                        *mut *mut ::core::ffi::c_void,
-                                        *mut zend_string,
-                                        *mut zend_string,
-                                        zend_long,
-                                    ) -> zend_result,
+                                   ,
                             )
                         && zend_string_equals(val, ps_globals.session_vars)
                             as ::core::ffi::c_int != 0
@@ -4737,40 +4732,31 @@ static mut ps_serializers: [ps_serializer; 33] = unsafe {
             name: b"php_serialize\0" as *const u8 as *const ::core::ffi::c_char,
             encode: Some(
                 ps_srlzr_encode_php_serialize
-                    as unsafe extern "C" fn() -> *mut zend_string,
+                   ,
             ),
             decode: Some(
                 ps_srlzr_decode_php_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_char,
-                        size_t,
-                    ) -> zend_result,
+                   ,
             ),
         },
         ps_serializer_struct {
             name: b"php\0" as *const u8 as *const ::core::ffi::c_char,
             encode: Some(
-                ps_srlzr_encode_php as unsafe extern "C" fn() -> *mut zend_string,
+                ps_srlzr_encode_php,
             ),
             decode: Some(
                 ps_srlzr_decode_php
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_char,
-                        size_t,
-                    ) -> zend_result,
+                   ,
             ),
         },
         ps_serializer_struct {
             name: b"php_binary\0" as *const u8 as *const ::core::ffi::c_char,
             encode: Some(
-                ps_srlzr_encode_php_binary as unsafe extern "C" fn() -> *mut zend_string,
+                ps_srlzr_encode_php_binary,
             ),
             decode: Some(
                 ps_srlzr_decode_php_binary
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_char,
-                        size_t,
-                    ) -> zend_result,
+                   ,
             ),
         },
         ps_serializer_struct {
@@ -5254,24 +5240,24 @@ static mut php_session_cache_limiters: [php_session_cache_limiter_t; 5] = unsafe
         php_session_cache_limiter_t {
             name: b"public\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
-            func: Some(_php_cache_limiter_public as unsafe extern "C" fn() -> ()),
+            func: Some(_php_cache_limiter_public),
         },
         php_session_cache_limiter_t {
             name: b"private\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
-            func: Some(_php_cache_limiter_private as unsafe extern "C" fn() -> ()),
+            func: Some(_php_cache_limiter_private),
         },
         php_session_cache_limiter_t {
             name: b"private_no_expire\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             func: Some(
-                _php_cache_limiter_private_no_expire as unsafe extern "C" fn() -> (),
+                _php_cache_limiter_private_no_expire,
             ),
         },
         php_session_cache_limiter_t {
             name: b"nocache\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
-            func: Some(_php_cache_limiter_nocache as unsafe extern "C" fn() -> ()),
+            func: Some(_php_cache_limiter_nocache),
         },
         php_session_cache_limiter_t {
             name: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
@@ -9126,19 +9112,9 @@ pub unsafe extern "C" fn zm_startup_session(
     php_session_rfc1867_orig_callback = php_rfc1867_callback;
     php_rfc1867_callback = Some(
         php_session_rfc1867_callback
-            as unsafe extern "C" fn(
-                ::core::ffi::c_uint,
-                *mut ::core::ffi::c_void,
-                *mut *mut ::core::ffi::c_void,
-            ) -> zend_result,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                ::core::ffi::c_uint,
-                *mut ::core::ffi::c_void,
-                *mut *mut ::core::ffi::c_void,
-            ) -> zend_result,
-        >;
+       ;
     php_session_iface_entry = register_class_SessionHandlerInterface();
     php_session_id_iface_entry = register_class_SessionIdInterface();
     php_session_update_timestamp_iface_entry = register_class_SessionUpdateTimestampHandlerInterface();
@@ -9158,11 +9134,7 @@ pub unsafe extern "C" fn zm_shutdown_session(
     if php_rfc1867_callback
         == Some(
             php_session_rfc1867_callback
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_uint,
-                    *mut ::core::ffi::c_void,
-                    *mut *mut ::core::ffi::c_void,
-                ) -> zend_result,
+               ,
         )
     {
         php_rfc1867_callback = None;
@@ -9865,34 +9837,22 @@ pub static mut session_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_session
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_session
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_startup_func: Some(
             zm_activate_session
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_shutdown_func: Some(
             zm_deactivate_session
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         info_func: Some(
-            zm_info_session as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_session,
         ),
         version: PHP_SESSION_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_ps_globals>() as size_t,
@@ -9901,7 +9861,7 @@ pub static mut session_module_entry: zend_module_entry = unsafe {
         globals_ctor: ::core::mem::transmute::<
             Option<unsafe extern "C" fn(*mut zend_ps_globals) -> ()>,
             Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
-        >(Some(zm_globals_ctor_ps as unsafe extern "C" fn(*mut zend_ps_globals) -> ())),
+        >(Some(zm_globals_ctor_ps)),
         globals_dtor: None,
         post_deactivate_func: None,
         module_started: 0 as ::core::ffi::c_int,
@@ -12052,14 +12012,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"session.save_path\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateSaveDir
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
@@ -12078,14 +12031,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"session.name\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateName
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
@@ -12104,14 +12050,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"session.save_handler\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateSaveHandler
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -12130,14 +12069,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"session.auto_start\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 346 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
@@ -12145,10 +12077,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -12160,14 +12089,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"session.gc_probability\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateSessionGcProbability
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 160 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
@@ -12186,14 +12108,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"session.gc_divisor\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateSessionDivisor
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 168 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
@@ -12212,14 +12127,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"session.gc_maxlifetime\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateSessionLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 176 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
@@ -12239,14 +12147,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateSerializer
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -12266,14 +12167,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateCookieLifetime
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 40 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
@@ -12292,14 +12186,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"session.cookie_path\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateSessionStr
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 48 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
@@ -12318,14 +12205,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"session.cookie_domain\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateSessionStr
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 56 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
@@ -12344,14 +12224,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"session.cookie_secure\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateSessionBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 72 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
@@ -12359,10 +12232,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -12377,14 +12247,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateSessionBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 74 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
@@ -12392,10 +12255,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -12410,14 +12270,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateSessionBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 73 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
@@ -12425,10 +12278,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -12443,14 +12293,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateSessionStr
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 64 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
@@ -12469,14 +12312,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"session.use_cookies\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateSessionBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 347 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
@@ -12484,10 +12320,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -12502,14 +12335,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateUseOnlyCookies
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 348 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
@@ -12517,10 +12343,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -12535,14 +12358,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateSessionBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 434 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
@@ -12550,10 +12366,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -12567,14 +12380,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"session.referer_check\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateRefererCheck
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 24 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
@@ -12593,14 +12399,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"session.cache_limiter\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateSessionStr
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 32 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
@@ -12619,14 +12418,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"session.cache_expire\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateSessionLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 184 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
@@ -12645,14 +12437,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"session.use_trans_sid\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateUseTransSid
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 349 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
@@ -12660,10 +12445,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -12677,14 +12459,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"session.sid_length\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateSidLength
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -12704,14 +12479,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateSidBits
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -12730,14 +12498,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"session.lazy_write\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateSessionBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 435 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
@@ -12745,10 +12506,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -12763,14 +12521,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 432 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
@@ -12778,10 +12529,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -12794,14 +12542,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 433 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
@@ -12809,10 +12550,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -12825,14 +12563,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateStr
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 400 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
@@ -12850,14 +12581,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateStr
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 408 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
@@ -12876,14 +12600,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateRfc1867Freq
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 416 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
@@ -12901,14 +12618,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateReal
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 424 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,

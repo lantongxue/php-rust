@@ -7508,72 +7508,54 @@ static mut packet_methods: [mysqlnd_packet_methods; 16] = unsafe {
         st_mysqlnd_packet_methods {
             read_from_net: Some(
                 php_mysqlnd_greet_read
-                    as unsafe extern "C" fn(
-                        *mut MYSQLND_CONN_DATA,
-                        *mut ::core::ffi::c_void,
-                    ) -> enum_func_status,
+                   ,
             ),
             write_to_net: None,
             free_mem: Some(
-                php_mysqlnd_greet_free_mem as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+                php_mysqlnd_greet_free_mem,
             ),
         },
         st_mysqlnd_packet_methods {
             read_from_net: None,
             write_to_net: Some(
                 php_mysqlnd_auth_write
-                    as unsafe extern "C" fn(
-                        *mut MYSQLND_CONN_DATA,
-                        *mut ::core::ffi::c_void,
-                    ) -> size_t,
+                   ,
             ),
             free_mem: None,
         },
         st_mysqlnd_packet_methods {
             read_from_net: Some(
                 php_mysqlnd_auth_response_read
-                    as unsafe extern "C" fn(
-                        *mut MYSQLND_CONN_DATA,
-                        *mut ::core::ffi::c_void,
-                    ) -> enum_func_status,
+                   ,
             ),
             write_to_net: None,
             free_mem: Some(
                 php_mysqlnd_auth_response_free_mem
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+                   ,
             ),
         },
         st_mysqlnd_packet_methods {
             read_from_net: None,
             write_to_net: Some(
                 php_mysqlnd_change_auth_response_write
-                    as unsafe extern "C" fn(
-                        *mut MYSQLND_CONN_DATA,
-                        *mut ::core::ffi::c_void,
-                    ) -> size_t,
+                   ,
             ),
             free_mem: None,
         },
         st_mysqlnd_packet_methods {
             read_from_net: Some(
                 php_mysqlnd_ok_read
-                    as unsafe extern "C" fn(
-                        *mut MYSQLND_CONN_DATA,
-                        *mut ::core::ffi::c_void,
-                    ) -> enum_func_status,
+                   ,
             ),
             write_to_net: None,
             free_mem: Some(
-                php_mysqlnd_ok_free_mem as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+                php_mysqlnd_ok_free_mem,
             ),
         },
         st_mysqlnd_packet_methods {
             read_from_net: Some(
                 php_mysqlnd_eof_read
-                    as unsafe extern "C" fn(
-                        *mut MYSQLND_CONN_DATA,
-                        *mut ::core::ffi::c_void,
-                    ) -> enum_func_status,
+                   ,
             ),
             write_to_net: None,
             free_mem: None,
@@ -7582,34 +7564,25 @@ static mut packet_methods: [mysqlnd_packet_methods; 16] = unsafe {
             read_from_net: None,
             write_to_net: Some(
                 php_mysqlnd_cmd_write
-                    as unsafe extern "C" fn(
-                        *mut MYSQLND_CONN_DATA,
-                        *mut ::core::ffi::c_void,
-                    ) -> size_t,
+                   ,
             ),
             free_mem: None,
         },
         st_mysqlnd_packet_methods {
             read_from_net: Some(
                 php_mysqlnd_rset_header_read
-                    as unsafe extern "C" fn(
-                        *mut MYSQLND_CONN_DATA,
-                        *mut ::core::ffi::c_void,
-                    ) -> enum_func_status,
+                   ,
             ),
             write_to_net: None,
             free_mem: Some(
                 php_mysqlnd_rset_header_free_mem
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+                   ,
             ),
         },
         st_mysqlnd_packet_methods {
             read_from_net: Some(
                 php_mysqlnd_rset_field_read
-                    as unsafe extern "C" fn(
-                        *mut MYSQLND_CONN_DATA,
-                        *mut ::core::ffi::c_void,
-                    ) -> enum_func_status,
+                   ,
             ),
             write_to_net: None,
             free_mem: None,
@@ -7617,10 +7590,7 @@ static mut packet_methods: [mysqlnd_packet_methods; 16] = unsafe {
         st_mysqlnd_packet_methods {
             read_from_net: Some(
                 php_mysqlnd_rowp_read
-                    as unsafe extern "C" fn(
-                        *mut MYSQLND_CONN_DATA,
-                        *mut ::core::ffi::c_void,
-                    ) -> enum_func_status,
+                   ,
             ),
             write_to_net: None,
             free_mem: None,
@@ -7628,23 +7598,17 @@ static mut packet_methods: [mysqlnd_packet_methods; 16] = unsafe {
         st_mysqlnd_packet_methods {
             read_from_net: Some(
                 php_mysqlnd_stats_read
-                    as unsafe extern "C" fn(
-                        *mut MYSQLND_CONN_DATA,
-                        *mut ::core::ffi::c_void,
-                    ) -> enum_func_status,
+                   ,
             ),
             write_to_net: None,
             free_mem: Some(
-                php_mysqlnd_stats_free_mem as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+                php_mysqlnd_stats_free_mem,
             ),
         },
         st_mysqlnd_packet_methods {
             read_from_net: Some(
                 php_mysqlnd_prepare_read
-                    as unsafe extern "C" fn(
-                        *mut MYSQLND_CONN_DATA,
-                        *mut ::core::ffi::c_void,
-                    ) -> enum_func_status,
+                   ,
             ),
             write_to_net: None,
             free_mem: None,
@@ -7652,56 +7616,41 @@ static mut packet_methods: [mysqlnd_packet_methods; 16] = unsafe {
         st_mysqlnd_packet_methods {
             read_from_net: Some(
                 php_mysqlnd_chg_user_read
-                    as unsafe extern "C" fn(
-                        *mut MYSQLND_CONN_DATA,
-                        *mut ::core::ffi::c_void,
-                    ) -> enum_func_status,
+                   ,
             ),
             write_to_net: None,
             free_mem: Some(
                 php_mysqlnd_chg_user_free_mem
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+                   ,
             ),
         },
         st_mysqlnd_packet_methods {
             read_from_net: None,
             write_to_net: Some(
                 php_mysqlnd_sha256_pk_request_write
-                    as unsafe extern "C" fn(
-                        *mut MYSQLND_CONN_DATA,
-                        *mut ::core::ffi::c_void,
-                    ) -> size_t,
+                   ,
             ),
             free_mem: None,
         },
         st_mysqlnd_packet_methods {
             read_from_net: Some(
                 php_mysqlnd_sha256_pk_request_response_read
-                    as unsafe extern "C" fn(
-                        *mut MYSQLND_CONN_DATA,
-                        *mut ::core::ffi::c_void,
-                    ) -> enum_func_status,
+                   ,
             ),
             write_to_net: None,
             free_mem: Some(
                 php_mysqlnd_sha256_pk_request_response_free_mem
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+                   ,
             ),
         },
         st_mysqlnd_packet_methods {
             read_from_net: Some(
                 php_mysqlnd_cached_sha2_result_read
-                    as unsafe extern "C" fn(
-                        *mut MYSQLND_CONN_DATA,
-                        *mut ::core::ffi::c_void,
-                    ) -> enum_func_status,
+                   ,
             ),
             write_to_net: Some(
                 php_mysqlnd_cached_sha2_result_write
-                    as unsafe extern "C" fn(
-                        *mut MYSQLND_CONN_DATA,
-                        *mut ::core::ffi::c_void,
-                    ) -> size_t,
+                   ,
             ),
             free_mem: None,
         },
@@ -8417,114 +8366,83 @@ pub static mut mysqlnd_mysqlnd_protocol_payload_decoder_factory_methods:
     st_mysqlnd_protocol_payload_decoder_factory_methods {
         init_greet_packet: Some(
             mysqlnd_mysqlnd_protocol_init_greet_packet_pub
-                as unsafe extern "C" fn(*mut st_mysqlnd_packet_greet) -> (),
+               ,
         ),
         init_auth_packet: Some(
             mysqlnd_mysqlnd_protocol_init_auth_packet_pub
-                as unsafe extern "C" fn(*mut st_mysqlnd_packet_auth) -> (),
+               ,
         ),
         init_auth_response_packet: Some(
             mysqlnd_mysqlnd_protocol_init_auth_response_packet_pub
-                as unsafe extern "C" fn(*mut st_mysqlnd_packet_auth_response) -> (),
+               ,
         ),
         init_change_auth_response_packet: Some(
             mysqlnd_mysqlnd_protocol_init_change_auth_response_packet_pub
-                as unsafe extern "C" fn(*mut st_mysqlnd_packet_change_auth_response) -> (),
+               ,
         ),
         init_ok_packet: Some(
             mysqlnd_mysqlnd_protocol_init_ok_packet_pub
-                as unsafe extern "C" fn(*mut st_mysqlnd_packet_ok) -> (),
+               ,
         ),
         init_command_packet: Some(
             mysqlnd_mysqlnd_protocol_init_command_packet_pub
-                as unsafe extern "C" fn(*mut st_mysqlnd_packet_command) -> (),
+               ,
         ),
         init_eof_packet: Some(
             mysqlnd_mysqlnd_protocol_init_eof_packet_pub
-                as unsafe extern "C" fn(*mut st_mysqlnd_packet_eof) -> (),
+               ,
         ),
         init_rset_header_packet: Some(
             mysqlnd_mysqlnd_protocol_init_rset_header_packet_pub
-                as unsafe extern "C" fn(*mut st_mysqlnd_packet_rset_header) -> (),
+               ,
         ),
         init_result_field_packet: Some(
             mysqlnd_mysqlnd_protocol_init_result_field_packet_pub
-                as unsafe extern "C" fn(*mut st_mysqlnd_packet_res_field) -> (),
+               ,
         ),
         init_row_packet: Some(
             mysqlnd_mysqlnd_protocol_init_row_packet_pub
-                as unsafe extern "C" fn(*mut st_mysqlnd_packet_row) -> (),
+               ,
         ),
         init_stats_packet: Some(
             mysqlnd_mysqlnd_protocol_init_stats_packet_pub
-                as unsafe extern "C" fn(*mut st_mysqlnd_packet_stats) -> (),
+               ,
         ),
         init_prepare_response_packet: Some(
             mysqlnd_mysqlnd_protocol_init_prepare_response_packet_pub
-                as unsafe extern "C" fn(*mut st_mysqlnd_packet_prepare_response) -> (),
+               ,
         ),
         init_change_user_response_packet: Some(
             mysqlnd_mysqlnd_protocol_init_change_user_response_packet_pub
-                as unsafe extern "C" fn(*mut st_mysqlnd_packet_chg_user_resp) -> (),
+               ,
         ),
         init_sha256_pk_request_packet: Some(
             mysqlnd_mysqlnd_protocol_init_sha256_pk_request_packet_pub
-                as unsafe extern "C" fn(*mut st_mysqlnd_packet_sha256_pk_request) -> (),
+               ,
         ),
         init_sha256_pk_request_response_packet: Some(
             mysqlnd_mysqlnd_protocol_init_sha256_pk_request_response_packet_pub
-                as unsafe extern "C" fn(*mut st_mysqlnd_packet_sha256_pk_request_response) -> (),
+               ,
         ),
         init_cached_sha2_result_packet: Some(
             mysqlnd_mysqlnd_protocol_init_cached_sha2_result_packet_pub
-                as unsafe extern "C" fn(*mut st_mysqlnd_packet_cached_sha2_result) -> (),
+               ,
         ),
         send_command: Some(
             mysqlnd_mysqlnd_protocol_send_command_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY,
-                    php_mysqlnd_server_command,
-                    *const zend_uchar,
-                    size_t,
-                    bool,
-                    *mut st_mysqlnd_connection_state,
-                    *mut MYSQLND_ERROR_INFO,
-                    *mut MYSQLND_UPSERT_STATUS,
-                    *mut MYSQLND_STATS,
-                    func_mysqlnd_conn_data__send_close,
-                    *mut ::core::ffi::c_void,
-                ) -> enum_func_status,
+               ,
         ),
         send_command_handle_response: Some(
             mysqlnd_mysqlnd_protocol_send_command_handle_response_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY,
-                    mysqlnd_packet_type,
-                    bool,
-                    php_mysqlnd_server_command,
-                    bool,
-                    *mut MYSQLND_ERROR_INFO,
-                    *mut MYSQLND_UPSERT_STATUS,
-                    *mut MYSQLND_STRING,
-                ) -> enum_func_status,
+               ,
         ),
         send_command_handle_OK: Some(
             mysqlnd_mysqlnd_protocol_send_command_handle_OK_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY,
-                    *mut MYSQLND_ERROR_INFO,
-                    *mut MYSQLND_UPSERT_STATUS,
-                    bool,
-                    *mut MYSQLND_STRING,
-                ) -> enum_func_status,
+               ,
         ),
         send_command_handle_EOF: Some(
             mysqlnd_mysqlnd_protocol_send_command_handle_EOF_pub
-                as unsafe extern "C" fn(
-                    *mut MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY,
-                    *mut MYSQLND_ERROR_INFO,
-                    *mut MYSQLND_UPSERT_STATUS,
-                ) -> enum_func_status,
+               ,
         ),
     }
 };

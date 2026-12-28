@@ -2022,70 +2022,70 @@ unsafe extern "C" fn zm_startup_phpdbg(
         (&raw mut phpdbg_globals.bp as *mut HashTable)
             .offset(0 as ::core::ffi::c_int as isize) as *mut HashTable,
         8 as uint32_t,
-        Some(php_phpdbg_destroy_bp_file as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(php_phpdbg_destroy_bp_file),
         false,
     );
     _zend_hash_init(
         (&raw mut phpdbg_globals.bp as *mut HashTable)
             .offset(1 as ::core::ffi::c_int as isize) as *mut HashTable,
         8 as uint32_t,
-        Some(php_phpdbg_destroy_bp_file as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(php_phpdbg_destroy_bp_file),
         false,
     );
     _zend_hash_init(
         (&raw mut phpdbg_globals.bp as *mut HashTable)
             .offset(2 as ::core::ffi::c_int as isize) as *mut HashTable,
         8 as uint32_t,
-        Some(php_phpdbg_destroy_bp_symbol as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(php_phpdbg_destroy_bp_symbol),
         false,
     );
     _zend_hash_init(
         (&raw mut phpdbg_globals.bp as *mut HashTable)
             .offset(7 as ::core::ffi::c_int as isize) as *mut HashTable,
         8 as uint32_t,
-        Some(php_phpdbg_destroy_bp_methods as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(php_phpdbg_destroy_bp_methods),
         false,
     );
     _zend_hash_init(
         (&raw mut phpdbg_globals.bp as *mut HashTable)
             .offset(8 as ::core::ffi::c_int as isize) as *mut HashTable,
         8 as uint32_t,
-        Some(php_phpdbg_destroy_bp_methods as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(php_phpdbg_destroy_bp_methods),
         false,
     );
     _zend_hash_init(
         (&raw mut phpdbg_globals.bp as *mut HashTable)
             .offset(9 as ::core::ffi::c_int as isize) as *mut HashTable,
         8 as uint32_t,
-        Some(php_phpdbg_destroy_bp_methods as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(php_phpdbg_destroy_bp_methods),
         false,
     );
     _zend_hash_init(
         (&raw mut phpdbg_globals.bp as *mut HashTable)
             .offset(3 as ::core::ffi::c_int as isize) as *mut HashTable,
         8 as uint32_t,
-        Some(php_phpdbg_destroy_bp_opline as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(php_phpdbg_destroy_bp_opline),
         false,
     );
     _zend_hash_init(
         (&raw mut phpdbg_globals.bp as *mut HashTable)
             .offset(6 as ::core::ffi::c_int as isize) as *mut HashTable,
         8 as uint32_t,
-        Some(php_phpdbg_destroy_bp_opcode as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(php_phpdbg_destroy_bp_opcode),
         false,
     );
     _zend_hash_init(
         (&raw mut phpdbg_globals.bp as *mut HashTable)
             .offset(4 as ::core::ffi::c_int as isize) as *mut HashTable,
         8 as uint32_t,
-        Some(php_phpdbg_destroy_bp_methods as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(php_phpdbg_destroy_bp_methods),
         false,
     );
     _zend_hash_init(
         (&raw mut phpdbg_globals.bp as *mut HashTable)
             .offset(5 as ::core::ffi::c_int as isize) as *mut HashTable,
         8 as uint32_t,
-        Some(php_phpdbg_destroy_bp_condition as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(php_phpdbg_destroy_bp_condition),
         false,
     );
     _zend_hash_init(
@@ -2110,13 +2110,13 @@ unsafe extern "C" fn zm_startup_phpdbg(
     _zend_hash_init(
         &raw mut phpdbg_globals.file_sources,
         0 as uint32_t,
-        Some(php_phpdbg_destroy_file_source as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(php_phpdbg_destroy_file_source),
         false,
     );
     phpdbg_setup_watchpoints();
     zend_execute_ex = Some(
-        phpdbg_execute_ex as unsafe extern "C" fn(*mut zend_execute_data) -> (),
-    ) as Option<unsafe extern "C" fn(*mut zend_execute_data) -> ()>;
+        phpdbg_execute_ex,
+    );
     register_phpdbg_symbols(module_number);
     return SUCCESS;
 }
@@ -3191,31 +3191,19 @@ static mut sapi_phpdbg_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_phpdbg
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_phpdbg
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_startup_func: Some(
             zm_activate_phpdbg
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_shutdown_func: Some(
             zm_deactivate_phpdbg
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         info_func: None,
         version: PHPDBG_VERSION.as_ptr(),
@@ -3224,7 +3212,7 @@ static mut sapi_phpdbg_module_entry: zend_module_entry = unsafe {
         globals_ctor: None,
         globals_dtor: None,
         post_deactivate_func: Some(
-            zm_post_zend_deactivate_phpdbg as unsafe extern "C" fn() -> zend_result,
+            zm_post_zend_deactivate_phpdbg,
         ),
         module_started: 0 as ::core::ffi::c_int,
         type_0: 0 as ::core::ffi::c_uchar,
@@ -3720,66 +3708,52 @@ static mut phpdbg_sapi_module: sapi_module_struct = unsafe {
             as *mut ::core::ffi::c_char,
         startup: Some(
             php_sapi_phpdbg_module_startup
-                as unsafe extern "C" fn(*mut sapi_module_struct) -> ::core::ffi::c_int,
+               ,
         ),
         shutdown: Some(
             php_module_shutdown_wrapper
-                as unsafe extern "C" fn(*mut sapi_module_struct) -> ::core::ffi::c_int,
+               ,
         ),
         activate: Some(
-            php_sapi_phpdbg_activate as unsafe extern "C" fn() -> ::core::ffi::c_int,
+            php_sapi_phpdbg_activate,
         ),
         deactivate: Some(
-            php_sapi_phpdbg_deactivate as unsafe extern "C" fn() -> ::core::ffi::c_int,
+            php_sapi_phpdbg_deactivate,
         ),
         ub_write: Some(
             php_sapi_phpdbg_ub_write
-                as unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> size_t,
+               ,
         ),
         flush: None,
         get_stat: None,
         getenv: None,
         sapi_error: Some(
             zend_error
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    *const ::core::ffi::c_char,
-                    ...
-                ) -> (),
+               ,
         ),
         header_handler: Some(
             php_sapi_phpdbg_header_handler
-                as unsafe extern "C" fn(
-                    *mut sapi_header_struct,
-                    sapi_header_op_enum,
-                    *mut sapi_headers_struct,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         send_headers: Some(
             php_sapi_phpdbg_send_headers
-                as unsafe extern "C" fn(*mut sapi_headers_struct) -> ::core::ffi::c_int,
+               ,
         ),
         send_header: Some(
             php_sapi_phpdbg_send_header
-                as unsafe extern "C" fn(
-                    *mut sapi_header_struct,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         read_post: None,
         read_cookies: Some(
             php_sapi_phpdbg_read_cookies
-                as unsafe extern "C" fn() -> *mut ::core::ffi::c_char,
+               ,
         ),
         register_server_variables: Some(
-            php_sapi_phpdbg_register_vars as unsafe extern "C" fn(*mut zval) -> (),
+            php_sapi_phpdbg_register_vars,
         ),
         log_message: Some(
             php_sapi_phpdbg_log_message
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                ) -> (),
+               ,
         ),
         get_request_time: None,
         terminate_process: None,
@@ -4194,19 +4168,9 @@ unsafe fn main_0(
     };
     signal_struct.__sigaction_handler.sa_sigaction = Some(
         phpdbg_signal_handler
-            as unsafe extern "C" fn(
-                ::core::ffi::c_int,
-                *mut siginfo_t,
-                *mut ::core::ffi::c_void,
-            ) -> (),
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                ::core::ffi::c_int,
-                *mut siginfo_t,
-                *mut ::core::ffi::c_void,
-            ) -> (),
-        >;
+       ;
     signal_struct.sa_flags = SA_SIGINFO | SA_NODEFER;
     loop {
         zend_signal_startup();
@@ -4482,7 +4446,7 @@ unsafe fn main_0(
                     >(
                         Some(
                             phpdbg_sighup_handler
-                                as unsafe extern "C" fn(::core::ffi::c_int) -> !,
+                               ,
                         ),
                     ),
                 );
@@ -4498,25 +4462,22 @@ unsafe fn main_0(
                 phpdbg_globals.original_free_function = _free;
                 _free = Some(
                     phpdbg_watch_efree
-                        as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
-                ) as Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
+                       ,
+                );
                 if use_mm_wrappers {
                     zend_mm_set_custom_handlers(
                         mm_heap,
                         Some(
                             phpdbg_malloc_wrapper
-                                as unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void,
+                               ,
                         ),
                         Some(
                             phpdbg_free_wrapper
-                                as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+                               ,
                         ),
                         Some(
                             phpdbg_realloc_wrapper
-                                as unsafe extern "C" fn(
-                                    *mut ::core::ffi::c_void,
-                                    size_t,
-                                ) -> *mut ::core::ffi::c_void,
+                               ,
                         ),
                     );
                 } else {
@@ -4845,7 +4806,7 @@ unsafe fn main_0(
                             SIGINT,
                             Some(
                                 phpdbg_sigint_handler
-                                    as unsafe extern "C" fn(::core::ffi::c_int) -> (),
+                                   ,
                             ),
                         );
                     }
@@ -4856,19 +4817,9 @@ unsafe fn main_0(
                     phpdbg_globals.php_stdiop_write = php_stream_stdio_ops.write;
                     php_stream_stdio_ops.write = Some(
                         phpdbg_stdiop_write
-                            as unsafe extern "C" fn(
-                                *mut php_stream,
-                                *const ::core::ffi::c_char,
-                                size_t,
-                            ) -> ssize_t,
+                           ,
                     )
-                        as Option<
-                            unsafe extern "C" fn(
-                                *mut php_stream,
-                                *const ::core::ffi::c_char,
-                                size_t,
-                            ) -> ssize_t,
-                        >;
+                       ;
                     let mut zv: *mut zval = zend_hash_str_find(
                         _php_stream_get_url_stream_wrappers_hash(),
                         b"php\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4890,25 +4841,9 @@ unsafe fn main_0(
                     );
                     wops.stream_opener = Some(
                         phpdbg_stream_url_wrap_php
-                            as unsafe extern "C" fn(
-                                *mut php_stream_wrapper,
-                                *const ::core::ffi::c_char,
-                                *const ::core::ffi::c_char,
-                                ::core::ffi::c_int,
-                                *mut *mut zend_string,
-                                *mut php_stream_context,
-                            ) -> *mut php_stream,
+                           ,
                     )
-                        as Option<
-                            unsafe extern "C" fn(
-                                *mut php_stream_wrapper,
-                                *const ::core::ffi::c_char,
-                                *const ::core::ffi::c_char,
-                                ::core::ffi::c_int,
-                                *mut *mut zend_string,
-                                *mut php_stream_context,
-                            ) -> *mut php_stream,
-                        >;
+                       ;
                     wrapper.wops = &raw mut wops as *const php_stream_wrapper_ops;
                     (*zv).value.ptr = &raw mut wrapper as *mut ::core::ffi::c_void;
                     phpdbg_register_file_handles();

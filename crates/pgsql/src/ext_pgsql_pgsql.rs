@@ -2979,34 +2979,22 @@ pub static mut pgsql_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_pgsql
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_pgsql
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_startup_func: Some(
             zm_activate_pgsql
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_shutdown_func: Some(
             zm_deactivate_pgsql
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         info_func: Some(
-            zm_info_pgsql as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_pgsql,
         ),
         version: PHP_PGSQL_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_pgsql_globals>() as size_t,
@@ -3018,7 +3006,7 @@ pub static mut pgsql_module_entry: zend_module_entry = unsafe {
         >(
             Some(
                 zm_globals_ctor_pgsql
-                    as unsafe extern "C" fn(*mut zend_pgsql_globals) -> (),
+                   ,
             ),
         ),
         globals_dtor: None,
@@ -3430,20 +3418,14 @@ unsafe extern "C" fn _rollback_transactions(mut el: *mut zval) -> ::core::ffi::c
     if PQsetNoticeProcessor(link, None, NULL_2)
         == Some(
             _php_pgsql_notice_handler
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_char,
-                ) -> (),
+               ,
         )
     {
         PQsetNoticeProcessor(
             link,
             Some(
                 _php_pgsql_notice_handler
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *const ::core::ffi::c_char,
-                    ) -> (),
+                   ,
             ),
             NULL_2,
         );
@@ -3782,15 +3764,15 @@ pub unsafe extern "C" fn zm_startup_pgsql(
     // Once in the harness INI_INIT, like the other extensions.
     le_plink = zend_register_list_destructors_ex(
         None,
-        Some(_close_pgsql_plink as unsafe extern "C" fn(*mut zend_resource) -> ()),
+        Some(_close_pgsql_plink),
         b"pgsql link persistent\0" as *const u8 as *const ::core::ffi::c_char,
         module_number,
     );
     pgsql_link_ce = register_class_PgSql_Connection();
     (*pgsql_link_ce).c2rust_unnamed_0.create_object = Some(
         pgsql_link_create_object
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*pgsql_link_ce).default_object_handlers = &raw mut pgsql_link_object_handlers;
     memcpy(
         &raw mut pgsql_link_object_handlers as *mut ::core::ffi::c_void,
@@ -3799,22 +3781,22 @@ pub unsafe extern "C" fn zm_startup_pgsql(
     );
     pgsql_link_object_handlers.offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     pgsql_link_object_handlers.free_obj = Some(
-        pgsql_link_free_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        pgsql_link_free_obj,
+    );
     pgsql_link_object_handlers.get_constructor = Some(
         pgsql_link_get_constructor
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_function,
-    ) as zend_object_get_constructor_t;
+           ,
+    );
     pgsql_link_object_handlers.clone_obj = None;
     pgsql_link_object_handlers.compare = Some(
         zend_objects_not_comparable
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
     pgsql_result_ce = register_class_PgSql_Result();
     (*pgsql_result_ce).c2rust_unnamed_0.create_object = Some(
         pgsql_result_create_object
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*pgsql_result_ce).default_object_handlers = &raw mut pgsql_result_object_handlers;
     memcpy(
         &raw mut pgsql_result_object_handlers as *mut ::core::ffi::c_void,
@@ -3824,22 +3806,22 @@ pub unsafe extern "C" fn zm_startup_pgsql(
     pgsql_result_object_handlers.offset = 24 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
     pgsql_result_object_handlers.free_obj = Some(
-        pgsql_result_free_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        pgsql_result_free_obj,
+    );
     pgsql_result_object_handlers.get_constructor = Some(
         pgsql_result_get_constructor
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_function,
-    ) as zend_object_get_constructor_t;
+           ,
+    );
     pgsql_result_object_handlers.clone_obj = None;
     pgsql_result_object_handlers.compare = Some(
         zend_objects_not_comparable
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
     pgsql_lob_ce = register_class_PgSql_Lob();
     (*pgsql_lob_ce).c2rust_unnamed_0.create_object = Some(
         pgsql_lob_create_object
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*pgsql_lob_ce).default_object_handlers = &raw mut pgsql_lob_object_handlers;
     memcpy(
         &raw mut pgsql_lob_object_handlers as *mut ::core::ffi::c_void,
@@ -3848,17 +3830,17 @@ pub unsafe extern "C" fn zm_startup_pgsql(
     );
     pgsql_lob_object_handlers.offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     pgsql_lob_object_handlers.free_obj = Some(
-        pgsql_lob_free_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        pgsql_lob_free_obj,
+    );
     pgsql_lob_object_handlers.get_constructor = Some(
         pgsql_lob_get_constructor
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_function,
-    ) as zend_object_get_constructor_t;
+           ,
+    );
     pgsql_lob_object_handlers.clone_obj = None;
     pgsql_lob_object_handlers.compare = Some(
         zend_objects_not_comparable
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
     php_libpq_version(
         &raw mut pgsql_libpq_version as *mut ::core::ffi::c_char,
         ::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t,
@@ -3890,13 +3872,13 @@ pub unsafe extern "C" fn zm_activate_pgsql(
     _zend_hash_init(
         &raw mut pgsql_globals.field_oids,
         0 as uint32_t,
-        Some(release_string as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(release_string),
         false,
     );
     _zend_hash_init(
         &raw mut pgsql_globals.table_oids,
         0 as uint32_t,
-        Some(release_string as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(release_string),
         false,
     );
     return SUCCESS;
@@ -3920,7 +3902,7 @@ pub unsafe extern "C" fn zm_deactivate_pgsql(
         >(
             Some(
                 _rollback_transactions
-                    as unsafe extern "C" fn(*mut zval) -> ::core::ffi::c_int,
+                   ,
             ),
         ),
     );
@@ -4373,10 +4355,7 @@ unsafe extern "C" fn php_pgsql_do_connect(
                     pgsql,
                     Some(
                         _php_pgsql_notice_handler
-                            as unsafe extern "C" fn(
-                                *mut ::core::ffi::c_void,
-                                *const ::core::ffi::c_char,
-                            ) -> (),
+                           ,
                     ),
                     link as *mut ::core::ffi::c_void,
                 );
@@ -24620,50 +24599,30 @@ static mut php_stream_pgsql_fd_ops: php_stream_ops = unsafe {
     _php_stream_ops {
         write: Some(
             php_pgsql_fd_write
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> ssize_t,
+               ,
         ),
         read: Some(
             php_pgsql_fd_read
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *mut ::core::ffi::c_char,
-                    size_t,
-                ) -> ssize_t,
+               ,
         ),
         close: Some(
             php_pgsql_fd_close
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    ::core::ffi::c_int,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         flush: Some(
             php_pgsql_fd_flush
-                as unsafe extern "C" fn(*mut php_stream) -> ::core::ffi::c_int,
+               ,
         ),
         label: b"PostgreSQL link\0" as *const u8 as *const ::core::ffi::c_char,
         seek: None,
         cast: Some(
             php_pgsql_fd_cast
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    ::core::ffi::c_int,
-                    *mut *mut ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         stat: None,
         set_option: Some(
             php_pgsql_fd_set_option
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                    *mut ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
     }
 };
@@ -28092,14 +28051,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"pgsql.allow_persistent\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 136 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut pgsql_globals as *mut ::core::ffi::c_void,
@@ -28107,10 +28059,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -28122,14 +28071,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"pgsql.max_persistent\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 24 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut pgsql_globals as *mut ::core::ffi::c_void,
@@ -28137,10 +28079,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"-1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 display_link_numbers
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -28152,14 +28091,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"pgsql.max_links\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 16 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut pgsql_globals as *mut ::core::ffi::c_void,
@@ -28167,10 +28099,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"-1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 display_link_numbers
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -28183,14 +28112,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 32 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut pgsql_globals as *mut ::core::ffi::c_void,
@@ -28198,10 +28120,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -28213,14 +28132,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"pgsql.ignore_notice\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 137 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut pgsql_globals as *mut ::core::ffi::c_void,
@@ -28228,10 +28140,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -28245,14 +28154,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"pgsql.log_notice\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 138 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut pgsql_globals as *mut ::core::ffi::c_void,
@@ -28260,10 +28162,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,

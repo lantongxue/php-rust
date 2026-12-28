@@ -5323,22 +5323,19 @@ unsafe extern "C" fn phar_copy_cached_phar(mut pphar: *mut *mut phar_archive_dat
     _zend_hash_init(
         &raw mut newmanifest,
         ::core::mem::size_of::<phar_entry_info>() as uint32_t,
-        Some(destroy_phar_manifest_entry as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(destroy_phar_manifest_entry),
         false,
     );
     zend_hash_copy(
         &raw mut newmanifest,
         &raw mut (**pphar).manifest,
-        Some(phar_manifest_copy_ctor as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(phar_manifest_copy_ctor),
     );
     zend_hash_apply_with_argument(
         &raw mut newmanifest,
         Some(
             phar_update_cached_entry
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         phar as *mut ::core::ffi::c_void,
     );

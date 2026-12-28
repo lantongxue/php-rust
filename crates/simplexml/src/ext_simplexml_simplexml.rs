@@ -5928,27 +5928,27 @@ static mut php_sxe_iterator_funcs: zend_object_iterator_funcs = unsafe {
     _zend_object_iterator_funcs {
         dtor: Some(
             php_sxe_iterator_dtor
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> (),
+               ,
         ),
         valid: Some(
             php_sxe_iterator_valid
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> zend_result,
+               ,
         ),
         get_current_data: Some(
             php_sxe_iterator_current_data
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> *mut zval,
+               ,
         ),
         get_current_key: Some(
             php_sxe_iterator_current_key
-                as unsafe extern "C" fn(*mut zend_object_iterator, *mut zval) -> (),
+               ,
         ),
         move_forward: Some(
             php_sxe_iterator_move_forward
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> (),
+               ,
         ),
         rewind: Some(
             php_sxe_iterator_rewind
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> (),
+               ,
         ),
         invalidate_current: None,
         get_gc: None,
@@ -6405,22 +6405,16 @@ pub static mut simplexml_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_simplexml
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_simplexml
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_startup_func: None,
         request_shutdown_func: None,
         info_func: Some(
-            zm_info_simplexml as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_simplexml,
         ),
         version: PHP_SIMPLEXML_VERSION.as_ptr(),
         globals_size: 0 as size_t,
@@ -6446,24 +6440,14 @@ pub unsafe extern "C" fn zm_startup_simplexml(
         spl_ce_RecursiveIterator,
     );
     (*ce_SimpleXMLElement).c2rust_unnamed_0.create_object = Some(
-        sxe_object_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+        sxe_object_new,
+    );
     (*ce_SimpleXMLElement).default_object_handlers = &raw mut sxe_object_handlers;
     (*ce_SimpleXMLElement).get_iterator = Some(
         php_sxe_get_iterator
-            as unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
-        >;
+       ;
     memcpy(
         &raw mut sxe_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -6471,114 +6455,72 @@ pub unsafe extern "C" fn zm_startup_simplexml(
     );
     sxe_object_handlers.offset = 96 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     sxe_object_handlers.free_obj = Some(
-        sxe_object_free_storage as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        sxe_object_free_storage,
+    );
     sxe_object_handlers.clone_obj = Some(
-        sxe_object_clone as unsafe extern "C" fn(*mut zend_object) -> *mut zend_object,
-    ) as zend_object_clone_obj_t;
+        sxe_object_clone,
+    );
     sxe_object_handlers.read_property = Some(
         sxe_property_read
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_property_t;
+           ,
+    );
     sxe_object_handlers.write_property = Some(
         sxe_property_write
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut zval,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_write_property_t;
+           ,
+    );
     sxe_object_handlers.read_dimension = Some(
         sxe_dimension_read
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_dimension_t;
+           ,
+    );
     sxe_object_handlers.write_dimension = Some(
         sxe_dimension_write
-            as unsafe extern "C" fn(*mut zend_object, *mut zval, *mut zval) -> (),
-    ) as zend_object_write_dimension_t;
+           ,
+    );
     sxe_object_handlers.get_property_ptr_ptr = Some(
         sxe_property_get_adr
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_get_property_ptr_ptr_t;
+           ,
+    );
     sxe_object_handlers.has_property = Some(
         sxe_property_exists
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_property_t;
+           ,
+    );
     sxe_object_handlers.unset_property = Some(
         sxe_property_delete
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut *mut ::core::ffi::c_void,
-            ) -> (),
-    ) as zend_object_unset_property_t;
+           ,
+    );
     sxe_object_handlers.has_dimension = Some(
         sxe_dimension_exists
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_dimension_t;
+           ,
+    );
     sxe_object_handlers.unset_dimension = Some(
-        sxe_dimension_delete as unsafe extern "C" fn(*mut zend_object, *mut zval) -> (),
-    ) as zend_object_unset_dimension_t;
+        sxe_dimension_delete,
+    );
     sxe_object_handlers.get_properties = Some(
-        sxe_get_properties as unsafe extern "C" fn(*mut zend_object) -> *mut HashTable,
-    ) as zend_object_get_properties_t;
+        sxe_get_properties,
+    );
     sxe_object_handlers.compare = Some(
         sxe_objects_compare
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
     sxe_object_handlers.cast_object = Some(
         sxe_object_cast
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> zend_result,
-    ) as zend_object_cast_t;
+           ,
+    );
     sxe_object_handlers.count_elements = Some(
         sxe_count_elements
-            as unsafe extern "C" fn(*mut zend_object, *mut zend_long) -> zend_result,
-    ) as zend_object_count_elements_t;
+           ,
+    );
     sxe_object_handlers.get_closure = None;
     sxe_object_handlers.get_gc = Some(
         sxe_get_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
     ce_SimpleXMLIterator = register_class_SimpleXMLIterator(ce_SimpleXMLElement);
     php_libxml_register_export(
         ce_SimpleXMLElement,
         Some(
             simplexml_export_node
-                as unsafe extern "C" fn(*mut zval) -> *mut ::core::ffi::c_void,
+               ,
         ),
     );
     return SUCCESS;

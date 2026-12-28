@@ -2302,11 +2302,7 @@ unsafe extern "C" fn i_zend_is_true(mut op: *const zval) -> bool {
                 if ((*(*(*op).value.obj).handlers).cast_object
                     == Some(
                         zend_std_cast_object_tostring
-                            as unsafe extern "C" fn(
-                                *mut zend_object,
-                                *mut zval,
-                                ::core::ffi::c_int,
-                            ) -> zend_result,
+                           ,
                     ))
                 {
                     return true;
@@ -2822,7 +2818,7 @@ unsafe extern "C" fn really_register_bound_param(
         _zend_hash_init(
             hash,
             13 as uint32_t,
-            Some(param_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(param_dtor),
             false,
         );
         if is_param {
@@ -7462,19 +7458,19 @@ unsafe extern "C" fn pdo_stmt_iter_move_forwards(mut iter: *mut zend_object_iter
 }
 static mut pdo_stmt_iter_funcs: zend_object_iterator_funcs = unsafe {
     _zend_object_iterator_funcs {
-        dtor: Some(pdo_stmt_iter_dtor as unsafe extern "C" fn(*mut zend_object_iterator) -> ()),
+        dtor: Some(pdo_stmt_iter_dtor),
         valid: Some(
-            pdo_stmt_iter_valid as unsafe extern "C" fn(*mut zend_object_iterator) -> zend_result,
+            pdo_stmt_iter_valid,
         ),
         get_current_data: Some(
-            pdo_stmt_iter_get_data as unsafe extern "C" fn(*mut zend_object_iterator) -> *mut zval,
+            pdo_stmt_iter_get_data,
         ),
         get_current_key: Some(
             pdo_stmt_iter_get_key
-                as unsafe extern "C" fn(*mut zend_object_iterator, *mut zval) -> (),
+               ,
         ),
         move_forward: Some(
-            pdo_stmt_iter_move_forwards as unsafe extern "C" fn(*mut zend_object_iterator) -> (),
+            pdo_stmt_iter_move_forwards,
         ),
         rewind: None,
         invalidate_current: None,
@@ -7873,22 +7869,12 @@ pub unsafe extern "C" fn pdo_stmt_init() {
     pdo_dbstmt_ce = register_class_PDOStatement(zend_ce_aggregate);
     (*pdo_dbstmt_ce).get_iterator = Some(
         pdo_stmt_iter_get
-            as unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
-        >;
+       ;
     (*pdo_dbstmt_ce).c2rust_unnamed_0.create_object =
-        Some(pdo_dbstmt_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object)
-            as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+        Some(pdo_dbstmt_new)
+           ;
     (*pdo_dbstmt_ce).default_object_handlers = &raw mut pdo_dbstmt_object_handlers;
     memcpy(
         &raw mut pdo_dbstmt_object_handlers as *mut ::core::ffi::c_void,
@@ -7897,50 +7883,32 @@ pub unsafe extern "C" fn pdo_stmt_init() {
     );
     pdo_dbstmt_object_handlers.offset = 160 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     pdo_dbstmt_object_handlers.free_obj =
-        Some(pdo_dbstmt_free_storage as unsafe extern "C" fn(*mut zend_object) -> ())
-            as zend_object_free_obj_t;
+        Some(pdo_dbstmt_free_storage);
     pdo_dbstmt_object_handlers.write_property = Some(
         dbstmt_prop_write
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut zval,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_write_property_t;
+           ,
+    );
     pdo_dbstmt_object_handlers.unset_property = Some(
         dbstmt_prop_delete
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut *mut ::core::ffi::c_void,
-            ) -> (),
-    ) as zend_object_unset_property_t;
+           ,
+    );
     pdo_dbstmt_object_handlers.get_method = Some(
         dbstmt_method_get
-            as unsafe extern "C" fn(
-                *mut *mut zend_object,
-                *mut zend_string,
-                *const zval,
-            ) -> *mut zend_function,
-    ) as zend_object_get_method_t;
+           ,
+    );
     pdo_dbstmt_object_handlers.compare = Some(
         zend_objects_not_comparable
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
     pdo_dbstmt_object_handlers.clone_obj = None;
     pdo_dbstmt_object_handlers.get_gc = Some(
         dbstmt_get_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
     pdo_row_ce = register_class_PDORow();
     (*pdo_row_ce).c2rust_unnamed_0.create_object =
-        Some(pdo_row_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object)
-            as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+        Some(pdo_row_new)
+           ;
     (*pdo_row_ce).default_object_handlers = &raw mut pdo_row_object_handlers;
     memcpy(
         &raw mut pdo_row_object_handlers as *mut ::core::ffi::c_void,
@@ -7949,88 +7917,50 @@ pub unsafe extern "C" fn pdo_stmt_init() {
     );
     pdo_row_object_handlers.offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     pdo_row_object_handlers.free_obj =
-        Some(pdo_row_free_storage as unsafe extern "C" fn(*mut zend_object) -> ())
-            as zend_object_free_obj_t;
+        Some(pdo_row_free_storage);
     pdo_row_object_handlers.clone_obj = None;
     pdo_row_object_handlers.get_property_ptr_ptr = Some(
         pdo_row_get_property_ptr_ptr
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_get_property_ptr_ptr_t;
+           ,
+    );
     pdo_row_object_handlers.read_property = Some(
         row_prop_read
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_property_t;
+           ,
+    );
     pdo_row_object_handlers.write_property = Some(
         row_prop_write
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut zval,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_write_property_t;
+           ,
+    );
     pdo_row_object_handlers.has_property = Some(
         row_prop_exists
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_property_t;
+           ,
+    );
     pdo_row_object_handlers.unset_property = Some(
         row_prop_delete
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut *mut ::core::ffi::c_void,
-            ) -> (),
-    ) as zend_object_unset_property_t;
+           ,
+    );
     pdo_row_object_handlers.read_dimension = Some(
         row_dim_read
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_dimension_t;
+           ,
+    );
     pdo_row_object_handlers.write_dimension =
-        Some(row_dim_write as unsafe extern "C" fn(*mut zend_object, *mut zval, *mut zval) -> ())
-            as zend_object_write_dimension_t;
+        Some(row_dim_write);
     pdo_row_object_handlers.has_dimension = Some(
         row_dim_exists
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_dimension_t;
+           ,
+    );
     pdo_row_object_handlers.unset_dimension =
-        Some(row_dim_delete as unsafe extern "C" fn(*mut zend_object, *mut zval) -> ())
-            as zend_object_unset_dimension_t;
+        Some(row_dim_delete);
     pdo_row_object_handlers.get_properties_for = Some(
         row_get_properties_for
-            as unsafe extern "C" fn(*mut zend_object, zend_prop_purpose) -> *mut HashTable,
-    ) as zend_object_get_properties_for_t;
+           ,
+    );
     pdo_row_object_handlers.get_constructor =
-        Some(row_get_ctor as unsafe extern "C" fn(*mut zend_object) -> *mut zend_function)
-            as zend_object_get_constructor_t;
+        Some(row_get_ctor);
     pdo_row_object_handlers.compare = Some(
         zend_objects_not_comparable
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
 }
 static mut arginfo_class_PDOStatement_bindColumn: [zend_internal_arg_info; 6] =
     [_zend_internal_arg_info {

@@ -626,70 +626,39 @@ pub static mut ps_mod_files: ps_module = unsafe {
         s_name: b"files\0" as *const u8 as *const ::core::ffi::c_char,
         s_open: Some(
             ps_open_files
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                ) -> zend_result,
+               ,
         ),
         s_close: Some(
             ps_close_files
-                as unsafe extern "C" fn(*mut *mut ::core::ffi::c_void) -> zend_result,
+               ,
         ),
         s_read: Some(
             ps_read_files
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_void,
-                    *mut zend_string,
-                    *mut *mut zend_string,
-                    zend_long,
-                ) -> zend_result,
+               ,
         ),
         s_write: Some(
             ps_write_files
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_void,
-                    *mut zend_string,
-                    *mut zend_string,
-                    zend_long,
-                ) -> zend_result,
+               ,
         ),
         s_destroy: Some(
             ps_delete_files
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_void,
-                    *mut zend_string,
-                ) -> zend_result,
+               ,
         ),
         s_gc: Some(
             ps_gc_files
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_void,
-                    zend_long,
-                    *mut zend_long,
-                ) -> zend_long,
+               ,
         ),
         s_create_sid: Some(
             ps_create_sid_files
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_void,
-                ) -> *mut zend_string,
+               ,
         ),
         s_validate_sid: Some(
             ps_validate_sid_files
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_void,
-                    *mut zend_string,
-                ) -> zend_result,
+               ,
         ),
         s_update_timestamp: Some(
             ps_update_timestamp_files
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_void,
-                    *mut zend_string,
-                    *mut zend_string,
-                    zend_long,
-                ) -> zend_result,
+               ,
         ),
     }
 };

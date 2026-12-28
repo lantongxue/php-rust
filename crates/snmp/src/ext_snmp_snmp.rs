@@ -7911,68 +7911,43 @@ pub unsafe extern "C" fn zm_startup_snmp(
     );
     php_snmp_object_handlers.read_property = Some(
         php_snmp_read_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_property_t;
+           ,
+    );
     php_snmp_object_handlers.write_property = Some(
         php_snmp_write_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut zval,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_write_property_t;
+           ,
+    );
     php_snmp_object_handlers.get_property_ptr_ptr = Some(
         php_snmp_get_property_ptr_ptr
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_get_property_ptr_ptr_t;
+           ,
+    );
     php_snmp_object_handlers.has_property = Some(
         php_snmp_has_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_property_t;
+           ,
+    );
     php_snmp_object_handlers.get_properties = Some(
         php_snmp_get_properties
-            as unsafe extern "C" fn(*mut zend_object) -> *mut HashTable,
-    ) as zend_object_get_properties_t;
+           ,
+    );
     php_snmp_object_handlers.get_gc = Some(
         php_snmp_get_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
     php_snmp_ce = register_class_SNMP();
     (*php_snmp_ce).c2rust_unnamed_0.create_object = Some(
         php_snmp_object_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*php_snmp_ce).default_object_handlers = &raw mut php_snmp_object_handlers;
     php_snmp_object_handlers.offset = 296 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     php_snmp_object_handlers.clone_obj = None;
     php_snmp_object_handlers.free_obj = Some(
-        php_snmp_object_free_storage as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        php_snmp_object_free_storage,
+    );
     _zend_hash_init(
         &raw mut php_snmp_properties,
         0 as uint32_t,
-        Some(free_php_snmp_properties as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(free_php_snmp_properties),
         true,
     );
     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -8041,22 +8016,16 @@ pub static mut snmp_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_snmp
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_snmp
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_startup_func: None,
         request_shutdown_func: None,
         info_func: Some(
-            zm_info_snmp as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_snmp,
         ),
         version: PHP_SNMP_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_snmp_globals>() as size_t,
@@ -8068,7 +8037,7 @@ pub static mut snmp_module_entry: zend_module_entry = unsafe {
         >(
             Some(
                 zm_globals_ctor_snmp
-                    as unsafe extern "C" fn(*mut zend_snmp_globals) -> (),
+                   ,
             ),
         ),
         globals_dtor: None,
@@ -9459,10 +9428,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             read_func: Some(
                 php_snmp_read_info
-                    as unsafe extern "C" fn(
-                        *mut php_snmp_object,
-                        *mut zval,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             write_func: None,
         },
@@ -9472,17 +9438,11 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             read_func: Some(
                 php_snmp_read_max_oids
-                    as unsafe extern "C" fn(
-                        *mut php_snmp_object,
-                        *mut zval,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             write_func: Some(
                 php_snmp_write_max_oids
-                    as unsafe extern "C" fn(
-                        *mut php_snmp_object,
-                        *mut zval,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
         },
         _ptp_snmp_prop_handler {
@@ -9491,17 +9451,11 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             read_func: Some(
                 php_snmp_read_valueretrieval
-                    as unsafe extern "C" fn(
-                        *mut php_snmp_object,
-                        *mut zval,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             write_func: Some(
                 php_snmp_write_valueretrieval
-                    as unsafe extern "C" fn(
-                        *mut php_snmp_object,
-                        *mut zval,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
         },
         _ptp_snmp_prop_handler {
@@ -9510,17 +9464,11 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             read_func: Some(
                 php_snmp_read_quick_print
-                    as unsafe extern "C" fn(
-                        *mut php_snmp_object,
-                        *mut zval,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             write_func: Some(
                 php_snmp_write_quick_print
-                    as unsafe extern "C" fn(
-                        *mut php_snmp_object,
-                        *mut zval,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
         },
         _ptp_snmp_prop_handler {
@@ -9529,17 +9477,11 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             read_func: Some(
                 php_snmp_read_enum_print
-                    as unsafe extern "C" fn(
-                        *mut php_snmp_object,
-                        *mut zval,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             write_func: Some(
                 php_snmp_write_enum_print
-                    as unsafe extern "C" fn(
-                        *mut php_snmp_object,
-                        *mut zval,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
         },
         _ptp_snmp_prop_handler {
@@ -9548,17 +9490,11 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             read_func: Some(
                 php_snmp_read_oid_output_format
-                    as unsafe extern "C" fn(
-                        *mut php_snmp_object,
-                        *mut zval,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             write_func: Some(
                 php_snmp_write_oid_output_format
-                    as unsafe extern "C" fn(
-                        *mut php_snmp_object,
-                        *mut zval,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
         },
         _ptp_snmp_prop_handler {
@@ -9567,17 +9503,11 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             read_func: Some(
                 php_snmp_read_oid_increasing_check
-                    as unsafe extern "C" fn(
-                        *mut php_snmp_object,
-                        *mut zval,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             write_func: Some(
                 php_snmp_write_oid_increasing_check
-                    as unsafe extern "C" fn(
-                        *mut php_snmp_object,
-                        *mut zval,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
         },
         _ptp_snmp_prop_handler {
@@ -9586,17 +9516,11 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             read_func: Some(
                 php_snmp_read_exceptions_enabled
-                    as unsafe extern "C" fn(
-                        *mut php_snmp_object,
-                        *mut zval,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             write_func: Some(
                 php_snmp_write_exceptions_enabled
-                    as unsafe extern "C" fn(
-                        *mut php_snmp_object,
-                        *mut zval,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
         },
         _ptp_snmp_prop_handler {

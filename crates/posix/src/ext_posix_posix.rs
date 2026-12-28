@@ -1497,22 +1497,16 @@ pub static mut posix_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_posix
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: None,
         request_startup_func: None,
         request_shutdown_func: Some(
             zm_deactivate_posix
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         info_func: Some(
-            zm_info_posix as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_posix,
         ),
         version: PHP_POSIX_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_posix_globals>() as size_t,
@@ -1524,7 +1518,7 @@ pub static mut posix_module_entry: zend_module_entry = unsafe {
         >(
             Some(
                 zm_globals_ctor_posix
-                    as unsafe extern "C" fn(*mut zend_posix_globals) -> (),
+                   ,
             ),
         ),
         globals_dtor: None,

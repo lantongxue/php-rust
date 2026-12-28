@@ -2510,40 +2510,24 @@ pub static mut pdo_pgsql_lob_stream_ops: php_stream_ops = unsafe {
     _php_stream_ops {
         write: Some(
             pgsql_lob_write
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> ssize_t,
+               ,
         ),
         read: Some(
             pgsql_lob_read
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *mut ::core::ffi::c_char,
-                    size_t,
-                ) -> ssize_t,
+               ,
         ),
         close: Some(
             pgsql_lob_close
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    ::core::ffi::c_int,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         flush: Some(
             pgsql_lob_flush
-                as unsafe extern "C" fn(*mut php_stream) -> ::core::ffi::c_int,
+               ,
         ),
         label: b"pdo_pgsql lob stream\0" as *const u8 as *const ::core::ffi::c_char,
         seek: Some(
             pgsql_lob_seek
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    zend_off_t,
-                    ::core::ffi::c_int,
-                    *mut zend_off_t,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         cast: None,
         stat: None,
@@ -5344,82 +5328,63 @@ unsafe extern "C" fn pdo_pgsql_get_gc(
 }
 static mut pgsql_methods: pdo_dbh_methods = unsafe {
     pdo_dbh_methods {
-        closer: Some(pgsql_handle_closer as unsafe extern "C" fn(*mut pdo_dbh_t) -> ()),
+        closer: Some(pgsql_handle_closer),
         preparer: Some(
             pgsql_handle_preparer
-                as unsafe extern "C" fn(
-                    *mut pdo_dbh_t,
-                    *mut zend_string,
-                    *mut pdo_stmt_t,
-                    *mut zval,
-                ) -> bool,
+               ,
         ),
         doer: Some(
             pgsql_handle_doer
-                as unsafe extern "C" fn(*mut pdo_dbh_t, *const zend_string) -> zend_long,
+               ,
         ),
         quoter: Some(
             pgsql_handle_quoter
-                as unsafe extern "C" fn(
-                    *mut pdo_dbh_t,
-                    *const zend_string,
-                    pdo_param_type,
-                ) -> *mut zend_string,
+               ,
         ),
-        begin: Some(pgsql_handle_begin as unsafe extern "C" fn(*mut pdo_dbh_t) -> bool),
+        begin: Some(pgsql_handle_begin),
         commit: Some(
-            pgsql_handle_commit as unsafe extern "C" fn(*mut pdo_dbh_t) -> bool,
+            pgsql_handle_commit,
         ),
         rollback: Some(
-            pgsql_handle_rollback as unsafe extern "C" fn(*mut pdo_dbh_t) -> bool,
+            pgsql_handle_rollback,
         ),
         set_attribute: Some(
             pdo_pgsql_set_attr
-                as unsafe extern "C" fn(*mut pdo_dbh_t, zend_long, *mut zval) -> bool,
+               ,
         ),
         last_id: Some(
             pdo_pgsql_last_insert_id
-                as unsafe extern "C" fn(
-                    *mut pdo_dbh_t,
-                    *const zend_string,
-                ) -> *mut zend_string,
+               ,
         ),
         fetch_err: Some(
             pdo_pgsql_fetch_error_func
-                as unsafe extern "C" fn(*mut pdo_dbh_t, *mut pdo_stmt_t, *mut zval) -> (),
+               ,
         ),
         get_attribute: Some(
             pdo_pgsql_get_attribute
-                as unsafe extern "C" fn(
-                    *mut pdo_dbh_t,
-                    zend_long,
-                    *mut zval,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         check_liveness: Some(
             pdo_pgsql_check_liveness
-                as unsafe extern "C" fn(*mut pdo_dbh_t) -> zend_result,
+               ,
         ),
         get_driver_methods: Some(
             pdo_pgsql_get_driver_methods
-                as unsafe extern "C" fn(
-                    *mut pdo_dbh_t,
-                    ::core::ffi::c_int,
-                ) -> *const zend_function_entry,
+               ,
         ),
         persistent_shutdown: Some(
-            pdo_pgsql_request_shutdown as unsafe extern "C" fn(*mut pdo_dbh_t) -> (),
+            pdo_pgsql_request_shutdown,
         ),
         in_transaction: Some(
-            pgsql_handle_in_transaction as unsafe extern "C" fn(*mut pdo_dbh_t) -> bool,
+            pgsql_handle_in_transaction,
         ),
         get_gc: Some(
             pdo_pgsql_get_gc
-                as unsafe extern "C" fn(*mut pdo_dbh_t, *mut zend_get_gc_buffer) -> (),
+               ,
         ),
         scanner: Some(
             pdo_pgsql_scanner
-                as unsafe extern "C" fn(*mut pdo_scanner_t) -> ::core::ffi::c_int,
+               ,
         ),
     }
 };
@@ -5621,10 +5586,7 @@ unsafe extern "C" fn pdo_pgsql_handle_factory(
             (*H).server,
             Some(
                 _pdo_pgsql_notice
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *const ::core::ffi::c_char,
-                    ) -> (),
+                   ,
             ),
             dbh as *mut ::core::ffi::c_void,
         );
@@ -5863,7 +5825,7 @@ unsafe extern "C" fn run_static_initializers() {
         api_version: PDO_DRIVER_API as zend_ulong,
         db_handle_factory: Some(
             pdo_pgsql_handle_factory
-                as unsafe extern "C" fn(*mut pdo_dbh_t, *mut zval) -> ::core::ffi::c_int,
+               ,
         ),
     };
     class_PDO_PGSql_Ext_methods = [

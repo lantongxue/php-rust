@@ -1540,22 +1540,16 @@ pub static mut sodium_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_sodium
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_sodium
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_startup_func: None,
         request_shutdown_func: None,
         info_func: Some(
-            zm_info_sodium as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_sodium,
         ),
         version: PHP_SODIUM_VERSION.as_ptr(),
         globals_size: 0 as size_t,
@@ -1675,8 +1669,8 @@ pub unsafe extern "C" fn zm_startup_sodium(
     sodium_exception_ce = register_class_SodiumException(zend_ce_exception);
     (*sodium_exception_ce).c2rust_unnamed_0.create_object = Some(
         sodium_exception_create_object
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     if FAILURE as ::core::ffi::c_int
         == zm_startup_sodium_password_hash(type_0, module_number) as ::core::ffi::c_int
     {

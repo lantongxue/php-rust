@@ -7058,7 +7058,7 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getStaticVariables(
         zend_hash_copy(
             (*return_value).value.arr as *mut HashTable,
             ht,
-            Some(zval_add_ref as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(zval_add_ref),
         );
     } else {
         let mut __z_0: *mut zval = return_value;
@@ -15710,11 +15710,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_isIterable(
         && (*ce).get_iterator
             != Some(
                 zend_hooked_object_get_iterator
-                    as unsafe extern "C" fn(
-                        *mut zend_class_entry,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                    ) -> *mut zend_object_iterator,
+                   ,
             )
         || php_zend_type_core::value_is_nonzero(instanceof_function(ce, zend_ce_traversable) as ::core::ffi::c_int)
     {
@@ -17440,12 +17436,7 @@ unsafe extern "C" fn reflection_property_check_lazy_compatible(
     if ((*(*object).handlers).write_property
         != Some(
             zend_std_write_property
-                as unsafe extern "C" fn(
-                    *mut zend_object,
-                    *mut zend_string,
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                ) -> *mut zval,
+               ,
         ))
     {
         if !zend_class_can_be_lazy((*object).ce) {
@@ -17740,7 +17731,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_skipLazyInitialization(
         return;
     }
     let mut src: *mut zval = (zend_class_default_properties_table
-        as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zval)(
+       )(
         (*object).ce as *mut zend_class_entry,
     )
     .offset(
@@ -22263,26 +22254,16 @@ pub unsafe extern "C" fn zm_startup_reflection(
     );
     reflection_object_handlers.offset = 40 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     reflection_object_handlers.free_obj =
-        Some(reflection_free_objects_storage as unsafe extern "C" fn(*mut zend_object) -> ())
-            as zend_object_free_obj_t;
+        Some(reflection_free_objects_storage);
     reflection_object_handlers.clone_obj = None;
     reflection_object_handlers.write_property = Some(
         _reflection_write_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut zval,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_write_property_t;
+           ,
+    );
     reflection_object_handlers.get_gc = Some(
         reflection_get_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
     reflection_exception_ptr = register_class_ReflectionException(zend_ce_exception);
     reflection_ptr = register_class_Reflection();
     reflector_ptr = register_class_Reflector(zend_ce_stringable);
@@ -22292,149 +22273,149 @@ pub unsafe extern "C" fn zm_startup_reflection(
     (*reflection_function_abstract_ptr)
         .c2rust_unnamed_0
         .create_object = Some(
-        reflection_objects_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+        reflection_objects_new,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     reflection_function_ptr = register_class_ReflectionFunction(reflection_function_abstract_ptr);
     (*reflection_function_ptr).c2rust_unnamed_0.create_object = Some(
-        reflection_objects_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+        reflection_objects_new,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*reflection_function_ptr).default_object_handlers = &raw mut reflection_object_handlers;
     reflection_generator_ptr = register_class_ReflectionGenerator();
     (*reflection_generator_ptr).c2rust_unnamed_0.create_object = Some(
-        reflection_objects_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+        reflection_objects_new,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*reflection_generator_ptr).default_object_handlers = &raw mut reflection_object_handlers;
     reflection_parameter_ptr = register_class_ReflectionParameter(reflector_ptr);
     (*reflection_parameter_ptr).c2rust_unnamed_0.create_object = Some(
-        reflection_objects_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+        reflection_objects_new,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*reflection_parameter_ptr).default_object_handlers = &raw mut reflection_object_handlers;
     reflection_type_ptr = register_class_ReflectionType(zend_ce_stringable);
     (*reflection_type_ptr).c2rust_unnamed_0.create_object = Some(
-        reflection_objects_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+        reflection_objects_new,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*reflection_type_ptr).default_object_handlers = &raw mut reflection_object_handlers;
     reflection_named_type_ptr = register_class_ReflectionNamedType(reflection_type_ptr);
     (*reflection_named_type_ptr).c2rust_unnamed_0.create_object = Some(
-        reflection_objects_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+        reflection_objects_new,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*reflection_named_type_ptr).default_object_handlers = &raw mut reflection_object_handlers;
     reflection_union_type_ptr = register_class_ReflectionUnionType(reflection_type_ptr);
     (*reflection_union_type_ptr).c2rust_unnamed_0.create_object = Some(
-        reflection_objects_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+        reflection_objects_new,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*reflection_union_type_ptr).default_object_handlers = &raw mut reflection_object_handlers;
     reflection_intersection_type_ptr =
         register_class_ReflectionIntersectionType(reflection_type_ptr);
     (*reflection_intersection_type_ptr)
         .c2rust_unnamed_0
         .create_object = Some(
-        reflection_objects_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+        reflection_objects_new,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*reflection_intersection_type_ptr).default_object_handlers =
         &raw mut reflection_object_handlers;
     reflection_method_ptr = register_class_ReflectionMethod(reflection_function_abstract_ptr);
     (*reflection_method_ptr).c2rust_unnamed_0.create_object = Some(
-        reflection_objects_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+        reflection_objects_new,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*reflection_method_ptr).default_object_handlers = &raw mut reflection_object_handlers;
     reflection_class_ptr = register_class_ReflectionClass(reflector_ptr);
     (*reflection_class_ptr).c2rust_unnamed_0.create_object = Some(
-        reflection_objects_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+        reflection_objects_new,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*reflection_class_ptr).default_object_handlers = &raw mut reflection_object_handlers;
     reflection_object_ptr = register_class_ReflectionObject(reflection_class_ptr);
     (*reflection_object_ptr).c2rust_unnamed_0.create_object = Some(
-        reflection_objects_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+        reflection_objects_new,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*reflection_object_ptr).default_object_handlers = &raw mut reflection_object_handlers;
     reflection_property_ptr = register_class_ReflectionProperty(reflector_ptr);
     (*reflection_property_ptr).c2rust_unnamed_0.create_object = Some(
-        reflection_objects_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+        reflection_objects_new,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*reflection_property_ptr).default_object_handlers = &raw mut reflection_object_handlers;
     reflection_class_constant_ptr = register_class_ReflectionClassConstant(reflector_ptr);
     (*reflection_class_constant_ptr)
         .c2rust_unnamed_0
         .create_object = Some(
-        reflection_objects_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+        reflection_objects_new,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*reflection_class_constant_ptr).default_object_handlers = &raw mut reflection_object_handlers;
     reflection_extension_ptr = register_class_ReflectionExtension(reflector_ptr);
     (*reflection_extension_ptr).c2rust_unnamed_0.create_object = Some(
-        reflection_objects_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+        reflection_objects_new,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*reflection_extension_ptr).default_object_handlers = &raw mut reflection_object_handlers;
     reflection_zend_extension_ptr = register_class_ReflectionZendExtension(reflector_ptr);
     (*reflection_zend_extension_ptr)
         .c2rust_unnamed_0
         .create_object = Some(
-        reflection_objects_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+        reflection_objects_new,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*reflection_zend_extension_ptr).default_object_handlers = &raw mut reflection_object_handlers;
     reflection_reference_ptr = register_class_ReflectionReference();
     (*reflection_reference_ptr).c2rust_unnamed_0.create_object = Some(
-        reflection_objects_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+        reflection_objects_new,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*reflection_reference_ptr).default_object_handlers = &raw mut reflection_object_handlers;
     reflection_attribute_ptr = register_class_ReflectionAttribute(reflector_ptr);
     (*reflection_attribute_ptr).c2rust_unnamed_0.create_object = Some(
-        reflection_objects_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+        reflection_objects_new,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*reflection_attribute_ptr).default_object_handlers = &raw mut reflection_object_handlers;
     reflection_enum_ptr = register_class_ReflectionEnum(reflection_class_ptr);
     (*reflection_enum_ptr).c2rust_unnamed_0.create_object = Some(
-        reflection_objects_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+        reflection_objects_new,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*reflection_enum_ptr).default_object_handlers = &raw mut reflection_object_handlers;
     reflection_enum_unit_case_ptr =
         register_class_ReflectionEnumUnitCase(reflection_class_constant_ptr);
     (*reflection_enum_unit_case_ptr)
         .c2rust_unnamed_0
         .create_object = Some(
-        reflection_objects_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+        reflection_objects_new,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*reflection_enum_unit_case_ptr).default_object_handlers = &raw mut reflection_object_handlers;
     reflection_enum_backed_case_ptr =
         register_class_ReflectionEnumBackedCase(reflection_enum_unit_case_ptr);
     (*reflection_enum_backed_case_ptr)
         .c2rust_unnamed_0
         .create_object = Some(
-        reflection_objects_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+        reflection_objects_new,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*reflection_enum_backed_case_ptr).default_object_handlers =
         &raw mut reflection_object_handlers;
     reflection_fiber_ptr = register_class_ReflectionFiber();
     (*reflection_fiber_ptr).c2rust_unnamed_0.create_object = Some(
-        reflection_objects_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+        reflection_objects_new,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*reflection_fiber_ptr).default_object_handlers = &raw mut reflection_object_handlers;
     reflection_constant_ptr = register_class_ReflectionConstant(reflector_ptr);
     (*reflection_constant_ptr).c2rust_unnamed_0.create_object = Some(
-        reflection_objects_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+        reflection_objects_new,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*reflection_constant_ptr).default_object_handlers = &raw mut reflection_object_handlers;
     reflection_property_hook_type_ptr = register_class_PropertyHookType();
     reflection_globals.key_initialized = false;
@@ -22463,12 +22444,12 @@ pub static mut reflection_module_entry: zend_module_entry = unsafe {
         functions: ::core::ptr::null::<_zend_function_entry>(),
         module_startup_func: Some(
             zm_startup_reflection
-                as unsafe extern "C" fn(::core::ffi::c_int, ::core::ffi::c_int) -> zend_result,
+               ,
         ),
         module_shutdown_func: None,
         request_startup_func: None,
         request_shutdown_func: None,
-        info_func: Some(zm_info_reflection as unsafe extern "C" fn(*mut zend_module_entry) -> ()),
+        info_func: Some(zm_info_reflection),
         version: PHP_REFLECTION_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_reflection_globals>() as size_t,
         globals_ptr: &raw const reflection_globals as *mut zend_reflection_globals

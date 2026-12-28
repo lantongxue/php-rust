@@ -1773,20 +1773,14 @@ unsafe extern "C" fn php_random_engine_mt19937_new(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
     return &raw mut (*(php_random_engine_common_init
-        as unsafe extern "C" fn(
-            *mut zend_class_entry,
-            *const php_random_algo,
-        ) -> *mut php_random_engine)(ce, &raw const php_random_algo_mt19937))
+       )(ce, &raw const php_random_algo_mt19937))
     .std;
 }
 unsafe extern "C" fn php_random_engine_pcgoneseq128xslrr64_new(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
     return &raw mut (*(php_random_engine_common_init
-        as unsafe extern "C" fn(
-            *mut zend_class_entry,
-            *const php_random_algo,
-        ) -> *mut php_random_engine)(
+       )(
         ce, &raw const php_random_algo_pcgoneseq128xslrr64
     ))
     .std;
@@ -1795,10 +1789,7 @@ unsafe extern "C" fn php_random_engine_xoshiro256starstar_new(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
     return &raw mut (*(php_random_engine_common_init
-        as unsafe extern "C" fn(
-            *mut zend_class_entry,
-            *const php_random_algo,
-        ) -> *mut php_random_engine)(
+       )(
         ce, &raw const php_random_algo_xoshiro256starstar
     ))
     .std;
@@ -1807,10 +1798,7 @@ unsafe extern "C" fn php_random_engine_secure_new(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
     return &raw mut (*(php_random_engine_common_init
-        as unsafe extern "C" fn(
-            *mut zend_class_entry,
-            *const php_random_algo,
-        ) -> *mut php_random_engine)(ce, &raw const php_random_algo_secure))
+       )(ce, &raw const php_random_algo_secure))
     .std;
 }
 unsafe extern "C" fn php_random_randomizer_new(mut ce: *mut zend_class_entry) -> *mut zend_object {
@@ -2905,9 +2893,9 @@ pub unsafe extern "C" fn random_register_classes() {
         .c2rust_unnamed_0
         .create_object = Some(
         php_random_engine_mt19937_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+           ,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*random_ce_Random_Engine_Mt19937).default_object_handlers =
         &raw mut random_engine_mt19937_object_handlers;
     memcpy(
@@ -2917,21 +2905,20 @@ pub unsafe extern "C" fn random_register_classes() {
     );
     random_engine_mt19937_object_handlers.offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     random_engine_mt19937_object_handlers.free_obj =
-        Some(php_random_engine_common_free_object as unsafe extern "C" fn(*mut zend_object) -> ())
-            as zend_object_free_obj_t;
+        Some(php_random_engine_common_free_object);
     random_engine_mt19937_object_handlers.clone_obj = Some(
         php_random_engine_common_clone_object
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_object,
-    ) as zend_object_clone_obj_t;
+           ,
+    );
     random_ce_Random_Engine_PcgOneseq128XslRr64 =
         register_class_Random_Engine_PcgOneseq128XslRr64(random_ce_Random_Engine);
     (*random_ce_Random_Engine_PcgOneseq128XslRr64)
         .c2rust_unnamed_0
         .create_object = Some(
         php_random_engine_pcgoneseq128xslrr64_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+           ,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*random_ce_Random_Engine_PcgOneseq128XslRr64).default_object_handlers =
         &raw mut random_engine_pcgoneseq128xslrr64_object_handlers;
     memcpy(
@@ -2942,21 +2929,20 @@ pub unsafe extern "C" fn random_register_classes() {
     random_engine_pcgoneseq128xslrr64_object_handlers.offset =
         16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     random_engine_pcgoneseq128xslrr64_object_handlers.free_obj =
-        Some(php_random_engine_common_free_object as unsafe extern "C" fn(*mut zend_object) -> ())
-            as zend_object_free_obj_t;
+        Some(php_random_engine_common_free_object);
     random_engine_pcgoneseq128xslrr64_object_handlers.clone_obj = Some(
         php_random_engine_common_clone_object
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_object,
-    ) as zend_object_clone_obj_t;
+           ,
+    );
     random_ce_Random_Engine_Xoshiro256StarStar =
         register_class_Random_Engine_Xoshiro256StarStar(random_ce_Random_Engine);
     (*random_ce_Random_Engine_Xoshiro256StarStar)
         .c2rust_unnamed_0
         .create_object = Some(
         php_random_engine_xoshiro256starstar_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+           ,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*random_ce_Random_Engine_Xoshiro256StarStar).default_object_handlers =
         &raw mut random_engine_xoshiro256starstar_object_handlers;
     memcpy(
@@ -2967,21 +2953,20 @@ pub unsafe extern "C" fn random_register_classes() {
     random_engine_xoshiro256starstar_object_handlers.offset =
         16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     random_engine_xoshiro256starstar_object_handlers.free_obj =
-        Some(php_random_engine_common_free_object as unsafe extern "C" fn(*mut zend_object) -> ())
-            as zend_object_free_obj_t;
+        Some(php_random_engine_common_free_object);
     random_engine_xoshiro256starstar_object_handlers.clone_obj = Some(
         php_random_engine_common_clone_object
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_object,
-    ) as zend_object_clone_obj_t;
+           ,
+    );
     random_ce_Random_Engine_Secure =
         register_class_Random_Engine_Secure(random_ce_Random_CryptoSafeEngine);
     (*random_ce_Random_Engine_Secure)
         .c2rust_unnamed_0
         .create_object = Some(
         php_random_engine_secure_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+           ,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*random_ce_Random_Engine_Secure).default_object_handlers =
         &raw mut random_engine_secure_object_handlers;
     memcpy(
@@ -2991,17 +2976,16 @@ pub unsafe extern "C" fn random_register_classes() {
     );
     random_engine_secure_object_handlers.offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     random_engine_secure_object_handlers.free_obj =
-        Some(php_random_engine_common_free_object as unsafe extern "C" fn(*mut zend_object) -> ())
-            as zend_object_free_obj_t;
+        Some(php_random_engine_common_free_object);
     random_engine_secure_object_handlers.clone_obj = None;
     random_ce_Random_Randomizer = register_class_Random_Randomizer();
     (*random_ce_Random_Randomizer)
         .c2rust_unnamed_0
         .create_object = Some(
         php_random_randomizer_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+           ,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*random_ce_Random_Randomizer).default_object_handlers =
         &raw mut random_randomizer_object_handlers;
     memcpy(
@@ -3011,8 +2995,7 @@ pub unsafe extern "C" fn random_register_classes() {
     );
     random_randomizer_object_handlers.offset = 24 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     random_randomizer_object_handlers.free_obj =
-        Some(randomizer_free_obj as unsafe extern "C" fn(*mut zend_object) -> ())
-            as zend_object_free_obj_t;
+        Some(randomizer_free_obj);
     random_randomizer_object_handlers.clone_obj = None;
     random_ce_Random_IntervalBoundary = register_class_Random_IntervalBoundary();
 }
@@ -3060,15 +3043,15 @@ pub static mut random_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_random
-                as unsafe extern "C" fn(::core::ffi::c_int, ::core::ffi::c_int) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_random
-                as unsafe extern "C" fn(::core::ffi::c_int, ::core::ffi::c_int) -> zend_result,
+               ,
         ),
         request_startup_func: Some(
             zm_activate_random
-                as unsafe extern "C" fn(::core::ffi::c_int, ::core::ffi::c_int) -> zend_result,
+               ,
         ),
         request_shutdown_func: None,
         info_func: None,
@@ -3080,7 +3063,7 @@ pub static mut random_module_entry: zend_module_entry = unsafe {
             Option<unsafe extern "C" fn(*mut zend_random_globals) -> ()>,
             Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
         >(Some(
-            zm_globals_ctor_random as unsafe extern "C" fn(*mut zend_random_globals) -> (),
+            zm_globals_ctor_random,
         )),
         globals_dtor: None,
         post_deactivate_func: None,

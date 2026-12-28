@@ -1312,15 +1312,15 @@ pub static mut pdo_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_pdo
-                as unsafe extern "C" fn(::core::ffi::c_int, ::core::ffi::c_int) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_pdo
-                as unsafe extern "C" fn(::core::ffi::c_int, ::core::ffi::c_int) -> zend_result,
+               ,
         ),
         request_startup_func: None,
         request_shutdown_func: None,
-        info_func: Some(zm_info_pdo as unsafe extern "C" fn(*mut zend_module_entry) -> ()),
+        info_func: Some(zm_info_pdo),
         version: PHP_PDO_VERSION.as_ptr(),
         globals_size: 0 as size_t,
         globals_ptr: NULL_0,
@@ -1699,7 +1699,7 @@ pub unsafe extern "C" fn zm_startup_pdo(
     );
     le_ppdo = zend_register_list_destructors_ex(
         None,
-        Some(php_pdo_pdbh_dtor as unsafe extern "C" fn(*mut zend_resource) -> ()),
+        Some(php_pdo_pdbh_dtor),
         b"PDO persistent database\0" as *const u8 as *const ::core::ffi::c_char,
         module_number,
     );

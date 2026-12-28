@@ -2851,406 +2851,232 @@ pub unsafe extern "C" fn _mysqlnd_init_ps_fetch_subsystem() {
     );
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_NULL as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_null
-            as unsafe extern "C" fn(
-                *mut zval,
-                *const MYSQLND_FIELD,
-                ::core::ffi::c_uint,
-                *mut *const zend_uchar,
-            ) -> (),
-    )
-        as ps_field_fetch_func;
+           ,
+    );
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_NULL as ::core::ffi::c_int as usize].pack_len =
         0 as ::core::ffi::c_int;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_NULL as ::core::ffi::c_int as usize].php_type =
         IS_NULL as ::core::ffi::c_uint;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_TINY as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_int8
-            as unsafe extern "C" fn(
-                *mut zval,
-                *const MYSQLND_FIELD,
-                ::core::ffi::c_uint,
-                *mut *const zend_uchar,
-            ) -> (),
-    )
-        as ps_field_fetch_func;
+           ,
+    );
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_TINY as ::core::ffi::c_int as usize].pack_len =
         1 as ::core::ffi::c_int;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_TINY as ::core::ffi::c_int as usize].php_type =
         IS_LONG as ::core::ffi::c_uint;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_SHORT as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_int16
-            as unsafe extern "C" fn(
-                *mut zval,
-                *const MYSQLND_FIELD,
-                ::core::ffi::c_uint,
-                *mut *const zend_uchar,
-            ) -> (),
-    )
-        as ps_field_fetch_func;
+           ,
+    );
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_SHORT as ::core::ffi::c_int as usize].pack_len =
         2 as ::core::ffi::c_int;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_SHORT as ::core::ffi::c_int as usize].php_type =
         IS_LONG as ::core::ffi::c_uint;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_YEAR as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_int16
-            as unsafe extern "C" fn(
-                *mut zval,
-                *const MYSQLND_FIELD,
-                ::core::ffi::c_uint,
-                *mut *const zend_uchar,
-            ) -> (),
-    )
-        as ps_field_fetch_func;
+           ,
+    );
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_YEAR as ::core::ffi::c_int as usize].pack_len =
         2 as ::core::ffi::c_int;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_YEAR as ::core::ffi::c_int as usize].php_type =
         IS_LONG as ::core::ffi::c_uint;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_INT24 as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_int32
-            as unsafe extern "C" fn(
-                *mut zval,
-                *const MYSQLND_FIELD,
-                ::core::ffi::c_uint,
-                *mut *const zend_uchar,
-            ) -> (),
-    )
-        as ps_field_fetch_func;
+           ,
+    );
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_INT24 as ::core::ffi::c_int as usize].pack_len =
         4 as ::core::ffi::c_int;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_INT24 as ::core::ffi::c_int as usize].php_type =
         IS_LONG as ::core::ffi::c_uint;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_LONG as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_int32
-            as unsafe extern "C" fn(
-                *mut zval,
-                *const MYSQLND_FIELD,
-                ::core::ffi::c_uint,
-                *mut *const zend_uchar,
-            ) -> (),
-    )
-        as ps_field_fetch_func;
+           ,
+    );
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_LONG as ::core::ffi::c_int as usize].pack_len =
         4 as ::core::ffi::c_int;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_LONG as ::core::ffi::c_int as usize].php_type =
         IS_LONG as ::core::ffi::c_uint;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_LONGLONG as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_int64
-            as unsafe extern "C" fn(
-                *mut zval,
-                *const MYSQLND_FIELD,
-                ::core::ffi::c_uint,
-                *mut *const zend_uchar,
-            ) -> (),
-    )
-        as ps_field_fetch_func;
+           ,
+    );
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_LONGLONG as ::core::ffi::c_int as usize].pack_len =
         8 as ::core::ffi::c_int;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_LONGLONG as ::core::ffi::c_int as usize].php_type =
         IS_LONG as ::core::ffi::c_uint;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_FLOAT as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_float
-            as unsafe extern "C" fn(
-                *mut zval,
-                *const MYSQLND_FIELD,
-                ::core::ffi::c_uint,
-                *mut *const zend_uchar,
-            ) -> (),
-    )
-        as ps_field_fetch_func;
+           ,
+    );
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_FLOAT as ::core::ffi::c_int as usize].pack_len =
         4 as ::core::ffi::c_int;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_FLOAT as ::core::ffi::c_int as usize].php_type =
         IS_DOUBLE as ::core::ffi::c_uint;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_DOUBLE as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_double
-            as unsafe extern "C" fn(
-                *mut zval,
-                *const MYSQLND_FIELD,
-                ::core::ffi::c_uint,
-                *mut *const zend_uchar,
-            ) -> (),
-    )
-        as ps_field_fetch_func;
+           ,
+    );
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_DOUBLE as ::core::ffi::c_int as usize].pack_len =
         8 as ::core::ffi::c_int;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_DOUBLE as ::core::ffi::c_int as usize].php_type =
         IS_DOUBLE as ::core::ffi::c_uint;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_TIME as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_time
-            as unsafe extern "C" fn(
-                *mut zval,
-                *const MYSQLND_FIELD,
-                ::core::ffi::c_uint,
-                *mut *const zend_uchar,
-            ) -> (),
-    )
-        as ps_field_fetch_func;
+           ,
+    );
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_TIME as ::core::ffi::c_int as usize].pack_len =
         MYSQLND_PS_SKIP_RESULT_W_LEN;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_TIME as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_DATE as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_date
-            as unsafe extern "C" fn(
-                *mut zval,
-                *const MYSQLND_FIELD,
-                ::core::ffi::c_uint,
-                *mut *const zend_uchar,
-            ) -> (),
-    )
-        as ps_field_fetch_func;
+           ,
+    );
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_DATE as ::core::ffi::c_int as usize].pack_len =
         MYSQLND_PS_SKIP_RESULT_W_LEN;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_DATE as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_NEWDATE as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_string
-            as unsafe extern "C" fn(
-                *mut zval,
-                *const MYSQLND_FIELD,
-                ::core::ffi::c_uint,
-                *mut *const zend_uchar,
-            ) -> (),
-    )
-        as ps_field_fetch_func;
+           ,
+    );
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_NEWDATE as ::core::ffi::c_int as usize].pack_len =
         MYSQLND_PS_SKIP_RESULT_W_LEN;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_NEWDATE as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_DATETIME as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_datetime
-            as unsafe extern "C" fn(
-                *mut zval,
-                *const MYSQLND_FIELD,
-                ::core::ffi::c_uint,
-                *mut *const zend_uchar,
-            ) -> (),
-    )
-        as ps_field_fetch_func;
+           ,
+    );
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_DATETIME as ::core::ffi::c_int as usize].pack_len =
         MYSQLND_PS_SKIP_RESULT_W_LEN;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_DATETIME as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_TIMESTAMP as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_datetime
-            as unsafe extern "C" fn(
-                *mut zval,
-                *const MYSQLND_FIELD,
-                ::core::ffi::c_uint,
-                *mut *const zend_uchar,
-            ) -> (),
-    )
-        as ps_field_fetch_func;
+           ,
+    );
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_TIMESTAMP as ::core::ffi::c_int as usize].pack_len =
         MYSQLND_PS_SKIP_RESULT_W_LEN;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_TIMESTAMP as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_VECTOR as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_string
-            as unsafe extern "C" fn(
-                *mut zval,
-                *const MYSQLND_FIELD,
-                ::core::ffi::c_uint,
-                *mut *const zend_uchar,
-            ) -> (),
-    )
-        as ps_field_fetch_func;
+           ,
+    );
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_VECTOR as ::core::ffi::c_int as usize].pack_len =
         MYSQLND_PS_SKIP_RESULT_STR;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_VECTOR as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_JSON as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_string
-            as unsafe extern "C" fn(
-                *mut zval,
-                *const MYSQLND_FIELD,
-                ::core::ffi::c_uint,
-                *mut *const zend_uchar,
-            ) -> (),
-    )
-        as ps_field_fetch_func;
+           ,
+    );
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_JSON as ::core::ffi::c_int as usize].pack_len =
         MYSQLND_PS_SKIP_RESULT_STR;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_JSON as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_TINY_BLOB as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_string
-            as unsafe extern "C" fn(
-                *mut zval,
-                *const MYSQLND_FIELD,
-                ::core::ffi::c_uint,
-                *mut *const zend_uchar,
-            ) -> (),
-    )
-        as ps_field_fetch_func;
+           ,
+    );
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_TINY_BLOB as ::core::ffi::c_int as usize].pack_len =
         MYSQLND_PS_SKIP_RESULT_STR;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_TINY_BLOB as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_BLOB as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_string
-            as unsafe extern "C" fn(
-                *mut zval,
-                *const MYSQLND_FIELD,
-                ::core::ffi::c_uint,
-                *mut *const zend_uchar,
-            ) -> (),
-    )
-        as ps_field_fetch_func;
+           ,
+    );
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_BLOB as ::core::ffi::c_int as usize].pack_len =
         MYSQLND_PS_SKIP_RESULT_STR;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_BLOB as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_MEDIUM_BLOB as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_string
-            as unsafe extern "C" fn(
-                *mut zval,
-                *const MYSQLND_FIELD,
-                ::core::ffi::c_uint,
-                *mut *const zend_uchar,
-            ) -> (),
-    )
-        as ps_field_fetch_func;
+           ,
+    );
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_MEDIUM_BLOB as ::core::ffi::c_int as usize].pack_len =
         MYSQLND_PS_SKIP_RESULT_STR;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_MEDIUM_BLOB as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_LONG_BLOB as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_string
-            as unsafe extern "C" fn(
-                *mut zval,
-                *const MYSQLND_FIELD,
-                ::core::ffi::c_uint,
-                *mut *const zend_uchar,
-            ) -> (),
-    )
-        as ps_field_fetch_func;
+           ,
+    );
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_LONG_BLOB as ::core::ffi::c_int as usize].pack_len =
         MYSQLND_PS_SKIP_RESULT_STR;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_LONG_BLOB as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_BIT as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_bit
-            as unsafe extern "C" fn(
-                *mut zval,
-                *const MYSQLND_FIELD,
-                ::core::ffi::c_uint,
-                *mut *const zend_uchar,
-            ) -> (),
-    )
-        as ps_field_fetch_func;
+           ,
+    );
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_BIT as ::core::ffi::c_int as usize].pack_len =
         8 as ::core::ffi::c_int;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_BIT as ::core::ffi::c_int as usize].php_type =
         IS_LONG as ::core::ffi::c_uint;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_VAR_STRING as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_string
-            as unsafe extern "C" fn(
-                *mut zval,
-                *const MYSQLND_FIELD,
-                ::core::ffi::c_uint,
-                *mut *const zend_uchar,
-            ) -> (),
-    )
-        as ps_field_fetch_func;
+           ,
+    );
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_VAR_STRING as ::core::ffi::c_int as usize].pack_len =
         MYSQLND_PS_SKIP_RESULT_STR;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_VAR_STRING as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_VARCHAR as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_string
-            as unsafe extern "C" fn(
-                *mut zval,
-                *const MYSQLND_FIELD,
-                ::core::ffi::c_uint,
-                *mut *const zend_uchar,
-            ) -> (),
-    )
-        as ps_field_fetch_func;
+           ,
+    );
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_VARCHAR as ::core::ffi::c_int as usize].pack_len =
         MYSQLND_PS_SKIP_RESULT_STR;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_VARCHAR as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_STRING as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_string
-            as unsafe extern "C" fn(
-                *mut zval,
-                *const MYSQLND_FIELD,
-                ::core::ffi::c_uint,
-                *mut *const zend_uchar,
-            ) -> (),
-    )
-        as ps_field_fetch_func;
+           ,
+    );
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_STRING as ::core::ffi::c_int as usize].pack_len =
         MYSQLND_PS_SKIP_RESULT_STR;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_STRING as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_DECIMAL as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_string
-            as unsafe extern "C" fn(
-                *mut zval,
-                *const MYSQLND_FIELD,
-                ::core::ffi::c_uint,
-                *mut *const zend_uchar,
-            ) -> (),
-    )
-        as ps_field_fetch_func;
+           ,
+    );
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_DECIMAL as ::core::ffi::c_int as usize].pack_len =
         MYSQLND_PS_SKIP_RESULT_STR;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_DECIMAL as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_NEWDECIMAL as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_string
-            as unsafe extern "C" fn(
-                *mut zval,
-                *const MYSQLND_FIELD,
-                ::core::ffi::c_uint,
-                *mut *const zend_uchar,
-            ) -> (),
-    )
-        as ps_field_fetch_func;
+           ,
+    );
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_NEWDECIMAL as ::core::ffi::c_int as usize].pack_len =
         MYSQLND_PS_SKIP_RESULT_STR;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_NEWDECIMAL as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_ENUM as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_string
-            as unsafe extern "C" fn(
-                *mut zval,
-                *const MYSQLND_FIELD,
-                ::core::ffi::c_uint,
-                *mut *const zend_uchar,
-            ) -> (),
-    )
-        as ps_field_fetch_func;
+           ,
+    );
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_ENUM as ::core::ffi::c_int as usize].pack_len =
         MYSQLND_PS_SKIP_RESULT_STR;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_ENUM as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_SET as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_string
-            as unsafe extern "C" fn(
-                *mut zval,
-                *const MYSQLND_FIELD,
-                ::core::ffi::c_uint,
-                *mut *const zend_uchar,
-            ) -> (),
-    )
-        as ps_field_fetch_func;
+           ,
+    );
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_SET as ::core::ffi::c_int as usize].pack_len =
         MYSQLND_PS_SKIP_RESULT_STR;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_SET as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_GEOMETRY as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_string
-            as unsafe extern "C" fn(
-                *mut zval,
-                *const MYSQLND_FIELD,
-                ::core::ffi::c_uint,
-                *mut *const zend_uchar,
-            ) -> (),
-    )
-        as ps_field_fetch_func;
+           ,
+    );
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_GEOMETRY as ::core::ffi::c_int as usize].pack_len =
         MYSQLND_PS_SKIP_RESULT_STR;
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_GEOMETRY as ::core::ffi::c_int as usize].php_type =

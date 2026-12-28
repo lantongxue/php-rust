@@ -1050,7 +1050,7 @@ unsafe extern "C" fn create_encoder(
         _zend_hash_init(
             (*sdl).encoders,
             0 as uint32_t,
-            Some(delete_encoder as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(delete_encoder),
             false,
         );
     }
@@ -1165,25 +1165,13 @@ unsafe extern "C" fn create_encoder(
     }
     (*enc).to_xml = Some(
         sdl_guess_convert_xml
-            as unsafe extern "C" fn(
-                encodeTypePtr,
-                *mut zval,
-                ::core::ffi::c_int,
-                xmlNodePtr,
-            ) -> xmlNodePtr,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                encodeTypePtr,
-                *mut zval,
-                ::core::ffi::c_int,
-                xmlNodePtr,
-            ) -> xmlNodePtr,
-        >;
+       ;
     (*enc).to_zval = Some(
         sdl_guess_convert_zval
-            as unsafe extern "C" fn(*mut zval, encodeTypePtr, xmlNodePtr) -> *mut zval,
-    ) as Option<unsafe extern "C" fn(*mut zval, encodeTypePtr, xmlNodePtr) -> *mut zval>;
+           ,
+    );
     if php_zend_type_core::ptr_is_absent(enc_ptr.is_null()) {
         zend_hash_update_ptr(
             (*sdl).encoders,
@@ -1446,7 +1434,7 @@ pub unsafe extern "C" fn load_schema(
         _zend_hash_init(
             (*(*ctx).sdl).types,
             0 as uint32_t,
-            Some(delete_type as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(delete_type),
             false,
         );
     }
@@ -1525,7 +1513,7 @@ pub unsafe extern "C" fn load_schema(
         _zend_hash_init(
             (*ctx).attributes,
             0 as uint32_t,
-            Some(delete_attribute as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(delete_attribute),
             false,
         );
     }
@@ -1604,7 +1592,7 @@ pub unsafe extern "C" fn load_schema(
         _zend_hash_init(
             (*ctx).attributeGroups,
             0 as uint32_t,
-            Some(delete_type as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(delete_type),
             false,
         );
     }
@@ -2023,7 +2011,7 @@ unsafe extern "C" fn schema_simpleType(
             _zend_hash_init(
                 (*sdl).encoders,
                 0 as uint32_t,
-                Some(delete_encoder as unsafe extern "C" fn(*mut zval) -> ()),
+                Some(delete_encoder),
                 false,
             );
         }
@@ -2115,32 +2103,14 @@ unsafe extern "C" fn schema_simpleType(
         (*(*cur_type).encode).details.sdl_type = ptr;
         (*(*cur_type).encode).to_xml = Some(
             sdl_guess_convert_xml
-                as unsafe extern "C" fn(
-                    encodeTypePtr,
-                    *mut zval,
-                    ::core::ffi::c_int,
-                    xmlNodePtr,
-                ) -> xmlNodePtr,
+               ,
         )
-            as Option<
-                unsafe extern "C" fn(
-                    encodeTypePtr,
-                    *mut zval,
-                    ::core::ffi::c_int,
-                    xmlNodePtr,
-                ) -> xmlNodePtr,
-            >;
+           ;
         (*(*cur_type).encode).to_zval = Some(
             sdl_guess_convert_zval
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    encodeTypePtr,
-                    xmlNodePtr,
-                ) -> *mut zval,
+               ,
         )
-            as Option<
-                unsafe extern "C" fn(*mut zval, encodeTypePtr, xmlNodePtr) -> *mut zval,
-            >;
+           ;
         zend_hash_next_index_insert_ptr(
             (*sdl).encoders,
             (*cur_type).encode as *mut ::core::ffi::c_void,
@@ -2362,7 +2332,7 @@ unsafe extern "C" fn schema_simpleType(
                 _zend_hash_init(
                     (*cur_type).elements,
                     0 as uint32_t,
-                    Some(delete_type as unsafe extern "C" fn(*mut zval) -> ()),
+                    Some(delete_type),
                     false,
                 );
             }
@@ -2681,7 +2651,7 @@ unsafe extern "C" fn schema_list(
                 _zend_hash_init(
                     (*cur_type).elements,
                     0 as uint32_t,
-                    Some(delete_type as unsafe extern "C" fn(*mut zval) -> ()),
+                    Some(delete_type),
                     false,
                 );
             }
@@ -3313,7 +3283,7 @@ unsafe extern "C" fn schema_list(
             _zend_hash_init(
                 (*cur_type).elements,
                 0 as uint32_t,
-                Some(delete_type as unsafe extern "C" fn(*mut zval) -> ()),
+                Some(delete_type),
                 false,
             );
         }
@@ -3623,7 +3593,7 @@ unsafe extern "C" fn schema_union(
                     _zend_hash_init(
                         (*cur_type).elements,
                         0 as uint32_t,
-                        Some(delete_type as unsafe extern "C" fn(*mut zval) -> ()),
+                        Some(delete_type),
                         false,
                     );
                 }
@@ -4303,7 +4273,7 @@ unsafe extern "C" fn schema_union(
                 _zend_hash_init(
                     (*cur_type).elements,
                     0 as uint32_t,
-                    Some(delete_type as unsafe extern "C" fn(*mut zval) -> ()),
+                    Some(delete_type),
                     false,
                 );
             }
@@ -4778,7 +4748,7 @@ unsafe extern "C" fn schema_restriction_simpleContent(
                     0 as uint32_t,
                     Some(
                         delete_restriction_var_char
-                            as unsafe extern "C" fn(*mut zval) -> (),
+                           ,
                     ),
                     false,
                 );
@@ -5788,7 +5758,7 @@ unsafe extern "C" fn schema_all(
     _zend_hash_init(
         (*newModel).u.content,
         0 as uint32_t,
-        Some(delete_model as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(delete_model),
         false,
     );
     if php_zend_type_core::ptr_is_absent(model.is_null()) {
@@ -6249,7 +6219,7 @@ unsafe extern "C" fn schema_group(
             _zend_hash_init(
                 (*newModel).u.content,
                 0 as uint32_t,
-                Some(delete_model as unsafe extern "C" fn(*mut zval) -> ()),
+                Some(delete_model),
                 false,
             );
             smart_str_appends(
@@ -6465,7 +6435,7 @@ unsafe extern "C" fn schema_group(
                 _zend_hash_init(
                     (*sdl).groups,
                     0 as uint32_t,
-                    Some(delete_type as unsafe extern "C" fn(*mut zval) -> ()),
+                    Some(delete_type),
                     false,
                 );
             }
@@ -6727,7 +6697,7 @@ unsafe extern "C" fn schema_choice(
     _zend_hash_init(
         (*newModel).u.content,
         0 as uint32_t,
-        Some(delete_model as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(delete_model),
         false,
     );
     if php_zend_type_core::ptr_is_absent(model.is_null()) {
@@ -6940,7 +6910,7 @@ unsafe extern "C" fn schema_sequence(
     _zend_hash_init(
         (*newModel).u.content,
         0 as uint32_t,
-        Some(delete_model as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(delete_model),
         false,
     );
     if php_zend_type_core::ptr_is_absent(model.is_null()) {
@@ -7360,7 +7330,7 @@ unsafe extern "C" fn schema_complexType(
             _zend_hash_init(
                 (*sdl).encoders,
                 0 as uint32_t,
-                Some(delete_encoder as unsafe extern "C" fn(*mut zval) -> ()),
+                Some(delete_encoder),
                 false,
             );
         }
@@ -7452,32 +7422,14 @@ unsafe extern "C" fn schema_complexType(
         (*(*cur_type).encode).details.sdl_type = ptr;
         (*(*cur_type).encode).to_xml = Some(
             sdl_guess_convert_xml
-                as unsafe extern "C" fn(
-                    encodeTypePtr,
-                    *mut zval,
-                    ::core::ffi::c_int,
-                    xmlNodePtr,
-                ) -> xmlNodePtr,
+               ,
         )
-            as Option<
-                unsafe extern "C" fn(
-                    encodeTypePtr,
-                    *mut zval,
-                    ::core::ffi::c_int,
-                    xmlNodePtr,
-                ) -> xmlNodePtr,
-            >;
+           ;
         (*(*cur_type).encode).to_zval = Some(
             sdl_guess_convert_zval
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    encodeTypePtr,
-                    xmlNodePtr,
-                ) -> *mut zval,
+               ,
         )
-            as Option<
-                unsafe extern "C" fn(*mut zval, encodeTypePtr, xmlNodePtr) -> *mut zval,
-            >;
+           ;
         zend_hash_next_index_insert_ptr(
             (*sdl).encoders,
             (*cur_type).encode as *mut ::core::ffi::c_void,
@@ -8020,7 +7972,7 @@ unsafe extern "C" fn schema_element(
                 _zend_hash_init(
                     (*sdl).elements,
                     0 as uint32_t,
-                    Some(delete_type as unsafe extern "C" fn(*mut zval) -> ()),
+                    Some(delete_type),
                     false,
                 );
             }
@@ -8153,7 +8105,7 @@ unsafe extern "C" fn schema_element(
                 _zend_hash_init(
                     (*cur_type).elements,
                     0 as uint32_t,
-                    Some(delete_type as unsafe extern "C" fn(*mut zval) -> ()),
+                    Some(delete_type),
                     false,
                 );
             }
@@ -8879,7 +8831,7 @@ unsafe extern "C" fn schema_attribute(
                 _zend_hash_init(
                     (*cur_type).attributes,
                     0 as uint32_t,
-                    Some(delete_attribute as unsafe extern "C" fn(*mut zval) -> ()),
+                    Some(delete_attribute),
                     false,
                 );
             }
@@ -9374,7 +9326,7 @@ unsafe extern "C" fn schema_attribute(
                                     0 as uint32_t,
                                     Some(
                                         delete_extra_attribute
-                                            as unsafe extern "C" fn(*mut zval) -> (),
+                                           ,
                                     ),
                                     false,
                                 );
@@ -10294,7 +10246,7 @@ unsafe extern "C" fn schema_attributeGroup(
                 _zend_hash_init(
                     (*cur_type).attributes,
                     0 as uint32_t,
-                    Some(delete_attribute as unsafe extern "C" fn(*mut zval) -> ()),
+                    Some(delete_attribute),
                     false,
                 );
             }
@@ -10806,7 +10758,7 @@ unsafe extern "C" fn schema_attribute_fixup(
                         zend_hash_num_elements((*tmp).extraAttributes),
                         Some(
                             delete_extra_attribute
-                                as unsafe extern "C" fn(*mut zval) -> (),
+                               ,
                         ),
                         false,
                     );
@@ -10814,7 +10766,7 @@ unsafe extern "C" fn schema_attribute_fixup(
                         (*attr).extraAttributes,
                         (*tmp).extraAttributes,
                         Some(
-                            copy_extra_attribute as unsafe extern "C" fn(*mut zval) -> (),
+                            copy_extra_attribute,
                         ),
                     );
                 }
@@ -11176,7 +11128,7 @@ unsafe extern "C" fn schema_attributegroup_fixup(
                                     zend_hash_num_elements((*newAttr).extraAttributes),
                                     Some(
                                         delete_extra_attribute
-                                            as unsafe extern "C" fn(*mut zval) -> (),
+                                           ,
                                     ),
                                     false,
                                 );
@@ -11185,7 +11137,7 @@ unsafe extern "C" fn schema_attributegroup_fixup(
                                     (*newAttr).extraAttributes,
                                     Some(
                                         copy_extra_attribute
-                                            as unsafe extern "C" fn(*mut zval) -> (),
+                                           ,
                                     ),
                                 );
                                 (*newAttr).extraAttributes = ht_0;

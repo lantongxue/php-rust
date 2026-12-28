@@ -641,8 +641,8 @@ pub unsafe extern "C" fn zm_startup_redis_sentinel(
     redis_sentinel_ce = register_class_RedisSentinel();
     (*redis_sentinel_ce).c2rust_unnamed_0.create_object = Some(
         create_sentinel_object
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     redis_class_deny_serialization(redis_sentinel_ce);
     redis_sentinel_init_object_handlers();
     return SUCCESS;
@@ -767,23 +767,11 @@ pub unsafe extern "C" fn zim_RedisSentinel_ckquorum(
             .wrapping_sub(1 as size_t),
         Some(
             redis_sentinel_str_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             redis_boolean_response
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *mut zval,
-                    RedisCmdCtx,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
     );
 }
@@ -800,23 +788,11 @@ pub unsafe extern "C" fn zim_RedisSentinel_failover(
             .wrapping_sub(1 as size_t),
         Some(
             redis_sentinel_str_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             redis_boolean_response
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *mut zval,
-                    RedisCmdCtx,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
     );
 }
@@ -833,23 +809,11 @@ pub unsafe extern "C" fn zim_RedisSentinel_flushconfig(
             .wrapping_sub(1 as size_t),
         Some(
             redis_sentinel_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             redis_boolean_response
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *mut zval,
-                    RedisCmdCtx,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
     );
 }
@@ -866,23 +830,11 @@ pub unsafe extern "C" fn zim_RedisSentinel_getMasterAddrByName(
             .wrapping_sub(1 as size_t),
         Some(
             redis_sentinel_str_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             redis_mbulk_reply_raw
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *mut zval,
-                    RedisCmdCtx,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
     );
 }
@@ -899,23 +851,11 @@ pub unsafe extern "C" fn zim_RedisSentinel_master(
             .wrapping_sub(1 as size_t),
         Some(
             redis_sentinel_str_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             redis_mbulk_reply_zipped_raw
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *mut zval,
-                    RedisCmdCtx,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
     );
 }
@@ -932,23 +872,11 @@ pub unsafe extern "C" fn zim_RedisSentinel_masters(
             .wrapping_sub(1 as size_t),
         Some(
             redis_sentinel_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             sentinel_mbulk_reply_zipped_assoc
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *mut zval,
-                    RedisCmdCtx,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
     );
 }
@@ -965,23 +893,11 @@ pub unsafe extern "C" fn zim_RedisSentinel_myid(
             .wrapping_sub(1 as size_t),
         Some(
             redis_sentinel_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             redis_string_response
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *mut zval,
-                    RedisCmdCtx,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
     );
 }
@@ -998,23 +914,11 @@ pub unsafe extern "C" fn zim_RedisSentinel_ping(
             .wrapping_sub(1 as size_t),
         Some(
             redis_empty_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             redis_boolean_response
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *mut zval,
-                    RedisCmdCtx,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
     );
 }
@@ -1031,23 +935,11 @@ pub unsafe extern "C" fn zim_RedisSentinel_reset(
             .wrapping_sub(1 as size_t),
         Some(
             redis_sentinel_str_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             redis_long_response
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *mut zval,
-                    RedisCmdCtx,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
     );
 }
@@ -1064,23 +956,11 @@ pub unsafe extern "C" fn zim_RedisSentinel_sentinels(
             .wrapping_sub(1 as size_t),
         Some(
             redis_sentinel_str_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             sentinel_mbulk_reply_zipped_assoc
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *mut zval,
-                    RedisCmdCtx,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
     );
 }
@@ -1097,23 +977,11 @@ pub unsafe extern "C" fn zim_RedisSentinel_slaves(
             .wrapping_sub(1 as size_t),
         Some(
             redis_sentinel_str_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             sentinel_mbulk_reply_zipped_assoc
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *mut zval,
-                    RedisCmdCtx,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
     );
 }

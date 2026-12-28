@@ -5376,9 +5376,9 @@ pub unsafe extern "C" fn pdo_hash_methods(
         (*dbh).cls_methods[kind as usize],
         8 as uint32_t,
         if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int) {
-            Some(cls_method_pdtor as unsafe extern "C" fn(*mut zval) -> ())
+            Some(cls_method_pdtor)
         } else {
-            Some(cls_method_dtor as unsafe extern "C" fn(*mut zval) -> ())
+            Some(cls_method_dtor)
         },
         (*dbh).is_persistent(),
     );
@@ -5696,8 +5696,8 @@ static mut pdo_dbh_object_handlers: zend_object_handlers = _zend_object_handlers
 pub unsafe extern "C" fn pdo_dbh_init(mut module_number: ::core::ffi::c_int) {
     pdo_dbh_ce = register_class_PDO();
     (*pdo_dbh_ce).c2rust_unnamed_0.create_object =
-        Some(pdo_dbh_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object)
-            as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+        Some(pdo_dbh_new)
+           ;
     (*pdo_dbh_ce).default_object_handlers = &raw mut pdo_dbh_object_handlers;
     memcpy(
         &raw mut pdo_dbh_object_handlers as *mut ::core::ffi::c_void,
@@ -5706,29 +5706,20 @@ pub unsafe extern "C" fn pdo_dbh_init(mut module_number: ::core::ffi::c_int) {
     );
     pdo_dbh_object_handlers.offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     pdo_dbh_object_handlers.free_obj =
-        Some(pdo_dbh_free_storage as unsafe extern "C" fn(*mut zend_object) -> ())
-            as zend_object_free_obj_t;
+        Some(pdo_dbh_free_storage);
     pdo_dbh_object_handlers.clone_obj = None;
     pdo_dbh_object_handlers.get_method = Some(
         dbh_method_get
-            as unsafe extern "C" fn(
-                *mut *mut zend_object,
-                *mut zend_string,
-                *const zval,
-            ) -> *mut zend_function,
-    ) as zend_object_get_method_t;
+           ,
+    );
     pdo_dbh_object_handlers.compare = Some(
         zend_objects_not_comparable
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
     pdo_dbh_object_handlers.get_gc = Some(
         dbh_get_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
 }
 unsafe extern "C" fn dbh_free(mut dbh: *mut pdo_dbh_t, mut free_persistent: bool) {
     let mut i: ::core::ffi::c_int = 0;

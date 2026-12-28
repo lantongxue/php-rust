@@ -495,8 +495,8 @@ pub unsafe extern "C" fn redis_sentinel_init_object_handlers() {
     redis_sentinel_object_handlers.offset = 8 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
     redis_sentinel_object_handlers.free_obj = Some(
-        free_redis_sentinel_object as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        free_redis_sentinel_object,
+    );
 }
 #[no_mangle]
 pub unsafe extern "C" fn create_sentinel_object(

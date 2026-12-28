@@ -2855,11 +2855,7 @@ pub unsafe extern "C" fn pdo_sqlite_create_function_internal(
                 func as *mut ::core::ffi::c_void,
                 Some(
                     php_sqlite3_func_callback
-                        as unsafe extern "C" fn(
-                            *mut sqlite3_context,
-                            ::core::ffi::c_int,
-                            *mut *mut sqlite3_value,
-                        ) -> (),
+                       ,
                 ),
                 None,
                 None,
@@ -3117,15 +3113,11 @@ pub unsafe extern "C" fn pdo_sqlite_create_aggregate_internal(
                 None,
                 Some(
                     php_sqlite3_func_step_callback
-                        as unsafe extern "C" fn(
-                            *mut sqlite3_context,
-                            ::core::ffi::c_int,
-                            *mut *mut sqlite3_value,
-                        ) -> (),
+                       ,
                 ),
                 Some(
                     php_sqlite3_func_final_callback
-                        as unsafe extern "C" fn(*mut sqlite3_context) -> (),
+                       ,
                 ),
             );
             if ret == SQLITE_OK {
@@ -3295,15 +3287,7 @@ pub unsafe extern "C" fn pdo_sqlite_create_collation_internal(
             SQLITE_UTF8,
             collation as *mut ::core::ffi::c_void,
             callback
-                as Option<
-                    unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                        *const ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                        *const ::core::ffi::c_void,
-                    ) -> ::core::ffi::c_int,
-                >,
+               ,
         );
         if ret == SQLITE_OK {
             (*collation).name =
@@ -3330,13 +3314,7 @@ pub unsafe extern "C" fn zim_PDO_SQLite_Ext_sqliteCreateCollation(
         return_value,
         Some(
             php_sqlite3_collation_callback
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    ::core::ffi::c_int,
-                    *const ::core::ffi::c_void,
-                    ::core::ffi::c_int,
-                    *const ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
     );
 }
@@ -3386,67 +3364,55 @@ unsafe extern "C" fn pdo_sqlite_get_gc(
 }
 static mut sqlite_methods: pdo_dbh_methods = unsafe {
     pdo_dbh_methods {
-        closer: Some(sqlite_handle_closer as unsafe extern "C" fn(*mut pdo_dbh_t) -> ()),
+        closer: Some(sqlite_handle_closer),
         preparer: Some(
             sqlite_handle_preparer
-                as unsafe extern "C" fn(
-                    *mut pdo_dbh_t,
-                    *mut zend_string,
-                    *mut pdo_stmt_t,
-                    *mut zval,
-                ) -> bool,
+               ,
         ),
         doer: Some(
             sqlite_handle_doer
-                as unsafe extern "C" fn(*mut pdo_dbh_t, *const zend_string) -> zend_long,
+               ,
         ),
         quoter: Some(
             sqlite_handle_quoter
-                as unsafe extern "C" fn(
-                    *mut pdo_dbh_t,
-                    *const zend_string,
-                    pdo_param_type,
-                ) -> *mut zend_string,
+               ,
         ),
-        begin: Some(sqlite_handle_begin as unsafe extern "C" fn(*mut pdo_dbh_t) -> bool),
-        commit: Some(sqlite_handle_commit as unsafe extern "C" fn(*mut pdo_dbh_t) -> bool),
-        rollback: Some(sqlite_handle_rollback as unsafe extern "C" fn(*mut pdo_dbh_t) -> bool),
+        begin: Some(sqlite_handle_begin),
+        commit: Some(sqlite_handle_commit),
+        rollback: Some(sqlite_handle_rollback),
         set_attribute: Some(
             pdo_sqlite_set_attr
-                as unsafe extern "C" fn(*mut pdo_dbh_t, zend_long, *mut zval) -> bool,
+               ,
         ),
         last_id: Some(
             pdo_sqlite_last_insert_id
-                as unsafe extern "C" fn(*mut pdo_dbh_t, *const zend_string) -> *mut zend_string,
+               ,
         ),
         fetch_err: Some(
             pdo_sqlite_fetch_error_func
-                as unsafe extern "C" fn(*mut pdo_dbh_t, *mut pdo_stmt_t, *mut zval) -> (),
+               ,
         ),
         get_attribute: Some(
             pdo_sqlite_get_attribute
-                as unsafe extern "C" fn(*mut pdo_dbh_t, zend_long, *mut zval) -> ::core::ffi::c_int,
+               ,
         ),
         check_liveness: None,
         get_driver_methods: Some(
             get_driver_methods
-                as unsafe extern "C" fn(
-                    *mut pdo_dbh_t,
-                    ::core::ffi::c_int,
-                ) -> *const zend_function_entry,
+               ,
         ),
         persistent_shutdown: Some(
-            pdo_sqlite_request_shutdown as unsafe extern "C" fn(*mut pdo_dbh_t) -> (),
+            pdo_sqlite_request_shutdown,
         ),
         in_transaction: Some(
-            pdo_sqlite_in_transaction as unsafe extern "C" fn(*mut pdo_dbh_t) -> bool,
+            pdo_sqlite_in_transaction,
         ),
         get_gc: Some(
             pdo_sqlite_get_gc
-                as unsafe extern "C" fn(*mut pdo_dbh_t, *mut zend_get_gc_buffer) -> (),
+               ,
         ),
         scanner: Some(
-            pdo_sqlite_scanner as unsafe extern "C" fn(*mut pdo_scanner_t) -> ::core::ffi::c_int,
+            pdo_sqlite_scanner,
         ),
     }
 };
@@ -3690,14 +3656,7 @@ unsafe extern "C" fn pdo_sqlite_handle_factory(
                 (*H).db,
                 Some(
                     authorizer
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            ::core::ffi::c_int,
-                            *const ::core::ffi::c_char,
-                            *const ::core::ffi::c_char,
-                            *const ::core::ffi::c_char,
-                            *const ::core::ffi::c_char,
-                        ) -> ::core::ffi::c_int,
+                       ,
                 ),
                 H as *mut ::core::ffi::c_void,
             );
@@ -3782,7 +3741,7 @@ unsafe extern "C" fn run_static_initializers() {
         api_version: PDO_DRIVER_API as zend_ulong,
         db_handle_factory: Some(
             pdo_sqlite_handle_factory
-                as unsafe extern "C" fn(*mut pdo_dbh_t, *mut zval) -> ::core::ffi::c_int,
+               ,
         ),
     };
     class_PDO_SQLite_Ext_methods = [

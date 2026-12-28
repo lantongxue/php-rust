@@ -3165,8 +3165,8 @@ unsafe extern "C" fn redis_cluster_init_object_handlers() {
     );
     RedisCluster_handlers.offset = 148888 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     RedisCluster_handlers.free_obj = Some(
-        free_cluster_context as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        free_cluster_context,
+    );
     RedisCluster_handlers.clone_obj = None;
 }
 #[no_mangle]
@@ -3177,8 +3177,8 @@ pub unsafe extern "C" fn zm_startup_redis_cluster(
     redis_cluster_ce = register_class_RedisCluster();
     (*redis_cluster_ce).c2rust_unnamed_0.create_object = Some(
         create_cluster_context
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     redis_class_deny_serialization(redis_cluster_ce);
     redis_cluster_exception_ce = register_class_RedisClusterException(
         spl_ce_RuntimeException,
@@ -3284,7 +3284,7 @@ pub unsafe extern "C" fn create_cluster_context(
     _zend_hash_init(
         (*cluster).seeds,
         0 as uint32_t,
-        Some(ht_free_seed as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(ht_free_seed),
         false,
     );
     (*cluster).nodes = (if false {
@@ -3360,7 +3360,7 @@ pub unsafe extern "C" fn create_cluster_context(
     _zend_hash_init(
         (*cluster).nodes,
         0 as uint32_t,
-        Some(ht_free_node as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(ht_free_node),
         false,
     );
     zend_object_std_init(&raw mut (*cluster).std, class_type);
@@ -4052,22 +4052,11 @@ pub unsafe extern "C" fn zim_RedisCluster_get(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_bulk_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -4095,22 +4084,11 @@ pub unsafe extern "C" fn zim_RedisCluster_getdel(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_bulk_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -4138,22 +4116,11 @@ pub unsafe extern "C" fn zim_RedisCluster_getWithMeta(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_bulk_withmeta_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -4178,20 +4145,11 @@ pub unsafe extern "C" fn zim_RedisCluster_set(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_set_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_set_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -4308,8 +4266,8 @@ unsafe extern "C" fn distcmd_resp_handler(
     (*mctx).last = last as ::core::ffi::c_short;
     ctx.c2rust_unnamed.ptr = mctx as *mut ::core::ffi::c_void;
     ctx.dtor = Some(
-        cluster_multi_ctx_dtor as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
-    ) as Option<RedisCmdCtxDtor>;
+        cluster_multi_ctx_dtor,
+    );
     if cluster_is_atomic(c) {
         cb.expect("non-null function pointer")(execute_data, return_value, c, ctx);
         redis_cmd_ctx_free(ctx);
@@ -5055,12 +5013,7 @@ unsafe extern "C" fn cluster_generic_delete(
         &raw mut z_ret,
         Some(
             cluster_del_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
     ) < 0 as ::core::ffi::c_int
     {
@@ -5101,20 +5054,11 @@ pub unsafe extern "C" fn zim_RedisCluster_delex(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_delex_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -5142,22 +5086,11 @@ pub unsafe extern "C" fn zim_RedisCluster_delifeq(
             .wrapping_sub(1 as size_t),
         Some(
             redis_kv_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -5195,20 +5128,11 @@ pub unsafe extern "C" fn zim_RedisCluster_msetex(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_msetex_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -5336,12 +5260,7 @@ pub unsafe extern "C" fn zim_RedisCluster_mget(
         &raw mut z_ret,
         Some(
             cluster_mbulk_mget_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
     ) < 0 as ::core::ffi::c_int
     {
@@ -5461,12 +5380,7 @@ pub unsafe extern "C" fn zim_RedisCluster_mset(
         &raw mut z_ret,
         Some(
             cluster_mset_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
     ) == -(1 as ::core::ffi::c_int)
     {
@@ -5597,12 +5511,7 @@ pub unsafe extern "C" fn zim_RedisCluster_msetnx(
         &raw mut z_ret,
         Some(
             cluster_msetnx_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
     ) == -(1 as ::core::ffi::c_int)
     {
@@ -5630,20 +5539,11 @@ pub unsafe extern "C" fn zim_RedisCluster_getex(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_getex_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_bulk_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -5671,22 +5571,11 @@ pub unsafe extern "C" fn zim_RedisCluster_setex(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_long_val_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_bool_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -5714,22 +5603,11 @@ pub unsafe extern "C" fn zim_RedisCluster_psetex(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_long_val_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_bool_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -5757,22 +5635,11 @@ pub unsafe extern "C" fn zim_RedisCluster_setnx(
             .wrapping_sub(1 as size_t),
         Some(
             redis_kv_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_1_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -5800,22 +5667,11 @@ pub unsafe extern "C" fn zim_RedisCluster_getset(
             .wrapping_sub(1 as size_t),
         Some(
             redis_kv_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_bulk_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -5843,22 +5699,11 @@ pub unsafe extern "C" fn zim_RedisCluster_exists(
             .wrapping_sub(1 as size_t),
         Some(
             redis_varkey_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -5886,22 +5731,11 @@ pub unsafe extern "C" fn zim_RedisCluster_touch(
             .wrapping_sub(1 as size_t),
         Some(
             redis_varkey_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -6116,22 +5950,11 @@ pub unsafe extern "C" fn zim_RedisCluster_type(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_type_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -6159,22 +5982,11 @@ pub unsafe extern "C" fn zim_RedisCluster_lpop(
             .wrapping_sub(1 as size_t),
         Some(
             redis_pop_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_pop_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -6199,20 +6011,11 @@ pub unsafe extern "C" fn zim_RedisCluster_lpos(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_lpos_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_lpos_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -6240,22 +6043,11 @@ pub unsafe extern "C" fn zim_RedisCluster_rpop(
             .wrapping_sub(1 as size_t),
         Some(
             redis_pop_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_pop_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -6283,22 +6075,11 @@ pub unsafe extern "C" fn zim_RedisCluster_lset(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_long_val_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_bool_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -6327,22 +6108,11 @@ pub unsafe extern "C" fn zim_RedisCluster_spop(
                 .wrapping_sub(1 as size_t),
             Some(
                 redis_key_cmd
-                    as unsafe extern "C" fn(
-                        *mut zend_execute_data,
-                        *mut zval,
-                        *mut RedisSock,
-                        *const ::core::ffi::c_char,
-                        size_t,
-                    ) -> *mut RedisCmd,
+                   ,
             ),
             Some(
                 cluster_bulk_resp
-                    as unsafe extern "C" fn(
-                        *mut zend_execute_data,
-                        *mut zval,
-                        *mut redisCluster,
-                        RedisCmdCtx,
-                    ) -> (),
+                   ,
             ),
             0 as ::core::ffi::c_int,
         );
@@ -6365,22 +6135,11 @@ pub unsafe extern "C" fn zim_RedisCluster_spop(
                 .wrapping_sub(1 as size_t),
             Some(
                 redis_key_long_cmd
-                    as unsafe extern "C" fn(
-                        *mut zend_execute_data,
-                        *mut zval,
-                        *mut RedisSock,
-                        *const ::core::ffi::c_char,
-                        size_t,
-                    ) -> *mut RedisCmd,
+                   ,
             ),
             Some(
                 cluster_mbulk_resp
-                    as unsafe extern "C" fn(
-                        *mut zend_execute_data,
-                        *mut zval,
-                        *mut redisCluster,
-                        RedisCmdCtx,
-                    ) -> (),
+                   ,
             ),
             0 as ::core::ffi::c_int,
         );
@@ -6411,22 +6170,11 @@ pub unsafe extern "C" fn zim_RedisCluster_srandmember(
             .wrapping_sub(1 as size_t),
         Some(
             redis_randmember_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_randmember_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -6454,22 +6202,11 @@ pub unsafe extern "C" fn zim_RedisCluster_strlen(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -6497,22 +6234,11 @@ pub unsafe extern "C" fn zim_RedisCluster_lpush(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_varval_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -6540,22 +6266,11 @@ pub unsafe extern "C" fn zim_RedisCluster_rpush(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_varval_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -6583,22 +6298,11 @@ pub unsafe extern "C" fn zim_RedisCluster_blpop(
             .wrapping_sub(1 as size_t),
         Some(
             redis_blocking_pop_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_mbulk_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -6626,22 +6330,11 @@ pub unsafe extern "C" fn zim_RedisCluster_brpop(
             .wrapping_sub(1 as size_t),
         Some(
             redis_blocking_pop_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_mbulk_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -6669,22 +6362,11 @@ pub unsafe extern "C" fn zim_RedisCluster_rpushx(
             .wrapping_sub(1 as size_t),
         Some(
             redis_kv_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -6712,22 +6394,11 @@ pub unsafe extern "C" fn zim_RedisCluster_lpushx(
             .wrapping_sub(1 as size_t),
         Some(
             redis_kv_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -6752,20 +6423,11 @@ pub unsafe extern "C" fn zim_RedisCluster_linsert(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_linsert_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -6793,22 +6455,11 @@ pub unsafe extern "C" fn zim_RedisCluster_lindex(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_long_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_bulk_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -6833,20 +6484,11 @@ pub unsafe extern "C" fn zim_RedisCluster_lrem(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_lrem_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -6874,22 +6516,11 @@ pub unsafe extern "C" fn zim_RedisCluster_rpoplpush(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_key_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_bulk_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -6914,20 +6545,11 @@ pub unsafe extern "C" fn zim_RedisCluster_brpoplpush(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_brpoplpush_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_bulk_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -6955,22 +6577,11 @@ pub unsafe extern "C" fn zim_RedisCluster_lmove(
             .wrapping_sub(1 as size_t),
         Some(
             redis_lmove_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_bulk_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -6998,22 +6609,11 @@ pub unsafe extern "C" fn zim_RedisCluster_lmovem(
             .wrapping_sub(1 as size_t),
         Some(
             redis_lmovem_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_mbulk_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -7041,22 +6641,11 @@ pub unsafe extern "C" fn zim_RedisCluster_blmove(
             .wrapping_sub(1 as size_t),
         Some(
             redis_lmove_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_bulk_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -7084,22 +6673,11 @@ pub unsafe extern "C" fn zim_RedisCluster_blmovem(
             .wrapping_sub(1 as size_t),
         Some(
             redis_blmovem_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_mbulk_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -7127,22 +6705,11 @@ pub unsafe extern "C" fn zim_RedisCluster_llen(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -7170,22 +6737,11 @@ pub unsafe extern "C" fn zim_RedisCluster_scard(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -7213,22 +6769,11 @@ pub unsafe extern "C" fn zim_RedisCluster_smembers(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_mbulk_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -7256,22 +6801,11 @@ pub unsafe extern "C" fn zim_RedisCluster_sismember(
             .wrapping_sub(1 as size_t),
         Some(
             redis_kv_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_1_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -7299,22 +6833,11 @@ pub unsafe extern "C" fn zim_RedisCluster_smismember(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_varval_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_variant_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -7342,22 +6865,11 @@ pub unsafe extern "C" fn zim_RedisCluster_sadd(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_varval_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -7385,22 +6897,11 @@ pub unsafe extern "C" fn zim_RedisCluster_saddarray(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_val_arr_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -7428,22 +6929,11 @@ pub unsafe extern "C" fn zim_RedisCluster_srem(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_varval_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -7471,22 +6961,11 @@ pub unsafe extern "C" fn zim_RedisCluster_sunion(
             .wrapping_sub(1 as size_t),
         Some(
             redis_varkey_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_mbulk_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -7511,20 +6990,11 @@ pub unsafe extern "C" fn zim_RedisCluster_sunioncard(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_sunioncard_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -7549,20 +7019,11 @@ pub unsafe extern "C" fn zim_RedisCluster_sdiffcard(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_sdiffcard_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -7590,22 +7051,11 @@ pub unsafe extern "C" fn zim_RedisCluster_sunionstore(
             .wrapping_sub(1 as size_t),
         Some(
             redis_varkey_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -7633,22 +7083,11 @@ pub unsafe extern "C" fn zim_RedisCluster_sinter(
             .wrapping_sub(1 as size_t),
         Some(
             redis_varkey_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_mbulk_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -7676,22 +7115,11 @@ pub unsafe extern "C" fn zim_RedisCluster_sintercard(
             .wrapping_sub(1 as size_t),
         Some(
             redis_intercard_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -7719,22 +7147,11 @@ pub unsafe extern "C" fn zim_RedisCluster_sinterstore(
             .wrapping_sub(1 as size_t),
         Some(
             redis_varkey_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -7762,22 +7179,11 @@ pub unsafe extern "C" fn zim_RedisCluster_sdiff(
             .wrapping_sub(1 as size_t),
         Some(
             redis_varkey_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_mbulk_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -7805,22 +7211,11 @@ pub unsafe extern "C" fn zim_RedisCluster_sdiffstore(
             .wrapping_sub(1 as size_t),
         Some(
             redis_varkey_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -7845,20 +7240,11 @@ pub unsafe extern "C" fn zim_RedisCluster_smove(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_smove_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_1_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -7886,22 +7272,11 @@ pub unsafe extern "C" fn zim_RedisCluster_persist(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_1_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -7929,22 +7304,11 @@ pub unsafe extern "C" fn zim_RedisCluster_ttl(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -7972,22 +7336,11 @@ pub unsafe extern "C" fn zim_RedisCluster_pttl(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -8015,22 +7368,11 @@ pub unsafe extern "C" fn zim_RedisCluster_zcard(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -8058,22 +7400,11 @@ pub unsafe extern "C" fn zim_RedisCluster_zscore(
             .wrapping_sub(1 as size_t),
         Some(
             redis_kv_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_dbl_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -8101,22 +7432,11 @@ pub unsafe extern "C" fn zim_RedisCluster_zmscore(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_varval_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_mbulk_dbl_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -8141,20 +7461,11 @@ pub unsafe extern "C" fn zim_RedisCluster_zadd(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_zadd_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_zadd_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -8179,20 +7490,11 @@ pub unsafe extern "C" fn zim_RedisCluster_zincrby(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_zincrby_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_dbl_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -8220,22 +7522,11 @@ pub unsafe extern "C" fn zim_RedisCluster_zremrangebyscore(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_str_str_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -8263,22 +7554,11 @@ pub unsafe extern "C" fn zim_RedisCluster_zcount(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_str_str_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -8306,22 +7586,11 @@ pub unsafe extern "C" fn zim_RedisCluster_zrank(
             .wrapping_sub(1 as size_t),
         Some(
             redis_kv_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -8349,22 +7618,11 @@ pub unsafe extern "C" fn zim_RedisCluster_zrevrank(
             .wrapping_sub(1 as size_t),
         Some(
             redis_kv_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -8392,22 +7650,11 @@ pub unsafe extern "C" fn zim_RedisCluster_hlen(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -8435,22 +7682,11 @@ pub unsafe extern "C" fn zim_RedisCluster_hkeys(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_mbulk_raw_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -8478,22 +7714,11 @@ pub unsafe extern "C" fn zim_RedisCluster_hvals(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_mbulk_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -8521,22 +7746,11 @@ pub unsafe extern "C" fn zim_RedisCluster_hget(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_str_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_bulk_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -8564,22 +7778,11 @@ pub unsafe extern "C" fn zim_RedisCluster_hgetWithMeta(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_str_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_bulk_withmeta_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -8604,20 +7807,11 @@ pub unsafe extern "C" fn zim_RedisCluster_hset(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_hset_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -8642,20 +7836,11 @@ pub unsafe extern "C" fn zim_RedisCluster_hsetnx(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_hsetnx_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_1_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -8683,22 +7868,11 @@ pub unsafe extern "C" fn zim_RedisCluster_hgetall(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_mbulk_zipstr_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -8726,22 +7900,11 @@ pub unsafe extern "C" fn zim_RedisCluster_hexists(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_str_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_1_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -8766,20 +7929,11 @@ pub unsafe extern "C" fn zim_RedisCluster_hincrby(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_hincrby_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -8804,20 +7958,11 @@ pub unsafe extern "C" fn zim_RedisCluster_hincrbyfloat(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_hincrbyfloat_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_dbl_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -8842,20 +7987,11 @@ pub unsafe extern "C" fn zim_RedisCluster_hmset(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_hmset_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_bool_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -8883,22 +8019,11 @@ pub unsafe extern "C" fn zim_RedisCluster_hexpire(
             .wrapping_sub(1 as size_t),
         Some(
             redis_hexpire_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_variant_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -8926,22 +8051,11 @@ pub unsafe extern "C" fn zim_RedisCluster_hpexpire(
             .wrapping_sub(1 as size_t),
         Some(
             redis_hexpire_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_variant_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -8969,22 +8083,11 @@ pub unsafe extern "C" fn zim_RedisCluster_hexpireat(
             .wrapping_sub(1 as size_t),
         Some(
             redis_hexpire_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_variant_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -9012,22 +8115,11 @@ pub unsafe extern "C" fn zim_RedisCluster_hpexpireat(
             .wrapping_sub(1 as size_t),
         Some(
             redis_hexpire_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_variant_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -9055,22 +8147,11 @@ pub unsafe extern "C" fn zim_RedisCluster_httl(
             .wrapping_sub(1 as size_t),
         Some(
             redis_httl_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_variant_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -9098,22 +8179,11 @@ pub unsafe extern "C" fn zim_RedisCluster_hpttl(
             .wrapping_sub(1 as size_t),
         Some(
             redis_httl_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_variant_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -9141,22 +8211,11 @@ pub unsafe extern "C" fn zim_RedisCluster_hexpiretime(
             .wrapping_sub(1 as size_t),
         Some(
             redis_httl_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_variant_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -9184,22 +8243,11 @@ pub unsafe extern "C" fn zim_RedisCluster_hpexpiretime(
             .wrapping_sub(1 as size_t),
         Some(
             redis_httl_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_variant_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -9227,22 +8275,11 @@ pub unsafe extern "C" fn zim_RedisCluster_hpersist(
             .wrapping_sub(1 as size_t),
         Some(
             redis_httl_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_variant_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -9267,20 +8304,11 @@ pub unsafe extern "C" fn zim_RedisCluster_hrandfield(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_hrandfield_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_hrandfield_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -9305,20 +8333,11 @@ pub unsafe extern "C" fn zim_RedisCluster_hdel(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_hdel_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -9343,20 +8362,11 @@ pub unsafe extern "C" fn zim_RedisCluster_hmget(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_hmget_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_mbulk_assoc_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -9381,20 +8391,11 @@ pub unsafe extern "C" fn zim_RedisCluster_hgetex(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_hgetex_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_mbulk_assoc_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -9419,20 +8420,11 @@ pub unsafe extern "C" fn zim_RedisCluster_hsetex(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_hsetex_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -9457,20 +8449,11 @@ pub unsafe extern "C" fn zim_RedisCluster_himport(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_himport_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_himport_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -9495,20 +8478,11 @@ pub unsafe extern "C" fn zim_RedisCluster_hgetdel(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_hgetdel_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_mbulk_assoc_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -9533,20 +8507,11 @@ pub unsafe extern "C" fn zim_RedisCluster_hstrlen(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_hstrlen_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -9574,22 +8539,11 @@ pub unsafe extern "C" fn zim_RedisCluster_dump(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_bulk_raw_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -9614,20 +8568,11 @@ pub unsafe extern "C" fn zim_RedisCluster_incr(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_incr_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -9655,22 +8600,11 @@ pub unsafe extern "C" fn zim_RedisCluster_incrby(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_long_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -9695,20 +8629,11 @@ pub unsafe extern "C" fn zim_RedisCluster_increx(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_increx_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_increx_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -9733,20 +8658,11 @@ pub unsafe extern "C" fn zim_RedisCluster_decr(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_decr_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -9774,22 +8690,11 @@ pub unsafe extern "C" fn zim_RedisCluster_decrby(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_long_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -9817,22 +8722,11 @@ pub unsafe extern "C" fn zim_RedisCluster_incrbyfloat(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_dbl_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_dbl_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -9860,22 +8754,11 @@ pub unsafe extern "C" fn zim_RedisCluster_decrbyfloat(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_dbl_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_dbl_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -9903,22 +8786,11 @@ pub unsafe extern "C" fn zim_RedisCluster_expire(
             .wrapping_sub(1 as size_t),
         Some(
             redis_expire_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_1_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -9946,22 +8818,11 @@ pub unsafe extern "C" fn zim_RedisCluster_expireat(
             .wrapping_sub(1 as size_t),
         Some(
             redis_expire_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_1_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -9989,22 +8850,11 @@ pub unsafe extern "C" fn zim_RedisCluster_pexpire(
             .wrapping_sub(1 as size_t),
         Some(
             redis_expire_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_1_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -10032,22 +8882,11 @@ pub unsafe extern "C" fn zim_RedisCluster_pexpireat(
             .wrapping_sub(1 as size_t),
         Some(
             redis_expire_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_1_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -10075,22 +8914,11 @@ pub unsafe extern "C" fn zim_RedisCluster_expiretime(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -10118,22 +8946,11 @@ pub unsafe extern "C" fn zim_RedisCluster_pexpiretime(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -10161,22 +8978,11 @@ pub unsafe extern "C" fn zim_RedisCluster_append(
             .wrapping_sub(1 as size_t),
         Some(
             redis_kv_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -10204,22 +9010,11 @@ pub unsafe extern "C" fn zim_RedisCluster_getbit(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_long_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -10244,20 +9039,11 @@ pub unsafe extern "C" fn zim_RedisCluster_expiremember(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_expiremember_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -10282,20 +9068,11 @@ pub unsafe extern "C" fn zim_RedisCluster_expirememberat(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_expiremember_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -10320,20 +9097,11 @@ pub unsafe extern "C" fn zim_RedisCluster_setbit(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_setbit_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -10358,20 +9126,11 @@ pub unsafe extern "C" fn zim_RedisCluster_bitop(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_bitop_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -10396,20 +9155,11 @@ pub unsafe extern "C" fn zim_RedisCluster_bitcount(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_bitcount_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -10434,20 +9184,11 @@ pub unsafe extern "C" fn zim_RedisCluster_bitpos(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_bitpos_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -10472,20 +9213,11 @@ pub unsafe extern "C" fn zim_RedisCluster_bitrangeintarray(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_bitrangeintarray_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_variant_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -10513,22 +9245,11 @@ pub unsafe extern "C" fn zim_RedisCluster_lget(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_long_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_bulk_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -10556,22 +9277,11 @@ pub unsafe extern "C" fn zim_RedisCluster_getrange(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_long_long_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_bulk_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -10596,20 +9306,11 @@ pub unsafe extern "C" fn zim_RedisCluster_lcs(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_lcs_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_variant_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -10637,22 +9338,11 @@ pub unsafe extern "C" fn zim_RedisCluster_lmpop(
             .wrapping_sub(1 as size_t),
         Some(
             redis_mpop_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_mpop_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -10680,22 +9370,11 @@ pub unsafe extern "C" fn zim_RedisCluster_blmpop(
             .wrapping_sub(1 as size_t),
         Some(
             redis_mpop_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_mpop_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -10723,22 +9402,11 @@ pub unsafe extern "C" fn zim_RedisCluster_zmpop(
             .wrapping_sub(1 as size_t),
         Some(
             redis_mpop_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_mpop_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -10766,22 +9434,11 @@ pub unsafe extern "C" fn zim_RedisCluster_bzmpop(
             .wrapping_sub(1 as size_t),
         Some(
             redis_mpop_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_mpop_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -10809,22 +9466,11 @@ pub unsafe extern "C" fn zim_RedisCluster_ltrim(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_long_long_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_bool_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -10852,22 +9498,11 @@ pub unsafe extern "C" fn zim_RedisCluster_lrange(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_long_long_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_mbulk_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -10895,22 +9530,11 @@ pub unsafe extern "C" fn zim_RedisCluster_zremrangebyrank(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_long_long_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -10938,22 +9562,11 @@ pub unsafe extern "C" fn zim_RedisCluster_publish(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_str_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -10981,22 +9594,11 @@ pub unsafe extern "C" fn zim_RedisCluster_rename(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_key_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_bool_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -11024,22 +9626,11 @@ pub unsafe extern "C" fn zim_RedisCluster_renamenx(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_key_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_1_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -11064,20 +9655,11 @@ pub unsafe extern "C" fn zim_RedisCluster_pfcount(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_pfcount_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -11102,20 +9684,11 @@ pub unsafe extern "C" fn zim_RedisCluster_pfadd(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_pfadd_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_1_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -11140,20 +9713,11 @@ pub unsafe extern "C" fn zim_RedisCluster_pfmerge(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_pfmerge_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_bool_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -11178,20 +9742,11 @@ pub unsafe extern "C" fn zim_RedisCluster_restore(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_restore_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_bool_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -11219,22 +9774,11 @@ pub unsafe extern "C" fn zim_RedisCluster_setrange(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_long_str_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -11262,22 +9806,11 @@ pub unsafe extern "C" fn zim_RedisCluster_zrange(
             .wrapping_sub(1 as size_t),
         Some(
             redis_zrange_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_zrange_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -11305,22 +9838,11 @@ pub unsafe extern "C" fn zim_RedisCluster_zrangestore(
             .wrapping_sub(1 as size_t),
         Some(
             redis_zrange_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -11348,22 +9870,11 @@ pub unsafe extern "C" fn zim_RedisCluster_zrevrange(
             .wrapping_sub(1 as size_t),
         Some(
             redis_zrange_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_zrange_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -11391,22 +9902,11 @@ pub unsafe extern "C" fn zim_RedisCluster_zrangebyscore(
             .wrapping_sub(1 as size_t),
         Some(
             redis_zrange_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_zrange_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -11434,22 +9934,11 @@ pub unsafe extern "C" fn zim_RedisCluster_zunionstore(
             .wrapping_sub(1 as size_t),
         Some(
             redis_zinterunionstore_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -11474,20 +9963,11 @@ pub unsafe extern "C" fn zim_RedisCluster_zdiff(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_zdiff_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_zdiff_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -11512,20 +9992,11 @@ pub unsafe extern "C" fn zim_RedisCluster_zdiffstore(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_zdiffstore_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -11553,22 +10024,11 @@ pub unsafe extern "C" fn zim_RedisCluster_zinter(
             .wrapping_sub(1 as size_t),
         Some(
             redis_zinterunion_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_zdiff_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -11596,22 +10056,11 @@ pub unsafe extern "C" fn zim_RedisCluster_zunion(
             .wrapping_sub(1 as size_t),
         Some(
             redis_zinterunion_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_zdiff_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -11636,20 +10085,11 @@ pub unsafe extern "C" fn zim_RedisCluster_zrandmember(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_zrandmember_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_zrandmember_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -11677,22 +10117,11 @@ pub unsafe extern "C" fn zim_RedisCluster_zinterstore(
             .wrapping_sub(1 as size_t),
         Some(
             redis_zinterunionstore_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -11720,22 +10149,11 @@ pub unsafe extern "C" fn zim_RedisCluster_zintercard(
             .wrapping_sub(1 as size_t),
         Some(
             redis_intercard_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -11763,22 +10181,11 @@ pub unsafe extern "C" fn zim_RedisCluster_zrem(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_varval_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -11806,22 +10213,11 @@ pub unsafe extern "C" fn zim_RedisCluster_zrevrangebyscore(
             .wrapping_sub(1 as size_t),
         Some(
             redis_zrange_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_zrange_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -11849,22 +10245,11 @@ pub unsafe extern "C" fn zim_RedisCluster_zrangebylex(
             .wrapping_sub(1 as size_t),
         Some(
             redis_zrangebylex_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_mbulk_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -11892,22 +10277,11 @@ pub unsafe extern "C" fn zim_RedisCluster_zrevrangebylex(
             .wrapping_sub(1 as size_t),
         Some(
             redis_zrangebylex_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_mbulk_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -11935,22 +10309,11 @@ pub unsafe extern "C" fn zim_RedisCluster_zlexcount(
             .wrapping_sub(1 as size_t),
         Some(
             redis_gen_zlex_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -11978,22 +10341,11 @@ pub unsafe extern "C" fn zim_RedisCluster_zremrangebylex(
             .wrapping_sub(1 as size_t),
         Some(
             redis_gen_zlex_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -12022,22 +10374,11 @@ pub unsafe extern "C" fn zim_RedisCluster_zpopmax(
                 .wrapping_sub(1 as size_t),
             Some(
                 redis_key_cmd
-                    as unsafe extern "C" fn(
-                        *mut zend_execute_data,
-                        *mut zval,
-                        *mut RedisSock,
-                        *const ::core::ffi::c_char,
-                        size_t,
-                    ) -> *mut RedisCmd,
+                   ,
             ),
             Some(
                 cluster_mbulk_zipdbl_resp
-                    as unsafe extern "C" fn(
-                        *mut zend_execute_data,
-                        *mut zval,
-                        *mut redisCluster,
-                        RedisCmdCtx,
-                    ) -> (),
+                   ,
             ),
             0 as ::core::ffi::c_int,
         );
@@ -12060,22 +10401,11 @@ pub unsafe extern "C" fn zim_RedisCluster_zpopmax(
                 .wrapping_sub(1 as size_t),
             Some(
                 redis_key_long_cmd
-                    as unsafe extern "C" fn(
-                        *mut zend_execute_data,
-                        *mut zval,
-                        *mut RedisSock,
-                        *const ::core::ffi::c_char,
-                        size_t,
-                    ) -> *mut RedisCmd,
+                   ,
             ),
             Some(
                 cluster_mbulk_zipdbl_resp
-                    as unsafe extern "C" fn(
-                        *mut zend_execute_data,
-                        *mut zval,
-                        *mut redisCluster,
-                        RedisCmdCtx,
-                    ) -> (),
+                   ,
             ),
             0 as ::core::ffi::c_int,
         );
@@ -12107,22 +10437,11 @@ pub unsafe extern "C" fn zim_RedisCluster_zpopmin(
                 .wrapping_sub(1 as size_t),
             Some(
                 redis_key_cmd
-                    as unsafe extern "C" fn(
-                        *mut zend_execute_data,
-                        *mut zval,
-                        *mut RedisSock,
-                        *const ::core::ffi::c_char,
-                        size_t,
-                    ) -> *mut RedisCmd,
+                   ,
             ),
             Some(
                 cluster_mbulk_zipdbl_resp
-                    as unsafe extern "C" fn(
-                        *mut zend_execute_data,
-                        *mut zval,
-                        *mut redisCluster,
-                        RedisCmdCtx,
-                    ) -> (),
+                   ,
             ),
             0 as ::core::ffi::c_int,
         );
@@ -12145,22 +10464,11 @@ pub unsafe extern "C" fn zim_RedisCluster_zpopmin(
                 .wrapping_sub(1 as size_t),
             Some(
                 redis_key_long_cmd
-                    as unsafe extern "C" fn(
-                        *mut zend_execute_data,
-                        *mut zval,
-                        *mut RedisSock,
-                        *const ::core::ffi::c_char,
-                        size_t,
-                    ) -> *mut RedisCmd,
+                   ,
             ),
             Some(
                 cluster_mbulk_zipdbl_resp
-                    as unsafe extern "C" fn(
-                        *mut zend_execute_data,
-                        *mut zval,
-                        *mut redisCluster,
-                        RedisCmdCtx,
-                    ) -> (),
+                   ,
             ),
             0 as ::core::ffi::c_int,
         );
@@ -12191,22 +10499,11 @@ pub unsafe extern "C" fn zim_RedisCluster_bzpopmax(
             .wrapping_sub(1 as size_t),
         Some(
             redis_blocking_pop_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_mbulk_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -12234,22 +10531,11 @@ pub unsafe extern "C" fn zim_RedisCluster_bzpopmin(
             .wrapping_sub(1 as size_t),
         Some(
             redis_blocking_pop_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_mbulk_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -12277,22 +10563,11 @@ pub unsafe extern "C" fn zim_RedisCluster_sort(
             .wrapping_sub(1 as size_t),
         Some(
             redis_sort_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_variant_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -12320,22 +10595,11 @@ pub unsafe extern "C" fn zim_RedisCluster_sort_ro(
             .wrapping_sub(1 as size_t),
         Some(
             redis_sort_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_variant_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -12360,20 +10624,11 @@ pub unsafe extern "C" fn zim_RedisCluster_object(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_object_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_object_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -12401,22 +10656,11 @@ pub unsafe extern "C" fn zim_RedisCluster_subscribe(
             .wrapping_sub(1 as size_t),
         Some(
             redis_subscribe_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_sub_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -12444,22 +10688,11 @@ pub unsafe extern "C" fn zim_RedisCluster_psubscribe(
             .wrapping_sub(1 as size_t),
         Some(
             redis_subscribe_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_sub_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -12575,22 +10808,11 @@ pub unsafe extern "C" fn zim_RedisCluster_eval(
             .wrapping_sub(1 as size_t),
         Some(
             redis_eval_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_variant_raw_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -12618,22 +10840,11 @@ pub unsafe extern "C" fn zim_RedisCluster_eval_ro(
             .wrapping_sub(1 as size_t),
         Some(
             redis_eval_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_variant_raw_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -12661,22 +10872,11 @@ pub unsafe extern "C" fn zim_RedisCluster_evalsha(
             .wrapping_sub(1 as size_t),
         Some(
             redis_eval_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_variant_raw_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -12704,22 +10904,11 @@ pub unsafe extern "C" fn zim_RedisCluster_evalsha_ro(
             .wrapping_sub(1 as size_t),
         Some(
             redis_eval_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_variant_raw_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -12747,22 +10936,11 @@ pub unsafe extern "C" fn zim_RedisCluster_fcall(
             .wrapping_sub(1 as size_t),
         Some(
             redis_fcall_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_variant_raw_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -12790,22 +10968,11 @@ pub unsafe extern "C" fn zim_RedisCluster_fcall_ro(
             .wrapping_sub(1 as size_t),
         Some(
             redis_fcall_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_variant_raw_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -14904,13 +13071,8 @@ pub unsafe extern "C" fn zim_RedisCluster_acl(
     {
         cb = Some(
             cluster_acl_getuser_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
-        ) as cluster_cb;
+               ,
+        );
     } else if (*op).len
         == (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
             .wrapping_sub(1 as usize)
@@ -14924,23 +13086,13 @@ pub unsafe extern "C" fn zim_RedisCluster_acl(
     {
         cb = Some(
             cluster_acl_log_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
-        ) as cluster_cb;
+               ,
+        );
     } else {
         cb = Some(
             cluster_variant_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
-        ) as cluster_cb;
+               ,
+        );
     }
     i = 0 as ::core::ffi::c_int;
     while i < argc {
@@ -15288,12 +13440,7 @@ pub unsafe extern "C" fn zim_RedisCluster_save(
         TYPE_LINE,
         Some(
             cluster_bool_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
     );
 }
@@ -15311,12 +13458,7 @@ pub unsafe extern "C" fn zim_RedisCluster_bgsave(
         TYPE_LINE,
         Some(
             cluster_bool_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
     );
 }
@@ -15332,12 +13474,7 @@ pub unsafe extern "C" fn zim_RedisCluster_flushdb(
         TYPE_LINE,
         Some(
             cluster_bool_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
     );
 }
@@ -15353,12 +13490,7 @@ pub unsafe extern "C" fn zim_RedisCluster_flushall(
         TYPE_LINE,
         Some(
             cluster_bool_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
     );
 }
@@ -15376,12 +13508,7 @@ pub unsafe extern "C" fn zim_RedisCluster_dbsize(
         TYPE_INT,
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
     );
 }
@@ -15399,12 +13526,7 @@ pub unsafe extern "C" fn zim_RedisCluster_bgrewriteaof(
         TYPE_LINE,
         Some(
             cluster_bool_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
     );
 }
@@ -15422,12 +13544,7 @@ pub unsafe extern "C" fn zim_RedisCluster_lastsave(
         TYPE_INT,
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
     );
 }
@@ -15573,12 +13690,7 @@ pub unsafe extern "C" fn zim_RedisCluster_info(
             slot,
             Some(
                 cluster_info_resp
-                    as unsafe extern "C" fn(
-                        *mut zend_execute_data,
-                        *mut zval,
-                        *mut redisCluster,
-                        RedisCmdCtx,
-                    ) -> (),
+                   ,
             ),
             redis_empty_ctx,
         );
@@ -15758,13 +13870,8 @@ pub unsafe extern "C" fn zim_RedisCluster_client(
         }) as REDIS_REPLY_TYPE;
         cb = Some(
             cluster_client_list_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
-        ) as cluster_cb;
+               ,
+        );
     } else if (*op).len
         == (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as usize)
             .wrapping_sub(1 as usize)
@@ -15789,13 +13896,8 @@ pub unsafe extern "C" fn zim_RedisCluster_client(
         rtype = TYPE_LINE;
         cb = Some(
             cluster_bool_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
-        ) as cluster_cb;
+               ,
+        );
     } else if (*op).len
         == (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as usize)
             .wrapping_sub(1 as usize)
@@ -15814,13 +13916,8 @@ pub unsafe extern "C" fn zim_RedisCluster_client(
         }) as REDIS_REPLY_TYPE;
         cb = Some(
             cluster_bulk_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
-        ) as cluster_cb;
+               ,
+        );
     } else {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -16014,20 +14111,11 @@ pub unsafe extern "C" fn zim_RedisCluster_geoadd(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_geoadd_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -16055,22 +14143,11 @@ pub unsafe extern "C" fn zim_RedisCluster_geohash(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_varval_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_mbulk_raw_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -16098,22 +14175,11 @@ pub unsafe extern "C" fn zim_RedisCluster_geopos(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_varval_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_variant_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -16138,20 +14204,11 @@ pub unsafe extern "C" fn zim_RedisCluster_geodist(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_geodist_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_dbl_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -16179,22 +14236,11 @@ pub unsafe extern "C" fn zim_RedisCluster_georadius(
             .wrapping_sub(1 as size_t),
         Some(
             redis_georadius_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_variant_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -16222,22 +14268,11 @@ pub unsafe extern "C" fn zim_RedisCluster_georadius_ro(
             .wrapping_sub(1 as size_t),
         Some(
             redis_georadius_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_variant_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -16265,22 +14300,11 @@ pub unsafe extern "C" fn zim_RedisCluster_georadiusbymember(
             .wrapping_sub(1 as size_t),
         Some(
             redis_georadiusbymember_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_variant_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -16308,22 +14332,11 @@ pub unsafe extern "C" fn zim_RedisCluster_georadiusbymember_ro(
             .wrapping_sub(1 as size_t),
         Some(
             redis_georadiusbymember_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_variant_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -16348,20 +14361,11 @@ pub unsafe extern "C" fn zim_RedisCluster_geosearch(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_geosearch_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_geosearch_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -16386,20 +14390,11 @@ pub unsafe extern "C" fn zim_RedisCluster_geosearchstore(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_geosearchstore_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -16418,12 +14413,7 @@ pub unsafe extern "C" fn zim_RedisCluster_role(
         TYPE_MULTIBULK,
         Some(
             cluster_variant_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
     );
 }
@@ -16441,12 +14431,7 @@ pub unsafe extern "C" fn zim_RedisCluster_time(
         TYPE_MULTIBULK,
         Some(
             cluster_variant_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
     );
 }
@@ -16464,12 +14449,7 @@ pub unsafe extern "C" fn zim_RedisCluster_randomkey(
         TYPE_BULK,
         Some(
             cluster_bulk_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
     );
 }
@@ -16723,12 +14703,7 @@ unsafe extern "C" fn cluster_gen_wait_cmd(
         (*cmd).slot,
         Some(
             cluster_variant_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
     );
     redis_cmd_free(cmd);
@@ -16923,12 +14898,7 @@ pub unsafe extern "C" fn zim_RedisCluster_ping(
                 slot,
                 Some(
                     cluster_bulk_resp
-                        as unsafe extern "C" fn(
-                            *mut zend_execute_data,
-                            *mut zval,
-                            *mut redisCluster,
-                            RedisCmdCtx,
-                        ) -> (),
+                       ,
                 ),
                 redis_empty_ctx,
             );
@@ -16938,12 +14908,7 @@ pub unsafe extern "C" fn zim_RedisCluster_ping(
                 slot,
                 Some(
                     cluster_variant_resp
-                        as unsafe extern "C" fn(
-                            *mut zend_execute_data,
-                            *mut zval,
-                            *mut redisCluster,
-                            RedisCmdCtx,
-                        ) -> (),
+                       ,
                 ),
                 redis_empty_ctx,
             );
@@ -17013,20 +14978,11 @@ pub unsafe extern "C" fn zim_RedisCluster_vadd(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_vadd_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -17051,20 +15007,11 @@ pub unsafe extern "C" fn zim_RedisCluster_vsim(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_vsim_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_zrange_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -17092,22 +15039,11 @@ pub unsafe extern "C" fn zim_RedisCluster_vcard(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -17135,22 +15071,11 @@ pub unsafe extern "C" fn zim_RedisCluster_vdim(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -17178,22 +15103,11 @@ pub unsafe extern "C" fn zim_RedisCluster_vinfo(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_vinfo_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -17221,22 +15135,11 @@ pub unsafe extern "C" fn zim_RedisCluster_vismember(
             .wrapping_sub(1 as size_t),
         Some(
             redis_kv_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_1_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -17261,20 +15164,11 @@ pub unsafe extern "C" fn zim_RedisCluster_vemb(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_vemb_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_vemb_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -17302,22 +15196,11 @@ pub unsafe extern "C" fn zim_RedisCluster_vrandmember(
             .wrapping_sub(1 as size_t),
         Some(
             redis_randmember_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_randmember_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -17345,22 +15228,11 @@ pub unsafe extern "C" fn zim_RedisCluster_vrange(
             .wrapping_sub(1 as size_t),
         Some(
             redis_vrange_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_mbulk_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -17388,22 +15260,11 @@ pub unsafe extern "C" fn zim_RedisCluster_vrem(
             .wrapping_sub(1 as size_t),
         Some(
             redis_kv_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -17428,20 +15289,11 @@ pub unsafe extern "C" fn zim_RedisCluster_vlinks(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_vlinks_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_vlinks_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -17466,20 +15318,11 @@ pub unsafe extern "C" fn zim_RedisCluster_vgetattr(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_vgetattr_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_vgetattr_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -17504,20 +15347,11 @@ pub unsafe extern "C" fn zim_RedisCluster_vsetattr(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_vsetattr_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -17542,20 +15376,11 @@ pub unsafe extern "C" fn zim_RedisCluster_gcra(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_gcra_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_variant_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -17580,20 +15405,11 @@ pub unsafe extern "C" fn zim_RedisCluster_xack(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_xack_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -17618,20 +15434,11 @@ pub unsafe extern "C" fn zim_RedisCluster_xackdel(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_xackdel_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_variant_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -17656,20 +15463,11 @@ pub unsafe extern "C" fn zim_RedisCluster_xadd(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_xadd_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_bulk_raw_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -17694,20 +15492,11 @@ pub unsafe extern "C" fn zim_RedisCluster_xclaim(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_xclaim_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_xclaim_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -17732,20 +15521,11 @@ pub unsafe extern "C" fn zim_RedisCluster_xautoclaim(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_xautoclaim_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_xclaim_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -17773,22 +15553,11 @@ pub unsafe extern "C" fn zim_RedisCluster_xdel(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_str_arr_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -17813,20 +15582,11 @@ pub unsafe extern "C" fn zim_RedisCluster_xdelex(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_xdelex_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_variant_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -17851,20 +15611,11 @@ pub unsafe extern "C" fn zim_RedisCluster_xgroup(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_xgroup_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_variant_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -17889,20 +15640,11 @@ pub unsafe extern "C" fn zim_RedisCluster_xinfo(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_xinfo_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_xinfo_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -17930,22 +15672,11 @@ pub unsafe extern "C" fn zim_RedisCluster_xlen(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -17970,20 +15701,11 @@ pub unsafe extern "C" fn zim_RedisCluster_xpending(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_xpending_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_variant_resp_strings
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -18011,22 +15733,11 @@ pub unsafe extern "C" fn zim_RedisCluster_xrange(
             .wrapping_sub(1 as size_t),
         Some(
             redis_xrange_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_xrange_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -18054,22 +15765,11 @@ pub unsafe extern "C" fn zim_RedisCluster_xrevrange(
             .wrapping_sub(1 as size_t),
         Some(
             redis_xrange_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_xrange_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -18094,20 +15794,11 @@ pub unsafe extern "C" fn zim_RedisCluster_xread(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_xread_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_xread_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );
@@ -18132,20 +15823,11 @@ pub unsafe extern "C" fn zim_RedisCluster_xreadgroup(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_xreadgroup_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_xread_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -18170,20 +15852,11 @@ pub unsafe extern "C" fn zim_RedisCluster_xtrim(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_xtrim_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_long_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -18336,12 +16009,7 @@ pub unsafe extern "C" fn zim_RedisCluster_echo(
             slot,
             Some(
                 cluster_bulk_resp
-                    as unsafe extern "C" fn(
-                        *mut zend_execute_data,
-                        *mut zval,
-                        *mut redisCluster,
-                        RedisCmdCtx,
-                    ) -> (),
+                   ,
             ),
             redis_empty_ctx,
         );
@@ -18578,12 +16246,7 @@ pub unsafe extern "C" fn zim_RedisCluster_rawcommand(
             (*cmd).slot,
             Some(
                 cluster_variant_raw_resp
-                    as unsafe extern "C" fn(
-                        *mut zend_execute_data,
-                        *mut zval,
-                        *mut redisCluster,
-                        RedisCmdCtx,
-                    ) -> (),
+                   ,
             ),
             redis_empty_ctx,
         );
@@ -18652,20 +16315,11 @@ pub unsafe extern "C" fn zim_RedisCluster_bless(
                 .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
             Some(
                 redis_cluster_bless_cmd
-                    as unsafe extern "C" fn(
-                        *mut zend_execute_data,
-                        *mut zval,
-                        *mut RedisSock,
-                    ) -> *mut RedisCmd,
+                   ,
             ),
             Some(
                 cluster_variant_raw_resp
-                    as unsafe extern "C" fn(
-                        *mut zend_execute_data,
-                        *mut zval,
-                        *mut redisCluster,
-                        RedisCmdCtx,
-                    ) -> (),
+                   ,
             ),
             0 as ::core::ffi::c_int,
         );
@@ -18762,20 +16416,11 @@ pub unsafe extern "C" fn zim_RedisCluster_command(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_command_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_variant_resp_strings
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -18800,20 +16445,11 @@ pub unsafe extern "C" fn zim_RedisCluster_copy(
             .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_copy_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_1_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         0 as ::core::ffi::c_int,
     );
@@ -18841,22 +16477,11 @@ pub unsafe extern "C" fn zim_RedisCluster_digest(
             .wrapping_sub(1 as size_t),
         Some(
             redis_key_cmd
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut RedisSock,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> *mut RedisCmd,
+               ,
         ),
         Some(
             cluster_bulk_raw_resp
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                    *mut zval,
-                    *mut redisCluster,
-                    RedisCmdCtx,
-                ) -> (),
+               ,
         ),
         1 as ::core::ffi::c_int,
     );

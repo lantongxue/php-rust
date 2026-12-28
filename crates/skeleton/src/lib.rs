@@ -488,14 +488,11 @@ pub static mut skeleton_module_entry: zend_module_entry = unsafe {
         module_shutdown_func: None,
         request_startup_func: Some(
             zm_activate_skeleton
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_shutdown_func: None,
         info_func: Some(
-            zm_info_skeleton as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_skeleton,
         ),
         version: PHP_SKELETON_VERSION.as_ptr(),
         globals_size: 0 as size_t,

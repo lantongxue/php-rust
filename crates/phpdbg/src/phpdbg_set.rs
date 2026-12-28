@@ -889,7 +889,7 @@ unsafe extern "C" fn run_static_initializers() {
             alias: 'p' as i32 as ::core::ffi::c_char,
             handler: Some(
                 phpdbg_do_set_prompt
-                    as unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
+                   ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
             args: b"|s\0" as *const u8 as *const ::core::ffi::c_char
@@ -909,7 +909,7 @@ unsafe extern "C" fn run_static_initializers() {
             alias: 'P' as i32 as ::core::ffi::c_char,
             handler: Some(
                 phpdbg_do_set_pagination
-                    as unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
+                   ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
             args: b"|b\0" as *const u8 as *const ::core::ffi::c_char
@@ -929,7 +929,7 @@ unsafe extern "C" fn run_static_initializers() {
             alias: 'c' as i32 as ::core::ffi::c_char,
             handler: Some(
                 phpdbg_do_set_color
-                    as unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
+                   ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
             args: b"ss\0" as *const u8 as *const ::core::ffi::c_char
@@ -949,7 +949,7 @@ unsafe extern "C" fn run_static_initializers() {
             alias: 'C' as i32 as ::core::ffi::c_char,
             handler: Some(
                 phpdbg_do_set_colors
-                    as unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
+                   ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
             args: b"|b\0" as *const u8 as *const ::core::ffi::c_char
@@ -969,7 +969,7 @@ unsafe extern "C" fn run_static_initializers() {
             alias: 'b' as i32 as ::core::ffi::c_char,
             handler: Some(
                 phpdbg_do_set_break
-                    as unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
+                   ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
             args: b"l|b\0" as *const u8 as *const ::core::ffi::c_char
@@ -989,7 +989,7 @@ unsafe extern "C" fn run_static_initializers() {
             alias: 'B' as i32 as ::core::ffi::c_char,
             handler: Some(
                 phpdbg_do_set_breaks
-                    as unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
+                   ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
             args: b"|b\0" as *const u8 as *const ::core::ffi::c_char
@@ -1009,7 +1009,7 @@ unsafe extern "C" fn run_static_initializers() {
             alias: 'q' as i32 as ::core::ffi::c_char,
             handler: Some(
                 phpdbg_do_set_quiet
-                    as unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
+                   ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
             args: b"|b\0" as *const u8 as *const ::core::ffi::c_char
@@ -1029,7 +1029,7 @@ unsafe extern "C" fn run_static_initializers() {
             alias: 's' as i32 as ::core::ffi::c_char,
             handler: Some(
                 phpdbg_do_set_stepping
-                    as unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
+                   ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
             args: b"|s\0" as *const u8 as *const ::core::ffi::c_char
@@ -1049,7 +1049,7 @@ unsafe extern "C" fn run_static_initializers() {
             alias: 'r' as i32 as ::core::ffi::c_char,
             handler: Some(
                 phpdbg_do_set_refcount
-                    as unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
+                   ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
             args: b"|b\0" as *const u8 as *const ::core::ffi::c_char
@@ -1069,7 +1069,7 @@ unsafe extern "C" fn run_static_initializers() {
             alias: 'l' as i32 as ::core::ffi::c_char,
             handler: Some(
                 phpdbg_do_set_lines
-                    as unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
+                   ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
             args: b"|l\0" as *const u8 as *const ::core::ffi::c_char

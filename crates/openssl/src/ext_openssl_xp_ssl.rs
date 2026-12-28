@@ -2513,12 +2513,10 @@ unsafe extern "C" fn php_openssl_matches_san_list(
                             ossl_check_GENERAL_NAME_freefunc_type(
                                 Some(
                                     GENERAL_NAME_free
-                                        as unsafe extern "C" fn(*mut GENERAL_NAME) -> (),
+                                       ,
                                 ),
                             )
-                                as Option<
-                                    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
-                                >,
+                               ,
                         );
                         return true;
                     }
@@ -2558,9 +2556,9 @@ unsafe extern "C" fn php_openssl_matches_san_list(
                         ossl_check_GENERAL_NAME_freefunc_type(
                             Some(
                                 GENERAL_NAME_free
-                                    as unsafe extern "C" fn(*mut GENERAL_NAME) -> (),
+                                   ,
                             ),
-                        ) as Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+                        ),
                     );
                     return true;
                 }
@@ -2636,9 +2634,9 @@ unsafe extern "C" fn php_openssl_matches_san_list(
                         ossl_check_GENERAL_NAME_freefunc_type(
                             Some(
                                 GENERAL_NAME_free
-                                    as unsafe extern "C" fn(*mut GENERAL_NAME) -> (),
+                                   ,
                             ),
-                        ) as Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+                        ),
                     );
                     return true;
                 }
@@ -2667,8 +2665,8 @@ unsafe extern "C" fn php_openssl_matches_san_list(
     OPENSSL_sk_pop_free(
         ossl_check_GENERAL_NAME_sk_type(alt_names as *mut stack_st_GENERAL_NAME),
         ossl_check_GENERAL_NAME_freefunc_type(
-            Some(GENERAL_NAME_free as unsafe extern "C" fn(*mut GENERAL_NAME) -> ()),
-        ) as Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+            Some(GENERAL_NAME_free),
+        ),
     );
     return false;
 }
@@ -3222,10 +3220,7 @@ unsafe extern "C" fn php_openssl_enable_peer_verification(
         SSL_VERIFY_PEER,
         Some(
             verify_callback
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    *mut X509_STORE_CTX,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
     );
     return SUCCESS;
@@ -3729,11 +3724,7 @@ unsafe extern "C" fn php_openssl_init_server_reneg_limit(
         (*sslsock).ssl_handle,
         Some(
             php_openssl_info_callback
-                as unsafe extern "C" fn(
-                    *const SSL,
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> (),
+               ,
         ),
     );
 }
@@ -4212,11 +4203,7 @@ unsafe extern "C" fn php_openssl_enable_server_sni(
         >(
             Some(
                 php_openssl_server_sni_callback
-                    as unsafe extern "C" fn(
-                        *mut SSL,
-                        *mut ::core::ffi::c_int,
-                        *mut ::core::ffi::c_void,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
         ),
     );
@@ -4563,12 +4550,7 @@ unsafe extern "C" fn php_openssl_setup_crypto(
             (*sslsock).ctx,
             Some(
                 php_openssl_passwd_callback
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_char,
-                        ::core::ffi::c_int,
-                        ::core::ffi::c_int,
-                        *mut ::core::ffi::c_void,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
         );
     }
@@ -4688,14 +4670,7 @@ unsafe extern "C" fn php_openssl_setup_crypto(
                 (*sslsock).ctx,
                 Some(
                     php_openssl_server_alpn_callback
-                        as unsafe extern "C" fn(
-                            *mut SSL,
-                            *mut *const ::core::ffi::c_uchar,
-                            *mut ::core::ffi::c_uchar,
-                            *const ::core::ffi::c_uchar,
-                            ::core::ffi::c_uint,
-                            *mut ::core::ffi::c_void,
-                        ) -> ::core::ffi::c_int,
+                       ,
                 ),
                 sslsock as *mut ::core::ffi::c_void,
             );
@@ -6174,56 +6149,33 @@ static mut php_openssl_socket_ops: php_stream_ops = unsafe {
     _php_stream_ops {
         write: Some(
             php_openssl_sockop_write
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> ssize_t,
+               ,
         ),
         read: Some(
             php_openssl_sockop_read
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *mut ::core::ffi::c_char,
-                    size_t,
-                ) -> ssize_t,
+               ,
         ),
         close: Some(
             php_openssl_sockop_close
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    ::core::ffi::c_int,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         flush: Some(
             php_openssl_sockop_flush
-                as unsafe extern "C" fn(*mut php_stream) -> ::core::ffi::c_int,
+               ,
         ),
         label: b"tcp_socket/ssl\0" as *const u8 as *const ::core::ffi::c_char,
         seek: None,
         cast: Some(
             php_openssl_sockop_cast
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    ::core::ffi::c_int,
-                    *mut *mut ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         stat: Some(
             php_openssl_sockop_stat
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *mut php_stream_statbuf,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         set_option: Some(
             php_openssl_sockop_set_option
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                    *mut ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
     }
 };

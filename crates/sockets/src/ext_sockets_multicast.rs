@@ -519,149 +519,49 @@ unsafe extern "C" fn php_do_mcast_opt(
         PHP_MCAST_JOIN_GROUP => {
             mcast_req_fun = Some(
                 php_mcast_join
-                    as unsafe extern "C" fn(
-                        *mut php_socket,
-                        ::core::ffi::c_int,
-                        *mut sockaddr,
-                        socklen_t,
-                        ::core::ffi::c_uint,
-                    ) -> ::core::ffi::c_int,
+                   ,
             )
-                as Option<
-                    unsafe extern "C" fn(
-                        *mut php_socket,
-                        ::core::ffi::c_int,
-                        *mut sockaddr,
-                        socklen_t,
-                        ::core::ffi::c_uint,
-                    ) -> ::core::ffi::c_int,
-                >;
+               ;
             current_block = 15427931788582360902;
         }
         PHP_MCAST_LEAVE_GROUP => {
             mcast_req_fun = Some(
                 php_mcast_leave
-                    as unsafe extern "C" fn(
-                        *mut php_socket,
-                        ::core::ffi::c_int,
-                        *mut sockaddr,
-                        socklen_t,
-                        ::core::ffi::c_uint,
-                    ) -> ::core::ffi::c_int,
+                   ,
             )
-                as Option<
-                    unsafe extern "C" fn(
-                        *mut php_socket,
-                        ::core::ffi::c_int,
-                        *mut sockaddr,
-                        socklen_t,
-                        ::core::ffi::c_uint,
-                    ) -> ::core::ffi::c_int,
-                >;
+               ;
             current_block = 15427931788582360902;
         }
         PHP_MCAST_BLOCK_SOURCE => {
             mcast_sreq_fun = Some(
                 php_mcast_block_source
-                    as unsafe extern "C" fn(
-                        *mut php_socket,
-                        ::core::ffi::c_int,
-                        *mut sockaddr,
-                        socklen_t,
-                        *mut sockaddr,
-                        socklen_t,
-                        ::core::ffi::c_uint,
-                    ) -> ::core::ffi::c_int,
+                   ,
             )
-                as Option<
-                    unsafe extern "C" fn(
-                        *mut php_socket,
-                        ::core::ffi::c_int,
-                        *mut sockaddr,
-                        socklen_t,
-                        *mut sockaddr,
-                        socklen_t,
-                        ::core::ffi::c_uint,
-                    ) -> ::core::ffi::c_int,
-                >;
+               ;
             current_block = 16203760046146113240;
         }
         PHP_MCAST_UNBLOCK_SOURCE => {
             mcast_sreq_fun = Some(
                 php_mcast_unblock_source
-                    as unsafe extern "C" fn(
-                        *mut php_socket,
-                        ::core::ffi::c_int,
-                        *mut sockaddr,
-                        socklen_t,
-                        *mut sockaddr,
-                        socklen_t,
-                        ::core::ffi::c_uint,
-                    ) -> ::core::ffi::c_int,
+                   ,
             )
-                as Option<
-                    unsafe extern "C" fn(
-                        *mut php_socket,
-                        ::core::ffi::c_int,
-                        *mut sockaddr,
-                        socklen_t,
-                        *mut sockaddr,
-                        socklen_t,
-                        ::core::ffi::c_uint,
-                    ) -> ::core::ffi::c_int,
-                >;
+               ;
             current_block = 16203760046146113240;
         }
         PHP_MCAST_JOIN_SOURCE_GROUP => {
             mcast_sreq_fun = Some(
                 php_mcast_join_source
-                    as unsafe extern "C" fn(
-                        *mut php_socket,
-                        ::core::ffi::c_int,
-                        *mut sockaddr,
-                        socklen_t,
-                        *mut sockaddr,
-                        socklen_t,
-                        ::core::ffi::c_uint,
-                    ) -> ::core::ffi::c_int,
+                   ,
             )
-                as Option<
-                    unsafe extern "C" fn(
-                        *mut php_socket,
-                        ::core::ffi::c_int,
-                        *mut sockaddr,
-                        socklen_t,
-                        *mut sockaddr,
-                        socklen_t,
-                        ::core::ffi::c_uint,
-                    ) -> ::core::ffi::c_int,
-                >;
+               ;
             current_block = 16203760046146113240;
         }
         PHP_MCAST_LEAVE_SOURCE_GROUP => {
             mcast_sreq_fun = Some(
                 php_mcast_leave_source
-                    as unsafe extern "C" fn(
-                        *mut php_socket,
-                        ::core::ffi::c_int,
-                        *mut sockaddr,
-                        socklen_t,
-                        *mut sockaddr,
-                        socklen_t,
-                        ::core::ffi::c_uint,
-                    ) -> ::core::ffi::c_int,
+                   ,
             )
-                as Option<
-                    unsafe extern "C" fn(
-                        *mut php_socket,
-                        ::core::ffi::c_int,
-                        *mut sockaddr,
-                        socklen_t,
-                        *mut sockaddr,
-                        socklen_t,
-                        ::core::ffi::c_uint,
-                    ) -> ::core::ffi::c_int,
-                >;
+               ;
             current_block = 16203760046146113240;
         }
         _ => {

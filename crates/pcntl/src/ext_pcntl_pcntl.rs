@@ -1859,28 +1859,19 @@ pub static mut pcntl_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_pcntl
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: None,
         request_startup_func: Some(
             zm_activate_pcntl
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_shutdown_func: Some(
             zm_deactivate_pcntl
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         info_func: Some(
-            zm_info_pcntl as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_pcntl,
         ),
         version: PHP_PCNTL_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_pcntl_globals>() as size_t,
@@ -1892,7 +1883,7 @@ pub static mut pcntl_module_entry: zend_module_entry = unsafe {
         >(
             Some(
                 zm_globals_ctor_pcntl
-                    as unsafe extern "C" fn(*mut zend_pcntl_globals) -> (),
+                   ,
             ),
         ),
         globals_dtor: None,
@@ -1924,17 +1915,14 @@ pub unsafe extern "C" fn zm_activate_pcntl(
     php_add_tick_function(
         Some(
             pcntl_signal_dispatch_tick_function
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         NULL_0,
     );
     _zend_hash_init(
         &raw mut pcntl_globals.php_signal_table,
         16 as uint32_t,
-        Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(zval_ptr_dtor),
         false,
     );
     pcntl_globals.spares = ::core::ptr::null_mut::<php_pcntl_pending_signal>();
@@ -1967,8 +1955,8 @@ pub unsafe extern "C" fn zm_startup_pcntl(
         orig_interrupt_function = zend_interrupt_function;
     }
     zend_interrupt_function = Some(
-        pcntl_interrupt_function as unsafe extern "C" fn(*mut zend_execute_data) -> (),
-    ) as Option<unsafe extern "C" fn(*mut zend_execute_data) -> ()>;
+        pcntl_interrupt_function,
+    );
     return SUCCESS;
 }
 #[no_mangle]
@@ -4758,11 +4746,7 @@ pub unsafe extern "C" fn zif_pcntl_signal(
         signo as ::core::ffi::c_int,
         Some(
             pcntl_signal_handler
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    *mut siginfo_t,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         restart_syscalls as ::core::ffi::c_int,
         1 as ::core::ffi::c_int,

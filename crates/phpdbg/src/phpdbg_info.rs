@@ -1101,7 +1101,7 @@ unsafe extern "C" fn phpdbg_print_symbols(mut show_globals: bool) -> ::core::ffi
             >(
                 Some(
                     phpdbg_arm_auto_global
-                        as unsafe extern "C" fn(*mut zval) -> ::core::ffi::c_int,
+                       ,
                 ),
             ),
         );
@@ -2129,7 +2129,7 @@ unsafe extern "C" fn run_static_initializers() {
             alias: 'b' as i32 as ::core::ffi::c_char,
             handler: Some(
                 phpdbg_do_info_break
-                    as unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
+                   ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
             args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -2147,7 +2147,7 @@ unsafe extern "C" fn run_static_initializers() {
             alias: 'F' as i32 as ::core::ffi::c_char,
             handler: Some(
                 phpdbg_do_info_files
-                    as unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
+                   ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
             args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -2165,7 +2165,7 @@ unsafe extern "C" fn run_static_initializers() {
             alias: 'c' as i32 as ::core::ffi::c_char,
             handler: Some(
                 phpdbg_do_info_classes
-                    as unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
+                   ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
             args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -2183,7 +2183,7 @@ unsafe extern "C" fn run_static_initializers() {
             alias: 'f' as i32 as ::core::ffi::c_char,
             handler: Some(
                 phpdbg_do_info_funcs
-                    as unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
+                   ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
             args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -2201,7 +2201,7 @@ unsafe extern "C" fn run_static_initializers() {
             alias: 'e' as i32 as ::core::ffi::c_char,
             handler: Some(
                 phpdbg_do_info_error
-                    as unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
+                   ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
             args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -2220,7 +2220,7 @@ unsafe extern "C" fn run_static_initializers() {
             alias: 'd' as i32 as ::core::ffi::c_char,
             handler: Some(
                 phpdbg_do_info_constants
-                    as unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
+                   ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
             args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -2238,7 +2238,7 @@ unsafe extern "C" fn run_static_initializers() {
             alias: 'v' as i32 as ::core::ffi::c_char,
             handler: Some(
                 phpdbg_do_info_vars
-                    as unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
+                   ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
             args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -2256,7 +2256,7 @@ unsafe extern "C" fn run_static_initializers() {
             alias: 'g' as i32 as ::core::ffi::c_char,
             handler: Some(
                 phpdbg_do_info_globals
-                    as unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
+                   ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
             args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -2275,7 +2275,7 @@ unsafe extern "C" fn run_static_initializers() {
             alias: 'l' as i32 as ::core::ffi::c_char,
             handler: Some(
                 phpdbg_do_info_literal
-                    as unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
+                   ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
             args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -2294,7 +2294,7 @@ unsafe extern "C" fn run_static_initializers() {
             alias: 'm' as i32 as ::core::ffi::c_char,
             handler: Some(
                 phpdbg_do_info_memory
-                    as unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
+                   ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
             args: ::core::ptr::null_mut::<::core::ffi::c_char>(),

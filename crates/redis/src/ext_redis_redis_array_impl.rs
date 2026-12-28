@@ -2217,10 +2217,7 @@ unsafe extern "C" fn ra_make_continuum(
         ::core::mem::size_of::<ContinuumPoint>() as size_t,
         Some(
             ra_points_cmp
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_void,
-                    *const ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
     );
     return c;

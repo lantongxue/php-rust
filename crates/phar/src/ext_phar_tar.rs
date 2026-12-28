@@ -1828,7 +1828,7 @@ pub unsafe extern "C" fn phar_parse_tarfile(
     _zend_hash_init(
         &raw mut (*myphar).manifest,
         (2 as size_t).wrapping_add(totalsize >> 12 as ::core::ffi::c_int) as uint32_t,
-        Some(destroy_phar_manifest_entry as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(destroy_phar_manifest_entry),
         (*myphar).is_persistent() != 0,
     );
     _zend_hash_init(
@@ -3729,10 +3729,7 @@ pub unsafe extern "C" fn phar_tar_flush(
         &raw mut (*phar).manifest,
         Some(
             phar_tar_setupmetadata
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         &raw mut pass as *mut ::core::ffi::c_void,
     );
@@ -3747,10 +3744,7 @@ pub unsafe extern "C" fn phar_tar_flush(
         &raw mut (*phar).manifest,
         Some(
             phar_tar_writeheaders
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         &raw mut pass as *mut ::core::ffi::c_void,
     );

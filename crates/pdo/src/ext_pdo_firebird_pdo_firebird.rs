@@ -851,22 +851,16 @@ pub static mut pdo_firebird_module_entry: zend_module_entry = unsafe {
         functions: ::core::ptr::null::<_zend_function_entry>(),
         module_startup_func: Some(
             zm_startup_pdo_firebird
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_pdo_firebird
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_startup_func: None,
         request_shutdown_func: None,
         info_func: Some(
-            zm_info_pdo_firebird as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_pdo_firebird,
         ),
         version: PHP_PDO_FIREBIRD_VERSION.as_ptr(),
         globals_size: 0 as size_t,
@@ -920,8 +914,8 @@ pub unsafe extern "C" fn zm_startup_pdo_firebird(
     }
     PdoFirebird_ce = register_class_Pdo_Firebird(pdo_dbh_ce);
     (*PdoFirebird_ce).c2rust_unnamed_0.create_object = Some(
-        pdo_dbh_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+        pdo_dbh_new,
+    );
     zend_signal_globals.check = false;
     return php_pdo_register_driver_specific_ce(
         &raw const pdo_firebird_driver,

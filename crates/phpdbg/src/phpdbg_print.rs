@@ -1200,9 +1200,7 @@ pub unsafe extern "C" fn phpdbg_do_print_stack(
         && php_zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
     {
         let mut ops: *mut zend_op_array = &raw mut (*(*(phpdbg_user_execute_data
-            as unsafe extern "C" fn(
-                *mut zend_execute_data,
-            ) -> *mut zend_execute_data)(
+           )(
             executor_globals.current_execute_data as *mut zend_execute_data,
         ))
             .func)
@@ -1853,7 +1851,7 @@ unsafe extern "C" fn run_static_initializers() {
             alias: 'e' as i32 as ::core::ffi::c_char,
             handler: Some(
                 phpdbg_do_print_exec
-                    as unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
+                   ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
             args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -1872,7 +1870,7 @@ unsafe extern "C" fn run_static_initializers() {
             alias: 'o' as i32 as ::core::ffi::c_char,
             handler: Some(
                 phpdbg_do_print_opline
-                    as unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
+                   ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
             args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -1891,7 +1889,7 @@ unsafe extern "C" fn run_static_initializers() {
             alias: 'c' as i32 as ::core::ffi::c_char,
             handler: Some(
                 phpdbg_do_print_class
-                    as unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
+                   ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
             args: b"s\0" as *const u8 as *const ::core::ffi::c_char
@@ -1911,7 +1909,7 @@ unsafe extern "C" fn run_static_initializers() {
             alias: 'm' as i32 as ::core::ffi::c_char,
             handler: Some(
                 phpdbg_do_print_method
-                    as unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
+                   ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
             args: b"m\0" as *const u8 as *const ::core::ffi::c_char
@@ -1931,7 +1929,7 @@ unsafe extern "C" fn run_static_initializers() {
             alias: 'f' as i32 as ::core::ffi::c_char,
             handler: Some(
                 phpdbg_do_print_func
-                    as unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
+                   ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
             args: b"s\0" as *const u8 as *const ::core::ffi::c_char
@@ -1951,7 +1949,7 @@ unsafe extern "C" fn run_static_initializers() {
             alias: 's' as i32 as ::core::ffi::c_char,
             handler: Some(
                 phpdbg_do_print_stack
-                    as unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
+                   ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
             args: ::core::ptr::null_mut::<::core::ffi::c_char>(),

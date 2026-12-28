@@ -3522,7 +3522,7 @@ pub unsafe extern "C" fn phpdbg_watch_parent_ht(mut element: *mut phpdbg_watch_e
             _zend_hash_init(
                 &raw mut (*hti).watches,
                 0 as uint32_t,
-                Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+                Some(zval_ptr_dtor),
                 false,
             );
             phpdbg_btree_insert_or_update(
@@ -5016,15 +5016,7 @@ pub unsafe extern "C" fn phpdbg_watchpoint_parse_input(
         >(
             Some(
                 phpdbg_watchpoint_parse_wrapper
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_char,
-                        size_t,
-                        *mut ::core::ffi::c_char,
-                        size_t,
-                        *mut HashTable,
-                        *mut zval,
-                        *mut phpdbg_watch_parse_struct,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
         ),
         None,
@@ -5114,10 +5106,7 @@ unsafe extern "C" fn phpdbg_watchpoint_parse_symtables(
     if callback
         == Some(
             phpdbg_create_array_watchpoint
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut phpdbg_watch_element,
-                ) -> phpdbg_watch_add_result,
+               ,
         )
     {
         info.str_0 = zend_strpprintf(
@@ -5165,15 +5154,7 @@ unsafe extern "C" fn phpdbg_watchpoint_parse_symtables(
         >(
             Some(
                 phpdbg_watchpoint_parse_wrapper
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_char,
-                        size_t,
-                        *mut ::core::ffi::c_char,
-                        size_t,
-                        *mut HashTable,
-                        *mut zval,
-                        *mut phpdbg_watch_parse_struct,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
         ),
         ::core::mem::transmute::<
@@ -5192,15 +5173,7 @@ unsafe extern "C" fn phpdbg_watchpoint_parse_symtables(
         >(
             Some(
                 phpdbg_watchpoint_parse_step
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_char,
-                        size_t,
-                        *mut ::core::ffi::c_char,
-                        size_t,
-                        *mut HashTable,
-                        *mut zval,
-                        *mut phpdbg_watch_parse_struct,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
         ),
         false,
@@ -5265,10 +5238,7 @@ pub unsafe extern "C" fn phpdbg_create_var_watchpoint(
         len,
         Some(
             phpdbg_create_simple_watchpoint
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut *mut phpdbg_watch_element,
-                ) -> phpdbg_watch_add_result,
+               ,
         ),
     );
 }
@@ -5286,10 +5256,7 @@ pub unsafe extern "C" fn phpdbg_do_watch_recursive(
                 (*param).len,
                 Some(
                     phpdbg_create_recursive_watchpoint
-                        as unsafe extern "C" fn(
-                            *mut zval,
-                            *mut *mut phpdbg_watch_element,
-                        ) -> phpdbg_watch_add_result,
+                       ,
                 ),
             );
         }
@@ -5319,10 +5286,7 @@ pub unsafe extern "C" fn phpdbg_do_watch_array(
                 (*param).len,
                 Some(
                     phpdbg_create_array_watchpoint
-                        as unsafe extern "C" fn(
-                            *mut zval,
-                            *mut *mut phpdbg_watch_element,
-                        ) -> phpdbg_watch_add_result,
+                       ,
                 ),
             );
         }
@@ -5439,9 +5403,7 @@ pub unsafe extern "C" fn phpdbg_setup_watchpoints() {
                 ::core::ptr::null::<pthread_attr_t>(),
                 Some(
                     phpdbg_watchpoint_userfaultfd_thread
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                        ) -> *mut ::core::ffi::c_void,
+                       ,
                 ),
                 &raw mut phpdbg_globals as *mut ::core::ffi::c_void,
             );
@@ -5712,7 +5674,7 @@ unsafe extern "C" fn run_static_initializers() {
             alias: 'a' as i32 as ::core::ffi::c_char,
             handler: Some(
                 phpdbg_do_watch_array
-                    as unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
+                   ,
             ),
             subs: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
                 .offset(24 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
@@ -5731,7 +5693,7 @@ unsafe extern "C" fn run_static_initializers() {
             alias: 'd' as i32 as ::core::ffi::c_char,
             handler: Some(
                 phpdbg_do_watch_delete
-                    as unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
+                   ,
             ),
             subs: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
                 .offset(24 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
@@ -5751,7 +5713,7 @@ unsafe extern "C" fn run_static_initializers() {
             alias: 'r' as i32 as ::core::ffi::c_char,
             handler: Some(
                 phpdbg_do_watch_recursive
-                    as unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
+                   ,
             ),
             subs: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
                 .offset(24 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,

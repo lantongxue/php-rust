@@ -1292,13 +1292,7 @@ unsafe extern "C" fn zend_hash_sort(
         ht,
         Some(
             zend_sort
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    size_t,
-                    size_t,
-                    compare_func_t,
-                    swap_func_t,
-                ) -> (),
+               ,
         ),
         compare_func,
         renumber,
@@ -3212,10 +3206,7 @@ unsafe extern "C" fn php_openssl_add_cipher_or_alias(
         cipher,
         Some(
             php_openssl_add_cipher_name
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         arg,
     );
@@ -3254,18 +3245,12 @@ pub unsafe extern "C" fn php_openssl_get_cipher_methods(
         if php_zend_type_core::value_is_nonzero(aliases as ::core::ffi::c_int) {
             Some(
                 php_openssl_add_cipher_or_alias
-                    as unsafe extern "C" fn(
-                        *mut EVP_CIPHER,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
+                   ,
             )
         } else {
             Some(
                 php_openssl_add_cipher
-                    as unsafe extern "C" fn(
-                        *mut EVP_CIPHER,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
+                   ,
             )
         },
         return_value as *mut ::core::ffi::c_void,
@@ -3274,7 +3259,7 @@ pub unsafe extern "C" fn php_openssl_get_cipher_methods(
         (*return_value).value.arr as *mut HashTable,
         Some(
             php_openssl_compare_func
-                as unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int,
+               ,
         ),
         true,
     );
@@ -3310,11 +3295,7 @@ pub unsafe extern "C" fn php_openssl_pem_read_asn1_bio_x509(
             >(
                 Some(
                     d2i_X509
-                        as unsafe extern "C" fn(
-                            *mut *mut X509,
-                            *mut *const ::core::ffi::c_uchar,
-                            ::core::ffi::c_long,
-                        ) -> *mut X509,
+                       ,
                 ),
             ),
             PEM_STRING_X509.as_ptr(),
