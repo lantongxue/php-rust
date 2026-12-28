@@ -196,6 +196,35 @@ pub fn image_type_mime(image_type: i32) -> Option<&'static [u8]> {
     })
 }
 
+
+/// Built-in NUL-terminated extension (with leading dot) for
+/// an IMAGETYPE_* value, or None for unknown types (adapter
+/// then tries the registered-handler table, including for
+/// type 0, unlike the MIME mapping). Note 6 and 15 share
+/// ".bmp", and 11/12 do have entries here.
+pub fn image_type_extension(image_type: i64) -> Option<&'static [u8]> {
+    Some(match image_type {
+        1 => b".gif\0",
+        2 => b".jpeg\0",
+        3 => b".png\0",
+        4 | 13 => b".swf\0",
+        5 => b".psd\0",
+        6 | 15 => b".bmp\0",
+        7 | 8 => b".tiff\0",
+        14 => b".iff\0",
+        9 => b".jpc\0",
+        10 => b".jp2\0",
+        11 => b".jpx\0",
+        12 => b".jb2\0",
+        16 => b".xbm\0",
+        17 => b".ico\0",
+        18 => b".webp\0",
+        19 => b".avif\0",
+        20 => b".heif\0",
+        _ => return None,
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -289,5 +318,11 @@ mod tests {
         assert_eq!(image_type_mime(11), None);
         assert_eq!(image_type_mime(21), None);
         assert_eq!(image_type_mime(-1), None);
+        assert_eq!(image_type_extension(1), Some(&b".gif\0"[..]));
+        assert_eq!(image_type_extension(6), image_type_extension(15));
+        assert_eq!(image_type_extension(11), Some(&b".jpx\0"[..]));
+        assert_eq!(image_type_extension(20), Some(&b".heif\0"[..]));
+        assert_eq!(image_type_extension(0), None);
+        assert_eq!(image_type_extension(21), None);
     }
 }

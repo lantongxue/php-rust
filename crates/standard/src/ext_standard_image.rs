@@ -2552,59 +2552,11 @@ pub unsafe extern "C" fn zif_image_type_to_extension(
         }
         return;
     }
-    match image_type {
-        1 => {
-            imgext = b".gif\0" as *const u8 as *const ::core::ffi::c_char;
+    match crate::image_core::image_type_extension(image_type) {
+        Some(ext) => {
+            imgext = ext.as_ptr() as *const ::core::ffi::c_char;
         }
-        2 => {
-            imgext = b".jpeg\0" as *const u8 as *const ::core::ffi::c_char;
-        }
-        3 => {
-            imgext = b".png\0" as *const u8 as *const ::core::ffi::c_char;
-        }
-        4 | 13 => {
-            imgext = b".swf\0" as *const u8 as *const ::core::ffi::c_char;
-        }
-        5 => {
-            imgext = b".psd\0" as *const u8 as *const ::core::ffi::c_char;
-        }
-        6 | 15 => {
-            imgext = b".bmp\0" as *const u8 as *const ::core::ffi::c_char;
-        }
-        7 | 8 => {
-            imgext = b".tiff\0" as *const u8 as *const ::core::ffi::c_char;
-        }
-        14 => {
-            imgext = b".iff\0" as *const u8 as *const ::core::ffi::c_char;
-        }
-        9 => {
-            imgext = b".jpc\0" as *const u8 as *const ::core::ffi::c_char;
-        }
-        10 => {
-            imgext = b".jp2\0" as *const u8 as *const ::core::ffi::c_char;
-        }
-        11 => {
-            imgext = b".jpx\0" as *const u8 as *const ::core::ffi::c_char;
-        }
-        12 => {
-            imgext = b".jb2\0" as *const u8 as *const ::core::ffi::c_char;
-        }
-        16 => {
-            imgext = b".xbm\0" as *const u8 as *const ::core::ffi::c_char;
-        }
-        17 => {
-            imgext = b".ico\0" as *const u8 as *const ::core::ffi::c_char;
-        }
-        18 => {
-            imgext = b".webp\0" as *const u8 as *const ::core::ffi::c_char;
-        }
-        19 => {
-            imgext = b".avif\0" as *const u8 as *const ::core::ffi::c_char;
-        }
-        20 => {
-            imgext = b".heif\0" as *const u8 as *const ::core::ffi::c_char;
-        }
-        _ => {
+        None => {
             let mut handler: *const php_image_handler =
                 zend_hash_index_find_ptr(&raw mut php_image_handlers, image_type as zend_ulong)
                     as *const php_image_handler;
