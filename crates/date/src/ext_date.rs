@@ -1221,12 +1221,8 @@ pub const ZEND_USER_FUNCTION: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const ZEND_INTERNAL_CLASS: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_USER_CLASS: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const ZEND_ISEMPTY: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_object_is_lazy(mut obj: *const zend_object) -> bool {
-    return (*obj).extra_flags
-        & (IS_OBJ_LAZY_UNINITIALIZED as uint32_t | IS_OBJ_LAZY_PROXY as uint32_t)
-        != 0;
-}
+use php_zend_helpers::zend_object_is_lazy;
+
 #[inline(always)]
 unsafe extern "C" fn zend_lazy_object_must_init(mut obj: *const zend_object) -> bool {
     return zend_object_is_lazy(obj);
@@ -1270,32 +1266,8 @@ use php_zend_helpers::zend_parse_arg_long_ex;
 
 use php_zend_helpers::zend_parse_arg_long;
 
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_double(
-    mut arg: *const zval,
-    mut dest: *mut ::core::ffi::c_double,
-    mut is_null: *mut bool,
-    mut check_null: bool,
-    mut arg_num: uint32_t,
-) -> bool {
-    if check_null {
-        *is_null = false;
-    }
-    if (zval_get_type(arg) as ::core::ffi::c_int == 5 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
-        *dest = (*arg).value.dval;
-    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
-    {
-        *is_null = true;
-        *dest = 0.0f64;
-    } else {
-        return zend_parse_arg_double_slow(arg, dest, arg_num);
-    }
-    return true;
-}
+use php_zend_helpers::zend_parse_arg_double;
+
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_number(
     mut arg: *mut zval,
@@ -1342,90 +1314,8 @@ use php_zend_helpers::zend_string_init;
 
 use php_zend_helpers::zend_string_copy;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_fextend(
-    mut s: *mut zend_string,
-    mut len: size_t,
-    mut persistent: bool,
-    mut fallible: bool,
-) -> *mut zend_string {
-    let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        if (zend_gc_refcount(&raw mut (*s).gc) == 1 as uint32_t) as ::core::ffi::c_int
-            as ::core::ffi::c_long
-            != 0
-        {
-            ret = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
-                _safe_realloc(
-                    s as *mut ::core::ffi::c_void,
-                    1 as size_t,
-                    len,
-                    (24 as size_t)
-                        .wrapping_add(0 as size_t)
-                        .wrapping_add(1 as size_t)
-                        .wrapping_add(8 as ::core::ffi::c_int as size_t)
-                        .wrapping_sub(1 as size_t)
-                        & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
-                )
-            } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
-                _safe_ferealloc(
-                    s as *mut ::core::ffi::c_void,
-                    1 as size_t,
-                    len,
-                    (24 as size_t)
-                        .wrapping_add(0 as size_t)
-                        .wrapping_add(1 as size_t)
-                        .wrapping_add(8 as ::core::ffi::c_int as size_t)
-                        .wrapping_sub(1 as size_t)
-                        & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
-                )
-            } else {
-                _safe_erealloc(
-                    s as *mut ::core::ffi::c_void,
-                    1 as size_t,
-                    len,
-                    (24 as size_t)
-                        .wrapping_add(0 as size_t)
-                        .wrapping_add(1 as size_t)
-                        .wrapping_add(8 as ::core::ffi::c_int as size_t)
-                        .wrapping_sub(1 as size_t)
-                        & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
-                )
-            }) as *mut zend_string;
-            if (if false {
-                fallible as ::core::ffi::c_int
-            } else {
-                1 as ::core::ffi::c_int
-            }) != 0
-                && php_zend_type_core::ptr_is_absent(ret.is_null())
-            {
-                return ::core::ptr::null_mut::<zend_string>();
-            }
-            (*ret).len = len;
-            zend_string_forget_hash_val(ret);
-            return ret;
-        }
-    }
-    ret = zend_string_falloc(len, persistent, fallible);
-    if (if false {
-        fallible as ::core::ffi::c_int
-    } else {
-        1 as ::core::ffi::c_int
-    }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null())
-    {
-        return ::core::ptr::null_mut::<zend_string>();
-    }
-    memcpy(
-        &raw mut (*ret).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
-        &raw mut (*s).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
-        (*s).len.wrapping_add(1 as size_t),
-    );
-    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        zend_gc_delref(&raw mut (*s).gc);
-    }
-    return ret;
-}
+use php_zend_helpers::zend_string_fextend;
+
 #[inline(always)]
 unsafe extern "C" fn zend_string_extend(
     mut s: *mut zend_string,
@@ -1448,28 +1338,8 @@ use php_zend_helpers::zend_string_equals_cstr;
 
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_hash_str_add_ptr(
-    mut ht: *mut HashTable,
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-    mut pData: *mut ::core::ffi::c_void,
-) -> *mut ::core::ffi::c_void {
-    let mut tmp: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    tmp.value.ptr = pData;
-    tmp.u1.type_info = IS_PTR as uint32_t;
-    zv = zend_hash_str_add(ht, str, len, &raw mut tmp);
-    if php_zend_type_core::ptr_is_present(zv.is_null()) {
-        return (*zv).value.ptr;
-    } else {
-        return NULL;
-    };
-}
+use php_zend_helpers::zend_hash_str_add_ptr;
+
 use php_zend_helpers::zend_hash_str_find_ptr;
 
 use php_zend_helpers::instanceof_function;

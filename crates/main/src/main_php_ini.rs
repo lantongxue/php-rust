@@ -546,21 +546,8 @@ use php_zend_helpers::zend_string_alloc;
 
 use php_zend_helpers::zend_string_init;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_dup(
-    mut s: *mut zend_string,
-    mut persistent: bool,
-) -> *mut zend_string {
-    if php_zend_type_core::flags_any_set(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        return s;
-    } else {
-        return zend_string_init(
-            &raw mut (*s).val as *mut ::core::ffi::c_char,
-            (*s).len,
-            persistent,
-        );
-    };
-}
+use php_zend_helpers::zend_string_dup;
+
 use php_zend_helpers::zend_string_release;
 
 use php_zend_helpers::zend_string_release_ex;
@@ -580,23 +567,8 @@ unsafe extern "C" fn zend_string_starts_with_cstr_ci(
 }
 use php_zend_helpers::_zend_handle_numeric_str;
 
-#[inline(always)]
-unsafe extern "C" fn zend_symtable_update(
-    mut ht: *mut HashTable,
-    mut key: *mut zend_string,
-    mut pData: *mut zval,
-) -> *mut zval {
-    let mut idx: zend_ulong = 0;
-    if _zend_handle_numeric_str(
-        &raw mut (*key).val as *mut ::core::ffi::c_char,
-        (*key).len,
-        &raw mut idx,
-    ) {
-        return zend_hash_index_update(ht, idx, pData);
-    } else {
-        return zend_hash_update(ht, key, pData);
-    };
-}
+use php_zend_helpers::zend_symtable_update;
+
 pub const S_IFMT: ::core::ffi::c_int = __S_IFMT;
 pub const S_IFDIR: ::core::ffi::c_int = __S_IFDIR;
 use php_zend_helpers::zval_get_long;

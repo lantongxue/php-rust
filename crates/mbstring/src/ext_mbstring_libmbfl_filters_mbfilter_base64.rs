@@ -151,25 +151,8 @@ pub type flush_function_t = php_zend_layout::FlushFunctionT;
 pub type output_function_t = php_zend_layout::OutputFunctionT;
 pub type filter_flush_t = php_zend_layout::FilterFlushT<mbfl_convert_filter>;
 pub type mbfl_convert_filter = _mbfl_convert_filter;
-#[inline(always)]
-#[inline(always)]
-unsafe extern "C" fn zend_safe_address(
-    mut nmemb: size_t,
-    mut size: size_t,
-    mut offset: size_t,
-    mut overflow: *mut bool,
-) -> size_t {
-    match nmemb.checked_mul(size).and_then(|v| v.checked_add(offset)) {
-        Some(v) => {
-            *overflow = false;
-            v
-        }
-        None => {
-            *overflow = true;
-            0
-        }
-    }
-}
+use php_zend_helpers::zend_safe_address;
+
 #[inline(always)]
 unsafe extern "C" fn zend_safe_address_guarded(
     mut nmemb: size_t,

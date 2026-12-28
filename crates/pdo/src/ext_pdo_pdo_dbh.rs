@@ -1150,12 +1150,8 @@ pub const ZEND_USER_FUNCTION: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const _ZEND_SEND_MODE_SHIFT: ::core::ffi::c_int = _ZEND_TYPE_EXTRA_FLAGS_SHIFT;
 pub const _ZEND_IS_VARIADIC_BIT: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << _ZEND_TYPE_EXTRA_FLAGS_SHIFT + 2 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_object_is_lazy(mut obj: *const zend_object) -> bool {
-    return (*obj).extra_flags
-        & (IS_OBJ_LAZY_UNINITIALIZED as uint32_t | IS_OBJ_LAZY_PROXY as uint32_t)
-        != 0;
-}
+use php_zend_helpers::zend_object_is_lazy;
+
 #[inline(always)]
 unsafe extern "C" fn zend_lazy_object_must_init(mut obj: *const zend_object) -> bool {
     return zend_object_is_lazy(obj);
@@ -1359,53 +1355,14 @@ unsafe extern "C" fn zend_get_gc_buffer_use(
 }
 use php_zend_helpers::instanceof_function;
 
-#[inline(always)]
-unsafe extern "C" fn is_numeric_string_ex(
-    mut str: *const ::core::ffi::c_char,
-    mut length: size_t,
-    mut lval: *mut zend_long,
-    mut dval: *mut ::core::ffi::c_double,
-    mut allow_errors: bool,
-    mut oflow_info: *mut ::core::ffi::c_int,
-    mut trailing_data: *mut bool,
-) -> uint8_t {
-    if *str as ::core::ffi::c_int > '9' as i32 {
-        return 0 as uint8_t;
-    }
-    return _is_numeric_string_ex(
-        str,
-        length,
-        lval,
-        dval,
-        allow_errors,
-        oflow_info,
-        trailing_data,
-    );
-}
-#[inline(always)]
-unsafe extern "C" fn is_numeric_string(
-    mut str: *const ::core::ffi::c_char,
-    mut length: size_t,
-    mut lval: *mut zend_long,
-    mut dval: *mut ::core::ffi::c_double,
-    mut allow_errors: bool,
-) -> uint8_t {
-    return is_numeric_string_ex(
-        str,
-        length,
-        lval,
-        dval,
-        allow_errors,
-        ::core::ptr::null_mut::<::core::ffi::c_int>(),
-        ::core::ptr::null_mut::<bool>(),
-    );
-}
+use php_zend_helpers::is_numeric_string_ex;
+
+use php_zend_helpers::is_numeric_string;
+
 use php_zend_helpers::zval_get_long;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_tolower(mut str: *mut zend_string) -> *mut zend_string {
-    return zend_string_tolower_ex(str, false_0 != 0);
-}
+use php_zend_helpers::zend_string_tolower;
+
 pub const OBJ_BUCKET_INVALID: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 use php_zend_helpers::zend_object_release;

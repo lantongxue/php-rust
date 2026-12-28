@@ -2202,57 +2202,12 @@ pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
 pub const HASH_NOMEM: *mut zval = -(1 as ::core::ffi::c_int) as *mut zval;
 use php_zend_helpers::zend_hash_num_elements;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_index_fupdate_ptr(
-    mut ht: *mut HashTable,
-    mut h: zend_ulong,
-    mut pData: *mut ::core::ffi::c_void,
-    mut fallible: bool,
-) -> *mut ::core::ffi::c_void {
-    let mut tmp: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    tmp.value.ptr = pData;
-    tmp.u1.type_info = IS_PTR as uint32_t;
-    if fallible {
-        zv = zend_hash_index_fupdate(ht, h, &raw mut tmp);
-        if (zv == -(1 as ::core::ffi::c_int) as *mut zval) as ::core::ffi::c_int
-            as ::core::ffi::c_long != 0
-        {
-            return HASH_NOMEM as *mut ::core::ffi::c_void;
-        }
-    } else {
-        zv = zend_hash_index_update(ht, h, &raw mut tmp);
-    }
-    return (*zv).value.ptr;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_hash_index_update_ptr(
-    mut ht: *mut HashTable,
-    mut h: zend_ulong,
-    mut pData: *mut ::core::ffi::c_void,
-) -> *mut ::core::ffi::c_void {
-    return zend_hash_index_fupdate_ptr(ht, h, pData, false_0 != 0);
-}
-#[inline(always)]
-unsafe extern "C" fn zend_hash_next_index_insert_ptr(
-    mut ht: *mut HashTable,
-    mut pData: *mut ::core::ffi::c_void,
-) -> *mut ::core::ffi::c_void {
-    let mut tmp: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    tmp.value.ptr = pData;
-    tmp.u1.type_info = IS_PTR as uint32_t;
-    zv = zend_hash_next_index_insert(ht, &raw mut tmp);
-    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
-}
+use php_zend_helpers::zend_hash_index_fupdate_ptr;
+
+use php_zend_helpers::zend_hash_index_update_ptr;
+
+use php_zend_helpers::zend_hash_next_index_insert_ptr;
+
 use php_zend_helpers::zend_hash_str_find_ptr;
 
 #[inline(always)]

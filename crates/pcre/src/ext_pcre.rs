@@ -879,35 +879,8 @@ unsafe extern "C" fn zend_parse_arg_func(
 }
 use php_zend_helpers::zend_parse_arg_zval_deref;
 
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_array_ht_or_str(
-    mut arg: *mut zval,
-    mut dest_ht: *mut *mut HashTable,
-    mut dest_str: *mut *mut zend_string,
-    mut allow_null: bool,
-    mut arg_num: uint32_t,
-) -> bool {
-    if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
-        *dest_ht = ::core::ptr::null_mut::<HashTable>();
-        *dest_str = (*arg).value.str_0 as *mut zend_string;
-    } else if (zval_get_type(arg) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
-    {
-        *dest_ht = (*arg).value.arr as *mut HashTable;
-        *dest_str = ::core::ptr::null_mut::<zend_string>();
-    } else if php_zend_type_core::value_is_nonzero(allow_null as ::core::ffi::c_int)
-        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-    {
-        *dest_ht = ::core::ptr::null_mut::<HashTable>();
-        *dest_str = ::core::ptr::null_mut::<zend_string>();
-    } else {
-        *dest_ht = ::core::ptr::null_mut::<HashTable>();
-        return zend_parse_arg_str_slow(arg, dest_str, arg_num);
-    }
-    return true;
-}
+use php_zend_helpers::zend_parse_arg_array_ht_or_str;
+
 pub const ZEND_MM_ALIGNMENT_MASK: size_t = !ZEND_MM_ALIGNMENT.wrapping_sub(1 as size_t);
 pub const ZSTR_MAX_OVERHEAD: size_t = (24 as size_t)
     .wrapping_add(1 as size_t)
@@ -940,90 +913,8 @@ use php_zend_helpers::zend_string_frealloc;
 
 use php_zend_helpers::zend_string_realloc;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_fextend(
-    mut s: *mut zend_string,
-    mut len: size_t,
-    mut persistent: bool,
-    mut fallible: bool,
-) -> *mut zend_string {
-    let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        if (zend_gc_refcount(&raw mut (*s).gc) == 1 as uint32_t) as ::core::ffi::c_int
-            as ::core::ffi::c_long
-            != 0
-        {
-            ret = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
-                _safe_realloc(
-                    s as *mut ::core::ffi::c_void,
-                    1 as size_t,
-                    len,
-                    (24 as size_t)
-                        .wrapping_add(0 as size_t)
-                        .wrapping_add(1 as size_t)
-                        .wrapping_add(8 as ::core::ffi::c_int as size_t)
-                        .wrapping_sub(1 as size_t)
-                        & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
-                )
-            } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
-                _safe_ferealloc(
-                    s as *mut ::core::ffi::c_void,
-                    1 as size_t,
-                    len,
-                    (24 as size_t)
-                        .wrapping_add(0 as size_t)
-                        .wrapping_add(1 as size_t)
-                        .wrapping_add(8 as ::core::ffi::c_int as size_t)
-                        .wrapping_sub(1 as size_t)
-                        & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
-                )
-            } else {
-                _safe_erealloc(
-                    s as *mut ::core::ffi::c_void,
-                    1 as size_t,
-                    len,
-                    (24 as size_t)
-                        .wrapping_add(0 as size_t)
-                        .wrapping_add(1 as size_t)
-                        .wrapping_add(8 as ::core::ffi::c_int as size_t)
-                        .wrapping_sub(1 as size_t)
-                        & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
-                )
-            }) as *mut zend_string;
-            if (if false {
-                fallible as ::core::ffi::c_int
-            } else {
-                1 as ::core::ffi::c_int
-            }) != 0
-                && php_zend_type_core::ptr_is_absent(ret.is_null())
-            {
-                return ::core::ptr::null_mut::<zend_string>();
-            }
-            (*ret).len = len;
-            zend_string_forget_hash_val(ret);
-            return ret;
-        }
-    }
-    ret = zend_string_falloc(len, persistent, fallible);
-    if (if false {
-        fallible as ::core::ffi::c_int
-    } else {
-        1 as ::core::ffi::c_int
-    }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null())
-    {
-        return ::core::ptr::null_mut::<zend_string>();
-    }
-    memcpy(
-        &raw mut (*ret).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
-        &raw mut (*s).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
-        (*s).len.wrapping_add(1 as size_t),
-    );
-    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        zend_gc_delref(&raw mut (*s).gc);
-    }
-    return ret;
-}
+use php_zend_helpers::zend_string_fextend;
+
 use php_zend_helpers::zend_string_release;
 
 use php_zend_helpers::zend_string_release_ex;
@@ -1139,25 +1030,8 @@ unsafe extern "C" fn zend_hash_add_new_mem(
 }
 use php_zend_helpers::zend_hash_find_ptr;
 
-#[inline(always)]
-unsafe extern "C" fn zend_safe_address(
-    mut nmemb: size_t,
-    mut size: size_t,
-    mut offset: size_t,
-    mut overflow: *mut bool,
-) -> size_t {
-    // Hand-written (round 14): see fixup-ext_pcre.py step 4c.
-    match nmemb.checked_mul(size).and_then(|r| r.checked_add(offset)) {
-        Some(res) => {
-            *overflow = false;
-            res
-        }
-        None => {
-            *overflow = true;
-            0 as size_t
-        }
-    }
-}
+use php_zend_helpers::zend_safe_address;
+
 #[inline(always)]
 unsafe extern "C" fn zend_safe_address_guarded(
     mut nmemb: size_t,

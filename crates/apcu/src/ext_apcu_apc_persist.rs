@@ -370,21 +370,8 @@ use php_zend_helpers::zend_string_alloc;
 
 use php_zend_helpers::zend_string_init;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_dup(
-    mut s: *mut zend_string,
-    mut persistent: bool,
-) -> *mut zend_string {
-    if php_zend_type_core::flags_any_set(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        return s
-    } else {
-        return zend_string_init(
-            &raw mut (*s).val as *mut ::core::ffi::c_char,
-            (*s).len,
-            persistent,
-        )
-    };
-}
+use php_zend_helpers::zend_string_dup;
+
 #[inline]
 unsafe extern "C" fn apc_persist_compute_offset(
     mut ptr: *mut ::core::ffi::c_void,

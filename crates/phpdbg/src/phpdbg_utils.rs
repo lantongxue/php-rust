@@ -754,10 +754,8 @@ use php_zend_helpers::zend_hash_find_ptr;
 
 use php_zend_helpers::instanceof_function;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_tolower(mut str: *mut zend_string) -> *mut zend_string {
-    return zend_string_tolower_ex(str, false_0 != 0);
-}
+use php_zend_helpers::zend_string_tolower;
+
 pub const O_ASYNC: ::core::ffi::c_int = 0o20000 as ::core::ffi::c_int;
 pub const F_GETFL: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const F_SETFL: ::core::ffi::c_int = 4 as ::core::ffi::c_int;

@@ -392,23 +392,8 @@ use php_zend_helpers::zend_hash_num_elements;
 
 use php_zend_helpers::_zend_handle_numeric_str;
 
-#[inline(always)]
-unsafe extern "C" fn zend_symtable_update(
-    mut ht: *mut HashTable,
-    mut key: *mut zend_string,
-    mut pData: *mut zval,
-) -> *mut zval {
-    let mut idx: zend_ulong = 0;
-    if _zend_handle_numeric_str(
-        &raw mut (*key).val as *mut ::core::ffi::c_char,
-        (*key).len,
-        &raw mut idx,
-    ) {
-        return zend_hash_index_update(ht, idx, pData)
-    } else {
-        return zend_hash_update(ht, key, pData)
-    };
-}
+use php_zend_helpers::zend_symtable_update;
+
 use php_zend_helpers::zval_get_string;
 
 #[inline]

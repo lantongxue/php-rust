@@ -1587,10 +1587,8 @@ unsafe extern "C" fn _zend_hash_append_ptr(
 ) -> *mut zval {
     return _zend_hash_append_ptr_ex(ht, key, ptr, false);
 }
-#[inline(always)]
-unsafe extern "C" fn zend_string_tolower(mut str: *mut zend_string) -> *mut zend_string {
-    return zend_string_tolower_ex(str, false_0 != 0);
-}
+use php_zend_helpers::zend_string_tolower;
+
 use php_zend_helpers::zend_print_ulong_to_buf;
 
 use php_zend_helpers::zend_print_long_to_buf;

@@ -58,27 +58,8 @@ pub type uint64_t = __uint64_t;
 pub type zend_ulong = uint64_t;
 pub type _zend_bcmath_globals = php_zend_layout::ZendBcmathGlobals<bc_num>;
 pub type zend_bcmath_globals = _zend_bcmath_globals;
-#[inline(always)]
-unsafe extern "C" fn zend_safe_address(
-    mut nmemb: size_t,
-    mut size: size_t,
-    mut offset: size_t,
-    mut overflow: *mut bool,
-) -> size_t {
-    // Hand-written (round 529): c2rust emitted x86 mulq/adc inline
-    // asm via c2rust_asm_casts (not a dependency); checked
-    // arithmetic is the same computation (after ext_pcre).
-    match nmemb.checked_mul(size).and_then(|r| r.checked_add(offset)) {
-        Some(res) => {
-            *overflow = false;
-            res
-        }
-        None => {
-            *overflow = true;
-            0 as size_t
-        }
-    }
-}
+use php_zend_helpers::zend_safe_address;
+
 #[inline(always)]
 unsafe extern "C" fn zend_safe_address_guarded(
     mut nmemb: size_t,

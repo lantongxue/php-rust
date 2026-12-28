@@ -371,10 +371,8 @@ use php_zend_helpers::zend_string_copy;
 
 use php_zend_helpers::zend_hash_num_elements;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_tolower(mut str: *mut zend_string) -> *mut zend_string {
-    return zend_string_tolower_ex(str, false_0 != 0);
-}
+use php_zend_helpers::zend_string_tolower;
+
 use php_zend_helpers::zend_object_release;
 
 #[inline(always)]
