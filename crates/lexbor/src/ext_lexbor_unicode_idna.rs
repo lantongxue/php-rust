@@ -252,11 +252,8 @@ pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const UINT32_MAX: ::core::ffi::c_uint = 4294967295 as ::core::ffi::c_uint;
 #[inline]
-unsafe fn lxb_unicode_flush_count_set(
-    mut uc: *mut lxb_unicode_normalizer_t,
-    mut count: size_t,
-) {
-    (*uc).flush_cp = count;
+fn lxb_unicode_flush_count_set(uc: &mut lxb_unicode_normalizer_t, mut count: size_t) {
+    uc.flush_cp = count;
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_unicode_idna_create() -> *mut lxb_unicode_idna_t {
@@ -523,7 +520,7 @@ unsafe fn lxb_unicode_idna_processing_body(
             );
             if need {
                 lxb_unicode_flush_count_set(
-                    &raw mut (*idna).normalizer,
+                    &mut (*idna).normalizer,
                     UINT32_MAX as size_t,
                 );
                 status = lxb_unicode_normalize_cp(

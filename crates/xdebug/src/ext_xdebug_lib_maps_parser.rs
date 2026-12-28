@@ -247,15 +247,11 @@ unsafe fn state_set_error(
     }
     (*state).error_message = strdup(error_message);
 }
-unsafe fn state_get_error_code(
-    mut state: *mut path_maps_parser_state,
-) -> ::core::ffi::c_int {
-    return (*state).error_code;
+fn state_get_error_code(state: &path_maps_parser_state) -> ::core::ffi::c_int {
+    return state.error_code;
 }
-unsafe fn state_get_error_line(
-    mut state: *mut path_maps_parser_state,
-) -> ::core::ffi::c_int {
-    return (*state).error_line;
+fn state_get_error_line(state: &path_maps_parser_state) -> ::core::ffi::c_int {
+    return state.error_line;
 }
 unsafe fn state_get_error_message(
     mut state: *mut path_maps_parser_state,
@@ -1376,8 +1372,8 @@ pub unsafe extern "C" fn xdebug_path_maps_parse_file(
             }
         }
     }
-    *error_code = state_get_error_code(&raw mut state);
-    *error_line = state_get_error_line(&raw mut state);
+    *error_code = state_get_error_code(&state);
+    *error_line = state_get_error_line(&state);
     *error_message = state_get_error_message(&raw mut state);
     path_maps_parser_state_dtor(&raw mut state);
     return false_0 != 0;

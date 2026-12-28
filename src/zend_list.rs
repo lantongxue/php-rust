@@ -382,8 +382,8 @@ use php_zend_helpers::zend_string_init;
 use php_zend_helpers::zend_string_release_ex;
 
 #[inline(always)]
-unsafe fn zend_hash_next_free_element(mut ht: *const HashTable) -> zend_long {
-    return (*ht).nNextFreeElement;
+fn zend_hash_next_free_element(ht: &HashTable) -> zend_long {
+    return ht.nNextFreeElement;
 }
 use php_zend_helpers::zend_hash_index_find_ptr;
 
@@ -423,7 +423,7 @@ pub unsafe extern "C" fn zend_list_insert(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    let mut index: zend_long = zend_hash_next_free_element(&raw mut executor_globals.regular_list);
+    let mut index: zend_long = zend_hash_next_free_element(&executor_globals.regular_list);
     if crate::zend_type_core::value_is_zero(index) {
         index = 1 as zend_long;
     } else if index == ZEND_LONG_MAX as zend_long {

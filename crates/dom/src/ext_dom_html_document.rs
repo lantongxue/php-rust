@@ -2186,7 +2186,7 @@ unsafe fn dom_decode_encode_slow_path(
         let mut codepoints_ref: *const lxb_codepoint_t = &raw mut (*decoding_encoding_ctx)
             .codepoints as *mut lxb_codepoint_t as *const lxb_codepoint_t;
         let mut decoding_buffer_used: size_t = lxb_encoding_decode_buf_used(
-            &raw mut (*decoding_encoding_ctx).decode,
+            &(*decoding_encoding_ctx).decode,
         );
         let mut codepoints_end: *const lxb_codepoint_t = (&raw mut (*decoding_encoding_ctx)
             .codepoints as *mut lxb_codepoint_t)
@@ -2205,7 +2205,7 @@ unsafe fn dom_decode_encode_slow_path(
                 ctx,
                 document,
                 parser,
-                lxb_encoding_encode_buf_used(&raw mut (*decoding_encoding_ctx).encode),
+                lxb_encoding_encode_buf_used(&(*decoding_encoding_ctx).encode),
                 &raw mut (*decoding_encoding_ctx).encoding_output as *mut lxb_char_t,
                 decoding_buffer_used,
                 tokenizer_error_offset,
@@ -2215,7 +2215,7 @@ unsafe fn dom_decode_encode_slow_path(
                 break 's_8;
             }
             lxb_encoding_encode_buf_used_set(
-                &raw mut (*decoding_encoding_ctx).encode,
+                &mut (*decoding_encoding_ctx).encode,
                 0 as size_t,
             );
             if !(encode_status as ::core::ffi::c_uint
@@ -2225,7 +2225,7 @@ unsafe fn dom_decode_encode_slow_path(
             }
         }
         lxb_encoding_decode_buf_used_set(
-            &raw mut (*decoding_encoding_ctx).decode,
+            &mut (*decoding_encoding_ctx).decode,
             0 as size_t,
         );
         if !(decode_status as ::core::ffi::c_uint
@@ -2291,7 +2291,7 @@ unsafe fn dom_parse_decode_encode_finish(
     let mut status: lxb_status_t = 0;
     status = lxb_encoding_decode_finish(&raw mut (*decoding_encoding_ctx).decode);
     let mut decoding_buffer_size: size_t = lxb_encoding_decode_buf_used(
-        &raw mut (*decoding_encoding_ctx).decode,
+        &(*decoding_encoding_ctx).decode,
     );
     if php_zend_type_core::value_is_positive(decoding_buffer_size) {
         let mut codepoints_ref: *const lxb_codepoint_t = &raw mut (*decoding_encoding_ctx)
@@ -2309,14 +2309,14 @@ unsafe fn dom_parse_decode_encode_finish(
         );
     }
     status = lxb_encoding_encode_finish(&raw mut (*decoding_encoding_ctx).encode);
-    if lxb_encoding_encode_buf_used(&raw mut (*decoding_encoding_ctx).encode) != 0
+    if lxb_encoding_encode_buf_used(&(*decoding_encoding_ctx).encode) != 0
         && !dom_process_parse_chunk(
             ctx,
             document,
             parser,
-            lxb_encoding_encode_buf_used(&raw mut (*decoding_encoding_ctx).encode),
+            lxb_encoding_encode_buf_used(&(*decoding_encoding_ctx).encode),
             &raw mut (*decoding_encoding_ctx).encoding_output as *mut lxb_char_t,
-            lxb_encoding_decode_buf_used(&raw mut (*decoding_encoding_ctx).decode),
+            lxb_encoding_decode_buf_used(&(*decoding_encoding_ctx).decode),
             tokenizer_error_offset,
             tree_error_offset,
         )
@@ -3222,7 +3222,7 @@ unsafe extern "C" fn dom_saveHTML_write_string_len(
         );
         let mut codepoints_ref: *const lxb_codepoint_t = (*output).codepoints;
         let mut codepoints_end: *const lxb_codepoint_t = codepoints_ref
-            .offset(lxb_encoding_decode_buf_used((*output).decode) as isize);
+            .offset(lxb_encoding_decode_buf_used(&*((*output).decode)) as isize);
         loop {
             encode_status = (*(*output).encoding_data)
                 .encode
@@ -3236,19 +3236,19 @@ unsafe extern "C" fn dom_saveHTML_write_string_len(
                 )(
                 (*output).output_data,
                 (*output).encoding_output as *const ::core::ffi::c_char,
-                lxb_encoding_encode_buf_used((*output).encode),
+                lxb_encoding_encode_buf_used(&*((*output).encode)),
             ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
             {
                 return FAILURE;
             }
-            lxb_encoding_encode_buf_used_set((*output).encode, 0 as size_t);
+            lxb_encoding_encode_buf_used_set(&mut *((*output).encode), 0 as size_t);
             if !(encode_status
                 == LXB_STATUS_SMALL_BUFFER as ::core::ffi::c_int as lxb_status_t)
             {
                 break;
             }
         }
-        lxb_encoding_decode_buf_used_set((*output).decode, 0 as size_t);
+        lxb_encoding_decode_buf_used_set(&mut *((*output).decode), 0 as size_t);
         if !(decode_status
             == LXB_STATUS_SMALL_BUFFER as ::core::ffi::c_int as lxb_status_t)
         {
@@ -3388,7 +3388,7 @@ unsafe fn dom_common_save(
         return FAILURE;
     }
     lxb_encoding_decode_finish(&raw mut decode);
-    if lxb_encoding_decode_buf_used(&raw mut decode) != 0 {
+    if lxb_encoding_decode_buf_used(&decode) != 0 {
         let mut codepoints_ref: *const lxb_codepoint_t = &raw mut codepoints
             as *mut lxb_codepoint_t as *const lxb_codepoint_t;
         (*encoding_data)
@@ -3398,7 +3398,7 @@ unsafe fn dom_common_save(
             )(
             &raw mut encode,
             &raw mut codepoints_ref,
-            codepoints_ref.offset(lxb_encoding_decode_buf_used(&raw mut decode) as isize),
+            codepoints_ref.offset(lxb_encoding_decode_buf_used(&decode) as isize),
         );
         if ((*output_ctx)
             .write_output
@@ -3407,7 +3407,7 @@ unsafe fn dom_common_save(
             )(
             (*output_ctx).output_data,
             &raw mut encoding_output as *mut lxb_char_t as *const ::core::ffi::c_char,
-            lxb_encoding_encode_buf_used(&raw mut encode),
+            lxb_encoding_encode_buf_used(&encode),
         ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
@@ -3415,7 +3415,7 @@ unsafe fn dom_common_save(
         }
     }
     lxb_encoding_encode_finish(&raw mut encode);
-    if lxb_encoding_encode_buf_used(&raw mut encode) != 0 {
+    if lxb_encoding_encode_buf_used(&encode) != 0 {
         if ((*output_ctx)
             .write_output
             .expect(
@@ -3423,7 +3423,7 @@ unsafe fn dom_common_save(
             )(
             (*output_ctx).output_data,
             &raw mut encoding_output as *mut lxb_char_t as *const ::core::ffi::c_char,
-            lxb_encoding_encode_buf_used(&raw mut encode),
+            lxb_encoding_encode_buf_used(&encode),
         ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
@@ -4033,17 +4033,12 @@ unsafe fn lxb_encoding_encode_finish(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[inline]
-unsafe fn lxb_encoding_encode_buf_used_set(
-    mut encode: *mut lxb_encoding_encode_t,
-    mut buffer_used: size_t,
-) {
-    (*encode).buffer_used = buffer_used;
+fn lxb_encoding_encode_buf_used_set(encode: &mut lxb_encoding_encode_t, mut buffer_used: size_t) {
+    encode.buffer_used = buffer_used;
 }
 #[inline]
-unsafe fn lxb_encoding_encode_buf_used(
-    mut encode: *mut lxb_encoding_encode_t,
-) -> size_t {
-    return (*encode).buffer_used;
+fn lxb_encoding_encode_buf_used(encode: &lxb_encoding_encode_t) -> size_t {
+    return encode.buffer_used;
 }
 #[inline]
 unsafe fn lxb_encoding_encode_replace_set(
@@ -4125,17 +4120,12 @@ unsafe fn lxb_encoding_decode_finish(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[inline]
-unsafe fn lxb_encoding_decode_buf_used_set(
-    mut decode: *mut lxb_encoding_decode_t,
-    mut buffer_used: size_t,
-) {
-    (*decode).buffer_used = buffer_used;
+fn lxb_encoding_decode_buf_used_set(decode: &mut lxb_encoding_decode_t, mut buffer_used: size_t) {
+    decode.buffer_used = buffer_used;
 }
 #[inline]
-unsafe fn lxb_encoding_decode_buf_used(
-    mut decode: *mut lxb_encoding_decode_t,
-) -> size_t {
-    return (*decode).buffer_used;
+fn lxb_encoding_decode_buf_used(decode: &lxb_encoding_decode_t) -> size_t {
+    return decode.buffer_used;
 }
 #[inline]
 unsafe fn lxb_encoding_decode_replace_set(

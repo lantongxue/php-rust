@@ -768,12 +768,12 @@ use php_zend_helpers::zval_ptr_dtor_str;
 
 pub const PHP_URI_PARSER_WHATWG: [::core::ffi::c_char; 15] = { const __S: &[u8; 15] = b"Uri\\WhatWg\\Url\0"; let mut __a = [0 as ::core::ffi::c_char; 15]; let mut __i = 0usize; while __i < 15 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline]
-unsafe fn lexbor_array_obj_length(mut array: *mut lexbor_array_obj_t) -> size_t {
-    return (*array).length;
+fn lexbor_array_obj_length(array: &lexbor_array_obj_t) -> size_t {
+    return array.length;
 }
 #[inline]
 unsafe fn lexbor_plog_length(mut plog: *mut lexbor_plog_t) -> size_t {
-    return lexbor_array_obj_length(&raw mut (*plog).list);
+    return lexbor_array_obj_length(&(*plog).list);
 }
 static mut lexbor_mraw: lexbor_mraw_t = lexbor_mraw_t {
     mem: ::core::ptr::null::<lexbor_mem_t>() as *mut lexbor_mem_t,
