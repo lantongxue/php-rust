@@ -9,6 +9,7 @@
 //! stay small.
 
 pub mod ext_mysqlnd_mysqlnd_alloc;
+pub mod mysqlnd_core;
 pub mod ext_mysqlnd_mysqlnd_auth;
 pub mod ext_mysqlnd_mysqlnd_block_alloc;
 pub mod ext_mysqlnd_mysqlnd_charset;

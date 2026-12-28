@@ -3553,7 +3553,7 @@ pub unsafe extern "C" fn mysqlnd_cset_escape_quotes(
                 *fresh2 = *fresh1;
             }
             escapestr = escapestr.offset(-1);
-        } else if *escapestr as ::core::ffi::c_int == '\'' as i32 {
+        } else if crate::mysqlnd_core::quote_doubles(*escapestr as u8) {
             let fresh3 = newstr;
             newstr = newstr.offset(1);
             *fresh3 = '\'' as i32 as ::core::ffi::c_char;
@@ -3626,24 +3626,8 @@ pub unsafe extern "C" fn mysqlnd_cset_escape_slashes(
         match current_block_25 {
             12800627514080957624 => {
                 if php_zend_type_core::value_is_zero(esc) {
-                    match *escapestr as ::core::ffi::c_int {
-                        0 => {
-                            esc = '0' as i32 as ::core::ffi::c_char;
-                        }
-                        10 => {
-                            esc = 'n' as i32 as ::core::ffi::c_char;
-                        }
-                        13 => {
-                            esc = 'r' as i32 as ::core::ffi::c_char;
-                        }
-                        92 | 39 | 34 => {
-                            esc = *escapestr;
-                        }
-                        26 => {
-                            esc = 'Z' as i32 as ::core::ffi::c_char;
-                        }
-                        _ => {}
-                    }
+                    esc = crate::mysqlnd_core::slash_escape(*escapestr as u8)
+                        as ::core::ffi::c_char;
                 }
                 if php_zend_type_core::value_is_nonzero(esc) {
                     let fresh9 = newstr;
