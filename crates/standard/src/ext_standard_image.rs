@@ -669,25 +669,12 @@ pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
 use php_zend_helpers::add_assoc_long;
 
-#[inline(always)]
-unsafe extern "C" fn add_assoc_str(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut str: *mut zend_string,
-) {
-    add_assoc_str_ex(arg, key, strlen(key), str);
-}
+use php_zend_helpers::add_assoc_str;
+
 use php_zend_helpers::add_assoc_string;
 
-#[inline(always)]
-unsafe extern "C" fn add_assoc_stringl(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut str: *const ::core::ffi::c_char,
-    mut length: size_t,
-) {
-    add_assoc_stringl_ex(arg, key, strlen(key), str, length);
-}
+use php_zend_helpers::add_assoc_stringl;
+
 use php_zend_helpers::zend_str_has_nul_byte;
 
 #[inline(always)]
@@ -771,19 +758,8 @@ unsafe extern "C" fn zend_hash_index_add_ptr(
     zv = zend_hash_index_add(ht, h, &raw mut tmp);
     return if php_zend_type_core::ptr_is_present(zv.is_null()) { (*zv).value.ptr } else { NULL };
 }
-#[inline(always)]
-unsafe extern "C" fn zend_hash_index_find_ptr(
-    mut ht: *const HashTable,
-    mut h: zend_ulong,
-) -> *mut ::core::ffi::c_void {
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    zv = zend_hash_index_find(ht, h);
-    if php_zend_type_core::ptr_is_present(zv.is_null()) {
-        return (*zv).value.ptr;
-    } else {
-        return NULL;
-    };
-}
+use php_zend_helpers::zend_hash_index_find_ptr;
+
 pub const CONST_PERSISTENT: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 pub const PHP_STREAM_FREE_CALL_DTOR: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

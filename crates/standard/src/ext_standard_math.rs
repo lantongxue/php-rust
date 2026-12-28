@@ -576,15 +576,8 @@ unsafe extern "C" fn zend_safe_addmult(
 }
 use php_zend_helpers::instanceof_function;
 
-#[inline(always)]
-unsafe extern "C" fn zval_get_double(mut op: *const zval) -> ::core::ffi::c_double {
-    return if (zval_get_type(op) as ::core::ffi::c_int == 5 as ::core::ffi::c_int)
-    {
-        (*op).value.dval
-    } else {
-        zval_get_double_func(op)
-    };
-}
+use php_zend_helpers::zval_get_double;
+
 #[no_mangle]
 pub static mut rounding_mode_ce: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;

@@ -1037,10 +1037,8 @@ use php_zend_helpers::zend_gc_set_refcount;
 
 use php_zend_helpers::zend_gc_delref;
 
-#[inline(always)]
-unsafe extern "C" fn zval_refcount_p(mut pz: *const zval) -> uint32_t {
-    return zend_gc_refcount(&raw mut (*(*pz).value.counted).gc);
-}
+use php_zend_helpers::zval_refcount_p;
+
 use php_zend_helpers::zval_delref_p;
 
 pub const ZEND_USER_FUNCTION: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
@@ -1061,18 +1059,8 @@ use php_zend_helpers::zend_string_alloc;
 
 use php_zend_helpers::zend_string_init;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_free(mut s: *mut zend_string) {
-    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        if zval_gc_flags((*s).gc.u.type_info)
-            & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
-        {
-            free(s as *mut ::core::ffi::c_void);
-        } else {
-            _efree(s as *mut ::core::ffi::c_void);
-        };
-    }
-}
+use php_zend_helpers::zend_string_free;
+
 use php_zend_helpers::zend_string_efree;
 
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)

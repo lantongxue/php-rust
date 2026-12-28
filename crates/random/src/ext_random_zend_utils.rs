@@ -221,14 +221,8 @@ pub struct _php_random_bytes_insecure_state_for_zend {
     pub xoshiro256starstar_state: php_random_status_state_xoshiro256starstar,
 }
 pub type php_random_bytes_insecure_state_for_zend = _php_random_bytes_insecure_state_for_zend;
-#[inline(always)]
-unsafe extern "C" fn zend_mempcpy(
-    mut dest: *mut ::core::ffi::c_void,
-    mut src: *const ::core::ffi::c_void,
-    mut n: size_t,
-) -> *mut ::core::ffi::c_void {
-    return mempcpy(dest, src, n);
-}
+use php_zend_helpers::zend_mempcpy;
+
 #[no_mangle]
 pub unsafe extern "C" fn php_random_bytes_insecure_for_zend(
     mut opaque_state: *mut zend_random_bytes_insecure_state,

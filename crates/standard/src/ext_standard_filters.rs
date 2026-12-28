@@ -491,14 +491,8 @@ use php_zend_helpers::zend_gc_delref;
 
 use php_zend_helpers::zend_string_release_ex;
 
-#[inline(always)]
-unsafe extern "C" fn zend_mempcpy(
-    mut dest: *mut ::core::ffi::c_void,
-    mut src: *const ::core::ffi::c_void,
-    mut n: size_t,
-) -> *mut ::core::ffi::c_void {
-    return mempcpy(dest, src, n);
-}
+use php_zend_helpers::zend_mempcpy;
+
 use php_zend_helpers::zval_get_long;
 
 use php_zend_helpers::zval_get_tmp_string;

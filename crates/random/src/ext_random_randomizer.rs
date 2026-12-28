@@ -531,57 +531,12 @@ use php_zend_helpers::zend_parse_arg_str_ex;
 
 use php_zend_helpers::zend_parse_arg_str;
 
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_array(
-    mut arg: *mut zval,
-    mut dest: *mut *mut zval,
-    mut check_null: bool,
-    mut or_object: bool,
-) -> bool {
-    if (zval_get_type(arg) as ::core::ffi::c_int == 7 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-        || php_zend_type_core::value_is_nonzero(or_object as ::core::ffi::c_int)
-            && (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-    {
-        *dest = arg;
-    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-    {
-        *dest = ::core::ptr::null_mut::<zval>();
-    } else {
-        return false;
-    }
-    return true;
-}
+use php_zend_helpers::zend_parse_arg_array;
+
 use php_zend_helpers::zend_parse_arg_array_ht;
 
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_object(
-    mut arg: *mut zval,
-    mut dest: *mut *mut zval,
-    mut ce: *mut zend_class_entry,
-    mut check_null: bool,
-) -> bool {
-    if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-        && (php_zend_type_core::ptr_is_absent(ce.is_null())
-            || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
-                != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
-                as ::core::ffi::c_long
-                != 0)
-    {
-        *dest = arg;
-    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-    {
-        *dest = ::core::ptr::null_mut::<zval>();
-    } else {
-        return false;
-    }
-    return true;
-}
+use php_zend_helpers::zend_parse_arg_object;
+
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_obj(
     mut arg: *const zval,

@@ -643,24 +643,8 @@ use php_zend_helpers::add_assoc_long;
 
 use php_zend_helpers::add_assoc_zval;
 
-#[inline(always)]
-unsafe extern "C" fn add_index_zval(
-    mut arg: *mut zval,
-    mut index: zend_ulong,
-    mut value: *mut zval,
-) -> zend_result {
-    return (if !zend_hash_index_update(
-        (*arg).value.arr as *mut HashTable,
-        index,
-        value as *mut zval,
-    )
-    .is_null()
-    {
-        SUCCESS as ::core::ffi::c_int
-    } else {
-        FAILURE as ::core::ffi::c_int
-    }) as zend_result;
-}
+use php_zend_helpers::add_index_zval;
+
 pub const ZPP_ERROR_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZPP_ERROR_FAILURE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZPP_ERROR_WRONG_ARG: ::core::ffi::c_int = 9 as ::core::ffi::c_int;

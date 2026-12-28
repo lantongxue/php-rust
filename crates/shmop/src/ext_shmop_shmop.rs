@@ -497,34 +497,8 @@ use php_zend_helpers::zend_string_safe_falloc;
 
 use php_zend_helpers::zend_string_init;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_finit(
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-    mut persistent: bool,
-    mut fallible: bool,
-) -> *mut zend_string {
-    let mut ret: *mut zend_string = zend_string_safe_falloc(
-        len,
-        1 as size_t,
-        0 as size_t,
-        persistent,
-        fallible,
-    );
-    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
-    {
-        return ::core::ptr::null_mut::<zend_string>();
-    }
-    memcpy(
-        &raw mut (*ret).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
-        str as *const ::core::ffi::c_void,
-        len,
-    );
-    *(&raw mut (*ret).val as *mut ::core::ffi::c_char).offset(len as isize) = '\0' as i32
-        as ::core::ffi::c_char;
-    return ret;
-}
+use php_zend_helpers::zend_string_finit;
+
 use php_zend_helpers::zend_hash_str_find_ptr;
 
 use php_zend_helpers::zend_object_release;

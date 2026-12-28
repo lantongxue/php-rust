@@ -575,24 +575,8 @@ unsafe extern "C" fn zend_object_is_lazy(mut obj: *const zend_object) -> bool {
 unsafe extern "C" fn zend_lazy_object_must_init(mut obj: *const zend_object) -> bool {
     return zend_object_is_lazy(obj);
 }
-#[inline(always)]
-unsafe extern "C" fn add_index_zval(
-    mut arg: *mut zval,
-    mut index: zend_ulong,
-    mut value: *mut zval,
-) -> zend_result {
-    return (if !zend_hash_index_update(
-        (*arg).value.arr as *mut HashTable,
-        index,
-        value as *mut zval,
-    )
-    .is_null()
-    {
-        SUCCESS as ::core::ffi::c_int
-    } else {
-        FAILURE as ::core::ffi::c_int
-    }) as zend_result;
-}
+use php_zend_helpers::add_index_zval;
+
 use php_zend_helpers::zend_string_forget_hash_val;
 
 use php_zend_helpers::zend_string_falloc;
@@ -674,26 +658,10 @@ use php_zend_helpers::smart_str_0;
 
 use php_zend_helpers::smart_str_trim_to_size_ex;
 
-#[inline(always)]
-unsafe extern "C" fn smart_str_extract_ex(
-    mut str: *mut smart_str,
-    mut persistent: bool,
-) -> *mut zend_string {
-    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
-        let mut res: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-        smart_str_0(str);
-        smart_str_trim_to_size_ex(str, persistent);
-        res = (*str).s;
-        (*str).s = ::core::ptr::null_mut::<zend_string>();
-        return res;
-    } else {
-        return zend_empty_string as *mut zend_string;
-    };
-}
-#[inline(always)]
-unsafe extern "C" fn smart_str_extract(mut dest: *mut smart_str) -> *mut zend_string {
-    return smart_str_extract_ex(dest, false_0 != 0);
-}
+use php_zend_helpers::smart_str_extract_ex;
+
+use php_zend_helpers::smart_str_extract;
+
 use php_zend_helpers::smart_str_appendc_ex;
 
 use php_zend_helpers::smart_str_appendc;

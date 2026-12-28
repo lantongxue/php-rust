@@ -563,29 +563,8 @@ use php_zend_helpers::zend_parse_arg_str;
 
 use php_zend_helpers::zend_parse_arg_path_str;
 
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_path(
-    mut arg: *mut zval,
-    mut dest: *mut *mut ::core::ffi::c_char,
-    mut dest_len: *mut size_t,
-    mut check_null: bool,
-    mut arg_num: uint32_t,
-) -> bool {
-    let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if !zend_parse_arg_path_str(arg, &raw mut str, check_null, arg_num) {
-        return false;
-    }
-    if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && php_zend_type_core::ptr_is_absent(str.is_null())
-    {
-        *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
-        *dest_len = 0 as size_t;
-    } else {
-        *dest = &raw mut (*str).val as *mut ::core::ffi::c_char;
-        *dest_len = (*str).len;
-    }
-    return true;
-}
+use php_zend_helpers::zend_parse_arg_path;
+
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_array_ht_or_str(
     mut arg: *mut zval,
@@ -617,19 +596,8 @@ unsafe extern "C" fn zend_parse_arg_array_ht_or_str(
 }
 pub const PHP_EOL: [::core::ffi::c_char; 2] =
     unsafe { ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"\n\0") };
-#[inline(always)]
-unsafe extern "C" fn zend_string_free(mut s: *mut zend_string) {
-    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        if zval_gc_flags((*s).gc.u.type_info)
-            & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
-            != 0
-        {
-            free(s as *mut ::core::ffi::c_void);
-        } else {
-            _efree(s as *mut ::core::ffi::c_void);
-        };
-    }
-}
+use php_zend_helpers::zend_string_free;
+
 use php_zend_helpers::zend_string_release_ex;
 
 use php_zend_helpers::zend_string_equals_cstr;
@@ -655,27 +623,14 @@ use php_zend_helpers::smart_str_fappendl_ex;
 
 use php_zend_helpers::smart_str_appendl_ex;
 
-#[inline(always)]
-unsafe extern "C" fn smart_str_append_ex(
-    mut dest: *mut smart_str,
-    mut src: *const zend_string,
-    mut persistent: bool,
-) {
-    smart_str_appendl_ex(
-        dest,
-        &raw const (*src).val as *const ::core::ffi::c_char,
-        (*src).len,
-        persistent,
-    );
-}
+use php_zend_helpers::smart_str_append_ex;
+
 use php_zend_helpers::smart_str_appendl;
 
 use php_zend_helpers::smart_str_appends;
 
-#[inline(always)]
-unsafe extern "C" fn smart_str_append(mut dest: *mut smart_str, mut src: *const zend_string) {
-    smart_str_append_ex(dest, src, php_zend_type_core::value_is_nonzero(false_0));
-}
+use php_zend_helpers::smart_str_append;
+
 unsafe fn mail_string_slice<'a>(str: *const zend_string) -> &'a [u8] {
     if php_zend_type_core::value_is_zero((*str).len) {
         &[]

@@ -881,48 +881,10 @@ use php_zend_helpers::zend_string_safe_falloc;
 
 use php_zend_helpers::zend_string_init;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_finit(
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-    mut persistent: bool,
-    mut fallible: bool,
-) -> *mut zend_string {
-    let mut ret: *mut zend_string = zend_string_safe_falloc(
-        len,
-        1 as size_t,
-        0 as size_t,
-        persistent,
-        fallible,
-    );
-    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
-    {
-        return ::core::ptr::null_mut::<zend_string>();
-    }
-    memcpy(
-        &raw mut (*ret).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
-        str as *const ::core::ffi::c_void,
-        len,
-    );
-    *(&raw mut (*ret).val as *mut ::core::ffi::c_char).offset(len as isize) = '\0' as i32
-        as ::core::ffi::c_char;
-    return ret;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_string_finit_fast(
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-    mut fallible: bool,
-) -> *mut zend_string {
-    if len > 1 as size_t {
-        return zend_string_finit(str, len, false, fallible)
-    } else if php_zend_type_core::value_is_zero(len) {
-        return zend_empty_string
-    } else {
-        return zend_one_char_string[*str as zend_uchar as usize]
-    };
-}
+use php_zend_helpers::zend_string_finit;
+
+use php_zend_helpers::zend_string_finit_fast;
+
 use php_zend_helpers::zend_string_copy;
 
 use php_zend_helpers::zend_string_release;
@@ -931,29 +893,16 @@ use php_zend_helpers::zend_string_release_ex;
 
 use php_zend_helpers::zend_hash_exists;
 
-#[inline(always)]
-unsafe extern "C" fn zend_array_release(mut array: *mut zend_array) {
-    if php_zend_type_core::flags_are_clear(zval_gc_flags((*array).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
-        if zend_gc_delref(&raw mut (*array).gc) == 0 as uint32_t {
-            zend_array_destroy(array as *mut HashTable);
-        }
-    }
-}
+use php_zend_helpers::zend_array_release;
+
 use php_zend_helpers::zend_hash_find_ptr;
 
 use php_zend_helpers::zval_ptr_dtor_str;
 
 use php_zend_helpers::zval_get_long;
 
-#[inline(always)]
-unsafe extern "C" fn zval_get_string(mut op: *mut zval) -> *mut zend_string {
-    return if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-    {
-        zend_string_copy((*op).value.str_0 as *mut zend_string) as *mut zend_string
-    } else {
-        zval_get_string_func(op)
-    };
-}
+use php_zend_helpers::zval_get_string;
+
 pub const ZEND_UNCOMPARABLE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 use php_zend_helpers::zend_object_properties_size;
 

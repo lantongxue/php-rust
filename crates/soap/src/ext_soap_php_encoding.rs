@@ -903,39 +903,12 @@ unsafe extern "C" fn is_numeric_string(
 }
 use php_zend_helpers::zval_get_long;
 
-#[inline(always)]
-unsafe extern "C" fn zval_get_double(mut op: *const zval) -> ::core::ffi::c_double {
-    return if (zval_get_type(op) as ::core::ffi::c_int == 5 as ::core::ffi::c_int)
-    {
-        (*op).value.dval
-    } else {
-        zval_get_double_func(op)
-    };
-}
-#[inline(always)]
-unsafe extern "C" fn zend_print_ulong_to_buf(
-    mut buf: *mut ::core::ffi::c_char,
-    mut num: zend_ulong,
-) -> *mut ::core::ffi::c_char {
-    // pure-Rust line: logic in forbid php-zend-numeric-core.
-    let (buf_digits, start) = php_zend_numeric_core::print_ulong_to_buf(num);
-    let len = 21 - start;
-    let res = buf.offset(-((len - 1) as isize));
-    ::core::ptr::copy_nonoverlapping(buf_digits[start..].as_ptr(), res as *mut u8, len);
-    return res;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_print_long_to_buf(
-    mut buf: *mut ::core::ffi::c_char,
-    mut num: zend_long,
-) -> *mut ::core::ffi::c_char {
-    // pure-Rust line: logic in forbid php-zend-numeric-core.
-    let (buf_digits, start) = php_zend_numeric_core::print_long_to_buf(num);
-    let len = 21 - start;
-    let res = buf.offset(-((len - 1) as isize));
-    ::core::ptr::copy_nonoverlapping(buf_digits[start..].as_ptr(), res as *mut u8, len);
-    return res;
-}
+use php_zend_helpers::zval_get_double;
+
+use php_zend_helpers::zend_print_ulong_to_buf;
+
+use php_zend_helpers::zend_print_long_to_buf;
+
 use php_zend_helpers::zend_object_release;
 
 use php_zend_helpers::zend_string_falloc;
@@ -1015,15 +988,8 @@ use php_zend_helpers::zend_hash_find_ptr;
 
 use php_zend_helpers::zend_hash_str_find_ptr;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_index_find_ptr(
-    mut ht: *const HashTable,
-    mut h: zend_ulong,
-) -> *mut ::core::ffi::c_void {
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    zv = zend_hash_index_find(ht, h);
-    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
-}
+use php_zend_helpers::zend_hash_index_find_ptr;
+
 #[inline(always)]
 unsafe extern "C" fn zend_hash_find_deref(
     mut ht: *const HashTable,
@@ -1165,19 +1131,8 @@ use php_zend_helpers::smart_str_fappendl_ex;
 
 use php_zend_helpers::smart_str_appendl_ex;
 
-#[inline(always)]
-unsafe extern "C" fn smart_str_append_ex(
-    mut dest: *mut smart_str,
-    mut src: *const zend_string,
-    mut persistent: bool,
-) {
-    smart_str_appendl_ex(
-        dest,
-        &raw const (*src).val as *const ::core::ffi::c_char,
-        (*src).len,
-        persistent,
-    );
-}
+use php_zend_helpers::smart_str_append_ex;
+
 #[inline(always)]
 unsafe extern "C" fn smart_str_append_smart_str_ex(
     mut dest: *mut smart_str,
@@ -1188,51 +1143,16 @@ unsafe extern "C" fn smart_str_append_smart_str_ex(
         smart_str_append_ex(dest, (*src).s, persistent);
     }
 }
-#[inline(always)]
-unsafe extern "C" fn smart_str_append_long_ex(
-    mut dest: *mut smart_str,
-    mut num: zend_long,
-    mut persistent: bool,
-) {
-    let mut buf: [::core::ffi::c_char; 32] = [0; 32];
-    let mut result: *mut ::core::ffi::c_char = zend_print_long_to_buf(
-        (&raw mut buf as *mut ::core::ffi::c_char)
-            .offset(
-                ::core::mem::size_of::<[::core::ffi::c_char; 32]>() as usize as isize,
-            )
-            .offset(-(1 as ::core::ffi::c_int as isize)),
-        num,
-    );
-    smart_str_appendl_ex(
-        dest,
-        result,
-        (&raw mut buf as *mut ::core::ffi::c_char)
-            .offset(
-                ::core::mem::size_of::<[::core::ffi::c_char; 32]>() as usize as isize,
-            )
-            .offset(-(1 as ::core::ffi::c_int as isize))
-            .offset_from(result) as ::core::ffi::c_long as size_t,
-        persistent,
-    );
-}
-#[inline(always)]
-unsafe extern "C" fn smart_str_append_long(
-    mut dest: *mut smart_str,
-    mut num: zend_long,
-) {
-    smart_str_append_long_ex(dest, num, false_0 != 0);
-}
+use php_zend_helpers::smart_str_append_long_ex;
+
+use php_zend_helpers::smart_str_append_long;
+
 use php_zend_helpers::smart_str_appendl;
 
 use php_zend_helpers::smart_str_appends;
 
-#[inline(always)]
-unsafe extern "C" fn smart_str_append(
-    mut dest: *mut smart_str,
-    mut src: *const zend_string,
-) {
-    smart_str_append_ex(dest, src, false_0 != 0);
-}
+use php_zend_helpers::smart_str_append;
+
 use php_zend_helpers::smart_str_appendc;
 
 #[inline(always)]

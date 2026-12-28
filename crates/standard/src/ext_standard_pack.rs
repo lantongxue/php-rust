@@ -523,78 +523,12 @@ use php_zend_helpers::zend_string_safe_falloc;
 
 use php_zend_helpers::zend_string_init;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_finit(
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-    mut persistent: bool,
-    mut fallible: bool,
-) -> *mut zend_string {
-    let mut ret: *mut zend_string = zend_string_safe_falloc(
-        len,
-        1 as size_t,
-        0 as size_t,
-        persistent,
-        fallible,
-    );
-    let mut current_block_1: u64;
-    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
-    {
-        current_block_1 = 792017965103506125;
-    } else {
-        current_block_1 = 6239978542346980191;
-    }
-    match current_block_1 {
-        6239978542346980191 => {}
-        _ => return ::core::ptr::null_mut::<zend_string>(),
-    }
-    memcpy(
-        &raw mut (*ret).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
-        str as *const ::core::ffi::c_void,
-        len,
-    );
-    *(&raw mut (*ret).val as *mut ::core::ffi::c_char).offset(len as isize) = '\0' as i32
-        as ::core::ffi::c_char;
-    return ret;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_string_finit_fast(
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-    mut fallible: bool,
-) -> *mut zend_string {
-    let mut current_block_6: u64;
-    if len > 1 as size_t {
-        current_block_6 = 18088007599891946824;
-    } else {
-        current_block_6 = 9188997750422900590;
-    }
-    match current_block_6 {
-        9188997750422900590 => {
-            let mut current_block_5: u64;
-            if php_zend_type_core::value_is_zero(len) {
-                current_block_5 = 6239978542346980191;
-            } else {
-                current_block_5 = 16559507199688588974;
-            }
-            match current_block_5 {
-                16559507199688588974 => {
-                    return zend_one_char_string[*str as zend_uchar as usize];
-                }
-                _ => return zend_empty_string,
-            }
-        }
-        _ => return zend_string_finit(str, len, false, fallible),
-    };
-}
-#[inline(always)]
-unsafe extern "C" fn zend_string_init_fast(
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-) -> *mut zend_string {
-    return zend_string_finit_fast(str, len, php_zend_type_core::value_is_nonzero(false_0));
-}
+use php_zend_helpers::zend_string_finit;
+
+use php_zend_helpers::zend_string_finit_fast;
+
+use php_zend_helpers::zend_string_init_fast;
+
 use php_zend_helpers::zend_string_release_ex;
 
 use php_zend_helpers::_zend_handle_numeric_str;
@@ -623,15 +557,8 @@ unsafe extern "C" fn zend_symtable_update(
 }
 use php_zend_helpers::zval_get_long;
 
-#[inline(always)]
-unsafe extern "C" fn zval_get_double(mut op: *const zval) -> ::core::ffi::c_double {
-    return if (zval_get_type(op) as ::core::ffi::c_int == 5 as ::core::ffi::c_int)
-    {
-        (*op).value.dval
-    } else {
-        zval_get_double_func(op)
-    };
-}
+use php_zend_helpers::zval_get_double;
+
 use php_zend_helpers::zval_get_tmp_string;
 
 use php_zend_helpers::zend_tmp_string_release;
@@ -650,18 +577,8 @@ unsafe extern "C" fn try_convert_to_string(mut op: *mut zval) -> bool {
     }
     return _try_convert_to_string(op);
 }
-#[inline(always)]
-unsafe extern "C" fn zend_print_ulong_to_buf(
-    mut buf: *mut ::core::ffi::c_char,
-    mut num: zend_ulong,
-) -> *mut ::core::ffi::c_char {
-    // pure-Rust line: logic in forbid php-zend-numeric-core.
-    let (buf_digits, start) = php_zend_numeric_core::print_ulong_to_buf(num);
-    let len = 21 - start;
-    let res = buf.offset(-((len - 1) as isize));
-    ::core::ptr::copy_nonoverlapping(buf_digits[start..].as_ptr(), res as *mut u8, len);
-    return res;
-}
+use php_zend_helpers::zend_print_ulong_to_buf;
+
 pub const MACHINE_LITTLE_ENDIAN: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 unsafe extern "C" fn php_pack(
     mut val: *const zval,

@@ -450,15 +450,8 @@ use php_zend_helpers::zend_string_alloc;
 
 use php_zend_helpers::zend_string_safe_falloc;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_safe_alloc(
-    mut n: size_t,
-    mut m: size_t,
-    mut l: size_t,
-    mut persistent: bool,
-) -> *mut zend_string {
-    return zend_string_safe_falloc(n, m, l, persistent, php_zend_type_core::value_is_nonzero(false_0));
-}
+use php_zend_helpers::zend_string_safe_alloc;
+
 use php_zend_helpers::zend_string_efree;
 
 // Pure-Rust line: scalar encode/decode logic lives in the
