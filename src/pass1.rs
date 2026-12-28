@@ -541,7 +541,7 @@ use php_zend_helpers::zend_memnstr;
 pub const ZEND_OPTIMIZER_PASS_15: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 14 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-unsafe extern "C" fn replace_by_const_or_qm_assign(
+unsafe fn replace_by_const_or_qm_assign(
     mut op_array: *mut zend_op_array,
     mut opline: *mut zend_op,
     mut result: *mut zval,

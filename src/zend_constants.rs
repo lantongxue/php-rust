@@ -923,7 +923,7 @@ pub unsafe extern "C" fn zend_register_string_constant(
         module_number,
     );
 }
-unsafe extern "C" fn zend_get_halt_offset_constant(
+unsafe fn zend_get_halt_offset_constant(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
 ) -> *mut zend_constant {
@@ -1510,7 +1510,7 @@ pub unsafe extern "C" fn zend_get_constant_ex(
     }
     return &raw mut (*c).value;
 }
-unsafe extern "C" fn zend_hash_add_constant(
+unsafe fn zend_hash_add_constant(
     mut ht: *mut HashTable,
     mut key: *mut zend_string,
     mut c: *mut zend_constant,
@@ -1744,7 +1744,7 @@ pub const ZEND_MM_MAX_LARGE_SIZE: size_t =
     ZEND_MM_CHUNK_SIZE.wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-unsafe extern "C" fn register_zend_constants_symbols(mut module_number: ::core::ffi::c_int) {
+unsafe fn register_zend_constants_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_long_constant(
         b"E_ERROR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t).wrapping_sub(1 as size_t),

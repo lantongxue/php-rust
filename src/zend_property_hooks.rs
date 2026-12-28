@@ -410,7 +410,7 @@ pub const HASH_FLAG_HAS_EMPTY_IND: ::core::ffi::c_int =
 use php_zend_helpers::zend_hash_has_more_elements_ex;
 
 #[inline(always)]
-unsafe extern "C" fn zend_hash_has_more_elements(mut ht: *const HashTable) -> zend_result {
+unsafe fn zend_hash_has_more_elements(mut ht: *const HashTable) -> zend_result {
     return zend_hash_has_more_elements_ex(ht, &raw const (*ht).nInternalPointer);
 }
 use php_zend_helpers::zend_hash_move_forward;
@@ -431,7 +431,7 @@ use php_zend_helpers::zend_get_gc_buffer_add_zval;
 
 use php_zend_helpers::zend_get_gc_buffer_use;
 
-unsafe extern "C" fn zho_find_dynamic_prop_offset(mut properties: *mut zend_array) -> uint32_t {
+unsafe fn zho_find_dynamic_prop_offset(mut properties: *mut zend_array) -> uint32_t {
     let mut offset: uint32_t = 0 as uint32_t;
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut __ht: *const HashTable = properties;
@@ -460,7 +460,7 @@ unsafe extern "C" fn zho_find_dynamic_prop_offset(mut properties: *mut zend_arra
     }
     return offset;
 }
-unsafe extern "C" fn zho_build_properties_ex(
+unsafe fn zho_build_properties_ex(
     mut zobj: *mut zend_object,
     mut check_access: bool,
     mut force_ptr: bool,
@@ -844,7 +844,7 @@ pub unsafe extern "C" fn zend_hooked_object_build_properties(
     }
     return zho_build_properties_ex(zobj, false_0 != 0, false_0 != 0, true_0 != 0);
 }
-unsafe extern "C" fn zho_dynamic_it_init(mut hooked_iter: *mut zend_hooked_object_iterator) {
+unsafe fn zho_dynamic_it_init(mut hooked_iter: *mut zend_hooked_object_iterator) {
     let mut zobj: *mut zend_object = (*hooked_iter).it.data.value.obj as *mut zend_object;
     let mut properties: *mut zend_array = (*(*zobj).handlers)
         .get_properties
@@ -857,7 +857,7 @@ unsafe extern "C" fn zho_dynamic_it_init(mut hooked_iter: *mut zend_hooked_objec
         (*hooked_iter).dynamic_prop_offset as HashPosition,
     );
 }
-unsafe extern "C" fn zho_declared_it_fetch_current(mut iter: *mut zend_object_iterator) {
+unsafe fn zho_declared_it_fetch_current(mut iter: *mut zend_object_iterator) {
     let mut hooked_iter: *mut zend_hooked_object_iterator =
         iter as *mut zend_hooked_object_iterator;
     let mut zobj: *mut zend_object = (*iter).data.value.obj as *mut zend_object;
@@ -1073,7 +1073,7 @@ unsafe extern "C" fn zho_declared_it_fetch_current(mut iter: *mut zend_object_it
         }
     };
 }
-unsafe extern "C" fn zho_dynamic_it_fetch_current(mut iter: *mut zend_object_iterator) {
+unsafe fn zho_dynamic_it_fetch_current(mut iter: *mut zend_object_iterator) {
     let mut hooked_iter: *mut zend_hooked_object_iterator =
         iter as *mut zend_hooked_object_iterator;
     let mut properties: *mut zend_array = (*(*iter).data.value.obj).properties as *mut zend_array;
@@ -1210,7 +1210,7 @@ unsafe extern "C" fn zho_dynamic_it_fetch_current(mut iter: *mut zend_object_ite
         (*__z_0).u1.type_info = IS_LONG as uint32_t;
     };
 }
-unsafe extern "C" fn zho_it_fetch_current(mut iter: *mut zend_object_iterator) {
+unsafe fn zho_it_fetch_current(mut iter: *mut zend_object_iterator) {
     let mut hooked_iter: *mut zend_hooked_object_iterator =
         iter as *mut zend_hooked_object_iterator;
     if zval_get_type(&raw mut (*hooked_iter).current_data) as ::core::ffi::c_int != IS_UNDEF {

@@ -1199,7 +1199,7 @@ unsafe extern "C" fn zend_type_list_copy_ctor(
         _list = _list.offset(1);
     }
 }
-unsafe extern "C" fn zend_type_copy_ctor(
+unsafe fn zend_type_copy_ctor(
     type_0: *mut zend_type,
     mut use_arena: bool,
     mut persistent: bool,
@@ -1210,7 +1210,7 @@ unsafe extern "C" fn zend_type_copy_ctor(
         zend_string_addref((*type_0).ptr as *mut zend_string);
     }
 }
-unsafe extern "C" fn zend_duplicate_internal_function(
+unsafe fn zend_duplicate_internal_function(
     mut func: *const zend_function,
     mut ce: *const zend_class_entry,
 ) -> *mut zend_function {
@@ -1316,7 +1316,7 @@ unsafe extern "C" fn zend_duplicate_internal_function(
     return new_function;
 }
 #[inline(always)]
-unsafe extern "C" fn zend_duplicate_function(
+unsafe fn zend_duplicate_function(
     mut func: *mut zend_function,
     mut ce: *const zend_class_entry,
 ) -> *mut zend_function {
@@ -1336,7 +1336,7 @@ unsafe extern "C" fn zend_duplicate_function(
         return func;
     };
 }
-unsafe extern "C" fn do_inherit_parent_constructor(mut ce: *mut zend_class_entry) {
+unsafe fn do_inherit_parent_constructor(mut ce: *mut zend_class_entry) {
     let mut parent: *mut zend_class_entry = (*ce).c2rust_unnamed.parent as *mut zend_class_entry;
     (*ce).c2rust_unnamed_0.create_object = (*parent).c2rust_unnamed_0.create_object;
     if (*ce).get_iterator.is_none() {
@@ -1465,7 +1465,7 @@ unsafe extern "C" fn resolve_class_name(
         return name;
     };
 }
-unsafe extern "C" fn class_visible(mut ce: *const zend_class_entry) -> bool {
+unsafe fn class_visible(mut ce: *const zend_class_entry) -> bool {
     if (*ce).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_CLASS {
         return crate::zend_type_core::flags_are_clear(compiler_globals.compiler_options, ZEND_COMPILE_IGNORE_INTERNAL_CLASSES as uint32_t);
     } else {
@@ -1474,7 +1474,7 @@ unsafe extern "C" fn class_visible(mut ce: *const zend_class_entry) -> bool {
     };
 }
 #[inline(always)]
-unsafe extern "C" fn register_unresolved_class(mut name: *mut zend_string) {
+unsafe fn register_unresolved_class(mut name: *mut zend_string) {
     if crate::zend_type_core::ptr_is_absent(compiler_globals.delayed_autoloads.is_null()) {
         compiler_globals.delayed_autoloads = (if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
@@ -1554,7 +1554,7 @@ unsafe extern "C" fn register_unresolved_class(mut name: *mut zend_string) {
     }
     zend_hash_add_empty_element(compiler_globals.delayed_autoloads, name as *mut zend_string);
 }
-unsafe extern "C" fn lookup_class_ex(
+unsafe fn lookup_class_ex(
     mut scope: *mut zend_class_entry,
     mut name: *mut zend_string,
     mut register_unresolved: bool,
@@ -1606,13 +1606,13 @@ unsafe extern "C" fn lookup_class_ex(
     }
     return ::core::ptr::null_mut::<zend_class_entry>();
 }
-unsafe extern "C" fn lookup_class(
+unsafe fn lookup_class(
     mut scope: *mut zend_class_entry,
     mut name: *mut zend_string,
 ) -> *mut zend_class_entry {
     return lookup_class_ex(scope, name, false_0 != 0);
 }
-unsafe extern "C" fn unlinked_instanceof(
+unsafe fn unlinked_instanceof(
     mut ce1: *const zend_class_entry,
     mut ce2: *const zend_class_entry,
 ) -> bool {
@@ -1668,7 +1668,7 @@ unsafe extern "C" fn unlinked_instanceof(
     }
     return false;
 }
-unsafe extern "C" fn zend_type_permits_self(
+unsafe fn zend_type_permits_self(
     type_0: zend_type,
     mut scope: *const zend_class_entry,
     mut self_0: *mut zend_class_entry,
@@ -1704,7 +1704,7 @@ unsafe extern "C" fn zend_type_permits_self(
     }
     return false;
 }
-unsafe extern "C" fn track_class_dependency(
+unsafe fn track_class_dependency(
     mut ce: *mut zend_class_entry,
     mut class_name: *mut zend_string,
 ) {
@@ -1906,7 +1906,7 @@ unsafe extern "C" fn track_class_dependency(
         ce as *mut ::core::ffi::c_void,
     );
 }
-unsafe extern "C" fn zend_is_intersection_subtype_of_class(
+unsafe fn zend_is_intersection_subtype_of_class(
     mut fe_scope: *mut zend_class_entry,
     fe_type: zend_type,
     mut proto_scope: *mut zend_class_entry,
@@ -1966,7 +1966,7 @@ unsafe extern "C" fn zend_is_intersection_subtype_of_class(
         INHERITANCE_ERROR as ::core::ffi::c_int
     }) as inheritance_status;
 }
-unsafe extern "C" fn get_class_from_type(
+unsafe fn get_class_from_type(
     mut scope: *const zend_class_entry,
     single_type: zend_type,
 ) -> *mut zend_string {
@@ -1975,7 +1975,7 @@ unsafe extern "C" fn get_class_from_type(
     }
     return ::core::ptr::null_mut::<zend_string>();
 }
-unsafe extern "C" fn register_unresolved_classes(
+unsafe fn register_unresolved_classes(
     mut scope: *mut zend_class_entry,
     type_0: zend_type,
 ) {
@@ -2005,7 +2005,7 @@ unsafe extern "C" fn register_unresolved_classes(
         }
     }
 }
-unsafe extern "C" fn zend_is_intersection_subtype_of_type(
+unsafe fn zend_is_intersection_subtype_of_type(
     mut fe_scope: *mut zend_class_entry,
     fe_type: zend_type,
     mut proto_scope: *mut zend_class_entry,
@@ -2227,7 +2227,7 @@ pub unsafe extern "C" fn zend_perform_covariant_type_check(
     register_unresolved_classes(proto_scope, proto_type);
     return INHERITANCE_UNRESOLVED;
 }
-unsafe extern "C" fn zend_do_perform_arg_type_hint_check(
+unsafe fn zend_do_perform_arg_type_hint_check(
     mut fe_scope: *mut zend_class_entry,
     mut fe_arg_info: *mut zend_arg_info,
     mut proto_scope: *mut zend_class_entry,
@@ -2249,7 +2249,7 @@ unsafe extern "C" fn zend_do_perform_arg_type_hint_check(
         (*fe_arg_info).type_0,
     );
 }
-unsafe extern "C" fn zend_do_perform_implementation_check(
+unsafe fn zend_do_perform_implementation_check(
     mut fe: *const zend_function,
     mut fe_scope: *mut zend_class_entry,
     mut proto: *const zend_function,
@@ -2390,7 +2390,7 @@ unsafe extern "C" fn zend_do_perform_implementation_check(
     }
     return status;
 }
-unsafe extern "C" fn zend_append_type_hint(
+unsafe fn zend_append_type_hint(
     mut str: *mut smart_str,
     mut scope: *mut zend_class_entry,
     mut arg_info: *const zend_arg_info,
@@ -2406,7 +2406,7 @@ unsafe extern "C" fn zend_append_type_hint(
         }
     }
 }
-unsafe extern "C" fn zend_get_function_declaration(
+unsafe fn zend_get_function_declaration(
     mut fptr: *const zend_function,
     mut scope: *mut zend_class_entry,
 ) -> *mut zend_string {
@@ -2650,7 +2650,7 @@ unsafe extern "C" fn zend_get_function_declaration(
     return str.s;
 }
 #[inline(always)]
-unsafe extern "C" fn func_filename(mut fn_0: *const zend_function) -> *mut zend_string {
+unsafe fn func_filename(mut fn_0: *const zend_function) -> *mut zend_string {
     return if (*fn_0).common.type_0 as ::core::ffi::c_int == ZEND_USER_FUNCTION {
         (*fn_0).op_array.filename
     } else {
@@ -2658,14 +2658,14 @@ unsafe extern "C" fn func_filename(mut fn_0: *const zend_function) -> *mut zend_
     };
 }
 #[inline(always)]
-unsafe extern "C" fn func_lineno(mut fn_0: *const zend_function) -> uint32_t {
+unsafe fn func_lineno(mut fn_0: *const zend_function) -> uint32_t {
     return if (*fn_0).common.type_0 as ::core::ffi::c_int == ZEND_USER_FUNCTION {
         (*fn_0).op_array.line_start
     } else {
         0 as uint32_t
     };
 }
-unsafe extern "C" fn emit_incompatible_method_error(
+unsafe fn emit_incompatible_method_error(
     mut child: *const zend_function,
     mut child_scope: *mut zend_class_entry,
     mut parent: *const zend_function,
@@ -2743,7 +2743,7 @@ unsafe extern "C" fn emit_incompatible_method_error(
     zend_string_efree(child_prototype as *mut zend_string);
     zend_string_efree(parent_prototype as *mut zend_string);
 }
-unsafe extern "C" fn perform_delayable_implementation_check(
+unsafe fn perform_delayable_implementation_check(
     mut ce: *mut zend_class_entry,
     mut fe: *const zend_function,
     mut fe_scope: *mut zend_class_entry,
@@ -2776,7 +2776,7 @@ pub const ZEND_INHERITANCE_SET_CHILD_PROTO: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int;
 pub const ZEND_INHERITANCE_RESET_CHILD_OVERRIDE: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int;
-unsafe extern "C" fn do_inheritance_check_on_method(
+unsafe fn do_inheritance_check_on_method(
     mut child: *mut zend_function,
     mut child_scope: *mut zend_class_entry,
     mut parent: *mut zend_function,
@@ -3039,7 +3039,7 @@ unsafe extern "C" fn do_inheritance_check_on_method(
     }
     return INHERITANCE_SUCCESS;
 }
-unsafe extern "C" fn do_inherit_method(
+unsafe fn do_inherit_method(
     mut key: *mut zend_string,
     mut parent: *mut zend_function,
     mut ce: *mut zend_class_entry,
@@ -3088,7 +3088,7 @@ unsafe extern "C" fn do_inherit_method(
         }
     };
 }
-unsafe extern "C" fn full_property_types_compatible(
+unsafe fn full_property_types_compatible(
     mut parent_info: *const zend_property_info,
     mut child_info: *const zend_property_info,
     mut variance: prop_variance,
@@ -3143,7 +3143,7 @@ unsafe extern "C" fn full_property_types_compatible(
     }
     return INHERITANCE_UNRESOLVED;
 }
-unsafe extern "C" fn emit_incompatible_property_error(
+unsafe fn emit_incompatible_property_error(
     mut child: *const zend_property_info,
     mut parent: *const zend_property_info,
     mut variance: prop_variance,
@@ -3171,7 +3171,7 @@ unsafe extern "C" fn emit_incompatible_property_error(
         &raw mut (*(*(*parent).ce).name).val as *mut ::core::ffi::c_char,
     );
 }
-unsafe extern "C" fn emit_set_hook_type_error(
+unsafe fn emit_set_hook_type_error(
     mut child: *const zend_property_info,
     mut parent: *const zend_property_info,
 ) {
@@ -3194,7 +3194,7 @@ unsafe extern "C" fn emit_set_hook_type_error(
         &raw mut (*(*(*parent).ce).name).val as *mut ::core::ffi::c_char,
     );
 }
-unsafe extern "C" fn verify_property_type_compatibility(
+unsafe fn verify_property_type_compatibility(
     mut parent_info: *const zend_property_info,
     mut child_info: *const zend_property_info,
     mut variance: prop_variance,
@@ -3248,7 +3248,7 @@ unsafe extern "C" fn verify_property_type_compatibility(
     }
     return INHERITANCE_SUCCESS;
 }
-unsafe extern "C" fn property_has_operation(
+unsafe fn property_has_operation(
     mut prop_info: *const zend_property_info,
     mut kind: zend_property_hook_kind,
 ) -> bool {
@@ -3258,7 +3258,7 @@ unsafe extern "C" fn property_has_operation(
             || crate::zend_type_core::flags_are_clear((*prop_info).flags, ZEND_ACC_READONLY as uint32_t))
         || crate::zend_type_core::ptr_is_present((*prop_info).hooks.is_null()) && !(*(*prop_info).hooks.offset(kind as isize)).is_null();
 }
-unsafe extern "C" fn inherit_property_hook(
+unsafe fn inherit_property_hook(
     mut ce: *mut zend_class_entry,
     mut parent_info: *mut zend_property_info,
     mut child_info: *mut zend_property_info,
@@ -3339,7 +3339,7 @@ unsafe extern "C" fn inherit_property_hook(
             | ZEND_INHERITANCE_RESET_CHILD_OVERRIDE) as uint32_t,
     );
 }
-unsafe extern "C" fn prop_get_variance(mut prop_info: *const zend_property_info) -> prop_variance {
+unsafe fn prop_get_variance(mut prop_info: *const zend_property_info) -> prop_variance {
     let mut unbacked: bool = crate::zend_type_core::flags_any_set((*prop_info).flags, ZEND_ACC_VIRTUAL as uint32_t);
     if crate::zend_type_core::value_is_nonzero(unbacked as ::core::ffi::c_int) && crate::zend_type_core::ptr_is_present((*prop_info).hooks.is_null()) {
         if (*(*prop_info)
@@ -3359,7 +3359,7 @@ unsafe extern "C" fn prop_get_variance(mut prop_info: *const zend_property_info)
     }
     return PROP_INVARIANT;
 }
-unsafe extern "C" fn do_inherit_property(
+unsafe fn do_inherit_property(
     mut parent_info: *mut zend_property_info,
     mut key: *mut zend_string,
     mut ce: *mut zend_class_entry,
@@ -3652,7 +3652,7 @@ unsafe extern "C" fn do_inherit_property(
     };
 }
 #[inline]
-unsafe extern "C" fn do_implement_interface(
+unsafe fn do_implement_interface(
     mut ce: *mut zend_class_entry,
     mut iface: *mut zend_class_entry,
 ) {
@@ -3678,7 +3678,7 @@ unsafe extern "C" fn do_implement_interface(
         );
     }
 }
-unsafe extern "C" fn zend_do_inherit_interfaces(
+unsafe fn zend_do_inherit_interfaces(
     mut ce: *mut zend_class_entry,
     mut iface: *const zend_class_entry,
 ) {
@@ -3733,7 +3733,7 @@ unsafe extern "C" fn zend_do_inherit_interfaces(
         );
     }
 }
-unsafe extern "C" fn emit_incompatible_class_constant_error(
+unsafe fn emit_incompatible_class_constant_error(
     mut child: *const zend_class_constant,
     mut parent: *const zend_class_constant,
     mut const_name: *const zend_string,
@@ -3751,7 +3751,7 @@ unsafe extern "C" fn emit_incompatible_class_constant_error(
         &raw mut (*type_str).val as *mut ::core::ffi::c_char,
     );
 }
-unsafe extern "C" fn class_constant_types_compatible(
+unsafe fn class_constant_types_compatible(
     mut parent: *const zend_class_constant,
     mut child: *const zend_class_constant,
 ) -> inheritance_status {
@@ -3765,7 +3765,7 @@ unsafe extern "C" fn class_constant_types_compatible(
         (*parent).type_0,
     );
 }
-unsafe extern "C" fn do_inherit_class_constant(
+unsafe fn do_inherit_class_constant(
     mut name: *mut zend_string,
     mut parent_const: *mut zend_class_constant,
     mut ce: *mut zend_class_entry,
@@ -5417,7 +5417,7 @@ pub unsafe extern "C" fn zend_do_inheritance_ex(
             | ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES) as uint32_t;
 }
 #[inline(always)]
-unsafe extern "C" fn check_trait_property_or_constant_value_compatibility(
+unsafe fn check_trait_property_or_constant_value_compatibility(
     mut ce: *mut zend_class_entry,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -5510,7 +5510,7 @@ unsafe extern "C" fn check_trait_property_or_constant_value_compatibility(
     }
     return is_compatible;
 }
-unsafe extern "C" fn do_inherit_constant_check(
+unsafe fn do_inherit_constant_check(
     mut ce: *mut zend_class_entry,
     mut parent_constant: *const zend_class_constant,
     mut name: *mut zend_string,
@@ -5585,7 +5585,7 @@ unsafe extern "C" fn do_inherit_constant_check(
     }
     return false_0 != 0;
 }
-unsafe extern "C" fn do_inherit_iface_constant(
+unsafe fn do_inherit_iface_constant(
     mut name: *mut zend_string,
     mut c: *mut zend_class_constant,
     mut ce: *mut zend_class_entry,
@@ -5698,7 +5698,7 @@ unsafe extern "C" fn do_inherit_iface_constant(
         );
     }
 }
-unsafe extern "C" fn do_interface_implementation(
+unsafe fn do_interface_implementation(
     mut ce: *mut zend_class_entry,
     mut iface: *mut zend_class_entry,
 ) {
@@ -5909,7 +5909,7 @@ pub unsafe extern "C" fn zend_do_implement_interface(
         do_interface_implementation(ce, iface);
     };
 }
-unsafe extern "C" fn zend_do_implement_interfaces(
+unsafe fn zend_do_implement_interfaces(
     mut ce: *mut zend_class_entry,
     mut interfaces: *mut *mut zend_class_entry,
 ) {
@@ -6125,7 +6125,7 @@ pub unsafe extern "C" fn zend_inheritance_check_override(mut ce: *const zend_cla
         _p_0 = _p_0.offset(1);
     }
 }
-unsafe extern "C" fn fixup_trait_scope(
+unsafe fn fixup_trait_scope(
     mut fn_0: *const zend_function,
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
@@ -6135,7 +6135,7 @@ unsafe extern "C" fn fixup_trait_scope(
         (*fn_0).common.scope
     };
 }
-unsafe extern "C" fn zend_add_trait_method(
+unsafe fn zend_add_trait_method(
     mut ce: *mut zend_class_entry,
     mut name: *mut zend_string,
     mut key: *mut zend_string,
@@ -6225,7 +6225,7 @@ unsafe extern "C" fn zend_add_trait_method(
     ) as *mut zend_function;
     zend_add_magic_method(ce, fn_0, key);
 }
-unsafe extern "C" fn zend_fixup_trait_method(
+unsafe fn zend_fixup_trait_method(
     mut fn_0: *mut zend_function,
     mut ce: *mut zend_class_entry,
 ) {
@@ -6241,7 +6241,7 @@ unsafe extern "C" fn zend_fixup_trait_method(
         }
     }
 }
-unsafe extern "C" fn zend_traits_check_private_final_inheritance(
+unsafe fn zend_traits_check_private_final_inheritance(
     mut original_fn_flags: uint32_t,
     mut fn_copy: *const zend_function,
     mut name: *const zend_string,
@@ -6267,7 +6267,7 @@ unsafe extern "C" fn zend_traits_check_private_final_inheritance(
         );
     }
 }
-unsafe extern "C" fn zend_traits_copy_functions(
+unsafe fn zend_traits_copy_functions(
     mut fnname: *mut zend_string,
     mut fn_0: *mut zend_function,
     mut ce: *mut zend_class_entry,
@@ -6365,7 +6365,7 @@ unsafe extern "C" fn zend_traits_copy_functions(
         zend_add_trait_method(ce, (*fn_0).common.function_name, fnname, &raw mut fn_copy);
     }
 }
-unsafe extern "C" fn zend_check_trait_usage(
+unsafe fn zend_check_trait_usage(
     mut ce: *const zend_class_entry,
     mut trait_0: *const zend_class_entry,
     mut traits: *mut *mut zend_class_entry,
@@ -6394,7 +6394,7 @@ unsafe extern "C" fn zend_check_trait_usage(
         &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char,
     );
 }
-unsafe extern "C" fn zend_traits_init_trait_structures(
+unsafe fn zend_traits_init_trait_structures(
     mut ce: *mut zend_class_entry,
     mut traits: *mut *mut zend_class_entry,
     mut exclude_tables_ptr: *mut *mut *mut HashTable,
@@ -6705,7 +6705,7 @@ unsafe extern "C" fn zend_traits_init_trait_structures(
     *exclude_tables_ptr = exclude_tables;
     *aliases_ptr = aliases;
 }
-unsafe extern "C" fn zend_do_traits_method_binding(
+unsafe fn zend_do_traits_method_binding(
     mut ce: *mut zend_class_entry,
     mut traits: *mut *mut zend_class_entry,
     mut exclude_tables: *mut *mut HashTable,
@@ -6976,7 +6976,7 @@ unsafe extern "C" fn find_first_constant_definition(
     }
     return colliding_ce;
 }
-unsafe extern "C" fn emit_incompatible_trait_constant_error(
+unsafe fn emit_incompatible_trait_constant_error(
     mut ce: *const zend_class_entry,
     mut existing_constant: *const zend_class_constant,
     mut trait_constant: *const zend_class_constant,
@@ -7003,7 +7003,7 @@ unsafe extern "C" fn emit_incompatible_trait_constant_error(
         &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char,
     );
 }
-unsafe extern "C" fn emit_trait_constant_enum_case_conflict_error(
+unsafe fn emit_trait_constant_enum_case_conflict_error(
     mut ce: *const zend_class_entry,
     mut trait_constant: *const zend_class_constant,
     mut name: *mut zend_string,
@@ -7019,7 +7019,7 @@ unsafe extern "C" fn emit_trait_constant_enum_case_conflict_error(
         &raw mut (*name).val as *mut ::core::ffi::c_char,
     );
 }
-unsafe extern "C" fn do_trait_constant_check(
+unsafe fn do_trait_constant_check(
     mut ce: *mut zend_class_entry,
     mut trait_constant: *mut zend_class_constant,
     mut name: *mut zend_string,
@@ -7112,7 +7112,7 @@ unsafe extern "C" fn do_trait_constant_check(
     }
     return false_0 != 0;
 }
-unsafe extern "C" fn zend_do_traits_constant_binding(
+unsafe fn zend_do_traits_constant_binding(
     mut ce: *mut zend_class_entry,
     mut traits: *mut *mut zend_class_entry,
 ) {
@@ -7213,7 +7213,7 @@ unsafe extern "C" fn find_first_property_definition(
     }
     return colliding_ce;
 }
-unsafe extern "C" fn zend_do_traits_property_binding(
+unsafe fn zend_do_traits_property_binding(
     mut ce: *mut zend_class_entry,
     mut traits: *mut *mut zend_class_entry,
 ) {
@@ -7518,7 +7518,7 @@ unsafe extern "C" fn zend_do_traits_property_binding(
     }
 }
 pub const MAX_ABSTRACT_INFO_CNT: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
-unsafe extern "C" fn zend_verify_abstract_class_function(
+unsafe fn zend_verify_abstract_class_function(
     mut fn_0: *const zend_function,
     mut ai: *mut zend_abstract_info,
 ) {
@@ -8008,7 +8008,7 @@ unsafe extern "C" fn variance_obligation_ht_dtor(mut zv: *mut zval) {
         _efree((*zv).value.ptr);
     };
 }
-unsafe extern "C" fn get_or_init_obligations_for_class(
+unsafe fn get_or_init_obligations_for_class(
     mut ce: *mut zend_class_entry,
 ) -> *mut HashTable {
     let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -8179,7 +8179,7 @@ unsafe extern "C" fn get_or_init_obligations_for_class(
     (*ce).ce_flags |= ZEND_ACC_UNRESOLVED_VARIANCE as uint32_t;
     return ht;
 }
-unsafe extern "C" fn add_dependency_obligation(
+unsafe fn add_dependency_obligation(
     mut ce: *mut zend_class_entry,
     mut dependency_ce: *mut zend_class_entry,
 ) {
@@ -8257,7 +8257,7 @@ unsafe extern "C" fn add_dependency_obligation(
     (*obligation).c2rust_unnamed.dependency_ce = dependency_ce;
     zend_hash_next_index_insert_ptr(obligations, obligation as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn add_compatibility_obligation(
+unsafe fn add_compatibility_obligation(
     mut ce: *mut zend_class_entry,
     mut child_fn: *const zend_function,
     mut child_scope: *mut zend_class_entry,
@@ -8369,7 +8369,7 @@ unsafe extern "C" fn add_compatibility_obligation(
     (*obligation).c2rust_unnamed.c2rust_unnamed.parent_scope = parent_scope;
     zend_hash_next_index_insert_ptr(obligations, obligation as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn add_property_compatibility_obligation(
+unsafe fn add_property_compatibility_obligation(
     mut ce: *mut zend_class_entry,
     mut child_prop: *const zend_property_info,
     mut parent_prop: *const zend_property_info,
@@ -8451,7 +8451,7 @@ unsafe extern "C" fn add_property_compatibility_obligation(
     (*obligation).c2rust_unnamed.c2rust_unnamed_0.variance = variance;
     zend_hash_next_index_insert_ptr(obligations, obligation as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn add_class_constant_compatibility_obligation(
+unsafe fn add_class_constant_compatibility_obligation(
     mut ce: *mut zend_class_entry,
     mut child_const: *const zend_class_constant,
     mut parent_const: *const zend_class_constant,
@@ -8533,7 +8533,7 @@ unsafe extern "C" fn add_class_constant_compatibility_obligation(
     (*obligation).c2rust_unnamed.c2rust_unnamed_1.parent_const = parent_const;
     zend_hash_next_index_insert_ptr(obligations, obligation as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn add_property_hook_obligation(
+unsafe fn add_property_hook_obligation(
     mut ce: *mut zend_class_entry,
     mut hooked_prop: *const zend_property_info,
     mut hook_func: *const zend_function,
@@ -8613,7 +8613,7 @@ unsafe extern "C" fn add_property_hook_obligation(
     (*obligation).c2rust_unnamed.c2rust_unnamed_2.hook_func = hook_func;
     zend_hash_next_index_insert_ptr(obligations, obligation as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn check_variance_obligation(mut obligation: *const variance_obligation) {
+unsafe fn check_variance_obligation(mut obligation: *const variance_obligation) {
     if (*obligation).type_0 as ::core::ffi::c_uint
         == OBLIGATION_DEPENDENCY as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -8689,7 +8689,7 @@ unsafe extern "C" fn check_variance_obligation(mut obligation: *const variance_o
         unreachable!();
     };
 }
-unsafe extern "C" fn load_delayed_classes(mut ce: *const zend_class_entry) {
+unsafe fn load_delayed_classes(mut ce: *const zend_class_entry) {
     let mut delayed_autoloads: *mut HashTable = compiler_globals.delayed_autoloads;
     if crate::zend_type_core::ptr_is_absent(delayed_autoloads.is_null()) {
         return;
@@ -8715,7 +8715,7 @@ unsafe extern "C" fn load_delayed_classes(mut ce: *const zend_class_entry) {
         }
     }
 }
-unsafe extern "C" fn resolve_delayed_variance_obligations(mut ce: *mut zend_class_entry) {
+unsafe fn resolve_delayed_variance_obligations(mut ce: *mut zend_class_entry) {
     let mut all_obligations: *mut HashTable = compiler_globals.delayed_variance_obligations;
     let mut num_key: zend_ulong = ce as uintptr_t as zend_ulong;
     let mut obligations: *const HashTable =
@@ -8745,7 +8745,7 @@ unsafe extern "C" fn resolve_delayed_variance_obligations(mut ce: *mut zend_clas
     (*ce).ce_flags |= ZEND_ACC_LINKED as uint32_t;
     zend_hash_index_del(all_obligations, num_key);
 }
-unsafe extern "C" fn check_unrecoverable_load_failure(mut ce: *const zend_class_entry) {
+unsafe fn check_unrecoverable_load_failure(mut ce: *const zend_class_entry) {
     if crate::zend_type_core::ptr_is_present(compiler_globals.unlinked_uses.is_null())
         && zend_hash_index_del(
             compiler_globals.unlinked_uses,
@@ -8760,7 +8760,7 @@ unsafe extern "C" fn check_unrecoverable_load_failure(mut ce: *const zend_class_
         );
     }
 }
-unsafe extern "C" fn zend_lazy_method_load(
+unsafe fn zend_lazy_method_load(
     mut op_array: *const zend_op_array,
     mut ce: *mut zend_class_entry,
     mut pce: *const zend_class_entry,
@@ -8780,7 +8780,7 @@ unsafe extern "C" fn zend_lazy_method_load(
     (*new_op_array).static_variables_ptr__ptr = ::core::ptr::null_mut::<HashTable>();
     return new_op_array;
 }
-unsafe extern "C" fn zend_lazy_class_load(
+unsafe fn zend_lazy_class_load(
     mut pce: *const zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: *mut zend_class_entry = zend_arena_alloc(
@@ -11466,7 +11466,7 @@ pub unsafe extern "C" fn zend_do_link_class(
     }
     return ce;
 }
-unsafe extern "C" fn zend_can_early_bind(
+unsafe fn zend_can_early_bind(
     mut ce: *mut zend_class_entry,
     mut parent_ce: *const zend_class_entry,
 ) -> inheritance_status {
@@ -11615,7 +11615,7 @@ unsafe extern "C" fn zend_can_early_bind(
     return overall_status;
 }
 #[inline(always)]
-unsafe extern "C" fn register_early_bound_ce(
+unsafe fn register_early_bound_ce(
     mut delayed_early_binding: *mut zval,
     mut lcname: *mut zend_string,
     mut ce: *mut zend_class_entry,

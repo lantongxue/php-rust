@@ -692,7 +692,7 @@ pub unsafe extern "C" fn zend_dfa_analyze_op_array(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn zend_ssa_remove_nops(
+unsafe fn zend_ssa_remove_nops(
     mut op_array: *mut zend_op_array,
     mut ssa: *mut zend_ssa,
     mut ctx: *mut zend_optimizer_ctx,
@@ -1104,7 +1104,7 @@ unsafe extern "C" fn safe_instanceof(
     return instanceof_function(ce1, ce2);
 }
 #[inline]
-unsafe extern "C" fn can_elide_list_type(
+unsafe fn can_elide_list_type(
     mut script: *const zend_script,
     mut op_array: *const zend_op_array,
     mut use_info: *const zend_ssa_var_info,
@@ -1148,7 +1148,7 @@ unsafe extern "C" fn can_elide_list_type(
     return is_intersection;
 }
 #[inline]
-unsafe extern "C" fn can_elide_return_type_check(
+unsafe fn can_elide_return_type_check(
     mut script: *const zend_script,
     mut op_array: *mut zend_op_array,
     mut ssa: *mut zend_ssa,
@@ -1181,7 +1181,7 @@ unsafe extern "C" fn can_elide_return_type_check(
     }
     return false_0 != 0;
 }
-unsafe extern "C" fn opline_supports_assign_contraction(
+unsafe fn opline_supports_assign_contraction(
     mut op_array: *mut zend_op_array,
     mut ssa: *mut zend_ssa,
     mut opline: *mut zend_op,
@@ -1274,7 +1274,7 @@ unsafe extern "C" fn opline_supports_assign_contraction(
     }
     return true;
 }
-unsafe extern "C" fn variable_defined_or_used_in_range(
+unsafe fn variable_defined_or_used_in_range(
     mut ssa: *mut zend_ssa,
     mut var: ::core::ffi::c_int,
     mut start: ::core::ffi::c_int,
@@ -1496,7 +1496,7 @@ pub unsafe extern "C" fn zend_dfa_optimize_calls(
     return removed_ops;
 }
 #[inline(always)]
-unsafe extern "C" fn take_successor_0(
+unsafe fn take_successor_0(
     mut ssa: *mut zend_ssa,
     mut block_num: ::core::ffi::c_int,
     mut block: *mut zend_basic_block,
@@ -1515,7 +1515,7 @@ unsafe extern "C" fn take_successor_0(
     }
 }
 #[inline(always)]
-unsafe extern "C" fn take_successor_1(
+unsafe fn take_successor_1(
     mut ssa: *mut zend_ssa,
     mut block_num: ::core::ffi::c_int,
     mut block: *mut zend_basic_block,
@@ -1536,7 +1536,7 @@ unsafe extern "C" fn take_successor_1(
     }
 }
 #[inline(always)]
-unsafe extern "C" fn take_successor_ex(
+unsafe fn take_successor_ex(
     mut ssa: *mut zend_ssa,
     mut block_num: ::core::ffi::c_int,
     mut block: *mut zend_basic_block,
@@ -1553,7 +1553,7 @@ unsafe extern "C" fn take_successor_ex(
     *(*block).successors.offset(0 as ::core::ffi::c_int as isize) = target_block;
     (*block).successors_count = 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn compress_block(
+unsafe fn compress_block(
     mut op_array: *mut zend_op_array,
     mut block: *mut zend_basic_block,
 ) {
@@ -1570,7 +1570,7 @@ unsafe extern "C" fn compress_block(
         (*block).len = (*block).len.wrapping_sub(1);
     }
 }
-unsafe extern "C" fn replace_predecessor(
+unsafe fn replace_predecessor(
     mut ssa: *mut zend_ssa,
     mut block_id: ::core::ffi::c_int,
     mut old_pred: ::core::ffi::c_int,
@@ -1640,7 +1640,7 @@ unsafe extern "C" fn replace_predecessor(
         (*block).predecessors_count -= 1;
     };
 }
-unsafe extern "C" fn zend_ssa_replace_control_link(
+unsafe fn zend_ssa_replace_control_link(
     mut op_array: *mut zend_op_array,
     mut ssa: *mut zend_ssa,
     mut from: ::core::ffi::c_int,
@@ -1784,7 +1784,7 @@ unsafe extern "C" fn zend_ssa_replace_control_link(
     }
     replace_predecessor(ssa, new_to, to, from);
 }
-unsafe extern "C" fn zend_ssa_unlink_block(
+unsafe fn zend_ssa_unlink_block(
     mut op_array: *mut zend_op_array,
     mut ssa: *mut zend_ssa,
     mut block: *mut zend_basic_block,
@@ -1875,7 +1875,7 @@ unsafe extern "C" fn zend_ssa_unlink_block(
         }
     }
 }
-unsafe extern "C" fn zend_dfa_optimize_jmps(
+unsafe fn zend_dfa_optimize_jmps(
     mut op_array: *mut zend_op_array,
     mut ssa: *mut zend_ssa,
 ) -> ::core::ffi::c_int {
@@ -6672,7 +6672,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
     }
     return removed_ops;
 }
-unsafe extern "C" fn zend_dfa_try_to_replace_result(
+unsafe fn zend_dfa_try_to_replace_result(
     mut op_array: *mut zend_op_array,
     mut ssa: *mut zend_ssa,
     mut def: ::core::ffi::c_int,

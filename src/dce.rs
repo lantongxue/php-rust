@@ -492,7 +492,7 @@ unsafe extern "C" fn zend_ssa_is_no_val_use(
     return false;
 }
 #[inline(always)]
-unsafe extern "C" fn zend_ssa_rename_defs_of_instr(
+unsafe fn zend_ssa_rename_defs_of_instr(
     mut ssa: *mut zend_ssa,
     mut ssa_op: *mut zend_ssa_op,
 ) {
@@ -645,7 +645,7 @@ unsafe extern "C" fn _ssa_op2_info(
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;
 #[inline]
-unsafe extern "C" fn is_bad_mod(
+unsafe fn is_bad_mod(
     mut ssa: *const zend_ssa,
     mut use_0: ::core::ffi::c_int,
     mut def: ::core::ffi::c_int,
@@ -659,7 +659,7 @@ unsafe extern "C" fn is_bad_mod(
     return false;
 }
 #[inline]
-unsafe extern "C" fn may_have_side_effects(
+unsafe fn may_have_side_effects(
     mut op_array: *mut zend_op_array,
     mut ssa: *mut zend_ssa,
     mut opline: *const zend_op,
@@ -848,7 +848,7 @@ unsafe extern "C" fn may_have_side_effects(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn add_to_worklists(
+unsafe fn add_to_worklists(
     mut ctx: *mut context,
     mut var_num: ::core::ffi::c_int,
     mut check: ::core::ffi::c_int,
@@ -872,7 +872,7 @@ unsafe extern "C" fn add_to_worklists(
     }
 }
 #[inline]
-unsafe extern "C" fn add_to_phi_worklist_no_val(
+unsafe fn add_to_phi_worklist_no_val(
     mut ctx: *mut context,
     mut var_num: ::core::ffi::c_int,
 ) {
@@ -885,7 +885,7 @@ unsafe extern "C" fn add_to_phi_worklist_no_val(
     }
 }
 #[inline(always)]
-unsafe extern "C" fn add_operands_to_worklists(
+unsafe fn add_operands_to_worklists(
     mut ctx: *mut context,
     mut opline: *mut zend_op,
     mut ssa_op: *mut zend_ssa_op,
@@ -917,7 +917,7 @@ unsafe extern "C" fn add_operands_to_worklists(
     }
 }
 #[inline(always)]
-unsafe extern "C" fn add_phi_sources_to_worklists(
+unsafe fn add_phi_sources_to_worklists(
     mut ctx: *mut context,
     mut phi: *mut zend_ssa_phi,
     mut check: ::core::ffi::c_int,
@@ -939,7 +939,7 @@ unsafe extern "C" fn add_phi_sources_to_worklists(
     }
 }
 #[inline]
-unsafe extern "C" fn is_var_dead(mut ctx: *mut context, mut var_num: ::core::ffi::c_int) -> bool {
+unsafe fn is_var_dead(mut ctx: *mut context, mut var_num: ::core::ffi::c_int) -> bool {
     let mut var: *mut zend_ssa_var =
         (*(*ctx).ssa).vars.offset(var_num as isize) as *mut zend_ssa_var;
     if crate::zend_type_core::ptr_is_present((*var).definition_phi.is_null()) {
@@ -950,7 +950,7 @@ unsafe extern "C" fn is_var_dead(mut ctx: *mut context, mut var_num: ::core::ffi
         return var_num >= (*(*ctx).op_array).last_var;
     };
 }
-unsafe extern "C" fn try_remove_var_def(
+unsafe fn try_remove_var_def(
     mut ctx: *mut context,
     mut free_var: ::core::ffi::c_int,
     mut use_chain: ::core::ffi::c_int,
@@ -1016,7 +1016,7 @@ extern "C" fn may_be_refcounted(mut type_0: uint32_t) -> bool {
         != 0 as uint32_t;
 }
 #[inline]
-unsafe extern "C" fn is_free_of_live_var(
+unsafe fn is_free_of_live_var(
     mut ctx: *mut context,
     mut opline: *mut zend_op,
     mut ssa_op: *mut zend_ssa_op,
@@ -1038,7 +1038,7 @@ unsafe extern "C" fn is_free_of_live_var(
     }
     return !is_var_dead(ctx, (*ssa_op).op1_use);
 }
-unsafe extern "C" fn dce_instr(
+unsafe fn dce_instr(
     mut ctx: *mut context,
     mut opline: *mut zend_op,
     mut ssa_op: *mut zend_ssa_op,
@@ -1103,7 +1103,7 @@ unsafe extern "C" fn dce_instr(
     return true;
 }
 #[inline]
-unsafe extern "C" fn get_common_phi_source(
+unsafe fn get_common_phi_source(
     mut ssa: *mut zend_ssa,
     mut phi: *mut zend_ssa_phi,
 ) -> ::core::ffi::c_int {
@@ -1130,7 +1130,7 @@ unsafe extern "C" fn get_common_phi_source(
     }
     return common_source;
 }
-unsafe extern "C" fn try_remove_trivial_phi(mut ctx: *mut context, mut phi: *mut zend_ssa_phi) {
+unsafe fn try_remove_trivial_phi(mut ctx: *mut context, mut phi: *mut zend_ssa_phi) {
     let mut ssa: *mut zend_ssa = (*ctx).ssa;
     if (*phi).pi < 0 as ::core::ffi::c_int {
         let mut common_source: ::core::ffi::c_int = get_common_phi_source(ssa, phi);
@@ -1146,7 +1146,7 @@ unsafe extern "C" fn try_remove_trivial_phi(mut ctx: *mut context, mut phi: *mut
     }
 }
 #[inline]
-unsafe extern "C" fn may_break_varargs(
+unsafe fn may_break_varargs(
     mut op_array: *const zend_op_array,
     mut ssa: *const zend_ssa,
     mut ssa_op: *const zend_ssa_op,
@@ -1172,7 +1172,7 @@ unsafe extern "C" fn may_break_varargs(
     return false;
 }
 #[inline]
-unsafe extern "C" fn may_throw_dce_exception(mut opline: *const zend_op) -> bool {
+unsafe fn may_throw_dce_exception(mut opline: *const zend_op) -> bool {
     return (*opline).opcode as ::core::ffi::c_int == ZEND_ADD_ARRAY_ELEMENT
         && (*opline).op2_type as ::core::ffi::c_int == IS_UNUSED;
 }

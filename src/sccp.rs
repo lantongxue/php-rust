@@ -754,7 +754,7 @@ use php_zend_helpers::_zend_handle_numeric_str;
 use php_zend_helpers::zend_symtable_update;
 
 #[inline(always)]
-unsafe extern "C" fn zend_symtable_del(
+unsafe fn zend_symtable_del(
     mut ht: *mut HashTable,
     mut key: *mut zend_string,
 ) -> zend_result {
@@ -852,7 +852,7 @@ pub const TOP: uint8_t = -(1 as ::core::ffi::c_int) as uint8_t;
 pub const BOT: uint8_t = -(2 as ::core::ffi::c_int) as uint8_t;
 pub const PARTIAL_ARRAY: ::core::ffi::c_int = 253 as ::core::ffi::c_int;
 pub const PARTIAL_OBJECT: ::core::ffi::c_int = 252 as ::core::ffi::c_int;
-unsafe extern "C" fn scp_dump_value(mut zv: *mut zval) {
+unsafe fn scp_dump_value(mut zv: *mut zval) {
     if zval_get_type(zv) as ::core::ffi::c_int == TOP as ::core::ffi::c_int {
         fprintf(stderr, b" top\0" as *const u8 as *const ::core::ffi::c_char);
     } else if zval_get_type(zv) as ::core::ffi::c_int == BOT as ::core::ffi::c_int {
@@ -883,7 +883,7 @@ unsafe extern "C" fn scp_dump_value(mut zv: *mut zval) {
         zend_dump_const(zv);
     };
 }
-unsafe extern "C" fn empty_partial_array(mut zv: *mut zval) {
+unsafe fn empty_partial_array(mut zv: *mut zval) {
     (*zv).u1.type_info = (PARTIAL_ARRAY as uint8_t as ::core::ffi::c_int
         | IS_TYPE_REFCOUNTED << Z_TYPE_FLAGS_SHIFT) as uint32_t;
     (*zv).value.arr = (if false {
@@ -896,12 +896,12 @@ unsafe extern "C" fn empty_partial_array(mut zv: *mut zval) {
         _zend_new_array(8 as uint32_t)
     }) as *mut zend_array;
 }
-unsafe extern "C" fn dup_partial_array(mut dst: *mut zval, mut src: *const zval) {
+unsafe fn dup_partial_array(mut dst: *mut zval, mut src: *const zval) {
     (*dst).u1.type_info = (PARTIAL_ARRAY as uint8_t as ::core::ffi::c_int
         | IS_TYPE_REFCOUNTED << Z_TYPE_FLAGS_SHIFT) as uint32_t;
     (*dst).value.arr = zend_array_dup((*src).value.arr) as *mut zend_array;
 }
-unsafe extern "C" fn empty_partial_object(mut zv: *mut zval) {
+unsafe fn empty_partial_object(mut zv: *mut zval) {
     (*zv).u1.type_info = (PARTIAL_OBJECT as uint8_t as ::core::ffi::c_int
         | IS_TYPE_REFCOUNTED << Z_TYPE_FLAGS_SHIFT) as uint32_t;
     (*zv).value.arr = (if false {
@@ -914,17 +914,17 @@ unsafe extern "C" fn empty_partial_object(mut zv: *mut zval) {
         _zend_new_array(8 as uint32_t)
     }) as *mut zend_array;
 }
-unsafe extern "C" fn dup_partial_object(mut dst: *mut zval, mut src: *const zval) {
+unsafe fn dup_partial_object(mut dst: *mut zval, mut src: *const zval) {
     (*dst).u1.type_info = (PARTIAL_OBJECT as uint8_t as ::core::ffi::c_int
         | IS_TYPE_REFCOUNTED << Z_TYPE_FLAGS_SHIFT) as uint32_t;
     (*dst).value.arr = zend_array_dup((*src).value.arr) as *mut zend_array;
 }
 #[inline]
-unsafe extern "C" fn value_known(mut zv: *mut zval) -> bool {
+unsafe fn value_known(mut zv: *mut zval) -> bool {
     return !(zval_get_type(zv) as ::core::ffi::c_int == TOP as ::core::ffi::c_int)
         && !(zval_get_type(zv) as ::core::ffi::c_int == BOT as ::core::ffi::c_int);
 }
-unsafe extern "C" fn set_value(
+unsafe fn set_value(
     mut scdf: *mut scdf_ctx,
     mut ctx: *mut sccp_ctx,
     mut var: ::core::ffi::c_int,
@@ -975,7 +975,7 @@ unsafe extern "C" fn set_value(
         return;
     }
 }
-unsafe extern "C" fn get_op1_value(
+unsafe fn get_op1_value(
     mut ctx: *mut sccp_ctx,
     mut opline: *mut zend_op,
     mut ssa_op: *const zend_ssa_op,
@@ -990,7 +990,7 @@ unsafe extern "C" fn get_op1_value(
         return ::core::ptr::null_mut::<zval>();
     };
 }
-unsafe extern "C" fn get_op2_value(
+unsafe fn get_op2_value(
     mut ctx: *mut sccp_ctx,
     mut opline: *const zend_op,
     mut ssa_op: *const zend_ssa_op,
@@ -1005,7 +1005,7 @@ unsafe extern "C" fn get_op2_value(
         return ::core::ptr::null_mut::<zval>();
     };
 }
-unsafe extern "C" fn can_replace_op1(
+unsafe fn can_replace_op1(
     mut op_array: *const zend_op_array,
     mut opline: *const zend_op,
     mut ssa_op: *const zend_ssa_op,
@@ -1077,7 +1077,7 @@ unsafe extern "C" fn can_replace_op1(
     }
     return true;
 }
-unsafe extern "C" fn can_replace_op2(
+unsafe fn can_replace_op2(
     mut op_array: *const zend_op_array,
     mut opline: *mut zend_op,
     mut ssa_op: *mut zend_ssa_op,
@@ -1090,7 +1090,7 @@ unsafe extern "C" fn can_replace_op2(
     }
     return true;
 }
-unsafe extern "C" fn try_replace_op1(
+unsafe fn try_replace_op1(
     mut ctx: *mut sccp_ctx,
     mut opline: *mut zend_op,
     mut ssa_op: *mut zend_ssa_op,
@@ -1121,7 +1121,7 @@ unsafe extern "C" fn try_replace_op1(
     }
     return false;
 }
-unsafe extern "C" fn try_replace_op2(
+unsafe fn try_replace_op2(
     mut ctx: *mut sccp_ctx,
     mut opline: *mut zend_op,
     mut ssa_op: *mut zend_ssa_op,
@@ -1153,7 +1153,7 @@ unsafe extern "C" fn try_replace_op2(
     return false;
 }
 #[inline]
-unsafe extern "C" fn ct_eval_binary_op(
+unsafe fn ct_eval_binary_op(
     mut result: *mut zval,
     mut binop: uint8_t,
     mut op1: *mut zval,
@@ -1168,7 +1168,7 @@ unsafe extern "C" fn ct_eval_binary_op(
     return zend_optimizer_eval_binary_op(result, binop, op1, op2);
 }
 #[inline]
-unsafe extern "C" fn ct_eval_bool_cast(mut result: *mut zval, mut op: *mut zval) -> zend_result {
+unsafe fn ct_eval_bool_cast(mut result: *mut zval, mut op: *mut zval) -> zend_result {
     if zval_get_type(op) as ::core::ffi::c_int == PARTIAL_ARRAY as uint8_t as ::core::ffi::c_int {
         if zend_hash_num_elements((*op).value.arr) == 0 as uint32_t {
             return FAILURE;
@@ -1188,7 +1188,7 @@ unsafe extern "C" fn ct_eval_bool_cast(mut result: *mut zval, mut op: *mut zval)
     return SUCCESS;
 }
 #[inline]
-unsafe extern "C" fn zval_to_string_offset(
+unsafe fn zval_to_string_offset(
     mut result: *mut zend_long,
     mut op: *mut zval,
 ) -> zend_result {
@@ -1215,7 +1215,7 @@ unsafe extern "C" fn zval_to_string_offset(
     };
 }
 #[inline]
-unsafe extern "C" fn fetch_array_elem(
+unsafe fn fetch_array_elem(
     mut result: *mut *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -1252,7 +1252,7 @@ unsafe extern "C" fn fetch_array_elem(
     };
 }
 #[inline]
-unsafe extern "C" fn ct_eval_fetch_dim(
+unsafe fn ct_eval_fetch_dim(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -1307,7 +1307,7 @@ unsafe extern "C" fn ct_eval_fetch_dim(
     return FAILURE;
 }
 #[inline]
-unsafe extern "C" fn ct_eval_isset_isempty(
+unsafe fn ct_eval_isset_isempty(
     mut result: *mut zval,
     mut extended_value: uint32_t,
     mut op1: *mut zval,
@@ -1344,7 +1344,7 @@ unsafe extern "C" fn ct_eval_isset_isempty(
     };
 }
 #[inline]
-unsafe extern "C" fn ct_eval_isset_dim(
+unsafe fn ct_eval_isset_dim(
     mut result: *mut zval,
     mut extended_value: uint32_t,
     mut op1: *mut zval,
@@ -1387,7 +1387,7 @@ unsafe extern "C" fn ct_eval_isset_dim(
     };
 }
 #[inline]
-unsafe extern "C" fn ct_eval_del_array_elem(
+unsafe fn ct_eval_del_array_elem(
     mut result: *mut zval,
     mut key: *const zval,
 ) -> zend_result {
@@ -1425,7 +1425,7 @@ unsafe extern "C" fn ct_eval_del_array_elem(
     return SUCCESS;
 }
 #[inline]
-unsafe extern "C" fn ct_eval_add_array_elem(
+unsafe fn ct_eval_add_array_elem(
     mut result: *mut zval,
     mut value: *mut zval,
     mut key: *const zval,
@@ -1583,7 +1583,7 @@ unsafe extern "C" fn ct_eval_add_array_elem(
     return SUCCESS;
 }
 #[inline]
-unsafe extern "C" fn ct_eval_add_array_unpack(
+unsafe fn ct_eval_add_array_unpack(
     mut result: *mut zval,
     mut array: *mut zval,
 ) -> zend_result {
@@ -1677,7 +1677,7 @@ unsafe extern "C" fn ct_eval_add_array_unpack(
     return SUCCESS;
 }
 #[inline]
-unsafe extern "C" fn ct_eval_assign_dim(
+unsafe fn ct_eval_assign_dim(
     mut result: *mut zval,
     mut value: *mut zval,
     mut key: *const zval,
@@ -1704,7 +1704,7 @@ unsafe extern "C" fn ct_eval_assign_dim(
     return ct_eval_add_array_elem(result, value, key);
 }
 #[inline]
-unsafe extern "C" fn fetch_obj_prop(
+unsafe fn fetch_obj_prop(
     mut result: *mut *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -1719,7 +1719,7 @@ unsafe extern "C" fn fetch_obj_prop(
     };
 }
 #[inline]
-unsafe extern "C" fn ct_eval_fetch_obj(
+unsafe fn ct_eval_fetch_obj(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -1746,7 +1746,7 @@ unsafe extern "C" fn ct_eval_fetch_obj(
     return FAILURE;
 }
 #[inline]
-unsafe extern "C" fn ct_eval_isset_obj(
+unsafe fn ct_eval_isset_obj(
     mut result: *mut zval,
     mut extended_value: uint32_t,
     mut op1: *mut zval,
@@ -1778,7 +1778,7 @@ unsafe extern "C" fn ct_eval_isset_obj(
     };
 }
 #[inline]
-unsafe extern "C" fn ct_eval_del_obj_prop(
+unsafe fn ct_eval_del_obj_prop(
     mut result: *mut zval,
     mut key: *const zval,
 ) -> zend_result {
@@ -1794,7 +1794,7 @@ unsafe extern "C" fn ct_eval_del_obj_prop(
     return SUCCESS;
 }
 #[inline]
-unsafe extern "C" fn ct_eval_add_obj_prop(
+unsafe fn ct_eval_add_obj_prop(
     mut result: *mut zval,
     mut value: *mut zval,
     mut key: *const zval,
@@ -1816,7 +1816,7 @@ unsafe extern "C" fn ct_eval_add_obj_prop(
     return SUCCESS;
 }
 #[inline]
-unsafe extern "C" fn ct_eval_assign_obj(
+unsafe fn ct_eval_assign_obj(
     mut result: *mut zval,
     mut value: *mut zval,
     mut key: *const zval,
@@ -1831,7 +1831,7 @@ unsafe extern "C" fn ct_eval_assign_obj(
     return ct_eval_add_obj_prop(result, value, key);
 }
 #[inline]
-unsafe extern "C" fn ct_eval_incdec(
+unsafe fn ct_eval_incdec(
     mut result: *mut zval,
     mut opcode: uint8_t,
     mut op1: *mut zval,
@@ -1867,7 +1867,7 @@ unsafe extern "C" fn ct_eval_incdec(
     return SUCCESS;
 }
 #[inline]
-unsafe extern "C" fn ct_eval_type_check(
+unsafe fn ct_eval_type_check(
     mut result: *mut zval,
     mut type_mask: uint32_t,
     mut op1: *mut zval,
@@ -1885,7 +1885,7 @@ unsafe extern "C" fn ct_eval_type_check(
     }) as uint32_t;
 }
 #[inline]
-unsafe extern "C" fn ct_eval_in_array(
+unsafe fn ct_eval_in_array(
     mut result: *mut zval,
     mut extended_value: uint32_t,
     mut op1: *mut zval,
@@ -1963,7 +1963,7 @@ unsafe extern "C" fn ct_eval_in_array(
     return SUCCESS;
 }
 #[inline]
-unsafe extern "C" fn ct_eval_array_key_exists(
+unsafe fn ct_eval_array_key_exists(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -2063,7 +2063,7 @@ unsafe extern "C" fn can_ct_eval_func_call(
     return false_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn ct_eval_func_call_ex(
+unsafe fn ct_eval_func_call_ex(
     mut op_array: *mut zend_op_array,
     mut result: *mut zval,
     mut func: *mut zend_function,
@@ -2200,7 +2200,7 @@ unsafe extern "C" fn ct_eval_func_call_ex(
     return retval;
 }
 #[inline]
-unsafe extern "C" fn ct_eval_func_call(
+unsafe fn ct_eval_func_call(
     mut op_array: *mut zend_op_array,
     mut result: *mut zval,
     mut name: *mut zend_string,
@@ -3747,7 +3747,7 @@ unsafe extern "C" fn sccp_visit_instr(
         }
     };
 }
-unsafe extern "C" fn value_from_type_and_range(
+unsafe fn value_from_type_and_range(
     mut ctx: *mut sccp_ctx,
     mut var_num: ::core::ffi::c_int,
     mut tmp: *mut zval,
@@ -4025,7 +4025,7 @@ unsafe extern "C" fn sccp_values_differ(
     }
     return !zend_is_identical(a as *const zval, b as *const zval) as ::core::ffi::c_int;
 }
-unsafe extern "C" fn join_hash_tables(
+unsafe fn join_hash_tables(
     mut ret: *mut HashTable,
     mut ht1: *mut HashTable,
     mut ht2: *mut HashTable,
@@ -4097,7 +4097,7 @@ unsafe extern "C" fn join_hash_tables(
         _count = _count.wrapping_sub(1);
     }
 }
-unsafe extern "C" fn join_partial_arrays(mut a: *mut zval, mut b: *mut zval) -> zend_result {
+unsafe fn join_partial_arrays(mut a: *mut zval, mut b: *mut zval) -> zend_result {
     let mut ret: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -4127,7 +4127,7 @@ unsafe extern "C" fn join_partial_arrays(mut a: *mut zval, mut b: *mut zval) -> 
     (*_z1).u1.type_info = _t;
     return SUCCESS;
 }
-unsafe extern "C" fn join_partial_objects(mut a: *mut zval, mut b: *mut zval) -> zend_result {
+unsafe fn join_partial_objects(mut a: *mut zval, mut b: *mut zval) -> zend_result {
     let mut ret: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -4154,7 +4154,7 @@ unsafe extern "C" fn join_partial_objects(mut a: *mut zval, mut b: *mut zval) ->
     (*_z1).u1.type_info = _t;
     return SUCCESS;
 }
-unsafe extern "C" fn join_phi_values(mut a: *mut zval, mut b: *mut zval, mut escape: bool) {
+unsafe fn join_phi_values(mut a: *mut zval, mut b: *mut zval, mut escape: bool) {
     if zval_get_type(a) as ::core::ffi::c_int == BOT as ::core::ffi::c_int
         || zval_get_type(b) as ::core::ffi::c_int == TOP as ::core::ffi::c_int
     {
@@ -4262,7 +4262,7 @@ unsafe extern "C" fn sccp_visit_phi(mut scdf: *mut scdf_ctx, mut phi: *mut zend_
         zval_ptr_dtor_nogc(&raw mut result);
     }
 }
-unsafe extern "C" fn remove_call(
+unsafe fn remove_call(
     mut ctx: *mut sccp_ctx,
     mut opline: *mut zend_op,
     mut ssa_op: *mut zend_ssa_op,
@@ -4300,7 +4300,7 @@ unsafe extern "C" fn remove_call(
     (*call).callee_func = ::core::ptr::null_mut::<zend_function>();
     return (*call).num_args + 2 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn try_remove_definition(
+unsafe fn try_remove_definition(
     mut ctx: *mut sccp_ctx,
     mut var_num: ::core::ffi::c_int,
     mut var: *mut zend_ssa_var,
@@ -4594,7 +4594,7 @@ unsafe extern "C" fn try_remove_definition(
     }
     return removed_ops;
 }
-unsafe extern "C" fn replace_constant_operands(mut ctx: *mut sccp_ctx) -> ::core::ffi::c_int {
+unsafe fn replace_constant_operands(mut ctx: *mut sccp_ctx) -> ::core::ffi::c_int {
     let mut ssa: *mut zend_ssa = (*ctx).scdf.ssa;
     let mut op_array: *mut zend_op_array = (*ctx).scdf.op_array;
     let mut i: ::core::ffi::c_int = 0;
@@ -4680,7 +4680,7 @@ unsafe extern "C" fn replace_constant_operands(mut ctx: *mut sccp_ctx) -> ::core
     }
     return removed_ops;
 }
-unsafe extern "C" fn sccp_context_init(
+unsafe fn sccp_context_init(
     mut ctx: *mut zend_optimizer_ctx,
     mut sccp: *mut sccp_ctx,
     mut ssa: *mut zend_ssa,
@@ -4709,7 +4709,7 @@ unsafe extern "C" fn sccp_context_init(
         i += 1;
     }
 }
-unsafe extern "C" fn sccp_context_free(mut sccp: *mut sccp_ctx) {
+unsafe fn sccp_context_free(mut sccp: *mut sccp_ctx) {
     let mut i: ::core::ffi::c_int = 0;
     i = (*(*sccp).scdf.op_array).last_var;
     while i < (*(*sccp).scdf.ssa).vars_count {
@@ -4823,7 +4823,7 @@ pub unsafe extern "C" fn sccp_optimize_op_array(
     return removed_ops;
 }
 #[inline]
-unsafe extern "C" fn scdf_add_to_worklist(
+unsafe fn scdf_add_to_worklist(
     mut scdf: *mut scdf_ctx,
     mut var_num: ::core::ffi::c_int,
 ) {
@@ -4869,7 +4869,7 @@ unsafe extern "C" fn scdf_edge(
     unreachable!();
 }
 #[inline]
-unsafe extern "C" fn scdf_is_edge_feasible(
+unsafe fn scdf_is_edge_feasible(
     mut scdf: *const scdf_ctx,
     mut from: ::core::ffi::c_int,
     mut to: ::core::ffi::c_int,

@@ -303,7 +303,7 @@ pub const ZEND_SSA_RC_INFERENCE: ::core::ffi::c_int =
 pub const ZEND_SSA_USE_CV_RESULTS: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 22 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn _zend_dfg_add_use_def_op(
+unsafe fn _zend_dfg_add_use_def_op(
     mut op_array: *const zend_op_array,
     mut opline: *const zend_op,
     mut build_flags: uint32_t,
@@ -967,7 +967,7 @@ use php_zend_helpers::zend_bitset_clear;
 use php_zend_helpers::zend_bitset_empty;
 
 #[inline]
-unsafe extern "C" fn zend_bitset_equal(
+unsafe fn zend_bitset_equal(
     mut set1: zend_bitset,
     mut set2: zend_bitset,
     mut len: uint32_t,
@@ -993,7 +993,7 @@ unsafe extern "C" fn zend_bitset_copy(
 use php_zend_helpers::zend_bitset_union;
 
 #[inline]
-unsafe extern "C" fn zend_bitset_union_with_difference(
+unsafe fn zend_bitset_union_with_difference(
     mut set1: zend_bitset,
     mut set2: zend_bitset,
     mut set3: zend_bitset,
@@ -1009,7 +1009,7 @@ unsafe extern "C" fn zend_bitset_union_with_difference(
     }
 }
 #[inline]
-unsafe extern "C" fn zend_bitset_last(
+unsafe fn zend_bitset_last(
     mut set: zend_bitset,
     mut len: uint32_t,
 ) -> ::core::ffi::c_int {

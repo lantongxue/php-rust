@@ -1418,7 +1418,7 @@ pub unsafe extern "C" fn zim_NoDiscard___construct(
         return;
     }
 }
-unsafe extern "C" fn get_attribute(
+unsafe fn get_attribute(
     mut attributes: *mut HashTable,
     mut lcname: *mut zend_string,
     mut offset: uint32_t,
@@ -1453,7 +1453,7 @@ unsafe extern "C" fn get_attribute(
     }
     return ::core::ptr::null_mut::<zend_attribute>();
 }
-unsafe extern "C" fn get_attribute_str(
+unsafe fn get_attribute_str(
     mut attributes: *mut HashTable,
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
@@ -2822,7 +2822,7 @@ static mut class_NoDiscard_methods: [zend_function_entry; 2] = [_zend_function_e
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 2];
-unsafe extern "C" fn register_class_Attribute() -> *mut zend_class_entry {
+unsafe fn register_class_Attribute() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -3255,7 +3255,7 @@ unsafe extern "C" fn register_class_Attribute() -> *mut zend_class_entry {
     (*__z_8).u1.type_info = IS_LONG as uint32_t;
     return class_entry;
 }
-unsafe extern "C" fn register_class_ReturnTypeWillChange() -> *mut zend_class_entry {
+unsafe fn register_class_ReturnTypeWillChange() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -3432,7 +3432,7 @@ unsafe extern "C" fn register_class_ReturnTypeWillChange() -> *mut zend_class_en
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return class_entry;
 }
-unsafe extern "C" fn register_class_AllowDynamicProperties() -> *mut zend_class_entry {
+unsafe fn register_class_AllowDynamicProperties() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -3611,7 +3611,7 @@ unsafe extern "C" fn register_class_AllowDynamicProperties() -> *mut zend_class_
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return class_entry;
 }
-unsafe extern "C" fn register_class_SensitiveParameter() -> *mut zend_class_entry {
+unsafe fn register_class_SensitiveParameter() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -3788,7 +3788,7 @@ unsafe extern "C" fn register_class_SensitiveParameter() -> *mut zend_class_entr
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return class_entry;
 }
-unsafe extern "C" fn register_class_SensitiveParameterValue() -> *mut zend_class_entry {
+unsafe fn register_class_SensitiveParameterValue() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -3971,7 +3971,7 @@ unsafe extern "C" fn register_class_SensitiveParameterValue() -> *mut zend_class
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_Override() -> *mut zend_class_entry {
+unsafe fn register_class_Override() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -4147,7 +4147,7 @@ unsafe extern "C" fn register_class_Override() -> *mut zend_class_entry {
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return class_entry;
 }
-unsafe extern "C" fn register_class_Deprecated() -> *mut zend_class_entry {
+unsafe fn register_class_Deprecated() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -4367,7 +4367,7 @@ unsafe extern "C" fn register_class_Deprecated() -> *mut zend_class_entry {
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return class_entry;
 }
-unsafe extern "C" fn register_class_NoDiscard() -> *mut zend_class_entry {
+unsafe fn register_class_NoDiscard() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -4564,7 +4564,7 @@ unsafe extern "C" fn register_class_NoDiscard() -> *mut zend_class_entry {
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return class_entry;
 }
-unsafe extern "C" fn register_class_DelayedTargetValidation() -> *mut zend_class_entry {
+unsafe fn register_class_DelayedTargetValidation() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -4747,7 +4747,7 @@ use php_zend_helpers::smart_str_falloc;
 use php_zend_helpers::smart_str_0;
 
 #[inline(always)]
-unsafe extern "C" fn smart_str_get_len(mut str: *mut smart_str) -> size_t {
+unsafe fn smart_str_get_len(mut str: *mut smart_str) -> size_t {
     return if crate::zend_type_core::ptr_is_present((*str).s.is_null()) {
         (*(*str).s).len
     } else {

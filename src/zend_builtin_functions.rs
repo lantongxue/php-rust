@@ -964,7 +964,7 @@ pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int =
 use php_zend_helpers::zend_class_default_properties_table;
 
 #[inline(always)]
-unsafe extern "C" fn _array_finit_ex(
+unsafe fn _array_finit_ex(
     mut arg: *mut zval,
     mut size: size_t,
     mut packed: bool,
@@ -999,7 +999,7 @@ unsafe extern "C" fn _array_finit_ex(
 use php_zend_helpers::add_assoc_zval;
 
 #[inline(always)]
-unsafe extern "C" fn zend_forbid_dynamic_call() -> zend_result {
+unsafe fn zend_forbid_dynamic_call() -> zend_result {
     let mut ex: *mut zend_execute_data =
         executor_globals.current_execute_data as *mut zend_execute_data;
     if crate::zend_type_core::flags_any_set((*ex).This.u1.type_info, ZEND_CALL_DYNAMIC as uint32_t) {
@@ -1045,7 +1045,7 @@ use php_zend_helpers::zend_parse_arg_zval_deref;
 use php_zend_helpers::zend_parse_arg_str_or_long;
 
 #[inline(always)]
-unsafe extern "C" fn zend_parse_arg_obj_or_class_name(
+unsafe fn zend_parse_arg_obj_or_class_name(
     mut arg: *mut zval,
     mut destination: *mut *mut zend_class_entry,
     mut allow_null: bool,
@@ -1105,7 +1105,7 @@ use php_zend_helpers::zend_array_release;
 use php_zend_helpers::_zend_handle_numeric_str;
 
 #[inline(always)]
-unsafe extern "C" fn zend_hash_find_ex_ind(
+unsafe fn zend_hash_find_ex_ind(
     mut ht: *const HashTable,
     mut key: *mut zend_string,
     mut known_hash: bool,
@@ -1123,7 +1123,7 @@ unsafe extern "C" fn zend_hash_find_ex_ind(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn zend_symtable_add_new(
+unsafe fn zend_symtable_add_new(
     mut ht: *mut HashTable,
     mut key: *mut zend_string,
     mut pData: *mut zval,
@@ -2768,7 +2768,7 @@ pub unsafe extern "C" fn zif_error_reporting(
     (*__z_1).value.lval = old_error_reporting as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
 }
-unsafe extern "C" fn validate_constant_array_argument(
+unsafe fn validate_constant_array_argument(
     mut ht: *mut HashTable,
     mut argument_number: ::core::ffi::c_int,
 ) -> bool {
@@ -2819,7 +2819,7 @@ unsafe extern "C" fn validate_constant_array_argument(
     (*ht).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*ht).gc.u.type_info).with_gc_flags_cleared(1 << 5).bits();
     return ret;
 }
-unsafe extern "C" fn copy_constant_array(mut dst: *mut zval, mut src: *mut zval) {
+unsafe fn copy_constant_array(mut dst: *mut zval, mut src: *mut zval) {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut idx: zend_ulong = 0;
     let mut new_val: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -3399,7 +3399,7 @@ pub unsafe extern "C" fn zif_get_parent_class(
         return;
     };
 }
-unsafe extern "C" fn is_a_impl(
+unsafe fn is_a_impl(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut only_subclass: bool,
@@ -3595,7 +3595,7 @@ pub unsafe extern "C" fn zif_is_a(
 ) {
     is_a_impl(execute_data, return_value, false);
 }
-unsafe extern "C" fn add_class_vars(
+unsafe fn add_class_vars(
     mut scope: *mut zend_class_entry,
     mut ce: *mut zend_class_entry,
     mut statics: bool,
@@ -4276,7 +4276,7 @@ pub unsafe extern "C" fn zif_get_class_methods(
         _p = _p.offset(1);
     }
 }
-unsafe extern "C" fn _property_exists(
+unsafe fn _property_exists(
     mut return_value: *mut zval,
     mut object: *mut zval,
     mut property: *mut zend_string,
@@ -4405,7 +4405,7 @@ pub unsafe extern "C" fn zflf_property_exists_2(
     }
 }
 #[inline]
-unsafe extern "C" fn _class_exists_impl(
+unsafe fn _class_exists_impl(
     mut return_value: *mut zval,
     mut name: *mut zend_string,
     mut autoload: bool,
@@ -4483,7 +4483,7 @@ unsafe extern "C" fn _class_exists_impl(
     };
 }
 #[inline]
-unsafe extern "C" fn class_exists_impl(
+unsafe fn class_exists_impl(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut flags: ::core::ffi::c_int,
@@ -5565,7 +5565,7 @@ pub unsafe extern "C" fn zif_get_exception_handler(
     }
 }
 #[inline]
-unsafe extern "C" fn get_declared_class_impl(
+unsafe fn get_declared_class_impl(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut flags: ::core::ffi::c_int,
@@ -6694,7 +6694,7 @@ pub unsafe extern "C" fn zif_get_defined_constants(
         }
     };
 }
-unsafe extern "C" fn debug_backtrace_get_args(
+unsafe fn debug_backtrace_get_args(
     mut call: *mut zend_execute_data,
     mut arg_array: *mut zval,
 ) -> bool {

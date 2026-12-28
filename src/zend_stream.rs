@@ -432,7 +432,7 @@ unsafe extern "C" fn zend_stream_stdio_fsizer(mut handle: *mut ::core::ffi::c_vo
     }
     return -(1 as ::core::ffi::c_int) as size_t;
 }
-unsafe extern "C" fn zend_stream_fsize(mut file_handle: *mut zend_file_handle) -> size_t {
+unsafe fn zend_stream_fsize(mut file_handle: *mut zend_file_handle) -> size_t {
     if crate::zend_type_core::value_is_nonzero((*file_handle).handle.stream.isatty) {
         return 0 as size_t;
     }
@@ -507,7 +507,7 @@ pub unsafe extern "C" fn zend_stream_open(mut handle: *mut zend_file_handle) -> 
     (*handle).type_0 = ZEND_HANDLE_FP as ::core::ffi::c_int as uint8_t;
     return SUCCESS;
 }
-unsafe extern "C" fn zend_stream_getc(
+unsafe fn zend_stream_getc(
     mut file_handle: *mut zend_file_handle,
 ) -> ::core::ffi::c_int {
     let mut buf: ::core::ffi::c_char = 0;
@@ -525,7 +525,7 @@ unsafe extern "C" fn zend_stream_getc(
     }
     return EOF;
 }
-unsafe extern "C" fn zend_stream_read(
+unsafe fn zend_stream_read(
     mut file_handle: *mut zend_file_handle,
     mut buf: *mut ::core::ffi::c_char,
     mut len: size_t,

@@ -362,7 +362,7 @@ pub const SMART_STR_START_SIZE: ::core::ffi::c_int = 256 as ::core::ffi::c_int;
 pub const SMART_STR_START_LEN: ::core::ffi::c_ulong =
     (SMART_STR_START_SIZE as ::core::ffi::c_ulong).wrapping_sub(SMART_STR_OVERHEAD);
 #[inline(always)]
-unsafe extern "C" fn i_smart_str_erealloc(
+unsafe fn i_smart_str_erealloc(
     mut str: *mut smart_str,
     mut len: size_t,
     mut fallible: bool,
@@ -442,7 +442,7 @@ pub unsafe extern "C" fn smart_str_ferealloc(
     return i_smart_str_erealloc(str, len, fallible);
 }
 #[inline(always)]
-unsafe extern "C" fn i_smart_str_realloc(
+unsafe fn i_smart_str_realloc(
     mut str: *mut smart_str,
     mut len: size_t,
     mut fallible: bool,

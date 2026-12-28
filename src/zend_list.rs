@@ -382,7 +382,7 @@ use php_zend_helpers::zend_string_init;
 use php_zend_helpers::zend_string_release_ex;
 
 #[inline(always)]
-unsafe extern "C" fn zend_hash_next_free_element(mut ht: *const HashTable) -> zend_long {
+unsafe fn zend_hash_next_free_element(mut ht: *const HashTable) -> zend_long {
     return (*ht).nNextFreeElement;
 }
 use php_zend_helpers::zend_hash_index_find_ptr;
@@ -534,7 +534,7 @@ pub unsafe extern "C" fn zend_list_free(mut res: *mut zend_resource) {
         (*res).handle as zend_ulong,
     );
 }
-unsafe extern "C" fn zend_resource_dtor(mut res: *mut zend_resource) {
+unsafe fn zend_resource_dtor(mut res: *mut zend_resource) {
     let mut ld: *mut zend_rsrc_list_dtors_entry =
         ::core::ptr::null_mut::<zend_rsrc_list_dtors_entry>();
     let mut r: zend_resource = *res;

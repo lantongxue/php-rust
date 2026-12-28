@@ -695,7 +695,7 @@ pub unsafe extern "C" fn zend_analyze_calls(
         _efree(call_stack as *mut ::core::ffi::c_void);
     }
 }
-unsafe extern "C" fn zend_is_indirectly_recursive(
+unsafe fn zend_is_indirectly_recursive(
     mut root: *mut zend_op_array,
     mut op_array: *mut zend_op_array,
     mut visited: zend_bitset,
@@ -721,7 +721,7 @@ unsafe extern "C" fn zend_is_indirectly_recursive(
     }
     return ret;
 }
-unsafe extern "C" fn zend_analyze_recursion(mut call_graph: *mut zend_call_graph) {
+unsafe fn zend_analyze_recursion(mut call_graph: *mut zend_call_graph) {
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();
     let mut op_array: *mut zend_op_array = ::core::ptr::null_mut::<zend_op_array>();
     let mut func_info: *mut zend_func_info = ::core::ptr::null_mut::<zend_func_info>();

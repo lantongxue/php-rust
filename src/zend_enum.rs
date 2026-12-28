@@ -798,7 +798,7 @@ pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int =
 use php_zend_helpers::zend_class_constants_table;
 
 #[inline(always)]
-unsafe extern "C" fn zend_class_set_backed_enum_table(
+unsafe fn zend_class_set_backed_enum_table(
     mut ce: *mut zend_class_entry,
     mut backed_enum_table: *mut HashTable,
 ) {
@@ -813,7 +813,7 @@ unsafe extern "C" fn zend_class_set_backed_enum_table(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn zend_class_backed_enum_table(mut ce: *mut zend_class_entry) -> *mut HashTable {
+unsafe fn zend_class_backed_enum_table(mut ce: *mut zend_class_entry) -> *mut HashTable {
     if crate::zend_type_core::ptr_is_present((*ce).mutable_data__ptr.is_null()) && (*ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {
         let mut mutable_data: *mut zend_class_mutable_data =
             *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
@@ -911,7 +911,7 @@ static mut class_BackedEnum_methods: [zend_function_entry; 3] = [_zend_function_
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 3];
-unsafe extern "C" fn register_class_UnitEnum() -> *mut zend_class_entry {
+unsafe fn register_class_UnitEnum() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -1063,7 +1063,7 @@ unsafe extern "C" fn register_class_UnitEnum() -> *mut zend_class_entry {
     class_entry = zend_register_internal_interface(&raw mut ce);
     return class_entry;
 }
-unsafe extern "C" fn register_class_BackedEnum(
+unsafe fn register_class_BackedEnum(
     mut class_entry_UnitEnum: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -1294,7 +1294,7 @@ pub unsafe extern "C" fn zend_enum_new(
     }
     return zobj;
 }
-unsafe extern "C" fn zend_verify_enum_properties(mut ce: *const zend_class_entry) {
+unsafe fn zend_verify_enum_properties(mut ce: *const zend_class_entry) {
     let mut property_info: *const zend_property_info = ::core::ptr::null::<zend_property_info>();
     let mut __ht: *const HashTable = &raw const (*ce).properties_info;
     let mut _p: *mut Bucket = (*__ht)
@@ -1336,7 +1336,7 @@ unsafe extern "C" fn zend_verify_enum_properties(mut ce: *const zend_class_entry
         _p = _p.offset(1);
     }
 }
-unsafe extern "C" fn zend_verify_enum_magic_methods(mut ce: *const zend_class_entry) {
+unsafe fn zend_verify_enum_magic_methods(mut ce: *const zend_class_entry) {
     if crate::zend_type_core::ptr_is_present((*ce).constructor.is_null()) {
         zend_error_noreturn(
             E_COMPILE_ERROR,
@@ -1453,7 +1453,7 @@ unsafe extern "C" fn zend_verify_enum_magic_methods(mut ce: *const zend_class_en
         i = i.wrapping_add(1);
     }
 }
-unsafe extern "C" fn zend_verify_enum_interfaces(mut ce: *const zend_class_entry) {
+unsafe fn zend_verify_enum_interfaces(mut ce: *const zend_class_entry) {
     if zend_class_implements_interface(ce, zend_ce_serializable) {
         zend_error_noreturn(
             E_COMPILE_ERROR,
@@ -1905,7 +1905,7 @@ pub unsafe extern "C" fn zend_enum_get_case_by_value(
     }
     return FAILURE;
 }
-unsafe extern "C" fn zend_enum_from_base(
+unsafe fn zend_enum_from_base(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut try_from: bool,
@@ -2163,7 +2163,7 @@ unsafe extern "C" fn zend_enum_try_from_func(
 ) {
     zend_enum_from_base(execute_data, return_value, true);
 }
-unsafe extern "C" fn zend_enum_register_func(
+unsafe fn zend_enum_register_func(
     mut ce: *mut zend_class_entry,
     mut name_id: zend_known_string_id,
     mut zif: *mut zend_internal_function,
@@ -2637,7 +2637,7 @@ pub unsafe extern "C" fn zend_register_internal_enum(
     (*ce).default_object_handlers = &raw mut zend_enum_object_handlers;
     return ce;
 }
-unsafe extern "C" fn create_enum_case_ast(
+unsafe fn create_enum_case_ast(
     mut class_name: *mut zend_string,
     mut case_name: *mut zend_string,
     mut value: *mut zval,
@@ -2881,7 +2881,7 @@ pub unsafe extern "C" fn zend_enum_add_case_cstr(
     zend_enum_add_case(ce, name_str, value);
     zend_string_release(name_str as *mut zend_string);
 }
-unsafe extern "C" fn zend_enum_case_from_class_constant(
+unsafe fn zend_enum_case_from_class_constant(
     mut c: *mut zend_class_constant,
 ) -> *mut zend_object {
     if zval_get_type(&raw mut (*c).value) as ::core::ffi::c_int == IS_CONSTANT_AST {

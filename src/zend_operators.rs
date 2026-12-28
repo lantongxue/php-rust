@@ -1781,7 +1781,7 @@ pub unsafe extern "C" fn convert_scalar_to_number(mut op: *mut zval) {
     };
 }
 #[inline(never)]
-unsafe extern "C" fn _zendi_convert_scalar_to_number_silent(
+unsafe fn _zendi_convert_scalar_to_number_silent(
     mut op: *mut zval,
     mut holder: *mut zval,
 ) -> *mut zval {
@@ -1859,7 +1859,7 @@ unsafe extern "C" fn _zendi_convert_scalar_to_number_silent(
     };
 }
 #[inline(never)]
-unsafe extern "C" fn _zendi_try_convert_scalar_to_number(
+unsafe fn _zendi_try_convert_scalar_to_number(
     mut op: *mut zval,
     mut holder: *mut zval,
 ) -> zend_result {
@@ -1925,7 +1925,7 @@ unsafe extern "C" fn _zendi_try_convert_scalar_to_number(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn zendi_try_convert_scalar_to_number(
+unsafe fn zendi_try_convert_scalar_to_number(
     mut op: *mut zval,
     mut holder: *mut zval,
 ) -> zend_result {
@@ -1944,7 +1944,7 @@ unsafe extern "C" fn zendi_try_convert_scalar_to_number(
     };
 }
 #[inline(never)]
-unsafe extern "C" fn zendi_try_get_long(
+unsafe fn zendi_try_get_long(
     mut op: *const zval,
     mut failed: *mut bool,
 ) -> zend_long {
@@ -2921,7 +2921,7 @@ pub unsafe extern "C" fn zval_get_double_func(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn __zval_get_string_func(
+unsafe fn __zval_get_string_func(
     mut op: *mut zval,
     mut try_0: bool,
 ) -> *mut zend_string {
@@ -3012,7 +3012,7 @@ pub unsafe extern "C" fn zval_try_get_string_func(
     return __zval_get_string_func(op, true);
 }
 #[inline(never)]
-unsafe extern "C" fn zend_binop_error(
+unsafe fn zend_binop_error(
     mut operator: *const ::core::ffi::c_char,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -3029,7 +3029,7 @@ unsafe extern "C" fn zend_binop_error(
     );
 }
 #[inline(never)]
-unsafe extern "C" fn add_function_array(
+unsafe fn add_function_array(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -3066,7 +3066,7 @@ unsafe extern "C" fn add_function_array(
     );
 }
 #[inline(always)]
-unsafe extern "C" fn add_function_fast(
+unsafe fn add_function_fast(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -3109,7 +3109,7 @@ unsafe extern "C" fn add_function_fast(
     };
 }
 #[inline(never)]
-unsafe extern "C" fn add_function_slow(
+unsafe fn add_function_slow(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -3209,7 +3209,7 @@ pub unsafe extern "C" fn add_function(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn sub_function_fast(
+unsafe fn sub_function_fast(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -3248,7 +3248,7 @@ unsafe extern "C" fn sub_function_fast(
     };
 }
 #[inline(never)]
-unsafe extern "C" fn sub_function_slow(
+unsafe fn sub_function_slow(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -3397,7 +3397,7 @@ unsafe extern "C" fn mul_function_fast(
     };
 }
 #[inline(never)]
-unsafe extern "C" fn mul_function_slow(
+unsafe fn mul_function_slow(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -3496,7 +3496,7 @@ pub unsafe extern "C" fn mul_function(
         return mul_function_slow(result, op1, op2)
     };
 }
-unsafe extern "C" fn zend_power_base_0_exponent_lt_0_error() {
+unsafe fn zend_power_base_0_exponent_lt_0_error() {
     zend_error(
         E_DEPRECATED,
         b"Power of base 0 and negative exponent is deprecated\0" as *const u8
@@ -7516,14 +7516,14 @@ pub unsafe extern "C" fn zend_ulong_to_str(mut num: zend_ulong) -> *mut zend_str
     };
 }
 #[inline(always)]
-unsafe extern "C" fn zend_print_u64_to_buf(
+unsafe fn zend_print_u64_to_buf(
     mut buf: *mut ::core::ffi::c_char,
     mut num64: uint64_t,
 ) -> *mut ::core::ffi::c_char {
     return zend_print_ulong_to_buf(buf, num64 as zend_ulong);
 }
 #[inline(always)]
-unsafe extern "C" fn zend_print_i64_to_buf(
+unsafe fn zend_print_i64_to_buf(
     mut buf: *mut ::core::ffi::c_char,
     mut num: int64_t,
 ) -> *mut ::core::ffi::c_char {

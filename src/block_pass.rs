@@ -756,7 +756,7 @@ pub unsafe extern "C" fn zend_optimizer_get_persistent_constant(
     }
     return false;
 }
-unsafe extern "C" fn strip_leading_nops(
+unsafe fn strip_leading_nops(
     mut op_array: *mut zend_op_array,
     mut b: *mut zend_basic_block,
 ) {
@@ -771,7 +771,7 @@ unsafe extern "C" fn strip_leading_nops(
         }
     }
 }
-unsafe extern "C" fn strip_nops(mut op_array: *mut zend_op_array, mut b: *mut zend_basic_block) {
+unsafe fn strip_nops(mut op_array: *mut zend_op_array, mut b: *mut zend_basic_block) {
     let mut i: uint32_t = 0;
     let mut j: uint32_t = 0;
     if crate::zend_type_core::value_is_zero((*b).len) {
@@ -807,7 +807,7 @@ unsafe extern "C" fn strip_nops(mut op_array: *mut zend_op_array, mut b: *mut ze
         j = j.wrapping_add(1);
     }
 }
-unsafe extern "C" fn get_const_switch_target(
+unsafe fn get_const_switch_target(
     mut cfg: *mut zend_cfg,
     mut op_array: *mut zend_op_array,
     mut block: *mut zend_basic_block,
@@ -857,7 +857,7 @@ unsafe extern "C" fn get_const_switch_target(
             .offset_from((*op_array).opcodes) as ::core::ffi::c_long as isize,
     ) as ::core::ffi::c_int;
 }
-unsafe extern "C" fn zend_optimize_block(
+unsafe fn zend_optimize_block(
     mut block: *mut zend_basic_block,
     mut op_array: *mut zend_op_array,
     mut used_ext: zend_bitset,
@@ -2860,7 +2860,7 @@ unsafe extern "C" fn zend_optimize_block(
         opline = opline.offset(1);
     }
 }
-unsafe extern "C" fn assemble_code_blocks(
+unsafe fn assemble_code_blocks(
     mut cfg: *mut zend_cfg,
     mut op_array: *mut zend_op_array,
     mut ctx: *mut zend_optimizer_ctx,
@@ -3489,7 +3489,7 @@ unsafe extern "C" fn assemble_code_blocks(
     }
 }
 #[inline(always)]
-unsafe extern "C" fn get_target_block(
+unsafe fn get_target_block(
     mut cfg: *const zend_cfg,
     mut block: *mut zend_basic_block,
     mut n: ::core::ffi::c_int,
@@ -3519,7 +3519,7 @@ unsafe extern "C" fn get_target_block(
     return target_block;
 }
 #[inline(always)]
-unsafe extern "C" fn get_follow_block(
+unsafe fn get_follow_block(
     mut cfg: *const zend_cfg,
     mut block: *mut zend_basic_block,
     mut n: ::core::ffi::c_int,
@@ -3549,7 +3549,7 @@ unsafe extern "C" fn get_follow_block(
     return target_block;
 }
 #[inline(always)]
-unsafe extern "C" fn get_next_block(
+unsafe fn get_next_block(
     mut cfg: *const zend_cfg,
     mut block: *mut zend_basic_block,
 ) -> *mut zend_basic_block {
@@ -3592,7 +3592,7 @@ unsafe extern "C" fn in_hitlist(
     }
     return false;
 }
-unsafe extern "C" fn zend_jmp_optimization(
+unsafe fn zend_jmp_optimization(
     mut block: *mut zend_basic_block,
     mut op_array: *mut zend_op_array,
     mut cfg: *const zend_cfg,
@@ -3925,7 +3925,7 @@ unsafe extern "C" fn zend_jmp_optimization(
         _ => {}
     };
 }
-unsafe extern "C" fn zend_t_usage(
+unsafe fn zend_t_usage(
     mut cfg: *mut zend_cfg,
     mut op_array: *mut zend_op_array,
     mut used_ext: zend_bitset,
@@ -4184,7 +4184,7 @@ unsafe extern "C" fn zend_t_usage(
     }
     zend_arena_release(&raw mut (*ctx).arena, checkpoint);
 }
-unsafe extern "C" fn zend_merge_blocks(
+unsafe fn zend_merge_blocks(
     mut op_array: *mut zend_op_array,
     mut cfg: *mut zend_cfg,
     mut opt_count: *mut uint32_t,

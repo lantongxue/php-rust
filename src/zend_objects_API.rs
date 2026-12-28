@@ -621,7 +621,7 @@ pub unsafe extern "C" fn zend_objects_store_free_object_storage(
     };
 }
 #[inline(never)]
-unsafe extern "C" fn zend_objects_store_put_cold(mut object: *mut zend_object) {
+unsafe fn zend_objects_store_put_cold(mut object: *mut zend_object) {
     let mut handle: ::core::ffi::c_int = 0;
     let mut new_size: uint32_t = (2 as uint32_t).wrapping_mul(executor_globals.objects_store.size);
     executor_globals.objects_store.object_buckets = _erealloc(

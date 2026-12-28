@@ -379,7 +379,7 @@ use php_zend_helpers::zend_hash_find_ptr;
 
 use php_zend_helpers::zend_safe_address;
 
-unsafe extern "C" fn zend_mark_reachable(
+unsafe fn zend_mark_reachable(
     mut opcodes: *mut zend_op,
     mut cfg: *mut zend_cfg,
     mut b: *mut zend_basic_block,
@@ -897,7 +897,7 @@ unsafe extern "C" fn zend_mark_reachable(
         _efree(work.stack.buf as *mut ::core::ffi::c_void);
     }
 }
-unsafe extern "C" fn zend_mark_reachable_blocks(
+unsafe fn zend_mark_reachable_blocks(
     mut op_array: *const zend_op_array,
     mut cfg: *mut zend_cfg,
     mut start: ::core::ffi::c_int,
@@ -1083,7 +1083,7 @@ pub unsafe extern "C" fn zend_cfg_remark_reachable_blocks(
     }
     zend_mark_reachable_blocks(op_array, cfg, start);
 }
-unsafe extern "C" fn initialize_block(mut block: *mut zend_basic_block) {
+unsafe fn initialize_block(mut block: *mut zend_basic_block) {
     (*block).flags = 0 as uint32_t;
     (*block).successors = &raw mut (*block).successors_storage as *mut ::core::ffi::c_int;
     (*block).successors_count = 0 as ::core::ffi::c_int;
@@ -1905,7 +1905,7 @@ pub unsafe extern "C" fn zend_cfg_build_predecessors(
         j += 1;
     }
 }
-unsafe extern "C" fn compute_postnum_recursive(
+unsafe fn compute_postnum_recursive(
     mut postnum: *mut ::core::ffi::c_int,
     mut cur: *mut ::core::ffi::c_int,
     mut cfg: *const zend_cfg,
@@ -3091,11 +3091,11 @@ unsafe extern "C" fn zend_worklist_stack_pop(
     return *(*stack).buf.offset((*stack).len as isize);
 }
 #[inline]
-unsafe extern "C" fn zend_worklist_len(mut worklist: *const zend_worklist) -> ::core::ffi::c_int {
+unsafe fn zend_worklist_len(mut worklist: *const zend_worklist) -> ::core::ffi::c_int {
     return (*worklist).stack.len;
 }
 #[inline]
-unsafe extern "C" fn zend_worklist_push(
+unsafe fn zend_worklist_push(
     mut worklist: *mut zend_worklist,
     mut i: ::core::ffi::c_int,
 ) -> bool {
@@ -3107,11 +3107,11 @@ unsafe extern "C" fn zend_worklist_push(
     return true;
 }
 #[inline]
-unsafe extern "C" fn zend_worklist_peek(mut worklist: *const zend_worklist) -> ::core::ffi::c_int {
+unsafe fn zend_worklist_peek(mut worklist: *const zend_worklist) -> ::core::ffi::c_int {
     return zend_worklist_stack_peek(&raw const (*worklist).stack);
 }
 #[inline]
-unsafe extern "C" fn zend_worklist_pop(mut worklist: *mut zend_worklist) -> ::core::ffi::c_int {
+unsafe fn zend_worklist_pop(mut worklist: *mut zend_worklist) -> ::core::ffi::c_int {
     return zend_worklist_stack_pop(&raw mut (*worklist).stack);
 }
 #[inline]

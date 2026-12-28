@@ -312,7 +312,7 @@ pub unsafe extern "C" fn zend_shutdown_strtod() -> ::core::ffi::c_int {
     free_p5s();
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn Balloc(mut k: ::core::ffi::c_int) -> *mut _zend_strtod_bigint {
+unsafe fn Balloc(mut k: ::core::ffi::c_int) -> *mut _zend_strtod_bigint {
     let mut x: ::core::ffi::c_int = 0;
     let mut rv: *mut _zend_strtod_bigint = ::core::ptr::null_mut::<
         _zend_strtod_bigint,
@@ -349,7 +349,7 @@ unsafe extern "C" fn Balloc(mut k: ::core::ffi::c_int) -> *mut _zend_strtod_bigi
     (*rv).sign = (*rv).wds;
     return rv;
 }
-unsafe extern "C" fn Bfree(mut v: *mut _zend_strtod_bigint) {
+unsafe fn Bfree(mut v: *mut _zend_strtod_bigint) {
     if crate::zend_type_core::ptr_is_present(v.is_null()) {
         if (*v).k > Kmax {
             free(v as *mut ::core::ffi::c_void);
@@ -361,7 +361,7 @@ unsafe extern "C" fn Bfree(mut v: *mut _zend_strtod_bigint) {
         }
     }
 }
-unsafe extern "C" fn multadd(
+unsafe fn multadd(
     mut b: *mut _zend_strtod_bigint,
     mut m: ::core::ffi::c_int,
     mut a: ::core::ffi::c_int,
@@ -418,7 +418,7 @@ unsafe extern "C" fn multadd(
     }
     return b;
 }
-unsafe extern "C" fn s2b(
+unsafe fn s2b(
     mut s: *const ::core::ffi::c_char,
     mut nd0: ::core::ffi::c_int,
     mut nd: ::core::ffi::c_int,
@@ -498,7 +498,7 @@ extern "C" fn hi0bits(mut x: uint32_t) -> ::core::ffi::c_int {
     }
     return k;
 }
-unsafe extern "C" fn lo0bits(mut y: *mut uint32_t) -> ::core::ffi::c_int {
+unsafe fn lo0bits(mut y: *mut uint32_t) -> ::core::ffi::c_int {
     let mut k: ::core::ffi::c_int = 0;
     let mut x: uint32_t = *y;
     if x & 7 as uint32_t != 0 {
@@ -539,7 +539,7 @@ unsafe extern "C" fn lo0bits(mut y: *mut uint32_t) -> ::core::ffi::c_int {
     *y = x;
     return k;
 }
-unsafe extern "C" fn i2b(mut i: ::core::ffi::c_int) -> *mut _zend_strtod_bigint {
+unsafe fn i2b(mut i: ::core::ffi::c_int) -> *mut _zend_strtod_bigint {
     let mut b: *mut _zend_strtod_bigint = ::core::ptr::null_mut::<_zend_strtod_bigint>();
     b = Balloc(1 as ::core::ffi::c_int);
     *(&raw mut (*b).x as *mut uint32_t).offset(0 as ::core::ffi::c_int as isize) = i
@@ -547,7 +547,7 @@ unsafe extern "C" fn i2b(mut i: ::core::ffi::c_int) -> *mut _zend_strtod_bigint 
     (*b).wds = 1 as ::core::ffi::c_int;
     return b;
 }
-unsafe extern "C" fn mult(
+unsafe fn mult(
     mut a: *mut _zend_strtod_bigint,
     mut b: *mut _zend_strtod_bigint,
 ) -> *mut _zend_strtod_bigint {
@@ -630,7 +630,7 @@ unsafe extern "C" fn mult(
     (*c).wds = wc;
     return c;
 }
-unsafe extern "C" fn pow5mult(
+unsafe fn pow5mult(
     mut b: *mut _zend_strtod_bigint,
     mut k: ::core::ffi::c_int,
 ) -> *mut _zend_strtod_bigint {
@@ -688,7 +688,7 @@ unsafe extern "C" fn pow5mult(
     }
     return b;
 }
-unsafe extern "C" fn lshift(
+unsafe fn lshift(
     mut b: *mut _zend_strtod_bigint,
     mut k: ::core::ffi::c_int,
 ) -> *mut _zend_strtod_bigint {
@@ -871,7 +871,7 @@ unsafe extern "C" fn diff(
     (*c).wds = wa;
     return c;
 }
-unsafe extern "C" fn ulp(mut x: *mut U) -> ::core::ffi::c_double {
+unsafe fn ulp(mut x: *mut U) -> ::core::ffi::c_double {
     let mut L: int32_t = 0;
     let mut u: U = U { d: 0. };
     L = ((*x).L[1 as ::core::ffi::c_int as usize] & Exp_mask as uint32_t)
@@ -880,7 +880,7 @@ unsafe extern "C" fn ulp(mut x: *mut U) -> ::core::ffi::c_double {
     u.L[0 as ::core::ffi::c_int as usize] = 0 as uint32_t;
     return u.d;
 }
-unsafe extern "C" fn b2d(
+unsafe fn b2d(
     mut a: *mut _zend_strtod_bigint,
     mut e: *mut ::core::ffi::c_int,
 ) -> ::core::ffi::c_double {
@@ -933,7 +933,7 @@ unsafe extern "C" fn b2d(
     }
     return d.d;
 }
-unsafe extern "C" fn d2b(
+unsafe fn d2b(
     mut d: *mut U,
     mut e: *mut ::core::ffi::c_int,
     mut bits: *mut ::core::ffi::c_int,
@@ -988,7 +988,7 @@ unsafe extern "C" fn d2b(
     }
     return b;
 }
-unsafe extern "C" fn ratio(
+unsafe fn ratio(
     mut a: *mut _zend_strtod_bigint,
     mut b: *mut _zend_strtod_bigint,
 ) -> ::core::ffi::c_double {
@@ -1054,7 +1054,7 @@ static mut tinytens: [::core::ffi::c_double; 5] = [
 pub const Scale_Bit: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
 pub const n_bigtens: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
 pub const kmask: ::core::ffi::c_int = 31 as ::core::ffi::c_int;
-unsafe extern "C" fn dshift(
+unsafe fn dshift(
     mut b: *mut _zend_strtod_bigint,
     mut p2: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -1067,7 +1067,7 @@ unsafe extern "C" fn dshift(
     }
     return rv & kmask;
 }
-unsafe extern "C" fn quorem(
+unsafe fn quorem(
     mut b: *mut _zend_strtod_bigint,
     mut S: *mut _zend_strtod_bigint,
 ) -> ::core::ffi::c_int {
@@ -1163,7 +1163,7 @@ unsafe extern "C" fn quorem(
     }
     return q as ::core::ffi::c_int;
 }
-unsafe extern "C" fn sulp(mut x: *mut U, mut bc: *mut BCinfo) -> ::core::ffi::c_double {
+unsafe fn sulp(mut x: *mut U, mut bc: *mut BCinfo) -> ::core::ffi::c_double {
     let mut u: U = U { d: 0. };
     let mut rv: ::core::ffi::c_double = 0.;
     let mut i: ::core::ffi::c_int = 0;
@@ -1184,7 +1184,7 @@ unsafe extern "C" fn sulp(mut x: *mut U, mut bc: *mut BCinfo) -> ::core::ffi::c_
     u.L[0 as ::core::ffi::c_int as usize] = 0 as uint32_t;
     return rv * u.d;
 }
-unsafe extern "C" fn bigcomp(
+unsafe fn bigcomp(
     mut rv: *mut U,
     mut s0: *const ::core::ffi::c_char,
     mut bc: *mut BCinfo,
@@ -2493,7 +2493,7 @@ pub unsafe extern "C" fn zend_strtod(
     }
     return if crate::zend_type_core::value_is_nonzero(sign) { -rv.d } else { rv.d };
 }
-unsafe extern "C" fn rv_alloc(mut i: ::core::ffi::c_int) -> *mut ::core::ffi::c_char {
+unsafe fn rv_alloc(mut i: ::core::ffi::c_int) -> *mut ::core::ffi::c_char {
     let mut j: ::core::ffi::c_int = 0;
     let mut k: ::core::ffi::c_int = 0;
     let mut r: *mut ::core::ffi::c_int = ::core::ptr::null_mut::<::core::ffi::c_int>();
@@ -2517,7 +2517,7 @@ unsafe extern "C" fn rv_alloc(mut i: ::core::ffi::c_int) -> *mut ::core::ffi::c_
         as *mut ::core::ffi::c_char;
     return executor_globals.strtod_state.result;
 }
-unsafe extern "C" fn nrv_alloc(
+unsafe fn nrv_alloc(
     mut s: *const ::core::ffi::c_char,
     mut rve: *mut *mut ::core::ffi::c_char,
     mut n: ::core::ffi::c_int,
@@ -3708,7 +3708,7 @@ pub unsafe extern "C" fn zend_gcvt(
     zend_freedtoa(digits);
     return buf;
 }
-unsafe extern "C" fn destroy_freelist() {
+unsafe fn destroy_freelist() {
     let mut i: ::core::ffi::c_int = 0;
     let mut tmp: *mut _zend_strtod_bigint = ::core::ptr::null_mut::<
         _zend_strtod_bigint,
@@ -3733,7 +3733,7 @@ unsafe extern "C" fn destroy_freelist() {
         i += 1;
     }
 }
-unsafe extern "C" fn free_p5s() {
+unsafe fn free_p5s() {
     let mut listp: *mut *mut _zend_strtod_bigint = ::core::ptr::null_mut::<
         *mut _zend_strtod_bigint,
     >();

@@ -389,7 +389,7 @@ pub static mut ini_scanner_globals: zend_ini_scanner_globals = _zend_ini_scanner
     lineno: 0,
     scanner_mode: 0,
 };
-unsafe extern "C" fn zend_ini_copy_typed_value(
+unsafe fn zend_ini_copy_typed_value(
     mut retval: *mut zval,
     type_0: ::core::ffi::c_int,
     mut str: *const ::core::ffi::c_char,
@@ -439,7 +439,7 @@ unsafe extern "C" fn yy_scan_buffer(
     ini_scanner_globals.yy_start = ini_scanner_globals.yy_cursor;
     ini_scanner_globals.yy_limit = ini_scanner_globals.yy_cursor.offset(len as isize);
 }
-unsafe extern "C" fn init_ini_scanner(
+unsafe fn init_ini_scanner(
     mut scanner_mode: ::core::ffi::c_int,
     mut fh: *mut zend_file_handle,
 ) -> zend_result {
@@ -522,7 +522,7 @@ pub unsafe extern "C" fn zend_ini_prepare_string_for_scanning(
     yy_scan_buffer(str, len as ::core::ffi::c_uint);
     return SUCCESS;
 }
-unsafe extern "C" fn zend_ini_escape_string(
+unsafe fn zend_ini_escape_string(
     mut lval: *mut zval,
     mut str: *const ::core::ffi::c_char,
     mut len: ::core::ffi::c_int,

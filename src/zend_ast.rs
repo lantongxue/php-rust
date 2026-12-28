@@ -1014,7 +1014,7 @@ use php_zend_helpers::zend_ast_size;
 use php_zend_helpers::zend_ast_is_special;
 
 #[inline(always)]
-unsafe extern "C" fn zend_ast_is_decl(mut ast: *const zend_ast) -> bool {
+unsafe fn zend_ast_is_decl(mut ast: *const zend_ast) -> bool {
     return crate::zend_type_core::value_is_nonzero(zend_ast_is_special(ast) as ::core::ffi::c_int)
         && (*ast).kind as ::core::ffi::c_int >= ZEND_AST_FUNC_DECL as ::core::ffi::c_int;
 }
@@ -1091,7 +1091,7 @@ unsafe extern "C" fn zend_ast_alloc(mut size: size_t) -> *mut ::core::ffi::c_voi
     return zend_arena_alloc(&raw mut compiler_globals.ast_arena, size);
 }
 #[inline]
-unsafe extern "C" fn zend_ast_realloc(
+unsafe fn zend_ast_realloc(
     mut old: *const ::core::ffi::c_void,
     mut old_size: size_t,
     mut new_size: size_t,
@@ -1129,7 +1129,7 @@ pub unsafe extern "C" fn zend_ast_create_fcc() -> *mut zend_ast {
     return ast as *mut zend_ast;
 }
 #[inline(always)]
-unsafe extern "C" fn zend_ast_create_zval_int(
+unsafe fn zend_ast_create_zval_int(
     mut zv: *const zval,
     mut attr: uint32_t,
     mut lineno: uint32_t,
@@ -1648,7 +1648,7 @@ pub unsafe extern "C" fn zend_ast_list_add(
     *fresh20 = op;
     return list as *mut zend_ast;
 }
-unsafe extern "C" fn zend_ast_add_array_element(
+unsafe fn zend_ast_add_array_element(
     mut result: *const zval,
     mut offset: *mut zval,
     mut expr: *mut zval,
@@ -1675,7 +1675,7 @@ unsafe extern "C" fn zend_ast_add_array_element(
     zval_ptr_dtor_nogc(expr as *mut zval);
     return SUCCESS;
 }
-unsafe extern "C" fn zend_ast_add_unpacked_element(
+unsafe fn zend_ast_add_unpacked_element(
     mut result: *const zval,
     mut expr: *const zval,
 ) -> zend_result {
@@ -1757,7 +1757,7 @@ unsafe extern "C" fn zend_ast_add_unpacked_element(
     );
     return FAILURE;
 }
-unsafe extern "C" fn zend_ast_fetch_class(
+unsafe fn zend_ast_fetch_class(
     mut ast: *mut zend_ast,
     mut scope: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
@@ -3279,7 +3279,7 @@ pub unsafe extern "C" fn zend_ast_evaluate(
     let mut short_circuited: bool = false;
     return zend_ast_evaluate_ex(result, ast, scope, &raw mut short_circuited, &raw mut ctx);
 }
-unsafe extern "C" fn zend_ast_tree_size(mut ast: *mut zend_ast) -> size_t {
+unsafe fn zend_ast_tree_size(mut ast: *mut zend_ast) -> size_t {
     let mut size: size_t = 0;
     if (*ast).kind as ::core::ffi::c_int == ZEND_AST_ZVAL as ::core::ffi::c_int
         || (*ast).kind as ::core::ffi::c_int == ZEND_AST_CONSTANT as ::core::ffi::c_int
@@ -3320,7 +3320,7 @@ unsafe extern "C" fn zend_ast_tree_size(mut ast: *mut zend_ast) -> size_t {
     }
     return size;
 }
-unsafe extern "C" fn zend_ast_tree_copy(
+unsafe fn zend_ast_tree_copy(
     mut ast: *mut zend_ast,
     mut buf: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
@@ -3632,7 +3632,7 @@ pub unsafe extern "C" fn zend_ast_apply(
         }
     };
 }
-unsafe extern "C" fn zend_ast_export_str(mut str: *mut smart_str, mut s: *const zend_string) {
+unsafe fn zend_ast_export_str(mut str: *mut smart_str, mut s: *const zend_string) {
     let mut i: size_t = 0;
     i = 0 as size_t;
     while i < (*s).len {
@@ -3647,7 +3647,7 @@ unsafe extern "C" fn zend_ast_export_str(mut str: *mut smart_str, mut s: *const 
         i = i.wrapping_add(1);
     }
 }
-unsafe extern "C" fn zend_ast_export_qstr(
+unsafe fn zend_ast_export_qstr(
     mut str: *mut smart_str,
     mut quote: ::core::ffi::c_char,
     mut s: *const zend_string,
@@ -3703,7 +3703,7 @@ unsafe extern "C" fn zend_ast_export_qstr(
         i = i.wrapping_add(1);
     }
 }
-unsafe extern "C" fn zend_ast_export_quoted_str(mut str: *mut smart_str, mut s: *mut zend_string) {
+unsafe fn zend_ast_export_quoted_str(mut str: *mut smart_str, mut s: *mut zend_string) {
     let mut i: size_t = 0;
     i = 0 as size_t;
     while i < (*s).len {
@@ -3722,7 +3722,7 @@ unsafe extern "C" fn zend_ast_export_quoted_str(mut str: *mut smart_str, mut s: 
     zend_ast_export_str(str, s);
     smart_str_appendc(str, '\'' as i32 as ::core::ffi::c_char);
 }
-unsafe extern "C" fn zend_ast_export_indent(
+unsafe fn zend_ast_export_indent(
     mut str: *mut smart_str,
     mut indent: ::core::ffi::c_int,
 ) {
@@ -3731,7 +3731,7 @@ unsafe extern "C" fn zend_ast_export_indent(
         indent -= 1;
     }
 }
-unsafe extern "C" fn zend_ast_export_name(
+unsafe fn zend_ast_export_name(
     mut str: *mut smart_str,
     mut ast: *mut zend_ast,
     mut priority: ::core::ffi::c_int,
@@ -3746,7 +3746,7 @@ unsafe extern "C" fn zend_ast_export_name(
     }
     zend_ast_export_ex(str, ast, priority, indent);
 }
-unsafe extern "C" fn zend_ast_export_ns_name(
+unsafe fn zend_ast_export_ns_name(
     mut str: *mut smart_str,
     mut ast: *mut zend_ast,
     mut priority: ::core::ffi::c_int,
@@ -3781,7 +3781,7 @@ extern "C" fn zend_ast_valid_var_char(mut ch: ::core::ffi::c_char) -> bool {
     }
     return true;
 }
-unsafe extern "C" fn zend_ast_valid_var_name(
+unsafe fn zend_ast_valid_var_name(
     mut s: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> bool {
@@ -3817,7 +3817,7 @@ extern "C" fn zend_ast_var_needs_braces(mut ch: ::core::ffi::c_char) -> bool {
     return ch as ::core::ffi::c_int == '[' as i32
         || crate::zend_type_core::value_is_nonzero(zend_ast_valid_var_char(ch) as ::core::ffi::c_int);
 }
-unsafe extern "C" fn zend_ast_export_class_const_name(
+unsafe fn zend_ast_export_class_const_name(
     mut str: *mut smart_str,
     mut ast: *mut zend_ast,
     mut indent: ::core::ffi::c_int,
@@ -3850,7 +3850,7 @@ unsafe extern "C" fn zend_ast_export_class_const_name(
     zend_ast_export_ex(str, ast, 0 as ::core::ffi::c_int, indent);
     smart_str_appendc(str, '}' as i32 as ::core::ffi::c_char);
 }
-unsafe extern "C" fn zend_ast_export_var(
+unsafe fn zend_ast_export_var(
     mut str: *mut smart_str,
     mut ast: *mut zend_ast,
     mut priority: ::core::ffi::c_int,
@@ -3876,7 +3876,7 @@ unsafe extern "C" fn zend_ast_export_var(
     zend_ast_export_name(str, ast, 0 as ::core::ffi::c_int, indent);
     smart_str_appendc(str, '}' as i32 as ::core::ffi::c_char);
 }
-unsafe extern "C" fn zend_ast_export_list_ex(
+unsafe fn zend_ast_export_list_ex(
     mut str: *mut smart_str,
     mut list: *const zend_ast_list,
     mut separator: bool,
@@ -3898,7 +3898,7 @@ unsafe extern "C" fn zend_ast_export_list_ex(
         i = i.wrapping_add(1);
     }
 }
-unsafe extern "C" fn zend_ast_export_list(
+unsafe fn zend_ast_export_list(
     mut str: *mut smart_str,
     mut list: *const zend_ast_list,
     mut separator: bool,
@@ -3907,7 +3907,7 @@ unsafe extern "C" fn zend_ast_export_list(
 ) {
     zend_ast_export_list_ex(str, list, separator, priority, indent, (*list).children);
 }
-unsafe extern "C" fn zend_ast_export_encaps_list(
+unsafe fn zend_ast_export_encaps_list(
     mut str: *mut smart_str,
     mut quote: ::core::ffi::c_char,
     mut list: *const zend_ast_list,
@@ -3950,7 +3950,7 @@ unsafe extern "C" fn zend_ast_export_encaps_list(
         i = i.wrapping_add(1);
     }
 }
-unsafe extern "C" fn zend_ast_export_name_list_ex(
+unsafe fn zend_ast_export_name_list_ex(
     mut str: *mut smart_str,
     mut list: *const zend_ast_list,
     mut indent: ::core::ffi::c_int,
@@ -3970,7 +3970,7 @@ unsafe extern "C" fn zend_ast_export_name_list_ex(
         i = i.wrapping_add(1);
     }
 }
-unsafe extern "C" fn zend_ast_export_var_list(
+unsafe fn zend_ast_export_var_list(
     mut str: *mut smart_str,
     mut list: *const zend_ast_list,
     mut indent: ::core::ffi::c_int,
@@ -3995,7 +3995,7 @@ unsafe extern "C" fn zend_ast_export_var_list(
         i = i.wrapping_add(1);
     }
 }
-unsafe extern "C" fn zend_ast_export_stmt(
+unsafe fn zend_ast_export_stmt(
     mut str: *mut smart_str,
     mut ast: *mut zend_ast,
     mut indent: ::core::ffi::c_int,
@@ -4041,7 +4041,7 @@ unsafe extern "C" fn zend_ast_export_stmt(
         smart_str_appendc(str, '\n' as i32 as ::core::ffi::c_char);
     };
 }
-unsafe extern "C" fn zend_ast_export_if_stmt(
+unsafe fn zend_ast_export_if_stmt(
     mut str: *mut smart_str,
     mut list: *const zend_ast_list,
     mut indent: ::core::ffi::c_int,
@@ -4113,7 +4113,7 @@ unsafe extern "C" fn zend_ast_export_if_stmt(
     zend_ast_export_indent(str, indent);
     smart_str_appendc(str, '}' as i32 as ::core::ffi::c_char);
 }
-unsafe extern "C" fn zend_ast_export_zval(
+unsafe fn zend_ast_export_zval(
     mut str: *mut smart_str,
     mut zv: *const zval,
     mut priority: ::core::ffi::c_int,
@@ -4231,7 +4231,7 @@ unsafe extern "C" fn zend_ast_export_zval(
         }
     };
 }
-unsafe extern "C" fn zend_ast_export_class_no_header(
+unsafe fn zend_ast_export_class_no_header(
     mut str: *mut smart_str,
     mut decl: *const zend_ast_decl,
     mut indent: ::core::ffi::c_int,
@@ -4273,7 +4273,7 @@ unsafe extern "C" fn zend_ast_export_class_no_header(
     zend_ast_export_indent(str, indent);
     smart_str_appendc(str, '}' as i32 as ::core::ffi::c_char);
 }
-unsafe extern "C" fn zend_ast_export_attribute_group(
+unsafe fn zend_ast_export_attribute_group(
     mut str: *mut smart_str,
     mut ast: *mut zend_ast,
     mut indent: ::core::ffi::c_int,
@@ -4310,7 +4310,7 @@ unsafe extern "C" fn zend_ast_export_attribute_group(
         i = i.wrapping_add(1);
     }
 }
-unsafe extern "C" fn zend_ast_export_attributes(
+unsafe fn zend_ast_export_attributes(
     mut str: *mut smart_str,
     mut ast: *mut zend_ast,
     mut indent: ::core::ffi::c_int,
@@ -4336,7 +4336,7 @@ unsafe extern "C" fn zend_ast_export_attributes(
         i = i.wrapping_add(1);
     }
 }
-unsafe extern "C" fn zend_ast_export_visibility(
+unsafe fn zend_ast_export_visibility(
     mut str: *mut smart_str,
     mut flags: uint32_t,
     mut target: zend_modifier_target,
@@ -4377,7 +4377,7 @@ unsafe extern "C" fn zend_ast_export_visibility(
         }
     }
 }
-unsafe extern "C" fn zend_ast_export_type(
+unsafe fn zend_ast_export_type(
     mut str: *mut smart_str,
     mut ast: *mut zend_ast,
     mut indent: ::core::ffi::c_int,
@@ -4419,7 +4419,7 @@ unsafe extern "C" fn zend_ast_export_type(
     }
     zend_ast_export_ns_name(str, ast, 0 as ::core::ffi::c_int, indent);
 }
-unsafe extern "C" fn zend_ast_export_hook_list(
+unsafe fn zend_ast_export_hook_list(
     mut str: *mut smart_str,
     mut hook_list: *const zend_ast_list,
     mut indent: ::core::ffi::c_int,
@@ -4472,7 +4472,7 @@ unsafe extern "C" fn zend_ast_export_hook_list(
     zend_ast_export_indent(str, indent);
     smart_str_appendc(str, '}' as i32 as ::core::ffi::c_char);
 }
-unsafe extern "C" fn zend_ast_export_ex(
+unsafe fn zend_ast_export_ex(
     mut str: *mut smart_str,
     mut ast: *mut zend_ast,
     mut priority: ::core::ffi::c_int,

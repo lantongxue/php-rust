@@ -782,7 +782,7 @@ pub const ITIMER_PROF: __itimer_which = 2;
 pub const ITIMER_VIRTUAL: __itimer_which = 1;
 pub const ITIMER_REAL: __itimer_which = 0;
 #[inline(always)]
-unsafe extern "C" fn zend_atomic_bool_exchange_ex(
+unsafe fn zend_atomic_bool_exchange_ex(
     mut obj: *mut zend_atomic_bool,
     mut desired: bool,
 ) -> bool {
@@ -4280,7 +4280,7 @@ unsafe extern "C" fn zend_timeout_handler(mut dummy: ::core::ffi::c_int) {
         zend_set_timeout_ex(executor_globals.hard_timeout, true);
     }
 }
-unsafe extern "C" fn zend_set_timeout_ex(mut seconds: zend_long, mut reset_signals: bool) {
+unsafe fn zend_set_timeout_ex(mut seconds: zend_long, mut reset_signals: bool) {
     let mut t_r: itimerval = itimerval {
         it_interval: timeval {
             tv_sec: 0,
@@ -4345,7 +4345,7 @@ pub unsafe extern "C" fn zend_unset_timeout() {
     }
     zend_atomic_bool_store_ex(&raw mut executor_globals.timed_out, false_0 != 0);
 }
-unsafe extern "C" fn report_class_fetch_error(
+unsafe fn report_class_fetch_error(
     mut class_name: *mut zend_string,
     mut fetch_type: uint32_t,
 ) {

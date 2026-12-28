@@ -821,7 +821,7 @@ unsafe extern "C" fn zend_arena_destroy(mut arena: *mut zend_arena) {
 }
 pub const PTR_STACK_BLOCK_SIZE: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn zend_ptr_stack_push(
+unsafe fn zend_ptr_stack_push(
     mut stack: *mut zend_ptr_stack,
     mut ptr: *mut ::core::ffi::c_void,
 ) {
@@ -855,7 +855,7 @@ unsafe extern "C" fn zend_ptr_stack_push(
     *fresh0 = ptr;
 }
 #[inline(always)]
-unsafe extern "C" fn zend_ptr_stack_pop(
+unsafe fn zend_ptr_stack_pop(
     mut stack: *mut zend_ptr_stack,
 ) -> *mut ::core::ffi::c_void {
     (*stack).top -= 1;
@@ -863,7 +863,7 @@ unsafe extern "C" fn zend_ptr_stack_pop(
     return *(*stack).top_element;
 }
 #[inline(always)]
-unsafe extern "C" fn zend_ptr_stack_top(
+unsafe fn zend_ptr_stack_top(
     mut stack: *mut zend_ptr_stack,
 ) -> *mut ::core::ffi::c_void {
     return *(*stack)
@@ -915,7 +915,7 @@ pub static mut language_scanner_globals: zend_php_scanner_globals = _zend_php_sc
     on_event: None,
     on_event_context: ::core::ptr::null::<::core::ffi::c_void>() as *mut ::core::ffi::c_void,
 };
-unsafe extern "C" fn strip_underscores(mut str: *mut ::core::ffi::c_char, mut len: *mut size_t) {
+unsafe fn strip_underscores(mut str: *mut ::core::ffi::c_char, mut len: *mut size_t) {
     let mut src: *mut ::core::ffi::c_char = str;
     let mut dest: *mut ::core::ffi::c_char = str;
     while *src as ::core::ffi::c_int != '\0' as i32 {
@@ -1200,7 +1200,7 @@ pub const BOM_UTF16_LE: [::core::ffi::c_char; 3] =
     { const __S: &[u8; 3] = b"\xFF\xFE\0"; let mut __a = [0 as ::core::ffi::c_char; 3]; let mut __i = 0usize; while __i < 3 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const BOM_UTF8: [::core::ffi::c_char; 4] =
     { const __S: &[u8; 4] = b"\xEF\xBB\xBF\0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe extern "C" fn zend_multibyte_detect_utf_encoding(
+unsafe fn zend_multibyte_detect_utf_encoding(
     mut script: *const ::core::ffi::c_uchar,
     mut script_size: size_t,
 ) -> *const zend_encoding {
@@ -1264,7 +1264,7 @@ unsafe extern "C" fn zend_multibyte_detect_utf_encoding(
         };
     };
 }
-unsafe extern "C" fn zend_multibyte_detect_unicode() -> *const zend_encoding {
+unsafe fn zend_multibyte_detect_unicode() -> *const zend_encoding {
     let mut script_encoding: *const zend_encoding = ::core::ptr::null::<zend_encoding>();
     let mut bom_size: ::core::ffi::c_int = 0;
     let mut pos1: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
@@ -1399,7 +1399,7 @@ unsafe extern "C" fn zend_multibyte_detect_unicode() -> *const zend_encoding {
     }
     return ::core::ptr::null::<zend_encoding>();
 }
-unsafe extern "C" fn zend_multibyte_find_script_encoding() -> *const zend_encoding {
+unsafe fn zend_multibyte_find_script_encoding() -> *const zend_encoding {
     let mut script_encoding: *const zend_encoding = ::core::ptr::null::<zend_encoding>();
     if compiler_globals.detect_unicode {
         script_encoding = zend_multibyte_detect_unicode();
@@ -2352,7 +2352,7 @@ pub unsafe extern "C" fn zend_multibyte_yyinput_again(
     language_scanner_globals.yy_limit = new_yy_start.offset(length as isize);
     language_scanner_globals.yy_start = new_yy_start;
 }
-unsafe extern "C" fn zend_scan_escape_string(
+unsafe fn zend_scan_escape_string(
     mut zendlval: *mut zval,
     mut str: *mut ::core::ffi::c_char,
     mut len: size_t,
@@ -2793,7 +2793,7 @@ unsafe extern "C" fn zend_scan_escape_string(
 }
 pub const HEREDOC_USING_SPACES: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const HEREDOC_USING_TABS: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-unsafe extern "C" fn next_newline(
+unsafe fn next_newline(
     mut str: *const ::core::ffi::c_char,
     mut end: *const ::core::ffi::c_char,
     mut newline_len: *mut size_t,
@@ -2818,7 +2818,7 @@ unsafe extern "C" fn next_newline(
     *newline_len = 0 as size_t;
     return ::core::ptr::null::<::core::ffi::c_char>();
 }
-unsafe extern "C" fn strip_multiline_string_indentation(
+unsafe fn strip_multiline_string_indentation(
     mut zendlval: *mut zval,
     mut indentation: ::core::ffi::c_int,
     mut using_spaces: bool,
@@ -3004,7 +3004,7 @@ unsafe extern "C" fn copy_heredoc_label_stack(mut void_heredoc_label: *mut ::cor
         new_heredoc_label as *mut ::core::ffi::c_void,
     );
 }
-unsafe extern "C" fn report_bad_nesting(
+unsafe fn report_bad_nesting(
     mut opening: ::core::ffi::c_char,
     mut opening_lineno: ::core::ffi::c_int,
     mut closing: ::core::ffi::c_char,
@@ -3039,7 +3039,7 @@ unsafe extern "C" fn report_bad_nesting(
         0 as zend_long,
     );
 }
-unsafe extern "C" fn enter_nesting(mut opening: ::core::ffi::c_char) {
+unsafe fn enter_nesting(mut opening: ::core::ffi::c_char) {
     let mut nest_loc: zend_nest_location = _zend_nest_location {
         text: opening,
         lineno: compiler_globals.zend_lineno,
@@ -3049,7 +3049,7 @@ unsafe extern "C" fn enter_nesting(mut opening: ::core::ffi::c_char) {
         &raw mut nest_loc as *const ::core::ffi::c_void,
     );
 }
-unsafe extern "C" fn exit_nesting(mut closing: ::core::ffi::c_char) -> zend_result {
+unsafe fn exit_nesting(mut closing: ::core::ffi::c_char) -> zend_result {
     if zend_stack_is_empty(&raw mut language_scanner_globals.nest_location_stack) {
         zend_throw_exception_ex(
             zend_ce_parse_error,
@@ -3075,7 +3075,7 @@ unsafe extern "C" fn exit_nesting(mut closing: ::core::ffi::c_char) -> zend_resu
     zend_stack_del_top(&raw mut language_scanner_globals.nest_location_stack);
     return SUCCESS;
 }
-unsafe extern "C" fn check_nesting_at_end() -> zend_result {
+unsafe fn check_nesting_at_end() -> zend_result {
     if !zend_stack_is_empty(&raw mut language_scanner_globals.nest_location_stack) {
         let mut nest_loc: *mut zend_nest_location =
             zend_stack_top(&raw mut language_scanner_globals.nest_location_stack)

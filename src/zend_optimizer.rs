@@ -1126,7 +1126,7 @@ pub unsafe extern "C" fn zend_optimizer_add_literal(
     return i;
 }
 #[inline]
-unsafe extern "C" fn zend_optimizer_add_literal_string(
+unsafe fn zend_optimizer_add_literal_string(
     mut op_array: *mut zend_op_array,
     mut str: *mut zend_string,
 ) -> ::core::ffi::c_int {
@@ -1148,7 +1148,7 @@ unsafe extern "C" fn zend_optimizer_add_literal_string(
     return zend_optimizer_add_literal(op_array, &raw mut zv);
 }
 #[inline]
-unsafe extern "C" fn drop_leading_backslash(mut val: *mut zval) {
+unsafe fn drop_leading_backslash(mut val: *mut zval) {
     if *(&raw mut (*(*val).value.str_0).val as *mut ::core::ffi::c_char)
         .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
         == '\\' as i32
@@ -1172,7 +1172,7 @@ unsafe extern "C" fn drop_leading_backslash(mut val: *mut zval) {
     }
 }
 #[inline]
-unsafe extern "C" fn alloc_cache_slots(
+unsafe fn alloc_cache_slots(
     mut op_array: *mut zend_op_array,
     mut num: uint32_t,
 ) -> uint32_t {
@@ -2072,7 +2072,7 @@ pub unsafe extern "C" fn zend_optimizer_shift_jump(
         _ => {}
     };
 }
-unsafe extern "C" fn zend_optimizer_ignore_class(
+unsafe fn zend_optimizer_ignore_class(
     mut ce_zv: *mut zval,
     mut filename: *mut zend_string,
 ) -> bool {
@@ -2093,7 +2093,7 @@ unsafe extern "C" fn zend_optimizer_ignore_class(
     return (*ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS
         && (crate::zend_type_core::ptr_is_absent((*ce).info.user.filename.is_null()) || (*ce).info.user.filename != filename);
 }
-unsafe extern "C" fn zend_optimizer_ignore_function(
+unsafe fn zend_optimizer_ignore_function(
     mut fbc_zv: *mut zval,
     mut filename: *mut zend_string,
 ) -> bool {
@@ -2752,7 +2752,7 @@ unsafe extern "C" fn zend_optimize(
         );
     }
 }
-unsafe extern "C" fn zend_revert_pass_two(mut op_array: *mut zend_op_array) {
+unsafe fn zend_revert_pass_two(mut op_array: *mut zend_op_array) {
     let mut opline: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
     let mut end: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
     opline = (*op_array).opcodes as *mut zend_op;
@@ -2958,7 +2958,7 @@ unsafe extern "C" fn zend_revert_pass_two(mut op_array: *mut zend_op_array) {
     }
     (*op_array).fn_flags &= !ZEND_ACC_DONE_PASS_TWO as uint32_t;
 }
-unsafe extern "C" fn zend_redo_pass_two(mut op_array: *mut zend_op_array) {
+unsafe fn zend_redo_pass_two(mut op_array: *mut zend_op_array) {
     let mut opline: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
     let mut end: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
     if crate::zend_type_core::value_is_nonzero((*op_array).last_literal) {
@@ -3066,7 +3066,7 @@ unsafe extern "C" fn zend_redo_pass_two(mut op_array: *mut zend_op_array) {
     }
     (*op_array).fn_flags |= ZEND_ACC_DONE_PASS_TWO as uint32_t;
 }
-unsafe extern "C" fn zend_redo_pass_two_ex(
+unsafe fn zend_redo_pass_two_ex(
     mut op_array: *mut zend_op_array,
     mut ssa: *mut zend_ssa,
 ) {
@@ -3231,7 +3231,7 @@ unsafe extern "C" fn zend_redo_pass_two_ex(
     }
     (*op_array).fn_flags |= ZEND_ACC_DONE_PASS_TWO as uint32_t;
 }
-unsafe extern "C" fn zend_optimize_op_array(
+unsafe fn zend_optimize_op_array(
     mut op_array: *mut zend_op_array,
     mut ctx: *mut zend_optimizer_ctx,
 ) {
@@ -3242,7 +3242,7 @@ unsafe extern "C" fn zend_optimize_op_array(
         zend_recalc_live_ranges(op_array, None);
     }
 }
-unsafe extern "C" fn zend_adjust_fcall_stack_size(
+unsafe fn zend_adjust_fcall_stack_size(
     mut op_array: *mut zend_op_array,
     mut ctx: *mut zend_optimizer_ctx,
 ) {
@@ -3268,7 +3268,7 @@ unsafe extern "C" fn zend_adjust_fcall_stack_size(
         opline = opline.offset(1);
     }
 }
-unsafe extern "C" fn zend_adjust_fcall_stack_size_graph(mut op_array: *mut zend_op_array) {
+unsafe fn zend_adjust_fcall_stack_size_graph(mut op_array: *mut zend_op_array) {
     let mut func_info: *mut zend_func_info =
         (*op_array).reserved[zend_func_info_rid as usize] as *mut zend_func_info;
     if crate::zend_type_core::ptr_is_present(func_info.is_null()) {
@@ -3313,7 +3313,7 @@ unsafe extern "C" fn needs_live_range(
             as uint32_t
         != 0 as uint32_t;
 }
-unsafe extern "C" fn zend_foreach_op_array_helper(
+unsafe fn zend_foreach_op_array_helper(
     mut op_array: *mut zend_op_array,
     mut func: zend_op_array_func_t,
     mut context: *mut ::core::ffi::c_void,
@@ -3478,7 +3478,7 @@ unsafe extern "C" fn step_dump_after_optimizer(
         ::core::ptr::null::<::core::ffi::c_void>(),
     );
 }
-unsafe extern "C" fn zend_optimizer_call_registered_passes(
+unsafe fn zend_optimizer_call_registered_passes(
     mut script: *mut zend_script,
     mut ctx: *mut ::core::ffi::c_void,
 ) {
@@ -3889,7 +3889,7 @@ unsafe extern "C" fn _ssa_op2_info(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn _ssa_op1_def_info(
+unsafe fn _ssa_op1_def_info(
     mut op_array: *const zend_op_array,
     mut ssa: *const zend_ssa,
     mut opline: *const zend_op,
@@ -3905,7 +3905,7 @@ unsafe extern "C" fn _ssa_op1_def_info(
     );
 }
 #[inline(always)]
-unsafe extern "C" fn _ssa_result_def_info(
+unsafe fn _ssa_result_def_info(
     mut op_array: *const zend_op_array,
     mut ssa: *const zend_ssa,
     mut opline: *const zend_op,

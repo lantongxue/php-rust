@@ -569,7 +569,7 @@ pub unsafe extern "C" fn zend_observer_shutdown() {
     zend_llist_destroy(&raw mut zend_observer_fiber_switch);
     zend_llist_destroy(&raw mut zend_observer_fiber_destroy);
 }
-unsafe extern "C" fn zend_observer_fcall_install(mut execute_data: *mut zend_execute_data) {
+unsafe fn zend_observer_fcall_install(mut execute_data: *mut zend_execute_data) {
     let mut list: *mut zend_llist = &raw mut zend_observers_fcall_list;
     let mut function: *mut zend_function = (*execute_data).func;
     let mut begin_handlers: *mut zend_observer_fcall_begin_handler =
@@ -642,7 +642,7 @@ unsafe extern "C" fn zend_observer_fcall_install(mut execute_data: *mut zend_exe
         >(ZEND_OBSERVER_NONE_OBSERVED);
     }
 }
-unsafe extern "C" fn zend_observer_remove_handler(
+unsafe fn zend_observer_remove_handler(
     mut first_handler: *mut *mut ::core::ffi::c_void,
     mut old_handler: *mut ::core::ffi::c_void,
     mut next_handler: *mut *mut ::core::ffi::c_void,
@@ -880,7 +880,7 @@ unsafe extern "C" fn prev_observed_frame(
     .value
     .ptr as *mut *mut zend_execute_data;
 }
-unsafe extern "C" fn _zend_observe_fcall_begin(mut execute_data: *mut zend_execute_data) {
+unsafe fn _zend_observe_fcall_begin(mut execute_data: *mut zend_execute_data) {
     if !(zend_observer_fcall_op_array_extension != -(1 as ::core::ffi::c_int)) {
         return;
     }
@@ -936,7 +936,7 @@ pub unsafe extern "C" fn zend_observer_fcall_begin(mut execute_data: *mut zend_e
     }
 }
 #[inline]
-unsafe extern "C" fn call_end_observers(
+unsafe fn call_end_observers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

@@ -707,7 +707,7 @@ use php_zend_helpers::zend_parse_arg_object;
 use php_zend_helpers::zend_parse_arg_zval_deref;
 
 #[inline(always)]
-unsafe extern "C" fn zend_parse_arg_obj_or_str(
+unsafe fn zend_parse_arg_obj_or_str(
     mut arg: *mut zval,
     mut destination_object: *mut *mut zend_object,
     mut base_ce: *mut zend_class_entry,
@@ -858,7 +858,7 @@ pub unsafe extern "C" fn zim_Closure___invoke(
     _efree(func as *mut ::core::ffi::c_void);
     (*execute_data).func = ::core::ptr::null_mut::<zend_function>();
 }
-unsafe extern "C" fn zend_valid_closure_binding(
+unsafe fn zend_valid_closure_binding(
     mut closure: *mut zend_closure,
     mut newthis: *mut zval,
     mut scope: *mut zend_class_entry,
@@ -1364,7 +1364,7 @@ pub unsafe extern "C" fn zim_Closure_call(
         (*_z1).u1.type_info = _t;
     }
 }
-unsafe extern "C" fn do_closure_bind(
+unsafe fn do_closure_bind(
     mut return_value: *mut zval,
     mut zclosure: *mut zval,
     mut newthis: *mut zval,
@@ -2429,7 +2429,7 @@ static mut class_Closure_methods: [zend_function_entry; 7] = [_zend_function_ent
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 7];
-unsafe extern "C" fn register_class_Closure() -> *mut zend_class_entry {
+unsafe fn register_class_Closure() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -3259,7 +3259,7 @@ pub unsafe extern "C" fn zend_register_closure_ce() {
     closure_handlers.get_gc = Some(zend_closure_get_gc);
 }
 
-unsafe extern "C" fn zend_create_closure_ex(
+unsafe fn zend_create_closure_ex(
     mut res: *mut zval,
     mut func: *mut zend_function,
     mut scope: *mut zend_class_entry,
@@ -3479,7 +3479,7 @@ pub unsafe extern "C" fn zend_get_closure_invoke_method(
     return invoke;
 }
 
-unsafe extern "C" fn zend_create_closure_from_callable(
+unsafe fn zend_create_closure_from_callable(
     mut return_value: *mut zval,
     mut callable: *mut zval,
     mut error: *mut *mut ::core::ffi::c_char,

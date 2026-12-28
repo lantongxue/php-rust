@@ -705,7 +705,7 @@ unsafe extern "C" fn zend_vm_stack_free_extra_args_ex(
     }
 }
 #[inline(always)]
-unsafe extern "C" fn zend_vm_stack_free_extra_args(mut call: *mut zend_execute_data) {
+unsafe fn zend_vm_stack_free_extra_args(mut call: *mut zend_execute_data) {
     zend_vm_stack_free_extra_args_ex((*call).This.u1.type_info, call);
 }
 use php_zend_helpers::zend_vm_stack_free_call_frame_ex;
@@ -934,7 +934,7 @@ pub unsafe extern "C" fn zend_generator_freeze_call_stack(
     (*execute_data).call = ::core::ptr::null_mut::<zend_execute_data>();
     return prev_call;
 }
-unsafe extern "C" fn zend_generator_revert_call_stack(
+unsafe fn zend_generator_revert_call_stack(
     mut call: *mut zend_execute_data,
 ) -> *mut zend_execute_data {
     let mut prev: *mut zend_execute_data = ::core::ptr::null_mut::<zend_execute_data>();
@@ -949,7 +949,7 @@ unsafe extern "C" fn zend_generator_revert_call_stack(
     }
     return prev;
 }
-unsafe extern "C" fn zend_generator_cleanup_unfinished_execution(
+unsafe fn zend_generator_cleanup_unfinished_execution(
     mut generator: *mut zend_generator,
     mut execute_data: *mut zend_execute_data,
     mut catch_op_num: uint32_t,
@@ -997,7 +997,7 @@ pub unsafe extern "C" fn zend_generator_close(
         _efree(execute_data as *mut ::core::ffi::c_void);
     }
 }
-unsafe extern "C" fn zend_generator_remove_child(
+unsafe fn zend_generator_remove_child(
     mut node: *mut zend_generator_node,
     mut child: *mut zend_generator,
 ) {
@@ -1036,7 +1036,7 @@ unsafe extern "C" fn zend_generator_remove_child(
     (*node).children = (*node).children.wrapping_sub(1);
 }
 #[inline(always)]
-unsafe extern "C" fn clear_link_to_leaf(mut generator: *mut zend_generator) -> *mut zend_generator {
+unsafe fn clear_link_to_leaf(mut generator: *mut zend_generator) -> *mut zend_generator {
     let mut leaf: *mut zend_generator = (*generator).node.ptr.leaf;
     if crate::zend_type_core::ptr_is_present(leaf.is_null()) {
         (*leaf).node.ptr.root = ::core::ptr::null_mut::<zend_generator>();
@@ -1046,14 +1046,14 @@ unsafe extern "C" fn clear_link_to_leaf(mut generator: *mut zend_generator) -> *
     return ::core::ptr::null_mut::<zend_generator>();
 }
 #[inline(always)]
-unsafe extern "C" fn clear_link_to_root(mut generator: *mut zend_generator) {
+unsafe fn clear_link_to_root(mut generator: *mut zend_generator) {
     if crate::zend_type_core::ptr_is_present((*generator).node.ptr.root.is_null()) {
         (*(*generator).node.ptr.root).node.ptr.leaf = ::core::ptr::null_mut::<zend_generator>();
         (*generator).node.ptr.root = ::core::ptr::null_mut::<zend_generator>();
     }
 }
 #[inline]
-unsafe extern "C" fn check_node_running_in_fiber(mut generator: *mut zend_generator) -> bool {
+unsafe fn check_node_running_in_fiber(mut generator: *mut zend_generator) -> bool {
     if (crate::zend_type_core::flags_any_set((*generator).flags as ::core::ffi::c_int, ZEND_GENERATOR_IN_FIBER as ::core::ffi::c_int))
     {
         return true_0 != 0;
@@ -1442,7 +1442,7 @@ pub unsafe extern "C" fn zend_generator_check_placeholder_frame(
     }
     return ptr;
 }
-unsafe extern "C" fn zend_generator_throw_exception(
+unsafe fn zend_generator_throw_exception(
     mut generator: *mut zend_generator,
     mut exception: *mut zval,
 ) -> zend_result {
@@ -1474,7 +1474,7 @@ unsafe extern "C" fn zend_generator_throw_exception(
     executor_globals.current_execute_data = original_execute_data as *mut _zend_execute_data;
     return SUCCESS;
 }
-unsafe extern "C" fn zend_generator_add_child(
+unsafe fn zend_generator_add_child(
     mut generator: *mut zend_generator,
     mut child: *mut zend_generator,
 ) {
@@ -1596,7 +1596,7 @@ pub unsafe extern "C" fn zend_generator_update_root(
     (*generator).node.ptr.root = root;
     return root;
 }
-unsafe extern "C" fn get_new_root(
+unsafe fn get_new_root(
     mut generator: *mut zend_generator,
     mut root: *mut zend_generator,
 ) -> *mut zend_generator {
@@ -1685,7 +1685,7 @@ pub unsafe extern "C" fn zend_generator_update_current(
     zend_object_release(&raw mut (*new_root_parent).std);
     return new_root;
 }
-unsafe extern "C" fn zend_generator_get_next_delegated_value(
+unsafe fn zend_generator_get_next_delegated_value(
     mut generator: *mut zend_generator,
 ) -> zend_result {
     let mut current_block: u64;
@@ -2026,7 +2026,7 @@ pub unsafe extern "C" fn zend_generator_resume(mut orig_generator: *mut zend_gen
         as uint8_t;
 }
 #[inline]
-unsafe extern "C" fn zend_generator_ensure_initialized(mut generator: *mut zend_generator) {
+unsafe fn zend_generator_ensure_initialized(mut generator: *mut zend_generator) {
     if (crate::zend_type_core::value_is_zero(zval_get_type(&raw mut (*generator).value) as ::core::ffi::c_int))
         && crate::zend_type_core::ptr_is_present((*generator).execute_data.is_null())
         && crate::zend_type_core::ptr_is_absent((*generator).node.parent.is_null())
@@ -2038,7 +2038,7 @@ unsafe extern "C" fn zend_generator_ensure_initialized(mut generator: *mut zend_
     }
 }
 #[inline]
-unsafe extern "C" fn zend_generator_rewind(mut generator: *mut zend_generator) {
+unsafe fn zend_generator_rewind(mut generator: *mut zend_generator) {
     zend_generator_ensure_initialized(generator);
     if crate::zend_type_core::flags_are_clear((*generator).flags as ::core::ffi::c_int, ZEND_GENERATOR_AT_FIRST_YIELD as ::core::ffi::c_int)
     {
@@ -2856,7 +2856,7 @@ static mut class_Generator_methods: [zend_function_entry; 10] = [_zend_function_
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 10];
-unsafe extern "C" fn register_class_Generator(
+unsafe fn register_class_Generator(
     mut class_entry_Iterator: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -3015,7 +3015,7 @@ unsafe extern "C" fn register_class_Generator(
     zend_class_implements(class_entry, 1 as ::core::ffi::c_int, class_entry_Iterator);
     return class_entry;
 }
-unsafe extern "C" fn register_class_ClosedGeneratorException(
+unsafe fn register_class_ClosedGeneratorException(
     mut class_entry_Exception: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {

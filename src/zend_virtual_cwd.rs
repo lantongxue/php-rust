@@ -301,7 +301,7 @@ unsafe extern "C" fn php_is_file_ok(mut state: *const cwd_state) -> ::core::ffi:
     }
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn cwd_globals_ctor(mut cwd_g: *mut virtual_cwd_globals) {
+unsafe fn cwd_globals_ctor(mut cwd_g: *mut virtual_cwd_globals) {
     (*cwd_g).cwd.cwd_length = main_cwd_state.cwd_length;
     (*cwd_g).cwd.cwd = (if false {
         if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 8 as size_t {
@@ -387,7 +387,7 @@ unsafe extern "C" fn cwd_globals_ctor(mut cwd_g: *mut virtual_cwd_globals) {
         ::core::mem::size_of::<[*mut realpath_cache_bucket; 1024]>() as size_t,
     );
 }
-unsafe extern "C" fn realpath_cache_clean_helper(
+unsafe fn realpath_cache_clean_helper(
     mut max_entries: uint32_t,
     mut cache: *mut *mut realpath_cache_bucket,
     mut cache_size: *mut zend_long,
@@ -407,7 +407,7 @@ unsafe extern "C" fn realpath_cache_clean_helper(
     }
     *cache_size = 0 as zend_long;
 }
-unsafe extern "C" fn cwd_globals_dtor(mut cwd_g: *mut virtual_cwd_globals) {
+unsafe fn cwd_globals_dtor(mut cwd_g: *mut virtual_cwd_globals) {
     realpath_cache_clean_helper(
         (::core::mem::size_of::<[*mut realpath_cache_bucket; 1024]>() as usize)
             .wrapping_div(::core::mem::size_of::<*mut realpath_cache_bucket>() as usize)
@@ -647,7 +647,7 @@ pub unsafe extern "C" fn virtual_getcwd(
     return buf;
 }
 #[inline]
-unsafe extern "C" fn realpath_cache_key(
+unsafe fn realpath_cache_key(
     mut path: *const ::core::ffi::c_char,
     mut path_len: size_t,
 ) -> zend_ulong {
@@ -724,7 +724,7 @@ pub unsafe extern "C" fn realpath_cache_del(
     }
 }
 #[inline]
-unsafe extern "C" fn realpath_cache_add(
+unsafe fn realpath_cache_add(
     mut path: *const ::core::ffi::c_char,
     mut path_len: size_t,
     mut realpath: *const ::core::ffi::c_char,
@@ -788,7 +788,7 @@ unsafe extern "C" fn realpath_cache_add(
     }
 }
 #[inline]
-unsafe extern "C" fn realpath_cache_find(
+unsafe fn realpath_cache_find(
     mut path: *const ::core::ffi::c_char,
     mut path_len: size_t,
     mut t: time_t,
@@ -863,7 +863,7 @@ pub unsafe extern "C" fn realpath_cache_get_buckets() -> *mut *mut realpath_cach
     return &raw mut cwd_globals.realpath_cache as *mut *mut realpath_cache_bucket;
 }
 pub const LINK_MAX: ::core::ffi::c_int = 32 as ::core::ffi::c_int;
-unsafe extern "C" fn tsrm_realpath_r(
+unsafe fn tsrm_realpath_r(
     mut path: *mut ::core::ffi::c_char,
     mut start: size_t,
     mut len: size_t,

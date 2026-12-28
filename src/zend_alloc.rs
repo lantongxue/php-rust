@@ -929,11 +929,11 @@ static mut bin_pages: [uint32_t; 30] = [
     5 as ::core::ffi::c_int as uint32_t,
     3 as ::core::ffi::c_int as uint32_t,
 ];
-unsafe extern "C" fn zend_mm_panic(mut message: *const ::core::ffi::c_char) -> ! {
+unsafe fn zend_mm_panic(mut message: *const ::core::ffi::c_char) -> ! {
     fprintf(stderr, b"%s\n\0" as *const u8 as *const ::core::ffi::c_char, message);
     abort();
 }
-unsafe extern "C" fn zend_mm_delayed_verror(
+unsafe fn zend_mm_delayed_verror(
     mut format: *const ::core::ffi::c_char,
     mut args: ::core::ffi::VaList,
 ) {
@@ -1008,7 +1008,7 @@ pub unsafe extern "C" fn zend_mm_oom_info_dtor(mut info: *mut zend_oom_info) {
         (*info).filename = ::core::ptr::null_mut::<zend_string>();
     }
 }
-unsafe extern "C" fn zend_mm_hard_limit_error(
+unsafe fn zend_mm_hard_limit_error(
     mut heap: *mut zend_mm_heap,
     mut add_size: size_t,
 ) -> ! {
@@ -1100,7 +1100,7 @@ unsafe extern "C" fn zend_mm_check_limit(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn zend_mm_munmap(
+unsafe fn zend_mm_munmap(
     mut addr: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) {
@@ -1113,7 +1113,7 @@ unsafe extern "C" fn zend_mm_munmap(
         );
     }
 }
-unsafe extern "C" fn zend_mm_mmap(mut size: size_t) -> *mut ::core::ffi::c_void {
+unsafe fn zend_mm_mmap(mut size: size_t) -> *mut ::core::ffi::c_void {
     let mut ptr: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
         ::core::ffi::c_void,
     >();
@@ -1162,7 +1162,7 @@ extern "C" fn zend_mm_bitset_nts(
     return (!bitset).trailing_zeros() as i32;
 }
 #[inline(always)]
-unsafe extern "C" fn zend_mm_bitset_is_set(
+unsafe fn zend_mm_bitset_is_set(
     mut bitset: *mut zend_mm_bitset,
     mut bit: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -1180,7 +1180,7 @@ unsafe extern "C" fn zend_mm_bitset_is_set(
                 .wrapping_sub(1 as usize)) & 1 as zend_mm_bitset) as ::core::ffi::c_int;
 }
 #[inline(always)]
-unsafe extern "C" fn zend_mm_bitset_set_bit(
+unsafe fn zend_mm_bitset_set_bit(
     mut bitset: *mut zend_mm_bitset,
     mut bit: ::core::ffi::c_int,
 ) {
@@ -1192,7 +1192,7 @@ unsafe extern "C" fn zend_mm_bitset_set_bit(
         as zend_mm_bitset;
 }
 #[inline(always)]
-unsafe extern "C" fn zend_mm_bitset_reset_bit(
+unsafe fn zend_mm_bitset_reset_bit(
     mut bitset: *mut zend_mm_bitset,
     mut bit: ::core::ffi::c_int,
 ) {
@@ -1204,7 +1204,7 @@ unsafe extern "C" fn zend_mm_bitset_reset_bit(
         as zend_mm_bitset;
 }
 #[inline(always)]
-unsafe extern "C" fn zend_mm_bitset_set_range(
+unsafe fn zend_mm_bitset_set_range(
     mut bitset: *mut zend_mm_bitset,
     mut start: ::core::ffi::c_int,
     mut len: ::core::ffi::c_int,
@@ -1252,7 +1252,7 @@ unsafe extern "C" fn zend_mm_bitset_set_range(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn zend_mm_bitset_reset_range(
+unsafe fn zend_mm_bitset_reset_range(
     mut bitset: *mut zend_mm_bitset,
     mut start: ::core::ffi::c_int,
     mut len: ::core::ffi::c_int,
@@ -1300,7 +1300,7 @@ unsafe extern "C" fn zend_mm_bitset_reset_range(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn zend_mm_bitset_is_free_range(
+unsafe fn zend_mm_bitset_is_free_range(
     mut bitset: *mut zend_mm_bitset,
     mut start: ::core::ffi::c_int,
     mut len: ::core::ffi::c_int,
@@ -1353,13 +1353,13 @@ unsafe extern "C" fn zend_mm_bitset_is_free_range(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn zend_mm_hugepage(
+unsafe fn zend_mm_hugepage(
     mut ptr: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) {
     madvise(ptr, size, MADV_HUGEPAGE);
 }
-unsafe extern "C" fn zend_mm_chunk_alloc_int(
+unsafe fn zend_mm_chunk_alloc_int(
     mut size: size_t,
     mut alignment: size_t,
 ) -> *mut ::core::ffi::c_void {
@@ -1399,7 +1399,7 @@ unsafe extern "C" fn zend_mm_chunk_alloc_int(
         return ptr;
     };
 }
-unsafe extern "C" fn zend_mm_chunk_alloc(
+unsafe fn zend_mm_chunk_alloc(
     mut heap: *mut zend_mm_heap,
     mut size: size_t,
     mut alignment: size_t,
@@ -1413,7 +1413,7 @@ unsafe extern "C" fn zend_mm_chunk_alloc(
     }
     return zend_mm_chunk_alloc_int(size, alignment);
 }
-unsafe extern "C" fn zend_mm_chunk_free(
+unsafe fn zend_mm_chunk_free(
     mut heap: *mut zend_mm_heap,
     mut addr: *mut ::core::ffi::c_void,
     mut size: size_t,
@@ -1427,7 +1427,7 @@ unsafe extern "C" fn zend_mm_chunk_free(
     }
     zend_mm_munmap(addr, size);
 }
-unsafe extern "C" fn zend_mm_chunk_truncate(
+unsafe fn zend_mm_chunk_truncate(
     mut heap: *mut zend_mm_heap,
     mut addr: *mut ::core::ffi::c_void,
     mut old_size: size_t,
@@ -1452,7 +1452,7 @@ unsafe extern "C" fn zend_mm_chunk_truncate(
     );
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn zend_mm_chunk_extend(
+unsafe fn zend_mm_chunk_extend(
     mut heap: *mut zend_mm_heap,
     mut addr: *mut ::core::ffi::c_void,
     mut old_size: size_t,
@@ -1482,7 +1482,7 @@ unsafe extern "C" fn zend_mm_chunk_extend(
     return 1 as ::core::ffi::c_int;
 }
 #[inline(always)]
-unsafe extern "C" fn zend_mm_chunk_init(
+unsafe fn zend_mm_chunk_init(
     mut heap: *mut zend_mm_heap,
     mut chunk: *mut zend_mm_chunk,
 ) {
@@ -1500,7 +1500,7 @@ unsafe extern "C" fn zend_mm_chunk_init(
     (*chunk).map[0 as ::core::ffi::c_int as usize] = (ZEND_MM_IS_LRUN
         | (1 as ::core::ffi::c_int) << ZEND_MM_LRUN_PAGES_OFFSET) as zend_mm_page_info;
 }
-unsafe extern "C" fn zend_mm_alloc_pages(
+unsafe fn zend_mm_alloc_pages(
     mut heap: *mut zend_mm_heap,
     mut pages_count: uint32_t,
 ) -> *mut ::core::ffi::c_void {
@@ -1684,7 +1684,7 @@ unsafe extern "C" fn zend_mm_alloc_pages(
         as *mut ::core::ffi::c_void;
 }
 #[inline(always)]
-unsafe extern "C" fn zend_mm_alloc_large_ex(
+unsafe fn zend_mm_alloc_large_ex(
     mut heap: *mut zend_mm_heap,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
@@ -1711,14 +1711,14 @@ unsafe extern "C" fn zend_mm_alloc_large_ex(
     return ptr;
 }
 #[inline(never)]
-unsafe extern "C" fn zend_mm_alloc_large(
+unsafe fn zend_mm_alloc_large(
     mut heap: *mut zend_mm_heap,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
     return zend_mm_alloc_large_ex(heap, size);
 }
 #[inline(always)]
-unsafe extern "C" fn zend_mm_delete_chunk(
+unsafe fn zend_mm_delete_chunk(
     mut heap: *mut zend_mm_heap,
     mut chunk: *mut zend_mm_chunk,
 ) {
@@ -1774,7 +1774,7 @@ unsafe extern "C" fn zend_mm_delete_chunk(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn zend_mm_free_pages_ex(
+unsafe fn zend_mm_free_pages_ex(
     mut heap: *mut zend_mm_heap,
     mut chunk: *mut zend_mm_chunk,
     mut page_num: uint32_t,
@@ -1799,7 +1799,7 @@ unsafe extern "C" fn zend_mm_free_pages_ex(
     }
 }
 #[inline(never)]
-unsafe extern "C" fn zend_mm_free_pages(
+unsafe fn zend_mm_free_pages(
     mut heap: *mut zend_mm_heap,
     mut chunk: *mut zend_mm_chunk,
     mut page_num: ::core::ffi::c_int,
@@ -1814,7 +1814,7 @@ unsafe extern "C" fn zend_mm_free_pages(
     );
 }
 #[inline(always)]
-unsafe extern "C" fn zend_mm_free_large(
+unsafe fn zend_mm_free_large(
     mut heap: *mut zend_mm_heap,
     mut chunk: *mut zend_mm_chunk,
     mut page_num: ::core::ffi::c_int,
@@ -1850,7 +1850,7 @@ extern "C" fn zend_mm_small_size_to_bin(mut size: size_t) -> ::core::ffi::c_int 
     };
 }
 #[inline(always)]
-unsafe extern "C" fn zend_mm_encode_free_slot(
+unsafe fn zend_mm_encode_free_slot(
     mut heap: *const zend_mm_heap,
     mut slot: *const zend_mm_free_slot,
 ) -> *mut zend_mm_free_slot {
@@ -1865,14 +1865,14 @@ extern "C" fn zend_mm_decode_free_slot_key(
     return (slot as uintptr_t ^ shadow_key).swap_bytes() as *mut zend_mm_free_slot;
 }
 #[inline(always)]
-unsafe extern "C" fn zend_mm_decode_free_slot(
+unsafe fn zend_mm_decode_free_slot(
     mut heap: *mut zend_mm_heap,
     mut slot: *mut zend_mm_free_slot,
 ) -> *mut zend_mm_free_slot {
     return zend_mm_decode_free_slot_key((*heap).shadow_key, slot);
 }
 #[inline(always)]
-unsafe extern "C" fn zend_mm_set_next_free_slot(
+unsafe fn zend_mm_set_next_free_slot(
     mut heap: *mut zend_mm_heap,
     mut bin_num: uint32_t,
     mut slot: *mut zend_mm_free_slot,
@@ -1886,7 +1886,7 @@ unsafe extern "C" fn zend_mm_set_next_free_slot(
     *fresh3 = zend_mm_encode_free_slot(heap, next);
 }
 #[inline(always)]
-unsafe extern "C" fn zend_mm_get_next_free_slot(
+unsafe fn zend_mm_get_next_free_slot(
     mut heap: *mut zend_mm_heap,
     mut bin_num: uint32_t,
     mut slot: *mut zend_mm_free_slot,
@@ -1909,7 +1909,7 @@ unsafe extern "C" fn zend_mm_get_next_free_slot(
     return next;
 }
 #[inline(never)]
-unsafe extern "C" fn zend_mm_alloc_small_slow(
+unsafe fn zend_mm_alloc_small_slow(
     mut heap: *mut zend_mm_heap,
     mut bin_num: uint32_t,
 ) -> *mut ::core::ffi::c_void {
@@ -1977,7 +1977,7 @@ unsafe extern "C" fn zend_mm_alloc_small_slow(
     return bin as *mut ::core::ffi::c_void;
 }
 #[inline(always)]
-unsafe extern "C" fn zend_mm_alloc_small(
+unsafe fn zend_mm_alloc_small(
     mut heap: *mut zend_mm_heap,
     mut bin_num: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_void {
@@ -2002,7 +2002,7 @@ unsafe extern "C" fn zend_mm_alloc_small(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn zend_mm_free_small(
+unsafe fn zend_mm_free_small(
     mut heap: *mut zend_mm_heap,
     mut ptr: *mut ::core::ffi::c_void,
     mut bin_num: ::core::ffi::c_int,
@@ -2019,7 +2019,7 @@ unsafe extern "C" fn zend_mm_free_small(
     (*heap).free_slot[bin_num as usize] = p;
 }
 #[inline(always)]
-unsafe extern "C" fn zend_mm_alloc_heap(
+unsafe fn zend_mm_alloc_heap(
     mut heap: *mut zend_mm_heap,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
@@ -2047,7 +2047,7 @@ unsafe extern "C" fn zend_mm_alloc_heap(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn zend_mm_free_heap(
+unsafe fn zend_mm_free_heap(
     mut heap: *mut zend_mm_heap,
     mut ptr: *mut ::core::ffi::c_void,
 ) {
@@ -2098,7 +2098,7 @@ unsafe extern "C" fn zend_mm_free_heap(
         }
     };
 }
-unsafe extern "C" fn zend_mm_size(
+unsafe fn zend_mm_size(
     mut heap: *mut zend_mm_heap,
     mut ptr: *mut ::core::ffi::c_void,
 ) -> size_t {
@@ -2137,7 +2137,7 @@ unsafe extern "C" fn zend_mm_size(
     };
 }
 #[inline(never)]
-unsafe extern "C" fn zend_mm_realloc_slow(
+unsafe fn zend_mm_realloc_slow(
     mut heap: *mut zend_mm_heap,
     mut ptr: *mut ::core::ffi::c_void,
     mut size: size_t,
@@ -2158,7 +2158,7 @@ unsafe extern "C" fn zend_mm_realloc_slow(
     return ret;
 }
 #[inline(never)]
-unsafe extern "C" fn zend_mm_realloc_huge(
+unsafe fn zend_mm_realloc_huge(
     mut heap: *mut zend_mm_heap,
     mut ptr: *mut ::core::ffi::c_void,
     mut size: size_t,
@@ -2224,7 +2224,7 @@ unsafe extern "C" fn zend_mm_realloc_huge(
     );
 }
 #[inline(always)]
-unsafe extern "C" fn zend_mm_realloc_heap(
+unsafe fn zend_mm_realloc_heap(
     mut heap: *mut zend_mm_heap,
     mut ptr: *mut ::core::ffi::c_void,
     mut size: size_t,
@@ -2413,7 +2413,7 @@ unsafe extern "C" fn zend_mm_realloc_heap(
         return zend_mm_realloc_slow(heap, ptr, size, copy_size);
     };
 }
-unsafe extern "C" fn zend_mm_add_huge_block(
+unsafe fn zend_mm_add_huge_block(
     mut heap: *mut zend_mm_heap,
     mut ptr: *mut ::core::ffi::c_void,
     mut size: size_t,
@@ -2430,7 +2430,7 @@ unsafe extern "C" fn zend_mm_add_huge_block(
     (*heap).huge_list = list;
     (*heap).fallible = was_fallible;
 }
-unsafe extern "C" fn zend_mm_del_huge_block(
+unsafe fn zend_mm_del_huge_block(
     mut heap: *mut zend_mm_heap,
     mut ptr: *mut ::core::ffi::c_void,
 ) -> size_t {
@@ -2458,7 +2458,7 @@ unsafe extern "C" fn zend_mm_del_huge_block(
     }
     return 0 as size_t;
 }
-unsafe extern "C" fn zend_mm_get_huge_block_size(
+unsafe fn zend_mm_get_huge_block_size(
     mut heap: *mut zend_mm_heap,
     mut ptr: *mut ::core::ffi::c_void,
 ) -> size_t {
@@ -2476,7 +2476,7 @@ unsafe extern "C" fn zend_mm_get_huge_block_size(
     }
     return 0 as size_t;
 }
-unsafe extern "C" fn zend_mm_change_huge_block_size(
+unsafe fn zend_mm_change_huge_block_size(
     mut heap: *mut zend_mm_heap,
     mut ptr: *mut ::core::ffi::c_void,
     mut size: size_t,
@@ -2490,7 +2490,7 @@ unsafe extern "C" fn zend_mm_change_huge_block_size(
         list = (*list).next;
     }
 }
-unsafe extern "C" fn zend_mm_alloc_huge(
+unsafe fn zend_mm_alloc_huge(
     mut heap: *mut zend_mm_heap,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
@@ -2548,7 +2548,7 @@ unsafe extern "C" fn zend_mm_alloc_huge(
     (*heap).peak = peak_0;
     return ptr;
 }
-unsafe extern "C" fn zend_mm_free_huge(
+unsafe fn zend_mm_free_huge(
     mut heap: *mut zend_mm_heap,
     mut ptr: *mut ::core::ffi::c_void,
 ) {
@@ -2568,7 +2568,7 @@ unsafe extern "C" fn zend_mm_free_huge(
     (*heap).real_size = (*heap).real_size.wrapping_sub(size);
     (*heap).size = (*heap).size.wrapping_sub(size);
 }
-unsafe extern "C" fn zend_mm_refresh_key(mut heap: *mut zend_mm_heap) {
+unsafe fn zend_mm_refresh_key(mut heap: *mut zend_mm_heap) {
     zend_random_bytes_insecure
         .expect(
             "non-null function pointer",
@@ -2578,7 +2578,7 @@ unsafe extern "C" fn zend_mm_refresh_key(mut heap: *mut zend_mm_heap) {
         ::core::mem::size_of::<uintptr_t>() as size_t,
     );
 }
-unsafe extern "C" fn zend_mm_init_key(mut heap: *mut zend_mm_heap) {
+unsafe fn zend_mm_init_key(mut heap: *mut zend_mm_heap) {
     memset(
         &raw mut (*heap).rand_state as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -2623,7 +2623,7 @@ pub unsafe extern "C" fn zend_mm_refresh_key_child(mut heap: *mut zend_mm_heap) 
         i += 1;
     }
 }
-unsafe extern "C" fn zend_mm_init() -> *mut zend_mm_heap {
+unsafe fn zend_mm_init() -> *mut zend_mm_heap {
     let mut chunk: *mut zend_mm_chunk = zend_mm_chunk_alloc_int(
         ZEND_MM_CHUNK_SIZE,
         ZEND_MM_CHUNK_SIZE,
@@ -2854,7 +2854,7 @@ pub unsafe extern "C" fn zend_mm_gc(mut heap: *mut zend_mm_heap) -> size_t {
     }
     return collected.wrapping_mul(ZEND_MM_PAGE_SIZE as size_t);
 }
-unsafe extern "C" fn zend_mm_check_freelists(mut heap: *mut zend_mm_heap) {
+unsafe fn zend_mm_check_freelists(mut heap: *mut zend_mm_heap) {
     let mut bin_num: uint32_t = 0 as uint32_t;
     while bin_num < ZEND_MM_BINS as uint32_t {
         let mut slot: *mut zend_mm_free_slot = (*heap).free_slot[bin_num as usize];
@@ -4901,7 +4901,7 @@ extern "C" fn scale_by_percent(
     }
     return hi.wrapping_add(lo);
 }
-unsafe extern "C" fn zend_mm_update_hard_limit(mut heap: *mut zend_mm_heap) {
+unsafe fn zend_mm_update_hard_limit(mut heap: *mut zend_mm_heap) {
     let mut percent: zend_long = (*heap).hard_limit_percent;
     if percent == -(1 as ::core::ffi::c_int) as zend_long {
         if (*heap).limit
@@ -5081,12 +5081,12 @@ pub unsafe fn zend_mm_force_memory_limit(memory_limit: usize) {
 pub unsafe extern "C" fn refresh_memory_manager() {
     zend_mm_refresh_key_child(alloc_globals.mm_heap);
 }
-unsafe extern "C" fn zend_out_of_memory() -> ! {
+unsafe fn zend_out_of_memory() -> ! {
     fprintf(stderr, b"Out of memory\n\0" as *const u8 as *const ::core::ffi::c_char);
     exit(1 as ::core::ffi::c_int);
 }
 #[inline(always)]
-unsafe extern "C" fn tracked_add(
+unsafe fn tracked_add(
     mut heap: *mut zend_mm_heap,
     mut ptr: *mut ::core::ffi::c_void,
     mut size: size_t,
@@ -5103,7 +5103,7 @@ unsafe extern "C" fn tracked_add(
     zend_hash_index_add_new((*heap).c2rust_unnamed.tracked_allocs, h, &raw mut size_zv);
 }
 #[inline(always)]
-unsafe extern "C" fn tracked_get_size_zv(
+unsafe fn tracked_get_size_zv(
     mut heap: *mut zend_mm_heap,
     mut ptr: *mut ::core::ffi::c_void,
 ) -> *mut zval {
@@ -5115,7 +5115,7 @@ unsafe extern "C" fn tracked_get_size_zv(
     return size_zv;
 }
 #[inline(always)]
-unsafe extern "C" fn tracked_check_limit(
+unsafe fn tracked_check_limit(
     mut heap: *mut zend_mm_heap,
     mut add_size: size_t,
 ) -> zend_result {
@@ -5127,7 +5127,7 @@ unsafe extern "C" fn tracked_check_limit(
     );
 }
 #[inline(never)]
-unsafe extern "C" fn tracked_max_allocs_error(
+unsafe fn tracked_max_allocs_error(
     mut heap: *mut zend_mm_heap,
     mut add_size: size_t,
 ) -> zend_result {
@@ -5151,7 +5151,7 @@ unsafe extern "C" fn tracked_max_allocs_error(
     }) as zend_result;
 }
 #[inline(always)]
-unsafe extern "C" fn tracked_check_max_allocs(
+unsafe fn tracked_check_max_allocs(
     mut heap: *mut zend_mm_heap,
     mut add_size: size_t,
 ) -> zend_result {
@@ -5234,7 +5234,7 @@ unsafe extern "C" fn tracked_realloc(
     (*heap).real_size = (*heap).size;
     return ptr;
 }
-unsafe extern "C" fn tracked_free_all(mut heap: *mut zend_mm_heap) {
+unsafe fn tracked_free_all(mut heap: *mut zend_mm_heap) {
     let mut tracked_allocs: *mut HashTable = (*heap).c2rust_unnamed.tracked_allocs;
     let mut h: zend_ulong = 0;
     let mut __ht: *const HashTable = tracked_allocs;
@@ -5408,7 +5408,7 @@ unsafe extern "C" fn poison_shutdown(mut full: bool, mut silent: bool) {
         zend_mm_set_custom_handlers_ex(heap, _malloc, _free, _realloc, _gc, _shutdown);
     }
 }
-unsafe extern "C" fn poison_enable(
+unsafe fn poison_enable(
     mut heap: *mut zend_mm_heap,
     mut parameters: *mut ::core::ffi::c_char,
 ) {
@@ -5569,7 +5569,7 @@ unsafe extern "C" fn poison_enable(
         Some(poison_shutdown),
     );
 }
-unsafe extern "C" fn alloc_globals_ctor(mut alloc_globals_0: *mut zend_alloc_globals) {
+unsafe fn alloc_globals_ctor(mut alloc_globals_0: *mut zend_alloc_globals) {
     let mut tmp: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();

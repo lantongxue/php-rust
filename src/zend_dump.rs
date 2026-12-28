@@ -548,7 +548,7 @@ pub unsafe extern "C" fn zend_dump_const(mut zv: *const zval) {
         }
     };
 }
-unsafe extern "C" fn zend_dump_class_fetch_type(mut fetch_type: uint32_t) {
+unsafe fn zend_dump_class_fetch_type(mut fetch_type: uint32_t) {
     match fetch_type & ZEND_FETCH_CLASS_MASK as uint32_t {
         1 => {
             fprintf(
@@ -607,7 +607,7 @@ unsafe extern "C" fn zend_dump_class_fetch_type(mut fetch_type: uint32_t) {
         );
     }
 }
-unsafe extern "C" fn zend_dump_unused_op(
+unsafe fn zend_dump_unused_op(
     mut opline: *const zend_op,
     mut op: znode_op,
     mut flags: uint32_t,
@@ -693,7 +693,7 @@ pub unsafe extern "C" fn zend_dump_var(
         );
     };
 }
-unsafe extern "C" fn zend_dump_range(mut r: *const zend_ssa_range) {
+unsafe fn zend_dump_range(mut r: *const zend_ssa_range) {
     if crate::zend_type_core::value_is_nonzero((*r).underflow as ::core::ffi::c_int) && crate::zend_type_core::value_is_nonzero((*r).overflow as ::core::ffi::c_int) {
         return;
     }
@@ -727,7 +727,7 @@ unsafe extern "C" fn zend_dump_range(mut r: *const zend_ssa_range) {
         );
     };
 }
-unsafe extern "C" fn zend_dump_type_info(
+unsafe fn zend_dump_type_info(
     mut info: uint32_t,
     mut ce: *mut zend_class_entry,
     mut is_instanceof: ::core::ffi::c_int,
@@ -1129,7 +1129,7 @@ unsafe extern "C" fn zend_dump_type_info(
     }
     fprintf(stderr, b"]\0" as *const u8 as *const ::core::ffi::c_char);
 }
-unsafe extern "C" fn zend_dump_ssa_var_info(
+unsafe fn zend_dump_ssa_var_info(
     mut ssa: *const zend_ssa,
     mut ssa_var_num: ::core::ffi::c_int,
     mut dump_flags: uint32_t,
@@ -1195,7 +1195,7 @@ pub unsafe extern "C" fn zend_dump_ssa_var(
         }
     }
 }
-unsafe extern "C" fn zend_dump_type_constraint(
+unsafe fn zend_dump_type_constraint(
     mut op_array: *const zend_op_array,
     mut ssa: *const zend_ssa,
     mut constraint: *const zend_ssa_type_constraint,
@@ -1212,7 +1212,7 @@ unsafe extern "C" fn zend_dump_type_constraint(
         dump_flags,
     );
 }
-unsafe extern "C" fn zend_dump_range_constraint(
+unsafe fn zend_dump_range_constraint(
     mut op_array: *const zend_op_array,
     mut ssa: *const zend_ssa,
     mut r: *const zend_ssa_range_constraint,
@@ -2056,7 +2056,7 @@ pub unsafe extern "C" fn zend_dump_op_line(
     zend_dump_op(op_array, b, opline, dump_flags, ssa, ssa_op);
     fprintf(stderr, b"\n\0" as *const u8 as *const ::core::ffi::c_char);
 }
-unsafe extern "C" fn zend_dump_block_info(
+unsafe fn zend_dump_block_info(
     mut cfg: *const zend_cfg,
     mut n: ::core::ffi::c_int,
     mut dump_flags: uint32_t,
@@ -2247,7 +2247,7 @@ unsafe extern "C" fn zend_dump_block_info(
         fprintf(stderr, b")\n\0" as *const u8 as *const ::core::ffi::c_char);
     }
 }
-unsafe extern "C" fn zend_dump_block_header(
+unsafe fn zend_dump_block_header(
     mut cfg: *const zend_cfg,
     mut op_array: *const zend_op_array,
     mut ssa: *const zend_ssa,
@@ -2809,7 +2809,7 @@ pub unsafe extern "C" fn zend_dump_ssa_variables(
         }
     }
 }
-unsafe extern "C" fn zend_dump_var_set(
+unsafe fn zend_dump_var_set(
     mut op_array: *const zend_op_array,
     mut name: *const ::core::ffi::c_char,
     mut set: zend_bitset,

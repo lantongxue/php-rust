@@ -627,7 +627,7 @@ pub const BP_VAR_IS: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn add_assoc_object(
+unsafe fn add_assoc_object(
     mut arg: *mut zval,
     mut key: *const ::core::ffi::c_char,
     mut obj: *mut zend_object,
@@ -671,7 +671,7 @@ use php_zend_helpers::zend_get_gc_buffer_add_zval;
 use php_zend_helpers::zend_get_gc_buffer_add_obj;
 
 #[inline(always)]
-unsafe extern "C" fn zend_get_gc_buffer_add_ptr(
+unsafe fn zend_get_gc_buffer_add_ptr(
     mut gc_buffer: *mut zend_get_gc_buffer,
     mut ptr: *mut ::core::ffi::c_void,
 ) {
@@ -758,7 +758,7 @@ static mut zend_weakmap_handlers: zend_object_handlers = _zend_object_handlers {
     get_properties_for: None,
 };
 #[inline]
-unsafe extern "C" fn zend_weakref_unref_single(
+unsafe fn zend_weakref_unref_single(
     mut ptr: *mut ::core::ffi::c_void,
     mut tag: uintptr_t,
     mut object: *mut zend_object,
@@ -770,7 +770,7 @@ unsafe extern "C" fn zend_weakref_unref_single(
         zend_hash_index_del(ptr as *mut HashTable, zend_object_to_weakref_key(object));
     };
 }
-unsafe extern "C" fn zend_weakref_unref(
+unsafe fn zend_weakref_unref(
     mut object: *mut zend_object,
     mut tagged_ptr: *mut ::core::ffi::c_void,
 ) {
@@ -888,7 +888,7 @@ unsafe extern "C" fn zend_weakref_unref(
         zend_weakref_unref_single(ptr, tag, object);
     };
 }
-unsafe extern "C" fn zend_weakref_register(
+unsafe fn zend_weakref_register(
     mut object: *mut zend_object,
     mut payload: *mut ::core::ffi::c_void,
 ) {
@@ -987,7 +987,7 @@ unsafe extern "C" fn zend_weakref_register(
         (ht_0 as uintptr_t | 2 as ::core::ffi::c_int as uintptr_t) as *mut ::core::ffi::c_void;
     (*zv).u1.type_info = IS_PTR as uint32_t;
 }
-unsafe extern "C" fn zend_weakref_unregister(
+unsafe fn zend_weakref_unregister(
     mut object: *mut zend_object,
     mut payload: *mut ::core::ffi::c_void,
     mut weakref_free: bool,
@@ -1130,7 +1130,7 @@ pub unsafe extern "C" fn zend_weakrefs_hash_del(
     }
     return FAILURE;
 }
-unsafe extern "C" fn zend_weakrefs_hash_clean_ex(
+unsafe fn zend_weakrefs_hash_clean_ex(
     mut ht: *mut HashTable,
     mut type_0: ::core::ffi::c_int,
 ) {
@@ -1198,7 +1198,7 @@ unsafe extern "C" fn zend_weakref_new(mut ce: *mut zend_class_entry) -> *mut zen
     return &raw mut (*wr).std;
 }
 #[inline(always)]
-unsafe extern "C" fn zend_weakref_find(
+unsafe fn zend_weakref_find(
     mut referent: *mut zend_object,
     mut return_value: *mut zval,
 ) -> bool {
@@ -1270,7 +1270,7 @@ unsafe extern "C" fn zend_weakref_find(
     return true;
 }
 #[inline(always)]
-unsafe extern "C" fn zend_weakref_create(
+unsafe fn zend_weakref_create(
     mut referent: *mut zend_object,
     mut return_value: *mut zval,
 ) {
@@ -1285,7 +1285,7 @@ unsafe extern "C" fn zend_weakref_create(
     );
 }
 #[inline(always)]
-unsafe extern "C" fn zend_weakref_get(mut weakref: *mut zval, mut return_value: *mut zval) {
+unsafe fn zend_weakref_get(mut weakref: *mut zval, mut return_value: *mut zval) {
     let mut wr: *mut zend_weakref = ((*weakref).value.obj as *mut ::core::ffi::c_char)
         .offset(-(8 as ::core::ffi::c_ulong as isize))
         as *mut zend_weakref;
@@ -2149,7 +2149,7 @@ unsafe extern "C" fn zend_weakmap_clone_obj(mut old_object: *mut zend_object) ->
     }
     return new_object;
 }
-unsafe extern "C" fn zend_weakmap_iterator_get_pos_ptr(
+unsafe fn zend_weakmap_iterator_get_pos_ptr(
     mut iter: *mut zend_weakmap_iterator,
 ) -> *mut HashPosition {
     return &raw mut (*executor_globals
@@ -2682,7 +2682,7 @@ static mut class_WeakMap_methods: [zend_function_entry; 7] = [_zend_function_ent
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 7];
-unsafe extern "C" fn register_class_WeakReference() -> *mut zend_class_entry {
+unsafe fn register_class_WeakReference() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -2838,7 +2838,7 @@ unsafe extern "C" fn register_class_WeakReference() -> *mut zend_class_entry {
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_WeakMap(
+unsafe fn register_class_WeakMap(
     mut class_entry_ArrayAccess: *mut zend_class_entry,
     mut class_entry_Countable: *mut zend_class_entry,
     mut class_entry_IteratorAggregate: *mut zend_class_entry,

@@ -518,7 +518,7 @@ pub unsafe extern "C" fn zend_get_func_info(
     }
     return ret;
 }
-unsafe extern "C" fn zend_func_info_add(mut func_infos_0: *const func_info_t, mut n: size_t) {
+unsafe fn zend_func_info_add(mut func_infos_0: *const func_info_t, mut n: size_t) {
     let mut i: size_t = 0 as size_t;
     while i < n {
         let mut key: *mut zend_string = zend_string_init_interned

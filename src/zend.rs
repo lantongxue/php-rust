@@ -2090,7 +2090,7 @@ unsafe extern "C" fn zend_fopen_wrapper(
 }
 pub const short_tags_default: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const compiler_options_default: ::core::ffi::c_int = ZEND_COMPILE_DEFAULT;
-unsafe extern "C" fn zend_set_default_compile_time_values() {
+unsafe fn zend_set_default_compile_time_values() {
     compiler_globals.short_tags = short_tags_default != 0;
     compiler_globals.compiler_options = compiler_options_default as uint32_t;
     compiler_globals.rtd_key_counter = 0 as uint32_t;
@@ -2130,7 +2130,7 @@ pub unsafe extern "C" fn zend_init_call_trampoline_op() {
 unsafe extern "C" fn auto_global_dtor(mut zv: *mut zval) {
     free((*zv).value.ptr);
 }
-unsafe extern "C" fn ini_scanner_globals_ctor(
+unsafe fn ini_scanner_globals_ctor(
     mut scanner_globals_p: *mut zend_ini_scanner_globals,
 ) {
     memset(
@@ -2139,7 +2139,7 @@ unsafe extern "C" fn ini_scanner_globals_ctor(
         ::core::mem::size_of::<zend_ini_scanner_globals>() as size_t,
     );
 }
-unsafe extern "C" fn php_scanner_globals_ctor(
+unsafe fn php_scanner_globals_ctor(
     mut scanner_globals_p: *mut zend_php_scanner_globals,
 ) {
     memset(
@@ -3031,7 +3031,7 @@ unsafe extern "C" fn zend_error_va_list(
     zend_error_zstr_at(orig_type, error_filename, error_lineno, message);
     zend_string_release(message as *mut zend_string);
 }
-unsafe extern "C" fn get_filename_lineno(
+unsafe fn get_filename_lineno(
     mut type_0: ::core::ffi::c_int,
     mut filename: *mut *mut zend_string,
     mut lineno: *mut uint32_t,
@@ -4006,7 +4006,7 @@ use php_zend_helpers::zend_print_long_to_buf;
 use php_zend_helpers::zend_object_release;
 
 #[inline(always)]
-unsafe extern "C" fn smart_string_0(mut str: *mut smart_string) {
+unsafe fn smart_string_0(mut str: *mut smart_string) {
     if crate::zend_type_core::ptr_is_present((*str).c.is_null()) {
         *(*str).c.offset((*str).len as isize) = '\0' as i32 as ::core::ffi::c_char;
     }
@@ -4040,7 +4040,7 @@ use php_zend_helpers::smart_str_append_long_ex;
 use php_zend_helpers::smart_str_append_long;
 
 #[inline(always)]
-unsafe extern "C" fn smart_str_append_unsigned_ex(
+unsafe fn smart_str_append_unsigned_ex(
     mut dest: *mut smart_str,
     mut num: zend_ulong,
     mut persistent: bool,
@@ -4063,7 +4063,7 @@ unsafe extern "C" fn smart_str_append_unsigned_ex(
     );
 }
 #[inline(always)]
-unsafe extern "C" fn smart_str_append_unsigned(mut dest: *mut smart_str, mut num: zend_ulong) {
+unsafe fn smart_str_append_unsigned(mut dest: *mut smart_str, mut num: zend_ulong) {
     smart_str_append_unsigned_ex(dest, num, false_0 != 0);
 }
 use php_zend_helpers::smart_str_appendl;
@@ -4451,7 +4451,7 @@ static INIT_ARRAY: [php_zend_layout::ExternFn0<()>; 1] = [run_static_initializer
 // Helper for the variadic-function rewrites above: build a zend_string
 // from the raw format string. Stable Rust cannot forward variadic
 // arguments, so the format string itself is the message.
-unsafe extern "C" fn zend_raw_format_string(
+unsafe fn zend_raw_format_string(
     mut format: *const ::core::ffi::c_char,
 ) -> *mut zend_string {
     zend_string_init(format, strlen(format), false)

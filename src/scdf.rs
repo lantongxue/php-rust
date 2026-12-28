@@ -569,7 +569,7 @@ pub unsafe extern "C" fn scdf_solve(mut scdf: *mut scdf_ctx, mut name: *const ::
         }
     }
 }
-unsafe extern "C" fn is_live_loop_var_free(
+unsafe fn is_live_loop_var_free(
     mut scdf: *mut scdf_ctx,
     mut opline: *const zend_op,
     mut ssa_op: *const zend_ssa_op,
@@ -594,7 +594,7 @@ unsafe extern "C" fn is_live_loop_var_free(
     }
     return zend_bitset_in((*scdf).executable_blocks, def_block);
 }
-unsafe extern "C" fn kept_alive_by_loop_var_free(
+unsafe fn kept_alive_by_loop_var_free(
     mut scdf: *mut scdf_ctx,
     mut block: *const zend_basic_block,
 ) -> bool {
@@ -616,7 +616,7 @@ unsafe extern "C" fn kept_alive_by_loop_var_free(
     }
     return false_0 != 0;
 }
-unsafe extern "C" fn cleanup_loop_var_free_block(
+unsafe fn cleanup_loop_var_free_block(
     mut scdf: *mut scdf_ctx,
     mut block: *mut zend_basic_block,
 ) -> uint32_t {

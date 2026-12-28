@@ -492,7 +492,7 @@ unsafe extern "C" fn zend_remove_ini_entries(
     let mut module_number: ::core::ffi::c_int = *(arg as *mut ::core::ffi::c_int);
     return ((*ini_entry).module_number == module_number) as ::core::ffi::c_int;
 }
-unsafe extern "C" fn zend_restore_ini_entry_cb(
+unsafe fn zend_restore_ini_entry_cb(
     mut ini_entry: *mut zend_ini_entry,
     mut stage: ::core::ffi::c_int,
 ) -> zend_result {

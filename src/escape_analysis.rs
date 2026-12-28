@@ -328,7 +328,7 @@ unsafe extern "C" fn zend_ssa_next_use(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn union_find_init(
+unsafe fn union_find_init(
     mut parent: *mut ::core::ffi::c_int,
     mut size: *mut ::core::ffi::c_int,
     mut count: ::core::ffi::c_int,
@@ -342,7 +342,7 @@ unsafe extern "C" fn union_find_init(
     }
 }
 #[inline(always)]
-unsafe extern "C" fn union_find_root(
+unsafe fn union_find_root(
     mut parent: *mut ::core::ffi::c_int,
     mut i: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -356,7 +356,7 @@ unsafe extern "C" fn union_find_root(
     return i;
 }
 #[inline(always)]
-unsafe extern "C" fn union_find_unite(
+unsafe fn union_find_unite(
     mut parent: *mut ::core::ffi::c_int,
     mut size: *mut ::core::ffi::c_int,
     mut i: ::core::ffi::c_int,
@@ -374,7 +374,7 @@ unsafe extern "C" fn union_find_unite(
         }
     }
 }
-unsafe extern "C" fn zend_build_equi_escape_sets(
+unsafe fn zend_build_equi_escape_sets(
     mut parent: *mut ::core::ffi::c_int,
     mut op_array: *mut zend_op_array,
     mut ssa: *mut zend_ssa,
@@ -648,7 +648,7 @@ unsafe extern "C" fn zend_build_equi_escape_sets(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn is_allocation_def(
+unsafe fn is_allocation_def(
     mut op_array: *mut zend_op_array,
     mut ssa: *mut zend_ssa,
     mut def: ::core::ffi::c_int,
@@ -765,7 +765,7 @@ unsafe extern "C" fn is_allocation_def(
     }
     return false;
 }
-unsafe extern "C" fn is_local_def(
+unsafe fn is_local_def(
     mut op_array: *mut zend_op_array,
     mut ssa: *mut zend_ssa,
     mut def: ::core::ffi::c_int,
@@ -817,7 +817,7 @@ unsafe extern "C" fn is_local_def(
     }
     return false;
 }
-unsafe extern "C" fn may_be_array_access(mut info: *const zend_ssa_var_info) -> bool {
+unsafe fn may_be_array_access(mut info: *const zend_ssa_var_info) -> bool {
     if crate::zend_type_core::flags_are_clear((*info).type_0, MAY_BE_OBJECT as uint32_t) {
         return false;
     }
@@ -830,7 +830,7 @@ unsafe extern "C" fn may_be_array_access(mut info: *const zend_ssa_var_info) -> 
     }
     return crate::zend_type_core::value_is_nonzero((*ce).num_interfaces) || crate::zend_type_core::ptr_is_present((*ce).c2rust_unnamed.parent_name.is_null());
 }
-unsafe extern "C" fn is_escape_use(
+unsafe fn is_escape_use(
     mut op_array: *mut zend_op_array,
     mut ssa: *mut zend_ssa,
     mut use_0: ::core::ffi::c_int,

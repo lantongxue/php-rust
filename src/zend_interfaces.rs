@@ -1811,7 +1811,7 @@ unsafe extern "C" fn zend_internal_iterator_free(mut obj: *mut zend_object) {
     }
     zend_object_std_dtor(&raw mut (*intern).std);
 }
-unsafe extern "C" fn zend_internal_iterator_fetch(
+unsafe fn zend_internal_iterator_fetch(
     mut This: *mut zval,
 ) -> *mut zend_internal_iterator {
     let mut intern: *mut zend_internal_iterator = (*This).value.obj as *mut zend_internal_iterator;
@@ -1825,7 +1825,7 @@ unsafe extern "C" fn zend_internal_iterator_fetch(
     }
     return intern;
 }
-unsafe extern "C" fn zend_internal_iterator_ensure_rewound(
+unsafe fn zend_internal_iterator_ensure_rewound(
     mut intern: *mut zend_internal_iterator,
 ) -> zend_result {
     if !(*intern).rewind_called {
@@ -2293,7 +2293,7 @@ static mut class_InternalIterator_methods: [zend_function_entry; 7] = [_zend_fun
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 7];
-unsafe extern "C" fn register_class_Traversable() -> *mut zend_class_entry {
+unsafe fn register_class_Traversable() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -2443,7 +2443,7 @@ unsafe extern "C" fn register_class_Traversable() -> *mut zend_class_entry {
     class_entry = zend_register_internal_interface(&raw mut ce);
     return class_entry;
 }
-unsafe extern "C" fn register_class_IteratorAggregate(
+unsafe fn register_class_IteratorAggregate(
     mut class_entry_Traversable: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -2602,7 +2602,7 @@ unsafe extern "C" fn register_class_IteratorAggregate(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_Iterator(
+unsafe fn register_class_Iterator(
     mut class_entry_Traversable: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -2761,7 +2761,7 @@ unsafe extern "C" fn register_class_Iterator(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_ArrayAccess() -> *mut zend_class_entry {
+unsafe fn register_class_ArrayAccess() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -2913,7 +2913,7 @@ unsafe extern "C" fn register_class_ArrayAccess() -> *mut zend_class_entry {
     class_entry = zend_register_internal_interface(&raw mut ce);
     return class_entry;
 }
-unsafe extern "C" fn register_class_Serializable() -> *mut zend_class_entry {
+unsafe fn register_class_Serializable() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -3065,7 +3065,7 @@ unsafe extern "C" fn register_class_Serializable() -> *mut zend_class_entry {
     class_entry = zend_register_internal_interface(&raw mut ce);
     return class_entry;
 }
-unsafe extern "C" fn register_class_Countable() -> *mut zend_class_entry {
+unsafe fn register_class_Countable() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -3217,7 +3217,7 @@ unsafe extern "C" fn register_class_Countable() -> *mut zend_class_entry {
     class_entry = zend_register_internal_interface(&raw mut ce);
     return class_entry;
 }
-unsafe extern "C" fn register_class_Stringable() -> *mut zend_class_entry {
+unsafe fn register_class_Stringable() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -3369,7 +3369,7 @@ unsafe extern "C" fn register_class_Stringable() -> *mut zend_class_entry {
     class_entry = zend_register_internal_interface(&raw mut ce);
     return class_entry;
 }
-unsafe extern "C" fn register_class_InternalIterator(
+unsafe fn register_class_InternalIterator(
     mut class_entry_Iterator: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {

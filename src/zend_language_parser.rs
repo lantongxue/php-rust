@@ -1192,7 +1192,7 @@ pub const ZEND_SYMBOL_FUNCTION: ::core::ffi::c_int =
 pub const ZEND_SYMBOL_CONST: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn zend_ast_create_ex_0(
+unsafe fn zend_ast_create_ex_0(
     mut kind: zend_ast_kind,
     mut attr: zend_ast_attr,
 ) -> *mut zend_ast {
@@ -1241,7 +1241,7 @@ unsafe extern "C" fn zend_ast_create_binary_op(
     );
 }
 #[inline(always)]
-unsafe extern "C" fn zend_ast_create_assign_op(
+unsafe fn zend_ast_create_assign_op(
     mut opcode: uint32_t,
     mut op0: *mut zend_ast,
     mut op1: *mut zend_ast,
@@ -1254,7 +1254,7 @@ unsafe extern "C" fn zend_ast_create_assign_op(
     );
 }
 #[inline(always)]
-unsafe extern "C" fn zend_ast_create_cast(
+unsafe fn zend_ast_create_cast(
     mut type_0: uint32_t,
     mut op0: *mut zend_ast,
 ) -> *mut zend_ast {
@@ -1265,7 +1265,7 @@ unsafe extern "C" fn zend_ast_create_cast(
     );
 }
 #[inline(always)]
-unsafe extern "C" fn zend_ast_list_rtrim(mut ast: *mut zend_ast) -> *mut zend_ast {
+unsafe fn zend_ast_list_rtrim(mut ast: *mut zend_ast) -> *mut zend_ast {
     let mut list: *mut zend_ast_list = zend_ast_get_list(ast);
     if crate::zend_type_core::value_is_nonzero((*list).children)
         && (*(&raw mut (*list).child as *mut *mut zend_ast)
@@ -16215,7 +16215,7 @@ static mut yytable: [yytype_int16; 11318] = [
     296 as ::core::ffi::c_int as yytype_int16,
     297 as ::core::ffi::c_int as yytype_int16,
 ];
-unsafe extern "C" fn zend_yytnamerr(
+unsafe fn zend_yytnamerr(
     mut yyres: *mut ::core::ffi::c_char,
     mut yystr: *const ::core::ffi::c_char,
 ) -> size_t {

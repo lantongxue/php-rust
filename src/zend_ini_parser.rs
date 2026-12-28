@@ -592,7 +592,7 @@ unsafe extern "C" fn zend_ini_do_op(
         (*__z_0).u1.type_info = IS_LONG as uint32_t;
     };
 }
-unsafe extern "C" fn zend_ini_init_string(mut result: *mut zval) {
+unsafe fn zend_ini_init_string(mut result: *mut zval) {
     if compiler_globals.ini_parser_unbuffered_errors {
         let mut __z: *mut zval = result;
         let mut __s: *mut zend_string = zend_string_init(
@@ -610,7 +610,7 @@ unsafe extern "C" fn zend_ini_init_string(mut result: *mut zval) {
     }
     (*result).u2.extra = 0 as uint32_t;
 }
-unsafe extern "C" fn zend_ini_add_string(
+unsafe fn zend_ini_add_string(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -787,7 +787,7 @@ unsafe extern "C" fn zend_ini_get_var(
         }
     };
 }
-unsafe extern "C" fn ini_error(mut msg: *const ::core::ffi::c_char) {
+unsafe fn ini_error(mut msg: *const ::core::ffi::c_char) {
     let mut error_buf: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut error_buf_len: ::core::ffi::c_int = 0;
     let currently_parsed_filename: *const ::core::ffi::c_char =
@@ -952,14 +952,14 @@ pub unsafe extern "C" fn zend_parse_ini_string(
         return FAILURE;
     };
 }
-unsafe extern "C" fn zval_ini_dtor(mut zv: *mut zval) {
+unsafe fn zval_ini_dtor(mut zv: *mut zval) {
     if zval_get_type(zv) as ::core::ffi::c_int == IS_STRING {
         compiler_globals.ini_parser_unbuffered_errors;
         zend_string_release((*zv).value.str_0 as *mut zend_string);
     }
 }
 #[inline]
-unsafe extern "C" fn convert_to_number(
+unsafe fn convert_to_number(
     mut retval: *mut zval,
     mut str: *const ::core::ffi::c_char,
     str_len: ::core::ffi::c_int,
@@ -992,7 +992,7 @@ unsafe extern "C" fn convert_to_number(
     }
     return FAILURE;
 }
-unsafe extern "C" fn normalize_value(mut zv: *mut zval) {
+unsafe fn normalize_value(mut zv: *mut zval) {
     if ini_scanner_globals.scanner_mode != ZEND_INI_SCANNER_TYPED {
         return;
     }
@@ -2085,7 +2085,7 @@ unsafe extern "C" fn yypcontext_expected_tokens(
     }
     return yycount;
 }
-unsafe extern "C" fn yytnamerr(
+unsafe fn yytnamerr(
     mut yyres: *mut ::core::ffi::c_char,
     mut yystr: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_long {
@@ -2343,7 +2343,7 @@ unsafe extern "C" fn yydestruct(
         _ => {}
     };
 }
-unsafe extern "C" fn ini_parse() -> ::core::ffi::c_int {
+unsafe fn ini_parse() -> ::core::ffi::c_int {
     let mut current_block: u64;
     let mut yychar: ::core::ffi::c_int = 0;
     static mut yyval_default: INI_STYPE = _zval_struct {

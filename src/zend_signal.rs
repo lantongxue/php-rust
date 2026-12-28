@@ -390,7 +390,7 @@ pub unsafe extern "C" fn zend_signal(
     sa.sa_mask = global_sigmask as __sigset_t;
     zend_sigaction(signo, &raw mut sa, ::core::ptr::null_mut::<sigaction>());
 }
-unsafe extern "C" fn zend_signal_register(
+unsafe fn zend_signal_register(
     mut signo: ::core::ffi::c_int,
     mut handler: php_zend_layout::OptExternFn3<::core::ffi::c_int, *mut siginfo_t, *mut ::core::ffi::c_void, ()>,
 ) -> zend_result {
@@ -533,7 +533,7 @@ pub unsafe extern "C" fn zend_signal_deactivate() {
         zend_signal_globals.ptail = ::core::ptr::null_mut::<zend_signal_queue_t>();
     }
 }
-unsafe extern "C" fn zend_signal_globals_ctor(
+unsafe fn zend_signal_globals_ctor(
     mut zend_signal_globals_0: *mut zend_signal_globals_t,
 ) {
     let mut x: size_t = 0;

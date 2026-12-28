@@ -434,7 +434,7 @@ use php_zend_helpers::zend_object_release;
 use php_zend_helpers::zend_object_properties_size;
 
 #[inline]
-unsafe extern "C" fn zend_get_property_info_for_slot_self(
+unsafe fn zend_get_property_info_for_slot_self(
     mut obj: *mut zend_object,
     mut slot: *mut zval,
 ) -> *mut zend_property_info {
@@ -451,7 +451,7 @@ unsafe extern "C" fn zend_get_property_info_for_slot_self(
 use php_zend_helpers::zend_check_method_accessible;
 
 #[inline(always)]
-unsafe extern "C" fn _zend_object_std_init(
+unsafe fn _zend_object_std_init(
     mut object: *mut zend_object,
     mut ce: *mut zend_class_entry,
 ) {

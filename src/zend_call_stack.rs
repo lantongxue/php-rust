@@ -315,7 +315,7 @@ pub const UINTPTR_MAX: ::core::ffi::c_ulong = 18446744073709551615 as ::core::ff
 pub const ZEND_MAX_ALLOWED_STACK_SIZE_UNCHECKED: zend_long = -1 as zend_long;
 pub const ZEND_MAX_ALLOWED_STACK_SIZE_DETECT: zend_long = 0 as zend_long;
 #[inline]
-unsafe extern "C" fn zend_call_stack_limit(
+unsafe fn zend_call_stack_limit(
     mut base: *mut ::core::ffi::c_void,
     mut size: size_t,
     mut reserved_size: size_t,
@@ -388,10 +388,10 @@ pub unsafe extern "C" fn zend_call_stack_init() {
         }
     };
 }
-unsafe extern "C" fn zend_call_stack_is_main_thread() -> bool {
+unsafe fn zend_call_stack_is_main_thread() -> bool {
     return getpid() == gettid();
 }
-unsafe extern "C" fn zend_call_stack_get_linux_pthread(mut stack: *mut zend_call_stack) -> bool {
+unsafe fn zend_call_stack_get_linux_pthread(mut stack: *mut zend_call_stack) -> bool {
     let mut attr: pthread_attr_t = pthread_attr_t { __size: [0; 56] };
     let mut error: ::core::ffi::c_int = 0;
     let mut addr: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
@@ -410,7 +410,7 @@ unsafe extern "C" fn zend_call_stack_get_linux_pthread(mut stack: *mut zend_call
     pthread_attr_destroy(&raw mut attr);
     return true_0 != 0;
 }
-unsafe extern "C" fn zend_call_stack_get_linux_proc_maps(mut stack: *mut zend_call_stack) -> bool {
+unsafe fn zend_call_stack_get_linux_proc_maps(mut stack: *mut zend_call_stack) -> bool {
     let mut f: *mut FILE = ::core::ptr::null_mut::<FILE>();
     let mut buffer: [::core::ffi::c_char; 4096] = [0; 4096];
     let mut addr_on_stack: uintptr_t = zend_call_stack_position() as uintptr_t;
@@ -467,7 +467,7 @@ unsafe extern "C" fn zend_call_stack_get_linux_proc_maps(mut stack: *mut zend_ca
     (*stack).max_size = max_size;
     return true_0 != 0;
 }
-unsafe extern "C" fn zend_call_stack_get_linux(mut stack: *mut zend_call_stack) -> bool {
+unsafe fn zend_call_stack_get_linux(mut stack: *mut zend_call_stack) -> bool {
     if zend_call_stack_is_main_thread() {
         return zend_call_stack_get_linux_proc_maps(stack);
     }

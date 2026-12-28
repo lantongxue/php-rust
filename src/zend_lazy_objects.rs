@@ -538,7 +538,7 @@ pub unsafe extern "C" fn zend_lazy_objects_init(mut store: *mut zend_lazy_object
 pub unsafe extern "C" fn zend_lazy_objects_destroy(mut store: *mut zend_lazy_objects_store) {
     zend_hash_destroy(&raw mut (*store).infos);
 }
-unsafe extern "C" fn zend_lazy_object_set_info(
+unsafe fn zend_lazy_object_set_info(
     mut obj: *const zend_object,
     mut info: *mut zend_lazy_object_info,
 ) {
@@ -548,7 +548,7 @@ unsafe extern "C" fn zend_lazy_object_set_info(
         info as *mut ::core::ffi::c_void,
     ) as *mut zval;
 }
-unsafe extern "C" fn zend_lazy_object_get_info(
+unsafe fn zend_lazy_object_get_info(
     mut obj: *const zend_object,
 ) -> *mut zend_lazy_object_info {
     let mut info: *mut zend_lazy_object_info = zend_hash_index_find_ptr(
@@ -557,7 +557,7 @@ unsafe extern "C" fn zend_lazy_object_get_info(
     ) as *mut zend_lazy_object_info;
     return info;
 }
-unsafe extern "C" fn zend_lazy_object_has_stale_info(mut obj: *const zend_object) -> bool {
+unsafe fn zend_lazy_object_has_stale_info(mut obj: *const zend_object) -> bool {
     return !zend_hash_index_find_ptr(
         &raw mut executor_globals.lazy_objects_store.infos,
         (*obj).handle as zend_ulong,
@@ -571,7 +571,7 @@ pub unsafe extern "C" fn zend_lazy_object_get_initializer_zv(
     let mut info: *mut zend_lazy_object_info = zend_lazy_object_get_info(obj);
     return &raw mut (*info).u.initializer.zv;
 }
-unsafe extern "C" fn zend_lazy_object_get_initializer_fcc(
+unsafe fn zend_lazy_object_get_initializer_fcc(
     mut obj: *mut zend_object,
 ) -> *mut zend_fcall_info_cache {
     let mut info: *mut zend_lazy_object_info = zend_lazy_object_get_info(obj);
@@ -634,7 +634,7 @@ unsafe extern "C" fn zlo_hash_remove_dyn_props_func(mut pDest: *mut zval) -> ::c
     }
     return ZEND_HASH_APPLY_REMOVE;
 }
-unsafe extern "C" fn zlo_is_iterating(mut object: *mut zend_object) -> bool {
+unsafe fn zlo_is_iterating(mut object: *mut zend_object) -> bool {
     if crate::zend_type_core::ptr_is_present((*object).properties.is_null())
         && crate::zend_type_core::value_is_nonzero((*(*object).properties).u.v.nIteratorsCount as ::core::ffi::c_int)
     {
@@ -963,7 +963,7 @@ pub unsafe extern "C" fn zend_lazy_object_mark_as_initialized(
     zend_lazy_object_del_info(obj);
     return obj;
 }
-unsafe extern "C" fn zend_lazy_object_revert_init(
+unsafe fn zend_lazy_object_revert_init(
     mut obj: *mut zend_object,
     mut properties_table_snapshot: *mut zval,
     mut properties_snapshot: *mut HashTable,
@@ -1019,7 +1019,7 @@ unsafe extern "C" fn zend_lazy_object_revert_init(
     (*obj).extra_flags =
         ((*obj).extra_flags as ::core::ffi::c_uint | IS_OBJ_LAZY_UNINITIALIZED) as uint32_t;
 }
-unsafe extern "C" fn zend_lazy_object_compatible(
+unsafe fn zend_lazy_object_compatible(
     mut real_object: *const zend_object,
     mut lazy_object: *const zend_object,
 ) -> bool {
@@ -1037,7 +1037,7 @@ unsafe extern "C" fn zend_lazy_object_compatible(
     return (*(*lazy_object).ce).destructor == (*(*real_object).ce).destructor
         && (*(*lazy_object).ce).clone == (*(*real_object).ce).clone;
 }
-unsafe extern "C" fn zend_lazy_object_init_proxy(mut obj: *mut zend_object) -> *mut zend_object {
+unsafe fn zend_lazy_object_init_proxy(mut obj: *mut zend_object) -> *mut zend_object {
     zend_gc_addref(&raw mut (*obj).gc);
     let mut info: *mut zend_lazy_object_info = zend_lazy_object_get_info(obj);
     (*obj).extra_flags = ((*obj).extra_flags as ::core::ffi::c_uint

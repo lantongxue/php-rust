@@ -477,7 +477,7 @@ pub const GC_STACK_SEGMENT_SIZE: usize = ((4096 as ::core::ffi::c_int - ZEND_MM_
     .wrapping_div(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
     .wrapping_sub(2 as usize);
 #[inline(never)]
-unsafe extern "C" fn gc_stack_next(mut stack: *mut gc_stack) -> *mut gc_stack {
+unsafe fn gc_stack_next(mut stack: *mut gc_stack) -> *mut gc_stack {
     if crate::zend_type_core::ptr_is_absent((*stack).next.is_null()) {
         let mut segment: *mut gc_stack = (if false {
             if ::core::mem::size_of::<gc_stack>() as usize <= 8 as usize {
@@ -555,7 +555,7 @@ unsafe extern "C" fn gc_stack_next(mut stack: *mut gc_stack) -> *mut gc_stack {
     return (*stack).next;
 }
 #[inline(always)]
-unsafe extern "C" fn gc_stack_push(
+unsafe fn gc_stack_push(
     mut stack: *mut *mut gc_stack,
     mut top: *mut size_t,
     mut ref_0: *mut zend_refcounted,
@@ -573,7 +573,7 @@ unsafe extern "C" fn gc_stack_push(
     (**stack).data[fresh3 as usize] = ref_0;
 }
 #[inline(always)]
-unsafe extern "C" fn gc_stack_pop(
+unsafe fn gc_stack_pop(
     mut stack: *mut *mut gc_stack,
     mut top: *mut size_t,
 ) -> *mut zend_refcounted {
@@ -590,7 +590,7 @@ unsafe extern "C" fn gc_stack_pop(
         return (**stack).data[*top as usize];
     };
 }
-unsafe extern "C" fn gc_stack_free(mut stack: *mut gc_stack) {
+unsafe fn gc_stack_free(mut stack: *mut gc_stack) {
     let mut p: *mut gc_stack = (*stack).next;
     while crate::zend_type_core::ptr_is_present(p.is_null()) {
         stack = (*p).next;
@@ -607,7 +607,7 @@ extern "C" fn gc_compress(mut idx: uint32_t) -> uint32_t {
     return idx.wrapping_rem(GC_MAX_UNCOMPRESSED as uint32_t) | GC_MAX_UNCOMPRESSED as uint32_t;
 }
 #[inline(always)]
-unsafe extern "C" fn gc_decompress(
+unsafe fn gc_decompress(
     mut ref_0: *mut zend_refcounted,
     mut idx: uint32_t,
 ) -> *mut gc_root_buffer {
@@ -629,7 +629,7 @@ unsafe extern "C" fn gc_decompress(
     }
 }
 #[inline(always)]
-unsafe extern "C" fn gc_fetch_unused() -> uint32_t {
+unsafe fn gc_fetch_unused() -> uint32_t {
     let mut idx: uint32_t = 0;
     let mut root: *mut gc_root_buffer = ::core::ptr::null_mut::<gc_root_buffer>();
     idx = gc_globals.unused;
@@ -640,7 +640,7 @@ unsafe extern "C" fn gc_fetch_unused() -> uint32_t {
     return idx;
 }
 #[inline(always)]
-unsafe extern "C" fn gc_link_unused(mut root: *mut gc_root_buffer) {
+unsafe fn gc_link_unused(mut root: *mut gc_root_buffer) {
     (*root).ref_0 = ((gc_globals.unused as usize)
         .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
         | GC_UNUSED as usize) as uintptr_t as *mut ::core::ffi::c_void
@@ -648,24 +648,24 @@ unsafe extern "C" fn gc_link_unused(mut root: *mut gc_root_buffer) {
     gc_globals.unused = root.offset_from(gc_globals.buf) as ::core::ffi::c_long as uint32_t;
 }
 #[inline(always)]
-unsafe extern "C" fn gc_fetch_next_unused() -> uint32_t {
+unsafe fn gc_fetch_next_unused() -> uint32_t {
     let mut idx: uint32_t = 0;
     idx = gc_globals.first_unused;
     gc_globals.first_unused = gc_globals.first_unused.wrapping_add(1 as uint32_t);
     return idx;
 }
 #[inline(always)]
-unsafe extern "C" fn gc_remove_from_roots(mut root: *mut gc_root_buffer) {
+unsafe fn gc_remove_from_roots(mut root: *mut gc_root_buffer) {
     gc_link_unused(root);
     gc_globals.num_roots = gc_globals.num_roots.wrapping_sub(1);
 }
-unsafe extern "C" fn root_buffer_dtor(mut gc_globals_0: *mut zend_gc_globals) {
+unsafe fn root_buffer_dtor(mut gc_globals_0: *mut zend_gc_globals) {
     if crate::zend_type_core::ptr_is_present((*gc_globals_0).buf.is_null()) {
         free((*gc_globals_0).buf as *mut ::core::ffi::c_void);
         (*gc_globals_0).buf = ::core::ptr::null_mut::<gc_root_buffer>();
     }
 }
-unsafe extern "C" fn gc_globals_ctor_ex(mut gc_globals_0: *mut zend_gc_globals) {
+unsafe fn gc_globals_ctor_ex(mut gc_globals_0: *mut zend_gc_globals) {
     (*gc_globals_0).gc_enabled = false;
     (*gc_globals_0).gc_active = false;
     (*gc_globals_0).gc_protected = true;
@@ -923,7 +923,7 @@ pub unsafe extern "C" fn gc_protect(mut protect: bool) -> bool {
 pub unsafe extern "C" fn gc_protected() -> bool {
     return gc_globals.gc_protected;
 }
-unsafe extern "C" fn gc_grow_root_buffer() {
+unsafe fn gc_grow_root_buffer() {
     let mut new_size: size_t = 0;
     if gc_globals.buf_size >= GC_MAX_BUF_SIZE as uint32_t {
         if !gc_globals.gc_full {
@@ -960,7 +960,7 @@ unsafe extern "C" fn gc_grow_root_buffer() {
     }) as *mut gc_root_buffer;
     gc_globals.buf_size = new_size as uint32_t;
 }
-unsafe extern "C" fn gc_adjust_threshold(mut count: ::core::ffi::c_int) {
+unsafe fn gc_adjust_threshold(mut count: ::core::ffi::c_int) {
     let mut new_threshold: uint32_t = 0;
     if count < GC_THRESHOLD_TRIGGER || gc_globals.num_roots >= gc_globals.gc_threshold {
         if gc_globals.gc_threshold < GC_THRESHOLD_MAX as uint32_t {
@@ -1056,7 +1056,7 @@ pub unsafe extern "C" fn gc_possible_root(mut ref_0: *mut zend_refcounted) {
         | (idx | 0x300000 as uint32_t) << GC_INFO_SHIFT;
     gc_globals.num_roots = gc_globals.num_roots.wrapping_add(1);
 }
-unsafe extern "C" fn gc_extra_root(mut ref_0: *mut zend_refcounted) {
+unsafe fn gc_extra_root(mut ref_0: *mut zend_refcounted) {
     let mut idx: uint32_t = 0;
     let mut newRoot: *mut gc_root_buffer = ::core::ptr::null_mut::<gc_root_buffer>();
     if (crate::zend_type_core::value_is_nonzero(gc_globals.unused)) {
@@ -1087,7 +1087,7 @@ unsafe extern "C" fn gc_extra_root(mut ref_0: *mut zend_refcounted) {
     gc_globals.num_roots = gc_globals.num_roots.wrapping_add(1);
 }
 #[inline(never)]
-unsafe extern "C" fn gc_remove_compressed(mut ref_0: *mut zend_refcounted, mut idx: uint32_t) {
+unsafe fn gc_remove_compressed(mut ref_0: *mut zend_refcounted, mut idx: uint32_t) {
     let mut root: *mut gc_root_buffer = gc_decompress(ref_0, idx);
     gc_remove_from_roots(root);
 }
@@ -1109,7 +1109,7 @@ pub unsafe extern "C" fn gc_remove_from_buffer(mut ref_0: *mut zend_refcounted) 
     root = gc_globals.buf.offset(idx as isize);
     gc_remove_from_roots(root);
 }
-unsafe extern "C" fn gc_scan_black(mut ref_0: *mut zend_refcounted, mut stack: *mut gc_stack) {
+unsafe fn gc_scan_black(mut ref_0: *mut zend_refcounted, mut stack: *mut gc_stack) {
     let mut obj: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     let mut table: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut len: ::core::ffi::c_int = 0;
@@ -1424,7 +1424,7 @@ unsafe extern "C" fn gc_scan_black(mut ref_0: *mut zend_refcounted, mut stack: *
         }
     }
 }
-unsafe extern "C" fn gc_mark_grey(mut ref_0: *mut zend_refcounted, mut stack: *mut gc_stack) {
+unsafe fn gc_mark_grey(mut ref_0: *mut zend_refcounted, mut stack: *mut gc_stack) {
     let mut obj: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     let mut table: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut len: ::core::ffi::c_int = 0;
@@ -1750,7 +1750,7 @@ unsafe extern "C" fn gc_compact() {
         gc_globals.first_unused = gc_globals.num_roots.wrapping_add(GC_FIRST_ROOT as uint32_t);
     }
 }
-unsafe extern "C" fn gc_mark_roots(mut stack: *mut gc_stack) {
+unsafe fn gc_mark_roots(mut stack: *mut gc_stack) {
     let mut current: *mut gc_root_buffer = ::core::ptr::null_mut::<gc_root_buffer>();
     let mut last: *mut gc_root_buffer = ::core::ptr::null_mut::<gc_root_buffer>();
     gc_compact();
@@ -1770,7 +1770,7 @@ unsafe extern "C" fn gc_mark_roots(mut stack: *mut gc_stack) {
         current = current.offset(1);
     }
 }
-unsafe extern "C" fn gc_scan(mut ref_0: *mut zend_refcounted, mut stack: *mut gc_stack) {
+unsafe fn gc_scan(mut ref_0: *mut zend_refcounted, mut stack: *mut gc_stack) {
     let mut obj: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     let mut table: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut len: ::core::ffi::c_int = 0;
@@ -2044,7 +2044,7 @@ unsafe extern "C" fn gc_scan(mut ref_0: *mut zend_refcounted, mut stack: *mut gc
         }
     }
 }
-unsafe extern "C" fn gc_scan_roots(mut stack: *mut gc_stack) {
+unsafe fn gc_scan_roots(mut stack: *mut gc_stack) {
     let mut idx: uint32_t = 0;
     let mut end: uint32_t = 0;
     let mut current: *mut gc_root_buffer = ::core::ptr::null_mut::<gc_root_buffer>();
@@ -2079,7 +2079,7 @@ unsafe extern "C" fn gc_scan_roots(mut stack: *mut gc_stack) {
         idx = idx.wrapping_add(1);
     }
 }
-unsafe extern "C" fn gc_add_garbage(mut ref_0: *mut zend_refcounted) {
+unsafe fn gc_add_garbage(mut ref_0: *mut zend_refcounted) {
     let mut idx: uint32_t = 0;
     let mut buf: *mut gc_root_buffer = ::core::ptr::null_mut::<gc_root_buffer>();
     if gc_globals.unused != GC_INVALID as uint32_t {
@@ -2104,7 +2104,7 @@ unsafe extern "C" fn gc_add_garbage(mut ref_0: *mut zend_refcounted) {
         | (idx | 0 as uint32_t) << GC_INFO_SHIFT;
     gc_globals.num_roots = gc_globals.num_roots.wrapping_add(1);
 }
-unsafe extern "C" fn gc_collect_white(
+unsafe fn gc_collect_white(
     mut ref_0: *mut zend_refcounted,
     mut flags: *mut uint32_t,
     mut stack: *mut gc_stack,
@@ -2418,7 +2418,7 @@ unsafe extern "C" fn gc_collect_white(
     }
     return count;
 }
-unsafe extern "C" fn gc_collect_roots(
+unsafe fn gc_collect_roots(
     mut flags: *mut uint32_t,
     mut stack: *mut gc_stack,
 ) -> ::core::ffi::c_int {
@@ -2460,7 +2460,7 @@ unsafe extern "C" fn gc_collect_roots(
     }
     return count;
 }
-unsafe extern "C" fn gc_remove_nested_data_from_buffer(
+unsafe fn gc_remove_nested_data_from_buffer(
     mut ref_0: *mut zend_refcounted,
     mut root: *mut gc_root_buffer,
     mut stack: *mut gc_stack,
@@ -2676,20 +2676,20 @@ unsafe extern "C" fn gc_remove_nested_data_from_buffer(
     }
     return count;
 }
-unsafe extern "C" fn gc_create_destructor_fiber_error() -> ! {
+unsafe fn gc_create_destructor_fiber_error() -> ! {
     zend_error_noreturn(
         E_ERROR,
         b"Unable to create destructor fiber\0" as *const u8 as *const ::core::ffi::c_char,
     );
 }
-unsafe extern "C" fn gc_start_destructor_fiber_error() -> ! {
+unsafe fn gc_start_destructor_fiber_error() -> ! {
     zend_error_noreturn(
         E_ERROR,
         b"Unable to start destructor fiber\0" as *const u8 as *const ::core::ffi::c_char,
     );
 }
 #[inline(always)]
-unsafe extern "C" fn gc_call_destructors(
+unsafe fn gc_call_destructors(
     mut idx: uint32_t,
     mut end: uint32_t,
     mut fiber: *mut zend_fiber,
@@ -2726,7 +2726,7 @@ unsafe extern "C" fn gc_call_destructors(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn gc_create_destructor_fiber() -> *mut zend_fiber {
+unsafe fn gc_create_destructor_fiber() -> *mut zend_fiber {
     let mut zobj: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2749,7 +2749,7 @@ unsafe extern "C" fn gc_create_destructor_fiber() -> *mut zend_fiber {
     }
     return fiber;
 }
-unsafe extern "C" fn remember_prev_exception(mut prev_exception: *mut *mut zend_object) {
+unsafe fn remember_prev_exception(mut prev_exception: *mut *mut zend_object) {
     if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         if crate::zend_type_core::ptr_is_present((*prev_exception).is_null()) {
             zend_exception_set_previous(executor_globals.exception, *prev_exception);
@@ -2759,7 +2759,7 @@ unsafe extern "C" fn remember_prev_exception(mut prev_exception: *mut *mut zend_
     }
 }
 #[inline(never)]
-unsafe extern "C" fn gc_call_destructors_in_fiber(mut end: uint32_t) {
+unsafe fn gc_call_destructors_in_fiber(mut end: uint32_t) {
     let mut fiber: *mut zend_fiber = gc_globals.dtor_fiber;
     gc_globals.dtor_idx = GC_FIRST_ROOT as uint32_t;
     gc_globals.dtor_end = gc_globals.first_unused;
@@ -3050,7 +3050,7 @@ pub unsafe extern "C" fn zend_get_gc_buffer_grow(mut gc_buffer: *mut zend_get_gc
     (*gc_buffer).end = (*gc_buffer).start.offset(new_capacity as isize);
     (*gc_buffer).cur = (*gc_buffer).start.offset(old_capacity as isize);
 }
-unsafe extern "C" fn zend_get_gc_buffer_release() {
+unsafe fn zend_get_gc_buffer_release() {
     let mut gc_buffer: *mut zend_get_gc_buffer = &raw mut executor_globals.get_gc_buffer;
     _efree((*gc_buffer).start as *mut ::core::ffi::c_void);
     (*gc_buffer).cur = ::core::ptr::null_mut::<zval>();

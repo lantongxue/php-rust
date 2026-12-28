@@ -343,7 +343,7 @@ pub const ZEND_OPTIMIZER_PASS_16: ::core::ffi::c_int =
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;
-unsafe extern "C" fn zend_delete_call_instructions(
+unsafe fn zend_delete_call_instructions(
     mut op_array: *mut zend_op_array,
     mut opline: *mut zend_op,
 ) {
@@ -399,7 +399,7 @@ unsafe extern "C" fn zend_delete_call_instructions(
         opline = opline.offset(-1);
     }
 }
-unsafe extern "C" fn zend_try_inline_call(
+unsafe fn zend_try_inline_call(
     mut op_array: *mut zend_op_array,
     mut fcall: *mut zend_op,
     mut opline: *mut zend_op,
@@ -535,7 +535,7 @@ unsafe extern "C" fn zend_try_inline_call(
         }
     }
 }
-unsafe extern "C" fn has_known_send_mode(
+unsafe fn has_known_send_mode(
     mut info: *const optimizer_call_info,
     mut arg_num: uint32_t,
 ) -> bool {

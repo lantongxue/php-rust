@@ -1095,7 +1095,7 @@ pub unsafe extern "C" fn zend_cleanup_internal_class_data(mut ce: *mut zend_clas
         _efree(static_members as *mut ::core::ffi::c_void);
     }
 }
-unsafe extern "C" fn _destroy_zend_class_traits_info(mut ce: *mut zend_class_entry) {
+unsafe fn _destroy_zend_class_traits_info(mut ce: *mut zend_class_entry) {
     let mut i: uint32_t = 0;
     i = 0 as uint32_t;
     while i < (*ce).num_traits {
@@ -1879,7 +1879,7 @@ pub unsafe extern "C" fn destroy_op_array(mut op_array: *mut zend_op_array) {
         _efree((*op_array).dynamic_func_defs as *mut ::core::ffi::c_void);
     }
 }
-unsafe extern "C" fn zend_update_extended_stmts(mut op_array: *mut zend_op_array) {
+unsafe fn zend_update_extended_stmts(mut op_array: *mut zend_op_array) {
     let mut opline: *mut zend_op = (*op_array).opcodes as *mut zend_op;
     let mut end: *mut zend_op = opline.offset((*op_array).last as isize);
     while opline < end {
@@ -1911,7 +1911,7 @@ unsafe extern "C" fn zend_extension_op_array_handler(
             .expect("non-null function pointer")(op_array);
     }
 }
-unsafe extern "C" fn zend_check_finally_breakout(
+unsafe fn zend_check_finally_breakout(
     mut op_array: *mut zend_op_array,
     mut op_num: uint32_t,
     mut dst_num: uint32_t,
@@ -1953,7 +1953,7 @@ unsafe extern "C" fn zend_check_finally_breakout(
         i += 1;
     }
 }
-unsafe extern "C" fn zend_get_brk_cont_target(mut opline: *const zend_op) -> uint32_t {
+unsafe fn zend_get_brk_cont_target(mut opline: *const zend_op) -> uint32_t {
     let mut nest_levels: ::core::ffi::c_int = (*opline).op2.num as ::core::ffi::c_int;
     let mut array_offset: ::core::ffi::c_int = (*opline).op1.num as ::core::ffi::c_int;
     let mut jmp_to: *mut zend_brk_cont_element = ::core::ptr::null_mut::<zend_brk_cont_element>();
@@ -1976,7 +1976,7 @@ unsafe extern "C" fn zend_get_brk_cont_target(mut opline: *const zend_op) -> uin
         (*jmp_to).cont
     }) as uint32_t;
 }
-unsafe extern "C" fn emit_live_range_raw(
+unsafe fn emit_live_range_raw(
     mut op_array: *mut zend_op_array,
     mut var_num: uint32_t,
     mut kind: uint32_t,
@@ -2002,7 +2002,7 @@ unsafe extern "C" fn emit_live_range_raw(
     (*range).start = start;
     (*range).end = end;
 }
-unsafe extern "C" fn emit_live_range(
+unsafe fn emit_live_range(
     mut op_array: *mut zend_op_array,
     mut var_num: uint32_t,
     mut start: uint32_t,
@@ -2162,12 +2162,12 @@ unsafe extern "C" fn emit_live_range(
     }
     emit_live_range_raw(op_array, var_num, kind, start, end);
 }
-unsafe extern "C" fn is_fake_def(mut opline: *mut zend_op) -> bool {
+unsafe fn is_fake_def(mut opline: *mut zend_op) -> bool {
     return (*opline).opcode as ::core::ffi::c_int == ZEND_ROPE_ADD
         || (*opline).opcode as ::core::ffi::c_int == ZEND_ADD_ARRAY_ELEMENT
         || (*opline).opcode as ::core::ffi::c_int == ZEND_ADD_ARRAY_UNPACK;
 }
-unsafe extern "C" fn keeps_op1_alive(mut opline: *mut zend_op) -> bool {
+unsafe fn keeps_op1_alive(mut opline: *mut zend_op) -> bool {
     if (*opline).opcode as ::core::ffi::c_int == ZEND_CASE
         || (*opline).opcode as ::core::ffi::c_int == ZEND_CASE_STRICT
         || (*opline).opcode as ::core::ffi::c_int == ZEND_SWITCH_LONG
@@ -2201,7 +2201,7 @@ unsafe extern "C" fn swap_live_range(mut a: *mut zend_live_range, mut b: *mut ze
     (*a).end = (*b).end;
     (*b).end = tmp;
 }
-unsafe extern "C" fn zend_calc_live_ranges(
+unsafe fn zend_calc_live_ranges(
     mut op_array: *mut zend_op_array,
     mut needs_live_range: zend_needs_live_range_cb,
 ) {

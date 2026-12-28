@@ -406,7 +406,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::
 pub const LITERAL_CLASS_CONST: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const LITERAL_STATIC_METHOD: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const LITERAL_STATIC_PROPERTY: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
-unsafe extern "C" fn add_static_slot(
+unsafe fn add_static_slot(
     mut hash: *mut HashTable,
     mut op_array: *mut zend_op_array,
     mut op1: uint32_t,
@@ -452,10 +452,10 @@ unsafe extern "C" fn add_static_slot(
     return ret;
 }
 #[inline]
-unsafe extern "C" fn bias_key(mut key: *mut zend_string, mut bias: uint32_t) {
+unsafe fn bias_key(mut key: *mut zend_string, mut bias: uint32_t) {
     (*key).h = zend_string_hash_val(key as *mut zend_string).wrapping_add(bias as zend_ulong);
 }
-unsafe extern "C" fn create_str_cache_key(
+unsafe fn create_str_cache_key(
     mut literal: *mut zval,
     mut num_related: uint8_t,
 ) -> *mut zend_string {
