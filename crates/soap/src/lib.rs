@@ -9,6 +9,7 @@
 //! stay small.
 
 pub mod ext_soap_php_encoding;
+pub mod soap_core;
 pub mod ext_soap_php_http;
 pub mod ext_soap_php_packet_soap;
 pub mod ext_soap_php_schema;

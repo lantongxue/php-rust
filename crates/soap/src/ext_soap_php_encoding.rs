@@ -2437,40 +2437,18 @@ pub static numDefaultEncodings: ::core::ffi::c_int = (::core::mem::size_of::<[en
         .wrapping_div(::core::mem::size_of::<encode>() as usize) as ::core::ffi::c_int;
 #[no_mangle]
 pub unsafe extern "C" fn whiteSpace_replace(mut str: *mut xmlChar) {
-    while *str as ::core::ffi::c_int != '\0' as i32 {
-        if *str as ::core::ffi::c_int == '\t' as i32
-            || *str as ::core::ffi::c_int == '\n' as i32
-            || *str as ::core::ffi::c_int == '\r' as i32
-        {
-            *str = ' ' as i32 as xmlChar;
-        }
-        str = str.offset(1);
-    }
+    let len = strlen(str as *const ::core::ffi::c_char);
+    crate::soap_core::whitespace_replace(::core::slice::from_raw_parts_mut(
+        str, len,
+    ));
 }
 #[no_mangle]
 pub unsafe extern "C" fn whiteSpace_collapse(mut str: *mut xmlChar) {
-    let mut pos: *mut xmlChar = ::core::ptr::null_mut::<xmlChar>();
-    let mut old: xmlChar = 0;
-    pos = str;
-    whiteSpace_replace(str);
-    while *str as ::core::ffi::c_int == ' ' as i32 {
-        str = str.offset(1);
-    }
-    old = '\0' as i32 as xmlChar;
-    while *str as ::core::ffi::c_int != '\0' as i32 {
-        if *str as ::core::ffi::c_int != ' ' as i32
-            || old as ::core::ffi::c_int != ' ' as i32
-        {
-            *pos = *str;
-            pos = pos.offset(1);
-        }
-        old = *str;
-        str = str.offset(1);
-    }
-    if old as ::core::ffi::c_int == ' ' as i32 {
-        pos = pos.offset(-1);
-    }
-    *pos = '\0' as i32 as xmlChar;
+    let len = strlen(str as *const ::core::ffi::c_char);
+    let new_len = crate::soap_core::whitespace_collapse(
+        ::core::slice::from_raw_parts_mut(str, len),
+    );
+    *str.offset(new_len as isize) = 0 as xmlChar;
 }
 unsafe fn find_encoder_by_type_name(
     mut sdl: sdlPtr,
