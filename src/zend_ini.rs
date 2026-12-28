@@ -340,8 +340,7 @@ pub type zend_object_clone_obj_t = php_zend_layout::ZendObjectCloneObjT<zend_obj
 pub type zend_object_dtor_obj_t = php_zend_layout::NominalObjectDtorObj;
 pub type zend_object_free_obj_t = php_zend_layout::NominalObjectFreeObj;
 pub type compare_func_t = php_zend_layout::CompareFuncT;
-pub type swap_func_t =
-    Option<unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_void) -> ()>;
+pub type swap_func_t = php_zend_layout::SwapFuncT;
 pub type sort_func_t = Option<
     unsafe extern "C" fn(
         *mut ::core::ffi::c_void,
@@ -366,8 +365,7 @@ pub type zend_get_gc_buffer = php_zend_layout::ZendGetGcBuffer<zval>;
 pub type zend_new_interned_string_func_t =
     Option<unsafe extern "C" fn(*mut zend_string) -> *mut zend_string>;
 pub type zend_string_init_interned_func_t = php_zend_layout::ZendStringInitInternedFuncT<zend_string>;
-pub type apply_func_arg_t =
-    Option<unsafe extern "C" fn(*mut zval, *mut ::core::ffi::c_void) -> ::core::ffi::c_int>;
+pub type apply_func_arg_t = php_zend_layout::ApplyFuncArgT<zval>;
 pub type bucket_compare_func_t =
     Option<unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int>;
 pub type smart_str = php_zend_layout::SmartStr<zend_string>;

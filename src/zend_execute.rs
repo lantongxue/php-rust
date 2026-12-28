@@ -1031,18 +1031,16 @@ pub struct _zend_extension {
     pub handle: *mut ::core::ffi::c_void,
     pub resource_number: ::core::ffi::c_int,
 }
-pub type op_array_persist_func_t =
-    Option<unsafe extern "C" fn(*mut zend_op_array, *mut ::core::ffi::c_void) -> size_t>;
-pub type op_array_persist_calc_func_t = Option<unsafe extern "C" fn(*mut zend_op_array) -> size_t>;
-pub type op_array_dtor_func_t = Option<unsafe extern "C" fn(*mut zend_op_array) -> ()>;
-pub type op_array_ctor_func_t = Option<unsafe extern "C" fn(*mut zend_op_array) -> ()>;
-pub type fcall_end_handler_func_t = Option<unsafe extern "C" fn(*mut zend_execute_data) -> ()>;
-pub type fcall_begin_handler_func_t = Option<unsafe extern "C" fn(*mut zend_execute_data) -> ()>;
-pub type statement_handler_func_t = Option<unsafe extern "C" fn(*mut zend_execute_data) -> ()>;
-pub type op_array_handler_func_t = Option<unsafe extern "C" fn(*mut zend_op_array) -> ()>;
-pub type message_handler_func_t =
-    Option<unsafe extern "C" fn(::core::ffi::c_int, *mut ::core::ffi::c_void) -> ()>;
-pub type deactivate_func_t = Option<unsafe extern "C" fn() -> ()>;
+pub type op_array_persist_func_t = php_zend_layout::OpArrayPersistFuncT<zend_op_array>;
+pub type op_array_persist_calc_func_t = php_zend_layout::OpArrayPersistCalcFuncT<zend_op_array>;
+pub type op_array_dtor_func_t = php_zend_layout::OpArrayDtorFuncT<zend_op_array>;
+pub type op_array_ctor_func_t = php_zend_layout::OpArrayCtorFuncT<zend_op_array>;
+pub type fcall_end_handler_func_t = php_zend_layout::FcallEndHandlerFuncT<zend_execute_data>;
+pub type fcall_begin_handler_func_t = php_zend_layout::FcallBeginHandlerFuncT<zend_execute_data>;
+pub type statement_handler_func_t = php_zend_layout::StatementHandlerFuncT<zend_execute_data>;
+pub type op_array_handler_func_t = php_zend_layout::OpArrayHandlerFuncT<zend_op_array>;
+pub type message_handler_func_t = php_zend_layout::MessageHandlerFuncT;
+pub type deactivate_func_t = php_zend_layout::DeactivateFuncT;
 pub type activate_func_t = Option<unsafe extern "C" fn() -> ()>;
 pub type shutdown_func_t = Option<unsafe extern "C" fn(*mut zend_extension) -> ()>;
 pub type zend_extension = _zend_extension;

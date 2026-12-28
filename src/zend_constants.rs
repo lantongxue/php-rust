@@ -453,8 +453,7 @@ pub const ZEND_STR_CLASS: _zend_known_string_id = 3;
 pub const ZEND_STR_FUNCTION: _zend_known_string_id = 2;
 pub const ZEND_STR_LINE: _zend_known_string_id = 1;
 pub const ZEND_STR_FILE: _zend_known_string_id = 0;
-pub type apply_func_arg_t =
-    Option<unsafe extern "C" fn(*mut zval, *mut ::core::ffi::c_void) -> ::core::ffi::c_int>;
+pub type apply_func_arg_t = php_zend_layout::ApplyFuncArgT<zval>;
 pub type zend_error_handling_t = ::core::ffi::c_uint;
 pub const EH_THROW: zend_error_handling_t = 1;
 pub const EH_NORMAL: zend_error_handling_t = 0;

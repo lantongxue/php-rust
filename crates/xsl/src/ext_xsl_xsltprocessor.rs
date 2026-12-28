@@ -633,12 +633,10 @@ pub type xmlDictPtr = *mut xmlDict;
 pub type xmlDict = _xmlDict;
 pub type xmlDocPtr = *mut xmlDoc;
 pub type xmlDoc = _xmlDoc;
-pub type xmlStructuredErrorFunc = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, xmlErrorPtr) -> (),
->;
+pub type xmlStructuredErrorFunc = php_zend_layout::XmlStructuredErrorFunc<xmlErrorPtr>;
 pub type xmlErrorPtr = *mut xmlError;
 pub type xmlNsPtr = *mut xmlNs;
-pub type xmlFreeFunc = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
+pub type xmlFreeFunc = php_zend_layout::XmlFreeFunc;
 pub type xmlMallocFunc = Option<
     unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void,
 >;

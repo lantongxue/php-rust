@@ -301,8 +301,7 @@ pub type zend_object_clone_obj_t = php_zend_layout::ZendObjectCloneObjT<zend_obj
 pub type zend_object_dtor_obj_t = php_zend_layout::NominalObjectDtorObj;
 pub type zend_object_free_obj_t = php_zend_layout::NominalObjectFreeObj;
 pub type compare_func_t = php_zend_layout::CompareFuncT;
-pub type swap_func_t =
-    Option<unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_void) -> ()>;
+pub type swap_func_t = php_zend_layout::SwapFuncT;
 pub type sort_func_t = Option<
     unsafe extern "C" fn(
         *mut ::core::ffi::c_void,
@@ -363,8 +362,7 @@ pub type sigjmp_buf = [__jmp_buf_tag; 1];
 pub type __jmp_buf_tag = php_zend_layout::JmpBufTag;
 pub type __jmp_buf = [::core::ffi::c_long; 8];
 pub type apply_func_t = Option<unsafe extern "C" fn(*mut zval) -> ::core::ffi::c_int>;
-pub type apply_func_arg_t =
-    Option<unsafe extern "C" fn(*mut zval, *mut ::core::ffi::c_void) -> ::core::ffi::c_int>;
+pub type apply_func_arg_t = php_zend_layout::ApplyFuncArgT<zval>;
 pub type apply_func_args_t = Option<
     unsafe extern "C" fn(
         *mut zval,

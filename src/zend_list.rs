@@ -306,8 +306,7 @@ pub type zend_oom_state = _zend_oom_state;
 pub type _zend_oom_info = php_zend_layout::ZendOomInfo<zend_string>;
 pub type zend_oom_info = _zend_oom_info;
 pub type zend_get_gc_buffer = php_zend_layout::ZendGetGcBuffer<zval>;
-pub type apply_func_arg_t =
-    Option<unsafe extern "C" fn(*mut zval, *mut ::core::ffi::c_void) -> ::core::ffi::c_int>;
+pub type apply_func_arg_t = php_zend_layout::ApplyFuncArgT<zval>;
 pub type zend_error_handling_t = ::core::ffi::c_uint;
 pub const EH_THROW: zend_error_handling_t = 1;
 pub const EH_NORMAL: zend_error_handling_t = 0;
@@ -332,7 +331,7 @@ pub type zend_ini_entry = _zend_ini_entry;
 pub type zend_vm_stack = *mut _zend_vm_stack;
 pub type _zend_vm_stack = php_zend_layout::ZendVmStack<zval>;
 pub type zend_executor_globals = _zend_executor_globals;
-pub type rsrc_dtor_func_t = Option<unsafe extern "C" fn(*mut zend_resource) -> ()>;
+pub type rsrc_dtor_func_t = php_zend_layout::RsrcDtorFuncT<zend_resource>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _zend_rsrc_list_dtors_entry {
