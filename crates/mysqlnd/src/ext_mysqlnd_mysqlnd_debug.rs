@@ -427,10 +427,8 @@ unsafe extern "C" fn zend_hash_str_exists(
 ) -> bool {
     return !zend_hash_str_find(ht, str, len).is_null();
 }
-#[inline(always)]
-unsafe extern "C" fn zend_hash_num_elements(mut ht: *const HashTable) -> uint32_t {
-    return (*ht).nNumOfElements;
-}
+use php_zend_helpers::zend_hash_num_elements;
+
 #[inline(always)]
 unsafe extern "C" fn zend_hash_str_add_mem(
     mut ht: *mut HashTable,
@@ -528,20 +526,8 @@ unsafe extern "C" fn zend_hash_str_add_mem(
     }
     return NULL_0;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_hash_str_find_ptr(
-    mut ht: *const HashTable,
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-) -> *mut ::core::ffi::c_void {
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    zv = zend_hash_str_find(ht, str, len);
-    if php_zend_type_core::ptr_is_present(zv.is_null()) {
-        return (*zv).value.ptr;
-    } else {
-        return NULL_0;
-    };
-}
+use php_zend_helpers::zend_hash_str_find_ptr;
+
 pub const PHP_STREAM_FREE_CALL_DTOR: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PHP_STREAM_FREE_RELEASE_STREAM: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const PHP_STREAM_FREE_CLOSE: ::core::ffi::c_int =

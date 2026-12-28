@@ -1231,21 +1231,14 @@ pub const IS_TYPE_COLLECTABLE: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
 pub const IS_ARRAY_EX: ::core::ffi::c_int =
     IS_ARRAY | IS_TYPE_REFCOUNTED << Z_TYPE_FLAGS_SHIFT | IS_TYPE_COLLECTABLE << Z_TYPE_FLAGS_SHIFT;
-#[inline(always)]
-unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
-    (*p).refcount = (*p).refcount.wrapping_add(1);
-    return (*p).refcount;
-}
+use php_zend_helpers::zend_gc_addref;
+
 use php_zend_helpers::zend_gc_delref;
 
-#[inline(always)]
-unsafe extern "C" fn zval_addref_p(mut pz: *mut zval) -> uint32_t {
-    return zend_gc_addref(&raw mut (*(*pz).value.counted).gc);
-}
-#[inline(always)]
-unsafe extern "C" fn zval_delref_p(mut pz: *mut zval) -> uint32_t {
-    return zend_gc_delref(&raw mut (*(*pz).value.counted).gc);
-}
+use php_zend_helpers::zval_addref_p;
+
+use php_zend_helpers::zval_delref_p;
+
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
     if php_zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero()

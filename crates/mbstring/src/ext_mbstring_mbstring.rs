@@ -1233,29 +1233,18 @@ pub const IS_STR_VALID_UTF8: ::core::ffi::c_int =
 pub const IS_ARRAY_IMMUTABLE: ::core::ffi::c_int = GC_IMMUTABLE;
 pub const IS_OBJ_LAZY_PROXY: ::core::ffi::c_uint =
     (1 as ::core::ffi::c_uint) << 30 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_gc_refcount(mut p: *const zend_refcounted_h) -> uint32_t {
-    return (*p).refcount;
-}
+use php_zend_helpers::zend_gc_refcount;
+
 use php_zend_helpers::zend_gc_set_refcount;
 
-#[inline(always)]
-unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
-    (*p).refcount = (*p).refcount.wrapping_add(1);
-    return (*p).refcount;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_gc_try_delref(mut p: *mut zend_refcounted_h) {
-    if php_zend_type_core::flags_are_clear((*p).u.type_info, GC_IMMUTABLE as uint32_t) {
-        (*p).refcount = (*p).refcount.wrapping_sub(1);
-    }
-}
+use php_zend_helpers::zend_gc_addref;
+
+use php_zend_helpers::zend_gc_try_delref;
+
 use php_zend_helpers::zend_gc_delref;
 
-#[inline(always)]
-unsafe extern "C" fn zval_delref_p(mut pz: *mut zval) -> uint32_t {
-    return zend_gc_delref(&raw mut (*(*pz).value.counted).gc);
-}
+use php_zend_helpers::zval_delref_p;
+
 pub const ZEND_CALL_FRAME_SLOT: ::core::ffi::c_int = (::core::mem::size_of::<zend_execute_data>()
     as ::core::ffi::c_ulong)
     .wrapping_add(::core::mem::size_of::<zval>() as ::core::ffi::c_ulong)
@@ -1700,361 +1689,10 @@ unsafe extern "C" fn zend_string_forget_hash_val(mut s: *mut zend_string) {
     (*s).h = 0 as zend_ulong;
     (*s).gc.u.type_info = php_zend_type_core::TypeInfo::new((*s).gc.u.type_info).with_gc_flags_cleared(1 << 9).bits();
 }
-#[inline(always)]
-unsafe extern "C" fn zend_string_falloc(
-    mut len: size_t,
-    mut persistent: bool,
-    mut fallible: bool,
-) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
-        __zend_malloc(
-            (24 as size_t)
-                .wrapping_add(len)
-                .wrapping_add(1 as size_t)
-                .wrapping_add(8 as ::core::ffi::c_int as size_t)
-                .wrapping_sub(1 as size_t)
-                & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
-        )
-    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
-        _femalloc(
-            (24 as size_t)
-                .wrapping_add(len)
-                .wrapping_add(1 as size_t)
-                .wrapping_add(8 as ::core::ffi::c_int as size_t)
-                .wrapping_sub(1 as size_t)
-                & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
-        )
-    } else if false {
-        if (24 as size_t)
-            .wrapping_add(len)
-            .wrapping_add(1 as size_t)
-            .wrapping_add(8 as ::core::ffi::c_int as size_t)
-            .wrapping_sub(1 as size_t)
-            & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t)
-            <= 8 as size_t
-        {
-            _emalloc_8()
-        } else if (24 as size_t)
-            .wrapping_add(len)
-            .wrapping_add(1 as size_t)
-            .wrapping_add(8 as ::core::ffi::c_int as size_t)
-            .wrapping_sub(1 as size_t)
-            & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t)
-            <= 16 as size_t
-        {
-            _emalloc_16()
-        } else if (24 as size_t)
-            .wrapping_add(len)
-            .wrapping_add(1 as size_t)
-            .wrapping_add(8 as ::core::ffi::c_int as size_t)
-            .wrapping_sub(1 as size_t)
-            & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t)
-            <= 24 as size_t
-        {
-            _emalloc_24()
-        } else if (24 as size_t)
-            .wrapping_add(len)
-            .wrapping_add(1 as size_t)
-            .wrapping_add(8 as ::core::ffi::c_int as size_t)
-            .wrapping_sub(1 as size_t)
-            & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t)
-            <= 32 as size_t
-        {
-            _emalloc_32()
-        } else if (24 as size_t)
-            .wrapping_add(len)
-            .wrapping_add(1 as size_t)
-            .wrapping_add(8 as ::core::ffi::c_int as size_t)
-            .wrapping_sub(1 as size_t)
-            & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t)
-            <= 40 as size_t
-        {
-            _emalloc_40()
-        } else if (24 as size_t)
-            .wrapping_add(len)
-            .wrapping_add(1 as size_t)
-            .wrapping_add(8 as ::core::ffi::c_int as size_t)
-            .wrapping_sub(1 as size_t)
-            & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t)
-            <= 48 as size_t
-        {
-            _emalloc_48()
-        } else if (24 as size_t)
-            .wrapping_add(len)
-            .wrapping_add(1 as size_t)
-            .wrapping_add(8 as ::core::ffi::c_int as size_t)
-            .wrapping_sub(1 as size_t)
-            & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t)
-            <= 56 as size_t
-        {
-            _emalloc_56()
-        } else if (24 as size_t)
-            .wrapping_add(len)
-            .wrapping_add(1 as size_t)
-            .wrapping_add(8 as ::core::ffi::c_int as size_t)
-            .wrapping_sub(1 as size_t)
-            & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t)
-            <= 64 as size_t
-        {
-            _emalloc_64()
-        } else if (24 as size_t)
-            .wrapping_add(len)
-            .wrapping_add(1 as size_t)
-            .wrapping_add(8 as ::core::ffi::c_int as size_t)
-            .wrapping_sub(1 as size_t)
-            & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t)
-            <= 80 as size_t
-        {
-            _emalloc_80()
-        } else if (24 as size_t)
-            .wrapping_add(len)
-            .wrapping_add(1 as size_t)
-            .wrapping_add(8 as ::core::ffi::c_int as size_t)
-            .wrapping_sub(1 as size_t)
-            & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t)
-            <= 96 as size_t
-        {
-            _emalloc_96()
-        } else if (24 as size_t)
-            .wrapping_add(len)
-            .wrapping_add(1 as size_t)
-            .wrapping_add(8 as ::core::ffi::c_int as size_t)
-            .wrapping_sub(1 as size_t)
-            & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t)
-            <= 112 as size_t
-        {
-            _emalloc_112()
-        } else if (24 as size_t)
-            .wrapping_add(len)
-            .wrapping_add(1 as size_t)
-            .wrapping_add(8 as ::core::ffi::c_int as size_t)
-            .wrapping_sub(1 as size_t)
-            & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t)
-            <= 128 as size_t
-        {
-            _emalloc_128()
-        } else if (24 as size_t)
-            .wrapping_add(len)
-            .wrapping_add(1 as size_t)
-            .wrapping_add(8 as ::core::ffi::c_int as size_t)
-            .wrapping_sub(1 as size_t)
-            & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t)
-            <= 160 as size_t
-        {
-            _emalloc_160()
-        } else if (24 as size_t)
-            .wrapping_add(len)
-            .wrapping_add(1 as size_t)
-            .wrapping_add(8 as ::core::ffi::c_int as size_t)
-            .wrapping_sub(1 as size_t)
-            & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t)
-            <= 192 as size_t
-        {
-            _emalloc_192()
-        } else if (24 as size_t)
-            .wrapping_add(len)
-            .wrapping_add(1 as size_t)
-            .wrapping_add(8 as ::core::ffi::c_int as size_t)
-            .wrapping_sub(1 as size_t)
-            & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t)
-            <= 224 as size_t
-        {
-            _emalloc_224()
-        } else if (24 as size_t)
-            .wrapping_add(len)
-            .wrapping_add(1 as size_t)
-            .wrapping_add(8 as ::core::ffi::c_int as size_t)
-            .wrapping_sub(1 as size_t)
-            & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t)
-            <= 256 as size_t
-        {
-            _emalloc_256()
-        } else if (24 as size_t)
-            .wrapping_add(len)
-            .wrapping_add(1 as size_t)
-            .wrapping_add(8 as ::core::ffi::c_int as size_t)
-            .wrapping_sub(1 as size_t)
-            & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t)
-            <= 320 as size_t
-        {
-            _emalloc_320()
-        } else if (24 as size_t)
-            .wrapping_add(len)
-            .wrapping_add(1 as size_t)
-            .wrapping_add(8 as ::core::ffi::c_int as size_t)
-            .wrapping_sub(1 as size_t)
-            & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t)
-            <= 384 as size_t
-        {
-            _emalloc_384()
-        } else if (24 as size_t)
-            .wrapping_add(len)
-            .wrapping_add(1 as size_t)
-            .wrapping_add(8 as ::core::ffi::c_int as size_t)
-            .wrapping_sub(1 as size_t)
-            & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t)
-            <= 448 as size_t
-        {
-            _emalloc_448()
-        } else if (24 as size_t)
-            .wrapping_add(len)
-            .wrapping_add(1 as size_t)
-            .wrapping_add(8 as ::core::ffi::c_int as size_t)
-            .wrapping_sub(1 as size_t)
-            & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t)
-            <= 512 as size_t
-        {
-            _emalloc_512()
-        } else if (24 as size_t)
-            .wrapping_add(len)
-            .wrapping_add(1 as size_t)
-            .wrapping_add(8 as ::core::ffi::c_int as size_t)
-            .wrapping_sub(1 as size_t)
-            & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t)
-            <= 640 as size_t
-        {
-            _emalloc_640()
-        } else if (24 as size_t)
-            .wrapping_add(len)
-            .wrapping_add(1 as size_t)
-            .wrapping_add(8 as ::core::ffi::c_int as size_t)
-            .wrapping_sub(1 as size_t)
-            & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t)
-            <= 768 as size_t
-        {
-            _emalloc_768()
-        } else if (24 as size_t)
-            .wrapping_add(len)
-            .wrapping_add(1 as size_t)
-            .wrapping_add(8 as ::core::ffi::c_int as size_t)
-            .wrapping_sub(1 as size_t)
-            & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t)
-            <= 896 as size_t
-        {
-            _emalloc_896()
-        } else if (24 as size_t)
-            .wrapping_add(len)
-            .wrapping_add(1 as size_t)
-            .wrapping_add(8 as ::core::ffi::c_int as size_t)
-            .wrapping_sub(1 as size_t)
-            & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t)
-            <= 1024 as size_t
-        {
-            _emalloc_1024()
-        } else if (24 as size_t)
-            .wrapping_add(len)
-            .wrapping_add(1 as size_t)
-            .wrapping_add(8 as ::core::ffi::c_int as size_t)
-            .wrapping_sub(1 as size_t)
-            & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t)
-            <= 1280 as size_t
-        {
-            _emalloc_1280()
-        } else if (24 as size_t)
-            .wrapping_add(len)
-            .wrapping_add(1 as size_t)
-            .wrapping_add(8 as ::core::ffi::c_int as size_t)
-            .wrapping_sub(1 as size_t)
-            & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t)
-            <= 1536 as size_t
-        {
-            _emalloc_1536()
-        } else if (24 as size_t)
-            .wrapping_add(len)
-            .wrapping_add(1 as size_t)
-            .wrapping_add(8 as ::core::ffi::c_int as size_t)
-            .wrapping_sub(1 as size_t)
-            & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t)
-            <= 1792 as size_t
-        {
-            _emalloc_1792()
-        } else if (24 as size_t)
-            .wrapping_add(len)
-            .wrapping_add(1 as size_t)
-            .wrapping_add(8 as ::core::ffi::c_int as size_t)
-            .wrapping_sub(1 as size_t)
-            & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t)
-            <= 2048 as size_t
-        {
-            _emalloc_2048()
-        } else if (24 as size_t)
-            .wrapping_add(len)
-            .wrapping_add(1 as size_t)
-            .wrapping_add(8 as ::core::ffi::c_int as size_t)
-            .wrapping_sub(1 as size_t)
-            & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t)
-            <= 2560 as size_t
-        {
-            _emalloc_2560()
-        } else if (24 as size_t)
-            .wrapping_add(len)
-            .wrapping_add(1 as size_t)
-            .wrapping_add(8 as ::core::ffi::c_int as size_t)
-            .wrapping_sub(1 as size_t)
-            & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t)
-            <= 3072 as size_t
-        {
-            _emalloc_3072()
-        } else if (24 as size_t)
-            .wrapping_add(len)
-            .wrapping_add(1 as size_t)
-            .wrapping_add(8 as ::core::ffi::c_int as size_t)
-            .wrapping_sub(1 as size_t)
-            & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t)
-            <= ZEND_MM_MAX_LARGE_SIZE
-        {
-            _emalloc_large(
-                (24 as size_t)
-                    .wrapping_add(len)
-                    .wrapping_add(1 as size_t)
-                    .wrapping_add(8 as ::core::ffi::c_int as size_t)
-                    .wrapping_sub(1 as size_t)
-                    & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
-            )
-        } else {
-            _emalloc_huge(
-                (24 as size_t)
-                    .wrapping_add(len)
-                    .wrapping_add(1 as size_t)
-                    .wrapping_add(8 as ::core::ffi::c_int as size_t)
-                    .wrapping_sub(1 as size_t)
-                    & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
-            )
-        }
-    } else {
-        _emalloc(
-            (24 as size_t)
-                .wrapping_add(len)
-                .wrapping_add(1 as size_t)
-                .wrapping_add(8 as ::core::ffi::c_int as size_t)
-                .wrapping_sub(1 as size_t)
-                & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
-        )
-    }) as *mut zend_string;
-    if (if false {
-        fallible as ::core::ffi::c_int
-    } else {
-        1 as ::core::ffi::c_int
-    }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null())
-    {
-        return ret;
-    }
-    zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
-    (*ret).gc.u.type_info = (GC_STRING
-        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
-            IS_STR_PERSISTENT
-        } else {
-            0 as ::core::ffi::c_int
-        }) << GC_FLAGS_SHIFT) as uint32_t;
-    (*ret).h = 0 as zend_ulong;
-    (*ret).len = len;
-    return ret;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_string_alloc(mut len: size_t, mut persistent: bool) -> *mut zend_string {
-    return zend_string_falloc(len, persistent, php_zend_type_core::value_is_nonzero(false_0));
-}
+use php_zend_helpers::zend_string_falloc;
+
+use php_zend_helpers::zend_string_alloc;
+
 #[inline(always)]
 unsafe extern "C" fn zend_string_safe_falloc(
     mut n: size_t,
@@ -2117,22 +1755,8 @@ unsafe extern "C" fn zend_string_safe_falloc(
     (*ret).len = n.wrapping_mul(m).wrapping_add(l);
     return ret;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_string_init(
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-    mut persistent: bool,
-) -> *mut zend_string {
-    let mut ret: *mut zend_string = zend_string_alloc(len, persistent);
-    memcpy(
-        &raw mut (*ret).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
-        str as *const ::core::ffi::c_void,
-        len,
-    );
-    *(&raw mut (*ret).val as *mut ::core::ffi::c_char).offset(len as isize) =
-        '\0' as i32 as ::core::ffi::c_char;
-    return ret;
-}
+use php_zend_helpers::zend_string_init;
+
 #[inline(always)]
 unsafe extern "C" fn zend_string_finit(
     mut str: *const ::core::ffi::c_char,
@@ -2181,13 +1805,8 @@ unsafe extern "C" fn zend_string_init_fast(
 ) -> *mut zend_string {
     return zend_string_finit_fast(str, len, php_zend_type_core::value_is_nonzero(false_0));
 }
-#[inline(always)]
-unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
-    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        zend_gc_addref(&raw mut (*s).gc);
-    }
-    return s;
-}
+use php_zend_helpers::zend_string_copy;
+
 #[inline(always)]
 unsafe extern "C" fn zend_string_frealloc(
     mut s: *mut zend_string,
@@ -2293,33 +1912,10 @@ unsafe extern "C" fn zend_string_free(mut s: *mut zend_string) {
         };
     }
 }
-#[inline(always)]
-unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
-            if zval_gc_flags((*s).gc.u.type_info)
-                & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
-                != 0
-            {
-                free(s as *mut ::core::ffi::c_void);
-            } else {
-                _efree(s as *mut ::core::ffi::c_void);
-            };
-        }
-    }
-}
-#[inline(always)]
-unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
-            if persistent {
-                free(s as *mut ::core::ffi::c_void);
-            } else {
-                _efree(s as *mut ::core::ffi::c_void);
-            }
-        }
-    }
-}
+use php_zend_helpers::zend_string_release;
+
+use php_zend_helpers::zend_string_release_ex;
+
 #[inline(always)]
 unsafe extern "C" fn zend_string_equal_content(
     mut s1: *const zend_string,
@@ -2348,10 +1944,8 @@ unsafe extern "C" fn zend_hash_str_exists(
 unsafe extern "C" fn zend_hash_index_exists(mut ht: *const HashTable, mut h: zend_ulong) -> bool {
     return !zend_hash_index_find(ht, h).is_null();
 }
-#[inline(always)]
-unsafe extern "C" fn zend_hash_num_elements(mut ht: *const HashTable) -> uint32_t {
-    return (*ht).nNumOfElements;
-}
+use php_zend_helpers::zend_hash_num_elements;
+
 #[inline(always)]
 unsafe extern "C" fn zend_array_release(mut array: *mut zend_array) {
     if php_zend_type_core::flags_are_clear(zval_gc_flags((*array).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {

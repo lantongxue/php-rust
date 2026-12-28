@@ -220,11 +220,8 @@ pub const IS_TYPE_REFCOUNTED: ::core::ffi::c_int =
 pub const IS_INTERNED_STRING_EX: ::core::ffi::c_int = IS_STRING;
 pub const IS_STRING_EX: ::core::ffi::c_int = IS_STRING | IS_TYPE_REFCOUNTED << Z_TYPE_FLAGS_SHIFT;
 pub const IS_STR_INTERNED: ::core::ffi::c_int = GC_IMMUTABLE;
-#[inline(always)]
-unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
-    (*p).refcount = (*p).refcount.wrapping_add(1);
-    return (*p).refcount;
-}
+use php_zend_helpers::zend_gc_addref;
+
 #[inline(always)]
 unsafe extern "C" fn zval_get_string(mut op: *mut zval) -> *mut zend_string {
     return if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
@@ -234,13 +231,8 @@ unsafe extern "C" fn zval_get_string(mut op: *mut zval) -> *mut zend_string {
         zval_get_string_func(op)
     };
 }
-#[inline(always)]
-unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
-    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        zend_gc_addref(&raw mut (*s).gc);
-    }
-    return s;
-}
+use php_zend_helpers::zend_string_copy;
+
 pub const MYSQLI_REPORT_STRICT: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 #[no_mangle]
 pub unsafe extern "C" fn php_mysqli_throw_sql_exception(
