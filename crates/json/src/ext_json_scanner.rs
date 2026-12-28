@@ -297,7 +297,7 @@ pub const PHP_JSON_INVALID_UTF8_SUBSTITUTE: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 21 as ::core::ffi::c_int;
 pub const PHP_JSON_INT_MAX_LENGTH: ::core::ffi::c_int =
     MAX_LENGTH_OF_LONG - 1 as ::core::ffi::c_int;
-unsafe extern "C" fn php_json_scanner_copy_string(
+unsafe fn php_json_scanner_copy_string(
     mut s: *mut php_json_scanner,
     mut esc_size: size_t,
 ) {
@@ -325,7 +325,7 @@ extern "C" fn php_json_hex_to_int(mut code: ::core::ffi::c_uchar) -> ::core::ffi
         return -(1 as ::core::ffi::c_int);
     };
 }
-unsafe extern "C" fn php_json_ucs2_to_int_ex(
+unsafe fn php_json_ucs2_to_int_ex(
     mut s: *mut php_json_scanner,
     mut size: ::core::ffi::c_int,
     mut start: ::core::ffi::c_int,
@@ -342,7 +342,7 @@ unsafe extern "C" fn php_json_ucs2_to_int_ex(
     }
     return code;
 }
-unsafe extern "C" fn php_json_ucs2_to_int(
+unsafe fn php_json_ucs2_to_int(
     mut s: *mut php_json_scanner,
     mut size: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {

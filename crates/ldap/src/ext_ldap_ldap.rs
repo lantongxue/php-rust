@@ -1535,7 +1535,7 @@ static mut ldap_result_entry_object_handlers: zend_object_handlers = _zend_objec
     get_properties_for: None,
 };
 #[inline]
-unsafe extern "C" fn ldap_link_from_obj(
+unsafe fn ldap_link_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut ldap_linkdata {
     return (obj as *mut ::core::ffi::c_char)
@@ -1562,7 +1562,7 @@ unsafe extern "C" fn ldap_link_get_constructor(
     );
     return ::core::ptr::null_mut::<zend_function>();
 }
-unsafe extern "C" fn ldap_link_free(mut ld: *mut ldap_linkdata) {
+unsafe fn ldap_link_free(mut ld: *mut ldap_linkdata) {
     ldap_destroy((*ld).link);
     (*ld).link = ::core::ptr::null_mut::<LDAP>();
     if php_zend_type_core::ptr_is_present((*ld).rebind_proc_fcc.function_handler.is_null()) {
@@ -1578,7 +1578,7 @@ unsafe extern "C" fn ldap_link_free_obj(mut obj: *mut zend_object) {
     zend_object_std_dtor(&raw mut (*ld).std);
 }
 #[inline]
-unsafe extern "C" fn ldap_result_from_obj(
+unsafe fn ldap_result_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut ldap_resultdata {
     return (obj as *mut ::core::ffi::c_char)
@@ -1605,7 +1605,7 @@ unsafe extern "C" fn ldap_result_get_constructor(
     );
     return ::core::ptr::null_mut::<zend_function>();
 }
-unsafe extern "C" fn ldap_result_free(mut result: *mut ldap_resultdata) {
+unsafe fn ldap_result_free(mut result: *mut ldap_resultdata) {
     ldap_msgfree((*result).result);
     (*result).result = ::core::ptr::null_mut::<LDAPMessage>();
 }
@@ -1617,7 +1617,7 @@ unsafe extern "C" fn ldap_result_free_obj(mut obj: *mut zend_object) {
     zend_object_std_dtor(&raw mut (*result).std);
 }
 #[inline]
-unsafe extern "C" fn ldap_result_entry_from_obj(
+unsafe fn ldap_result_entry_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut ldap_result_entry {
     return (obj as *mut ::core::ffi::c_char)
@@ -1653,7 +1653,7 @@ unsafe extern "C" fn ldap_result_entry_free_obj(mut obj: *mut zend_object) {
     zval_ptr_dtor(&raw mut (*entry).res);
     zend_object_std_dtor(&raw mut (*entry).std);
 }
-unsafe extern "C" fn php_ldap_is_numerically_indexed_array(
+unsafe fn php_ldap_is_numerically_indexed_array(
     mut arr: *const zend_array,
 ) -> bool {
     if zend_hash_num_elements(arr as *const HashTable) == 0 as uint32_t
@@ -1689,7 +1689,7 @@ unsafe extern "C" fn php_ldap_is_numerically_indexed_array(
     }
     return true_0 != 0;
 }
-unsafe extern "C" fn php_ldap_try_get_ldap_value_from_zval(
+unsafe fn php_ldap_try_get_ldap_value_from_zval(
     mut zv: *mut zval,
 ) -> *mut zend_string {
     match zval_get_type(zv) as ::core::ffi::c_int {
@@ -1718,14 +1718,14 @@ unsafe extern "C" fn php_ldap_try_get_ldap_value_from_zval(
         }
     };
 }
-unsafe extern "C" fn php_ldap_zend_string_release_from_char_pointer(
+unsafe fn php_ldap_zend_string_release_from_char_pointer(
     mut ptr: *mut ::core::ffi::c_char,
 ) {
     zend_string_release(
         ptr.offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut zend_string,
     );
 }
-unsafe extern "C" fn _php_ldap_control_to_array(
+unsafe fn _php_ldap_control_to_array(
     mut ld: *mut LDAP,
     mut ctrl: *mut LDAPControl,
     mut array: *mut zval,
@@ -2108,7 +2108,7 @@ unsafe extern "C" fn _php_ldap_control_to_array(
         add_assoc_null(array, b"value\0" as *const u8 as *const ::core::ffi::c_char);
     };
 }
-unsafe extern "C" fn php_ldap_control_from_array(
+unsafe fn php_ldap_control_from_array(
     mut ld: *mut LDAP,
     mut ctrl: *mut *mut LDAPControl,
     mut control_ht: *const HashTable,
@@ -3036,7 +3036,7 @@ unsafe extern "C" fn php_ldap_control_from_array(
     *ctrl = ::core::ptr::null_mut::<LDAPControl>();
     return -(1 as ::core::ffi::c_int);
 }
-unsafe extern "C" fn _php_ldap_controls_to_array(
+unsafe fn _php_ldap_controls_to_array(
     mut ld: *mut LDAP,
     mut ctrls: *mut *mut LDAPControl,
     mut array: *mut zval,
@@ -3063,7 +3063,7 @@ unsafe extern "C" fn _php_ldap_controls_to_array(
     }
     ldap_controls_free(ctrls);
 }
-unsafe extern "C" fn php_ldap_controls_from_array(
+unsafe fn php_ldap_controls_from_array(
     mut ld: *mut LDAP,
     mut controls: *const HashTable,
     mut arg_num: uint32_t,
@@ -3128,7 +3128,7 @@ unsafe extern "C" fn php_ldap_controls_from_array(
     }
     return ctrls;
 }
-unsafe extern "C" fn _php_ldap_controls_free(mut ctrls: *mut *mut *mut LDAPControl) {
+unsafe fn _php_ldap_controls_free(mut ctrls: *mut *mut *mut LDAPControl) {
     if php_zend_type_core::ptr_is_present((*ctrls).is_null()) {
         let mut ctrlp: *mut *mut LDAPControl = *ctrls;
         while php_zend_type_core::ptr_is_present((*ctrlp).is_null()) {
@@ -3526,7 +3526,7 @@ pub unsafe extern "C" fn zif_ldap_connect(
         (*ld).link = ldap;
     };
 }
-unsafe extern "C" fn _get_lderrno(mut ldap: *mut LDAP) -> ::core::ffi::c_int {
+unsafe fn _get_lderrno(mut ldap: *mut LDAP) -> ::core::ffi::c_int {
     let mut lderr: ::core::ffi::c_int = 0;
     ldap_get_option(
         ldap,
@@ -3728,7 +3728,7 @@ pub unsafe extern "C" fn zif_ldap_bind_ext(
         _php_ldap_controls_free(&raw mut lserverctrls);
     }
 }
-unsafe extern "C" fn _php_sasl_setdefs(
+unsafe fn _php_sasl_setdefs(
     mut ld: *mut LDAP,
     mut sasl_mech: *mut ::core::ffi::c_char,
     mut sasl_realm: *mut ::core::ffi::c_char,
@@ -3794,7 +3794,7 @@ unsafe extern "C" fn _php_sasl_setdefs(
     }
     return ctx;
 }
-unsafe extern "C" fn _php_sasl_freedefs(mut ctx: *mut php_ldap_bictx) {
+unsafe fn _php_sasl_freedefs(mut ctx: *mut php_ldap_bictx) {
     if php_zend_type_core::ptr_is_present((*ctx).mech.is_null()) {
         ber_memfree((*ctx).mech as *mut ::core::ffi::c_void);
     }
@@ -3985,7 +3985,7 @@ pub unsafe extern "C" fn zif_ldap_unbind(
     ldap_link_free(ld);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-unsafe extern "C" fn php_set_opts(
+unsafe fn php_set_opts(
     mut ldap: *mut LDAP,
     mut sizelimit: ::core::ffi::c_int,
     mut timelimit: ::core::ffi::c_int,
@@ -4027,7 +4027,7 @@ unsafe extern "C" fn php_set_opts(
         );
     }
 }
-unsafe extern "C" fn php_ldap_do_search(
+unsafe fn php_ldap_do_search(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut scope: ::core::ffi::c_int,
@@ -5982,7 +5982,7 @@ pub unsafe extern "C" fn zif_ldap_dn2ufn(
     };
 }
 pub const PHP_LD_FULL_ADD: ::core::ffi::c_int = 0xff as ::core::ffi::c_int;
-unsafe extern "C" fn php_ldap_do_modify(
+unsafe fn php_ldap_do_modify(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut oper: ::core::ffi::c_int,
@@ -6892,7 +6892,7 @@ pub unsafe extern "C" fn zif_ldap_mod_del_ext(
 ) {
     php_ldap_do_modify(execute_data, return_value, LDAP_MOD_DELETE, true_0 != 0);
 }
-unsafe extern "C" fn php_ldap_do_delete(
+unsafe fn php_ldap_do_delete(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut ext: bool,
@@ -8954,7 +8954,7 @@ pub unsafe extern "C" fn zif_ldap_parse_reference(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-unsafe extern "C" fn php_ldap_do_rename(
+unsafe fn php_ldap_do_rename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut ext: bool,
@@ -9099,7 +9099,7 @@ pub unsafe extern "C" fn zif_ldap_rename_ext(
 ) {
     php_ldap_do_rename(execute_data, return_value, true_0 != 0);
 }
-unsafe extern "C" fn _php_ldap_tls_newctx(mut ld: *mut LDAP) -> ::core::ffi::c_int {
+unsafe fn _php_ldap_tls_newctx(mut ld: *mut LDAP) -> ::core::ffi::c_int {
     let mut val: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut i: ::core::ffi::c_int = 0;
     let mut str_opts: [::core::ffi::c_int; 10] = [
@@ -9372,7 +9372,7 @@ pub unsafe extern "C" fn zif_ldap_set_rebind_proc(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-unsafe extern "C" fn php_ldap_do_escape(
+unsafe fn php_ldap_do_escape(
     mut map: *const bool,
     mut value: *const ::core::ffi::c_char,
     mut valuelen: size_t,
@@ -9458,7 +9458,7 @@ unsafe extern "C" fn php_ldap_do_escape(
     (*ret).len = p;
     return ret;
 }
-unsafe extern "C" fn php_ldap_escape_map_set_chars(
+unsafe fn php_ldap_escape_map_set_chars(
     mut map: *mut bool,
     mut chars: *const ::core::ffi::c_char,
     charslen: size_t,
@@ -9816,7 +9816,7 @@ pub unsafe extern "C" fn zif_ldap_escape(
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
 }
-unsafe extern "C" fn php_ldap_exop(
+unsafe fn php_ldap_exop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut force_sync: bool,
@@ -10911,7 +10911,7 @@ pub static mut ext_functions: [zend_function_entry; 57] = [_zend_function_entry 
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 57];
-unsafe extern "C" fn register_ldap_symbols(mut module_number: ::core::ffi::c_int) {
+unsafe fn register_ldap_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_long_constant(
         b"LDAP_DEREF_NEVER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
@@ -11753,7 +11753,7 @@ unsafe extern "C" fn register_ldap_symbols(mut module_number: ::core::ffi::c_int
         0 as uint32_t,
     );
 }
-unsafe extern "C" fn register_class_LDAP_Connection() -> *mut zend_class_entry {
+unsafe fn register_class_LDAP_Connection() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -11913,7 +11913,7 @@ unsafe extern "C" fn register_class_LDAP_Connection() -> *mut zend_class_entry {
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_LDAP_Result() -> *mut zend_class_entry {
+unsafe fn register_class_LDAP_Result() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -12073,7 +12073,7 @@ unsafe extern "C" fn register_class_LDAP_Result() -> *mut zend_class_entry {
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_LDAP_ResultEntry() -> *mut zend_class_entry {
+unsafe fn register_class_LDAP_ResultEntry() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),

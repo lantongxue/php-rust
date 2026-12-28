@@ -388,7 +388,7 @@ use php_zend_helpers::zend_gc_delref;
 use php_zend_helpers::zval_delref_p;
 
 #[inline(always)]
-unsafe extern "C" fn _array_finit(mut arg: *mut zval, mut size: size_t) -> bool {
+unsafe fn _array_finit(mut arg: *mut zval, mut size: size_t) -> bool {
     let mut ht: *mut zend_array = if false {
         if size as uint32_t <= HT_MIN_SIZE as uint32_t {
             _zend_fnew_array_0() as *mut zend_array
@@ -413,7 +413,7 @@ use php_zend_helpers::zend_string_release_ex;
 use php_zend_helpers::_zend_handle_numeric_str;
 
 #[inline(always)]
-unsafe extern "C" fn zend_symtable_fupdate(
+unsafe fn zend_symtable_fupdate(
     mut ht: *mut HashTable,
     mut key: *mut zend_string,
     mut pData: *mut zval,
@@ -993,7 +993,7 @@ static mut yyr2: [yytype_int8; 30] = [
 ];
 pub const YYINITDEPTH: ::core::ffi::c_int = 200 as ::core::ffi::c_int;
 pub const YYMAXDEPTH: ::core::ffi::c_int = 10000 as ::core::ffi::c_int;
-unsafe extern "C" fn yydestruct(
+unsafe fn yydestruct(
     mut yymsg: *const ::core::ffi::c_char,
     mut yykind: yysymbol_kind_t,
     mut yyvaluep: *mut PHP_JSON_YYSTYPE,
@@ -1783,7 +1783,7 @@ extern "C" fn php_json_parser_object_update_validate(
 ) -> ::core::ffi::c_int {
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_json_yylex(
+unsafe fn php_json_yylex(
     mut value: *mut PHP_JSON_YYSTYPE,
     mut parser: *mut php_json_parser,
 ) -> ::core::ffi::c_int {
@@ -1812,7 +1812,7 @@ unsafe extern "C" fn php_json_yylex(
     }
     return token;
 }
-unsafe extern "C" fn php_json_yyerror(
+unsafe fn php_json_yyerror(
     mut parser: *mut php_json_parser,
     mut msg: *const ::core::ffi::c_char,
 ) {
