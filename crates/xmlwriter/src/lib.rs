@@ -9,3 +9,4 @@
 //! stay small.
 
 pub mod ext_xmlwriter_php_xmlwriter;
+pub mod xmlwriter_core;

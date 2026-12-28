@@ -822,40 +822,24 @@ unsafe fn _xmlwriter_get_valid_file_path(
     xmlParseURIReference(uri as xmlURIPtr, escsource as *mut ::core::ffi::c_char);
     xmlFree.expect("non-null function pointer")(escsource as *mut ::core::ffi::c_void);
     if php_zend_type_core::ptr_is_present((*uri).scheme.is_null()) {
-        if strncasecmp(
-            source,
-            b"file:///\0" as *const u8 as *const ::core::ffi::c_char,
-            8 as size_t,
-        ) == 0 as ::core::ffi::c_int
-        {
-            if *source
-                .offset(
-                    (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as usize)
-                        .wrapping_sub(1 as usize) as isize,
-                ) as ::core::ffi::c_int == '\0' as i32
-            {
+        let source_bytes = ::core::slice::from_raw_parts(
+            source as *const u8,
+            strlen(source),
+        );
+        match crate::xmlwriter_core::file_uri_kind(source_bytes) {
+            -1 => {
                 xmlFreeURI(uri as xmlURIPtr);
                 return ::core::ptr::null_mut::<::core::ffi::c_char>();
             }
-            isFileUri = 1 as ::core::ffi::c_int;
-            source = source.offset(7 as ::core::ffi::c_int as isize);
-        } else if strncasecmp(
-            source,
-            b"file://localhost/\0" as *const u8 as *const ::core::ffi::c_char,
-            17 as size_t,
-        ) == 0 as ::core::ffi::c_int
-        {
-            if *source
-                .offset(
-                    (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as usize)
-                        .wrapping_sub(1 as usize) as isize,
-                ) as ::core::ffi::c_int == '\0' as i32
-            {
-                xmlFreeURI(uri as xmlURIPtr);
-                return ::core::ptr::null_mut::<::core::ffi::c_char>();
+            1 => {
+                isFileUri = 1 as ::core::ffi::c_int;
+                source = source.offset(7 as ::core::ffi::c_int as isize);
             }
-            isFileUri = 1 as ::core::ffi::c_int;
-            source = source.offset(16 as ::core::ffi::c_int as isize);
+            2 => {
+                isFileUri = 1 as ::core::ffi::c_int;
+                source = source.offset(16 as ::core::ffi::c_int as isize);
+            }
+            _ => {}
         }
     }
     if php_zend_type_core::ptr_is_absent((*uri).scheme.is_null()) || php_zend_type_core::value_is_nonzero(isFileUri) {
