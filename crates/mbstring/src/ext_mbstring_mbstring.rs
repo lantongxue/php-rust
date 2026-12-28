@@ -810,7 +810,7 @@ pub type _zend_oom_info = php_zend_layout::ZendOomInfo<zend_string>;
 pub type zend_oom_info = _zend_oom_info;
 pub type _zend_llist_element = php_zend_layout::ZendLlistElement;
 pub type zend_llist_element = _zend_llist_element;
-pub type llist_dtor_func_t = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
+pub type llist_dtor_func_t = php_zend_layout::LlistDtorFuncT;
 pub type _zend_llist = php_zend_layout::ZendLlist;
 pub type zend_llist = _zend_llist;
 pub type zend_get_gc_buffer = php_zend_layout::ZendGetGcBuffer<zval>;
@@ -954,18 +954,7 @@ pub type php_stream_context = _php_stream_context;
 pub type _php_stream_context = php_zend_layout::PhpStreamContext<zval, zend_resource, ssize_t>;
 pub type php_stream_notifier = _php_stream_notifier;
 pub type _php_stream_notifier = php_zend_layout::PhpStreamNotifier<zval, zend_resource, ssize_t>;
-pub type php_stream_notification_func = Option<
-    unsafe extern "C" fn(
-        *mut php_stream_context,
-        ::core::ffi::c_int,
-        ::core::ffi::c_int,
-        *mut ::core::ffi::c_char,
-        ::core::ffi::c_int,
-        size_t,
-        size_t,
-        *mut ::core::ffi::c_void,
-    ) -> (),
->;
+pub type php_stream_notification_func = php_zend_layout::PhpStreamNotificationFunc<php_stream_context>;
 pub type php_stream = _php_stream;
 pub type php_stream_statbuf = _php_stream_statbuf;
 pub type _php_stream_statbuf = php_zend_layout::PhpStreamStatbuf;
@@ -1104,35 +1093,15 @@ pub struct _mbfl_convert_filter {
     pub opaque: *mut ::core::ffi::c_void,
 }
 pub type mbfl_encoding = php_zend_layout::MbflEncoding<mbfl_no_encoding, mbfl_convert_vtbl, mb_to_wchar_fn, mb_from_wchar_fn, mb_check_fn, mb_cut_fn>;
-pub type mb_cut_fn = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_uchar,
-        size_t,
-        size_t,
-        *mut ::core::ffi::c_uchar,
-    ) -> *mut zend_string,
->;
-pub type mb_check_fn = Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, size_t) -> bool>;
-pub type mb_from_wchar_fn =
-    Option<unsafe extern "C" fn(*mut uint32_t, size_t, *mut mb_convert_buf, bool) -> ()>;
+pub type mb_cut_fn = php_zend_layout::MbCutFn<zend_string>;
+pub type mb_check_fn = php_zend_layout::MbCheckFn;
+pub type mb_from_wchar_fn = php_zend_layout::MbFromWcharFn<mb_convert_buf>;
 pub type mb_convert_buf = php_zend_layout::MbConvertBuf<zend_string>;
-pub type mb_to_wchar_fn = Option<
-    unsafe extern "C" fn(
-        *mut *mut ::core::ffi::c_uchar,
-        *mut size_t,
-        *mut uint32_t,
-        size_t,
-        *mut ::core::ffi::c_uint,
-    ) -> size_t,
->;
+pub type mb_to_wchar_fn = php_zend_layout::MbToWcharFn;
 pub type mbfl_convert_vtbl = php_zend_layout::MbflConvertVtbl<mbfl_no_encoding, _mbfl_convert_filter>;
-pub type flush_function_t =
-    Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ::core::ffi::c_int>;
-pub type output_function_t = Option<
-    unsafe extern "C" fn(::core::ffi::c_int, *mut ::core::ffi::c_void) -> ::core::ffi::c_int,
->;
-pub type filter_flush_t =
-    Option<unsafe extern "C" fn(*mut mbfl_convert_filter) -> ::core::ffi::c_int>;
+pub type flush_function_t = php_zend_layout::FlushFunctionT;
+pub type output_function_t = php_zend_layout::OutputFunctionT;
+pub type filter_flush_t = php_zend_layout::FilterFlushT<mbfl_convert_filter>;
 pub type mbfl_convert_filter = _mbfl_convert_filter;
 pub type mbfl_no_language = ::core::ffi::c_int;
 pub const mbfl_no_language_max: mbfl_no_language = 24;
