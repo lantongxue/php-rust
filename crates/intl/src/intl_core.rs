@@ -36,6 +36,22 @@ pub fn icu_probe_failed(status: i32, zero_error: i32, buffer_overflow: i32) -> b
     status != buffer_overflow && status > zero_error
 }
 
+/// Transliterator::transliterate start/end validation,
+/// upstream check order: end below -1 first, then negative
+/// start, then start past a bounded end. Returns 0 when
+/// valid, else 1/2/3 for those three failures in order.
+pub fn transliterate_range_error(start: i64, limit: i64) -> i32 {
+    if limit < -1 {
+        1
+    } else if start < 0 {
+        2
+    } else if limit != -1 && start > limit {
+        3
+    } else {
+        0
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -60,5 +76,13 @@ mod tests {
         assert!(!icu_probe_failed(0, 0, 15));
         assert!(!icu_probe_failed(-1, 0, 15));
         assert!(icu_probe_failed(1, 0, 15));
+        assert_eq!(transliterate_range_error(0, -1), 0);
+        assert_eq!(transliterate_range_error(5, -1), 0);
+        assert_eq!(transliterate_range_error(0, 0), 0);
+        assert_eq!(transliterate_range_error(2, 2), 0);
+        assert_eq!(transliterate_range_error(0, -2), 1);
+        assert_eq!(transliterate_range_error(-1, -2), 1);
+        assert_eq!(transliterate_range_error(-1, -1), 2);
+        assert_eq!(transliterate_range_error(3, 2), 3);
     }
 }

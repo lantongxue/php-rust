@@ -647,7 +647,7 @@ pub unsafe extern "C" fn zif_transliterator_transliterate(
             return;
         }
     }
-    if limit < -1 {
+    if crate::intl_core::transliterate_range_error(start, limit) == 1 {
         zend_argument_value_error(
             if is_method { 3 } else { 4 },
             b"must be greater than or equal to -1\0".as_ptr() as *const ::core::ffi::c_char,
@@ -655,7 +655,7 @@ pub unsafe extern "C" fn zif_transliterator_transliterate(
         zval_ptr_dtor(&raw mut tmp_object);
         return;
     }
-    if php_zend_type_core::value_is_negative(start) {
+    if crate::intl_core::transliterate_range_error(start, limit) == 2 {
         zend_argument_value_error(
             if is_method { 2 } else { 3 },
             b"must be greater than or equal to 0\0".as_ptr() as *const ::core::ffi::c_char,
@@ -663,7 +663,7 @@ pub unsafe extern "C" fn zif_transliterator_transliterate(
         zval_ptr_dtor(&raw mut tmp_object);
         return;
     }
-    if limit != -1 && start > limit {
+    if crate::intl_core::transliterate_range_error(start, limit) == 3 {
         zend_argument_value_error(
             if is_method { 2 } else { 3 },
             b"must be less than or equal to argument #%d ($end)\0".as_ptr()
