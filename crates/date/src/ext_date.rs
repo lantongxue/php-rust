@@ -11016,10 +11016,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setMicrosecond(
         }
         return;
     }
-    if (php_zend_type_core::value_is_negative(us) || us > 999999 as zend_long) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
+    if !crate::date_core::microsecond_valid(us) {
         zend_argument_error(
             date_ce_date_range_error,
             1 as uint32_t,
@@ -11112,10 +11109,7 @@ pub unsafe extern "C" fn zim_DateTime_setMicrosecond(
         }
         return;
     }
-    if (php_zend_type_core::value_is_negative(us) || us > 999999 as zend_long) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
+    if !crate::date_core::microsecond_valid(us) {
         zend_argument_error(
             date_ce_date_range_error,
             1 as uint32_t,
@@ -14429,7 +14423,12 @@ unsafe fn date_period_init_finish(
     mut recurrences: zend_long,
 ) -> bool {
     let max_recurrences: zend_long = (INT_MAX - 8 as ::core::ffi::c_int) as zend_long;
-    if php_zend_type_core::ptr_is_absent((*dpobj).end.is_null()) && (recurrences < 1 as zend_long || recurrences > max_recurrences) {
+    let period = crate::date_core::period_recurrences(
+        options,
+        recurrences,
+        php_zend_type_core::ptr_is_present((*dpobj).end.is_null()),
+    );
+    if period == Err(crate::date_core::PeriodError::Count) {
         let mut func: *mut zend_string = get_active_function_or_method_name();
         zend_throw_exception_ex(
             date_ce_date_malformed_period_string_exception,
@@ -14442,11 +14441,19 @@ unsafe fn date_period_init_finish(
         zend_string_release(func as *mut zend_string);
         return false_0 != 0;
     }
-    (*dpobj).include_start_date = php_zend_type_core::flags_are_clear(options, PHP_DATE_PERIOD_EXCLUDE_START_DATE as zend_long);
-    (*dpobj).include_end_date = php_zend_type_core::flags_any_set(options, PHP_DATE_PERIOD_INCLUDE_END_DATE as zend_long);
-    recurrences += ((*dpobj).include_start_date as ::core::ffi::c_int
-        + (*dpobj).include_end_date as ::core::ffi::c_int) as zend_long;
-    if (recurrences > max_recurrences) {
+    match period {
+        Ok((include_start, include_end, adjusted)) => {
+            (*dpobj).include_start_date = include_start;
+            (*dpobj).include_end_date = include_end;
+            recurrences = adjusted;
+        }
+        Err(crate::date_core::PeriodError::CountWithOptions(include_start, include_end)) => {
+            (*dpobj).include_start_date = include_start;
+            (*dpobj).include_end_date = include_end;
+        }
+        Err(crate::date_core::PeriodError::Count) => {}
+    }
+    if matches!(period, Err(crate::date_core::PeriodError::CountWithOptions(..))) {
         let mut func_0: *mut zend_string = get_active_function_or_method_name();
         zend_throw_exception_ex(
             date_ce_date_malformed_string_exception,

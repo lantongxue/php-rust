@@ -182,6 +182,45 @@ pub fn idate_value(
     }
 }
 
+/// Upstream DateTime::setMicrosecond/withMicrosecond
+/// range: 0..=999999.
+pub fn microsecond_valid(us: i64) -> bool {
+    (0..=999999).contains(&us)
+}
+
+#[derive(Debug, PartialEq, Eq)]
+pub enum PeriodError {
+    Count,
+    /// Carries the include flags upstream had already
+    /// stored on the object before this check.
+    CountWithOptions(bool, bool),
+}
+
+/// Upstream date_period_init_finish recurrence accounting:
+/// without an end date the count must be 1..=INT_MAX-8;
+/// the include-start (unless EXCLUDE_START_DATE 0x1) and
+/// include-end (INCLUDE_END_DATE 0x2) options then add to
+/// the count, which must still fit INT_MAX-8. Returns
+/// (include_start, include_end, adjusted count).
+pub fn period_recurrences(
+    options: i64,
+    recurrences: i64,
+    has_end: bool,
+) -> Result<(bool, bool, i64), PeriodError> {
+    const MAX: i64 = 2147483647 - 8;
+    if !has_end && !(1..=MAX).contains(&recurrences) {
+        return Err(PeriodError::Count);
+    }
+    let include_start = options & 0x1 == 0;
+    let include_end = options & 0x2 != 0;
+    let adjusted = recurrences
+        .wrapping_add(include_start as i64 + include_end as i64);
+    if adjusted > MAX {
+        return Err(PeriodError::CountWithOptions(include_start, include_end));
+    }
+    Ok((include_start, include_end, adjusted))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -254,5 +293,28 @@ mod tests {
         assert_eq!(idate_value(b'L', 1, 1, 2024, 0, 0, 0, 1, 1, 0, 1, 2024, 31, 0, 0, 0), 1);
         assert_eq!(idate_value(b'g', 1, 1, 2024, 0, 0, 0, 1, 1, 0, 1, 2024, 31, 0, 0, 0), 12);
         assert_eq!(idate_value(b'B', 1, 1, 1970, 0, 0, 0, 4, 4, 0, 1, 1970, 31, 0, 0, 0), 41);
+        assert!(microsecond_valid(0));
+        assert!(microsecond_valid(999999));
+        assert!(!microsecond_valid(-1));
+        assert!(!microsecond_valid(1000000));
+        assert_eq!(period_recurrences(0, 3, false), Ok((true, false, 4)));
+        assert_eq!(period_recurrences(1, 3, false), Ok((false, false, 3)));
+        assert_eq!(period_recurrences(2, 3, false), Ok((true, true, 5)));
+        assert_eq!(period_recurrences(3, 3, false), Ok((false, true, 4)));
+        assert_eq!(period_recurrences(0, 0, false), Err(PeriodError::Count));
+        assert_eq!(period_recurrences(0, -1, false), Err(PeriodError::Count));
+        assert_eq!(period_recurrences(0, 0, true), Ok((true, false, 1)));
+        assert_eq!(
+            period_recurrences(0, 2147483639, false),
+            Err(PeriodError::CountWithOptions(true, false))
+        );
+        assert_eq!(
+            period_recurrences(1, 2147483639, false),
+            Ok((false, false, 2147483639))
+        );
+        assert_eq!(
+            period_recurrences(0, 2147483640, false),
+            Err(PeriodError::Count)
+        );
     }
 }
