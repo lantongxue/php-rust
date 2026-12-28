@@ -66,9 +66,9 @@ extern "C" {
     ) -> ::core::ffi::c_ulong;
     fn fileno(__stream: *mut FILE) -> ::core::ffi::c_int;
     static mut zend_fopen:
-        Option<unsafe extern "C" fn(*mut zend_string, *mut *mut zend_string) -> *mut FILE>;
+        php_zend_layout::OptExternFn2<*mut zend_string, *mut *mut zend_string, *mut FILE>;
     static mut zend_stream_open_function:
-        Option<unsafe extern "C" fn(*mut zend_file_handle) -> zend_result>;
+        php_zend_layout::OptExternFn1<*mut zend_file_handle, zend_result>;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _safe_emalloc(nmemb: size_t, size: size_t, offset: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
@@ -122,12 +122,7 @@ extern "C" {
     fn zend_llist_del_element(
         l: *mut zend_llist,
         element: *mut ::core::ffi::c_void,
-        compare: Option<
-            unsafe extern "C" fn(
-                *mut ::core::ffi::c_void,
-                *mut ::core::ffi::c_void,
-            ) -> ::core::ffi::c_int,
-        >,
+        compare: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
     );
     fn zend_llist_destroy(l: *mut zend_llist);
     fn isatty(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
@@ -610,26 +605,20 @@ pub unsafe extern "C" fn zend_stream_fixup(
             isatty(fileno((*file_handle).handle.stream.handle as *mut FILE));
         unsafe { *libc::__errno_location() = saved_errno; }
         (*file_handle).handle.stream.reader = ::core::mem::transmute::<
-            Option<
-                unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut ::core::ffi::c_char,
-                    size_t,
-                ) -> ssize_t,
-            >,
+            php_zend_layout::OptExternFn3<*mut ::core::ffi::c_void, *mut ::core::ffi::c_char, size_t, ssize_t>,
             zend_stream_reader_t,
         >(Some(
             zend_stream_stdio_reader
                ,
         ));
         (*file_handle).handle.stream.closer = ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
             zend_stream_closer_t,
         >(Some(
             zend_stream_stdio_closer,
         ));
         (*file_handle).handle.stream.fsizer = ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> size_t>,
+            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, size_t>,
             zend_stream_fsizer_t,
         >(Some(
             zend_stream_stdio_fsizer,
@@ -838,18 +827,8 @@ pub unsafe extern "C" fn zend_destroy_file_handle(mut file_handle: *mut zend_fil
             &raw mut compiler_globals.open_files,
             file_handle as *mut ::core::ffi::c_void,
             ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut zend_file_handle,
-                        *mut zend_file_handle,
-                    ) -> ::core::ffi::c_int,
-                >,
-                Option<
-                    unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> ::core::ffi::c_int,
-                >,
+                php_zend_layout::OptExternFn2<*mut zend_file_handle, *mut zend_file_handle, ::core::ffi::c_int>,
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
             >(Some(
                 zend_compare_file_handles
                    ,
@@ -867,7 +846,7 @@ pub unsafe extern "C" fn zend_stream_init() {
         &raw mut compiler_globals.open_files,
         ::core::mem::size_of::<zend_file_handle>() as size_t,
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_file_handle) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_file_handle, ()>,
             llist_dtor_func_t,
         >(Some(
             zend_file_handle_dtor,

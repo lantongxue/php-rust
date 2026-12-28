@@ -63,9 +63,7 @@ extern "C" {
         __format: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    static mut zend_getenv: Option<
-        unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> *mut ::core::ffi::c_char,
-    >;
+    static mut zend_getenv: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, size_t, *mut ::core::ffi::c_char>;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_get_configuration_directive(name: *mut zend_string) -> *mut zval;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;

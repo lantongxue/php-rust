@@ -34,15 +34,8 @@ extern "C" {
         __needle: *const ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    static mut zend_interrupt_function: Option<
-        unsafe extern "C" fn(*mut zend_execute_data) -> (),
-    >;
-    static mut zend_compile_file: Option<
-        unsafe extern "C" fn(
-            *mut zend_file_handle,
-            ::core::ffi::c_int,
-        ) -> *mut zend_op_array,
-    >;
+    static mut zend_interrupt_function: php_zend_layout::OptExternFn1<*mut zend_execute_data, ()>;
+    static mut zend_compile_file: php_zend_layout::OptExternFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
     fn compile_file(
         file_handle: *mut zend_file_handle,
         type_0: ::core::ffi::c_int,
@@ -50,12 +43,8 @@ extern "C" {
     static mut zend_ast_process: zend_ast_process_t;
     static mut module_registry: HashTable;
     static mut compiler_globals: _zend_compiler_globals;
-    static mut zend_execute_ex: Option<
-        unsafe extern "C" fn(*mut zend_execute_data) -> (),
-    >;
-    static mut zend_execute_internal: Option<
-        unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
-    >;
+    static mut zend_execute_ex: php_zend_layout::OptExternFn1<*mut zend_execute_data, ()>;
+    static mut zend_execute_internal: php_zend_layout::OptExternFn2<*mut zend_execute_data, *mut zval, ()>;
     fn execute_ex(execute_data: *mut zend_execute_data);
     fn zend_get_user_opcode_handler(opcode: uint8_t) -> user_opcode_handler_t;
     fn PHP_MD5InitArgs(context_0: *mut PHP_MD5_CTX, args: *mut HashTable);

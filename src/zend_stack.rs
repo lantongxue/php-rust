@@ -99,9 +99,7 @@ pub unsafe extern "C" fn zend_stack_count(mut stack: *const zend_stack) -> ::cor
 pub unsafe extern "C" fn zend_stack_apply(
     mut stack: *mut zend_stack,
     mut type_0: ::core::ffi::c_int,
-    mut apply_function: Option<
-        unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ::core::ffi::c_int,
-    >,
+    mut apply_function: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ::core::ffi::c_int>,
 ) {
     let mut i: ::core::ffi::c_int = 0;
     match type_0 {
@@ -140,12 +138,7 @@ pub unsafe extern "C" fn zend_stack_apply(
 pub unsafe extern "C" fn zend_stack_apply_with_argument(
     mut stack: *mut zend_stack,
     mut type_0: zend_stack_apply_direction,
-    mut apply_function: Option<
-        unsafe extern "C" fn(
-            *mut ::core::ffi::c_void,
-            *mut ::core::ffi::c_void,
-        ) -> ::core::ffi::c_int,
-    >,
+    mut apply_function: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
     mut arg: *mut ::core::ffi::c_void,
 ) {
     let mut i: ::core::ffi::c_int = 0;
@@ -186,7 +179,7 @@ pub unsafe extern "C" fn zend_stack_apply_with_argument(
 #[no_mangle]
 pub unsafe extern "C" fn zend_stack_clean(
     mut stack: *mut zend_stack,
-    mut func: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+    mut func: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
     mut free_elements: bool,
 ) {
     let mut i: ::core::ffi::c_int = 0;

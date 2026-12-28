@@ -253,7 +253,7 @@ pub type zend_object_clone_obj_with_t = php_zend_layout::NominalObjectCloneObjWi
 pub type zend_object_clone_obj_t = php_zend_layout::NominalObjectCloneObj;
 pub type zend_object_dtor_obj_t = php_zend_layout::NominalObjectDtorObj;
 pub type zend_object_free_obj_t = php_zend_layout::NominalObjectFreeObj;
-pub type zend_rc_dtor_func_t = Option<unsafe extern "C" fn(*mut zend_refcounted) -> ()>;
+pub type zend_rc_dtor_func_t = php_zend_layout::OptExternFn1<*mut zend_refcounted, ()>;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
@@ -313,47 +313,47 @@ use php_zend_helpers::i_zval_ptr_dtor;
 static mut zend_rc_dtor_func: [zend_rc_dtor_func_t; 12] = unsafe {
     [
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_reference) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_reference, ()>,
             zend_rc_dtor_func_t,
         >(Some(zend_empty_destroy)),
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_reference) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_reference, ()>,
             zend_rc_dtor_func_t,
         >(Some(zend_empty_destroy)),
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_reference) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_reference, ()>,
             zend_rc_dtor_func_t,
         >(Some(zend_empty_destroy)),
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_reference) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_reference, ()>,
             zend_rc_dtor_func_t,
         >(Some(zend_empty_destroy)),
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_reference) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_reference, ()>,
             zend_rc_dtor_func_t,
         >(Some(zend_empty_destroy)),
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_reference) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_reference, ()>,
             zend_rc_dtor_func_t,
         >(Some(zend_empty_destroy)),
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
             zend_rc_dtor_func_t,
         >(Some(_efree)),
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut HashTable) -> ()>,
+            php_zend_layout::OptExternFn1<*mut HashTable, ()>,
             zend_rc_dtor_func_t,
         >(Some(zend_array_destroy)),
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_object) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_object, ()>,
             zend_rc_dtor_func_t,
         >(Some(zend_objects_store_del)),
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_resource) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_resource, ()>,
             zend_rc_dtor_func_t,
         >(Some(zend_list_free)),
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_reference) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_reference, ()>,
             zend_rc_dtor_func_t,
         >(
             Some(
@@ -361,7 +361,7 @@ static mut zend_rc_dtor_func: [zend_rc_dtor_func_t; 12] = unsafe {
             ),
         ),
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_ast_ref) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_ast_ref, ()>,
             zend_rc_dtor_func_t,
         >(Some(zend_ast_ref_destroy)),
     ]

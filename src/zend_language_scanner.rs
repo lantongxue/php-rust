@@ -125,9 +125,7 @@ extern "C" {
     fn zend_oparray_context_end(prev_context: *mut zend_oparray_context);
     fn zend_file_context_begin(prev_context: *mut zend_file_context);
     fn zend_file_context_end(prev_context: *mut zend_file_context);
-    static mut zend_compile_file: Option<
-        unsafe extern "C" fn(*mut zend_file_handle, ::core::ffi::c_int) -> *mut zend_op_array,
-    >;
+    static mut zend_compile_file: php_zend_layout::OptExternFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
     fn zend_set_compiled_filename(new_compiled_filename: *mut zend_string) -> *mut zend_string;
     fn zend_restore_compiled_filename(original_compiled_filename: *mut zend_string);
     fn zend_emit_final_return(return_one: bool);
@@ -270,11 +268,11 @@ extern "C" {
     fn zend_ptr_stack_destroy(stack: *mut zend_ptr_stack);
     fn zend_ptr_stack_reverse_apply(
         stack: *mut zend_ptr_stack,
-        func: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+        func: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
     );
     fn zend_ptr_stack_clean(
         stack: *mut zend_ptr_stack,
-        func: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+        func: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
         free_elements: bool,
     );
     fn zend_highlight(syntax_highlighter_ini: *mut zend_syntax_highlighter_ini);
@@ -1128,8 +1126,8 @@ pub unsafe extern "C" fn shutdown_scanner() {
     zend_ptr_stack_clean(
         &raw mut language_scanner_globals.heredoc_label_stack,
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_heredoc_label) -> ()>,
-            Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_heredoc_label, ()>,
+            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
         >(Some(
             heredoc_label_dtor,
         )),
@@ -1192,8 +1190,8 @@ pub unsafe extern "C" fn zend_restore_lexical_state(mut lex_state: *mut zend_lex
     zend_ptr_stack_clean(
         &raw mut language_scanner_globals.heredoc_label_stack,
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_heredoc_label) -> ()>,
-            Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_heredoc_label, ()>,
+            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
         >(Some(
             heredoc_label_dtor,
         )),

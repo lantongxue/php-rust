@@ -261,13 +261,7 @@ unsafe extern "C" fn zend_signal_handler(
             Some(
                 ::core::mem::transmute::<
                     *mut ::core::ffi::c_void,
-                    Option<
-                        unsafe extern "C" fn(
-                            ::core::ffi::c_int,
-                            *mut siginfo_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> (),
-                    >,
+                    php_zend_layout::OptExternFn3<::core::ffi::c_int, *mut siginfo_t, *mut ::core::ffi::c_void, ()>,
                 >(p_sig.handler)
                 .expect("non-null function pointer"),
             )
@@ -276,7 +270,7 @@ unsafe extern "C" fn zend_signal_handler(
             Some(
                 ::core::mem::transmute::<
                     *mut ::core::ffi::c_void,
-                    Option<unsafe extern "C" fn(::core::ffi::c_int) -> ()>,
+                    php_zend_layout::OptExternFn1<::core::ffi::c_int, ()>,
                 >(p_sig.handler)
                 .expect("non-null function pointer"),
             )
@@ -313,13 +307,7 @@ pub unsafe extern "C" fn zend_sigaction(
         if crate::zend_type_core::flags_any_set((*act).sa_flags, SA_SIGINFO) {
             zend_signal_globals.handlers[(signo - 1 as ::core::ffi::c_int) as usize].handler =
                 ::core::mem::transmute::<
-                    Option<
-                        unsafe extern "C" fn(
-                            ::core::ffi::c_int,
-                            *mut siginfo_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> (),
-                    >,
+                    php_zend_layout::OptExternFn3<::core::ffi::c_int, *mut siginfo_t, *mut ::core::ffi::c_void, ()>,
                     *mut ::core::ffi::c_void,
                 >((*act).__sigaction_handler.sa_sigaction);
         } else {
@@ -342,13 +330,7 @@ pub unsafe extern "C" fn zend_sigaction(
         {
             sa.__sigaction_handler.sa_sigaction = ::core::mem::transmute::<
                 *mut ::core::ffi::c_void,
-                Option<
-                    unsafe extern "C" fn(
-                        ::core::ffi::c_int,
-                        *mut siginfo_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn3<::core::ffi::c_int, *mut siginfo_t, *mut ::core::ffi::c_void, ()>,
             >(::core::mem::transmute::<
                 __sighandler_t,
                 *mut ::core::ffi::c_void,
@@ -390,7 +372,7 @@ pub unsafe extern "C" fn zend_sigaction(
 #[no_mangle]
 pub unsafe extern "C" fn zend_signal(
     mut signo: ::core::ffi::c_int,
-    mut handler: Option<unsafe extern "C" fn(::core::ffi::c_int) -> ()>,
+    mut handler: php_zend_layout::OptExternFn1<::core::ffi::c_int, ()>,
 ) {
     let mut sa: sigaction = sigaction {
         __sigaction_handler: C2RustUnnamed_9 { sa_handler: None },
@@ -410,9 +392,7 @@ pub unsafe extern "C" fn zend_signal(
 }
 unsafe extern "C" fn zend_signal_register(
     mut signo: ::core::ffi::c_int,
-    mut handler: Option<
-        unsafe extern "C" fn(::core::ffi::c_int, *mut siginfo_t, *mut ::core::ffi::c_void) -> (),
-    >,
+    mut handler: php_zend_layout::OptExternFn3<::core::ffi::c_int, *mut siginfo_t, *mut ::core::ffi::c_void, ()>,
 ) -> zend_result {
     let mut sa: sigaction = sigaction {
         __sigaction_handler: C2RustUnnamed_9 { sa_handler: None },
@@ -429,13 +409,7 @@ unsafe extern "C" fn zend_signal_register(
         if crate::zend_type_core::flags_any_set(sa.sa_flags, SA_SIGINFO) {
             zend_signal_globals.handlers[(signo - 1 as ::core::ffi::c_int) as usize].handler =
                 ::core::mem::transmute::<
-                    Option<
-                        unsafe extern "C" fn(
-                            ::core::ffi::c_int,
-                            *mut siginfo_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> (),
-                    >,
+                    php_zend_layout::OptExternFn3<::core::ffi::c_int, *mut siginfo_t, *mut ::core::ffi::c_void, ()>,
                     *mut ::core::ffi::c_void,
                 >(sa.__sigaction_handler.sa_sigaction);
         } else {
@@ -524,13 +498,7 @@ pub unsafe extern "C" fn zend_signal_deactivate() {
                 && sa.__sigaction_handler.sa_sigaction
                     != ::core::mem::transmute::<
                         *mut ::core::ffi::c_void,
-                        Option<
-                            unsafe extern "C" fn(
-                                ::core::ffi::c_int,
-                                *mut siginfo_t,
-                                *mut ::core::ffi::c_void,
-                            ) -> (),
-                        >,
+                        php_zend_layout::OptExternFn3<::core::ffi::c_int, *mut siginfo_t, *mut ::core::ffi::c_void, ()>,
                     >(::core::mem::transmute::<
                         __sighandler_t,
                         *mut ::core::ffi::c_void,
@@ -612,13 +580,7 @@ pub unsafe extern "C" fn zend_signal_init() {
             if crate::zend_type_core::flags_any_set(sa.sa_flags, SA_SIGINFO) {
                 global_orig_handlers[(signo - 1 as ::core::ffi::c_int) as usize].handler =
                     ::core::mem::transmute::<
-                        Option<
-                            unsafe extern "C" fn(
-                                ::core::ffi::c_int,
-                                *mut siginfo_t,
-                                *mut ::core::ffi::c_void,
-                            ) -> (),
-                        >,
+                        php_zend_layout::OptExternFn3<::core::ffi::c_int, *mut siginfo_t, *mut ::core::ffi::c_void, ()>,
                         *mut ::core::ffi::c_void,
                     >(sa.__sigaction_handler.sa_sigaction);
             } else {

@@ -5915,12 +5915,7 @@ pub unsafe extern "C" fn zend_is_identical(
                     (*op1).value.arr as *mut HashTable,
                     (*op2).value.arr as *mut HashTable,
                     ::core::mem::transmute::<
-                        Option<
-                            unsafe extern "C" fn(
-                                *mut zval,
-                                *mut zval,
-                            ) -> ::core::ffi::c_int,
-                        >,
+                        php_zend_layout::OptExternFn2<*mut zval, *mut zval, ::core::ffi::c_int>,
                         compare_func_t,
                     >(
                         Some(
@@ -7415,7 +7410,7 @@ pub unsafe extern "C" fn zend_compare_symbol_tables(
         ht1,
         ht2,
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int>,
+            php_zend_layout::OptExternFn2<*mut zval, *mut zval, ::core::ffi::c_int>,
             compare_func_t,
         >(
             Some(

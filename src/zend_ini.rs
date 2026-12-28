@@ -1191,7 +1191,7 @@ pub unsafe extern "C" fn zend_restore_ini_entry(
 pub unsafe extern "C" fn zend_ini_register_displayer(
     mut name: *const ::core::ffi::c_char,
     mut name_length: uint32_t,
-    mut displayer: Option<unsafe extern "C" fn(*mut zend_ini_entry, ::core::ffi::c_int) -> ()>,
+    mut displayer: php_zend_layout::OptExternFn2<*mut zend_ini_entry, ::core::ffi::c_int, ()>,
 ) -> zend_result {
     let mut ini_entry: *mut zend_ini_entry = ::core::ptr::null_mut::<zend_ini_entry>();
     ini_entry = zend_hash_str_find_ptr(registered_zend_ini_directives, name, name_length as size_t)

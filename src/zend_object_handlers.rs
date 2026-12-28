@@ -221,7 +221,7 @@ extern "C" {
     ) -> *mut ::core::ffi::c_char;
     fn zend_string_tolower_ex(str: *mut zend_string, persistent: bool) -> *mut zend_string;
     fn zend_compare_symbol_tables(ht1: *mut HashTable, ht2: *mut HashTable) -> ::core::ffi::c_int;
-    static mut zend_execute_ex: Option<unsafe extern "C" fn(*mut zend_execute_data) -> ()>;
+    static mut zend_execute_ex: php_zend_layout::OptExternFn1<*mut zend_execute_data, ()>;
     fn execute_ex(execute_data: *mut zend_execute_data);
     fn zend_get_this_object(ex: *mut zend_execute_data) -> *mut zend_object;
     fn zend_verify_prop_assignable_by_ref_ex(

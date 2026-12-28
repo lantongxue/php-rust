@@ -545,12 +545,7 @@ pub unsafe extern "C" fn zend_llist_prepend_element(
 pub unsafe extern "C" fn zend_llist_del_element(
     mut l: *mut zend_llist,
     mut element: *mut ::core::ffi::c_void,
-    mut compare: Option<
-        unsafe extern "C" fn(
-            *mut ::core::ffi::c_void,
-            *mut ::core::ffi::c_void,
-        ) -> ::core::ffi::c_int,
-    >,
+    mut compare: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
 ) {
     let mut current: *mut zend_llist_element = (*l).head;
     while crate::zend_type_core::ptr_is_present(current.is_null()) {
@@ -653,7 +648,7 @@ pub unsafe extern "C" fn zend_llist_copy(mut dst: *mut zend_llist, mut src: *mut
 #[no_mangle]
 pub unsafe extern "C" fn zend_llist_apply_with_del(
     mut l: *mut zend_llist,
-    mut func: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ::core::ffi::c_int>,
+    mut func: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ::core::ffi::c_int>,
 ) {
     let mut element: *mut zend_llist_element = ::core::ptr::null_mut::<zend_llist_element>();
     let mut next: *mut zend_llist_element = ::core::ptr::null_mut::<zend_llist_element>();
@@ -939,12 +934,7 @@ pub unsafe extern "C" fn zend_llist_sort(
         ::core::mem::size_of::<*mut zend_llist_element>() as size_t,
         ::core::mem::transmute::<llist_compare_func_t, compare_func_t>(comp_func),
         ::core::mem::transmute::<
-            Option<
-                unsafe extern "C" fn(
-                    *mut *mut zend_llist_element,
-                    *mut *mut zend_llist_element,
-                ) -> (),
-            >,
+            php_zend_layout::OptExternFn2<*mut *mut zend_llist_element, *mut *mut zend_llist_element, ()>,
             swap_func_t,
         >(Some(
             zend_llist_swap

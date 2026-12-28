@@ -1505,7 +1505,7 @@ pub unsafe extern "C" fn virtual_chdir(mut path: *const ::core::ffi::c_char) -> 
 #[no_mangle]
 pub unsafe extern "C" fn virtual_chdir_file(
     mut path: *const ::core::ffi::c_char,
-    mut p_chdir: Option<unsafe extern "C" fn(*const ::core::ffi::c_char) -> ::core::ffi::c_int>,
+    mut p_chdir: php_zend_layout::OptExternFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,
 ) -> ::core::ffi::c_int {
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();
     let mut length: size_t = strlen(path);
