@@ -1661,94 +1661,68 @@ pub unsafe extern "C" fn ftp_mlsd_parse_line(
     mut ht: *mut HashTable,
     mut input: *const ::core::ffi::c_char,
 ) -> zend_result {
-    let mut zstr: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut end: *const ::core::ffi::c_char = input.offset(strlen(input) as isize);
-    let mut sp: *const ::core::ffi::c_char = memchr(
-        input as *const ::core::ffi::c_void,
-        ' ' as i32,
-        end.offset_from(input) as ::core::ffi::c_long as size_t,
-    ) as *const ::core::ffi::c_char;
-    if php_zend_type_core::ptr_is_absent(sp.is_null()) {
-        php_error_docref(
-            ::core::ptr::null::<::core::ffi::c_char>(),
-            E_WARNING,
-            b"Missing pathname in MLSD response\0" as *const u8
-                as *const ::core::ffi::c_char,
-        );
-        return FAILURE;
-    }
-    let mut __z: *mut zval = &raw mut zstr;
-    let mut __s: *mut zend_string = zend_string_init(
-        sp.offset(1 as ::core::ffi::c_int as isize),
-        (end.offset_from(sp) as ::core::ffi::c_long - 1 as ::core::ffi::c_long)
-            as size_t,
-        false,
-    ) as *mut zend_string;
-    (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = IS_STRING_EX as uint32_t;
-    zend_hash_update(
-        ht,
-        *zend_known_strings.offset(ZEND_STR_NAME as ::core::ffi::c_int as isize),
-        &raw mut zstr,
-    );
-    end = sp;
-    while input < end {
-        let mut semi: *const ::core::ffi::c_char = ::core::ptr::null::<
-            ::core::ffi::c_char,
-        >();
-        let mut eq: *const ::core::ffi::c_char = ::core::ptr::null::<
-            ::core::ffi::c_char,
-        >();
-        semi = memchr(
-            input as *const ::core::ffi::c_void,
-            ';' as i32,
-            end.offset_from(input) as ::core::ffi::c_long as size_t,
-        ) as *const ::core::ffi::c_char;
-        if php_zend_type_core::ptr_is_absent(semi.is_null()) {
-            php_error_docref(
-                ::core::ptr::null::<::core::ffi::c_char>(),
-                E_WARNING,
-                b"Malformed fact in MLSD response\0" as *const u8
-                    as *const ::core::ffi::c_char,
-            );
-            return FAILURE;
-        }
-        eq = memchr(
-            input as *const ::core::ffi::c_void,
-            '=' as i32,
-            semi.offset_from(input) as ::core::ffi::c_long as size_t,
-        ) as *const ::core::ffi::c_char;
-        if php_zend_type_core::ptr_is_absent(eq.is_null()) {
-            php_error_docref(
-                ::core::ptr::null::<::core::ffi::c_char>(),
-                E_WARNING,
-                b"Malformed fact in MLSD response\0" as *const u8
-                    as *const ::core::ffi::c_char,
-            );
-            return FAILURE;
-        }
-        let mut __z_0: *mut zval = &raw mut zstr;
-        let mut __s_0: *mut zend_string = zend_string_init(
-            eq.offset(1 as ::core::ffi::c_int as isize),
-            (semi.offset_from(eq) as ::core::ffi::c_long - 1 as ::core::ffi::c_long)
-                as size_t,
+    let line = ::core::slice::from_raw_parts(input as *const u8, strlen(input));
+    let parsed = crate::ftp_core::parse_mlsd_line(line);
+    if let Some((name_start, name_end)) = parsed.name {
+        let mut zstr: zval = _zval_struct {
+            value: _zend_value { lval: 0 },
+            u1: C2RustUnnamed_0 { type_info: 0 },
+            u2: C2RustUnnamed { next: 0 },
+        };
+        let __s: *mut zend_string = zend_string_init(
+            input.offset(name_start as isize),
+            (name_end - name_start) as size_t,
             false,
         ) as *mut zend_string;
-        (*__z_0).value.str_0 = __s_0 as *mut zend_string;
-        (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
-        zend_hash_str_update(
+        zstr.value.str_0 = __s;
+        zstr.u1.type_info = IS_STRING_EX as uint32_t;
+        zend_hash_update(
             ht,
-            input,
-            eq.offset_from(input) as ::core::ffi::c_long as size_t,
+            *zend_known_strings.offset(ZEND_STR_NAME as ::core::ffi::c_int as isize),
             &raw mut zstr,
         );
-        input = semi.offset(1 as ::core::ffi::c_int as isize);
+        for ((key_start, key_end), (val_start, val_end)) in &parsed.facts {
+            let mut zval_fact: zval = _zval_struct {
+                value: _zend_value { lval: 0 },
+                u1: C2RustUnnamed_0 { type_info: 0 },
+                u2: C2RustUnnamed { next: 0 },
+            };
+            let __s_fact: *mut zend_string = zend_string_init(
+                input.offset(*val_start as isize),
+                (val_end - val_start) as size_t,
+                false,
+            ) as *mut zend_string;
+            zval_fact.value.str_0 = __s_fact;
+            zval_fact.u1.type_info = IS_STRING_EX as uint32_t;
+            zend_hash_str_update(
+                ht,
+                input.offset(*key_start as isize),
+                (key_end - key_start) as size_t,
+                &raw mut zval_fact,
+            );
+        }
     }
-    return SUCCESS;
+    match parsed.error {
+        None => SUCCESS,
+        Some(crate::ftp_core::MlsdError::MissingPathname) => {
+            php_error_docref(
+                ::core::ptr::null::<::core::ffi::c_char>(),
+                E_WARNING,
+                b"Missing pathname in MLSD response\0" as *const u8
+                    as *const ::core::ffi::c_char,
+            );
+            FAILURE
+        }
+        Some(crate::ftp_core::MlsdError::MalformedFact) => {
+            php_error_docref(
+                ::core::ptr::null::<::core::ffi::c_char>(),
+                E_WARNING,
+                b"Malformed fact in MLSD response\0" as *const u8
+                    as *const ::core::ffi::c_char,
+            );
+            FAILURE
+        }
+    }
 }
 unsafe fn ftp_type(mut ftp: *mut ftpbuf_t, mut type_0: ftptype_t) -> bool {
     let mut typechar: *const ::core::ffi::c_char = ::core::ptr::null::<

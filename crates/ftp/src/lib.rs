@@ -9,4 +9,5 @@
 //! existing paths keep working and main-line merges stay small.
 
 pub mod ext_ftp_ftp;
+pub mod ftp_core;
 pub mod ext_ftp_php_ftp;
