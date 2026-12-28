@@ -9,6 +9,7 @@
 //! stay small.
 
 pub mod ext_phar_dirstream;
+pub mod phar_core;
 pub mod ext_phar_func_interceptors;
 pub mod ext_phar_phar;
 pub mod ext_phar_phar_object;

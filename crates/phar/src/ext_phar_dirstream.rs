@@ -1111,16 +1111,7 @@ pub unsafe extern "C" fn phar_wrapper_open_dir(
         );
         return ::core::ptr::null_mut::<php_stream>();
     }
-    if !((*(*resource).scheme).len
-        == (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as usize)
-            .wrapping_sub(1 as usize)
-        && zend_binary_strcasecmp(
-            &raw mut (*(*resource).scheme).val as *mut ::core::ffi::c_char,
-            (*(*resource).scheme).len,
-            b"phar\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) == 0)
+    if !(crate::phar_core::is_phar_scheme(::core::slice::from_raw_parts(&raw const (*(*resource).scheme).val as *const u8, (*(*resource).scheme).len)))
     {
         php_url_free(resource);
         php_stream_wrapper_log_error(
@@ -1372,16 +1363,7 @@ pub unsafe extern "C" fn phar_wrapper_mkdir(
         );
         return 0 as ::core::ffi::c_int;
     }
-    if !((*(*resource).scheme).len
-        == (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as usize)
-            .wrapping_sub(1 as usize)
-        && zend_binary_strcasecmp(
-            &raw mut (*(*resource).scheme).val as *mut ::core::ffi::c_char,
-            (*(*resource).scheme).len,
-            b"phar\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) == 0)
+    if !(crate::phar_core::is_phar_scheme(::core::slice::from_raw_parts(&raw const (*(*resource).scheme).val as *const u8, (*(*resource).scheme).len)))
     {
         php_url_free(resource);
         php_stream_wrapper_log_error(
@@ -1653,16 +1635,7 @@ pub unsafe extern "C" fn phar_wrapper_rmdir(
         );
         return 0 as ::core::ffi::c_int;
     }
-    if !((*(*resource).scheme).len
-        == (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as usize)
-            .wrapping_sub(1 as usize)
-        && zend_binary_strcasecmp(
-            &raw mut (*(*resource).scheme).val as *mut ::core::ffi::c_char,
-            (*(*resource).scheme).len,
-            b"phar\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) == 0)
+    if !(crate::phar_core::is_phar_scheme(::core::slice::from_raw_parts(&raw const (*(*resource).scheme).val as *const u8, (*(*resource).scheme).len)))
     {
         php_url_free(resource);
         php_stream_wrapper_log_error(
