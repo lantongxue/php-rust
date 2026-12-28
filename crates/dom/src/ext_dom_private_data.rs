@@ -311,10 +311,8 @@ pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
 use php_zend_helpers::zval_get_type;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_num_elements(mut ht: *const HashTable) -> uint32_t {
-    return (*ht).nNumOfElements;
-}
+use php_zend_helpers::zend_hash_num_elements;
+
 #[inline(always)]
 unsafe extern "C" fn zend_hash_index_add_new_ptr(
     mut ht: *mut HashTable,
