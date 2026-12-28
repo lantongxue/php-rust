@@ -422,21 +422,8 @@ use php_zend_helpers::zend_parse_arg_str_ex;
 
 use php_zend_helpers::zend_parse_arg_str;
 
-#[inline(always)]
-unsafe extern "C" fn zend_get_gc_buffer_add_obj(
-    mut gc_buffer: *mut zend_get_gc_buffer,
-    mut obj: *mut zend_object,
-) {
-    if ((*gc_buffer).cur == (*gc_buffer).end) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0
-    {
-        zend_get_gc_buffer_grow(gc_buffer);
-    }
-    let mut __z: *mut zval = (*gc_buffer).cur;
-    (*__z).value.obj = obj;
-    (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
-    (*gc_buffer).cur = (*gc_buffer).cur.offset(1);
-}
+use php_zend_helpers::zend_get_gc_buffer_add_obj;
+
 use php_zend_helpers::zend_get_gc_buffer_use;
 
 #[inline]

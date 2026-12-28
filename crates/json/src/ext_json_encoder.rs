@@ -455,15 +455,11 @@ use php_zend_helpers::zend_print_long_to_buf;
 // stand-in (round 1 already defines the `pub` version in zend_hash.rs;
 // a second exported one would be a duplicate symbol). The caller is
 // `zend_call_stack_overflowed` (the encoder's recursion guard).
-unsafe extern "C" fn zend_call_stack_position() -> *mut ::core::ffi::c_void {
-    let slot: u8 = 0;
-    &slot as *const u8 as *mut ::core::ffi::c_void
-}
+use php_zend_helpers::zend_call_stack_position;
 
-#[inline(always)]
-unsafe extern "C" fn zend_call_stack_overflowed(mut stack_limit: *mut ::core::ffi::c_void) -> bool {
-    return zend_call_stack_position() as uintptr_t <= stack_limit as uintptr_t;
-}
+
+use php_zend_helpers::zend_call_stack_overflowed;
+
 use php_zend_helpers::smart_str_falloc;
 
 use php_zend_helpers::smart_str_alloc;

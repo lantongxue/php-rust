@@ -1585,26 +1585,8 @@ unsafe extern "C" fn zend_hash_index_find_deref(
     }
     return zv;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_get_gc_buffer_add_zval(
-    mut gc_buffer: *mut zend_get_gc_buffer,
-    mut zv: *mut zval,
-) {
-    if php_zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_nonzero() {
-        if ((*gc_buffer).cur == (*gc_buffer).end) as ::core::ffi::c_int
-            as ::core::ffi::c_long != 0
-        {
-            zend_get_gc_buffer_grow(gc_buffer);
-        }
-        let mut _z1: *mut zval = (*gc_buffer).cur;
-        let mut _z2: *const zval = zv;
-        let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
-        let mut _t: uint32_t = (*_z2).u1.type_info;
-        (*_z1).value.counted = _gc;
-        (*_z1).u1.type_info = _t;
-        (*gc_buffer).cur = (*gc_buffer).cur.offset(1);
-    }
-}
+use php_zend_helpers::zend_get_gc_buffer_add_zval;
+
 use php_zend_helpers::zend_get_gc_buffer_use;
 
 use php_zend_helpers::instanceof_function;

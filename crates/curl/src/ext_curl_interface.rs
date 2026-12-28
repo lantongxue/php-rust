@@ -2103,41 +2103,10 @@ use php_zend_helpers::zend_hash_next_index_insert_ptr;
 
 use php_zend_helpers::zend_hash_str_find_ptr;
 
-#[inline(always)]
-unsafe extern "C" fn zend_get_gc_buffer_add_zval(
-    mut gc_buffer: *mut zend_get_gc_buffer,
-    mut zv: *mut zval,
-) {
-    if php_zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_nonzero() {
-        if ((*gc_buffer).cur == (*gc_buffer).end) as ::core::ffi::c_int
-            as ::core::ffi::c_long != 0
-        {
-            zend_get_gc_buffer_grow(gc_buffer);
-        }
-        let mut _z1: *mut zval = (*gc_buffer).cur;
-        let mut _z2: *const zval = zv;
-        let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
-        let mut _t: uint32_t = (*_z2).u1.type_info;
-        (*_z1).value.counted = _gc;
-        (*_z1).u1.type_info = _t;
-        (*gc_buffer).cur = (*gc_buffer).cur.offset(1);
-    }
-}
-#[inline(always)]
-unsafe extern "C" fn zend_get_gc_buffer_add_obj(
-    mut gc_buffer: *mut zend_get_gc_buffer,
-    mut obj: *mut zend_object,
-) {
-    if ((*gc_buffer).cur == (*gc_buffer).end) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0
-    {
-        zend_get_gc_buffer_grow(gc_buffer);
-    }
-    let mut __z: *mut zval = (*gc_buffer).cur;
-    (*__z).value.obj = obj;
-    (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
-    (*gc_buffer).cur = (*gc_buffer).cur.offset(1);
-}
+use php_zend_helpers::zend_get_gc_buffer_add_zval;
+
+use php_zend_helpers::zend_get_gc_buffer_add_obj;
+
 use php_zend_helpers::zend_get_gc_buffer_use;
 
 use php_zend_helpers::instanceof_function;
@@ -9072,28 +9041,8 @@ pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int = (1 as ::core::ffi::c_i
     << 0 as ::core::ffi::c_int;
 use php_zend_helpers::zend_add_function_attribute;
 
-#[inline(always)]
-unsafe extern "C" fn zend_add_global_constant_attribute(
-    mut c: *mut zend_constant,
-    mut name: *mut zend_string,
-    mut argc: uint32_t,
-) -> *mut zend_attribute {
-    let mut flags: uint32_t = (if (*c).value.u2.constant_flags >> 8 as ::core::ffi::c_int
-        == PHP_USER_CONSTANT as uint32_t
-    {
-        0 as ::core::ffi::c_int
-    } else {
-        ZEND_ATTRIBUTE_PERSISTENT
-    }) as uint32_t;
-    return zend_add_attribute(
-        &raw mut (*c).attributes,
-        name,
-        argc,
-        flags,
-        0 as uint32_t,
-        0 as uint32_t,
-    );
-}
+use php_zend_helpers::zend_add_global_constant_attribute;
+
 static mut arginfo_curl_close: [zend_internal_arg_info; 2] = [_zend_internal_arg_info {
     name: ::core::ptr::null::<::core::ffi::c_char>(),
     type_0: zend_type {

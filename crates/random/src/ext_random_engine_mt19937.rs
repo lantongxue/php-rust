@@ -420,10 +420,8 @@ pub const ZEND_CALL_FRAME_SLOT: ::core::ffi::c_int = (::core::mem::size_of::<zen
     as ::core::ffi::c_int;
 use php_zend_helpers::zend_object_is_lazy;
 
-#[inline(always)]
-unsafe extern "C" fn zend_lazy_object_must_init(mut obj: *const zend_object) -> bool {
-    return zend_object_is_lazy(obj);
-}
+use php_zend_helpers::zend_lazy_object_must_init;
+
 pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
 pub const ZPP_ERROR_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

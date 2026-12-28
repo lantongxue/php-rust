@@ -1325,43 +1325,10 @@ unsafe extern "C" fn ZVAL_FSTRINGL(
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     return php_zend_type_core::value_is_nonzero(true_0);
 }
-#[inline(always)]
-unsafe extern "C" fn zend_try_array_init_size(mut zv: *mut zval, mut size: uint32_t) -> *mut zval {
-    let mut arr: *mut zend_array = if false {
-        if size <= HT_MIN_SIZE as uint32_t {
-            _zend_new_array_0() as *mut zend_array
-        } else {
-            _zend_new_array(size) as *mut zend_array
-        }
-    } else {
-        _zend_new_array(size) as *mut zend_array
-    };
-    if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
-        let mut ref_0: *mut zend_reference = (*zv).value.ref_0;
-        if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) {
-            if zend_try_assign_typed_ref_arr(ref_0, arr) as ::core::ffi::c_int
-                == FAILURE as ::core::ffi::c_int
-            {
-                return ::core::ptr::null_mut::<zval>();
-            }
-            return &raw mut (*ref_0).val;
-        }
-        zv = &raw mut (*ref_0).val as *mut zval;
-    }
-    zval_ptr_safe_dtor(zv as *mut zval);
-    let mut __arr: *mut zend_array = arr;
-    let mut __z: *mut zval = zv;
-    (*__z).value.arr = __arr as *mut zend_array;
-    (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    return zv;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_try_array_init(mut zv: *mut zval) -> *mut zval {
-    return zend_try_array_init_size(zv, 0 as uint32_t);
-}
+use php_zend_helpers::zend_try_array_init_size;
+
+use php_zend_helpers::zend_try_array_init;
+
 pub const ZPP_ERROR_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZPP_ERROR_FAILURE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZPP_ERROR_WRONG_ARG: ::core::ffi::c_int = 9 as ::core::ffi::c_int;
@@ -1614,10 +1581,8 @@ unsafe extern "C" fn zend_get_typed_property_info_for_slot(
     }
     return ::core::ptr::null_mut::<zend_property_info>();
 }
-#[inline(always)]
-unsafe extern "C" fn zend_call_stack_overflowed(mut stack_limit: *mut ::core::ffi::c_void) -> bool {
-    return zend_call_stack_position() as uintptr_t <= stack_limit as uintptr_t;
-}
+use php_zend_helpers::zend_call_stack_overflowed;
+
 pub const PHP_OUTPUT_HANDLER_START: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const PHP_OUTPUT_HANDLER_FINAL: ::core::ffi::c_int = 0x8 as ::core::ffi::c_int;
 pub const PHP_OUTPUT_HANDLER_END: ::core::ffi::c_int = PHP_OUTPUT_HANDLER_FINAL;
@@ -14204,10 +14169,8 @@ pub unsafe extern "C" fn php_mb_check_encoding(
 // `pub` version in zend_hash.rs; a second exported one would be a
 // duplicate symbol). The caller is `zend_call_stack_overflowed` (the
 // recursion guard).
-unsafe extern "C" fn zend_call_stack_position() -> *mut ::core::ffi::c_void {
-    let slot: u8 = 0;
-    &slot as *const u8 as *mut ::core::ffi::c_void
-}
+use php_zend_helpers::zend_call_stack_position;
+
 
 // zend_string owns a contiguous byte buffer of its declared length.
 unsafe extern "C" fn mb_fast_check_utf8(str: *mut zend_string) -> bool {

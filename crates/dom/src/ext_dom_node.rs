@@ -1,10 +1,8 @@
 // Round 499: `zend_call_stack_position` (Zend/zend_call_stack.h static
 // inline) failed to translate in this TU; same faithful stand-in as
 // ext_mbstring_mbstring.rs (address of a stack slot).
-unsafe extern "C" fn zend_call_stack_position() -> *mut ::core::ffi::c_void {
-    let slot: u8 = 0;
-    &slot as *const u8 as *mut ::core::ffi::c_void
-}
+use php_zend_helpers::zend_call_stack_position;
+
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
@@ -1029,29 +1027,12 @@ unsafe extern "C" fn zend_hash_find_deref(
     }
     return zv;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_hash_str_find_deref(
-    mut ht: *const HashTable,
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-) -> *mut zval {
-    let mut zv: *mut zval = zend_hash_str_find(ht, str, len);
-    if php_zend_type_core::ptr_is_present(zv.is_null()) {
-        if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        {
-            zv = &raw mut (*(*zv).value.ref_0).val;
-        }
-    }
-    return zv;
-}
+use php_zend_helpers::zend_hash_str_find_deref;
+
 use php_zend_helpers::instanceof_function;
 
-#[inline(always)]
-unsafe extern "C" fn zend_call_stack_overflowed(
-    mut stack_limit: *mut ::core::ffi::c_void,
-) -> bool {
-    return zend_call_stack_position() as uintptr_t <= stack_limit as uintptr_t;
-}
+use php_zend_helpers::zend_call_stack_overflowed;
+
 #[inline(always)]
 unsafe extern "C" fn php_dom_follow_spec_node(mut node: *const xmlNode) -> bool {
     let mut _private: *mut php_libxml_node_ptr = (*node)._private

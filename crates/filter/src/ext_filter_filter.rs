@@ -911,21 +911,8 @@ unsafe extern "C" fn zend_symtable_str_exists(
         return zend_hash_str_exists(ht, str, len)
     };
 }
-#[inline(always)]
-unsafe extern "C" fn zend_hash_str_find_deref(
-    mut ht: *const HashTable,
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-) -> *mut zval {
-    let mut zv: *mut zval = zend_hash_str_find(ht, str, len);
-    if php_zend_type_core::ptr_is_present(zv.is_null()) {
-        if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        {
-            zv = &raw mut (*(*zv).value.ref_0).val;
-        }
-    }
-    return zv;
-}
+use php_zend_helpers::zend_hash_str_find_deref;
+
 use php_zend_helpers::zval_get_long;
 
 use php_zend_helpers::zval_get_tmp_string;
@@ -936,16 +923,10 @@ use php_zend_helpers::zend_tmp_string_release;
 // `__builtin_frame_address`). Private stub, same as zend_call_stack.rs:
 // the address of a stack slot is a faithful stand-in (the exported
 // #[no_mangle] version lives in zend_hash.rs).
-unsafe extern "C" fn zend_call_stack_position() -> *mut ::core::ffi::c_void {
-    let slot: u8 = 0;
-    &slot as *const u8 as *mut ::core::ffi::c_void
-}
-#[inline(always)]
-unsafe extern "C" fn zend_call_stack_overflowed(
-    mut stack_limit: *mut ::core::ffi::c_void,
-) -> bool {
-    return zend_call_stack_position() as uintptr_t <= stack_limit as uintptr_t;
-}
+use php_zend_helpers::zend_call_stack_position;
+
+use php_zend_helpers::zend_call_stack_overflowed;
+
 pub const PHP_USER_CONSTANT: ::core::ffi::c_int = 0x7fffff as ::core::ffi::c_int;
 pub const TRACK_VARS_ENV: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 #[no_mangle]
@@ -3207,28 +3188,8 @@ pub const PARSE_ENV: zend_long = 4 as zend_long;
 pub const PARSE_SERVER: zend_long = 5 as zend_long;
 pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 0 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_add_global_constant_attribute(
-    mut c: *mut zend_constant,
-    mut name: *mut zend_string,
-    mut argc: uint32_t,
-) -> *mut zend_attribute {
-    let mut flags: uint32_t = (if (*c).value.u2.constant_flags >> 8 as ::core::ffi::c_int
-        == PHP_USER_CONSTANT as uint32_t
-    {
-        0 as ::core::ffi::c_int
-    } else {
-        ZEND_ATTRIBUTE_PERSISTENT
-    }) as uint32_t;
-    return zend_add_attribute(
-        &raw mut (*c).attributes,
-        name,
-        argc,
-        flags,
-        0 as uint32_t,
-        0 as uint32_t,
-    );
-}
+use php_zend_helpers::zend_add_global_constant_attribute;
+
 static mut arginfo_filter_has_var: [zend_internal_arg_info; 3] = [_zend_internal_arg_info {
     name: ::core::ptr::null::<::core::ffi::c_char>(),
     type_0: zend_type {

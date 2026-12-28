@@ -2017,3 +2017,167 @@ pub unsafe extern "C" fn zend_fcc_dtor(fcc: *mut zend_fcall_info_cache) {
     }
     *fcc = empty_fcall_info_cache;
 }
+
+// ---- round 112 b2: array-init/gc-buffer/call-stack helpers ----
+use php_zend_layout::{NominalReference, ZendConstant};
+pub type zend_reference = NominalReference;
+pub type zend_constant = ZendConstant<zval, zend_string, HashTable>;
+pub type size_t = usize;
+const IS_ARRAY_EX: ::core::ffi::c_int = 7 | (1 << 8) | (2 << 8);
+const IS_OBJECT_EX: ::core::ffi::c_int = 8 | (1 << 8) | (2 << 8);
+const FAILURE: zend_result = -1;
+const PHP_USER_CONSTANT: ::core::ffi::c_int = 0x7fffff;
+extern "C" {
+    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
+    fn zend_try_assign_typed_ref_arr(
+        ref_0: *mut zend_reference,
+        arr: *mut zend_array,
+    ) -> zend_result;
+    fn zval_ptr_safe_dtor(zval_ptr: *mut zval);
+    fn zend_get_gc_buffer_grow(gc_buffer: *mut zend_get_gc_buffer);
+    fn zend_oob_double_to_long_error(d: ::core::ffi::c_double);
+    fn zend_dval_to_lval_slow(d: ::core::ffi::c_double) -> zend_long;
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_try_array_init_size(
+    mut zv: *mut zval,
+    size: uint32_t,
+) -> *mut zval {
+    // TU copies carried a dead `if false` HT_MIN_SIZE branch.
+    let arr: *mut zend_array = _zend_new_array(size);
+    if zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int {
+        let ref_0: *mut zend_reference = (*zv).value.ref_0;
+        if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) {
+            if zend_try_assign_typed_ref_arr(ref_0, arr) as ::core::ffi::c_int
+                == FAILURE as ::core::ffi::c_int
+            {
+                return ::core::ptr::null_mut::<zval>();
+            }
+            return &raw mut (*ref_0).val;
+        }
+        zv = &raw mut (*ref_0).val;
+    }
+    zval_ptr_safe_dtor(zv);
+    (*zv).value.arr = arr;
+    (*zv).u1.type_info = IS_ARRAY_EX as uint32_t;
+    zv
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_try_array_init(zv: *mut zval) -> *mut zval {
+    zend_try_array_init_size(zv, 0 as uint32_t)
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_get_gc_buffer_add_zval(
+    gc_buffer: *mut zend_get_gc_buffer,
+    zv: *mut zval,
+) {
+    if php_zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_nonzero() {
+        if (*gc_buffer).cur == (*gc_buffer).end {
+            zend_get_gc_buffer_grow(gc_buffer);
+        }
+        let z1: *mut zval = (*gc_buffer).cur;
+        (*z1).value.counted = (*zv).value.counted;
+        (*z1).u1.type_info = (*zv).u1.type_info;
+        (*gc_buffer).cur = (*gc_buffer).cur.offset(1);
+    }
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_get_gc_buffer_add_obj(
+    gc_buffer: *mut zend_get_gc_buffer,
+    obj: *mut zend_object,
+) {
+    if (*gc_buffer).cur == (*gc_buffer).end {
+        zend_get_gc_buffer_grow(gc_buffer);
+    }
+    let z: *mut zval = (*gc_buffer).cur;
+    (*z).value.obj = obj;
+    (*z).u1.type_info = IS_OBJECT_EX as uint32_t;
+    (*gc_buffer).cur = (*gc_buffer).cur.offset(1);
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_call_stack_position() -> *mut ::core::ffi::c_void {
+    // Header fallback for __builtin_frame_address(0): address of a
+    // stack local; inline(always) keeps it in the caller frame.
+    let slot: u8 = 0;
+    &slot as *const u8 as *mut ::core::ffi::c_void
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_call_stack_overflowed(
+    stack_limit: *mut ::core::ffi::c_void,
+) -> bool {
+    zend_call_stack_position() as usize <= stack_limit as usize
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_lazy_object_must_init(obj: *const zend_object) -> bool {
+    zend_object_is_lazy(obj)
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_add_global_constant_attribute(
+    c: *mut zend_constant,
+    name: *mut zend_string,
+    argc: uint32_t,
+) -> *mut zend_attribute {
+    let flags: uint32_t = (if (*c).value.u2.constant_flags >> 8 as ::core::ffi::c_int
+        == PHP_USER_CONSTANT as uint32_t
+    {
+        0 as ::core::ffi::c_int
+    } else {
+        ZEND_ATTRIBUTE_PERSISTENT
+    }) as uint32_t;
+    zend_add_attribute(
+        &raw mut (*c).attributes,
+        name,
+        argc,
+        flags,
+        0 as uint32_t,
+        0 as uint32_t,
+    )
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_is_long_compatible(
+    d: ::core::ffi::c_double,
+    l: zend_long,
+) -> bool {
+    php_zend_numeric_core::is_long_compatible(d, l)
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_hash_str_find_deref(
+    ht: *const HashTable,
+    str: *const ::core::ffi::c_char,
+    len: size_t,
+) -> *mut zval {
+    let mut zv: *mut zval = zend_hash_str_find(ht, str, len);
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
+        if zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int {
+            zv = &raw mut (*(*zv).value.ref_0).val;
+        }
+    }
+    zv
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_dval_to_lval(d: ::core::ffi::c_double) -> zend_long {
+    match php_zend_numeric_core::dval_to_lval_classify(d) {
+        php_zend_numeric_core::DvalClass::InRange(v) => v,
+        php_zend_numeric_core::DvalClass::NonFinite => {
+            zend_oob_double_to_long_error(d);
+            0 as zend_long
+        }
+        php_zend_numeric_core::DvalClass::OutOfRange => {
+            zend_oob_double_to_long_error(d);
+            zend_dval_to_lval_slow(d)
+        }
+    }
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_string_starts_with_cstr(
+    str: *const zend_string,
+    prefix: *const ::core::ffi::c_char,
+    prefix_length: size_t,
+) -> bool {
+    (*str).len >= prefix_length
+        && memcmp(
+            &raw const (*str).val as *const ::core::ffi::c_char as *const ::core::ffi::c_void,
+            prefix as *const ::core::ffi::c_void,
+            prefix_length,
+        ) == 0
+}

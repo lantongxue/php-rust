@@ -621,20 +621,8 @@ use php_zend_helpers::zend_string_release_ex;
 
 use php_zend_helpers::zend_string_equals_cstr;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_starts_with_cstr(
-    mut str: *const zend_string,
-    mut prefix: *const ::core::ffi::c_char,
-    mut prefix_length: size_t,
-) -> bool {
-    return (*str).len >= prefix_length
-        && memcmp(
-            &raw const (*str).val as *const ::core::ffi::c_char
-                as *const ::core::ffi::c_void,
-            prefix as *const ::core::ffi::c_void,
-            prefix_length,
-        ) == 0;
-}
+use php_zend_helpers::zend_string_starts_with_cstr;
+
 pub const PHP_STREAM_FREE_CALL_DTOR: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PHP_STREAM_FREE_RELEASE_STREAM: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const PHP_STREAM_FREE_CLOSE: ::core::ffi::c_int = PHP_STREAM_FREE_CALL_DTOR

@@ -1393,45 +1393,10 @@ use php_zend_helpers::zend_call_known_fcc;
 
 use php_zend_helpers::zend_str_has_nul_byte;
 
-#[inline(always)]
-unsafe extern "C" fn zend_try_array_init_size(
-    mut zv: *mut zval,
-    mut size: uint32_t,
-) -> *mut zval {
-    let mut arr: *mut zend_array = if false {
-        if size <= HT_MIN_SIZE as uint32_t {
-            _zend_new_array_0() as *mut zend_array
-        } else {
-            _zend_new_array(size) as *mut zend_array
-        }
-    } else {
-        _zend_new_array(size) as *mut zend_array
-    };
-    if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-    {
-        let mut ref_0: *mut zend_reference = (*zv).value.ref_0;
-        if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null())
-        {
-            if zend_try_assign_typed_ref_arr(ref_0, arr) as ::core::ffi::c_int
-                == FAILURE as ::core::ffi::c_int
-            {
-                return ::core::ptr::null_mut::<zval>();
-            }
-            return &raw mut (*ref_0).val;
-        }
-        zv = &raw mut (*ref_0).val as *mut zval;
-    }
-    zval_ptr_safe_dtor(zv as *mut zval);
-    let mut __arr: *mut zend_array = arr;
-    let mut __z: *mut zval = zv;
-    (*__z).value.arr = __arr as *mut zend_array;
-    (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    return zv;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_try_array_init(mut zv: *mut zval) -> *mut zval {
-    return zend_try_array_init_size(zv, 0 as uint32_t);
-}
+use php_zend_helpers::zend_try_array_init_size;
+
+use php_zend_helpers::zend_try_array_init;
+
 pub const ZPP_ERROR_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZPP_ERROR_FAILURE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZPP_ERROR_WRONG_ARG: ::core::ffi::c_int = 9 as ::core::ffi::c_int;
@@ -1475,21 +1440,8 @@ use php_zend_helpers::zend_hash_num_elements;
 
 use php_zend_helpers::zend_hash_str_find_ptr;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_str_find_deref(
-    mut ht: *const HashTable,
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-) -> *mut zval {
-    let mut zv: *mut zval = zend_hash_str_find(ht, str, len);
-    if php_zend_type_core::ptr_is_present(zv.is_null()) {
-        if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        {
-            zv = &raw mut (*(*zv).value.ref_0).val;
-        }
-    }
-    return zv;
-}
+use php_zend_helpers::zend_hash_str_find_deref;
+
 #[inline(always)]
 unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
     let mut expected_idx: zend_ulong = 0 as zend_ulong;

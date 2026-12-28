@@ -1223,10 +1223,8 @@ pub const ZEND_USER_CLASS: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const ZEND_ISEMPTY: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 use php_zend_helpers::zend_object_is_lazy;
 
-#[inline(always)]
-unsafe extern "C" fn zend_lazy_object_must_init(mut obj: *const zend_object) -> bool {
-    return zend_object_is_lazy(obj);
-}
+use php_zend_helpers::zend_lazy_object_must_init;
+
 pub const ZEND_MODULE_API_NO: ::core::ffi::c_int = 20250925 as ::core::ffi::c_int;
 pub const USING_ZTS: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int =
@@ -1344,21 +1342,8 @@ use php_zend_helpers::zend_hash_str_find_ptr;
 
 use php_zend_helpers::instanceof_function;
 
-#[inline(always)]
-unsafe extern "C" fn zend_dval_to_lval(mut d: ::core::ffi::c_double) -> zend_long {
-    // pure-Rust line: classification in forbid php-zend-numeric-core.
-    match php_zend_numeric_core::dval_to_lval_classify(d) {
-        php_zend_numeric_core::DvalClass::InRange(v) => v,
-        php_zend_numeric_core::DvalClass::NonFinite => {
-            zend_oob_double_to_long_error(d);
-            0 as zend_long
-        }
-        php_zend_numeric_core::DvalClass::OutOfRange => {
-            zend_oob_double_to_long_error(d);
-            zend_dval_to_lval_slow(d)
-        }
-    }
-}
+use php_zend_helpers::zend_dval_to_lval;
+
 use php_zend_helpers::zval_get_long;
 
 use php_zend_helpers::zval_get_double;
@@ -17159,28 +17144,8 @@ unsafe extern "C" fn zend_add_class_constant_attribute(
         0 as uint32_t,
     );
 }
-#[inline(always)]
-unsafe extern "C" fn zend_add_global_constant_attribute(
-    mut c: *mut zend_constant,
-    mut name: *mut zend_string,
-    mut argc: uint32_t,
-) -> *mut zend_attribute {
-    let mut flags: uint32_t = (if (*c).value.u2.constant_flags >> 8 as ::core::ffi::c_int
-        == PHP_USER_CONSTANT as uint32_t
-    {
-        0 as ::core::ffi::c_int
-    } else {
-        ZEND_ATTRIBUTE_PERSISTENT
-    }) as uint32_t;
-    return zend_add_attribute(
-        &raw mut (*c).attributes,
-        name,
-        argc,
-        flags,
-        0 as uint32_t,
-        0 as uint32_t,
-    );
-}
+use php_zend_helpers::zend_add_global_constant_attribute;
+
 static mut arginfo_strtotime: [zend_internal_arg_info; 3] = [_zend_internal_arg_info {
     name: ::core::ptr::null::<::core::ffi::c_char>(),
     type_0: zend_type {

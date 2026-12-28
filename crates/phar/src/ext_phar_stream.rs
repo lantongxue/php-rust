@@ -557,20 +557,8 @@ use php_zend_helpers::zend_string_equal_content;
 
 use php_zend_helpers::zend_string_equals;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_starts_with_cstr(
-    mut str: *const zend_string,
-    mut prefix: *const ::core::ffi::c_char,
-    mut prefix_length: size_t,
-) -> bool {
-    return (*str).len >= prefix_length
-        && memcmp(
-            &raw const (*str).val as *const ::core::ffi::c_char
-                as *const ::core::ffi::c_void,
-            prefix as *const ::core::ffi::c_void,
-            prefix_length,
-        ) == 0;
-}
+use php_zend_helpers::zend_string_starts_with_cstr;
+
 pub const PHP_STREAM_URL_STAT_QUIET: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const REPORT_ERRORS: ::core::ffi::c_int = 0x8 as ::core::ffi::c_int;
 pub const STREAM_OPEN_FOR_INCLUDE: ::core::ffi::c_int = 0x80 as ::core::ffi::c_int;

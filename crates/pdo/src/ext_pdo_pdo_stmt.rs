@@ -1048,10 +1048,8 @@ pub const ZEND_CALL_FRAME_SLOT: ::core::ffi::c_int = (::core::mem::size_of::<zen
     as ::core::ffi::c_int;
 use php_zend_helpers::zend_object_is_lazy;
 
-#[inline(always)]
-unsafe extern "C" fn zend_lazy_object_must_init(mut obj: *const zend_object) -> bool {
-    return zend_object_is_lazy(obj);
-}
+use php_zend_helpers::zend_lazy_object_must_init;
+
 pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
 use php_zend_helpers::add_assoc_long;
@@ -1306,38 +1304,10 @@ use php_zend_helpers::zval_ptr_dtor_nogc;
 
 use php_zend_helpers::zval_ptr_dtor_str;
 
-#[inline(always)]
-unsafe extern "C" fn zend_get_gc_buffer_add_zval(
-    mut gc_buffer: *mut zend_get_gc_buffer,
-    mut zv: *mut zval,
-) {
-    if php_zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_nonzero() {
-        if ((*gc_buffer).cur == (*gc_buffer).end)
-        {
-            zend_get_gc_buffer_grow(gc_buffer);
-        }
-        let mut _z1: *mut zval = (*gc_buffer).cur;
-        let mut _z2: *const zval = zv;
-        let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
-        let mut _t: uint32_t = (*_z2).u1.type_info;
-        (*_z1).value.counted = _gc;
-        (*_z1).u1.type_info = _t;
-        (*gc_buffer).cur = (*gc_buffer).cur.offset(1);
-    }
-}
-#[inline(always)]
-unsafe extern "C" fn zend_get_gc_buffer_add_obj(
-    mut gc_buffer: *mut zend_get_gc_buffer,
-    mut obj: *mut zend_object,
-) {
-    if ((*gc_buffer).cur == (*gc_buffer).end) {
-        zend_get_gc_buffer_grow(gc_buffer);
-    }
-    let mut __z: *mut zval = (*gc_buffer).cur;
-    (*__z).value.obj = obj;
-    (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
-    (*gc_buffer).cur = (*gc_buffer).cur.offset(1);
-}
+use php_zend_helpers::zend_get_gc_buffer_add_zval;
+
+use php_zend_helpers::zend_get_gc_buffer_add_obj;
+
 #[inline(always)]
 unsafe extern "C" fn zend_get_gc_buffer_add_ht(
     mut gc_buffer: *mut zend_get_gc_buffer,

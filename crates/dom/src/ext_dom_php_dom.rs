@@ -1,10 +1,8 @@
 // Round 499: `zend_call_stack_position` (Zend/zend_call_stack.h static
 // inline) failed to translate in this TU; same faithful stand-in as
 // ext_mbstring_mbstring.rs (address of a stack slot).
-unsafe extern "C" fn zend_call_stack_position() -> *mut ::core::ffi::c_void {
-    let slot: u8 = 0;
-    &slot as *const u8 as *mut ::core::ffi::c_void
-}
+use php_zend_helpers::zend_call_stack_position;
+
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
@@ -2206,21 +2204,8 @@ use php_zend_helpers::zend_hash_find_ptr;
 
 use php_zend_helpers::instanceof_function;
 
-#[inline(always)]
-unsafe extern "C" fn zend_dval_to_lval(mut d: ::core::ffi::c_double) -> zend_long {
-    // pure-Rust line: classification in forbid php-zend-numeric-core.
-    match php_zend_numeric_core::dval_to_lval_classify(d) {
-        php_zend_numeric_core::DvalClass::InRange(v) => v,
-        php_zend_numeric_core::DvalClass::NonFinite => {
-            zend_oob_double_to_long_error(d);
-            0 as zend_long
-        }
-        php_zend_numeric_core::DvalClass::OutOfRange => {
-            zend_oob_double_to_long_error(d);
-            zend_dval_to_lval_slow(d)
-        }
-    }
-}
+use php_zend_helpers::zend_dval_to_lval;
+
 #[inline(always)]
 unsafe extern "C" fn zend_dval_to_lval_cap(
     mut d: ::core::ffi::c_double,
@@ -2230,14 +2215,8 @@ unsafe extern "C" fn zend_dval_to_lval_cap(
     // pure-Rust line: logic in forbid php-zend-numeric-core.
     php_zend_numeric_core::dval_to_lval_cap(d)
 }
-#[inline(always)]
-unsafe extern "C" fn zend_is_long_compatible(
-    mut d: ::core::ffi::c_double,
-    mut l: zend_long,
-) -> bool {
-    // pure-Rust line: logic in forbid php-zend-numeric-core.
-    php_zend_numeric_core::is_long_compatible(d, l)
-}
+use php_zend_helpers::zend_is_long_compatible;
+
 #[inline(always)]
 unsafe extern "C" fn zend_dval_to_lval_safe(mut d: ::core::ffi::c_double) -> zend_long {
     let mut l: zend_long = zend_dval_to_lval(d);
@@ -2259,37 +2238,13 @@ use php_zend_helpers::zend_object_properties_size;
 
 use php_zend_helpers::zend_object_alloc;
 
-#[inline(always)]
-unsafe extern "C" fn zend_call_stack_overflowed(
-    mut stack_limit: *mut ::core::ffi::c_void,
-) -> bool {
-    return zend_call_stack_position() as uintptr_t <= stack_limit as uintptr_t;
-}
+use php_zend_helpers::zend_call_stack_overflowed;
+
 pub const PHP_USER_CONSTANT: ::core::ffi::c_int = 0x7fffff as ::core::ffi::c_int;
 pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 0 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_add_global_constant_attribute(
-    mut c: *mut zend_constant,
-    mut name: *mut zend_string,
-    mut argc: uint32_t,
-) -> *mut zend_attribute {
-    let mut flags: uint32_t = (if (*c).value.u2.constant_flags >> 8 as ::core::ffi::c_int
-        == PHP_USER_CONSTANT as uint32_t
-    {
-        0 as ::core::ffi::c_int
-    } else {
-        ZEND_ATTRIBUTE_PERSISTENT
-    }) as uint32_t;
-    return zend_add_attribute(
-        &raw mut (*c).attributes,
-        name,
-        argc,
-        flags,
-        0 as uint32_t,
-        0 as uint32_t,
-    );
-}
+use php_zend_helpers::zend_add_global_constant_attribute;
+
 #[no_mangle]
 pub static mut dom_node_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,

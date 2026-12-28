@@ -1283,12 +1283,8 @@ pub const OBJ_BUCKET_INVALID: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 0 as ::core::ffi::c_int;
 use php_zend_helpers::zend_object_release;
 
-#[inline(always)]
-unsafe extern "C" fn zend_call_stack_overflowed(
-    mut stack_limit: *mut ::core::ffi::c_void,
-) -> bool {
-    return zend_call_stack_position() as uintptr_t <= stack_limit as uintptr_t;
-}
+use php_zend_helpers::zend_call_stack_overflowed;
+
 static mut ZEND_GENERATOR_CURRENTLY_RUNNING: uint8_t = 0x1 as uint8_t;
 #[inline(always)]
 unsafe extern "C" fn zend_generator_get_current(
@@ -5923,7 +5919,5 @@ static INIT_ARRAY: [unsafe extern "C" fn(); 1] = [run_static_initializers];
 // Header static-inline zend_call_stack_position (zend_call_stack.h):
 // c2rust left the calls undefined; the address of a stack slot is a
 // faithful stand-in, as in the main crate (round 6/8 precedent).
-unsafe extern "C" fn zend_call_stack_position() -> *mut ::core::ffi::c_void {
-    let slot: u8 = 0;
-    &slot as *const u8 as *mut ::core::ffi::c_void
-}
+use php_zend_helpers::zend_call_stack_position;
+

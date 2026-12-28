@@ -621,23 +621,10 @@ use php_zend_helpers::zend_print_ulong_to_buf;
 
 use php_zend_helpers::zend_print_long_to_buf;
 
-#[inline(always)]
-unsafe extern "C" fn zend_call_stack_position() -> *mut ::core::ffi::c_void {
-    // Hand-written (round 17): c2rust cannot translate
-    // `__builtin_frame_address(0)` in Zend/zend_call_stack.h. This is
-    // the header's own fallback branch (used when
-    // PHP_HAVE_BUILTIN_FRAME_ADDRESS is undefined): the address of a
-    // stack local. The only caller, `zend_call_stack_overflowed`,
-    // compares it against the stack limit, so any address inside the
-    // current frame is a faithful stack-position approximation.
-    // Same fix as fixup-ext_standard_array.py (round 6).
-    let a: u8 = 0;
-    &a as *const u8 as *mut ::core::ffi::c_void
-}
-#[inline(always)]
-unsafe extern "C" fn zend_call_stack_overflowed(mut stack_limit: *mut ::core::ffi::c_void) -> bool {
-    return zend_call_stack_position() as uintptr_t <= stack_limit as uintptr_t;
-}
+use php_zend_helpers::zend_call_stack_position;
+
+use php_zend_helpers::zend_call_stack_overflowed;
+
 pub const TRACK_VARS_POST: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const TRACK_VARS_FILES: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
 use php_zend_helpers::smart_str_falloc;

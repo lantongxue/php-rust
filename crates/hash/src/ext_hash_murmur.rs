@@ -271,21 +271,8 @@ pub struct PHP_MURMUR3F_CTX {
 pub const IS_LONG: ::core::ffi::c_int = 4;
 use php_zend_helpers::zval_get_type;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_str_find_deref(
-    mut ht: *const HashTable,
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-) -> *mut zval {
-    let mut zv: *mut zval = zend_hash_str_find(ht, str, len);
-    if php_zend_type_core::ptr_is_present(zv.is_null()) {
-        if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        {
-            zv = &raw mut (*(*zv).value.ref_0).val;
-        }
-    }
-    return zv;
-}
+use php_zend_helpers::zend_hash_str_find_deref;
+
 #[no_mangle]
 pub static mut php_hash_murmur3a_ops: php_hash_ops = _php_hash_ops {
     algo: ::core::ptr::null::<::core::ffi::c_char>(),

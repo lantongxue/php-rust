@@ -1317,34 +1317,15 @@ unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
 }
 use php_zend_helpers::instanceof_function;
 
-#[inline(always)]
-unsafe extern "C" fn zend_dval_to_lval(mut d: ::core::ffi::c_double) -> zend_long {
-    // pure-Rust line: classification in forbid php-zend-numeric-core.
-    match php_zend_numeric_core::dval_to_lval_classify(d) {
-        php_zend_numeric_core::DvalClass::InRange(v) => v,
-        php_zend_numeric_core::DvalClass::NonFinite => {
-            zend_oob_double_to_long_error(d);
-            0 as zend_long
-        }
-        php_zend_numeric_core::DvalClass::OutOfRange => {
-            zend_oob_double_to_long_error(d);
-            zend_dval_to_lval_slow(d)
-        }
-    }
-}
+use php_zend_helpers::zend_dval_to_lval;
+
 #[inline(always)]
 unsafe extern "C" fn zend_dval_to_lval_silent(mut d: ::core::ffi::c_double) -> zend_long {
     // pure-Rust line: logic in forbid php-zend-numeric-core.
     php_zend_numeric_core::dval_to_lval_silent(d)
 }
-#[inline(always)]
-unsafe extern "C" fn zend_is_long_compatible(
-    mut d: ::core::ffi::c_double,
-    mut l: zend_long,
-) -> bool {
-    // pure-Rust line: logic in forbid php-zend-numeric-core.
-    php_zend_numeric_core::is_long_compatible(d, l)
-}
+use php_zend_helpers::zend_is_long_compatible;
+
 #[inline(always)]
 unsafe extern "C" fn zend_dval_to_lval_safe(mut d: ::core::ffi::c_double) -> zend_long {
     let mut l: zend_long = zend_dval_to_lval(d);
@@ -1586,22 +1567,10 @@ unsafe extern "C" fn zend_get_typed_property_info_for_slot(
     }
     return ::core::ptr::null_mut::<zend_property_info>();
 }
-#[inline(always)]
-unsafe extern "C" fn zend_call_stack_position() -> *mut ::core::ffi::c_void {
-    // Hand-written (round 6): c2rust cannot translate
-    // `__builtin_frame_address(0)` in Zend/zend_call_stack.h. This is
-    // the header's own fallback branch (used when
-    // PHP_HAVE_BUILTIN_FRAME_ADDRESS is undefined): the address of a
-    // stack local. The only caller, `zend_call_stack_overflowed`,
-    // compares it against the stack limit, so any address inside the
-    // current frame is a faithful stack-position approximation.
-    let a: u8 = 0;
-    &a as *const u8 as *mut ::core::ffi::c_void
-}
-#[inline(always)]
-unsafe extern "C" fn zend_call_stack_overflowed(mut stack_limit: *mut ::core::ffi::c_void) -> bool {
-    return zend_call_stack_position() as uintptr_t <= stack_limit as uintptr_t;
-}
+use php_zend_helpers::zend_call_stack_position;
+
+use php_zend_helpers::zend_call_stack_overflowed;
+
 pub const PHP_RANDOM_RANGE_ATTEMPTS: ::core::ffi::c_int = 50 as ::core::ffi::c_int;
 #[inline]
 unsafe extern "C" fn php_random_default_engine() -> php_random_algo_with_state {

@@ -1066,17 +1066,11 @@ unsafe extern "C" fn zend_get_typed_property_info_for_slot(
 // second exported one would be a duplicate symbol). The caller is
 // `zend_call_stack_overflowed` (igbinary's unserialize recursion
 // guard, igbinary.c:2299).
-unsafe extern "C" fn zend_call_stack_position() -> *mut ::core::ffi::c_void {
-    let slot: u8 = 0;
-    &slot as *const u8 as *mut ::core::ffi::c_void
-}
+use php_zend_helpers::zend_call_stack_position;
 
-#[inline(always)]
-unsafe extern "C" fn zend_call_stack_overflowed(
-    mut stack_limit: *mut ::core::ffi::c_void,
-) -> bool {
-    return zend_call_stack_position() as uintptr_t <= stack_limit as uintptr_t;
-}
+
+use php_zend_helpers::zend_call_stack_overflowed;
+
 #[inline(always)]
 unsafe extern "C" fn zend_enum_fetch_case_name(mut zobj: *mut zend_object) -> *mut zval {
     return (&raw mut (*zobj).properties_table as *mut zval)

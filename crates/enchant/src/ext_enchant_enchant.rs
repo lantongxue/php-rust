@@ -602,45 +602,10 @@ use php_zend_helpers::add_assoc_string;
 
 use php_zend_helpers::add_next_index_zval;
 
-#[inline(always)]
-unsafe extern "C" fn zend_try_array_init_size(
-    mut zv: *mut zval,
-    mut size: uint32_t,
-) -> *mut zval {
-    let mut arr: *mut zend_array = if false {
-        if size <= HT_MIN_SIZE as uint32_t {
-            _zend_new_array_0() as *mut zend_array
-        } else {
-            _zend_new_array(size) as *mut zend_array
-        }
-    } else {
-        _zend_new_array(size) as *mut zend_array
-    };
-    if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-    {
-        let mut ref_0: *mut zend_reference = (*zv).value.ref_0;
-        if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null())
-        {
-            if zend_try_assign_typed_ref_arr(ref_0, arr) as ::core::ffi::c_int
-                == FAILURE as ::core::ffi::c_int
-            {
-                return ::core::ptr::null_mut::<zval>();
-            }
-            return &raw mut (*ref_0).val;
-        }
-        zv = &raw mut (*ref_0).val as *mut zval;
-    }
-    zval_ptr_safe_dtor(zv as *mut zval);
-    let mut __arr: *mut zend_array = arr;
-    let mut __z: *mut zval = zv;
-    (*__z).value.arr = __arr as *mut zend_array;
-    (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    return zv;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_try_array_init(mut zv: *mut zval) -> *mut zval {
-    return zend_try_array_init_size(zv, 0 as uint32_t);
-}
+use php_zend_helpers::zend_try_array_init_size;
+
+use php_zend_helpers::zend_try_array_init;
+
 use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;
@@ -658,28 +623,8 @@ pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int = (1 as ::core::ffi::c_i
     << 0 as ::core::ffi::c_int;
 use php_zend_helpers::zend_add_function_attribute;
 
-#[inline(always)]
-unsafe extern "C" fn zend_add_global_constant_attribute(
-    mut c: *mut zend_constant,
-    mut name: *mut zend_string,
-    mut argc: uint32_t,
-) -> *mut zend_attribute {
-    let mut flags: uint32_t = (if (*c).value.u2.constant_flags >> 8 as ::core::ffi::c_int
-        == PHP_USER_CONSTANT as uint32_t
-    {
-        0 as ::core::ffi::c_int
-    } else {
-        ZEND_ATTRIBUTE_PERSISTENT
-    }) as uint32_t;
-    return zend_add_attribute(
-        &raw mut (*c).attributes,
-        name,
-        argc,
-        flags,
-        0 as uint32_t,
-        0 as uint32_t,
-    );
-}
+use php_zend_helpers::zend_add_global_constant_attribute;
+
 #[no_mangle]
 pub static mut enchant_broker_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
