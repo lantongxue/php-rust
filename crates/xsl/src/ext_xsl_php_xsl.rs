@@ -1392,18 +1392,11 @@ unsafe extern "C" fn xsl_objects_write_property(
     };
 }
 unsafe fn xsl_is_validated_property(mut member: *const zend_string) -> bool {
-    return zend_string_equals_cstr(
-        member as *const zend_string,
-        b"maxTemplateDepth\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    ) as ::core::ffi::c_int != 0
-        || zend_string_equals_cstr(
-            member as *const zend_string,
-            b"maxTemplateVars\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) as ::core::ffi::c_int != 0;
+    let name = ::core::slice::from_raw_parts(
+        &raw const (*member).val as *const u8,
+        (*member).len,
+    );
+    return crate::xsl_core::is_validated_property(name);
 }
 unsafe extern "C" fn xsl_objects_get_property_ptr_ptr(
     mut object: *mut zend_object,

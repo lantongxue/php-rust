@@ -10,3 +10,4 @@
 
 pub mod ext_xsl_php_xsl;
 pub mod ext_xsl_xsltprocessor;
+pub mod xsl_core;
