@@ -180,17 +180,8 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn lxb_html_document_original_ref(
-    mut document: *mut lxb_html_document_t,
-) -> *mut lxb_dom_document_t {
-    if (*(document as *mut lxb_dom_node_t)).owner_document
-        != &raw mut (*document).dom_document
-    {
-        return (*(document as *mut lxb_dom_node_t)).owner_document;
-    }
-    return document as *mut lxb_dom_document_t;
-}
+use php_lexbor_helpers::lxb_html_document_original_ref;
+
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_selectedcontent_element_interface_create(
     mut document: *mut lxb_html_document_t,

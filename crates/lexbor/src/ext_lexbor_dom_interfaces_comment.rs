@@ -119,12 +119,8 @@ pub type lxb_dom_comment_t = lxb_dom_comment;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
-#[inline]
-unsafe extern "C" fn lxb_dom_document_owner(
-    mut document: *mut lxb_dom_document_t,
-) -> *mut lxb_dom_document_t {
-    return (*(document as *mut lxb_dom_node_t)).owner_document;
-}
+use php_lexbor_helpers::lxb_dom_document_owner;
+
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_comment_interface_create(
     mut document: *mut lxb_dom_document_t,

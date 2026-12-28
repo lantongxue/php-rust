@@ -694,22 +694,10 @@ pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const LEXBOR_STR_RES_MAP_CHAR_WHITESPACE: ::core::ffi::c_int = 0x2
     as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn lexbor_array_get(
-    mut array: *mut lexbor_array_t,
-    mut idx: size_t,
-) -> *mut ::core::ffi::c_void {
-    if idx >= (*array).length {
-        return NULL;
-    }
-    return *(*array).list.offset(idx as isize);
-}
-#[inline]
-unsafe extern "C" fn lexbor_array_obj_length(
-    mut array: *mut lexbor_array_obj_t,
-) -> size_t {
-    return (*array).length;
-}
+use php_lexbor_helpers::lexbor_array_get;
+
+use php_lexbor_helpers::lexbor_array_obj_length;
+
 #[inline]
 unsafe extern "C" fn lxb_html_tokenizer_state_set(
     mut tkz: *mut lxb_html_tokenizer_t,
@@ -724,15 +712,8 @@ unsafe extern "C" fn lxb_html_tokenizer_tmp_tag_id_set(
 ) {
     (*tkz).tmp_tag_id = tag_id;
 }
-#[inline]
-unsafe extern "C" fn lxb_html_tag_is_void(mut tag_id: lxb_tag_id_t) -> bool {
-    match tag_id {
-        18 | 23 | 32 | 40 | 55 | 100 | 105 | 106 | 115 | 124 | 168 | 190 | 196 => {
-            return true_0 != 0;
-        }
-        _ => return false_0 != 0,
-    };
-}
+use php_lexbor_helpers::lxb_html_tag_is_void;
+
 #[inline]
 unsafe extern "C" fn lxb_html_tree_node_is(
     mut node: *const lxb_dom_node_t,

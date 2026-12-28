@@ -536,15 +536,8 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const LEXBOR_HASH_SHORT_SIZE: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn lexbor_hash_entry_str(
-    mut entry: *const lexbor_hash_entry_t,
-) -> *mut lxb_char_t {
-    if (*entry).length <= LEXBOR_HASH_SHORT_SIZE as size_t {
-        return &raw const (*entry).u.short_str as *const lxb_char_t as *mut lxb_char_t;
-    }
-    return (*entry).u.long_str;
-}
+use php_lexbor_helpers::lexbor_hash_entry_str;
+
 #[inline]
 unsafe extern "C" fn lxb_dom_document_create_interface(
     mut document: *mut lxb_dom_document_t,
@@ -555,36 +548,12 @@ unsafe extern "C" fn lxb_dom_document_create_interface(
         .create_interface
         .expect("non-null function pointer")(document, tag_id, ns);
 }
-#[inline]
-unsafe extern "C" fn lxb_dom_document_destroy_interface(
-    mut intrfc: *mut ::core::ffi::c_void,
-) -> *mut ::core::ffi::c_void {
-    return (*(*(intrfc as *mut lxb_dom_node_t)).owner_document)
-        .destroy_interface
-        .expect("non-null function pointer")(intrfc);
-}
-#[inline]
-unsafe extern "C" fn lxb_dom_document_owner(
-    mut document: *mut lxb_dom_document_t,
-) -> *mut lxb_dom_document_t {
-    return (*(document as *mut lxb_dom_node_t)).owner_document;
-}
-#[inline]
-unsafe extern "C" fn lxb_dom_attr_value(
-    mut attr: *mut lxb_dom_attr_t,
-    mut len: *mut size_t,
-) -> *const lxb_char_t {
-    if php_zend_type_core::ptr_is_absent((*attr).value.is_null()) {
-        if php_zend_type_core::ptr_is_present(len.is_null()) {
-            *len = 0 as size_t;
-        }
-        return ::core::ptr::null::<lxb_char_t>();
-    }
-    if php_zend_type_core::ptr_is_present(len.is_null()) {
-        *len = (*(*attr).value).length;
-    }
-    return (*(*attr).value).data;
-}
+use php_lexbor_helpers::lxb_dom_document_destroy_interface;
+
+use php_lexbor_helpers::lxb_dom_document_owner;
+
+use php_lexbor_helpers::lxb_dom_attr_value;
+
 #[inline]
 unsafe extern "C" fn lxb_dom_element_id(
     mut element: *mut lxb_dom_element_t,

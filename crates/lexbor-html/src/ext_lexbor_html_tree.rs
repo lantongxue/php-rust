@@ -742,36 +742,15 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn lexbor_array_get(
-    mut array: *mut lexbor_array_t,
-    mut idx: size_t,
-) -> *mut ::core::ffi::c_void {
-    if idx >= (*array).length {
-        return NULL;
-    }
-    return *(*array).list.offset(idx as isize);
-}
-#[inline]
-unsafe extern "C" fn lexbor_array_length(mut array: *mut lexbor_array_t) -> size_t {
-    return (*array).length;
-}
+use php_lexbor_helpers::lexbor_array_get;
+
+use php_lexbor_helpers::lexbor_array_length;
+
 pub const LEXBOR_HASH_SHORT_SIZE: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn lexbor_hash_entry_str(
-    mut entry: *const lexbor_hash_entry_t,
-) -> *mut lxb_char_t {
-    if (*entry).length <= LEXBOR_HASH_SHORT_SIZE as size_t {
-        return &raw const (*entry).u.short_str as *const lxb_char_t as *mut lxb_char_t;
-    }
-    return (*entry).u.long_str;
-}
-#[inline]
-unsafe extern "C" fn lexbor_array_obj_length(
-    mut array: *mut lexbor_array_obj_t,
-) -> size_t {
-    return (*array).length;
-}
+use php_lexbor_helpers::lexbor_hash_entry_str;
+
+use php_lexbor_helpers::lexbor_array_obj_length;
+
 #[inline]
 unsafe extern "C" fn lexbor_array_obj_last(
     mut array: *mut lexbor_array_obj_t,

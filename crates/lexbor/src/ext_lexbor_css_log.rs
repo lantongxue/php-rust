@@ -124,17 +124,8 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const LXB_PRINT_ERROR: size_t = -(1 as ::core::ffi::c_int) as size_t;
-#[inline]
-unsafe extern "C" fn lexbor_array_obj_get(
-    mut array: *const lexbor_array_obj_t,
-    mut idx: size_t,
-) -> *mut ::core::ffi::c_void {
-    if idx >= (*array).length {
-        return NULL;
-    }
-    return (*array).list.offset(idx.wrapping_mul((*array).struct_size) as isize)
-        as *mut ::core::ffi::c_void;
-}
+use php_lexbor_helpers::lexbor_array_obj_get;
+
 static mut lxb_css_log_types_map: [lxb_css_log_type_str_t; 4] = [
     lxb_css_log_type_str_t {
         msg: b"Info\0" as *const u8 as *const ::core::ffi::c_char,

@@ -454,14 +454,8 @@ unsafe extern "C" fn lxb_dom_document_create_interface(
         .create_interface
         .expect("non-null function pointer")(document, tag_id, ns);
 }
-#[inline]
-unsafe extern "C" fn lxb_dom_document_destroy_interface(
-    mut intrfc: *mut ::core::ffi::c_void,
-) -> *mut ::core::ffi::c_void {
-    return (*(*(intrfc as *mut lxb_dom_node_t)).owner_document)
-        .destroy_interface
-        .expect("non-null function pointer")(intrfc);
-}
+use php_lexbor_helpers::lxb_dom_document_destroy_interface;
+
 #[inline]
 unsafe extern "C" fn lxb_dom_document_create_struct(
     mut document: *mut lxb_dom_document_t,
@@ -476,16 +470,8 @@ unsafe extern "C" fn lxb_dom_document_destroy_struct(
 ) -> *mut ::core::ffi::c_void {
     return lexbor_mraw_free((*document).mraw, structure);
 }
-#[inline]
-unsafe extern "C" fn lxb_dom_document_create_text(
-    mut document: *mut lxb_dom_document_t,
-    mut len: size_t,
-) -> *mut lxb_char_t {
-    return lexbor_mraw_alloc(
-        (*document).text,
-        (::core::mem::size_of::<lxb_char_t>() as size_t).wrapping_mul(len),
-    ) as *mut lxb_char_t;
-}
+use php_lexbor_helpers::lxb_dom_document_create_text;
+
 #[inline]
 unsafe extern "C" fn lxb_dom_document_destroy_text(
     mut document: *mut lxb_dom_document_t,

@@ -145,38 +145,12 @@ pub const LEXBOR_MEM_ALIGN_STEP: ::core::ffi::c_ulong = ::core::mem::size_of::<
     *mut ::core::ffi::c_void,
 >() as ::core::ffi::c_ulong;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn lexbor_mraw_data_size(
-    mut data: *mut ::core::ffi::c_void,
-) -> size_t {
-    return *((data as *mut uint8_t)
-        .offset(
-            -((if (::core::mem::size_of::<size_t>() as usize)
-                .wrapping_rem(LEXBOR_MEM_ALIGN_STEP as usize) != 0 as usize
-            {
-                (::core::mem::size_of::<size_t>() as usize)
-                    .wrapping_add(
-                        (LEXBOR_MEM_ALIGN_STEP as usize)
-                            .wrapping_sub(
-                                (::core::mem::size_of::<size_t>() as usize)
-                                    .wrapping_rem(LEXBOR_MEM_ALIGN_STEP as usize),
-                            ),
-                    )
-            } else {
-                ::core::mem::size_of::<size_t>() as usize
-            }) as isize),
-        ) as *mut size_t);
-}
-#[inline]
-unsafe extern "C" fn lexbor_str_size(mut str: *mut lexbor_str_t) -> size_t {
-    return lexbor_mraw_data_size((*str).data as *mut ::core::ffi::c_void);
-}
-#[inline]
-unsafe extern "C" fn lxb_dom_document_owner(
-    mut document: *mut lxb_dom_document_t,
-) -> *mut lxb_dom_document_t {
-    return (*(document as *mut lxb_dom_node_t)).owner_document;
-}
+use php_lexbor_helpers::lexbor_mraw_data_size;
+
+use php_lexbor_helpers::lexbor_str_size;
+
+use php_lexbor_helpers::lxb_dom_document_owner;
+
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_character_data_interface_create(
     mut document: *mut lxb_dom_document_t,

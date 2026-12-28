@@ -472,15 +472,8 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn lxb_html_tag_is_void(mut tag_id: lxb_tag_id_t) -> bool {
-    match tag_id {
-        18 | 23 | 32 | 40 | 55 | 100 | 105 | 106 | 115 | 124 | 168 | 190 | 196 => {
-            return true_0 != 0;
-        }
-        _ => return false_0 != 0,
-    };
-}
+use php_lexbor_helpers::lxb_html_tag_is_void;
+
 #[inline]
 unsafe extern "C" fn lxb_html_tree_node_is(
     mut node: *const lxb_dom_node_t,

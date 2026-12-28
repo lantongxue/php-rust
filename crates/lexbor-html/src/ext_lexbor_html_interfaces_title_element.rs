@@ -162,17 +162,8 @@ unsafe extern "C" fn lxb_dom_document_destroy_struct(
 ) -> *mut ::core::ffi::c_void {
     return lexbor_mraw_free((*document).mraw, structure);
 }
-#[inline]
-unsafe extern "C" fn lxb_html_document_original_ref(
-    mut document: *mut lxb_html_document_t,
-) -> *mut lxb_dom_document_t {
-    if (*(document as *mut lxb_dom_node_t)).owner_document
-        != &raw mut (*document).dom_document
-    {
-        return (*(document as *mut lxb_dom_node_t)).owner_document;
-    }
-    return document as *mut lxb_dom_document_t;
-}
+use php_lexbor_helpers::lxb_html_document_original_ref;
+
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_title_element_interface_create(
     mut document: *mut lxb_html_document_t,

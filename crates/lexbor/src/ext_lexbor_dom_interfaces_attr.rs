@@ -266,48 +266,15 @@ pub const LEXBOR_MEM_ALIGN_STEP: ::core::ffi::c_ulong = ::core::mem::size_of::<
 >() as ::core::ffi::c_ulong;
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn lexbor_mraw_data_size(
-    mut data: *mut ::core::ffi::c_void,
-) -> size_t {
-    return *((data as *mut uint8_t)
-        .offset(
-            -((if (::core::mem::size_of::<size_t>() as usize)
-                .wrapping_rem(LEXBOR_MEM_ALIGN_STEP as usize) != 0 as usize
-            {
-                (::core::mem::size_of::<size_t>() as usize)
-                    .wrapping_add(
-                        (LEXBOR_MEM_ALIGN_STEP as usize)
-                            .wrapping_sub(
-                                (::core::mem::size_of::<size_t>() as usize)
-                                    .wrapping_rem(LEXBOR_MEM_ALIGN_STEP as usize),
-                            ),
-                    )
-            } else {
-                ::core::mem::size_of::<size_t>() as usize
-            }) as isize),
-        ) as *mut size_t);
-}
+use php_lexbor_helpers::lexbor_mraw_data_size;
+
 pub const LEXBOR_HASH_SHORT_SIZE: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn lexbor_hash_entry_str(
-    mut entry: *const lexbor_hash_entry_t,
-) -> *mut lxb_char_t {
-    if (*entry).length <= LEXBOR_HASH_SHORT_SIZE as size_t {
-        return &raw const (*entry).u.short_str as *const lxb_char_t as *mut lxb_char_t;
-    }
-    return (*entry).u.long_str;
-}
-#[inline]
-unsafe extern "C" fn lexbor_str_size(mut str: *mut lexbor_str_t) -> size_t {
-    return lexbor_mraw_data_size((*str).data as *mut ::core::ffi::c_void);
-}
-#[inline]
-unsafe extern "C" fn lxb_dom_document_owner(
-    mut document: *mut lxb_dom_document_t,
-) -> *mut lxb_dom_document_t {
-    return (*(document as *mut lxb_dom_node_t)).owner_document;
-}
+use php_lexbor_helpers::lexbor_hash_entry_str;
+
+use php_lexbor_helpers::lexbor_str_size;
+
+use php_lexbor_helpers::lxb_dom_document_owner;
+
 #[inline]
 unsafe extern "C" fn lxb_dom_attr_local_name(
     mut attr: *mut lxb_dom_attr_t,
@@ -325,22 +292,8 @@ unsafe extern "C" fn lxb_dom_attr_local_name(
     }
     return lexbor_hash_entry_str(&raw const (*data).entry);
 }
-#[inline]
-unsafe extern "C" fn lxb_dom_attr_value(
-    mut attr: *mut lxb_dom_attr_t,
-    mut len: *mut size_t,
-) -> *const lxb_char_t {
-    if php_zend_type_core::ptr_is_absent((*attr).value.is_null()) {
-        if php_zend_type_core::ptr_is_present(len.is_null()) {
-            *len = 0 as size_t;
-        }
-        return ::core::ptr::null::<lxb_char_t>();
-    }
-    if php_zend_type_core::ptr_is_present(len.is_null()) {
-        *len = (*(*attr).value).length;
-    }
-    return (*(*attr).value).data;
-}
+use php_lexbor_helpers::lxb_dom_attr_value;
+
 static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
     [
         lxb_dom_attr_data_t {

@@ -374,14 +374,8 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn lxb_html_token_clean(mut token: *mut lxb_html_token_t) {
-    memset(
-        token as *mut ::core::ffi::c_void,
-        0 as ::core::ffi::c_int,
-        ::core::mem::size_of::<lxb_html_token_t>() as size_t,
-    );
-}
+use php_lexbor_helpers::lxb_html_token_clean;
+
 #[inline]
 unsafe extern "C" fn lxb_html_tokenizer_temp_realloc(
     mut tkz: *mut lxb_html_tokenizer_t,
