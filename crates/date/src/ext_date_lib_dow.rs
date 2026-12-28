@@ -30,15 +30,10 @@ static m_table_leap: [::core::ffi::c_int; 13] = [
     5 as ::core::ffi::c_int,
 ];
 extern "C" fn positive_mod(mut x: timelib_sll, mut y: timelib_sll) -> timelib_sll {
-    let mut tmp: timelib_sll = 0;
-    tmp = x % y;
-    if php_zend_type_core::value_is_negative(tmp) {
-        tmp += y;
-    }
-    return tmp;
+    return crate::date_core::positive_mod(x, y);
 }
 extern "C" fn century_value(mut j: timelib_sll) -> timelib_sll {
-    return 6 as timelib_sll - positive_mod(j, 4 as timelib_sll) * 2 as timelib_sll;
+    return crate::date_core::century_value(j);
 }
 unsafe fn timelib_day_of_week_ex(
     mut y: timelib_sll,
@@ -46,27 +41,7 @@ unsafe fn timelib_day_of_week_ex(
     mut d: timelib_sll,
     mut iso: ::core::ffi::c_int,
 ) -> timelib_sll {
-    let mut c1: timelib_sll = 0;
-    let mut y1: timelib_sll = 0;
-    let mut m1: timelib_sll = 0;
-    let mut dow: timelib_sll = 0;
-    c1 = century_value(positive_mod(y, 400 as timelib_sll) / 100 as timelib_sll);
-    y1 = positive_mod(y, 100 as timelib_sll);
-    m1 = (if y % 4 as timelib_sll == 0 as timelib_sll
-        && (y % 100 as timelib_sll != 0 as timelib_sll
-            || y % 400 as timelib_sll == 0 as timelib_sll)
-    {
-        m_table_leap[m as usize]
-    } else {
-        m_table_common[m as usize]
-    }) as timelib_sll;
-    dow = positive_mod(c1 + y1 + m1 + y1 / 4 as timelib_sll + d, 7 as timelib_sll);
-    if php_zend_type_core::value_is_nonzero(iso) {
-        if php_zend_type_core::value_is_zero(dow) {
-            dow = 7 as timelib_sll;
-        }
-    }
-    return dow;
+    return crate::date_core::day_of_week_ex(y, m, d, iso != 0);
 }
 #[no_mangle]
 pub unsafe extern "C" fn timelib_day_of_week(

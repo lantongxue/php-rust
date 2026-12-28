@@ -1,0 +1,126 @@
+#![forbid(unsafe_code)]
+//! Pure timelib day-of-week and solar-position arithmetic
+//! for ext/date, extracted on the pure-Rust line. The
+//! adapters keep the C ABI entry points and timelib_time
+//! handling; this kernel is the exact upstream `dow.c` /
+//! `astro.c` math (month tables, leap rule, revolution
+//! normalization, sun longitude/radius/RA/dec).
+
+const M_TABLE_COMMON: [i64; 13] = [-1, 0, 3, 3, 6, 1, 4, 6, 2, 5, 0, 3, 5];
+const M_TABLE_LEAP: [i64; 13] = [-1, 6, 2, 3, 6, 1, 4, 6, 2, 5, 0, 3, 5];
+
+pub fn positive_mod(x: i64, y: i64) -> i64 {
+    let tmp = x % y;
+    if tmp < 0 {
+        tmp + y
+    } else {
+        tmp
+    }
+}
+
+pub fn century_value(j: i64) -> i64 {
+    6 - positive_mod(j, 4) * 2
+}
+
+/// Day of week, 0 = Sunday; with `iso`, Sunday is 7.
+/// Month is 1-based and indexes the tables directly, as
+/// upstream (callers normalize first).
+pub fn day_of_week_ex(y: i64, m: i64, d: i64, iso: bool) -> i64 {
+    let c1 = century_value(positive_mod(y, 400) / 100);
+    let y1 = positive_mod(y, 100);
+    let leap = y % 4 == 0 && (y % 100 != 0 || y % 400 == 0);
+    let m1 = if leap {
+        M_TABLE_LEAP[m as usize]
+    } else {
+        M_TABLE_COMMON[m as usize]
+    };
+    let mut dow = positive_mod(c1 + y1 + m1 + y1 / 4 + d, 7);
+    if iso && dow == 0 {
+        dow = 7;
+    }
+    dow
+}
+
+const PI: f64 = 3.1415926535897932384;
+const RADEG: f64 = 180.0 / PI;
+const DEGRAD: f64 = PI / 180.0;
+const INV360: f64 = 1.0 / 360.0;
+
+/// Normalize degrees into [0, 360).
+pub fn astro_revolution(x: f64) -> f64 {
+    x - 360.0 * (x * INV360).floor()
+}
+
+/// Normalize degrees into [-180, 180).
+pub fn astro_rev180(x: f64) -> f64 {
+    x - 360.0 * (x * INV360 + 0.5).floor()
+}
+
+/// GMST0 in degrees for day count `d` (days since
+/// 2000 Jan 0.0), upstream formula verbatim.
+pub fn astro_gmst0(d: f64) -> f64 {
+    astro_revolution(180.0 + 356.0470 + 282.9404 + (0.9856002585 + 4.70935e-5) * d)
+}
+
+/// Sun ecliptic longitude (degrees, [0,360)) and distance
+/// (AU) for day count `d`.
+pub fn astro_sunpos(d: f64) -> (f64, f64) {
+    let m = astro_revolution(356.0470 + 0.9856002585 * d);
+    let w = 282.9404 + 4.70935e-5 * d;
+    let e = 0.016709 - 1.151e-9 * d;
+    let ecc_anom = m + e * RADEG * (m * DEGRAD).sin() * (1.0 + e * (m * DEGRAD).cos());
+    let x = (ecc_anom * DEGRAD).cos() - e;
+    let y = (1.0 - e * e).sqrt() * (ecc_anom * DEGRAD).sin();
+    let r = (x * x + y * y).sqrt();
+    let v = RADEG * y.atan2(x);
+    let mut lon = v + w;
+    if lon >= 360.0 {
+        lon -= 360.0;
+    }
+    (lon, r)
+}
+
+/// Sun right ascension, declination (degrees) and distance.
+pub fn astro_sun_ra_dec(d: f64) -> (f64, f64, f64) {
+    let (lon, r) = astro_sunpos(d);
+    let x = r * (lon * DEGRAD).cos();
+    let mut y = r * (lon * DEGRAD).sin();
+    let obl_ecl = 23.4393 - 3.563e-7 * d;
+    let z = y * (obl_ecl * DEGRAD).sin();
+    y *= (obl_ecl * DEGRAD).cos();
+    let ra = RADEG * y.atan2(x);
+    let dec = RADEG * z.atan2((x * x + y * y).sqrt());
+    (ra, dec, r)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn vectors() {
+        // 2026-12-29 is a Tuesday; 2000-01-01 a Saturday;
+        // 1970-01-01 a Thursday; 2024-02-29 a Thursday.
+        assert_eq!(day_of_week_ex(2026, 12, 29, false), 2);
+        assert_eq!(day_of_week_ex(2000, 1, 1, false), 6);
+        assert_eq!(day_of_week_ex(1970, 1, 1, false), 4);
+        assert_eq!(day_of_week_ex(2024, 2, 29, false), 4);
+        // 2023-01-01 Sunday: 0 plain, 7 iso.
+        assert_eq!(day_of_week_ex(2023, 1, 1, false), 0);
+        assert_eq!(day_of_week_ex(2023, 1, 1, true), 7);
+        assert_eq!(positive_mod(-1, 7), 6);
+        assert_eq!(positive_mod(8, 7), 1);
+        assert_eq!(astro_revolution(370.0), 10.0);
+        assert_eq!(astro_revolution(-10.0), 350.0);
+        assert_eq!(astro_rev180(190.0), -170.0);
+        assert_eq!(astro_rev180(-190.0), 170.0);
+        let (lon, r) = astro_sunpos(0.0);
+        assert!((0.0..360.0).contains(&lon));
+        assert!((0.98..1.02).contains(&r));
+        let (ra, dec, r2) = astro_sun_ra_dec(0.0);
+        assert_eq!(r, r2);
+        assert!((-23.5..=23.5).contains(&dec));
+        assert!((-180.0..=180.0).contains(&ra));
+        assert!((0.0..360.0).contains(&astro_gmst0(0.0)));
+    }
+}

@@ -50,42 +50,22 @@ pub const RADEG: ::core::ffi::c_double = 180.0f64 / PI;
 pub const DEGRAD: ::core::ffi::c_double = PI / 180.0f64;
 pub const INV360: ::core::ffi::c_double = 1.0f64 / 360.0f64;
 unsafe fn astro_revolution(mut x: ::core::ffi::c_double) -> ::core::ffi::c_double {
-    return x - 360.0f64 * floor(x * INV360);
+    return crate::date_core::astro_revolution(x);
 }
 unsafe fn astro_rev180(mut x: ::core::ffi::c_double) -> ::core::ffi::c_double {
-    return x - 360.0f64 * floor(x * INV360 + 0.5f64);
+    return crate::date_core::astro_rev180(x);
 }
 unsafe fn astro_GMST0(mut d: ::core::ffi::c_double) -> ::core::ffi::c_double {
-    let mut sidtim0: ::core::ffi::c_double = 0.;
-    sidtim0 = astro_revolution(
-        180.0f64 + 356.0470f64 + 282.9404f64 + (0.9856002585f64 + 4.70935E-5f64) * d,
-    );
-    return sidtim0;
+    return crate::date_core::astro_gmst0(d);
 }
 unsafe fn astro_sunpos(
     mut d: ::core::ffi::c_double,
     mut lon: *mut ::core::ffi::c_double,
     mut r: *mut ::core::ffi::c_double,
 ) {
-    let mut M: ::core::ffi::c_double = 0.;
-    let mut w: ::core::ffi::c_double = 0.;
-    let mut e: ::core::ffi::c_double = 0.;
-    let mut E: ::core::ffi::c_double = 0.;
-    let mut x: ::core::ffi::c_double = 0.;
-    let mut y: ::core::ffi::c_double = 0.;
-    let mut v: ::core::ffi::c_double = 0.;
-    M = astro_revolution(356.0470f64 + 0.9856002585f64 * d);
-    w = 282.9404f64 + 4.70935E-5f64 * d;
-    e = 0.016709f64 - 1.151E-9f64 * d;
-    E = M + e * RADEG * sin(M * DEGRAD) * (1.0f64 + e * cos(M * DEGRAD));
-    x = cos(E * DEGRAD) - e;
-    y = sqrt(1.0f64 - e * e) * sin(E * DEGRAD);
-    *r = sqrt(x * x + y * y);
-    v = RADEG * atan2(y, x);
-    *lon = v + w;
-    if *lon >= 360.0f64 {
-        *lon -= 360.0f64;
-    }
+    let (lon_v, r_v) = crate::date_core::astro_sunpos(d);
+    *lon = lon_v;
+    *r = r_v;
 }
 unsafe fn astro_sun_RA_dec(
     mut d: ::core::ffi::c_double,
@@ -93,19 +73,10 @@ unsafe fn astro_sun_RA_dec(
     mut dec: *mut ::core::ffi::c_double,
     mut r: *mut ::core::ffi::c_double,
 ) {
-    let mut lon: ::core::ffi::c_double = 0.;
-    let mut obl_ecl: ::core::ffi::c_double = 0.;
-    let mut x: ::core::ffi::c_double = 0.;
-    let mut y: ::core::ffi::c_double = 0.;
-    let mut z: ::core::ffi::c_double = 0.;
-    astro_sunpos(d, &raw mut lon, r);
-    x = *r * cos(lon * DEGRAD);
-    y = *r * sin(lon * DEGRAD);
-    obl_ecl = 23.4393f64 - 3.563E-7f64 * d;
-    z = y * sin(obl_ecl * DEGRAD);
-    y = y * cos(obl_ecl * DEGRAD);
-    *RA = RADEG * atan2(y, x);
-    *dec = RADEG * atan2(z, sqrt(x * x + y * y));
+    let (ra_v, dec_v, r_v) = crate::date_core::astro_sun_ra_dec(d);
+    *RA = ra_v;
+    *dec = dec_v;
+    *r = r_v;
 }
 #[no_mangle]
 pub unsafe extern "C" fn timelib_astro_rise_set_altitude(
