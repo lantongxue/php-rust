@@ -597,44 +597,16 @@ unsafe extern "C" fn zend_accel_blacklist_loadone(
         let mut path_dup: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
         let mut pbuf: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
         path_length = strlen(&raw mut buf as *mut ::core::ffi::c_char) as ::core::ffi::c_int;
-        if path_length > 0 as ::core::ffi::c_int
-            && buf[(path_length - 1 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
-                == '\n' as i32
-        {
-            path_length -= 1;
-            buf[path_length as usize] = 0 as ::core::ffi::c_char;
-            if path_length > 0 as ::core::ffi::c_int
-                && buf[(path_length - 1 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
-                    == '\r' as i32
-            {
-                path_length -= 1;
-                buf[path_length as usize] = 0 as ::core::ffi::c_char;
-            }
-        }
-        pbuf = (&raw mut buf as *mut ::core::ffi::c_char).offset(0 as ::core::ffi::c_int as isize)
-            as *mut ::core::ffi::c_char;
-        while *pbuf as ::core::ffi::c_int == '\r' as i32 {
-            let fresh5 = pbuf;
-            pbuf = pbuf.offset(1);
-            *fresh5 = 0 as ::core::ffi::c_char;
-            path_length -= 1;
-        }
-        if path_length > 0 as ::core::ffi::c_int
-            && *pbuf.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '"' as i32
-            && *pbuf.offset((path_length - 1 as ::core::ffi::c_int) as isize) as ::core::ffi::c_int
-                == '"' as i32
-        {
-            let fresh6 = pbuf;
-            pbuf = pbuf.offset(1);
-            *fresh6 = 0 as ::core::ffi::c_char;
-            path_length -= 2 as ::core::ffi::c_int;
-        }
-        if path_length <= 0 as ::core::ffi::c_int {
+        let line = ::core::slice::from_raw_parts(
+            &raw const buf as *const u8,
+            path_length as usize,
+        );
+        let Some((start, len)) = crate::opcache_core::blacklist_line_range(line)
+        else {
             continue;
-        }
-        if *pbuf.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == ';' as i32 {
-            continue;
-        }
+        };
+        pbuf = (&raw mut buf as *mut ::core::ffi::c_char).offset(start as isize);
+        path_length = len as ::core::ffi::c_int;
         path_dup = zend_strndup(pbuf, path_length as size_t);
         if php_zend_type_core::ptr_is_present(blacklist_path.is_null()) {
             expand_filepath_ex(

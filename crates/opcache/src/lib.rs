@@ -13,6 +13,7 @@
 //! existing paths keep working and main-line merges stay
 //! small.
 
+pub mod opcache_core;
 pub mod valist;
 pub mod zend_alloc;
 pub mod zend_API {
