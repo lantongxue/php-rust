@@ -257,7 +257,7 @@ pub unsafe extern "C" fn PHP_RIPEMD128Update(
         return;
     }
     // Zend supplies a valid input range disjoint from the live context.
-    let bytes = unsafe { ::core::slice::from_raw_parts(input, input_len) };
+    let bytes = { ::core::slice::from_raw_parts(input, input_len) };
     unsafe { (&mut *context).update(bytes) };
 }
 #[no_mangle]
@@ -306,7 +306,7 @@ pub unsafe extern "C" fn PHP_RIPEMD160Update(
         return;
     }
     // Zend supplies a valid input range disjoint from the live context.
-    let bytes = unsafe { ::core::slice::from_raw_parts(input, input_len) };
+    let bytes = { ::core::slice::from_raw_parts(input, input_len) };
     unsafe { (&mut *context).update(bytes) };
 }
 #[no_mangle]
@@ -355,7 +355,7 @@ pub unsafe extern "C" fn PHP_RIPEMD256Update(
         return;
     }
     // Zend supplies a valid input range disjoint from the live context.
-    let bytes = unsafe { ::core::slice::from_raw_parts(input, input_len) };
+    let bytes = { ::core::slice::from_raw_parts(input, input_len) };
     unsafe { (&mut *context).update(bytes) };
 }
 #[no_mangle]
@@ -404,7 +404,7 @@ pub unsafe extern "C" fn PHP_RIPEMD320Update(
         return;
     }
     // Zend supplies a valid input range disjoint from the live context.
-    let bytes = unsafe { ::core::slice::from_raw_parts(input, input_len) };
+    let bytes = { ::core::slice::from_raw_parts(input, input_len) };
     unsafe { (&mut *context).update(bytes) };
 }
 #[no_mangle]

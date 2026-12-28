@@ -1256,7 +1256,7 @@ pub const LOG_LOCAL5: ::core::ffi::c_int = (21 as ::core::ffi::c_int) << 3 as ::
 pub const LOG_LOCAL6: ::core::ffi::c_int = (22 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int;
 pub const LOG_LOCAL7: ::core::ffi::c_int = (23 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int;
 #[no_mangle]
-pub static mut php_register_internal_extensions_func: php_zend_layout::OptExternFn0<::core::ffi::c_int> = unsafe {
+pub static mut php_register_internal_extensions_func: php_zend_layout::OptExternFn0<::core::ffi::c_int> = {
     Some(php_register_internal_extensions)
 };
 #[no_mangle]

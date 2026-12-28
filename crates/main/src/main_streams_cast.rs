@@ -397,7 +397,7 @@ unsafe extern "C" fn stream_cookie_closer(
             | 8 as ::core::ffi::c_int,
     );
 }
-static mut stream_cookie_functions: cookie_io_functions_t = unsafe {
+static mut stream_cookie_functions: cookie_io_functions_t = {
     _IO_cookie_io_functions_t {
         read: Some(
             stream_cookie_reader

@@ -379,7 +379,7 @@ static mut mbfl_encoding_utf16_aliases: [*const ::core::ffi::c_char; 2] = [
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
 #[no_mangle]
-pub static mut mbfl_encoding_utf16: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_utf16: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_utf16,
         name: b"UTF-16\0" as *const u8 as *const ::core::ffi::c_char,
@@ -405,7 +405,7 @@ pub static mut mbfl_encoding_utf16: mbfl_encoding = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_utf16be: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_utf16be: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_utf16be,
         name: b"UTF-16BE\0" as *const u8 as *const ::core::ffi::c_char,
@@ -432,7 +432,7 @@ pub static mut mbfl_encoding_utf16be: mbfl_encoding = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_utf16le: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_utf16le: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_utf16le,
         name: b"UTF-16LE\0" as *const u8 as *const ::core::ffi::c_char,
@@ -459,7 +459,7 @@ pub static mut mbfl_encoding_utf16le: mbfl_encoding = unsafe {
     }
 };
 #[no_mangle]
-pub static mut vtbl_utf16_wchar: mbfl_convert_vtbl = unsafe {
+pub static mut vtbl_utf16_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_utf16,
         to: mbfl_no_encoding_wchar,
@@ -479,7 +479,7 @@ pub static mut vtbl_utf16_wchar: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut vtbl_wchar_utf16: mbfl_convert_vtbl = unsafe {
+pub static mut vtbl_wchar_utf16: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_utf16,
@@ -499,7 +499,7 @@ pub static mut vtbl_wchar_utf16: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut vtbl_utf16be_wchar: mbfl_convert_vtbl = unsafe {
+pub static mut vtbl_utf16be_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_utf16be,
         to: mbfl_no_encoding_wchar,
@@ -519,7 +519,7 @@ pub static mut vtbl_utf16be_wchar: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut vtbl_wchar_utf16be: mbfl_convert_vtbl = unsafe {
+pub static mut vtbl_wchar_utf16be: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_utf16be,
@@ -539,7 +539,7 @@ pub static mut vtbl_wchar_utf16be: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut vtbl_utf16le_wchar: mbfl_convert_vtbl = unsafe {
+pub static mut vtbl_utf16le_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_utf16le,
         to: mbfl_no_encoding_wchar,
@@ -559,7 +559,7 @@ pub static mut vtbl_utf16le_wchar: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut vtbl_wchar_utf16le: mbfl_convert_vtbl = unsafe {
+pub static mut vtbl_wchar_utf16le: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_utf16le,

@@ -1461,7 +1461,7 @@ pub unsafe extern "C" fn mysqlnd_mysqlnd_upsert_status_set_affected_rows_to_erro
     (*upsert_status).affected_rows = !(0 as ::core::ffi::c_int) as uint64_t;
 }
 #[no_mangle]
-pub static mut mysqlnd_mysqlnd_upsert_status_methods: st_mysqlnd_upsert_status_methods = unsafe {
+pub static mut mysqlnd_mysqlnd_upsert_status_methods: st_mysqlnd_upsert_status_methods = {
     st_mysqlnd_upsert_status_methods {
         reset: Some(
             mysqlnd_mysqlnd_upsert_status_reset_pub
@@ -1553,7 +1553,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_error_info_set_client_error_pub(
     };
 }
 #[no_mangle]
-pub static mut mysqlnd_mysqlnd_error_info_methods: st_mysqlnd_error_info_methods = unsafe {
+pub static mut mysqlnd_mysqlnd_error_info_methods: st_mysqlnd_error_info_methods = {
     st_mysqlnd_error_info_methods {
         reset: Some(
             mysqlnd_mysqlnd_error_info_reset_pub
@@ -1613,7 +1613,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_connection_state_set_pub(
     (*state_struct).state = state;
 }
 #[no_mangle]
-pub static mut mysqlnd_mysqlnd_connection_state_methods: st_mysqlnd_connection_state_methods = unsafe {
+pub static mut mysqlnd_mysqlnd_connection_state_methods: st_mysqlnd_connection_state_methods = {
     st_mysqlnd_connection_state_methods {
         get: Some(
             mysqlnd_mysqlnd_connection_state_get_pub
@@ -4451,7 +4451,7 @@ pub unsafe extern "C" fn mysqlnd_mysqlnd_conn_data_stmt_init_pub(
     return ret;
 }
 #[no_mangle]
-pub static mut mysqlnd_mysqlnd_conn_data_methods: st_mysqlnd_conn_data_methods = unsafe {
+pub static mut mysqlnd_mysqlnd_conn_data_methods: st_mysqlnd_conn_data_methods = {
     st_mysqlnd_conn_data_methods {
         connect: Some(
             mysqlnd_mysqlnd_conn_data_connect_pub
@@ -4779,7 +4779,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_conn_close_pub(
     return ret;
 }
 #[no_mangle]
-pub static mut mysqlnd_mysqlnd_conn_methods: st_mysqlnd_conn_methods = unsafe {
+pub static mut mysqlnd_mysqlnd_conn_methods: st_mysqlnd_conn_methods = {
     st_mysqlnd_conn_methods {
         connect: Some(
             mysqlnd_mysqlnd_conn_connect_pub

@@ -244,7 +244,7 @@ pub unsafe extern "C" fn PHP_TIGERUpdate(
         return;
     }
     // Zend supplies a valid input range disjoint from the live context.
-    let bytes = unsafe { ::core::slice::from_raw_parts(input, len) };
+    let bytes = { ::core::slice::from_raw_parts(input, len) };
     unsafe { (&mut *context).update(bytes) };
 }
 #[no_mangle]

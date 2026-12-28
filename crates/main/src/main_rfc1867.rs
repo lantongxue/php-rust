@@ -719,13 +719,13 @@ static mut php_rfc1867_encoding_translation: php_rfc1867_encoding_translation_t 
     unsafe { Some(dummy_encoding_translation) };
 static mut php_rfc1867_get_detect_order: php_rfc1867_get_detect_order_t = None;
 static mut php_rfc1867_set_input_encoding: php_rfc1867_set_input_encoding_t = None;
-static mut php_rfc1867_getword: php_rfc1867_getword_t = unsafe {
+static mut php_rfc1867_getword: php_rfc1867_getword_t = {
     Some(
         php_ap_getword
            ,
     )
 };
-static mut php_rfc1867_getword_conf: php_rfc1867_getword_conf_t = unsafe {
+static mut php_rfc1867_getword_conf: php_rfc1867_getword_conf_t = {
     Some(
         php_ap_getword_conf
            ,

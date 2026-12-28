@@ -79,7 +79,7 @@ pub unsafe extern "C" fn KeccakP1600_AddBytes(
     // Snapshot both inputs before writing state; the algorithm receives no
     // references into caller-owned storage. Neither address needs alignment.
     let p = state.cast::<[u64; 25]>();
-    let mut lanes = unsafe { p.read_unaligned() };
+    let mut lanes = { p.read_unaligned() };
     let mut input = [0u8; 200];
     unsafe { std::ptr::copy_nonoverlapping(data, input.as_mut_ptr(), len) };
     if php_hash_algorithms::keccak::add_bytes(&mut lanes, offset as usize, &input[..len]) {
@@ -141,7 +141,7 @@ pub unsafe extern "C" fn KeccakP1600_OverwriteWithZeroes(
         return;
     }
     let p = state.cast::<[u64; 25]>();
-    let mut lanes = unsafe { p.read_unaligned() };
+    let mut lanes = { p.read_unaligned() };
     if php_hash_algorithms::keccak::zero_prefix(&mut lanes, byteCount as usize) {
         unsafe { p.write_unaligned(lanes) };
     }
@@ -157,7 +157,7 @@ pub unsafe extern "C" fn KeccakP1600_Permute_Nrounds(
     }
     // Callers supply 200 initialized bytes in PHP's lane representation.
     let lane_state = state.cast::<[u64; 25]>();
-    let mut lanes = unsafe { lane_state.read_unaligned() };
+    let mut lanes = { lane_state.read_unaligned() };
     if php_hash_algorithms::keccak::permute_n_complemented(&mut lanes, rounds as usize) {
         unsafe { lane_state.write_unaligned(lanes) };
     }
@@ -166,7 +166,7 @@ pub unsafe extern "C" fn KeccakP1600_Permute_Nrounds(
 pub unsafe extern "C" fn KeccakP1600_Permute_24rounds(state: *mut ::core::ffi::c_void) {
     // The callers provide 200 initialized bytes in the PHP lane representation.
     let lane_state = state.cast::<[u64; 25]>();
-    let mut lanes = unsafe { lane_state.read_unaligned() };
+    let mut lanes = { lane_state.read_unaligned() };
     php_hash_algorithms::keccak::permute_complemented(&mut lanes);
     unsafe { lane_state.write_unaligned(lanes); }
 }
@@ -210,7 +210,7 @@ pub unsafe extern "C" fn KeccakP1600_ExtractBytes(
     }
     let len = length as usize;
     // Snapshot first: no shared Rust reference to state survives the write.
-    let lanes = unsafe { state.cast::<[u64; 25]>().read_unaligned() };
+    let lanes = { state.cast::<[u64; 25]>().read_unaligned() };
     let mut output = [0u8; 200];
     if php_hash_algorithms::keccak::extract_bytes(&lanes, offset as usize, &mut output[..len]) {
         unsafe { std::ptr::copy_nonoverlapping(output.as_ptr(), data, len) };
@@ -255,7 +255,7 @@ pub unsafe extern "C" fn KeccakP1600_ExtractAndAddBytes(
     let len = length as usize;
     // Copy caller buffers independently before writing, including when input
     // and output are the same buffer. No Rust references alias caller memory.
-    let lanes = unsafe { state.cast::<[u64; 25]>().read_unaligned() };
+    let lanes = { state.cast::<[u64; 25]>().read_unaligned() };
     let mut bytes = [0u8; 200];
     unsafe { std::ptr::copy_nonoverlapping(input, bytes.as_mut_ptr(), len) };
     if php_hash_algorithms::keccak::extract_xor(&lanes, offset as usize, &mut bytes[..len]) {
@@ -277,8 +277,8 @@ pub unsafe extern "C" fn KeccakF1600_FastLoop_Absorb(
     }
     // Keep the complemented state layout and borrow only the caller's input.
     let lane_state = state.cast::<[u64; 25]>();
-    let mut lanes = unsafe { lane_state.read_unaligned() };
-    let input = unsafe { ::core::slice::from_raw_parts(data, data_len) };
+    let mut lanes = { lane_state.read_unaligned() };
+    let input = { ::core::slice::from_raw_parts(data, data_len) };
     let consumed = php_hash_algorithms::keccak::absorb_complemented(&mut lanes, lane_count, input);
     unsafe { lane_state.write_unaligned(lanes); }
     consumed

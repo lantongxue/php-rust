@@ -286,7 +286,7 @@ pub unsafe extern "C" fn PHP_MD4Update(
         return;
     }
     // Zend supplies a valid input range disjoint from the live context.
-    let bytes = unsafe { ::core::slice::from_raw_parts(input, input_len) };
+    let bytes = { ::core::slice::from_raw_parts(input, input_len) };
     unsafe { (&mut *context).update(bytes) };
 }
 
@@ -295,7 +295,7 @@ pub unsafe extern "C" fn PHP_MD4Final(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_MD4_CTX,
 ) {
-    let output = unsafe { (&mut *context).finalize_and_clear() };
+    let output = { (&mut *context).finalize_and_clear() };
     // Zend reserves 16 output bytes.
     unsafe { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
 }
@@ -315,7 +315,7 @@ pub unsafe extern "C" fn PHP_MD2Update(
         return;
     }
     // Zend supplies a live context and a disjoint readable input range.
-    let bytes = unsafe { ::core::slice::from_raw_parts(input, input_len) };
+    let bytes = { ::core::slice::from_raw_parts(input, input_len) };
     unsafe { (&mut *context).update(bytes) };
 }
 
@@ -324,7 +324,7 @@ pub unsafe extern "C" fn PHP_MD2Final(
     output: *mut ::core::ffi::c_uchar,
     context: *mut PHP_MD2_CTX,
 ) {
-    let digest = unsafe { (&mut *context).finalize() };
+    let digest = { (&mut *context).finalize() };
     // Zend reserves 16 bytes for the digest.
     unsafe { ::core::ptr::copy_nonoverlapping(digest.as_ptr(), output, digest.len()) };
 }

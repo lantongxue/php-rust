@@ -107,7 +107,7 @@ pub unsafe extern "C" fn KeccakWidth1600_SpongeAbsorb(
     data: *const ::core::ffi::c_uchar,
     data_byte_len: size_t,
 ) -> ::core::ffi::c_int {
-    let instance = unsafe { &mut *instance };
+    let instance = { &mut *instance };
     if php_zend_type_core::value_is_nonzero(instance.squeezing) {
         return 1;
     }
@@ -136,7 +136,7 @@ pub unsafe extern "C" fn KeccakWidth1600_SpongeAbsorbLastFewBits(
     if php_zend_type_core::value_is_zero(suffix) {
         return 1;
     }
-    let instance = unsafe { &mut *instance };
+    let instance = { &mut *instance };
     if php_zend_type_core::value_is_nonzero(instance.squeezing) || !php_hash_algorithms::keccak::sponge24_pad(
         &mut instance.state,
         instance.rate,
@@ -156,7 +156,7 @@ pub unsafe extern "C" fn KeccakWidth1600_SpongeSqueeze(
     data: *mut ::core::ffi::c_uchar,
     data_byte_len: size_t,
 ) -> ::core::ffi::c_int {
-    let instance = unsafe { &mut *instance };
+    let instance = { &mut *instance };
     let output = if php_zend_type_core::value_is_zero(data_byte_len) {
         &mut []
     } else {
@@ -263,7 +263,7 @@ pub unsafe extern "C" fn KeccakWidth1600_12rounds_SpongeAbsorb(
     data: *const ::core::ffi::c_uchar,
     data_byte_len: size_t,
 ) -> ::core::ffi::c_int {
-    let instance = unsafe { &mut *instance };
+    let instance = { &mut *instance };
     if php_zend_type_core::value_is_nonzero(instance.squeezing) {
         return 1;
     }
@@ -292,7 +292,7 @@ pub unsafe extern "C" fn KeccakWidth1600_12rounds_SpongeAbsorbLastFewBits(
     if php_zend_type_core::value_is_zero(suffix) {
         return 1;
     }
-    let instance = unsafe { &mut *instance };
+    let instance = { &mut *instance };
     if php_zend_type_core::value_is_nonzero(instance.squeezing) || !php_hash_algorithms::keccak::sponge12_pad(
         &mut instance.state,
         instance.rate,
@@ -312,7 +312,7 @@ pub unsafe extern "C" fn KeccakWidth1600_12rounds_SpongeSqueeze(
     data: *mut ::core::ffi::c_uchar,
     data_byte_len: size_t,
 ) -> ::core::ffi::c_int {
-    let instance = unsafe { &mut *instance };
+    let instance = { &mut *instance };
     let output = if php_zend_type_core::value_is_zero(data_byte_len) {
         &mut []
     } else {

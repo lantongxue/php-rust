@@ -180,7 +180,7 @@ unsafe extern "C" fn mb_convert_buf_add4(
     return out;
 }
 #[no_mangle]
-pub static mut mbfl_encoding_base64: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_base64: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_base64,
         name: b"BASE64\0" as *const u8 as *const ::core::ffi::c_char,
@@ -204,7 +204,7 @@ pub static mut mbfl_encoding_base64: mbfl_encoding = unsafe {
     }
 };
 #[no_mangle]
-pub static mut vtbl_8bit_b64: mbfl_convert_vtbl = unsafe {
+pub static mut vtbl_8bit_b64: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_8bit,
         to: mbfl_no_encoding_base64,
@@ -224,7 +224,7 @@ pub static mut vtbl_8bit_b64: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut vtbl_b64_8bit: mbfl_convert_vtbl = unsafe {
+pub static mut vtbl_b64_8bit: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_base64,
         to: mbfl_no_encoding_8bit,

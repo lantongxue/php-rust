@@ -1719,7 +1719,7 @@ unsafe extern "C" fn php_stdiop_set_option(
     };
 }
 #[no_mangle]
-pub static mut php_stream_stdio_ops: php_stream_ops = unsafe {
+pub static mut php_stream_stdio_ops: php_stream_ops = {
     _php_stream_ops {
         write: Some(
             php_stdiop_write
@@ -1798,7 +1798,7 @@ unsafe extern "C" fn php_plain_files_dirstream_rewind(
     rewinddir((*stream).abstract_0 as *mut DIR);
     return 0 as ::core::ffi::c_int;
 }
-static mut php_plain_files_dirstream_ops: php_stream_ops = unsafe {
+static mut php_plain_files_dirstream_ops: php_stream_ops = {
     _php_stream_ops {
         write: None,
         read: Some(
@@ -2607,7 +2607,7 @@ unsafe extern "C" fn php_plain_files_metadata(
     );
     return 1 as ::core::ffi::c_int;
 }
-static mut php_plain_files_wrapper_ops: php_stream_wrapper_ops = unsafe {
+static mut php_plain_files_wrapper_ops: php_stream_wrapper_ops = {
     _php_stream_wrapper_ops {
         stream_opener: Some(
             php_plain_files_stream_opener
@@ -2647,7 +2647,7 @@ static mut php_plain_files_wrapper_ops: php_stream_wrapper_ops = unsafe {
     }
 };
 #[no_mangle]
-pub static mut php_plain_files_wrapper: php_stream_wrapper = unsafe {
+pub static mut php_plain_files_wrapper: php_stream_wrapper = {
     _php_stream_wrapper {
         wops: &raw const php_plain_files_wrapper_ops,
         abstract_0: NULL,

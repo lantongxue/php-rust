@@ -488,7 +488,7 @@ static mut mysqlnd_pememdup_name: [::core::ffi::c_char; 18] = { const __S: &[u8;
 static mut mysqlnd_pestrndup_name: [::core::ffi::c_char; 19] = { const __S: &[u8; 19] = b"_mysqlnd_pestrndup\0"; let mut __a = [0 as ::core::ffi::c_char; 19]; let mut __i = 0usize; while __i < 19 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 static mut mysqlnd_pestrdup_name: [::core::ffi::c_char; 18] = { const __S: &[u8; 18] = b"_mysqlnd_pestrdup\0"; let mut __a = [0 as ::core::ffi::c_char; 18]; let mut __i = 0usize; while __i < 18 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
-pub static mut mysqlnd_debug_std_no_trace_funcs: [*const ::core::ffi::c_char; 12] = unsafe {
+pub static mut mysqlnd_debug_std_no_trace_funcs: [*const ::core::ffi::c_char; 12] = {
     [
         &raw const mysqlnd_emalloc_name as *const ::core::ffi::c_char,
         &raw const mysqlnd_ecalloc_name as *const ::core::ffi::c_char,
@@ -3323,7 +3323,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
     };
 }
 #[no_mangle]
-pub static mut mysqlnd_allocator: st_mysqlnd_allocator_methods = unsafe {
+pub static mut mysqlnd_allocator: st_mysqlnd_allocator_methods = {
     st_mysqlnd_allocator_methods {
         m_emalloc: Some(
             _mysqlnd_emalloc,

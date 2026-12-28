@@ -157,7 +157,7 @@ static mut mbfl_encoding_qprint_aliases: [*const ::core::ffi::c_char; 2] = [
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
 #[no_mangle]
-pub static mut mbfl_encoding_qprint: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_qprint: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_qprint,
         name: b"Quoted-Printable\0" as *const u8 as *const ::core::ffi::c_char,
@@ -180,7 +180,7 @@ pub static mut mbfl_encoding_qprint: mbfl_encoding = unsafe {
     }
 };
 #[no_mangle]
-pub static mut vtbl_8bit_qprint: mbfl_convert_vtbl = unsafe {
+pub static mut vtbl_8bit_qprint: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_8bit,
         to: mbfl_no_encoding_qprint,
@@ -200,7 +200,7 @@ pub static mut vtbl_8bit_qprint: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut vtbl_qprint_8bit: mbfl_convert_vtbl = unsafe {
+pub static mut vtbl_qprint_8bit: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_qprint,
         to: mbfl_no_encoding_8bit,

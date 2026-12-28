@@ -1189,7 +1189,7 @@ use php_zend_helpers::DBG_INF_FMT;
 use php_zend_helpers::DBG_ENTER;
 
 static mut mysqlnd_library_initted: bool = FALSE != 0;
-static mut mysqlnd_plugin_core: st_mysqlnd_plugin_core = unsafe {
+static mut mysqlnd_plugin_core: st_mysqlnd_plugin_core = {
     st_mysqlnd_plugin_core {
         plugin_header: st_mysqlnd_plugin_header {
             plugin_api_version: MYSQLND_PLUGIN_API_VERSION as ::core::ffi::c_uint,
@@ -1548,7 +1548,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_object_factory_get_protocol_payload_decoder
     return ret;
 }
 #[no_mangle]
-pub static mut mysqlnd_mysqlnd_object_factory_methods: st_mysqlnd_object_factory_methods = unsafe {
+pub static mut mysqlnd_mysqlnd_object_factory_methods: st_mysqlnd_object_factory_methods = {
     st_mysqlnd_object_factory_methods {
         get_connection: Some(
             mysqlnd_mysqlnd_object_factory_get_connection_pub

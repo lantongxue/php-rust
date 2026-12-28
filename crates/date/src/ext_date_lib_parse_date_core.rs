@@ -9655,7 +9655,7 @@ static mut default_format_map: [timelib_format_specifier; 47] = [
         code: TIMELIB_FORMAT_END,
     },
 ];
-static mut default_format_config: timelib_format_config = unsafe {
+static mut default_format_config: timelib_format_config = {
     _timelib_format_config {
         format_map: &raw const default_format_map as *const timelib_format_specifier,
         prefix_char: '\0' as i32 as ::core::ffi::c_char,

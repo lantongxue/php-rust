@@ -134,7 +134,7 @@ static mut mbfl_encoding_pass_aliases: [*const ::core::ffi::c_char; 2] = [
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
 #[no_mangle]
-pub static mut mbfl_encoding_pass: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_pass: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_pass,
         name: b"pass\0" as *const u8 as *const ::core::ffi::c_char,
@@ -151,7 +151,7 @@ pub static mut mbfl_encoding_pass: mbfl_encoding = unsafe {
     }
 };
 #[no_mangle]
-pub static mut vtbl_pass: mbfl_convert_vtbl = unsafe {
+pub static mut vtbl_pass: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_pass,
         to: mbfl_no_encoding_pass,

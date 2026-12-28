@@ -1431,7 +1431,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_res_meta_field_seek_pub(
     (*meta).current_field = field_offset as ::core::ffi::c_uint;
     return return_value;
 }
-static mut mysqlnd_mysqlnd_res_meta_methods: st_mysqlnd_res_meta_methods = unsafe {
+static mut mysqlnd_mysqlnd_res_meta_methods: st_mysqlnd_res_meta_methods = {
     st_mysqlnd_res_meta_methods {
         fetch_field: Some(
             mysqlnd_mysqlnd_res_meta_fetch_field_pub

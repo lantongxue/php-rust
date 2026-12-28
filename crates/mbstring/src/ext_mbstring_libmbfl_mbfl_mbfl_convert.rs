@@ -474,7 +474,7 @@ static mut mbfl_hexchar_table: [::core::ffi::c_char; 16] = [
     0x45 as ::core::ffi::c_int as ::core::ffi::c_char,
     0x46 as ::core::ffi::c_int as ::core::ffi::c_char,
 ];
-static mut mbfl_special_filter_list: [*const mbfl_convert_vtbl; 7] = unsafe {
+static mut mbfl_special_filter_list: [*const mbfl_convert_vtbl; 7] = {
     [
         &raw const vtbl_8bit_b64,
         &raw const vtbl_b64_8bit,

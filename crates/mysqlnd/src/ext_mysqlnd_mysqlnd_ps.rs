@@ -4483,7 +4483,7 @@ pub unsafe extern "C" fn mysqlnd_mysqlnd_stmt_free_result_bind_pub(
     }
 }
 #[no_mangle]
-pub static mut mysqlnd_mysqlnd_stmt_methods: st_mysqlnd_stmt_methods = unsafe {
+pub static mut mysqlnd_mysqlnd_stmt_methods: st_mysqlnd_stmt_methods = {
     st_mysqlnd_stmt_methods {
         prepare: Some(
             mysqlnd_mysqlnd_stmt_prepare_pub

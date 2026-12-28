@@ -171,7 +171,7 @@ use php_zend_helpers::mb_convert_buf_add3;
 use php_zend_helpers::mb_convert_buf_add4;
 
 #[no_mangle]
-pub static mut mbfl_encoding_uuencode: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_uuencode: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_uuencode,
         name: b"UUENCODE\0" as *const u8 as *const ::core::ffi::c_char,
@@ -195,7 +195,7 @@ pub static mut mbfl_encoding_uuencode: mbfl_encoding = unsafe {
     }
 };
 #[no_mangle]
-pub static mut vtbl_uuencode_8bit: mbfl_convert_vtbl = unsafe {
+pub static mut vtbl_uuencode_8bit: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_uuencode,
         to: mbfl_no_encoding_8bit,

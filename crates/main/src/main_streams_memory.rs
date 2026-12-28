@@ -766,7 +766,7 @@ unsafe extern "C" fn php_stream_memory_set_option(
     return PHP_STREAM_OPTION_RETURN_NOTIMPL;
 }
 #[no_mangle]
-pub static mut php_stream_memory_ops: php_stream_ops = unsafe {
+pub static mut php_stream_memory_ops: php_stream_ops = {
     _php_stream_ops {
         write: Some(
             php_stream_memory_write
@@ -1128,7 +1128,7 @@ unsafe extern "C" fn php_stream_temp_set_option(
     };
 }
 #[no_mangle]
-pub static mut php_stream_temp_ops: php_stream_ops = unsafe {
+pub static mut php_stream_temp_ops: php_stream_ops = {
     _php_stream_ops {
         write: Some(
             php_stream_temp_write
@@ -1226,7 +1226,7 @@ pub unsafe extern "C" fn _php_stream_temp_open(
     return stream;
 }
 #[no_mangle]
-pub static mut php_stream_rfc2397_ops: php_stream_ops = unsafe {
+pub static mut php_stream_rfc2397_ops: php_stream_ops = {
     _php_stream_ops {
         write: None,
         read: Some(
@@ -1542,7 +1542,7 @@ unsafe extern "C" fn php_stream_url_wrap_rfc2397(
     return stream;
 }
 #[no_mangle]
-pub static mut php_stream_rfc2397_wops: php_stream_wrapper_ops = unsafe {
+pub static mut php_stream_rfc2397_wops: php_stream_wrapper_ops = {
     _php_stream_wrapper_ops {
         stream_opener: Some(
             php_stream_url_wrap_rfc2397
@@ -1561,7 +1561,7 @@ pub static mut php_stream_rfc2397_wops: php_stream_wrapper_ops = unsafe {
     }
 };
 #[no_mangle]
-pub static mut php_stream_rfc2397_wrapper: php_stream_wrapper = unsafe {
+pub static mut php_stream_rfc2397_wrapper: php_stream_wrapper = {
     _php_stream_wrapper {
         wops: &raw const php_stream_rfc2397_wops,
         abstract_0: NULL_0,

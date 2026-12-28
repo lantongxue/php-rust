@@ -214,7 +214,7 @@ pub type flush_function_t = php_zend_layout::FlushFunctionT;
 pub type output_function_t = php_zend_layout::OutputFunctionT;
 pub type filter_flush_t = php_zend_layout::FilterFlushT<mbfl_convert_filter>;
 pub type mbfl_convert_filter = _mbfl_convert_filter;
-static mut mbfl_encoding_ptr_list: [*const mbfl_encoding; 80] = unsafe {
+static mut mbfl_encoding_ptr_list: [*const mbfl_encoding; 80] = {
     [
         &raw const mbfl_encoding_base64,
         &raw const mbfl_encoding_uuencode,

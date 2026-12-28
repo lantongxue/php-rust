@@ -1543,7 +1543,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_set_mode_pub(
     }
 }
 #[no_mangle]
-pub static mut mysqlnd_mysqlnd_debug_methods: st_mysqlnd_debug_methods = unsafe {
+pub static mut mysqlnd_mysqlnd_debug_methods: st_mysqlnd_debug_methods = {
     st_mysqlnd_debug_methods {
         open: Some(
             mysqlnd_mysqlnd_debug_open_pub
@@ -1618,7 +1618,7 @@ pub unsafe extern "C" fn mysqlnd_debug_init(
 }
 #[no_mangle]
 pub unsafe extern "C" fn mysqlnd_debug(mut mode: *const ::core::ffi::c_char) {}
-static mut mysqlnd_plugin_trace_log_plugin: st_mysqlnd_plugin_trace_log = unsafe {
+static mut mysqlnd_plugin_trace_log_plugin: st_mysqlnd_plugin_trace_log = {
     st_mysqlnd_plugin_trace_log {
         plugin_header: st_mysqlnd_plugin_header {
             plugin_api_version: MYSQLND_PLUGIN_API_VERSION as ::core::ffi::c_uint,

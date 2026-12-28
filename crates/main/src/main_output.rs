@@ -736,7 +736,7 @@ unsafe extern "C" fn php_output_stderr(
     );
     return str_len;
 }
-pub static mut php_output_direct: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, size_t, size_t> = unsafe {
+pub static mut php_output_direct: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, size_t, size_t> = {
     Some(php_output_stderr)
 };
 unsafe extern "C" fn php_output_header() {

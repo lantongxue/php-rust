@@ -5047,7 +5047,7 @@ unsafe extern "C" fn date_period_it_rewind(mut iter: *mut zend_object_iterator) 
     }
     date_period_it_invalidate_current(iter);
 }
-static mut date_period_it_funcs: zend_object_iterator_funcs = unsafe {
+static mut date_period_it_funcs: zend_object_iterator_funcs = {
     _zend_object_iterator_funcs {
         dtor: Some(date_period_it_dtor),
         valid: Some(

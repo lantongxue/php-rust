@@ -1651,7 +1651,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_pfc_decode_pub(
 
     // The frame reader owns distinct allocations for input and output. Only the input
     // has been initialized by the network read; don't make a mutable [u8] of output.
-    let (input, output) = unsafe {
+    let (input, output) = {
         let input = if php_zend_type_core::value_is_zero(input_len) {
             &[]
         } else {
@@ -1996,7 +1996,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_pfc_dtor_pub(
 }
 #[no_mangle]
 pub static mut mysqlnd_mysqlnd_protocol_packet_frame_codec_methods:
-    st_mysqlnd_protocol_packet_frame_codec_methods = unsafe {
+    st_mysqlnd_protocol_packet_frame_codec_methods = {
     st_mysqlnd_protocol_packet_frame_codec_methods {
         init: Some(
             mysqlnd_mysqlnd_pfc_init_pub

@@ -662,7 +662,7 @@ static mut mbfl_encoding_utf8_aliases: [*const ::core::ffi::c_char; 2] = [
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
 #[no_mangle]
-pub static mut mbfl_encoding_utf8: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_utf8: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_utf8,
         name: b"UTF-8\0" as *const u8 as *const ::core::ffi::c_char,
@@ -688,7 +688,7 @@ pub static mut mbfl_encoding_utf8: mbfl_encoding = unsafe {
     }
 };
 #[no_mangle]
-pub static mut vtbl_utf8_wchar: mbfl_convert_vtbl = unsafe {
+pub static mut vtbl_utf8_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_utf8,
         to: mbfl_no_encoding_wchar,
@@ -708,7 +708,7 @@ pub static mut vtbl_utf8_wchar: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut vtbl_wchar_utf8: mbfl_convert_vtbl = unsafe {
+pub static mut vtbl_wchar_utf8: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_utf8,
@@ -744,7 +744,7 @@ static mut mbfl_encoding_utf8_sb_aliases: [*const ::core::ffi::c_char; 3] = [
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
 #[no_mangle]
-pub static mut mbfl_encoding_utf8_docomo: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_utf8_docomo: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_utf8_docomo,
         name: b"UTF-8-Mobile#DOCOMO\0" as *const u8 as *const ::core::ffi::c_char,
@@ -770,7 +770,7 @@ pub static mut mbfl_encoding_utf8_docomo: mbfl_encoding = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_utf8_kddi_a: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_utf8_kddi_a: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_utf8_kddi_a,
         name: b"UTF-8-Mobile#KDDI-A\0" as *const u8 as *const ::core::ffi::c_char,
@@ -797,7 +797,7 @@ pub static mut mbfl_encoding_utf8_kddi_a: mbfl_encoding = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_utf8_kddi_b: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_utf8_kddi_b: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_utf8_kddi_b,
         name: b"UTF-8-Mobile#KDDI-B\0" as *const u8 as *const ::core::ffi::c_char,
@@ -823,7 +823,7 @@ pub static mut mbfl_encoding_utf8_kddi_b: mbfl_encoding = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_utf8_sb: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_utf8_sb: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_utf8_sb,
         name: b"UTF-8-Mobile#SOFTBANK\0" as *const u8 as *const ::core::ffi::c_char,
@@ -849,7 +849,7 @@ pub static mut mbfl_encoding_utf8_sb: mbfl_encoding = unsafe {
     }
 };
 #[no_mangle]
-pub static mut vtbl_utf8_docomo_wchar: mbfl_convert_vtbl = unsafe {
+pub static mut vtbl_utf8_docomo_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_utf8_docomo,
         to: mbfl_no_encoding_wchar,
@@ -869,7 +869,7 @@ pub static mut vtbl_utf8_docomo_wchar: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut vtbl_wchar_utf8_docomo: mbfl_convert_vtbl = unsafe {
+pub static mut vtbl_wchar_utf8_docomo: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_utf8_docomo,
@@ -889,7 +889,7 @@ pub static mut vtbl_wchar_utf8_docomo: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut vtbl_utf8_kddi_a_wchar: mbfl_convert_vtbl = unsafe {
+pub static mut vtbl_utf8_kddi_a_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_utf8_kddi_a,
         to: mbfl_no_encoding_wchar,
@@ -909,7 +909,7 @@ pub static mut vtbl_utf8_kddi_a_wchar: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut vtbl_wchar_utf8_kddi_a: mbfl_convert_vtbl = unsafe {
+pub static mut vtbl_wchar_utf8_kddi_a: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_utf8_kddi_a,
@@ -929,7 +929,7 @@ pub static mut vtbl_wchar_utf8_kddi_a: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut vtbl_utf8_kddi_b_wchar: mbfl_convert_vtbl = unsafe {
+pub static mut vtbl_utf8_kddi_b_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_utf8_kddi_b,
         to: mbfl_no_encoding_wchar,
@@ -949,7 +949,7 @@ pub static mut vtbl_utf8_kddi_b_wchar: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut vtbl_wchar_utf8_kddi_b: mbfl_convert_vtbl = unsafe {
+pub static mut vtbl_wchar_utf8_kddi_b: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_utf8_kddi_b,
@@ -969,7 +969,7 @@ pub static mut vtbl_wchar_utf8_kddi_b: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut vtbl_utf8_sb_wchar: mbfl_convert_vtbl = unsafe {
+pub static mut vtbl_utf8_sb_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_utf8_sb,
         to: mbfl_no_encoding_wchar,
@@ -989,7 +989,7 @@ pub static mut vtbl_utf8_sb_wchar: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut vtbl_wchar_utf8_sb: mbfl_convert_vtbl = unsafe {
+pub static mut vtbl_wchar_utf8_sb: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_utf8_sb,

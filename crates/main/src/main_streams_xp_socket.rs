@@ -623,7 +623,7 @@ pub const PF_LOCAL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PF_UNIX: ::core::ffi::c_int = PF_LOCAL;
 pub const AF_UNIX: ::core::ffi::c_int = PF_UNIX;
 #[no_mangle]
-pub static mut php_stream_generic_socket_ops: php_stream_ops = unsafe {
+pub static mut php_stream_generic_socket_ops: php_stream_ops = {
     _php_stream_ops {
         write: Some(
             php_sockop_write
@@ -657,7 +657,7 @@ pub static mut php_stream_generic_socket_ops: php_stream_ops = unsafe {
     }
 };
 #[no_mangle]
-pub static mut php_stream_socket_ops: php_stream_ops = unsafe {
+pub static mut php_stream_socket_ops: php_stream_ops = {
     _php_stream_ops {
         write: Some(
             php_sockop_write
@@ -1428,7 +1428,7 @@ unsafe extern "C" fn php_sockop_cast(
         _ => return FAILURE as ::core::ffi::c_int,
     };
 }
-static mut php_stream_udp_socket_ops: php_stream_ops = unsafe {
+static mut php_stream_udp_socket_ops: php_stream_ops = {
     _php_stream_ops {
         write: Some(
             php_sockop_write
@@ -1461,7 +1461,7 @@ static mut php_stream_udp_socket_ops: php_stream_ops = unsafe {
         ),
     }
 };
-static mut php_stream_unix_socket_ops: php_stream_ops = unsafe {
+static mut php_stream_unix_socket_ops: php_stream_ops = {
     _php_stream_ops {
         write: Some(
             php_sockop_write
@@ -1494,7 +1494,7 @@ static mut php_stream_unix_socket_ops: php_stream_ops = unsafe {
         ),
     }
 };
-static mut php_stream_unixdg_socket_ops: php_stream_ops = unsafe {
+static mut php_stream_unixdg_socket_ops: php_stream_ops = {
     _php_stream_ops {
         write: Some(
             php_sockop_write

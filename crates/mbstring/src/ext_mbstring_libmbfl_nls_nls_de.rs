@@ -117,7 +117,7 @@ static mut mbfl_language_german_aliases: [*const ::core::ffi::c_char; 2] = [
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
 #[no_mangle]
-pub static mut mbfl_language_german: mbfl_language = unsafe {
+pub static mut mbfl_language_german: mbfl_language = {
     _mbfl_language {
         no_language: mbfl_no_language_german,
         name: b"German\0" as *const u8 as *const ::core::ffi::c_char,

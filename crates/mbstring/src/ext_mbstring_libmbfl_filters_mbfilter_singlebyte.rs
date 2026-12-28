@@ -262,7 +262,7 @@ static mut ascii_aliases: [*const ::core::ffi::c_char; 12] = [
     b"csASCII\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut vtbl_wchar_ascii: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_ascii: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_ascii,
@@ -282,7 +282,7 @@ static mut vtbl_wchar_ascii: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_ascii: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_ascii: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_ascii,
         name: b"ASCII\0" as *const u8 as *const ::core::ffi::c_char,
@@ -304,7 +304,7 @@ pub static mut mbfl_encoding_ascii: mbfl_encoding = unsafe {
         cut: None,
     }
 };
-static mut vtbl_ascii_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_ascii_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_ascii,
         to: mbfl_no_encoding_wchar,
@@ -449,7 +449,7 @@ static mut iso8859_1_aliases: [*const ::core::ffi::c_char; 3] = [
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
 #[no_mangle]
-pub static mut mbfl_encoding_8859_1: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_8859_1: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_8859_1,
         name: b"ISO-8859-1\0" as *const u8 as *const ::core::ffi::c_char,
@@ -471,7 +471,7 @@ pub static mut mbfl_encoding_8859_1: mbfl_encoding = unsafe {
         cut: None,
     }
 };
-static mut vtbl_wchar_8859_1: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_8859_1: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_8859_1,
@@ -490,7 +490,7 @@ static mut vtbl_wchar_8859_1: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_8859_1_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_8859_1_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_8859_1,
         to: mbfl_no_encoding_wchar,
@@ -717,7 +717,7 @@ static mut iso8859_2_ucs_table: [::core::ffi::c_ushort; 96] = [
     0x2d9 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 #[no_mangle]
-pub static mut mbfl_encoding_8859_2: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_8859_2: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_8859_2,
         name: b"ISO-8859-2\0" as *const u8 as *const ::core::ffi::c_char,
@@ -812,7 +812,7 @@ unsafe extern "C" fn mb_wchar_to_8859_2(
     (*buf).out = out;
     (*buf).limit = limit;
 }
-static mut vtbl_wchar_8859_2: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_8859_2: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_8859_2,
@@ -831,7 +831,7 @@ static mut vtbl_wchar_8859_2: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_8859_2_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_8859_2_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_8859_2,
         to: mbfl_no_encoding_wchar,
@@ -1048,7 +1048,7 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_8859_3(
         &raw const iso8859_3_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut vtbl_8859_3_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_8859_3_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_8859_3,
         to: mbfl_no_encoding_wchar,
@@ -1079,7 +1079,7 @@ unsafe extern "C" fn mbfl_filt_conv_8859_3_wchar(
     );
 }
 #[no_mangle]
-pub static mut mbfl_encoding_8859_3: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_8859_3: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_8859_3,
         name: b"ISO-8859-3\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1174,7 +1174,7 @@ unsafe extern "C" fn mb_wchar_to_8859_3(
     (*buf).out = out;
     (*buf).limit = limit;
 }
-static mut vtbl_wchar_8859_3: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_8859_3: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_8859_3,
@@ -1297,7 +1297,7 @@ static mut iso8859_4_ucs_table: [::core::ffi::c_ushort; 96] = [
     0x2d9 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 #[no_mangle]
-pub static mut mbfl_encoding_8859_4: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_8859_4: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_8859_4,
         name: b"ISO-8859-4\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1434,7 +1434,7 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_8859_4(
         &raw const iso8859_4_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut vtbl_8859_4_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_8859_4_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_8859_4,
         to: mbfl_no_encoding_wchar,
@@ -1453,7 +1453,7 @@ static mut vtbl_8859_4_wchar: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_8859_4: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_8859_4: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_8859_4,
@@ -1586,7 +1586,7 @@ static mut iso8859_5_ucs_table: [::core::ffi::c_ushort; 96] = [
     0x45e as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x45f as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut vtbl_wchar_8859_5: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_8859_5: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_8859_5,
@@ -1658,7 +1658,7 @@ unsafe extern "C" fn mbfl_filt_conv_8859_5_wchar(
         &raw const iso8859_5_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut vtbl_8859_5_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_8859_5_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_8859_5,
         to: mbfl_no_encoding_wchar,
@@ -1751,7 +1751,7 @@ unsafe extern "C" fn mb_wchar_to_8859_5(
     (*buf).limit = limit;
 }
 #[no_mangle]
-pub static mut mbfl_encoding_8859_5: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_8859_5: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_8859_5,
         name: b"ISO-8859-5\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1960,7 +1960,7 @@ unsafe extern "C" fn mb_wchar_to_8859_6(
     (*buf).out = out;
     (*buf).limit = limit;
 }
-static mut vtbl_8859_6_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_8859_6_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_8859_6,
         to: mbfl_no_encoding_wchar,
@@ -1991,7 +1991,7 @@ unsafe extern "C" fn mbfl_filt_conv_8859_6_wchar(
     );
 }
 #[no_mangle]
-pub static mut mbfl_encoding_8859_6: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_8859_6: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_8859_6,
         name: b"ISO-8859-6\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2013,7 +2013,7 @@ pub static mut mbfl_encoding_8859_6: mbfl_encoding = unsafe {
         cut: None,
     }
 };
-static mut vtbl_wchar_8859_6: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_8859_6: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_8859_6,
@@ -2167,7 +2167,7 @@ static mut iso8859_7_ucs_table: [::core::ffi::c_ushort; 96] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 #[no_mangle]
-pub static mut mbfl_encoding_8859_7: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_8859_7: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_8859_7,
         name: b"ISO-8859-7\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2304,7 +2304,7 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_8859_7(
         &raw const iso8859_7_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut vtbl_8859_7_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_8859_7_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_8859_7,
         to: mbfl_no_encoding_wchar,
@@ -2323,7 +2323,7 @@ static mut vtbl_8859_7_wchar: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_8859_7: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_8859_7: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_8859_7,
@@ -2487,7 +2487,7 @@ unsafe extern "C" fn mb_8859_8_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-static mut vtbl_wchar_8859_8: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_8859_8: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_8859_8,
@@ -2517,7 +2517,7 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_8859_8(
         &raw const iso8859_8_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut vtbl_8859_8_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_8859_8_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_8859_8,
         to: mbfl_no_encoding_wchar,
@@ -2621,7 +2621,7 @@ unsafe extern "C" fn mb_wchar_to_8859_8(
     (*buf).limit = limit;
 }
 #[no_mangle]
-pub static mut mbfl_encoding_8859_8: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_8859_8: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_8859_8,
         name: b"ISO-8859-8\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2747,7 +2747,7 @@ static mut iso8859_9_ucs_table: [::core::ffi::c_ushort; 96] = [
     0xff as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 #[no_mangle]
-pub static mut mbfl_encoding_8859_9: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_8859_9: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_8859_9,
         name: b"ISO-8859-9\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2873,7 +2873,7 @@ unsafe extern "C" fn mb_8859_9_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-static mut vtbl_8859_9_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_8859_9_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_8859_9,
         to: mbfl_no_encoding_wchar,
@@ -2892,7 +2892,7 @@ static mut vtbl_8859_9_wchar: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_8859_9: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_8859_9: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_8859_9,
@@ -3037,7 +3037,7 @@ static mut iso8859_10_ucs_table: [::core::ffi::c_ushort; 96] = [
     0x138 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 #[no_mangle]
-pub static mut mbfl_encoding_8859_10: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_8859_10: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_8859_10,
         name: b"ISO-8859-10\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3091,7 +3091,7 @@ unsafe extern "C" fn mb_8859_10_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-static mut vtbl_wchar_8859_10: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_8859_10: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_8859_10,
@@ -3121,7 +3121,7 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_8859_10(
         &raw const iso8859_10_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut vtbl_8859_10_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_8859_10_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_8859_10,
         to: mbfl_no_encoding_wchar,
@@ -3400,7 +3400,7 @@ unsafe extern "C" fn mb_wchar_to_8859_13(
     (*buf).limit = limit;
 }
 #[no_mangle]
-pub static mut mbfl_encoding_8859_13: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_8859_13: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_8859_13,
         name: b"ISO-8859-13\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3454,7 +3454,7 @@ unsafe extern "C" fn mb_8859_13_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-static mut vtbl_wchar_8859_13: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_8859_13: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_8859_13,
@@ -3484,7 +3484,7 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_8859_13(
         &raw const iso8859_13_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut vtbl_8859_13_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_8859_13_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_8859_13,
         to: mbfl_no_encoding_wchar,
@@ -3649,7 +3649,7 @@ unsafe extern "C" fn mb_8859_14_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-static mut vtbl_wchar_8859_14: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_8859_14: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_8859_14,
@@ -3679,7 +3679,7 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_8859_14(
         &raw const iso8859_14_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut vtbl_8859_14_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_8859_14_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_8859_14,
         to: mbfl_no_encoding_wchar,
@@ -3783,7 +3783,7 @@ unsafe extern "C" fn mb_wchar_to_8859_14(
     (*buf).limit = limit;
 }
 #[no_mangle]
-pub static mut mbfl_encoding_8859_14: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_8859_14: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_8859_14,
         name: b"ISO-8859-14\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3908,7 +3908,7 @@ static mut iso8859_15_ucs_table: [::core::ffi::c_ushort; 96] = [
     0xff as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 #[no_mangle]
-pub static mut mbfl_encoding_8859_15: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_8859_15: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_8859_15,
         name: b"ISO-8859-15\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3962,7 +3962,7 @@ unsafe extern "C" fn mb_8859_15_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-static mut vtbl_wchar_8859_15: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_8859_15: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_8859_15,
@@ -3992,7 +3992,7 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_8859_15(
         &raw const iso8859_15_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut vtbl_8859_15_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_8859_15_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_8859_15,
         to: mbfl_no_encoding_wchar,
@@ -4271,7 +4271,7 @@ unsafe extern "C" fn mb_wchar_to_8859_16(
     (*buf).limit = limit;
 }
 #[no_mangle]
-pub static mut mbfl_encoding_8859_16: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_8859_16: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_8859_16,
         name: b"ISO-8859-16\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4325,7 +4325,7 @@ unsafe extern "C" fn mb_8859_16_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-static mut vtbl_wchar_8859_16: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_8859_16: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_8859_16,
@@ -4355,7 +4355,7 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_8859_16(
         &raw const iso8859_16_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut vtbl_8859_16_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_8859_16_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_8859_16,
         to: mbfl_no_encoding_wchar,
@@ -4595,7 +4595,7 @@ unsafe extern "C" fn mb_wchar_to_cp1251(
     (*buf).limit = limit;
 }
 #[no_mangle]
-pub static mut mbfl_encoding_cp1251: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_cp1251: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_cp1251,
         name: b"Windows-1251\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4617,7 +4617,7 @@ pub static mut mbfl_encoding_cp1251: mbfl_encoding = unsafe {
         cut: None,
     }
 };
-static mut vtbl_wchar_cp1251: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_cp1251: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_cp1251,
@@ -4689,7 +4689,7 @@ unsafe extern "C" fn mbfl_filt_conv_cp1251_wchar(
         &raw const cp1251_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut vtbl_cp1251_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_cp1251_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_cp1251,
         to: mbfl_no_encoding_wchar,
@@ -4746,7 +4746,7 @@ static mut cp1252_ucs_table: [::core::ffi::c_ushort; 32] = [
     0x17e as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x178 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut vtbl_cp1252_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_cp1252_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_cp1252,
         to: mbfl_no_encoding_wchar,
@@ -4765,7 +4765,7 @@ static mut vtbl_cp1252_wchar: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_cp1252: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_cp1252: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_cp1252,
@@ -4785,7 +4785,7 @@ static mut vtbl_wchar_cp1252: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_cp1252: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_cp1252: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_cp1252,
         name: b"Windows-1252\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5157,7 +5157,7 @@ static mut cp1254_ucs_table: [::core::ffi::c_ushort; 128] = [
     0xff as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 #[no_mangle]
-pub static mut mbfl_encoding_cp1254: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_cp1254: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_cp1254,
         name: b"Windows-1254\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5294,7 +5294,7 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_cp1254(
         &raw const cp1254_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut vtbl_cp1254_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_cp1254_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_cp1254,
         to: mbfl_no_encoding_wchar,
@@ -5313,7 +5313,7 @@ static mut vtbl_cp1254_wchar: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_cp1254: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_cp1254: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_cp1254,
@@ -5510,7 +5510,7 @@ unsafe extern "C" fn mb_cp866_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-static mut vtbl_wchar_cp866: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_cp866: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_cp866,
@@ -5540,7 +5540,7 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_cp866(
         &raw const cp866_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut vtbl_cp866_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_cp866_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_cp866,
         to: mbfl_no_encoding_wchar,
@@ -5644,7 +5644,7 @@ unsafe extern "C" fn mb_wchar_to_cp866(
     (*buf).limit = limit;
 }
 #[no_mangle]
-pub static mut mbfl_encoding_cp866: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_cp866: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_cp866,
         name: b"CP866\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5803,7 +5803,7 @@ static mut cp850_ucs_table: [::core::ffi::c_ushort; 128] = [
     0xa0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 #[no_mangle]
-pub static mut mbfl_encoding_cp850: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_cp850: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_cp850,
         name: b"CP850\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5929,7 +5929,7 @@ unsafe extern "C" fn mb_cp850_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-static mut vtbl_cp850_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_cp850_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_cp850,
         to: mbfl_no_encoding_wchar,
@@ -5970,7 +5970,7 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_cp850(
         &raw const cp850_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut vtbl_wchar_cp850: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_cp850: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_cp850,
@@ -6155,7 +6155,7 @@ unsafe extern "C" fn mb_koi8r_to_wchar(
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
 #[no_mangle]
-pub static mut mbfl_encoding_koi8r: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_koi8r: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_koi8r,
         name: b"KOI8-R\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6261,7 +6261,7 @@ unsafe extern "C" fn mbfl_filt_conv_koi8r_wchar(
         &raw const koi8r_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut vtbl_koi8r_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_koi8r_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_koi8r,
         to: mbfl_no_encoding_wchar,
@@ -6280,7 +6280,7 @@ static mut vtbl_koi8r_wchar: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_koi8r: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_koi8r: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_koi8r,
@@ -6445,7 +6445,7 @@ static mut koi8u_ucs_table: [::core::ffi::c_ushort; 128] = [
     0x42a as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 #[no_mangle]
-pub static mut mbfl_encoding_koi8u: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_koi8u: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_koi8u,
         name: b"KOI8-U\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6571,7 +6571,7 @@ unsafe extern "C" fn mb_koi8u_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-static mut vtbl_wchar_koi8u: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_koi8u: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_koi8u,
@@ -6601,7 +6601,7 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_koi8u(
         &raw const koi8u_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut vtbl_koi8u_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_koi8u_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_koi8u,
         to: mbfl_no_encoding_wchar,
@@ -6746,7 +6746,7 @@ static mut ucs_armscii8_table: [::core::ffi::c_uchar; 8] = [
     0x2f as ::core::ffi::c_int as ::core::ffi::c_uchar,
 ];
 #[no_mangle]
-pub static mut mbfl_encoding_armscii8: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_armscii8: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_armscii8,
         name: b"ArmSCII-8\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6768,7 +6768,7 @@ pub static mut mbfl_encoding_armscii8: mbfl_encoding = unsafe {
         cut: None,
     }
 };
-static mut vtbl_armscii8_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_armscii8_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_armscii8,
         to: mbfl_no_encoding_wchar,
@@ -6787,7 +6787,7 @@ static mut vtbl_armscii8_wchar: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_armscii8: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_armscii8: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_armscii8,

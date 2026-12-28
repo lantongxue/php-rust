@@ -3693,7 +3693,7 @@ pub unsafe extern "C" fn mysqlnd_cset_escape_slashes(
     *newstr = '\0' as i32 as ::core::ffi::c_char;
     return newstr.offset_from(newstr_s) as ::core::ffi::c_long as zend_ulong;
 }
-static mut mysqlnd_plugin_charsets_plugin: st_mysqlnd_plugin_charsets = unsafe {
+static mut mysqlnd_plugin_charsets_plugin: st_mysqlnd_plugin_charsets = {
     st_mysqlnd_plugin_charsets {
         plugin_header: st_mysqlnd_plugin_header {
             plugin_api_version: MYSQLND_PLUGIN_API_VERSION as ::core::ffi::c_uint,

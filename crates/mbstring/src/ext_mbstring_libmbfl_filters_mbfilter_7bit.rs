@@ -155,7 +155,7 @@ use php_zend_helpers::mb_convert_buf_ensure;
 use php_zend_helpers::mb_convert_buf_add;
 
 #[no_mangle]
-pub static mut vtbl_7bit_wchar: mbfl_convert_vtbl = unsafe {
+pub static mut vtbl_7bit_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_7bit,
         to: mbfl_no_encoding_wchar,
@@ -175,7 +175,7 @@ pub static mut vtbl_7bit_wchar: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut vtbl_wchar_7bit: mbfl_convert_vtbl = unsafe {
+pub static mut vtbl_wchar_7bit: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_7bit,
@@ -195,7 +195,7 @@ pub static mut vtbl_wchar_7bit: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_7bit: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_7bit: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_7bit,
         name: b"7bit\0" as *const u8 as *const ::core::ffi::c_char,

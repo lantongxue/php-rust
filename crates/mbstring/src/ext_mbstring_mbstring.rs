@@ -2491,7 +2491,7 @@ unsafe extern "C" fn php_mb_zend_internal_encoding_setter(
     mbstring_globals.internal_encoding = encoding as *const mbfl_encoding;
     return SUCCESS;
 }
-static mut php_mb_zend_multibyte_functions: zend_multibyte_functions = unsafe {
+static mut php_mb_zend_multibyte_functions: zend_multibyte_functions = {
     _zend_multibyte_functions {
         provider_name: b"mbstring\0" as *const u8 as *const ::core::ffi::c_char,
         encoding_fetcher: Some(

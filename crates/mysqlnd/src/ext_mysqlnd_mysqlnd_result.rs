@@ -2964,7 +2964,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_res_fetch_row_c_pub(
     return ret;
 }
 #[no_mangle]
-pub static mut mysqlnd_mysqlnd_res_methods: st_mysqlnd_res_methods = unsafe {
+pub static mut mysqlnd_mysqlnd_res_methods: st_mysqlnd_res_methods = {
     st_mysqlnd_res_methods {
         fetch_row: Some(
             mysqlnd_mysqlnd_res_fetch_row_pub
@@ -3057,7 +3057,7 @@ pub static mut mysqlnd_mysqlnd_res_methods: st_mysqlnd_res_methods = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mysqlnd_mysqlnd_result_unbuffered_methods: st_mysqlnd_result_unbuffered_methods = unsafe {
+pub static mut mysqlnd_mysqlnd_result_unbuffered_methods: st_mysqlnd_result_unbuffered_methods = {
     st_mysqlnd_result_unbuffered_methods {
         fetch_row: Some(
             mysqlnd_mysqlnd_result_unbuffered_fetch_row_pub
@@ -3079,7 +3079,7 @@ pub static mut mysqlnd_mysqlnd_result_unbuffered_methods: st_mysqlnd_result_unbu
     }
 };
 #[no_mangle]
-pub static mut mysqlnd_mysqlnd_result_buffered_methods: st_mysqlnd_result_buffered_methods = unsafe {
+pub static mut mysqlnd_mysqlnd_result_buffered_methods: st_mysqlnd_result_buffered_methods = {
     st_mysqlnd_result_buffered_methods {
         fetch_row: Some(
             mysqlnd_mysqlnd_result_buffered_fetch_row_pub

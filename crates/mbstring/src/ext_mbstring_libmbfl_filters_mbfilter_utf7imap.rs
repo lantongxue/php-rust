@@ -162,7 +162,7 @@ static mut mbfl_encoding_utf7imap_aliases: [*const ::core::ffi::c_char; 2] = [
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
 #[no_mangle]
-pub static mut mbfl_encoding_utf7imap: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_utf7imap: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_utf7imap,
         name: b"UTF7-IMAP\0" as *const u8 as *const ::core::ffi::c_char,
@@ -187,7 +187,7 @@ pub static mut mbfl_encoding_utf7imap: mbfl_encoding = unsafe {
     }
 };
 #[no_mangle]
-pub static mut vtbl_utf7imap_wchar: mbfl_convert_vtbl = unsafe {
+pub static mut vtbl_utf7imap_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_utf7imap,
         to: mbfl_no_encoding_wchar,
@@ -207,7 +207,7 @@ pub static mut vtbl_utf7imap_wchar: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut vtbl_wchar_utf7imap: mbfl_convert_vtbl = unsafe {
+pub static mut vtbl_wchar_utf7imap: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_utf7imap,

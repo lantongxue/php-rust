@@ -1052,7 +1052,7 @@ pub unsafe extern "C" fn zm_info_mb_regex(mut zend_module: *mut zend_module_entr
     );
     php_info_print_table_end();
 }
-static mut enc_name_map: [php_mb_regex_enc_name_map_t; 29] = unsafe {
+static mut enc_name_map: [php_mb_regex_enc_name_map_t; 29] = {
     [
         _php_mb_regex_enc_name_map_t {
             names: b"EUC-JP\0EUCJP\0X-EUC-JP\0UJIS\0EUCJP\0EUCJP-WIN\0\0" as *const u8

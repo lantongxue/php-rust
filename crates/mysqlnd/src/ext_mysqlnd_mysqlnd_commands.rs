@@ -2272,7 +2272,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_handshake_pub(
     return FAIL;
 }
 #[no_mangle]
-pub static mut mysqlnd_mysqlnd_command_methods: st_mysqlnd_command_methods = unsafe {
+pub static mut mysqlnd_mysqlnd_command_methods: st_mysqlnd_command_methods = {
     st_mysqlnd_command_methods {
         set_option: Some(
             mysqlnd_mysqlnd_command_set_option_pub

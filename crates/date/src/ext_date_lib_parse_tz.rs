@@ -363870,7 +363870,7 @@ pub static mut timelib_timezone_db_data_builtin: [::core::ffi::c_uchar; 356818] 
     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
 ];
 #[no_mangle]
-pub static mut timezonedb_builtin: timelib_tzdb = unsafe {
+pub static mut timezonedb_builtin: timelib_tzdb = {
     _timelib_tzdb {
         version: b"2026.6\0" as *const u8 as *const ::core::ffi::c_char,
         index_size: 598 as ::core::ffi::c_int,

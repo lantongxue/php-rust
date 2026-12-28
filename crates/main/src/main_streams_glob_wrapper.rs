@@ -525,7 +525,7 @@ unsafe extern "C" fn php_glob_stream_rewind(
     return 0 as ::core::ffi::c_int;
 }
 #[no_mangle]
-pub static mut php_glob_stream_ops: php_stream_ops = unsafe {
+pub static mut php_glob_stream_ops: php_stream_ops = {
     _php_stream_ops {
         write: None,
         read: Some(
@@ -641,7 +641,7 @@ unsafe extern "C" fn php_glob_stream_opener(
         mode,
     );
 }
-static mut php_glob_stream_wrapper_ops: php_stream_wrapper_ops = unsafe {
+static mut php_glob_stream_wrapper_ops: php_stream_wrapper_ops = {
     _php_stream_wrapper_ops {
         stream_opener: None,
         stream_closer: None,
@@ -660,7 +660,7 @@ static mut php_glob_stream_wrapper_ops: php_stream_wrapper_ops = unsafe {
     }
 };
 #[no_mangle]
-pub static mut php_glob_stream_wrapper: php_stream_wrapper = unsafe {
+pub static mut php_glob_stream_wrapper: php_stream_wrapper = {
     _php_stream_wrapper {
         wops: &raw const php_glob_stream_wrapper_ops,
         abstract_0: NULL,

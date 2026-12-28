@@ -471,7 +471,7 @@ static mut mbfl_encoding_html_ent_aliases: [*const ::core::ffi::c_char; 3] = [
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
 #[no_mangle]
-pub static mut mbfl_encoding_html_ent: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_html_ent: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_html_ent,
         name: b"HTML-ENTITIES\0" as *const u8 as *const ::core::ffi::c_char,
@@ -494,7 +494,7 @@ pub static mut mbfl_encoding_html_ent: mbfl_encoding = unsafe {
     }
 };
 #[no_mangle]
-pub static mut vtbl_wchar_html: mbfl_convert_vtbl = unsafe {
+pub static mut vtbl_wchar_html: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_html_ent,
@@ -514,7 +514,7 @@ pub static mut vtbl_wchar_html: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut vtbl_html_wchar: mbfl_convert_vtbl = unsafe {
+pub static mut vtbl_html_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_html_ent,
         to: mbfl_no_encoding_wchar,

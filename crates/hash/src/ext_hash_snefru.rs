@@ -240,7 +240,7 @@ pub unsafe extern "C" fn PHP_SNEFRUUpdate(
         return;
     }
     // Zend supplies a valid input range disjoint from the live context.
-    let bytes = unsafe { ::core::slice::from_raw_parts(input, len) };
+    let bytes = { ::core::slice::from_raw_parts(input, len) };
     unsafe { (&mut *context).update(bytes) };
 }
 #[no_mangle]
@@ -248,7 +248,7 @@ pub unsafe extern "C" fn PHP_SNEFRUFinal(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_SNEFRU_CTX,
 ) {
-    let output = unsafe { (&mut *context).finalize_and_clear() };
+    let output = { (&mut *context).finalize_and_clear() };
     // Zend reserves 32 output bytes.
     unsafe { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
 }

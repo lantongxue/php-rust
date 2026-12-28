@@ -1195,7 +1195,7 @@ unsafe extern "C" fn mysqlnd_plugin__get_plugin_vio_data(
         ) as *mut ::core::ffi::c_void as *mut *mut ::core::ffi::c_void;
 }
 #[no_mangle]
-pub static mut mysqlnd_plugin_area_getters: st_mysqlnd_plugin__plugin_area_getters = unsafe {
+pub static mut mysqlnd_plugin_area_getters: st_mysqlnd_plugin__plugin_area_getters = {
     st_mysqlnd_plugin__plugin_area_getters {
         get_connection_area: Some(
             mysqlnd_plugin__get_plugin_connection_data
@@ -1327,7 +1327,7 @@ unsafe extern "C" fn _mysqlnd_error_info_set_methods(
     mysqlnd_mysqlnd_error_info_methods = *methods;
 }
 #[no_mangle]
-pub static mut mysqlnd_plugin_methods_xetters: st_mysqlnd_plugin_methods_xetters = unsafe {
+pub static mut mysqlnd_plugin_methods_xetters: st_mysqlnd_plugin_methods_xetters = {
     st_mysqlnd_plugin_methods_xetters {
         object_factory: st_mnd_object_factory_xetters {
             get: Some(

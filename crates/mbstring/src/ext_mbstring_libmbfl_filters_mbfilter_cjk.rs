@@ -9710,7 +9710,7 @@ unsafe extern "C" fn mb_wchar_to_iso2022kr(
     (*buf).out = out;
     (*buf).limit = limit;
 }
-static mut vtbl_jis_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_jis_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_jis,
         to: mbfl_no_encoding_wchar,
@@ -9729,7 +9729,7 @@ static mut vtbl_jis_wchar: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_jis: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_jis: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_jis,
@@ -9749,7 +9749,7 @@ static mut vtbl_wchar_jis: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_jis: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_jis: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_jis,
         name: b"JIS\0" as *const u8 as *const ::core::ffi::c_char,
@@ -9774,7 +9774,7 @@ pub static mut mbfl_encoding_jis: mbfl_encoding = unsafe {
         cut: None,
     }
 };
-static mut vtbl_2022jp_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_2022jp_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_2022jp,
         to: mbfl_no_encoding_wchar,
@@ -9793,7 +9793,7 @@ static mut vtbl_2022jp_wchar: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_2022jp: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_2022jp: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_2022jp,
@@ -9813,7 +9813,7 @@ static mut vtbl_wchar_2022jp: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_2022jp: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_2022jp: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_2022jp,
         name: b"ISO-2022-JP\0" as *const u8 as *const ::core::ffi::c_char,
@@ -9842,7 +9842,7 @@ static mut mbfl_encoding_2022jp_kddi_aliases: [*const ::core::ffi::c_char; 2] = 
     b"ISO-2022-JP-KDDI\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut vtbl_2022jp_kddi_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_2022jp_kddi_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_2022jp_kddi,
         to: mbfl_no_encoding_wchar,
@@ -9861,7 +9861,7 @@ static mut vtbl_2022jp_kddi_wchar: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_2022jp_kddi: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_2022jp_kddi: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_2022jp_kddi,
@@ -9881,7 +9881,7 @@ static mut vtbl_wchar_2022jp_kddi: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_2022jp_kddi: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_2022jp_kddi: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_2022jp_kddi,
         name: b"ISO-2022-JP-MOBILE#KDDI\0" as *const u8 as *const ::core::ffi::c_char,
@@ -9903,7 +9903,7 @@ pub static mut mbfl_encoding_2022jp_kddi: mbfl_encoding = unsafe {
         cut: None,
     }
 };
-static mut vtbl_2022jp_2004_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_2022jp_2004_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_2022jp_2004,
         to: mbfl_no_encoding_wchar,
@@ -9922,7 +9922,7 @@ static mut vtbl_2022jp_2004_wchar: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_2022jp_2004: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_2022jp_2004: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_2022jp_2004,
@@ -9942,7 +9942,7 @@ static mut vtbl_wchar_2022jp_2004: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_2022jp_2004: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_2022jp_2004: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_2022jp_2004,
         name: b"ISO-2022-JP-2004\0" as *const u8 as *const ::core::ffi::c_char,
@@ -9971,7 +9971,7 @@ static mut cp50220_aliases: [*const ::core::ffi::c_char; 4] = [
     b"JIS-ms\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut vtbl_cp50220_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_cp50220_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_cp50220,
         to: mbfl_no_encoding_wchar,
@@ -9990,7 +9990,7 @@ static mut vtbl_cp50220_wchar: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_cp50220: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_cp50220: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_cp50220,
@@ -10009,7 +10009,7 @@ static mut vtbl_wchar_cp50220: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_cp50221_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_cp50221_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_cp50221,
         to: mbfl_no_encoding_wchar,
@@ -10028,7 +10028,7 @@ static mut vtbl_cp50221_wchar: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_cp50221: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_cp50221: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_cp50221,
@@ -10047,7 +10047,7 @@ static mut vtbl_wchar_cp50221: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_cp50222_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_cp50222_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_cp50222,
         to: mbfl_no_encoding_wchar,
@@ -10066,7 +10066,7 @@ static mut vtbl_cp50222_wchar: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_cp50222: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_cp50222: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_cp50222,
@@ -10086,7 +10086,7 @@ static mut vtbl_wchar_cp50222: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_cp50220: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_cp50220: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_cp50220,
         name: b"CP50220\0" as *const u8 as *const ::core::ffi::c_char,
@@ -10109,7 +10109,7 @@ pub static mut mbfl_encoding_cp50220: mbfl_encoding = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_cp50221: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_cp50221: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_cp50221,
         name: b"CP50221\0" as *const u8 as *const ::core::ffi::c_char,
@@ -10133,7 +10133,7 @@ pub static mut mbfl_encoding_cp50221: mbfl_encoding = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_cp50222: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_cp50222: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_cp50222,
         name: b"CP50222\0" as *const u8 as *const ::core::ffi::c_char,
@@ -10160,7 +10160,7 @@ static mut mbfl_encoding_2022jpms_aliases: [*const ::core::ffi::c_char; 2] = [
     b"ISO2022JPMS\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut vtbl_2022jpms_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_2022jpms_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_2022jpms,
         to: mbfl_no_encoding_wchar,
@@ -10179,7 +10179,7 @@ static mut vtbl_2022jpms_wchar: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_2022jpms: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_2022jpms: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_2022jpms,
@@ -10199,7 +10199,7 @@ static mut vtbl_wchar_2022jpms: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_2022jpms: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_2022jpms: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_2022jpms,
         name: b"ISO-2022-JP-MS\0" as *const u8 as *const ::core::ffi::c_char,
@@ -10221,7 +10221,7 @@ pub static mut mbfl_encoding_2022jpms: mbfl_encoding = unsafe {
         cut: None,
     }
 };
-static mut vtbl_wchar_2022kr: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_2022kr: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_2022kr,
@@ -10240,7 +10240,7 @@ static mut vtbl_wchar_2022kr: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_2022kr_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_2022kr_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_2022kr,
         to: mbfl_no_encoding_wchar,
@@ -10260,7 +10260,7 @@ static mut vtbl_2022kr_wchar: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_2022kr: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_2022kr: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_2022kr,
         name: b"ISO-2022-KR\0" as *const u8 as *const ::core::ffi::c_char,
@@ -18122,7 +18122,7 @@ static mut mbfl_encoding_sjis_aliases: [*const ::core::ffi::c_char; 3] = [
     b"SHIFT-JIS\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut vtbl_sjis_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_sjis_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_sjis,
         to: mbfl_no_encoding_wchar,
@@ -18141,7 +18141,7 @@ static mut vtbl_sjis_wchar: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_sjis: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_sjis: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_sjis,
@@ -18161,7 +18161,7 @@ static mut vtbl_wchar_sjis: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_sjis: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_sjis: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_sjis,
         name: b"SJIS\0" as *const u8 as *const ::core::ffi::c_char,
@@ -18188,7 +18188,7 @@ static mut mbfl_encoding_sjis_mac_aliases: [*const ::core::ffi::c_char; 3] = [
     b"x-Mac-Japanese\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut vtbl_sjis_mac_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_sjis_mac_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_sjis_mac,
         to: mbfl_no_encoding_wchar,
@@ -18207,7 +18207,7 @@ static mut vtbl_sjis_mac_wchar: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_sjis_mac: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_sjis_mac: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_sjis_mac,
@@ -18227,7 +18227,7 @@ static mut vtbl_wchar_sjis_mac: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_sjis_mac: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_sjis_mac: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_sjis_mac,
         name: b"SJIS-mac\0" as *const u8 as *const ::core::ffi::c_char,
@@ -18267,7 +18267,7 @@ static mut mbfl_encoding_sjis_sb_aliases: [*const ::core::ffi::c_char; 4] = [
     b"x-sjis-emoji-softbank\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut vtbl_sjis_docomo_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_sjis_docomo_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_sjis_docomo,
         to: mbfl_no_encoding_wchar,
@@ -18286,7 +18286,7 @@ static mut vtbl_sjis_docomo_wchar: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_sjis_docomo: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_sjis_docomo: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_sjis_docomo,
@@ -18306,7 +18306,7 @@ static mut vtbl_wchar_sjis_docomo: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_sjis_docomo: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_sjis_docomo: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_sjis_docomo,
         name: b"SJIS-Mobile#DOCOMO\0" as *const u8 as *const ::core::ffi::c_char,
@@ -18328,7 +18328,7 @@ pub static mut mbfl_encoding_sjis_docomo: mbfl_encoding = unsafe {
         cut: None,
     }
 };
-static mut vtbl_sjis_kddi_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_sjis_kddi_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_sjis_kddi,
         to: mbfl_no_encoding_wchar,
@@ -18347,7 +18347,7 @@ static mut vtbl_sjis_kddi_wchar: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_sjis_kddi: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_sjis_kddi: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_sjis_kddi,
@@ -18367,7 +18367,7 @@ static mut vtbl_wchar_sjis_kddi: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_sjis_kddi: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_sjis_kddi: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_sjis_kddi,
         name: b"SJIS-Mobile#KDDI\0" as *const u8 as *const ::core::ffi::c_char,
@@ -18389,7 +18389,7 @@ pub static mut mbfl_encoding_sjis_kddi: mbfl_encoding = unsafe {
         cut: None,
     }
 };
-static mut vtbl_sjis_sb_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_sjis_sb_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_sjis_sb,
         to: mbfl_no_encoding_wchar,
@@ -18408,7 +18408,7 @@ static mut vtbl_sjis_sb_wchar: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_sjis_sb: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_sjis_sb: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_sjis_sb,
@@ -18428,7 +18428,7 @@ static mut vtbl_wchar_sjis_sb: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_sjis_sb: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_sjis_sb: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_sjis_sb,
         name: b"SJIS-Mobile#SOFTBANK\0" as *const u8 as *const ::core::ffi::c_char,
@@ -18455,7 +18455,7 @@ static mut mbfl_encoding_sjis2004_aliases: [*const ::core::ffi::c_char; 3] = [
     b"Shift_JIS-2004\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut vtbl_sjis2004_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_sjis2004_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_sjis2004,
         to: mbfl_no_encoding_wchar,
@@ -18474,7 +18474,7 @@ static mut vtbl_sjis2004_wchar: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_sjis2004: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_sjis2004: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_sjis2004,
@@ -18494,7 +18494,7 @@ static mut vtbl_wchar_sjis2004: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_sjis2004: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_sjis2004: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_sjis2004,
         name: b"SJIS-2004\0" as *const u8 as *const ::core::ffi::c_char,
@@ -18785,7 +18785,7 @@ static mut mbfl_encoding_sjiswin_aliases: [*const ::core::ffi::c_char; 3] = [
     b"SJIS-open\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut vtbl_cp932_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_cp932_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_cp932,
         to: mbfl_no_encoding_wchar,
@@ -18804,7 +18804,7 @@ static mut vtbl_cp932_wchar: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_cp932: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_cp932: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_cp932,
@@ -18824,7 +18824,7 @@ static mut vtbl_wchar_cp932: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_cp932: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_cp932: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_cp932,
         name: b"CP932\0" as *const u8 as *const ::core::ffi::c_char,
@@ -18846,7 +18846,7 @@ pub static mut mbfl_encoding_cp932: mbfl_encoding = unsafe {
         cut: None,
     }
 };
-static mut vtbl_sjiswin_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_sjiswin_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_sjiswin,
         to: mbfl_no_encoding_wchar,
@@ -18865,7 +18865,7 @@ static mut vtbl_sjiswin_wchar: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_sjiswin: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_sjiswin: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_sjiswin,
@@ -18885,7 +18885,7 @@ static mut vtbl_wchar_sjiswin: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_sjiswin: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_sjiswin: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_sjiswin,
         name: b"SJIS-win\0" as *const u8 as *const ::core::ffi::c_char,
@@ -23231,7 +23231,7 @@ static mut mbfl_encoding_euc_jp_aliases: [*const ::core::ffi::c_char; 5] = [
     b"x-euc-jp\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut vtbl_eucjp_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_eucjp_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_euc_jp,
         to: mbfl_no_encoding_wchar,
@@ -23250,7 +23250,7 @@ static mut vtbl_eucjp_wchar: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_eucjp: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_eucjp: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_euc_jp,
@@ -23270,7 +23270,7 @@ static mut vtbl_wchar_eucjp: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_euc_jp: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_euc_jp: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_euc_jp,
         name: b"EUC-JP\0" as *const u8 as *const ::core::ffi::c_char,
@@ -23296,7 +23296,7 @@ static mut mbfl_encoding_eucjp2004_aliases: [*const ::core::ffi::c_char; 2] = [
     b"EUC_JP-2004\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut vtbl_eucjp2004_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_eucjp2004_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_eucjp2004,
         to: mbfl_no_encoding_wchar,
@@ -23315,7 +23315,7 @@ static mut vtbl_eucjp2004_wchar: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_eucjp2004: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_eucjp2004: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_eucjp2004,
@@ -23335,7 +23335,7 @@ static mut vtbl_wchar_eucjp2004: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_eucjp2004: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_eucjp2004: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_eucjp2004,
         name: b"EUC-JP-2004\0" as *const u8 as *const ::core::ffi::c_char,
@@ -23362,7 +23362,7 @@ static mut mbfl_encoding_eucjp_win_aliases: [*const ::core::ffi::c_char; 3] = [
     b"eucJP-ms\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut vtbl_eucjpwin_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_eucjpwin_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_eucjp_win,
         to: mbfl_no_encoding_wchar,
@@ -23381,7 +23381,7 @@ static mut vtbl_eucjpwin_wchar: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_eucjpwin: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_eucjpwin: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_eucjp_win,
@@ -23401,7 +23401,7 @@ static mut vtbl_wchar_eucjpwin: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_eucjp_win: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_eucjp_win: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_eucjp_win,
         name: b"eucJP-win\0" as *const u8 as *const ::core::ffi::c_char,
@@ -23427,7 +23427,7 @@ static mut mbfl_encoding_cp51932_aliases: [*const ::core::ffi::c_char; 2] = [
     b"cp51932\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut vtbl_cp51932_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_cp51932_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_cp51932,
         to: mbfl_no_encoding_wchar,
@@ -23446,7 +23446,7 @@ static mut vtbl_cp51932_wchar: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_cp51932: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_cp51932: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_cp51932,
@@ -23466,7 +23466,7 @@ static mut vtbl_wchar_cp51932: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_cp51932: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_cp51932: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_cp51932,
         name: b"CP51932\0" as *const u8 as *const ::core::ffi::c_char,
@@ -23754,7 +23754,7 @@ static mut mbfl_encoding_euc_cn_aliases: [*const ::core::ffi::c_char; 6] = [
     b"gb2312\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut vtbl_euccn_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_euccn_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_euc_cn,
         to: mbfl_no_encoding_wchar,
@@ -23773,7 +23773,7 @@ static mut vtbl_euccn_wchar: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_euccn: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_euccn: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_euc_cn,
@@ -23793,7 +23793,7 @@ static mut vtbl_wchar_euccn: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_euc_cn: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_euc_cn: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_euc_cn,
         name: b"EUC-CN\0" as *const u8 as *const ::core::ffi::c_char,
@@ -23821,7 +23821,7 @@ static mut mbfl_encoding_euc_tw_aliases: [*const ::core::ffi::c_char; 4] = [
     b"x-euc-tw\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut vtbl_euctw_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_euctw_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_euc_tw,
         to: mbfl_no_encoding_wchar,
@@ -23840,7 +23840,7 @@ static mut vtbl_euctw_wchar: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_euctw: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_euctw: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_euc_tw,
@@ -23860,7 +23860,7 @@ static mut vtbl_wchar_euctw: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_euc_tw: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_euc_tw: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_euc_tw,
         name: b"EUC-TW\0" as *const u8 as *const ::core::ffi::c_char,
@@ -23888,7 +23888,7 @@ static mut mbfl_encoding_euc_kr_aliases: [*const ::core::ffi::c_char; 4] = [
     b"x-euc-kr\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut vtbl_euckr_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_euckr_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_euc_kr,
         to: mbfl_no_encoding_wchar,
@@ -23907,7 +23907,7 @@ static mut vtbl_euckr_wchar: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_euckr: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_euckr: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_euc_kr,
@@ -23927,7 +23927,7 @@ static mut vtbl_wchar_euckr: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_euc_kr: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_euc_kr: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_euc_kr,
         name: b"EUC-KR\0" as *const u8 as *const ::core::ffi::c_char,
@@ -24211,7 +24211,7 @@ static mut mbfl_encoding_uhc_aliases: [*const ::core::ffi::c_char; 2] = [
     b"CP949\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut vtbl_uhc_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_uhc_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_uhc,
         to: mbfl_no_encoding_wchar,
@@ -24230,7 +24230,7 @@ static mut vtbl_uhc_wchar: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_uhc: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_uhc: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_uhc,
@@ -24250,7 +24250,7 @@ static mut vtbl_wchar_uhc: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_uhc: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_uhc: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_uhc,
         name: b"UHC\0" as *const u8 as *const ::core::ffi::c_char,
@@ -26895,7 +26895,7 @@ static mut mbfl_encoding_gb18030_aliases: [*const ::core::ffi::c_char; 3] = [
     b"gb-18030-2000\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut vtbl_gb18030_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_gb18030_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_gb18030,
         to: mbfl_no_encoding_wchar,
@@ -26914,7 +26914,7 @@ static mut vtbl_gb18030_wchar: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_gb18030: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_gb18030: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_gb18030,
@@ -26934,7 +26934,7 @@ static mut vtbl_wchar_gb18030: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_gb18030: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_gb18030: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_gb18030,
         name: b"GB18030\0" as *const u8 as *const ::core::ffi::c_char,
@@ -26964,7 +26964,7 @@ static mut mbfl_encoding_cp936_aliases: [*const ::core::ffi::c_char; 3] = [
     b"GBK\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut vtbl_cp936_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_cp936_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_cp936,
         to: mbfl_no_encoding_wchar,
@@ -26983,7 +26983,7 @@ static mut vtbl_cp936_wchar: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_cp936: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_cp936: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_cp936,
@@ -27003,7 +27003,7 @@ static mut vtbl_wchar_cp936: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_cp936: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_cp936: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_cp936,
         name: b"CP936\0" as *const u8 as *const ::core::ffi::c_char,
@@ -27026,7 +27026,7 @@ pub static mut mbfl_encoding_cp936: mbfl_encoding = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_gb18030_2022: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_gb18030_2022: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_gb18030_2022,
         name: b"GB18030-2022\0" as *const u8 as *const ::core::ffi::c_char,
@@ -27999,7 +27999,7 @@ static mut mbfl_encoding_big5_aliases: [*const ::core::ffi::c_char; 4] = [
     b"BIGFIVE\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut vtbl_big5_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_big5_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_big5,
         to: mbfl_no_encoding_wchar,
@@ -28018,7 +28018,7 @@ static mut vtbl_big5_wchar: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_big5: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_big5: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_big5,
@@ -28038,7 +28038,7 @@ static mut vtbl_wchar_big5: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_big5: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_big5: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_big5,
         name: b"BIG-5\0" as *const u8 as *const ::core::ffi::c_char,
@@ -28060,7 +28060,7 @@ pub static mut mbfl_encoding_big5: mbfl_encoding = unsafe {
         cut: None,
     }
 };
-static mut vtbl_cp950_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_cp950_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_cp950,
         to: mbfl_no_encoding_wchar,
@@ -28079,7 +28079,7 @@ static mut vtbl_cp950_wchar: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_cp950: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_cp950: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_cp950,
@@ -28099,7 +28099,7 @@ static mut vtbl_wchar_cp950: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_cp950: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_cp950: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_cp950,
         name: b"CP950\0" as *const u8 as *const ::core::ffi::c_char,
@@ -28851,7 +28851,7 @@ unsafe extern "C" fn mb_wchar_to_hz(
     (*buf).out = out;
     (*buf).limit = limit;
 }
-static mut vtbl_hz_wchar: mbfl_convert_vtbl = unsafe {
+static mut vtbl_hz_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_hz,
         to: mbfl_no_encoding_wchar,
@@ -28870,7 +28870,7 @@ static mut vtbl_hz_wchar: mbfl_convert_vtbl = unsafe {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_hz: mbfl_convert_vtbl = unsafe {
+static mut vtbl_wchar_hz: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_hz,
@@ -28890,7 +28890,7 @@ static mut vtbl_wchar_hz: mbfl_convert_vtbl = unsafe {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_hz: mbfl_encoding = unsafe {
+pub static mut mbfl_encoding_hz: mbfl_encoding = {
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_hz,
         name: b"HZ\0" as *const u8 as *const ::core::ffi::c_char,
@@ -107293,7 +107293,7 @@ static mut uni2jis_tbl_range: [[::core::ffi::c_int; 2]; 5] = [
     [0xff00 as ::core::ffi::c_int, 0xffe5 as ::core::ffi::c_int],
     [0xfa0f as ::core::ffi::c_int, 0xfa6a as ::core::ffi::c_int],
 ];
-static mut uni2jis_tbl: [*const ::core::ffi::c_ushort; 5] = unsafe {
+static mut uni2jis_tbl: [*const ::core::ffi::c_ushort; 5] = {
     [
         &raw const ucs_a1_jisx0213_table as *const ::core::ffi::c_ushort,
         &raw const ucs_hk_jisx0213_table as *const ::core::ffi::c_ushort,
@@ -330183,7 +330183,7 @@ static mut code_ofst_tbl: [[::core::ffi::c_ushort; 2]; 8] = [
         0x20a5 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     ],
 ];
-static mut code_map: [*const ::core::ffi::c_ushort; 8] = unsafe {
+static mut code_map: [*const ::core::ffi::c_ushort; 8] = {
     [
         &raw const sjis_mac2wchar1 as *const ::core::ffi::c_ushort,
         &raw const sjis_mac2wchar2 as *const ::core::ffi::c_ushort,
@@ -330504,7 +330504,7 @@ static mut wchar2sjis_mac_r_map: [[::core::ffi::c_ushort; 2]; 5] = [
     ],
 ];
 static mut wchar2sjis_mac_r_map_len: ::core::ffi::c_int = 0;
-static mut wchar2sjis_mac_code_map: [*const ::core::ffi::c_ushort; 5] = unsafe {
+static mut wchar2sjis_mac_code_map: [*const ::core::ffi::c_ushort; 5] = {
     [
         &raw const wchar2sjis_mac4 as *const ::core::ffi::c_ushort,
         &raw const wchar2sjis_mac7 as *const ::core::ffi::c_ushort,

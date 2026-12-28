@@ -2867,23 +2867,23 @@ static mut php_imagick_functions: [zend_function_entry; 1] = [
     },
 ];
 #[no_mangle]
-pub static mut php_imagickdraw_class_methods: *const zend_function_entry = unsafe {
+pub static mut php_imagickdraw_class_methods: *const zend_function_entry = {
     &raw const class_ImagickDraw_methods as *const zend_function_entry
 };
 #[no_mangle]
-pub static mut php_imagickpixeliterator_class_methods: *const zend_function_entry = unsafe {
+pub static mut php_imagickpixeliterator_class_methods: *const zend_function_entry = {
     &raw const class_ImagickPixelIterator_methods as *const zend_function_entry
 };
 #[no_mangle]
-pub static mut php_imagickpixel_class_methods: *const zend_function_entry = unsafe {
+pub static mut php_imagickpixel_class_methods: *const zend_function_entry = {
     &raw const class_ImagickPixel_methods as *const zend_function_entry
 };
 #[no_mangle]
-pub static mut php_imagick_class_methods: *const zend_function_entry = unsafe {
+pub static mut php_imagick_class_methods: *const zend_function_entry = {
     &raw const class_Imagick_methods as *const zend_function_entry
 };
 #[no_mangle]
-pub static mut php_imagickkernel_class_methods: *const zend_function_entry = unsafe {
+pub static mut php_imagickkernel_class_methods: *const zend_function_entry = {
     &raw const class_ImagickKernel_methods as *const zend_function_entry
 };
 unsafe extern "C" fn php_imagick_object_free_storage(mut object: *mut zend_object) {
@@ -4020,7 +4020,7 @@ static mut imagick_deps: [zend_module_dep; 4] = [
     },
 ];
 #[no_mangle]
-pub static mut imagick_module_entry: zend_module_entry = unsafe {
+pub static mut imagick_module_entry: zend_module_entry = {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,

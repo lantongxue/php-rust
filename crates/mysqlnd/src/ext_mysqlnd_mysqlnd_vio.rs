@@ -2476,7 +2476,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_has_valid_stream_pub(vio: *const MYSQLN
     } != 0;
 }
 #[no_mangle]
-pub static mut mysqlnd_mysqlnd_vio_methods: st_mysqlnd_vio_methods = unsafe {
+pub static mut mysqlnd_mysqlnd_vio_methods: st_mysqlnd_vio_methods = {
     st_mysqlnd_vio_methods {
         init: Some(
             mysqlnd_mysqlnd_vio_init_pub

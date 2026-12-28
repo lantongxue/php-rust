@@ -608,7 +608,7 @@ pub const PHP_STREAM_META_GROUP_NAME: ::core::ffi::c_int = 4;
 pub const PHP_STREAM_META_GROUP: ::core::ffi::c_int = 5;
 pub const PHP_STREAM_META_ACCESS: ::core::ffi::c_int = 6;
 static mut le_protocols: ::core::ffi::c_int = 0;
-static mut user_stream_wops: php_stream_wrapper_ops = unsafe {
+static mut user_stream_wops: php_stream_wrapper_ops = {
     _php_stream_wrapper_ops {
         stream_opener: Some(
             user_wrapper_opener
@@ -3023,7 +3023,7 @@ unsafe extern "C" fn php_userstreamop_cast(
     return ret;
 }
 #[no_mangle]
-pub static mut php_stream_userspace_ops: php_stream_ops = unsafe {
+pub static mut php_stream_userspace_ops: php_stream_ops = {
     _php_stream_ops {
         write: Some(
             php_userstreamop_write
@@ -3060,7 +3060,7 @@ pub static mut php_stream_userspace_ops: php_stream_ops = unsafe {
     }
 };
 #[no_mangle]
-pub static mut php_stream_userspace_dir_ops: php_stream_ops = unsafe {
+pub static mut php_stream_userspace_dir_ops: php_stream_ops = {
     _php_stream_ops {
         write: None,
         read: Some(

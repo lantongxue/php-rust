@@ -2277,7 +2277,7 @@ unsafe extern "C" fn mysqlnd_native_auth_get_auth_data(
     }
     return ret;
 }
-static mut mysqlnd_native_auth_plugin: st_mysqlnd_authentication_plugin = unsafe {
+static mut mysqlnd_native_auth_plugin: st_mysqlnd_authentication_plugin = {
     st_mysqlnd_authentication_plugin {
         plugin_header: st_mysqlnd_plugin_header {
             plugin_api_version: MYSQLND_PLUGIN_API_VERSION as ::core::ffi::c_uint,
@@ -2325,7 +2325,7 @@ unsafe extern "C" fn mysqlnd_pam_auth_get_auth_data(
     *auth_data_len = passwd_len.wrapping_add(1 as size_t);
     return ret;
 }
-static mut mysqlnd_pam_authentication_plugin: st_mysqlnd_authentication_plugin = unsafe {
+static mut mysqlnd_pam_authentication_plugin: st_mysqlnd_authentication_plugin = {
     st_mysqlnd_authentication_plugin {
         plugin_header: st_mysqlnd_plugin_header {
             plugin_api_version: MYSQLND_PLUGIN_API_VERSION as ::core::ffi::c_uint,

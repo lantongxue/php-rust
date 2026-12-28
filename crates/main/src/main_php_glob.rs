@@ -1478,7 +1478,7 @@ unsafe extern "C" fn g_Ctoc(
     }
     return 1 as ::core::ffi::c_int;
 }
-static mut cclasses: [cclass; 13] = unsafe {
+static mut cclasses: [cclass; 13] = {
     [
         cclass {
             name: b"alnum\0" as *const u8 as *const ::core::ffi::c_char,
