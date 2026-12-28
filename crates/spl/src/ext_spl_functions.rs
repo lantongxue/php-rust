@@ -202,26 +202,13 @@ pub const IS_TYPE_REFCOUNTED: ::core::ffi::c_int =
 pub const IS_INTERNED_STRING_EX: ::core::ffi::c_int = IS_STRING;
 pub const IS_STRING_EX: ::core::ffi::c_int = IS_STRING | IS_TYPE_REFCOUNTED << Z_TYPE_FLAGS_SHIFT;
 pub const IS_STR_INTERNED: ::core::ffi::c_int = GC_IMMUTABLE;
-#[inline(always)]
-unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
-    (*p).refcount = (*p).refcount.wrapping_add(1);
-    return (*p).refcount;
-}
+use php_zend_helpers::zend_gc_addref;
+
 use php_zend_helpers::zend_gc_delref;
 
 pub const ZEND_FETCH_CLASS_TRAIT: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
-            if persistent {
-                free(s as *mut ::core::ffi::c_void);
-            } else {
-                _efree(s as *mut ::core::ffi::c_void);
-            }
-        }
-    }
-}
+use php_zend_helpers::zend_string_release_ex;
+
 #[no_mangle]
 pub unsafe extern "C" fn spl_add_class_name(
     mut list: *mut zval,

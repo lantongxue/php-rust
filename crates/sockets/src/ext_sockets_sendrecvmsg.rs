@@ -581,16 +581,8 @@ unsafe extern "C" fn zend_hash_str_update_mem(
     memcpy(p, pData, size);
     return zend_hash_str_update_ptr(ht, str, len, p);
 }
-#[inline(always)]
-unsafe extern "C" fn zend_hash_str_find_ptr(
-    mut ht: *const HashTable,
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-) -> *mut ::core::ffi::c_void {
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    zv = zend_hash_str_find(ht, str, len);
-    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
-}
+use php_zend_helpers::zend_hash_str_find_ptr;
+
 #[inline]
 unsafe extern "C" fn socket_from_obj(mut obj: *mut zend_object) -> *mut php_socket {
     return (obj as *mut ::core::ffi::c_char)
