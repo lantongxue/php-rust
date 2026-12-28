@@ -7367,420 +7367,3479 @@ pub unsafe extern "C" fn zm_startup_spl_iterators(
        ;
     return SUCCESS;
 }
-static mut arginfo_class_EmptyIterator_current: [zend_internal_arg_info; 1] =
-    [_zend_internal_arg_info {
+static arginfo_class_EmptyIterator_current: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([_zend_internal_arg_info {
         name: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
+            ptr: NULL_1,
+            type_mask: (if 17 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                    | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                    as uint32_t
+            } else {
+                (if 17 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                    (1 as uint32_t) << 21 as ::core::ffi::c_int
+                } else {
+                    (if 17 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                        (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                    } else {
+                        (1 as ::core::ffi::c_int) << 17 as ::core::ffi::c_int
+                    }) as uint32_t
+                })
+            }) | (if false {
+                0x2 as uint32_t
+            } else {
+                0 as uint32_t
+            }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                | (if false {
+                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                } else {
+                    0 as ::core::ffi::c_int
+                })
+                | (if true {
+                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                } else {
+                    0 as ::core::ffi::c_int
+                })) as uint32_t,
         },
         default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 1];
-static mut arginfo_class_EmptyIterator_next: [zend_internal_arg_info; 1] =
-    [_zend_internal_arg_info {
+    }]);
+static arginfo_class_EmptyIterator_next: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([_zend_internal_arg_info {
         name: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
+            ptr: NULL_1,
+            type_mask: (if 14 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                    | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                    as uint32_t
+            } else {
+                (if 14 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                    (1 as uint32_t) << 21 as ::core::ffi::c_int
+                } else {
+                    (if 14 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                        (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                    } else {
+                        (1 as ::core::ffi::c_int) << 14 as ::core::ffi::c_int
+                    }) as uint32_t
+                })
+            }) | (if false {
+                0x2 as uint32_t
+            } else {
+                0 as uint32_t
+            }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                | (if false {
+                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                } else {
+                    0 as ::core::ffi::c_int
+                })
+                | (if true {
+                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                } else {
+                    0 as ::core::ffi::c_int
+                })) as uint32_t,
         },
         default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 1];
-static mut arginfo_class_EmptyIterator_valid: [zend_internal_arg_info; 1] =
-    [_zend_internal_arg_info {
+    }]);
+static arginfo_class_EmptyIterator_valid: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([_zend_internal_arg_info {
         name: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
+            ptr: NULL_1,
+            type_mask: (if 2 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                    | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                    as uint32_t
+            } else {
+                (if 2 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                    (1 as uint32_t) << 21 as ::core::ffi::c_int
+                } else {
+                    (if 2 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                        (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                    } else {
+                        (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                    }) as uint32_t
+                })
+            }) | (if false {
+                0x2 as uint32_t
+            } else {
+                0 as uint32_t
+            }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                | (if false {
+                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                } else {
+                    0 as ::core::ffi::c_int
+                })
+                | (if true {
+                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                } else {
+                    0 as ::core::ffi::c_int
+                })) as uint32_t,
         },
         default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 1];
-static mut arginfo_class_CallbackFilterIterator___construct: [zend_internal_arg_info; 3] =
-    [_zend_internal_arg_info {
+    }]);
+static arginfo_class_CallbackFilterIterator___construct: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
+        _zend_internal_arg_info {
+            name: 2 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_internal_arg_info {
+            name: b"iterator\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: b"Iterator\0" as *const u8 as *const ::core::ffi::c_char
+                    as *mut ::core::ffi::c_void,
+                type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
+                    | (if false {
+                        _ZEND_TYPE_NULLABLE_BIT as uint32_t
+                    } else {
+                        0 as uint32_t
+                    })
+                    | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                        | (if false {
+                            (1 as ::core::ffi::c_int)
+                                << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                        } else {
+                            0 as ::core::ffi::c_int
+                        })
+                        | (if false {
+                            (1 as ::core::ffi::c_int)
+                                << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                        } else {
+                            0 as ::core::ffi::c_int
+                        })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_internal_arg_info {
+            name: b"callback\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 12 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 12 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 12 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 12 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+    ]);
+static arginfo_class_CallbackFilterIterator_accept: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([_zend_internal_arg_info {
         name: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
+            ptr: NULL_1,
+            type_mask: (if 18 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                    | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                    as uint32_t
+            } else {
+                (if 18 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                    (1 as uint32_t) << 21 as ::core::ffi::c_int
+                } else {
+                    (if 18 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                        (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                    } else {
+                        (1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int
+                    }) as uint32_t
+                })
+            }) | (if false {
+                0x2 as uint32_t
+            } else {
+                0 as uint32_t
+            }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                | (if false {
+                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                } else {
+                    0 as ::core::ffi::c_int
+                })
+                | (if true {
+                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                } else {
+                    0 as ::core::ffi::c_int
+                })) as uint32_t,
         },
         default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 3];
-static mut arginfo_class_CallbackFilterIterator_accept: [zend_internal_arg_info; 1] =
-    [_zend_internal_arg_info {
+    }]);
+static arginfo_class_RecursiveCallbackFilterIterator___construct: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
+        _zend_internal_arg_info {
+            name: 2 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_internal_arg_info {
+            name: b"iterator\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: b"RecursiveIterator\0" as *const u8 as *const ::core::ffi::c_char
+                    as *mut ::core::ffi::c_void,
+                type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
+                    | (if false {
+                        _ZEND_TYPE_NULLABLE_BIT as uint32_t
+                    } else {
+                        0 as uint32_t
+                    })
+                    | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                        | (if false {
+                            (1 as ::core::ffi::c_int)
+                                << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                        } else {
+                            0 as ::core::ffi::c_int
+                        })
+                        | (if false {
+                            (1 as ::core::ffi::c_int)
+                                << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                        } else {
+                            0 as ::core::ffi::c_int
+                        })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_internal_arg_info {
+            name: b"callback\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 12 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 12 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 12 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 12 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+    ]);
+static arginfo_class_RecursiveCallbackFilterIterator_getChildren: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([_zend_internal_arg_info {
         name: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
+            ptr: b"RecursiveCallbackFilterIterator\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_void,
+            type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
+                | (if false {
+                    _ZEND_TYPE_NULLABLE_BIT as uint32_t
+                } else {
+                    0 as uint32_t
+                })
+                | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if true {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
         },
         default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 1];
-static mut arginfo_class_RecursiveCallbackFilterIterator___construct: [zend_internal_arg_info; 3] =
-    [_zend_internal_arg_info {
+    }]);
+static arginfo_class_RecursiveIterator_getChildren: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([_zend_internal_arg_info {
         name: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
+            ptr: b"RecursiveIterator\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_void,
+            type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
+                | (if true {
+                    _ZEND_TYPE_NULLABLE_BIT as uint32_t
+                } else {
+                    0 as uint32_t
+                })
+                | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if true {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
         },
         default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 3];
-static mut arginfo_class_RecursiveCallbackFilterIterator_getChildren: [zend_internal_arg_info; 1] =
-    [_zend_internal_arg_info {
+    }]);
+static arginfo_class_RecursiveIteratorIterator___construct: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([
+        _zend_internal_arg_info {
+            name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_internal_arg_info {
+            name: b"iterator\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: b"Traversable\0" as *const u8 as *const ::core::ffi::c_char
+                    as *mut ::core::ffi::c_void,
+                type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
+                    | (if false {
+                        _ZEND_TYPE_NULLABLE_BIT as uint32_t
+                    } else {
+                        0 as uint32_t
+                    })
+                    | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                        | (if false {
+                            (1 as ::core::ffi::c_int)
+                                << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                        } else {
+                            0 as ::core::ffi::c_int
+                        })
+                        | (if false {
+                            (1 as ::core::ffi::c_int)
+                                << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                        } else {
+                            0 as ::core::ffi::c_int
+                        })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_internal_arg_info {
+            name: b"mode\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: b"RecursiveIteratorIterator::LEAVES_ONLY\0" as *const u8
+                as *const ::core::ffi::c_char,
+        },
+        _zend_internal_arg_info {
+            name: b"flags\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
+        },
+    ]);
+static arginfo_class_RecursiveIteratorIterator_key: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([_zend_internal_arg_info {
         name: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
+            ptr: NULL_1,
+            type_mask: (if 16 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                    | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                    as uint32_t
+            } else {
+                (if 16 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                    (1 as uint32_t) << 21 as ::core::ffi::c_int
+                } else {
+                    (if 16 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                        (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                    } else {
+                        (1 as ::core::ffi::c_int) << 16 as ::core::ffi::c_int
+                    }) as uint32_t
+                })
+            }) | (if false {
+                0x2 as uint32_t
+            } else {
+                0 as uint32_t
+            }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                | (if false {
+                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                } else {
+                    0 as ::core::ffi::c_int
+                })
+                | (if true {
+                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                } else {
+                    0 as ::core::ffi::c_int
+                })) as uint32_t,
         },
         default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 1];
-static mut arginfo_class_RecursiveIterator_getChildren: [zend_internal_arg_info; 1] =
-    [_zend_internal_arg_info {
+    }]);
+static arginfo_class_RecursiveIteratorIterator_getDepth: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([_zend_internal_arg_info {
         name: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
+            ptr: NULL_1,
+            type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                    | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                    as uint32_t
+            } else {
+                (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                    (1 as uint32_t) << 21 as ::core::ffi::c_int
+                } else {
+                    (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                        (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                    } else {
+                        (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                    }) as uint32_t
+                })
+            }) | (if false {
+                0x2 as uint32_t
+            } else {
+                0 as uint32_t
+            }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                | (if false {
+                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                } else {
+                    0 as ::core::ffi::c_int
+                })
+                | (if true {
+                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                } else {
+                    0 as ::core::ffi::c_int
+                })) as uint32_t,
         },
         default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 1];
-static mut arginfo_class_RecursiveIteratorIterator___construct: [zend_internal_arg_info; 4] =
-    [_zend_internal_arg_info {
+    }]);
+static arginfo_class_RecursiveIteratorIterator_getSubIterator: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
+        _zend_internal_arg_info {
+            name: ::core::ptr::null::<::core::ffi::c_char>(),
+            type_0: zend_type {
+                ptr: b"RecursiveIterator\0" as *const u8 as *const ::core::ffi::c_char
+                    as *mut ::core::ffi::c_void,
+                type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
+                    | (if true {
+                        _ZEND_TYPE_NULLABLE_BIT as uint32_t
+                    } else {
+                        0 as uint32_t
+                    })
+                    | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                        | (if false {
+                            (1 as ::core::ffi::c_int)
+                                << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                        } else {
+                            0 as ::core::ffi::c_int
+                        })
+                        | (if true {
+                            (1 as ::core::ffi::c_int)
+                                << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                        } else {
+                            0 as ::core::ffi::c_int
+                        })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_internal_arg_info {
+            name: b"level\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if true {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: b"null\0" as *const u8 as *const ::core::ffi::c_char,
+        },
+    ]);
+static arginfo_class_RecursiveIteratorIterator_getInnerIterator: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([_zend_internal_arg_info {
         name: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
+            ptr: b"RecursiveIterator\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_void,
+            type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
+                | (if false {
+                    _ZEND_TYPE_NULLABLE_BIT as uint32_t
+                } else {
+                    0 as uint32_t
+                })
+                | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if true {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
         },
         default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 4];
-static mut arginfo_class_RecursiveIteratorIterator_key: [zend_internal_arg_info; 1] =
-    [_zend_internal_arg_info {
+    }]);
+static arginfo_class_RecursiveIteratorIterator_setMaxDepth: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
+        _zend_internal_arg_info {
+            name: ::core::ptr::null::<::core::ffi::c_char>(),
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 14 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 14 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 14 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 14 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if true {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_internal_arg_info {
+            name: b"maxDepth\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: b"-1\0" as *const u8 as *const ::core::ffi::c_char,
+        },
+    ]);
+static arginfo_class_RecursiveIteratorIterator_getMaxDepth: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([_zend_internal_arg_info {
         name: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
+            ptr: NULL_1,
+            type_mask: ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if true {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    }))) as uint32_t,
         },
         default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 1];
-static mut arginfo_class_RecursiveIteratorIterator_getDepth: [zend_internal_arg_info; 1] =
-    [_zend_internal_arg_info {
+    }]);
+static arginfo_class_OuterIterator_getInnerIterator: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([_zend_internal_arg_info {
         name: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
+            ptr: b"Iterator\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_void,
+            type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
+                | (if true {
+                    _ZEND_TYPE_NULLABLE_BIT as uint32_t
+                } else {
+                    0 as uint32_t
+                })
+                | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if true {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
         },
         default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 1];
-static mut arginfo_class_RecursiveIteratorIterator_getSubIterator: [zend_internal_arg_info; 2] =
-    [_zend_internal_arg_info {
+    }]);
+static arginfo_class_IteratorIterator___construct: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
+        _zend_internal_arg_info {
+            name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_internal_arg_info {
+            name: b"iterator\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: b"Traversable\0" as *const u8 as *const ::core::ffi::c_char
+                    as *mut ::core::ffi::c_void,
+                type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
+                    | (if false {
+                        _ZEND_TYPE_NULLABLE_BIT as uint32_t
+                    } else {
+                        0 as uint32_t
+                    })
+                    | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                        | (if false {
+                            (1 as ::core::ffi::c_int)
+                                << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                        } else {
+                            0 as ::core::ffi::c_int
+                        })
+                        | (if false {
+                            (1 as ::core::ffi::c_int)
+                                << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                        } else {
+                            0 as ::core::ffi::c_int
+                        })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_internal_arg_info {
+            name: b"class\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 6 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 6 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 6 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if true {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: b"null\0" as *const u8 as *const ::core::ffi::c_char,
+        },
+    ]);
+static arginfo_class_FilterIterator___construct: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
+        _zend_internal_arg_info {
+            name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_internal_arg_info {
+            name: b"iterator\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: b"Iterator\0" as *const u8 as *const ::core::ffi::c_char
+                    as *mut ::core::ffi::c_void,
+                type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
+                    | (if false {
+                        _ZEND_TYPE_NULLABLE_BIT as uint32_t
+                    } else {
+                        0 as uint32_t
+                    })
+                    | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                        | (if false {
+                            (1 as ::core::ffi::c_int)
+                                << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                        } else {
+                            0 as ::core::ffi::c_int
+                        })
+                        | (if false {
+                            (1 as ::core::ffi::c_int)
+                                << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                        } else {
+                            0 as ::core::ffi::c_int
+                        })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+    ]);
+static arginfo_class_RecursiveFilterIterator___construct: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
+        _zend_internal_arg_info {
+            name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_internal_arg_info {
+            name: b"iterator\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: b"RecursiveIterator\0" as *const u8 as *const ::core::ffi::c_char
+                    as *mut ::core::ffi::c_void,
+                type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
+                    | (if false {
+                        _ZEND_TYPE_NULLABLE_BIT as uint32_t
+                    } else {
+                        0 as uint32_t
+                    })
+                    | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                        | (if false {
+                            (1 as ::core::ffi::c_int)
+                                << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                        } else {
+                            0 as ::core::ffi::c_int
+                        })
+                        | (if false {
+                            (1 as ::core::ffi::c_int)
+                                << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                        } else {
+                            0 as ::core::ffi::c_int
+                        })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+    ]);
+static arginfo_class_RecursiveFilterIterator_getChildren: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([_zend_internal_arg_info {
         name: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
+            ptr: b"RecursiveFilterIterator\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_void,
+            type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
+                | (if true {
+                    _ZEND_TYPE_NULLABLE_BIT as uint32_t
+                } else {
+                    0 as uint32_t
+                })
+                | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if true {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
         },
         default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 2];
-static mut arginfo_class_RecursiveIteratorIterator_getInnerIterator: [zend_internal_arg_info; 1] =
-    [_zend_internal_arg_info {
+    }]);
+static arginfo_class_SeekableIterator_seek: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
+        _zend_internal_arg_info {
+            name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 14 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 14 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 14 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 14 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if true {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_internal_arg_info {
+            name: b"offset\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+    ]);
+static arginfo_class_LimitIterator___construct: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([
+        _zend_internal_arg_info {
+            name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_internal_arg_info {
+            name: b"iterator\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: b"Iterator\0" as *const u8 as *const ::core::ffi::c_char
+                    as *mut ::core::ffi::c_void,
+                type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
+                    | (if false {
+                        _ZEND_TYPE_NULLABLE_BIT as uint32_t
+                    } else {
+                        0 as uint32_t
+                    })
+                    | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                        | (if false {
+                            (1 as ::core::ffi::c_int)
+                                << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                        } else {
+                            0 as ::core::ffi::c_int
+                        })
+                        | (if false {
+                            (1 as ::core::ffi::c_int)
+                                << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                        } else {
+                            0 as ::core::ffi::c_int
+                        })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_internal_arg_info {
+            name: b"offset\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
+        },
+        _zend_internal_arg_info {
+            name: b"limit\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: b"-1\0" as *const u8 as *const ::core::ffi::c_char,
+        },
+    ]);
+static arginfo_class_LimitIterator_seek: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
+        _zend_internal_arg_info {
+            name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if true {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_internal_arg_info {
+            name: b"offset\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+    ]);
+static arginfo_class_CachingIterator___construct: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
+        _zend_internal_arg_info {
+            name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_internal_arg_info {
+            name: b"iterator\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: b"Iterator\0" as *const u8 as *const ::core::ffi::c_char
+                    as *mut ::core::ffi::c_void,
+                type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
+                    | (if false {
+                        _ZEND_TYPE_NULLABLE_BIT as uint32_t
+                    } else {
+                        0 as uint32_t
+                    })
+                    | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                        | (if false {
+                            (1 as ::core::ffi::c_int)
+                                << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                        } else {
+                            0 as ::core::ffi::c_int
+                        })
+                        | (if false {
+                            (1 as ::core::ffi::c_int)
+                                << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                        } else {
+                            0 as ::core::ffi::c_int
+                        })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_internal_arg_info {
+            name: b"flags\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: b"CachingIterator::CALL_TOSTRING\0" as *const u8
+                as *const ::core::ffi::c_char,
+        },
+    ]);
+static arginfo_class_CachingIterator___toString: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([_zend_internal_arg_info {
         name: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
+            ptr: NULL_1,
+            type_mask: (if 6 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                    | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                    as uint32_t
+            } else {
+                (if 6 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                    (1 as uint32_t) << 21 as ::core::ffi::c_int
+                } else {
+                    (if 6 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                        (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                    } else {
+                        (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                    }) as uint32_t
+                })
+            }) | (if false {
+                0x2 as uint32_t
+            } else {
+                0 as uint32_t
+            }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                | (if false {
+                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                } else {
+                    0 as ::core::ffi::c_int
+                })
+                | (if false {
+                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                } else {
+                    0 as ::core::ffi::c_int
+                })) as uint32_t,
         },
         default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 1];
-static mut arginfo_class_RecursiveIteratorIterator_setMaxDepth: [zend_internal_arg_info; 2] =
-    [_zend_internal_arg_info {
+    }]);
+static arginfo_class_CachingIterator_setFlags: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
+        _zend_internal_arg_info {
+            name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 14 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 14 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 14 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 14 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if true {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_internal_arg_info {
+            name: b"flags\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+    ]);
+static arginfo_class_CachingIterator_offsetGet: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
+        _zend_internal_arg_info {
+            name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 16 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 16 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 16 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 16 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if true {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_internal_arg_info {
+            name: b"key\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+    ]);
+static arginfo_class_CachingIterator_offsetSet: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
+        _zend_internal_arg_info {
+            name: 2 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 14 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 14 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 14 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 14 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if true {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_internal_arg_info {
+            name: b"key\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_internal_arg_info {
+            name: b"value\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 16 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 16 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 16 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 16 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+    ]);
+static arginfo_class_CachingIterator_offsetUnset: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
+        _zend_internal_arg_info {
+            name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 14 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 14 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 14 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 14 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if true {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_internal_arg_info {
+            name: b"key\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+    ]);
+static arginfo_class_CachingIterator_offsetExists: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
+        _zend_internal_arg_info {
+            name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 18 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 18 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 18 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if true {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_internal_arg_info {
+            name: b"key\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+    ]);
+static arginfo_class_CachingIterator_getCache: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([_zend_internal_arg_info {
         name: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
+            ptr: NULL_1,
+            type_mask: (if 7 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                    | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                    as uint32_t
+            } else {
+                (if 7 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                    (1 as uint32_t) << 21 as ::core::ffi::c_int
+                } else {
+                    (if 7 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                        (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                    } else {
+                        (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                    }) as uint32_t
+                })
+            }) | (if false {
+                0x2 as uint32_t
+            } else {
+                0 as uint32_t
+            }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                | (if false {
+                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                } else {
+                    0 as ::core::ffi::c_int
+                })
+                | (if true {
+                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                } else {
+                    0 as ::core::ffi::c_int
+                })) as uint32_t,
         },
         default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 2];
-static mut arginfo_class_RecursiveIteratorIterator_getMaxDepth: [zend_internal_arg_info; 1] =
-    [_zend_internal_arg_info {
+    }]);
+static arginfo_class_RecursiveCachingIterator___construct: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
+        _zend_internal_arg_info {
+            name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_internal_arg_info {
+            name: b"iterator\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: b"Iterator\0" as *const u8 as *const ::core::ffi::c_char
+                    as *mut ::core::ffi::c_void,
+                type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
+                    | (if false {
+                        _ZEND_TYPE_NULLABLE_BIT as uint32_t
+                    } else {
+                        0 as uint32_t
+                    })
+                    | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                        | (if false {
+                            (1 as ::core::ffi::c_int)
+                                << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                        } else {
+                            0 as ::core::ffi::c_int
+                        })
+                        | (if false {
+                            (1 as ::core::ffi::c_int)
+                                << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                        } else {
+                            0 as ::core::ffi::c_int
+                        })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_internal_arg_info {
+            name: b"flags\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: b"RecursiveCachingIterator::CALL_TOSTRING\0" as *const u8
+                as *const ::core::ffi::c_char,
+        },
+    ]);
+static arginfo_class_RecursiveCachingIterator_getChildren: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([_zend_internal_arg_info {
         name: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
+            ptr: b"RecursiveCachingIterator\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_void,
+            type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
+                | (if true {
+                    _ZEND_TYPE_NULLABLE_BIT as uint32_t
+                } else {
+                    0 as uint32_t
+                })
+                | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if true {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
         },
         default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 1];
-static mut arginfo_class_OuterIterator_getInnerIterator: [zend_internal_arg_info; 1] =
-    [_zend_internal_arg_info {
+    }]);
+static arginfo_class_AppendIterator___construct: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([_zend_internal_arg_info {
         name: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
+            ptr: NULL_1,
+            type_mask: ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                | (if false {
+                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                } else {
+                    0 as ::core::ffi::c_int
+                })
+                | (if false {
+                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                } else {
+                    0 as ::core::ffi::c_int
+                })) as uint32_t,
         },
         default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 1];
-static mut arginfo_class_IteratorIterator___construct: [zend_internal_arg_info; 3] =
-    [_zend_internal_arg_info {
+    }]);
+static arginfo_class_AppendIterator_append: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
+        _zend_internal_arg_info {
+            name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 14 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 14 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 14 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 14 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if true {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_internal_arg_info {
+            name: b"iterator\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: b"Iterator\0" as *const u8 as *const ::core::ffi::c_char
+                    as *mut ::core::ffi::c_void,
+                type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
+                    | (if false {
+                        _ZEND_TYPE_NULLABLE_BIT as uint32_t
+                    } else {
+                        0 as uint32_t
+                    })
+                    | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                        | (if false {
+                            (1 as ::core::ffi::c_int)
+                                << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                        } else {
+                            0 as ::core::ffi::c_int
+                        })
+                        | (if false {
+                            (1 as ::core::ffi::c_int)
+                                << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                        } else {
+                            0 as ::core::ffi::c_int
+                        })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+    ]);
+static arginfo_class_AppendIterator_getIteratorIndex: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([_zend_internal_arg_info {
         name: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
+            ptr: NULL_1,
+            type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                    | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                    as uint32_t
+            } else {
+                (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                    (1 as uint32_t) << 21 as ::core::ffi::c_int
+                } else {
+                    (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                        (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                    } else {
+                        (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                    }) as uint32_t
+                })
+            }) | (if true {
+                0x2 as uint32_t
+            } else {
+                0 as uint32_t
+            }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                | (if false {
+                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                } else {
+                    0 as ::core::ffi::c_int
+                })
+                | (if true {
+                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                } else {
+                    0 as ::core::ffi::c_int
+                })) as uint32_t,
         },
         default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 3];
-static mut arginfo_class_FilterIterator___construct: [zend_internal_arg_info; 2] =
-    [_zend_internal_arg_info {
+    }]);
+static arginfo_class_AppendIterator_getArrayIterator: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([_zend_internal_arg_info {
         name: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
+            ptr: b"ArrayIterator\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_void,
+            type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
+                | (if false {
+                    _ZEND_TYPE_NULLABLE_BIT as uint32_t
+                } else {
+                    0 as uint32_t
+                })
+                | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if true {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
         },
         default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 2];
-static mut arginfo_class_RecursiveFilterIterator___construct: [zend_internal_arg_info; 2] =
-    [_zend_internal_arg_info {
+    }]);
+static arginfo_class_RegexIterator___construct: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 6]> = php_zend_helpers::SyncStatic([
+        _zend_internal_arg_info {
+            name: 2 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_internal_arg_info {
+            name: b"iterator\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: b"Iterator\0" as *const u8 as *const ::core::ffi::c_char
+                    as *mut ::core::ffi::c_void,
+                type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
+                    | (if false {
+                        _ZEND_TYPE_NULLABLE_BIT as uint32_t
+                    } else {
+                        0 as uint32_t
+                    })
+                    | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                        | (if false {
+                            (1 as ::core::ffi::c_int)
+                                << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                        } else {
+                            0 as ::core::ffi::c_int
+                        })
+                        | (if false {
+                            (1 as ::core::ffi::c_int)
+                                << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                        } else {
+                            0 as ::core::ffi::c_int
+                        })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_internal_arg_info {
+            name: b"pattern\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 6 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 6 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 6 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_internal_arg_info {
+            name: b"mode\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: b"RegexIterator::MATCH\0" as *const u8 as *const ::core::ffi::c_char,
+        },
+        _zend_internal_arg_info {
+            name: b"flags\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
+        },
+        _zend_internal_arg_info {
+            name: b"pregFlags\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
+        },
+    ]);
+static arginfo_class_RegexIterator_setMode: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
+        _zend_internal_arg_info {
+            name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 14 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 14 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 14 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 14 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if true {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_internal_arg_info {
+            name: b"mode\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+    ]);
+static arginfo_class_RegexIterator_getRegex: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([_zend_internal_arg_info {
         name: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
+            ptr: NULL_1,
+            type_mask: (if 6 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                    | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                    as uint32_t
+            } else {
+                (if 6 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                    (1 as uint32_t) << 21 as ::core::ffi::c_int
+                } else {
+                    (if 6 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                        (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                            | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                    } else {
+                        (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                    }) as uint32_t
+                })
+            }) | (if false {
+                0x2 as uint32_t
+            } else {
+                0 as uint32_t
+            }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                | (if false {
+                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                } else {
+                    0 as ::core::ffi::c_int
+                })
+                | (if true {
+                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                } else {
+                    0 as ::core::ffi::c_int
+                })) as uint32_t,
         },
         default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 2];
-static mut arginfo_class_RecursiveFilterIterator_getChildren: [zend_internal_arg_info; 1] =
-    [_zend_internal_arg_info {
+    }]);
+static arginfo_class_RegexIterator_setPregFlags: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
+        _zend_internal_arg_info {
+            name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 14 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 14 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 14 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 14 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if true {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_internal_arg_info {
+            name: b"pregFlags\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+    ]);
+static arginfo_class_RecursiveRegexIterator___construct: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 6]> = php_zend_helpers::SyncStatic([
+        _zend_internal_arg_info {
+            name: 2 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_internal_arg_info {
+            name: b"iterator\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: b"RecursiveIterator\0" as *const u8 as *const ::core::ffi::c_char
+                    as *mut ::core::ffi::c_void,
+                type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
+                    | (if false {
+                        _ZEND_TYPE_NULLABLE_BIT as uint32_t
+                    } else {
+                        0 as uint32_t
+                    })
+                    | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                        | (if false {
+                            (1 as ::core::ffi::c_int)
+                                << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                        } else {
+                            0 as ::core::ffi::c_int
+                        })
+                        | (if false {
+                            (1 as ::core::ffi::c_int)
+                                << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                        } else {
+                            0 as ::core::ffi::c_int
+                        })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_internal_arg_info {
+            name: b"pattern\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 6 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 6 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 6 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_internal_arg_info {
+            name: b"mode\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: b"RecursiveRegexIterator::MATCH\0" as *const u8
+                as *const ::core::ffi::c_char,
+        },
+        _zend_internal_arg_info {
+            name: b"flags\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
+        },
+        _zend_internal_arg_info {
+            name: b"pregFlags\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
+        },
+    ]);
+static arginfo_class_RecursiveRegexIterator_getChildren: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([_zend_internal_arg_info {
         name: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
+            ptr: b"RecursiveRegexIterator\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_void,
+            type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
+                | (if false {
+                    _ZEND_TYPE_NULLABLE_BIT as uint32_t
+                } else {
+                    0 as uint32_t
+                })
+                | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if true {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
         },
         default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 1];
-static mut arginfo_class_SeekableIterator_seek: [zend_internal_arg_info; 2] =
-    [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
+    }]);
+static arginfo_class_RecursiveTreeIterator___construct: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 5]> = php_zend_helpers::SyncStatic([
+        _zend_internal_arg_info {
+            name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
         },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 2];
-static mut arginfo_class_LimitIterator___construct: [zend_internal_arg_info; 4] =
-    [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
+        _zend_internal_arg_info {
+            name: b"iterator\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: b"RecursiveIterator|IteratorAggregate\0" as *const u8
+                    as *const ::core::ffi::c_char as *mut ::core::ffi::c_void,
+                type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
+                    | (0 as ::core::ffi::c_int
+                        | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                            | (if false {
+                                (1 as ::core::ffi::c_int)
+                                    << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                            } else {
+                                0 as ::core::ffi::c_int
+                            })
+                            | (if false {
+                                (1 as ::core::ffi::c_int)
+                                    << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                            } else {
+                                0 as ::core::ffi::c_int
+                            }))) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
         },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 4];
-static mut arginfo_class_LimitIterator_seek: [zend_internal_arg_info; 2] =
-    [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
+        _zend_internal_arg_info {
+            name: b"flags\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: b"RecursiveTreeIterator::BYPASS_KEY\0" as *const u8
+                as *const ::core::ffi::c_char,
         },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 2];
-static mut arginfo_class_CachingIterator___construct: [zend_internal_arg_info; 3] =
-    [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
+        _zend_internal_arg_info {
+            name: b"cachingIteratorFlags\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: b"CachingIterator::CATCH_GET_CHILD\0" as *const u8
+                as *const ::core::ffi::c_char,
         },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 3];
-static mut arginfo_class_CachingIterator___toString: [zend_internal_arg_info; 1] =
-    [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
+        _zend_internal_arg_info {
+            name: b"mode\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: b"RecursiveTreeIterator::SELF_FIRST\0" as *const u8
+                as *const ::core::ffi::c_char,
         },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 1];
-static mut arginfo_class_CachingIterator_setFlags: [zend_internal_arg_info; 2] =
-    [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
+    ]);
+static arginfo_class_RecursiveTreeIterator_setPostfix: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
+        _zend_internal_arg_info {
+            name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 14 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 14 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 14 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 14 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if true {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
         },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 2];
-static mut arginfo_class_CachingIterator_offsetGet: [zend_internal_arg_info; 2] =
-    [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
+        _zend_internal_arg_info {
+            name: b"postfix\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 6 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 6 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 6 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
         },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 2];
-static mut arginfo_class_CachingIterator_offsetSet: [zend_internal_arg_info; 3] =
-    [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
+    ]);
+static arginfo_class_RecursiveTreeIterator_setPrefixPart: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
+        _zend_internal_arg_info {
+            name: 2 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 14 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 14 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 14 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 14 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if true {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
         },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 3];
-static mut arginfo_class_CachingIterator_offsetUnset: [zend_internal_arg_info; 2] =
-    [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
+        _zend_internal_arg_info {
+            name: b"part\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
         },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 2];
-static mut arginfo_class_CachingIterator_offsetExists: [zend_internal_arg_info; 2] =
-    [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
+        _zend_internal_arg_info {
+            name: b"value\0" as *const u8 as *const ::core::ffi::c_char,
+            type_0: zend_type {
+                ptr: NULL_1,
+                type_mask: (if 6 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
+                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+                        as uint32_t
+                } else {
+                    (if 6 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
+                        (1 as uint32_t) << 21 as ::core::ffi::c_int
+                    } else {
+                        (if 6 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
+                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
+                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
+                        } else {
+                            (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
+                        }) as uint32_t
+                    })
+                }) | (if false {
+                    0x2 as uint32_t
+                } else {
+                    0 as uint32_t
+                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })
+                    | (if false {
+                        (1 as ::core::ffi::c_int)
+                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                    } else {
+                        0 as ::core::ffi::c_int
+                    })) as uint32_t,
+            },
+            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
         },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 2];
-static mut arginfo_class_CachingIterator_getCache: [zend_internal_arg_info; 1] =
-    [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
-        },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 1];
-static mut arginfo_class_RecursiveCachingIterator___construct: [zend_internal_arg_info; 3] =
-    [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
-        },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 3];
-static mut arginfo_class_RecursiveCachingIterator_getChildren: [zend_internal_arg_info; 1] =
-    [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
-        },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 1];
-static mut arginfo_class_AppendIterator___construct: [zend_internal_arg_info; 1] =
-    [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
-        },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 1];
-static mut arginfo_class_AppendIterator_append: [zend_internal_arg_info; 2] =
-    [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
-        },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 2];
-static mut arginfo_class_AppendIterator_getIteratorIndex: [zend_internal_arg_info; 1] =
-    [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
-        },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 1];
-static mut arginfo_class_AppendIterator_getArrayIterator: [zend_internal_arg_info; 1] =
-    [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
-        },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 1];
-static mut arginfo_class_RegexIterator___construct: [zend_internal_arg_info; 6] =
-    [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
-        },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 6];
-static mut arginfo_class_RegexIterator_setMode: [zend_internal_arg_info; 2] =
-    [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
-        },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 2];
-static mut arginfo_class_RegexIterator_getRegex: [zend_internal_arg_info; 1] =
-    [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
-        },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 1];
-static mut arginfo_class_RegexIterator_setPregFlags: [zend_internal_arg_info; 2] =
-    [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
-        },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 2];
-static mut arginfo_class_RecursiveRegexIterator___construct: [zend_internal_arg_info; 6] =
-    [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
-        },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 6];
-static mut arginfo_class_RecursiveRegexIterator_getChildren: [zend_internal_arg_info; 1] =
-    [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
-        },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 1];
-static mut arginfo_class_RecursiveTreeIterator___construct: [zend_internal_arg_info; 5] =
-    [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
-        },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 5];
-static mut arginfo_class_RecursiveTreeIterator_setPostfix: [zend_internal_arg_info; 2] =
-    [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
-        },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 2];
-static mut arginfo_class_RecursiveTreeIterator_setPrefixPart: [zend_internal_arg_info; 3] =
-    [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            type_mask: 0,
-        },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 3];
+    ]);
 static mut class_EmptyIterator_methods: [zend_function_entry; 6] = [_zend_function_entry {
     fname: ::core::ptr::null::<::core::ffi::c_char>(),
     handler: None,
@@ -11871,7 +14930,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveTreeIterator___construct
                    ,
             ),
-            arg_info: &raw const arginfo_class_RecursiveTreeIterator___construct
+            arg_info: &raw const arginfo_class_RecursiveTreeIterator___construct.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -11886,7 +14945,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveTreeIterator_key
                    ,
             ),
-            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_key
+            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_key.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -11901,7 +14960,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveTreeIterator_current
                    ,
             ),
-            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_key
+            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_key.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -11916,7 +14975,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveTreeIterator_getPrefix
                    ,
             ),
-            arg_info: &raw const arginfo_class_RegexIterator_getRegex
+            arg_info: &raw const arginfo_class_RegexIterator_getRegex.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -11931,7 +14990,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveTreeIterator_setPostfix
                    ,
             ),
-            arg_info: &raw const arginfo_class_RecursiveTreeIterator_setPostfix
+            arg_info: &raw const arginfo_class_RecursiveTreeIterator_setPostfix.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -11946,7 +15005,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveTreeIterator_setPrefixPart
                    ,
             ),
-            arg_info: &raw const arginfo_class_RecursiveTreeIterator_setPrefixPart
+            arg_info: &raw const arginfo_class_RecursiveTreeIterator_setPrefixPart.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -11961,7 +15020,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveTreeIterator_getEntry
                    ,
             ),
-            arg_info: &raw const arginfo_class_RegexIterator_getRegex
+            arg_info: &raw const arginfo_class_RegexIterator_getRegex.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -11976,7 +15035,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveTreeIterator_getPostfix
                    ,
             ),
-            arg_info: &raw const arginfo_class_RegexIterator_getRegex
+            arg_info: &raw const arginfo_class_RegexIterator_getRegex.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -11995,514 +15054,6 @@ unsafe extern "C" fn run_static_initializers() {
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ];
-    arginfo_class_RegexIterator_getRegex = [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: NULL_1,
-            type_mask: (if 6 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                    | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                    as uint32_t
-            } else {
-                (if 6 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                    (1 as uint32_t) << 21 as ::core::ffi::c_int
-                } else {
-                    (if 6 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                        (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                    } else {
-                        (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                    }) as uint32_t
-                })
-            }) | (if false {
-                0x2 as uint32_t
-            } else {
-                0 as uint32_t
-            }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                | (if false {
-                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                } else {
-                    0 as ::core::ffi::c_int
-                })
-                | (if true {
-                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                } else {
-                    0 as ::core::ffi::c_int
-                })) as uint32_t,
-        },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }];
-    arginfo_class_RecursiveTreeIterator_setPrefixPart = [
-        _zend_internal_arg_info {
-            name: 2 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 14 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 14 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 14 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 14 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if true {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"part\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"value\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 6 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 6 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 6 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-    ];
-    arginfo_class_RecursiveTreeIterator_setPostfix = [
-        _zend_internal_arg_info {
-            name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 14 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 14 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 14 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 14 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if true {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"postfix\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 6 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 6 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 6 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-    ];
-    arginfo_class_RecursiveIteratorIterator_key = [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: NULL_1,
-            type_mask: (if 16 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                    | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                    as uint32_t
-            } else {
-                (if 16 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                    (1 as uint32_t) << 21 as ::core::ffi::c_int
-                } else {
-                    (if 16 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                        (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                    } else {
-                        (1 as ::core::ffi::c_int) << 16 as ::core::ffi::c_int
-                    }) as uint32_t
-                })
-            }) | (if false {
-                0x2 as uint32_t
-            } else {
-                0 as uint32_t
-            }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                | (if false {
-                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                } else {
-                    0 as ::core::ffi::c_int
-                })
-                | (if true {
-                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                } else {
-                    0 as ::core::ffi::c_int
-                })) as uint32_t,
-        },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }];
-    arginfo_class_RecursiveTreeIterator___construct = [
-        _zend_internal_arg_info {
-            name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"iterator\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: b"RecursiveIterator|IteratorAggregate\0" as *const u8
-                    as *const ::core::ffi::c_char as *mut ::core::ffi::c_void,
-                type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
-                    | (0 as ::core::ffi::c_int
-                        | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                            | (if false {
-                                (1 as ::core::ffi::c_int)
-                                    << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                            } else {
-                                0 as ::core::ffi::c_int
-                            })
-                            | (if false {
-                                (1 as ::core::ffi::c_int)
-                                    << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                            } else {
-                                0 as ::core::ffi::c_int
-                            }))) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"flags\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: b"RecursiveTreeIterator::BYPASS_KEY\0" as *const u8
-                as *const ::core::ffi::c_char,
-        },
-        _zend_internal_arg_info {
-            name: b"cachingIteratorFlags\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: b"CachingIterator::CATCH_GET_CHILD\0" as *const u8
-                as *const ::core::ffi::c_char,
-        },
-        _zend_internal_arg_info {
-            name: b"mode\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: b"RecursiveTreeIterator::SELF_FIRST\0" as *const u8
-                as *const ::core::ffi::c_char,
-        },
-    ];
     class_EmptyIterator_methods = [
         _zend_function_entry {
             fname: b"current\0" as *const u8 as *const ::core::ffi::c_char,
@@ -12510,7 +15061,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_EmptyIterator_current
                    ,
             ),
-            arg_info: &raw const arginfo_class_EmptyIterator_current
+            arg_info: &raw const arginfo_class_EmptyIterator_current.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -12525,7 +15076,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_EmptyIterator_next
                    ,
             ),
-            arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
+            arg_info: &raw const arginfo_class_EmptyIterator_next.0 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -12539,7 +15090,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_EmptyIterator_key
                    ,
             ),
-            arg_info: &raw const arginfo_class_EmptyIterator_current
+            arg_info: &raw const arginfo_class_EmptyIterator_current.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -12554,7 +15105,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_EmptyIterator_valid
                    ,
             ),
-            arg_info: &raw const arginfo_class_EmptyIterator_valid
+            arg_info: &raw const arginfo_class_EmptyIterator_valid.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -12569,7 +15120,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_EmptyIterator_rewind
                    ,
             ),
-            arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
+            arg_info: &raw const arginfo_class_EmptyIterator_next.0 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -12587,138 +15138,6 @@ unsafe extern "C" fn run_static_initializers() {
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ];
-    arginfo_class_EmptyIterator_next = [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: NULL_1,
-            type_mask: (if 14 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                    | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                    as uint32_t
-            } else {
-                (if 14 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                    (1 as uint32_t) << 21 as ::core::ffi::c_int
-                } else {
-                    (if 14 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                        (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                    } else {
-                        (1 as ::core::ffi::c_int) << 14 as ::core::ffi::c_int
-                    }) as uint32_t
-                })
-            }) | (if false {
-                0x2 as uint32_t
-            } else {
-                0 as uint32_t
-            }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                | (if false {
-                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                } else {
-                    0 as ::core::ffi::c_int
-                })
-                | (if true {
-                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                } else {
-                    0 as ::core::ffi::c_int
-                })) as uint32_t,
-        },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }];
-    arginfo_class_EmptyIterator_valid = [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: NULL_1,
-            type_mask: (if 2 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                    | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                    as uint32_t
-            } else {
-                (if 2 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                    (1 as uint32_t) << 21 as ::core::ffi::c_int
-                } else {
-                    (if 2 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                        (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                    } else {
-                        (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                    }) as uint32_t
-                })
-            }) | (if false {
-                0x2 as uint32_t
-            } else {
-                0 as uint32_t
-            }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                | (if false {
-                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                } else {
-                    0 as ::core::ffi::c_int
-                })
-                | (if true {
-                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                } else {
-                    0 as ::core::ffi::c_int
-                })) as uint32_t,
-        },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }];
-    arginfo_class_EmptyIterator_current = [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: NULL_1,
-            type_mask: (if 17 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                    | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                    as uint32_t
-            } else {
-                (if 17 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                    (1 as uint32_t) << 21 as ::core::ffi::c_int
-                } else {
-                    (if 17 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                        (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                    } else {
-                        (1 as ::core::ffi::c_int) << 17 as ::core::ffi::c_int
-                    }) as uint32_t
-                })
-            }) | (if false {
-                0x2 as uint32_t
-            } else {
-                0 as uint32_t
-            }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                | (if false {
-                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                } else {
-                    0 as ::core::ffi::c_int
-                })
-                | (if true {
-                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                } else {
-                    0 as ::core::ffi::c_int
-                })) as uint32_t,
-        },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }];
     class_RecursiveRegexIterator_methods = [
         _zend_function_entry {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
@@ -12726,7 +15145,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveRegexIterator___construct
                    ,
             ),
-            arg_info: &raw const arginfo_class_RecursiveRegexIterator___construct
+            arg_info: &raw const arginfo_class_RecursiveRegexIterator___construct.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -12741,7 +15160,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveRegexIterator_accept
                    ,
             ),
-            arg_info: &raw const arginfo_class_CallbackFilterIterator_accept
+            arg_info: &raw const arginfo_class_CallbackFilterIterator_accept.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -12756,7 +15175,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveFilterIterator_hasChildren
                    ,
             ),
-            arg_info: &raw const arginfo_class_CallbackFilterIterator_accept
+            arg_info: &raw const arginfo_class_CallbackFilterIterator_accept.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -12771,7 +15190,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveRegexIterator_getChildren
                    ,
             ),
-            arg_info: &raw const arginfo_class_RecursiveRegexIterator_getChildren
+            arg_info: &raw const arginfo_class_RecursiveRegexIterator_getChildren.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -12790,311 +15209,6 @@ unsafe extern "C" fn run_static_initializers() {
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ];
-    arginfo_class_RecursiveRegexIterator_getChildren = [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: b"RecursiveRegexIterator\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_void,
-            type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
-                | (if false {
-                    _ZEND_TYPE_NULLABLE_BIT as uint32_t
-                } else {
-                    0 as uint32_t
-                })
-                | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if true {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-        },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }];
-    arginfo_class_CallbackFilterIterator_accept = [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: NULL_1,
-            type_mask: (if 18 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                    | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                    as uint32_t
-            } else {
-                (if 18 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                    (1 as uint32_t) << 21 as ::core::ffi::c_int
-                } else {
-                    (if 18 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                        (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                    } else {
-                        (1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int
-                    }) as uint32_t
-                })
-            }) | (if false {
-                0x2 as uint32_t
-            } else {
-                0 as uint32_t
-            }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                | (if false {
-                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                } else {
-                    0 as ::core::ffi::c_int
-                })
-                | (if true {
-                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                } else {
-                    0 as ::core::ffi::c_int
-                })) as uint32_t,
-        },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }];
-    arginfo_class_RecursiveRegexIterator___construct = [
-        _zend_internal_arg_info {
-            name: 2 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"iterator\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: b"RecursiveIterator\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut ::core::ffi::c_void,
-                type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
-                    | (if false {
-                        _ZEND_TYPE_NULLABLE_BIT as uint32_t
-                    } else {
-                        0 as uint32_t
-                    })
-                    | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if false {
-                            (1 as ::core::ffi::c_int)
-                                << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                        } else {
-                            0 as ::core::ffi::c_int
-                        })
-                        | (if false {
-                            (1 as ::core::ffi::c_int)
-                                << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                        } else {
-                            0 as ::core::ffi::c_int
-                        })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"pattern\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 6 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 6 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 6 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"mode\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: b"RecursiveRegexIterator::MATCH\0" as *const u8
-                as *const ::core::ffi::c_char,
-        },
-        _zend_internal_arg_info {
-            name: b"flags\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
-        },
-        _zend_internal_arg_info {
-            name: b"pregFlags\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
-        },
-    ];
     class_RegexIterator_methods = [
         _zend_function_entry {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
@@ -13102,7 +15216,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RegexIterator___construct
                    ,
             ),
-            arg_info: &raw const arginfo_class_RegexIterator___construct
+            arg_info: &raw const arginfo_class_RegexIterator___construct.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -13117,7 +15231,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RegexIterator_accept
                    ,
             ),
-            arg_info: &raw const arginfo_class_CallbackFilterIterator_accept
+            arg_info: &raw const arginfo_class_CallbackFilterIterator_accept.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -13132,7 +15246,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RegexIterator_getMode
                    ,
             ),
-            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_getDepth
+            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_getDepth.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -13147,7 +15261,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RegexIterator_setMode
                    ,
             ),
-            arg_info: &raw const arginfo_class_RegexIterator_setMode
+            arg_info: &raw const arginfo_class_RegexIterator_setMode.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -13162,7 +15276,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RegexIterator_getFlags
                    ,
             ),
-            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_getDepth
+            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_getDepth.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -13177,7 +15291,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RegexIterator_setFlags
                    ,
             ),
-            arg_info: &raw const arginfo_class_CachingIterator_setFlags
+            arg_info: &raw const arginfo_class_CachingIterator_setFlags.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -13192,7 +15306,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RegexIterator_getRegex
                    ,
             ),
-            arg_info: &raw const arginfo_class_RegexIterator_getRegex
+            arg_info: &raw const arginfo_class_RegexIterator_getRegex.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -13207,7 +15321,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RegexIterator_getPregFlags
                    ,
             ),
-            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_getDepth
+            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_getDepth.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -13222,7 +15336,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RegexIterator_setPregFlags
                    ,
             ),
-            arg_info: &raw const arginfo_class_RegexIterator_setPregFlags
+            arg_info: &raw const arginfo_class_RegexIterator_setPregFlags.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -13241,565 +15355,6 @@ unsafe extern "C" fn run_static_initializers() {
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ];
-    arginfo_class_RegexIterator_setPregFlags = [
-        _zend_internal_arg_info {
-            name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 14 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 14 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 14 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 14 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if true {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"pregFlags\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-    ];
-    arginfo_class_RecursiveIteratorIterator_getDepth = [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: NULL_1,
-            type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                    | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                    as uint32_t
-            } else {
-                (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                    (1 as uint32_t) << 21 as ::core::ffi::c_int
-                } else {
-                    (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                        (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                    } else {
-                        (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                    }) as uint32_t
-                })
-            }) | (if false {
-                0x2 as uint32_t
-            } else {
-                0 as uint32_t
-            }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                | (if false {
-                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                } else {
-                    0 as ::core::ffi::c_int
-                })
-                | (if true {
-                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                } else {
-                    0 as ::core::ffi::c_int
-                })) as uint32_t,
-        },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }];
-    arginfo_class_CachingIterator_setFlags = [
-        _zend_internal_arg_info {
-            name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 14 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 14 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 14 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 14 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if true {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"flags\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-    ];
-    arginfo_class_RegexIterator_setMode = [
-        _zend_internal_arg_info {
-            name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 14 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 14 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 14 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 14 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if true {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"mode\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-    ];
-    arginfo_class_RegexIterator___construct = [
-        _zend_internal_arg_info {
-            name: 2 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"iterator\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: b"Iterator\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut ::core::ffi::c_void,
-                type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
-                    | (if false {
-                        _ZEND_TYPE_NULLABLE_BIT as uint32_t
-                    } else {
-                        0 as uint32_t
-                    })
-                    | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if false {
-                            (1 as ::core::ffi::c_int)
-                                << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                        } else {
-                            0 as ::core::ffi::c_int
-                        })
-                        | (if false {
-                            (1 as ::core::ffi::c_int)
-                                << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                        } else {
-                            0 as ::core::ffi::c_int
-                        })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"pattern\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 6 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 6 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 6 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"mode\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: b"RegexIterator::MATCH\0" as *const u8 as *const ::core::ffi::c_char,
-        },
-        _zend_internal_arg_info {
-            name: b"flags\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
-        },
-        _zend_internal_arg_info {
-            name: b"pregFlags\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
-        },
-    ];
     class_InfiniteIterator_methods = [
         _zend_function_entry {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
@@ -13807,7 +15362,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_InfiniteIterator___construct
                    ,
             ),
-            arg_info: &raw const arginfo_class_FilterIterator___construct
+            arg_info: &raw const arginfo_class_FilterIterator___construct.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -13822,7 +15377,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_InfiniteIterator_next
                    ,
             ),
-            arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
+            arg_info: &raw const arginfo_class_EmptyIterator_next.0 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -13840,55 +15395,6 @@ unsafe extern "C" fn run_static_initializers() {
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ];
-    arginfo_class_FilterIterator___construct = [
-        _zend_internal_arg_info {
-            name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"iterator\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: b"Iterator\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut ::core::ffi::c_void,
-                type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
-                    | (if false {
-                        _ZEND_TYPE_NULLABLE_BIT as uint32_t
-                    } else {
-                        0 as uint32_t
-                    })
-                    | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if false {
-                            (1 as ::core::ffi::c_int)
-                                << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                        } else {
-                            0 as ::core::ffi::c_int
-                        })
-                        | (if false {
-                            (1 as ::core::ffi::c_int)
-                                << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                        } else {
-                            0 as ::core::ffi::c_int
-                        })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-    ];
     class_AppendIterator_methods = [
         _zend_function_entry {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
@@ -13896,7 +15402,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_AppendIterator___construct
                    ,
             ),
-            arg_info: &raw const arginfo_class_AppendIterator___construct
+            arg_info: &raw const arginfo_class_AppendIterator___construct.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -13911,7 +15417,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_AppendIterator_append
                    ,
             ),
-            arg_info: &raw const arginfo_class_AppendIterator_append
+            arg_info: &raw const arginfo_class_AppendIterator_append.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -13926,7 +15432,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_AppendIterator_rewind
                    ,
             ),
-            arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
+            arg_info: &raw const arginfo_class_EmptyIterator_next.0 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -13940,7 +15446,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_AppendIterator_valid
                    ,
             ),
-            arg_info: &raw const arginfo_class_CallbackFilterIterator_accept
+            arg_info: &raw const arginfo_class_CallbackFilterIterator_accept.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -13955,7 +15461,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_AppendIterator_current
                    ,
             ),
-            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_key
+            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_key.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -13970,7 +15476,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_AppendIterator_next
                    ,
             ),
-            arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
+            arg_info: &raw const arginfo_class_EmptyIterator_next.0 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -13984,7 +15490,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_AppendIterator_getIteratorIndex
                    ,
             ),
-            arg_info: &raw const arginfo_class_AppendIterator_getIteratorIndex
+            arg_info: &raw const arginfo_class_AppendIterator_getIteratorIndex.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -13999,7 +15505,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_AppendIterator_getArrayIterator
                    ,
             ),
-            arg_info: &raw const arginfo_class_AppendIterator_getArrayIterator
+            arg_info: &raw const arginfo_class_AppendIterator_getArrayIterator.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -14018,170 +15524,6 @@ unsafe extern "C" fn run_static_initializers() {
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ];
-    arginfo_class_AppendIterator_getArrayIterator = [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: b"ArrayIterator\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_void,
-            type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
-                | (if false {
-                    _ZEND_TYPE_NULLABLE_BIT as uint32_t
-                } else {
-                    0 as uint32_t
-                })
-                | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if true {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-        },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }];
-    arginfo_class_AppendIterator_getIteratorIndex = [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: NULL_1,
-            type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                    | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                    as uint32_t
-            } else {
-                (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                    (1 as uint32_t) << 21 as ::core::ffi::c_int
-                } else {
-                    (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                        (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                    } else {
-                        (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                    }) as uint32_t
-                })
-            }) | (if true {
-                0x2 as uint32_t
-            } else {
-                0 as uint32_t
-            }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                | (if false {
-                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                } else {
-                    0 as ::core::ffi::c_int
-                })
-                | (if true {
-                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                } else {
-                    0 as ::core::ffi::c_int
-                })) as uint32_t,
-        },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }];
-    arginfo_class_AppendIterator_append = [
-        _zend_internal_arg_info {
-            name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 14 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 14 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 14 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 14 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if true {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"iterator\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: b"Iterator\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut ::core::ffi::c_void,
-                type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
-                    | (if false {
-                        _ZEND_TYPE_NULLABLE_BIT as uint32_t
-                    } else {
-                        0 as uint32_t
-                    })
-                    | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if false {
-                            (1 as ::core::ffi::c_int)
-                                << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                        } else {
-                            0 as ::core::ffi::c_int
-                        })
-                        | (if false {
-                            (1 as ::core::ffi::c_int)
-                                << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                        } else {
-                            0 as ::core::ffi::c_int
-                        })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-    ];
-    arginfo_class_AppendIterator___construct = [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: NULL_1,
-            type_mask: ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                | (if false {
-                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                } else {
-                    0 as ::core::ffi::c_int
-                })
-                | (if false {
-                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                } else {
-                    0 as ::core::ffi::c_int
-                })) as uint32_t,
-        },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }];
     class_NoRewindIterator_methods = [
         _zend_function_entry {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
@@ -14189,7 +15531,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_NoRewindIterator___construct
                    ,
             ),
-            arg_info: &raw const arginfo_class_FilterIterator___construct
+            arg_info: &raw const arginfo_class_FilterIterator___construct.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -14204,7 +15546,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_NoRewindIterator_rewind
                    ,
             ),
-            arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
+            arg_info: &raw const arginfo_class_EmptyIterator_next.0 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -14218,7 +15560,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_NoRewindIterator_valid
                    ,
             ),
-            arg_info: &raw const arginfo_class_CallbackFilterIterator_accept
+            arg_info: &raw const arginfo_class_CallbackFilterIterator_accept.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -14233,7 +15575,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_NoRewindIterator_key
                    ,
             ),
-            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_key
+            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_key.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -14248,7 +15590,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_NoRewindIterator_current
                    ,
             ),
-            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_key
+            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_key.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -14263,7 +15605,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_NoRewindIterator_next
                    ,
             ),
-            arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
+            arg_info: &raw const arginfo_class_EmptyIterator_next.0 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -14288,7 +15630,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveCachingIterator___construct
                    ,
             ),
-            arg_info: &raw const arginfo_class_RecursiveCachingIterator___construct
+            arg_info: &raw const arginfo_class_RecursiveCachingIterator___construct.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -14303,7 +15645,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveCachingIterator_hasChildren
                    ,
             ),
-            arg_info: &raw const arginfo_class_CallbackFilterIterator_accept
+            arg_info: &raw const arginfo_class_CallbackFilterIterator_accept.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -14318,7 +15660,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveCachingIterator_getChildren
                    ,
             ),
-            arg_info: &raw const arginfo_class_RecursiveCachingIterator_getChildren
+            arg_info: &raw const arginfo_class_RecursiveCachingIterator_getChildren.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -14337,129 +15679,6 @@ unsafe extern "C" fn run_static_initializers() {
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ];
-    arginfo_class_RecursiveCachingIterator_getChildren = [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: b"RecursiveCachingIterator\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_void,
-            type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
-                | (if true {
-                    _ZEND_TYPE_NULLABLE_BIT as uint32_t
-                } else {
-                    0 as uint32_t
-                })
-                | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if true {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-        },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }];
-    arginfo_class_RecursiveCachingIterator___construct = [
-        _zend_internal_arg_info {
-            name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"iterator\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: b"Iterator\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut ::core::ffi::c_void,
-                type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
-                    | (if false {
-                        _ZEND_TYPE_NULLABLE_BIT as uint32_t
-                    } else {
-                        0 as uint32_t
-                    })
-                    | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if false {
-                            (1 as ::core::ffi::c_int)
-                                << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                        } else {
-                            0 as ::core::ffi::c_int
-                        })
-                        | (if false {
-                            (1 as ::core::ffi::c_int)
-                                << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                        } else {
-                            0 as ::core::ffi::c_int
-                        })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"flags\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: b"RecursiveCachingIterator::CALL_TOSTRING\0" as *const u8
-                as *const ::core::ffi::c_char,
-        },
-    ];
     class_CachingIterator_methods = [
         _zend_function_entry {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
@@ -14467,7 +15686,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_CachingIterator___construct
                    ,
             ),
-            arg_info: &raw const arginfo_class_CachingIterator___construct
+            arg_info: &raw const arginfo_class_CachingIterator___construct.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -14482,7 +15701,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_CachingIterator_rewind
                    ,
             ),
-            arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
+            arg_info: &raw const arginfo_class_EmptyIterator_next.0 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -14496,7 +15715,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_CachingIterator_valid
                    ,
             ),
-            arg_info: &raw const arginfo_class_CallbackFilterIterator_accept
+            arg_info: &raw const arginfo_class_CallbackFilterIterator_accept.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -14511,7 +15730,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_CachingIterator_next
                    ,
             ),
-            arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
+            arg_info: &raw const arginfo_class_EmptyIterator_next.0 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -14525,7 +15744,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_CachingIterator_hasNext
                    ,
             ),
-            arg_info: &raw const arginfo_class_CallbackFilterIterator_accept
+            arg_info: &raw const arginfo_class_CallbackFilterIterator_accept.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -14540,7 +15759,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_CachingIterator___toString
                    ,
             ),
-            arg_info: &raw const arginfo_class_CachingIterator___toString
+            arg_info: &raw const arginfo_class_CachingIterator___toString.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -14555,7 +15774,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_CachingIterator_getFlags
                    ,
             ),
-            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_getDepth
+            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_getDepth.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -14570,7 +15789,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_CachingIterator_setFlags
                    ,
             ),
-            arg_info: &raw const arginfo_class_CachingIterator_setFlags
+            arg_info: &raw const arginfo_class_CachingIterator_setFlags.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -14585,7 +15804,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_CachingIterator_offsetGet
                    ,
             ),
-            arg_info: &raw const arginfo_class_CachingIterator_offsetGet
+            arg_info: &raw const arginfo_class_CachingIterator_offsetGet.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -14600,7 +15819,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_CachingIterator_offsetSet
                    ,
             ),
-            arg_info: &raw const arginfo_class_CachingIterator_offsetSet
+            arg_info: &raw const arginfo_class_CachingIterator_offsetSet.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -14615,7 +15834,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_CachingIterator_offsetUnset
                    ,
             ),
-            arg_info: &raw const arginfo_class_CachingIterator_offsetUnset
+            arg_info: &raw const arginfo_class_CachingIterator_offsetUnset.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -14630,7 +15849,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_CachingIterator_offsetExists
                    ,
             ),
-            arg_info: &raw const arginfo_class_CachingIterator_offsetExists
+            arg_info: &raw const arginfo_class_CachingIterator_offsetExists.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -14645,7 +15864,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_CachingIterator_getCache
                    ,
             ),
-            arg_info: &raw const arginfo_class_CachingIterator_getCache
+            arg_info: &raw const arginfo_class_CachingIterator_getCache.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -14660,7 +15879,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_CachingIterator_count
                    ,
             ),
-            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_getDepth
+            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_getDepth.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -14679,508 +15898,6 @@ unsafe extern "C" fn run_static_initializers() {
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ];
-    arginfo_class_CachingIterator_getCache = [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: NULL_1,
-            type_mask: (if 7 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                    | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                    as uint32_t
-            } else {
-                (if 7 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                    (1 as uint32_t) << 21 as ::core::ffi::c_int
-                } else {
-                    (if 7 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                        (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                    } else {
-                        (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                    }) as uint32_t
-                })
-            }) | (if false {
-                0x2 as uint32_t
-            } else {
-                0 as uint32_t
-            }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                | (if false {
-                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                } else {
-                    0 as ::core::ffi::c_int
-                })
-                | (if true {
-                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                } else {
-                    0 as ::core::ffi::c_int
-                })) as uint32_t,
-        },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }];
-    arginfo_class_CachingIterator_offsetExists = [
-        _zend_internal_arg_info {
-            name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 18 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 18 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 18 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if true {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"key\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-    ];
-    arginfo_class_CachingIterator_offsetUnset = [
-        _zend_internal_arg_info {
-            name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 14 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 14 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 14 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 14 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if true {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"key\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-    ];
-    arginfo_class_CachingIterator_offsetSet = [
-        _zend_internal_arg_info {
-            name: 2 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 14 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 14 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 14 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 14 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if true {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"key\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"value\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 16 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 16 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 16 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 16 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-    ];
-    arginfo_class_CachingIterator_offsetGet = [
-        _zend_internal_arg_info {
-            name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 16 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 16 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 16 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 16 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if true {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"key\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-    ];
-    arginfo_class_CachingIterator___toString = [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: NULL_1,
-            type_mask: (if 6 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                    | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                    as uint32_t
-            } else {
-                (if 6 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                    (1 as uint32_t) << 21 as ::core::ffi::c_int
-                } else {
-                    (if 6 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                        (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                            | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                    } else {
-                        (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                    }) as uint32_t
-                })
-            }) | (if false {
-                0x2 as uint32_t
-            } else {
-                0 as uint32_t
-            }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                | (if false {
-                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                } else {
-                    0 as ::core::ffi::c_int
-                })
-                | (if false {
-                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                } else {
-                    0 as ::core::ffi::c_int
-                })) as uint32_t,
-        },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }];
-    arginfo_class_CachingIterator___construct = [
-        _zend_internal_arg_info {
-            name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"iterator\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: b"Iterator\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut ::core::ffi::c_void,
-                type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
-                    | (if false {
-                        _ZEND_TYPE_NULLABLE_BIT as uint32_t
-                    } else {
-                        0 as uint32_t
-                    })
-                    | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if false {
-                            (1 as ::core::ffi::c_int)
-                                << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                        } else {
-                            0 as ::core::ffi::c_int
-                        })
-                        | (if false {
-                            (1 as ::core::ffi::c_int)
-                                << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                        } else {
-                            0 as ::core::ffi::c_int
-                        })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"flags\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: b"CachingIterator::CALL_TOSTRING\0" as *const u8
-                as *const ::core::ffi::c_char,
-        },
-    ];
     class_LimitIterator_methods = [
         _zend_function_entry {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
@@ -15188,7 +15905,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_LimitIterator___construct
                    ,
             ),
-            arg_info: &raw const arginfo_class_LimitIterator___construct
+            arg_info: &raw const arginfo_class_LimitIterator___construct.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -15203,7 +15920,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_LimitIterator_rewind
                    ,
             ),
-            arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
+            arg_info: &raw const arginfo_class_EmptyIterator_next.0 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -15217,7 +15934,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_LimitIterator_valid
                    ,
             ),
-            arg_info: &raw const arginfo_class_CallbackFilterIterator_accept
+            arg_info: &raw const arginfo_class_CallbackFilterIterator_accept.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -15232,7 +15949,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_LimitIterator_next
                    ,
             ),
-            arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
+            arg_info: &raw const arginfo_class_EmptyIterator_next.0 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -15246,7 +15963,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_LimitIterator_seek
                    ,
             ),
-            arg_info: &raw const arginfo_class_LimitIterator_seek as *const _zend_internal_arg_info,
+            arg_info: &raw const arginfo_class_LimitIterator_seek.0 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -15260,7 +15977,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_LimitIterator_getPosition
                    ,
             ),
-            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_getDepth
+            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_getDepth.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -15279,246 +15996,11 @@ unsafe extern "C" fn run_static_initializers() {
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ];
-    arginfo_class_LimitIterator_seek = [
-        _zend_internal_arg_info {
-            name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if true {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"offset\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-    ];
-    arginfo_class_LimitIterator___construct = [
-        _zend_internal_arg_info {
-            name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"iterator\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: b"Iterator\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut ::core::ffi::c_void,
-                type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
-                    | (if false {
-                        _ZEND_TYPE_NULLABLE_BIT as uint32_t
-                    } else {
-                        0 as uint32_t
-                    })
-                    | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if false {
-                            (1 as ::core::ffi::c_int)
-                                << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                        } else {
-                            0 as ::core::ffi::c_int
-                        })
-                        | (if false {
-                            (1 as ::core::ffi::c_int)
-                                << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                        } else {
-                            0 as ::core::ffi::c_int
-                        })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"offset\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
-        },
-        _zend_internal_arg_info {
-            name: b"limit\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: b"-1\0" as *const u8 as *const ::core::ffi::c_char,
-        },
-    ];
     class_SeekableIterator_methods = [
         _zend_function_entry {
             fname: b"seek\0" as *const u8 as *const ::core::ffi::c_char,
             handler: None,
-            arg_info: &raw const arginfo_class_SeekableIterator_seek
+            arg_info: &raw const arginfo_class_SeekableIterator_seek.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -15539,100 +16021,6 @@ unsafe extern "C" fn run_static_initializers() {
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ];
-    arginfo_class_SeekableIterator_seek = [
-        _zend_internal_arg_info {
-            name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 14 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 14 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 14 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 14 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if true {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"offset\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-    ];
     class_ParentIterator_methods = [
         _zend_function_entry {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
@@ -15640,7 +16028,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_ParentIterator___construct
                    ,
             ),
-            arg_info: &raw const arginfo_class_RecursiveFilterIterator___construct
+            arg_info: &raw const arginfo_class_RecursiveFilterIterator___construct.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -15655,7 +16043,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveFilterIterator_hasChildren
                    ,
             ),
-            arg_info: &raw const arginfo_class_CallbackFilterIterator_accept
+            arg_info: &raw const arginfo_class_CallbackFilterIterator_accept.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -15674,55 +16062,6 @@ unsafe extern "C" fn run_static_initializers() {
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ];
-    arginfo_class_RecursiveFilterIterator___construct = [
-        _zend_internal_arg_info {
-            name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"iterator\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: b"RecursiveIterator\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut ::core::ffi::c_void,
-                type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
-                    | (if false {
-                        _ZEND_TYPE_NULLABLE_BIT as uint32_t
-                    } else {
-                        0 as uint32_t
-                    })
-                    | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if false {
-                            (1 as ::core::ffi::c_int)
-                                << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                        } else {
-                            0 as ::core::ffi::c_int
-                        })
-                        | (if false {
-                            (1 as ::core::ffi::c_int)
-                                << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                        } else {
-                            0 as ::core::ffi::c_int
-                        })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-    ];
     class_RecursiveCallbackFilterIterator_methods = [
         _zend_function_entry {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
@@ -15730,7 +16069,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveCallbackFilterIterator___construct
                    ,
             ),
-            arg_info: &raw const arginfo_class_RecursiveCallbackFilterIterator___construct
+            arg_info: &raw const arginfo_class_RecursiveCallbackFilterIterator___construct.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -15745,7 +16084,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveFilterIterator_hasChildren
                    ,
             ),
-            arg_info: &raw const arginfo_class_CallbackFilterIterator_accept
+            arg_info: &raw const arginfo_class_CallbackFilterIterator_accept.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -15760,7 +16099,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveCallbackFilterIterator_getChildren
                    ,
             ),
-            arg_info: &raw const arginfo_class_RecursiveCallbackFilterIterator_getChildren
+            arg_info: &raw const arginfo_class_RecursiveCallbackFilterIterator_getChildren.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -15779,128 +16118,6 @@ unsafe extern "C" fn run_static_initializers() {
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ];
-    arginfo_class_RecursiveCallbackFilterIterator_getChildren = [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: b"RecursiveCallbackFilterIterator\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_void,
-            type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
-                | (if false {
-                    _ZEND_TYPE_NULLABLE_BIT as uint32_t
-                } else {
-                    0 as uint32_t
-                })
-                | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if true {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-        },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }];
-    arginfo_class_RecursiveCallbackFilterIterator___construct = [
-        _zend_internal_arg_info {
-            name: 2 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"iterator\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: b"RecursiveIterator\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut ::core::ffi::c_void,
-                type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
-                    | (if false {
-                        _ZEND_TYPE_NULLABLE_BIT as uint32_t
-                    } else {
-                        0 as uint32_t
-                    })
-                    | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if false {
-                            (1 as ::core::ffi::c_int)
-                                << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                        } else {
-                            0 as ::core::ffi::c_int
-                        })
-                        | (if false {
-                            (1 as ::core::ffi::c_int)
-                                << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                        } else {
-                            0 as ::core::ffi::c_int
-                        })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"callback\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 12 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 12 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 12 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 12 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-    ];
     class_CallbackFilterIterator_methods = [
         _zend_function_entry {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
@@ -15908,7 +16125,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_CallbackFilterIterator___construct
                    ,
             ),
-            arg_info: &raw const arginfo_class_CallbackFilterIterator___construct
+            arg_info: &raw const arginfo_class_CallbackFilterIterator___construct.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -15923,7 +16140,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_CallbackFilterIterator_accept
                    ,
             ),
-            arg_info: &raw const arginfo_class_CallbackFilterIterator_accept
+            arg_info: &raw const arginfo_class_CallbackFilterIterator_accept.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -15942,101 +16159,6 @@ unsafe extern "C" fn run_static_initializers() {
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ];
-    arginfo_class_CallbackFilterIterator___construct = [
-        _zend_internal_arg_info {
-            name: 2 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"iterator\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: b"Iterator\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut ::core::ffi::c_void,
-                type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
-                    | (if false {
-                        _ZEND_TYPE_NULLABLE_BIT as uint32_t
-                    } else {
-                        0 as uint32_t
-                    })
-                    | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if false {
-                            (1 as ::core::ffi::c_int)
-                                << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                        } else {
-                            0 as ::core::ffi::c_int
-                        })
-                        | (if false {
-                            (1 as ::core::ffi::c_int)
-                                << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                        } else {
-                            0 as ::core::ffi::c_int
-                        })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"callback\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 12 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 12 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 12 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 12 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-    ];
     class_RecursiveFilterIterator_methods = [
         _zend_function_entry {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
@@ -16044,7 +16166,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveFilterIterator___construct
                    ,
             ),
-            arg_info: &raw const arginfo_class_RecursiveFilterIterator___construct
+            arg_info: &raw const arginfo_class_RecursiveFilterIterator___construct.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -16059,7 +16181,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveFilterIterator_hasChildren
                    ,
             ),
-            arg_info: &raw const arginfo_class_CallbackFilterIterator_accept
+            arg_info: &raw const arginfo_class_CallbackFilterIterator_accept.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -16074,7 +16196,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveFilterIterator_getChildren
                    ,
             ),
-            arg_info: &raw const arginfo_class_RecursiveFilterIterator_getChildren
+            arg_info: &raw const arginfo_class_RecursiveFilterIterator_getChildren.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -16093,38 +16215,11 @@ unsafe extern "C" fn run_static_initializers() {
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ];
-    arginfo_class_RecursiveFilterIterator_getChildren = [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: b"RecursiveFilterIterator\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_void,
-            type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
-                | (if true {
-                    _ZEND_TYPE_NULLABLE_BIT as uint32_t
-                } else {
-                    0 as uint32_t
-                })
-                | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if true {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-        },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }];
     class_FilterIterator_methods = [
         _zend_function_entry {
             fname: b"accept\0" as *const u8 as *const ::core::ffi::c_char,
             handler: None,
-            arg_info: &raw const arginfo_class_CallbackFilterIterator_accept
+            arg_info: &raw const arginfo_class_CallbackFilterIterator_accept.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -16141,7 +16236,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_FilterIterator___construct
                    ,
             ),
-            arg_info: &raw const arginfo_class_FilterIterator___construct
+            arg_info: &raw const arginfo_class_FilterIterator___construct.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -16156,7 +16251,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_FilterIterator_rewind
                    ,
             ),
-            arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
+            arg_info: &raw const arginfo_class_EmptyIterator_next.0 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -16170,7 +16265,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_FilterIterator_next
                    ,
             ),
-            arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
+            arg_info: &raw const arginfo_class_EmptyIterator_next.0 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -16195,7 +16290,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_IteratorIterator___construct
                    ,
             ),
-            arg_info: &raw const arginfo_class_IteratorIterator___construct
+            arg_info: &raw const arginfo_class_IteratorIterator___construct.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -16210,7 +16305,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_IteratorIterator_getInnerIterator
                    ,
             ),
-            arg_info: &raw const arginfo_class_OuterIterator_getInnerIterator
+            arg_info: &raw const arginfo_class_OuterIterator_getInnerIterator.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -16225,7 +16320,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_IteratorIterator_rewind
                    ,
             ),
-            arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
+            arg_info: &raw const arginfo_class_EmptyIterator_next.0 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -16239,7 +16334,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_IteratorIterator_valid
                    ,
             ),
-            arg_info: &raw const arginfo_class_CallbackFilterIterator_accept
+            arg_info: &raw const arginfo_class_CallbackFilterIterator_accept.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -16254,7 +16349,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_IteratorIterator_key
                    ,
             ),
-            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_key
+            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_key.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -16269,7 +16364,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_IteratorIterator_current
                    ,
             ),
-            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_key
+            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_key.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -16284,7 +16379,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_IteratorIterator_next
                    ,
             ),
-            arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
+            arg_info: &raw const arginfo_class_EmptyIterator_next.0 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -16302,128 +16397,6 @@ unsafe extern "C" fn run_static_initializers() {
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ];
-    arginfo_class_OuterIterator_getInnerIterator = [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: b"Iterator\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_void,
-            type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
-                | (if true {
-                    _ZEND_TYPE_NULLABLE_BIT as uint32_t
-                } else {
-                    0 as uint32_t
-                })
-                | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if true {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-        },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }];
-    arginfo_class_IteratorIterator___construct = [
-        _zend_internal_arg_info {
-            name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"iterator\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: b"Traversable\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut ::core::ffi::c_void,
-                type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
-                    | (if false {
-                        _ZEND_TYPE_NULLABLE_BIT as uint32_t
-                    } else {
-                        0 as uint32_t
-                    })
-                    | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if false {
-                            (1 as ::core::ffi::c_int)
-                                << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                        } else {
-                            0 as ::core::ffi::c_int
-                        })
-                        | (if false {
-                            (1 as ::core::ffi::c_int)
-                                << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                        } else {
-                            0 as ::core::ffi::c_int
-                        })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"class\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 6 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 6 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 6 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if true {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: b"null\0" as *const u8 as *const ::core::ffi::c_char,
-        },
-    ];
     class_RecursiveIteratorIterator_methods = [
         _zend_function_entry {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
@@ -16431,7 +16404,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveIteratorIterator___construct
                    ,
             ),
-            arg_info: &raw const arginfo_class_RecursiveIteratorIterator___construct
+            arg_info: &raw const arginfo_class_RecursiveIteratorIterator___construct.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -16446,7 +16419,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveIteratorIterator_rewind
                    ,
             ),
-            arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
+            arg_info: &raw const arginfo_class_EmptyIterator_next.0 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -16460,7 +16433,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveIteratorIterator_valid
                    ,
             ),
-            arg_info: &raw const arginfo_class_CallbackFilterIterator_accept
+            arg_info: &raw const arginfo_class_CallbackFilterIterator_accept.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -16475,7 +16448,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveIteratorIterator_key
                    ,
             ),
-            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_key
+            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_key.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -16490,7 +16463,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveIteratorIterator_current
                    ,
             ),
-            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_key
+            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_key.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -16505,7 +16478,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveIteratorIterator_next
                    ,
             ),
-            arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
+            arg_info: &raw const arginfo_class_EmptyIterator_next.0 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -16519,7 +16492,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveIteratorIterator_getDepth
                    ,
             ),
-            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_getDepth
+            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_getDepth.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -16534,7 +16507,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveIteratorIterator_getSubIterator
                    ,
             ),
-            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_getSubIterator
+            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_getSubIterator.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -16549,7 +16522,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveIteratorIterator_getInnerIterator
                    ,
             ),
-            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_getInnerIterator
+            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_getInnerIterator.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -16564,7 +16537,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveIteratorIterator_beginIteration
                    ,
             ),
-            arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
+            arg_info: &raw const arginfo_class_EmptyIterator_next.0 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -16578,7 +16551,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveIteratorIterator_endIteration
                    ,
             ),
-            arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
+            arg_info: &raw const arginfo_class_EmptyIterator_next.0 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -16592,7 +16565,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveIteratorIterator_callHasChildren
                    ,
             ),
-            arg_info: &raw const arginfo_class_CallbackFilterIterator_accept
+            arg_info: &raw const arginfo_class_CallbackFilterIterator_accept.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -16607,7 +16580,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveIteratorIterator_callGetChildren
                    ,
             ),
-            arg_info: &raw const arginfo_class_RecursiveIterator_getChildren
+            arg_info: &raw const arginfo_class_RecursiveIterator_getChildren.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -16622,7 +16595,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveIteratorIterator_beginChildren
                    ,
             ),
-            arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
+            arg_info: &raw const arginfo_class_EmptyIterator_next.0 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -16636,7 +16609,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveIteratorIterator_endChildren
                    ,
             ),
-            arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
+            arg_info: &raw const arginfo_class_EmptyIterator_next.0 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -16650,7 +16623,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveIteratorIterator_nextElement
                    ,
             ),
-            arg_info: &raw const arginfo_class_EmptyIterator_next as *const _zend_internal_arg_info,
+            arg_info: &raw const arginfo_class_EmptyIterator_next.0 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -16664,7 +16637,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveIteratorIterator_setMaxDepth
                    ,
             ),
-            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_setMaxDepth
+            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_setMaxDepth.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -16679,7 +16652,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zim_RecursiveIteratorIterator_getMaxDepth
                    ,
             ),
-            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_getMaxDepth
+            arg_info: &raw const arginfo_class_RecursiveIteratorIterator_getMaxDepth.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -16698,398 +16671,11 @@ unsafe extern "C" fn run_static_initializers() {
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ];
-    arginfo_class_RecursiveIteratorIterator_getMaxDepth = [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: NULL_1,
-            type_mask: ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if true {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    }))) as uint32_t,
-        },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }];
-    arginfo_class_RecursiveIteratorIterator_setMaxDepth = [
-        _zend_internal_arg_info {
-            name: ::core::ptr::null::<::core::ffi::c_char>(),
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 14 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 14 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 14 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 14 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if true {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"maxDepth\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: b"-1\0" as *const u8 as *const ::core::ffi::c_char,
-        },
-    ];
-    arginfo_class_RecursiveIterator_getChildren = [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: b"RecursiveIterator\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_void,
-            type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
-                | (if true {
-                    _ZEND_TYPE_NULLABLE_BIT as uint32_t
-                } else {
-                    0 as uint32_t
-                })
-                | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if true {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-        },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }];
-    arginfo_class_RecursiveIteratorIterator_getInnerIterator = [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: b"RecursiveIterator\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_void,
-            type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
-                | (if false {
-                    _ZEND_TYPE_NULLABLE_BIT as uint32_t
-                } else {
-                    0 as uint32_t
-                })
-                | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if true {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-        },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }];
-    arginfo_class_RecursiveIteratorIterator_getSubIterator = [
-        _zend_internal_arg_info {
-            name: ::core::ptr::null::<::core::ffi::c_char>(),
-            type_0: zend_type {
-                ptr: b"RecursiveIterator\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut ::core::ffi::c_void,
-                type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
-                    | (if true {
-                        _ZEND_TYPE_NULLABLE_BIT as uint32_t
-                    } else {
-                        0 as uint32_t
-                    })
-                    | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if false {
-                            (1 as ::core::ffi::c_int)
-                                << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                        } else {
-                            0 as ::core::ffi::c_int
-                        })
-                        | (if true {
-                            (1 as ::core::ffi::c_int)
-                                << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                        } else {
-                            0 as ::core::ffi::c_int
-                        })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"level\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if true {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: b"null\0" as *const u8 as *const ::core::ffi::c_char,
-        },
-    ];
-    arginfo_class_RecursiveIteratorIterator___construct = [
-        _zend_internal_arg_info {
-            name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"iterator\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: b"Traversable\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut ::core::ffi::c_void,
-                type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
-                    | (if false {
-                        _ZEND_TYPE_NULLABLE_BIT as uint32_t
-                    } else {
-                        0 as uint32_t
-                    })
-                    | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if false {
-                            (1 as ::core::ffi::c_int)
-                                << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                        } else {
-                            0 as ::core::ffi::c_int
-                        })
-                        | (if false {
-                            (1 as ::core::ffi::c_int)
-                                << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                        } else {
-                            0 as ::core::ffi::c_int
-                        })) as uint32_t,
-            },
-            default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_internal_arg_info {
-            name: b"mode\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: b"RecursiveIteratorIterator::LEAVES_ONLY\0" as *const u8
-                as *const ::core::ffi::c_char,
-        },
-        _zend_internal_arg_info {
-            name: b"flags\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: zend_type {
-                ptr: NULL_1,
-                type_mask: (if 4 as ::core::ffi::c_int == 18 as ::core::ffi::c_int {
-                    ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-                        as uint32_t
-                } else {
-                    (if 4 as ::core::ffi::c_int == 13 as ::core::ffi::c_int {
-                        (1 as uint32_t) << 21 as ::core::ffi::c_int
-                    } else {
-                        (if 4 as ::core::ffi::c_int == 16 as ::core::ffi::c_int {
-                            (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-                                | (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int
-                        } else {
-                            (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                        }) as uint32_t
-                    })
-                }) | (if false {
-                    0x2 as uint32_t
-                } else {
-                    0 as uint32_t
-                }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })
-                    | (if false {
-                        (1 as ::core::ffi::c_int)
-                            << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                    } else {
-                        0 as ::core::ffi::c_int
-                    })) as uint32_t,
-            },
-            default_value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
-        },
-    ];
     class_OuterIterator_methods = [
         _zend_function_entry {
             fname: b"getInnerIterator\0" as *const u8 as *const ::core::ffi::c_char,
             handler: None,
-            arg_info: &raw const arginfo_class_OuterIterator_getInnerIterator
+            arg_info: &raw const arginfo_class_OuterIterator_getInnerIterator.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -17114,7 +16700,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"hasChildren\0" as *const u8 as *const ::core::ffi::c_char,
             handler: None,
-            arg_info: &raw const arginfo_class_CallbackFilterIterator_accept
+            arg_info: &raw const arginfo_class_CallbackFilterIterator_accept.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
@@ -17128,7 +16714,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"getChildren\0" as *const u8 as *const ::core::ffi::c_char,
             handler: None,
-            arg_info: &raw const arginfo_class_RecursiveIterator_getChildren
+            arg_info: &raw const arginfo_class_RecursiveIterator_getChildren.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
