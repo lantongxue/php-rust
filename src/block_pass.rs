@@ -589,11 +589,8 @@ pub const ZEND_JMP_NULL: ::core::ffi::c_int = 198;
 pub const ZEND_BIND_INIT_STATIC_OR_JMP: ::core::ffi::c_int = 203;
 pub const ZEND_JMP_FRAMELESS: ::core::ffi::c_int = 208;
 pub const ZEND_MM_ALIGNMENT_MASK: size_t = !ZEND_MM_ALIGNMENT.wrapping_sub(1 as size_t);
-#[inline(always)]
-unsafe extern "C" fn zend_string_forget_hash_val(mut s: *mut zend_string) {
-    (*s).h = 0 as zend_ulong;
-    (*s).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*s).gc.u.type_info).with_gc_flags_cleared(1 << 9).bits();
-}
+use php_zend_helpers::zend_string_forget_hash_val;
+
 use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;

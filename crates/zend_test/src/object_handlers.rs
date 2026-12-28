@@ -428,43 +428,10 @@ pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int = (1 as ::core::ffi::c_int
 pub const ZPP_ERROR_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZPP_ERROR_FAILURE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZPP_ERROR_WRONG_ARG: ::core::ffi::c_int = 9 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_long_ex(
-    mut arg: *mut zval,
-    mut dest: *mut zend_long,
-    mut is_null: *mut bool,
-    mut check_null: bool,
-    mut arg_num: uint32_t,
-    mut frameless: bool,
-) -> bool {
-    if check_null {
-        *is_null = false;
-    }
-    if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-    {
-        *dest = (*arg).value.lval;
-    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
-    {
-        *is_null = true;
-        *dest = 0 as zend_long;
-    } else if frameless {
-        return zend_flf_parse_arg_long_slow(arg, dest, arg_num)
-    } else {
-        return zend_parse_arg_long_slow(arg, dest, arg_num)
-    }
-    return true;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_long(
-    mut arg: *mut zval,
-    mut dest: *mut zend_long,
-    mut is_null: *mut bool,
-    mut check_null: bool,
-    mut arg_num: uint32_t,
-) -> bool {
-    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, false_0 != 0);
-}
+use php_zend_helpers::zend_parse_arg_long_ex;
+
+use php_zend_helpers::zend_parse_arg_long;
+
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_double(
     mut arg: *const zval,
@@ -525,15 +492,8 @@ unsafe extern "C" fn instanceof_function(
     return instance_ce == ce
         || php_zend_type_core::value_is_nonzero(instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int);
 }
-#[inline(always)]
-unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
-    return if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-    {
-        (*op).value.lval
-    } else {
-        zval_get_long_func(op, false_0 != 0)
-    };
-}
+use php_zend_helpers::zval_get_long;
+
 static mut arginfo_class_DoOperationNoCast___construct: [zend_internal_arg_info; 2] = [_zend_internal_arg_info {
     name: ::core::ptr::null::<::core::ffi::c_char>(),
     type_0: zend_type {

@@ -905,15 +905,10 @@ pub const ZEND_MODULE_API_NO: ::core::ffi::c_int = 20250925 as ::core::ffi::c_in
 pub const USING_ZTS: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZEND_INI_STAGE_RUNTIME: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 4 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_str_has_nul_byte(mut str: *const zend_string) -> bool {
-    return (*str).len != strlen(&raw const (*str).val as *const ::core::ffi::c_char);
-}
-#[inline(always)]
-unsafe extern "C" fn zend_string_forget_hash_val(mut s: *mut zend_string) {
-    (*s).h = 0 as zend_ulong;
-    (*s).gc.u.type_info = php_zend_type_core::TypeInfo::new((*s).gc.u.type_info).with_bits_cleared(1 << 9).bits();
-}
+use php_zend_helpers::zend_str_has_nul_byte;
+
+use php_zend_helpers::zend_string_forget_hash_val;
+
 use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;
@@ -1094,10 +1089,8 @@ unsafe extern "C" fn zend_string_truncate(
 ) -> *mut zend_string {
     return zend_string_ftruncate(s, len, persistent, false_0 != 0);
 }
-#[inline(always)]
-unsafe extern "C" fn zend_string_efree(mut s: *mut zend_string) {
-    _efree(s as *mut ::core::ffi::c_void);
-}
+use php_zend_helpers::zend_string_efree;
+
 use php_zend_helpers::zend_string_release;
 
 use php_zend_helpers::zend_string_release_ex;
@@ -1114,15 +1107,8 @@ unsafe extern "C" fn zend_mempcpy(
 ) -> *mut ::core::ffi::c_void {
     return mempcpy(dest, src, n);
 }
-#[inline(always)]
-unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
-    return if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-    {
-        (*op).value.lval
-    } else {
-        zval_get_long_func(op, false_0 != 0)
-    };
-}
+use php_zend_helpers::zval_get_long;
+
 #[inline(always)]
 unsafe extern "C" fn zval_try_get_string(mut op: *mut zval) -> *mut zend_string {
     if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)

@@ -350,10 +350,8 @@ use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_efree(mut s: *mut zend_string) {
-    _efree(s as *mut ::core::ffi::c_void);
-}
+use php_zend_helpers::zend_string_efree;
+
 pub const PF_INET: ::core::ffi::c_int = 2;
 pub const PF_INET6: ::core::ffi::c_int = 10;
 pub const AF_INET: ::core::ffi::c_int = PF_INET;

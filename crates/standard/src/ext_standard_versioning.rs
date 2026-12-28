@@ -308,119 +308,14 @@ pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int = (1 as ::core::ffi::c_int
 pub const ZPP_ERROR_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZPP_ERROR_FAILURE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZPP_ERROR_WRONG_ARG: ::core::ffi::c_int = 9 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_str_ex(
-    mut arg: *mut zval,
-    mut dest: *mut *mut zend_string,
-    mut check_null: bool,
-    mut arg_num: uint32_t,
-    mut frameless: bool,
-) -> bool {
-    let mut current_block_10: u64;
-    if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-    {
-        current_block_10 = 18088007599891946824;
-    } else {
-        current_block_10 = 9188997750422900590;
-    }
-    match current_block_10 {
-        9188997750422900590 => {
-            let mut current_block_9: u64;
-            if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-                && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
-            {
-                current_block_9 = 8258075665625361029;
-            } else {
-                current_block_9 = 4988723283678924448;
-            }
-            match current_block_9 {
-                4988723283678924448 => {
-                    let mut current_block_7: u64;
-                    if frameless {
-                        current_block_7 = 715039052867723359;
-                    } else {
-                        current_block_7 = 735147466149431745;
-                    }
-                    match current_block_7 {
-                        735147466149431745 => {
-                            return zend_parse_arg_str_slow(arg, dest, arg_num);
-                        }
-                        _ => return zend_flf_parse_arg_str_slow(arg, dest, arg_num),
-                    }
-                }
-                _ => {
-                    *dest = ::core::ptr::null_mut::<zend_string>();
-                }
-            }
-        }
-        _ => {
-            *dest = (*arg).value.str_0 as *mut zend_string;
-        }
-    }
-    return true;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_str(
-    mut arg: *mut zval,
-    mut dest: *mut *mut zend_string,
-    mut check_null: bool,
-    mut arg_num: uint32_t,
-) -> bool {
-    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
-}
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_string(
-    mut arg: *mut zval,
-    mut dest: *mut *mut ::core::ffi::c_char,
-    mut dest_len: *mut size_t,
-    mut check_null: bool,
-    mut arg_num: uint32_t,
-) -> bool {
-    let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    let mut current_block_1: u64;
-    if !zend_parse_arg_str(arg, &raw mut str, check_null, arg_num) {
-        current_block_1 = 792017965103506125;
-    } else {
-        current_block_1 = 6239978542346980191;
-    }
-    match current_block_1 {
-        6239978542346980191 => {}
-        _ => return false,
-    }
-    let mut current_block_8: u64;
-    if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && php_zend_type_core::ptr_is_absent(str.is_null())
-    {
-        current_block_8 = 14916268686031723178;
-    } else {
-        current_block_8 = 14155750587950065367;
-    }
-    match current_block_8 {
-        14155750587950065367 => {
-            *dest = &raw mut (*str).val as *mut ::core::ffi::c_char;
-            *dest_len = (*str).len;
-        }
-        _ => {
-            *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
-            *dest_len = 0 as size_t;
-        }
-    }
-    return true;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_string_equals_cstr(
-    mut s1: *const zend_string,
-    mut s2: *const ::core::ffi::c_char,
-    mut s2_length: size_t,
-) -> bool {
-    return (*s1).len == s2_length
-        && memcmp(
-            &raw const (*s1).val as *const ::core::ffi::c_char
-                as *const ::core::ffi::c_void,
-            s2 as *const ::core::ffi::c_void,
-            s2_length,
-        ) == 0;
-}
+use php_zend_helpers::zend_parse_arg_str_ex;
+
+use php_zend_helpers::zend_parse_arg_str;
+
+use php_zend_helpers::zend_parse_arg_string;
+
+use php_zend_helpers::zend_string_equals_cstr;
+
 // Pure-Rust line: canonicalize/compare logic lives in the
 // forbid(unsafe_code) versioning_core; these adapters own the C-string
 // allocation and pass the locale ctype predicates through.

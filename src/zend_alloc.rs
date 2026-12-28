@@ -6032,13 +6032,8 @@ pub unsafe extern "C" fn __zend_strdup(
 pub const ZEND_MM_ALIGNMENT_MASK: size_t = !ZEND_MM_ALIGNMENT.wrapping_sub(1 as size_t);
 pub const ZEND_MM_CUSTOM_HEAP_NONE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZEND_MM_CUSTOM_HEAP_STD: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_string_addref(mut s: *mut zend_string) -> uint32_t {
-    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        return zend_gc_addref(&raw mut (*s).gc);
-    }
-    return 1 as uint32_t;
-}
+use php_zend_helpers::zend_string_addref;
+
 use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;

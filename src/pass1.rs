@@ -536,19 +536,8 @@ pub const ZEND_JMP_NULL: ::core::ffi::c_int = 198;
 pub const ZEND_VERIFY_NEVER_TYPE: ::core::ffi::c_int = 201;
 pub const ZEND_BIND_INIT_STATIC_OR_JMP: ::core::ffi::c_int = 203;
 pub const ZEND_JMP_FRAMELESS: ::core::ffi::c_int = 208;
-#[inline(always)]
-unsafe extern "C" fn zend_string_equals_cstr(
-    mut s1: *const zend_string,
-    mut s2: *const ::core::ffi::c_char,
-    mut s2_length: size_t,
-) -> bool {
-    return (*s1).len == s2_length
-        && memcmp(
-            &raw const (*s1).val as *const ::core::ffi::c_char as *const ::core::ffi::c_void,
-            s2 as *const ::core::ffi::c_void,
-            s2_length,
-        ) == 0;
-}
+use php_zend_helpers::zend_string_equals_cstr;
+
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
     if crate::zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero()
