@@ -330,10 +330,8 @@ pub struct php_gz_stream_data_t {
 pub type php_socket_t = ::core::ffi::c_int;
 pub const EOF: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 pub const SEEK_END: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zval_get_type(mut pz: *const zval) -> uint8_t {
-    return (*pz).u1.v.type_0;
-}
+use php_zend_helpers::zval_get_type;
+
 #[inline(always)]
 unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
     return if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)

@@ -399,10 +399,8 @@ pub type xdebug_arg = php_zend_layout::XdebugArg;
 pub const LOCK_EX: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const LOCK_NB: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zval_get_type(mut pz: *const zval) -> uint8_t {
-    return (*pz).u1.v.type_0;
-}
+use php_zend_helpers::zval_get_type;
+
 #[inline]
 unsafe extern "C" fn tolower(mut __c: ::core::ffi::c_int) -> ::core::ffi::c_int {
     return if __c >= -(128 as ::core::ffi::c_int) && __c < 256 as ::core::ffi::c_int {

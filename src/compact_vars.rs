@@ -213,17 +213,12 @@ pub type zend_object_free_obj_t = php_zend_layout::NominalObjectFreeObj;
 pub type zend_bitset = *mut zend_ulong;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zval_gc_flags(mut gc_type_info: uint32_t) -> uint32_t {
-    return gc_type_info >> GC_FLAGS_SHIFT & (GC_FLAGS_MASK >> GC_FLAGS_SHIFT) as uint32_t;
-}
+use php_zend_helpers::zval_gc_flags;
+
 pub const GC_IMMUTABLE: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int;
 pub const IS_STR_INTERNED: ::core::ffi::c_int = GC_IMMUTABLE;
-#[inline(always)]
-unsafe extern "C" fn zend_gc_delref(mut p: *mut zend_refcounted_h) -> uint32_t {
-    (*p).refcount = (*p).refcount.wrapping_sub(1);
-    return (*p).refcount;
-}
+use php_zend_helpers::zend_gc_delref;
+
 pub const ZEND_CALL_FRAME_SLOT: ::core::ffi::c_int =
     (::core::mem::size_of::<zend_execute_data>() as usize)
         .wrapping_add(::core::mem::size_of::<zval>() as usize)

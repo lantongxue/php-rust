@@ -318,10 +318,8 @@ pub const IS_OBJECT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const IS_RESOURCE: ::core::ffi::c_int = 9;
 pub const IS_REFERENCE: ::core::ffi::c_int = 10;
 pub const IS_CONSTANT_AST: ::core::ffi::c_int = 11 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zval_get_type(mut pz: *const zval) -> uint8_t {
-    return (*pz).u1.v.type_0;
-}
+use php_zend_helpers::zval_get_type;
+
 pub const ZEND_ACC_DONE_PASS_TWO: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int;
 pub const ZEND_CALL_FRAME_SLOT: ::core::ffi::c_int =

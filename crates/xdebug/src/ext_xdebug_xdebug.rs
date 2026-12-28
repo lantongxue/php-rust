@@ -782,11 +782,8 @@ pub type C2RustUnnamed_22 = php_zend_layout::C2rustunnamed22V3<xdebug_base_globa
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zval_gc_flags(mut gc_type_info: uint32_t) -> uint32_t {
-    return gc_type_info >> GC_FLAGS_SHIFT
-        & (GC_FLAGS_MASK >> GC_FLAGS_SHIFT) as uint32_t;
-}
+use php_zend_helpers::zval_gc_flags;
+
 pub const GC_NOT_COLLECTABLE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 4 as ::core::ffi::c_int;
 pub const GC_IMMUTABLE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
@@ -797,19 +794,10 @@ pub const GC_STRING: ::core::ffi::c_int = IS_STRING
     | GC_NOT_COLLECTABLE << GC_FLAGS_SHIFT;
 pub const IS_STR_INTERNED: ::core::ffi::c_int = GC_IMMUTABLE;
 pub const IS_STR_PERSISTENT: ::core::ffi::c_int = GC_PERSISTENT;
-#[inline(always)]
-unsafe extern "C" fn zend_gc_set_refcount(
-    mut p: *mut zend_refcounted_h,
-    mut rc: uint32_t,
-) -> uint32_t {
-    (*p).refcount = rc;
-    return (*p).refcount;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_gc_delref(mut p: *mut zend_refcounted_h) -> uint32_t {
-    (*p).refcount = (*p).refcount.wrapping_sub(1);
-    return (*p).refcount;
-}
+use php_zend_helpers::zend_gc_set_refcount;
+
+use php_zend_helpers::zend_gc_delref;
+
 pub const ZEND_COMPILE_EXTENDED_STMT: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 0 as ::core::ffi::c_int;
 pub const ZEND_INCLUDE_OR_EVAL: ::core::ffi::c_int = 73 as ::core::ffi::c_int;

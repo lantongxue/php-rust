@@ -299,10 +299,8 @@ pub struct _zend_worklist {
     pub stack: zend_worklist_stack,
 }
 pub type zend_bitset = *mut zend_ulong;
-#[inline(always)]
-unsafe extern "C" fn zval_get_type(mut pz: *const zval) -> uint8_t {
-    return (*pz).u1.v.type_0;
-}
+use php_zend_helpers::zval_get_type;
+
 pub const ZEND_ACC_DONE_PASS_TWO: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int;
 pub const ZEND_INTERNAL_FUNCTION: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
