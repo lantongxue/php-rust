@@ -8,6 +8,7 @@
 //! modules so existing paths keep working and main-line merges
 //! stay small.
 
+pub mod curl_core;
 pub mod ext_curl_curl_file;
 pub mod ext_curl_interface;
 pub mod ext_curl_multi;

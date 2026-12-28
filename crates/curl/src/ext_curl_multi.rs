@@ -2317,12 +2317,10 @@ unsafe fn _php_curl_multi_setopt(
     mut return_value: *mut zval,
 ) -> bool {
     let mut error: CURLMcode = CURLM_OK;
-    match option {
-        3 | 6 | 30010 | 30009 | 7 | 8 | 13 | 16 => {
+    match crate::curl_core::multi_option_kind(option) {
+        crate::curl_core::MultiOption::Long => {
             let mut lval: zend_long = zval_get_long(zvalue);
-            if option == CURLMOPT_PIPELINING as ::core::ffi::c_int as zend_long
-                && lval & 1 as zend_long != 0
-            {
+            if crate::curl_core::pipelining_http1_warning(option, lval) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     E_WARNING,
@@ -2332,7 +2330,7 @@ unsafe fn _php_curl_multi_setopt(
             }
             error = curl_multi_setopt((*mh).multi, option as CURLMoption, lval);
         }
-        20014 => {
+        crate::curl_core::MultiOption::PushFunction => {
             if php_zend_type_core::ptr_is_present((*mh).handlers.server_push.function_handler.is_null()) {
                 zend_fcc_dtor(&raw mut (*mh).handlers.server_push);
             }
@@ -2373,7 +2371,7 @@ unsafe fn _php_curl_multi_setopt(
             }
             error = curl_multi_setopt((*mh).multi, CURLMOPT_PUSHDATA, mh);
         }
-        _ => {
+        crate::curl_core::MultiOption::Invalid => {
             zend_argument_value_error(
                 2 as uint32_t,
                 b"is not a valid cURL multi option\0" as *const u8

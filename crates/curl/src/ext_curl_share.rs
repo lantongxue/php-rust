@@ -563,15 +563,15 @@ unsafe fn _php_curl_share_setopt(
     mut zvalue: *const zval,
 ) -> bool {
     let mut error: CURLSHcode = CURLSHE_OK;
-    match option {
-        1 | 2 => {
+    match crate::curl_core::valid_share_option(option) {
+        true => {
             error = curl_share_setopt(
                 (*sh).share,
                 option as CURLSHoption,
                 zval_get_long(zvalue as *const zval),
             );
         }
-        _ => {
+        false => {
             zend_argument_value_error(
                 2 as uint32_t,
                 b"is not a valid cURL share option\0" as *const u8
