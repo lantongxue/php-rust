@@ -9,6 +9,7 @@
 //! stay small.
 
 pub mod ext_fileinfo_fileinfo;
+pub mod fileinfo_core;
 pub mod ext_fileinfo_libmagic_apprentice;
 pub mod ext_fileinfo_libmagic_apptype;
 pub mod ext_fileinfo_libmagic_ascmagic;

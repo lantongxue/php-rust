@@ -147,136 +147,16 @@ unsafe extern "C" fn is_tar(
     mut buf: *const ::core::ffi::c_uchar,
     mut nbytes: size_t,
 ) -> ::core::ffi::c_int {
-    static gpkg_match: [::core::ffi::c_char; 8] = { const __S: &[u8; 8] = b"/gpkg-1\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-    let mut header: *const record = buf as uintptr_t as *const ::core::ffi::c_void
-        as uintptr_t as *const record;
-    let mut i: size_t = 0;
-    let mut sum: ::core::ffi::c_int = 0;
-    let mut recsum: ::core::ffi::c_int = 0;
-    let mut p: *const ::core::ffi::c_uchar = ::core::ptr::null::<::core::ffi::c_uchar>();
-    let mut ep: *const ::core::ffi::c_uchar = ::core::ptr::null::<
-        ::core::ffi::c_uchar,
-    >();
-    let mut nulp: *const ::core::ffi::c_char = ::core::ptr::null::<
-        ::core::ffi::c_char,
-    >();
-    if nbytes < ::core::mem::size_of::<record>() as usize {
-        return 0 as ::core::ffi::c_int;
-    }
-    nulp = memchr(
-        &raw const (*header).header.name as *const ::core::ffi::c_char
-            as *const ::core::ffi::c_void,
-        0 as ::core::ffi::c_int,
-        ::core::mem::size_of::<[::core::ffi::c_char; 100]>() as size_t,
-    ) as *const ::core::ffi::c_char;
-    if php_zend_type_core::ptr_is_present(nulp.is_null())
-        && nulp
-            >= (&raw const (*header).header.name as *const ::core::ffi::c_char)
-                .offset(
-                    ::core::mem::size_of::<[::core::ffi::c_char; 8]>() as usize as isize,
-                )
-        && memcmp(
-            nulp
-                .offset(
-                    -(::core::mem::size_of::<[::core::ffi::c_char; 8]>() as usize
-                        as isize),
-                )
-                .offset(1 as ::core::ffi::c_int as isize) as *const ::core::ffi::c_void,
-            &raw const gpkg_match as *const ::core::ffi::c_char
-                as *const ::core::ffi::c_void,
-            ::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t,
-        ) == 0 as ::core::ffi::c_int
-    {
-        return 0 as ::core::ffi::c_int;
-    }
-    recsum = from_oct(
-        &raw const (*header).header.chksum as *const ::core::ffi::c_char,
-        ::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t,
-    );
-    sum = 0 as ::core::ffi::c_int;
-    p = &raw const (*header).charptr as *const ::core::ffi::c_uchar;
-    ep = (&raw const (*header).charptr as *const ::core::ffi::c_uchar)
-        .offset(::core::mem::size_of::<record>() as usize as isize);
-    while p < ep {
-        let fresh0 = p;
-        p = p.offset(1);
-        sum += *fresh0 as ::core::ffi::c_int;
-    }
-    i = 0 as size_t;
-    while i < ::core::mem::size_of::<[::core::ffi::c_char; 8]>() as usize {
-        sum -= (*header).header.chksum[i as usize] as ::core::ffi::c_int;
-        i = i.wrapping_add(1);
-    }
-    sum = (sum as ::core::ffi::c_ulong)
-        .wrapping_add(
-            (' ' as i32 as usize)
-                .wrapping_mul(
-                    ::core::mem::size_of::<[::core::ffi::c_char; 8]>() as usize,
-                ) as ::core::ffi::c_ulong,
-        ) as ::core::ffi::c_int as ::core::ffi::c_int;
-    if sum != recsum {
-        return 0 as ::core::ffi::c_int;
-    }
-    if strncmp(
-        &raw const (*header).header.magic as *const ::core::ffi::c_char,
-        GNUTMAGIC.as_ptr(),
-        ::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t,
-    ) == 0 as ::core::ffi::c_int
-    {
-        return 3 as ::core::ffi::c_int;
-    }
-    if strncmp(
-        &raw const (*header).header.magic as *const ::core::ffi::c_char,
-        TMAGIC.as_ptr(),
-        ::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t,
-    ) == 0 as ::core::ffi::c_int
-    {
-        return 2 as ::core::ffi::c_int;
-    }
-    return 1 as ::core::ffi::c_int;
+    crate::fileinfo_core::is_tar(::core::slice::from_raw_parts(buf, nbytes))
 }
 unsafe fn from_oct(
     mut where_0: *const ::core::ffi::c_char,
     mut digs: size_t,
 ) -> ::core::ffi::c_int {
-    let mut value: ::core::ffi::c_int = 0;
-    if php_zend_type_core::value_is_zero(digs) {
-        return -(1 as ::core::ffi::c_int);
-    }
-    while *(*__ctype_b_loc())
-        .offset(*where_0 as ::core::ffi::c_uchar as ::core::ffi::c_int as isize)
-        as ::core::ffi::c_int
-        & _ISspace as ::core::ffi::c_int as ::core::ffi::c_ushort as ::core::ffi::c_int
-        != 0
-    {
-        where_0 = where_0.offset(1);
-        let fresh1 = digs;
-        digs = digs.wrapping_sub(1);
-        if php_zend_type_core::value_is_zero(fresh1) {
-            return -(1 as ::core::ffi::c_int);
-        }
-    }
-    value = 0 as ::core::ffi::c_int;
-    while php_zend_type_core::value_is_positive(digs)
-        && (*where_0 as ::core::ffi::c_int >= '0' as i32
-            && *where_0 as ::core::ffi::c_int <= '7' as i32)
-    {
-        let fresh2 = where_0;
-        where_0 = where_0.offset(1);
-        value = value << 3 as ::core::ffi::c_int
-            | *fresh2 as ::core::ffi::c_int - '0' as i32;
-        digs = digs.wrapping_sub(1);
-    }
-    if php_zend_type_core::value_is_positive(digs) && php_zend_type_core::value_is_nonzero(*where_0 as ::core::ffi::c_int)
-        && *(*__ctype_b_loc())
-            .offset(*where_0 as ::core::ffi::c_uchar as ::core::ffi::c_int as isize)
-            as ::core::ffi::c_int
-            & _ISspace as ::core::ffi::c_int as ::core::ffi::c_ushort
-                as ::core::ffi::c_int == 0
-    {
-        return -(1 as ::core::ffi::c_int);
-    }
-    return value;
+    crate::fileinfo_core::from_oct(::core::slice::from_raw_parts(
+        where_0 as *const u8,
+        digs,
+    ))
 }
 pub const MAGIC_MIME_TYPE: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
 pub const MAGIC_MIME_ENCODING: ::core::ffi::c_int = 0x400 as ::core::ffi::c_int;
