@@ -4962,3 +4962,57 @@ forbid crate 15 个，crate 总数 93。
 叶子 crate safe 化抽 forbid 核心；
 批次边界合并主线维护提交。
 standard offset 2240。php-test 不刷新。
+
+## 第 109 轮（2026-12-28，safe 化阶段）
+
+fn typedef 名义化：13,026 处重复
+callback typedef 副本（690 名）中
+10,142 处收敛到 zend-layout 泛型
+typedef（锚点型作类型参数，同
+generic layout 模式；原语映射
+size_t=usize、zend_long=i64、
+zend_result=c_int 等经别名核实），
+TU 内 typedef 改为实例化别名。
+b1-b2 mysqlnd 232 名 5,568 处；
+b3-b4 zend_object handler 12 名
+2,844 处（237 文件分两半）；
+b5-b6 lxb/zend_string_init 等
+10 名 1,158 处（副本遍布各 crate，
+入 zend-layout 免加 lexbor 依赖
+污染层级，首试 lexbor-layout
+加 34 crate 依赖后回退改道）；
+b7 stream/llist/zend/xdebug/mb
+26 名 572 处（子集 a）。
+推送分段：120 文件整推 HTTP 422
+如实保留，改每段至多 60 文件
+分段推送（layout 先行）。
+
+验证：单测 239/15/2/1；各批冒烟
+逐字节一致；standard offset2280
+35/5 跳、2320 40、2360 40、
+2400 39/1 双边同败、2440 38/2
+双边同败、2480 18/14 双边同败/
+8 跳、2520 37/3 跳，Rust 独有
+失败 0；php -m Rust 79 行差仅
+oracle 缺 PECL。构建 196-231 秒、
+等锁 0；VPS 剩 15G、target 2.9G。
+主线仍 R630，无维护提交可合并，
+零落后、领先 1049。
+
+度量拆分（grep -raIo）：unsafe
+本身 57,107→47,245（-9,862，
+typedef 副本消除净 layout 新增
+约 280）、extern "C"
+54,085→44,223；去重 *mut
+338,482→322,357（签名内含）。
+forbid crate 15 个，crate 总数 93。
+尚未真正纯 Rust，不假装已纯。
+下一步：剩余 typedef 副本约 2,884
+处（stream/zend 子集 b、pdo/uri/
+css 等 groups 280 起）续名义化；
+其后 unsafe extern fn 定义约
+34.6k 与字段 fn 型为大头，叶子
+crate safe 化抽 forbid 核心；
+批次边界合并主线维护提交。
+standard offset 2560。php-test
+不刷新。
