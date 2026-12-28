@@ -643,7 +643,7 @@ pub unsafe extern "C" fn zif_cal_info(
         }
         return;
     }
-    if php_zend_type_core::value_is_negative(cal) || cal >= CAL_NUM_CALS as ::core::ffi::c_int as zend_long {
+    if !crate::calendar_core::calendar_id_valid(cal) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be a valid calendar ID\0" as *const u8 as *const ::core::ffi::c_char,
@@ -673,7 +673,7 @@ pub unsafe extern "C" fn zif_cal_days_in_month(
     {
         return;
     }
-    if php_zend_type_core::value_is_negative(cal) || cal >= CAL_NUM_CALS as ::core::ffi::c_int as zend_long {
+    if !crate::calendar_core::calendar_id_valid(cal) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be a valid calendar ID\0" as *const u8 as *const ::core::ffi::c_char,
@@ -764,7 +764,7 @@ pub unsafe extern "C" fn zif_cal_to_jd(
     {
         return;
     }
-    if php_zend_type_core::value_is_negative(cal) || cal >= CAL_NUM_CALS as ::core::ffi::c_int as zend_long {
+    if !crate::calendar_core::calendar_id_valid(cal) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be a valid calendar ID\0" as *const u8 as *const ::core::ffi::c_char,
@@ -836,7 +836,7 @@ pub unsafe extern "C" fn zif_cal_from_jd(
     {
         return;
     }
-    if php_zend_type_core::value_is_negative(cal) || cal >= CAL_NUM_CALS as ::core::ffi::c_int as zend_long {
+    if !crate::calendar_core::calendar_id_valid(cal) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be a valid calendar ID\0" as *const u8 as *const ::core::ffi::c_char,

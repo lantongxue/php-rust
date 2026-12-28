@@ -27,6 +27,13 @@ pub fn jewish_leap(year: i32, months_per_year: &[i32; 19]) -> bool {
     months_per_year[((year - 1) % 19) as usize] == 13
 }
 
+/// Calendar ID validation: CAL_GREGORIAN..CAL_FRENCH are
+/// 0..CAL_NUM_CALS (4); cal_to_jd/jd_to_cal/cal_days_in_month/
+/// cal_info share this guard.
+pub fn calendar_id_valid(cal: i64) -> bool {
+    (0..4).contains(&cal)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -48,5 +55,7 @@ mod tests {
         assert_eq!(jewish_leap(22, &table), true);
         assert_eq!(jewish_leap(19, &table), true);
         assert_eq!(jewish_leap(20, &table), false);
+        assert!(calendar_id_valid(0) && calendar_id_valid(3));
+        assert!(!calendar_id_valid(-1) && !calendar_id_valid(4));
     }
 }
