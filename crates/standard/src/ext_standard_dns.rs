@@ -1326,168 +1326,21 @@ pub unsafe extern "C" fn zif_dns_check_record(
         return;
     }
     if php_zend_type_core::ptr_is_present(rectype.is_null()) {
-        if (*rectype).len
-            == (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
-                .wrapping_sub(1 as usize)
-            && zend_binary_strcasecmp(
-                &raw mut (*rectype).val as *mut ::core::ffi::c_char,
-                (*rectype).len,
-                b"A\0" as *const u8 as *const ::core::ffi::c_char,
-                (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            ) == 0
-        {
-            type_0 = DNS_T_A;
-        } else if (*rectype).len
-            == (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as usize)
-                .wrapping_sub(1 as usize)
-            && zend_binary_strcasecmp(
-                &raw mut (*rectype).val as *mut ::core::ffi::c_char,
-                (*rectype).len,
-                b"NS\0" as *const u8 as *const ::core::ffi::c_char,
-                (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            ) == 0
-        {
-            type_0 = DNS_T_NS;
-        } else if (*rectype).len
-            == (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as usize)
-                .wrapping_sub(1 as usize)
-            && zend_binary_strcasecmp(
-                &raw mut (*rectype).val as *mut ::core::ffi::c_char,
-                (*rectype).len,
-                b"MX\0" as *const u8 as *const ::core::ffi::c_char,
-                (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            ) == 0
-        {
-            type_0 = DNS_T_MX;
-        } else if (*rectype).len
-            == (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
-                .wrapping_sub(1 as usize)
-            && zend_binary_strcasecmp(
-                &raw mut (*rectype).val as *mut ::core::ffi::c_char,
-                (*rectype).len,
-                b"PTR\0" as *const u8 as *const ::core::ffi::c_char,
-                (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            ) == 0
-        {
-            type_0 = DNS_T_PTR;
-        } else if (*rectype).len
-            == (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
-                .wrapping_sub(1 as usize)
-            && zend_binary_strcasecmp(
-                &raw mut (*rectype).val as *mut ::core::ffi::c_char,
-                (*rectype).len,
-                b"ANY\0" as *const u8 as *const ::core::ffi::c_char,
-                (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            ) == 0
-        {
-            type_0 = DNS_T_ANY;
-        } else if (*rectype).len
-            == (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
-                .wrapping_sub(1 as usize)
-            && zend_binary_strcasecmp(
-                &raw mut (*rectype).val as *mut ::core::ffi::c_char,
-                (*rectype).len,
-                b"SOA\0" as *const u8 as *const ::core::ffi::c_char,
-                (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            ) == 0
-        {
-            type_0 = DNS_T_SOA;
-        } else if (*rectype).len
-            == (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
-                .wrapping_sub(1 as usize)
-            && zend_binary_strcasecmp(
-                &raw mut (*rectype).val as *mut ::core::ffi::c_char,
-                (*rectype).len,
-                b"CAA\0" as *const u8 as *const ::core::ffi::c_char,
-                (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            ) == 0
-        {
-            type_0 = DNS_T_CAA;
-        } else if (*rectype).len
-            == (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
-                .wrapping_sub(1 as usize)
-            && zend_binary_strcasecmp(
-                &raw mut (*rectype).val as *mut ::core::ffi::c_char,
-                (*rectype).len,
-                b"TXT\0" as *const u8 as *const ::core::ffi::c_char,
-                (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            ) == 0
-        {
-            type_0 = DNS_T_TXT;
-        } else if (*rectype).len
-            == (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as usize)
-                .wrapping_sub(1 as usize)
-            && zend_binary_strcasecmp(
-                &raw mut (*rectype).val as *mut ::core::ffi::c_char,
-                (*rectype).len,
-                b"CNAME\0" as *const u8 as *const ::core::ffi::c_char,
-                (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            ) == 0
-        {
-            type_0 = DNS_T_CNAME;
-        } else if (*rectype).len
-            == (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as usize)
-                .wrapping_sub(1 as usize)
-            && zend_binary_strcasecmp(
-                &raw mut (*rectype).val as *mut ::core::ffi::c_char,
-                (*rectype).len,
-                b"AAAA\0" as *const u8 as *const ::core::ffi::c_char,
-                (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            ) == 0
-        {
-            type_0 = DNS_T_AAAA;
-        } else if (*rectype).len
-            == (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
-                .wrapping_sub(1 as usize)
-            && zend_binary_strcasecmp(
-                &raw mut (*rectype).val as *mut ::core::ffi::c_char,
-                (*rectype).len,
-                b"SRV\0" as *const u8 as *const ::core::ffi::c_char,
-                (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            ) == 0
-        {
-            type_0 = DNS_T_SRV;
-        } else if (*rectype).len
-            == (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as usize)
-                .wrapping_sub(1 as usize)
-            && zend_binary_strcasecmp(
-                &raw mut (*rectype).val as *mut ::core::ffi::c_char,
-                (*rectype).len,
-                b"NAPTR\0" as *const u8 as *const ::core::ffi::c_char,
-                (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            ) == 0
-        {
-            type_0 = DNS_T_NAPTR;
-        } else if (*rectype).len
-            == (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as usize)
-                .wrapping_sub(1 as usize)
-            && zend_binary_strcasecmp(
-                &raw mut (*rectype).val as *mut ::core::ffi::c_char,
-                (*rectype).len,
-                b"A6\0" as *const u8 as *const ::core::ffi::c_char,
-                (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            ) == 0
-        {
-            type_0 = DNS_T_A6;
-        } else {
-            zend_argument_value_error(
-                2 as uint32_t,
-                b"must be a valid DNS record type\0" as *const u8 as *const ::core::ffi::c_char,
-            );
-            return;
+        match crate::dns_core::dns_record_type(::core::slice::from_raw_parts(
+            &raw mut (*rectype).val as *const u8,
+            (*rectype).len,
+        )) {
+            Some(t) => {
+                type_0 = t;
+            }
+            None => {
+                zend_argument_value_error(
+                    2 as uint32_t,
+                    b"must be a valid DNS record type\0" as *const u8
+                        as *const ::core::ffi::c_char,
+                );
+                return;
+            }
         }
     }
     memset(
