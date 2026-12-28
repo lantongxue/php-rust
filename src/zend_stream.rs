@@ -310,15 +310,15 @@ pub type zend_ast_attr = uint16_t;
 pub type zend_ast_kind = uint16_t;
 pub type _zend_llist_element = php_zend_layout::ZendLlistElement;
 pub type zend_llist_element = _zend_llist_element;
-pub type llist_dtor_func_t = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
+pub type llist_dtor_func_t = php_zend_layout::LlistDtorFuncT;
 pub type _zend_llist = php_zend_layout::ZendLlist;
 pub type zend_llist = _zend_llist;
 pub type stat = php_zend_layout::Stat;
-pub type zend_stream_fsizer_t = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> size_t>;
+pub type zend_stream_fsizer_t = php_zend_layout::ZendStreamFsizerT;
 pub type zend_stream_reader_t = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_char, size_t) -> ssize_t,
 >;
-pub type zend_stream_closer_t = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
+pub type zend_stream_closer_t = php_zend_layout::ZendStreamCloserT;
 pub type C2RustUnnamed_15 = ::core::ffi::c_uint;
 pub const ZEND_HANDLE_STREAM: C2RustUnnamed_15 = 2;
 pub const ZEND_HANDLE_FP: C2RustUnnamed_15 = 1;
