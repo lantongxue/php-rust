@@ -722,7 +722,7 @@ pub unsafe extern "C" fn uriTestMemoryManager(
     return uriTestMemoryManagerEx(memory, URI_FALSE);
 }
 #[no_mangle]
-pub static mut defaultMemoryManager: UriMemoryManager = unsafe {
+pub static mut defaultMemoryManager: UriMemoryManager = {
     UriMemoryManagerStruct {
         malloc: Some(
             uriDefaultMalloc

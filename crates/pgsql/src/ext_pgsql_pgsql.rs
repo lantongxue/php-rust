@@ -23392,7 +23392,7 @@ pub const PGSQL_DML_STRING: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 11 as ::core::ffi::c_int;
 pub const PGSQL_DML_ESCAPE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 12 as ::core::ffi::c_int;
-static mut php_stream_pgsql_fd_ops: php_stream_ops = unsafe {
+static mut php_stream_pgsql_fd_ops: php_stream_ops = {
     _php_stream_ops {
         write: Some(
             php_pgsql_fd_write

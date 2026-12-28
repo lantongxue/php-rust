@@ -1128,7 +1128,7 @@ pub const SOAP_ENC_OBJECT_STRING: [::core::ffi::c_char; 7] = { const __S: &[u8; 
 pub const UNKNOWN_TYPE: ::core::ffi::c_int = 999998 as ::core::ffi::c_int;
 pub const END_KNOWN_TYPES: ::core::ffi::c_int = 999999 as ::core::ffi::c_int;
 #[no_mangle]
-pub static mut defaultEncoding: [encode; 74] = unsafe {
+pub static mut defaultEncoding: [encode; 74] = {
     [
         _encode {
             details: _encodeType {

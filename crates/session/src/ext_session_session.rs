@@ -3906,7 +3906,7 @@ pub unsafe extern "C" fn ps_srlzr_decode_php(
 }
 pub const MAX_SERIALIZERS: ::core::ffi::c_int = 32 as ::core::ffi::c_int;
 pub const PREDEFINED_SERIALIZERS: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
-static mut ps_serializers: [ps_serializer; 33] = unsafe {
+static mut ps_serializers: [ps_serializer; 33] = {
     [
         ps_serializer_struct {
             name: b"php_serialize\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4117,7 +4117,7 @@ pub unsafe extern "C" fn php_session_register_serializer(
 }
 pub const MAX_MODULES: ::core::ffi::c_int = 32 as ::core::ffi::c_int;
 pub const PREDEFINED_MODULES: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-static mut ps_modules: [*const ps_module; 33] = unsafe {
+static mut ps_modules: [*const ps_module; 33] = {
     [
         &raw const ps_mod_files,
         &raw const ps_mod_user,
@@ -4409,7 +4409,7 @@ unsafe extern "C" fn _php_cache_limiter_nocache() {
         true,
     );
 }
-static mut php_session_cache_limiters: [php_session_cache_limiter_t; 5] = unsafe {
+static mut php_session_cache_limiters: [php_session_cache_limiter_t; 5] = {
     [
         php_session_cache_limiter_t {
             name: b"public\0" as *const u8 as *const ::core::ffi::c_char

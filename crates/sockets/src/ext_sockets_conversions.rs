@@ -1542,7 +1542,7 @@ unsafe extern "C" fn to_zval_read_sin_addr(
         &raw mut (*(*zv).value.str_0).val as *mut ::core::ffi::c_char,
     );
 }
-static mut descriptors_sockaddr_in: [field_descriptor; 4] = unsafe {
+static mut descriptors_sockaddr_in: [field_descriptor; 4] = {
     [
         field_descriptor {
             name: b"family\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1710,7 +1710,7 @@ unsafe extern "C" fn to_zval_read_sin6_addr(
         &raw mut (*(*zv).value.str_0).val as *mut ::core::ffi::c_char,
     );
 }
-static mut descriptors_sockaddr_in6: [field_descriptor; 6] = unsafe {
+static mut descriptors_sockaddr_in6: [field_descriptor; 6] = {
     [
         field_descriptor {
             name: b"family\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1891,7 +1891,7 @@ unsafe extern "C" fn to_zval_read_sun_path(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-static mut descriptors_sockaddr_un: [field_descriptor; 3] = unsafe {
+static mut descriptors_sockaddr_un: [field_descriptor; 3] = {
     [
         field_descriptor {
             name: b"family\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2168,7 +2168,7 @@ unsafe extern "C" fn from_zval_write_control(
     let mut entry: *mut ancillary_reg_entry = ::core::ptr::null_mut::<
         ancillary_reg_entry,
     >();
-    static mut descriptor_level: [field_descriptor; 2] = unsafe {
+    static mut descriptor_level: [field_descriptor; 2] = {
         [
             field_descriptor {
                 name: b"level\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2192,7 +2192,7 @@ unsafe extern "C" fn from_zval_write_control(
             },
         ]
     };
-    static mut descriptor_type: [field_descriptor; 2] = unsafe {
+    static mut descriptor_type: [field_descriptor; 2] = {
         [
             field_descriptor {
                 name: b"type\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2539,7 +2539,7 @@ unsafe extern "C" fn to_zval_read_control(
     mut zv: *mut zval,
     mut ctx: *mut res_context,
 ) {
-    static mut descriptors: [field_descriptor; 4] = unsafe {
+    static mut descriptors: [field_descriptor; 4] = {
         [
             field_descriptor {
                 name: b"level\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2822,7 +2822,7 @@ pub unsafe extern "C" fn from_zval_write_msghdr_send(
     mut msghdr_c: *mut ::core::ffi::c_char,
     mut ctx: *mut ser_context,
 ) {
-    static mut descriptors: [field_descriptor; 4] = unsafe {
+    static mut descriptors: [field_descriptor; 4] = {
         [
             field_descriptor {
                 name: b"name\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2883,7 +2883,7 @@ pub unsafe extern "C" fn from_zval_write_msghdr_recv(
     mut msghdr_c: *mut ::core::ffi::c_char,
     mut ctx: *mut ser_context,
 ) {
-    static mut descriptors: [field_descriptor; 4] = unsafe {
+    static mut descriptors: [field_descriptor; 4] = {
         [
             field_descriptor {
                 name: b"name\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3066,7 +3066,7 @@ pub unsafe extern "C" fn to_zval_read_msghdr(
     mut zv: *mut zval,
     mut ctx: *mut res_context,
 ) {
-    static mut descriptors: [field_descriptor; 5] = unsafe {
+    static mut descriptors: [field_descriptor; 5] = {
         [
             field_descriptor {
                 name: b"name\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3188,7 +3188,7 @@ unsafe extern "C" fn from_zval_write_ifindex(
         );
     }
 }
-static mut descriptors_in6_pktinfo: [field_descriptor; 3] = unsafe {
+static mut descriptors_in6_pktinfo: [field_descriptor; 3] = {
     [
         field_descriptor {
             name: b"addr\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3268,7 +3268,7 @@ pub unsafe extern "C" fn to_zval_read_in6_pktinfo(
         ctx,
     );
 }
-static mut descriptors_ucred: [field_descriptor; 4] = unsafe {
+static mut descriptors_ucred: [field_descriptor; 4] = {
     [
         field_descriptor {
             name: b"pid\0" as *const u8 as *const ::core::ffi::c_char,

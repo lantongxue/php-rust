@@ -628,7 +628,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_memory_manager_destroy(
 ) {
     _efree(ptr);
 }
-static mut php_uri_parser_rfc3986_memory_manager: UriMemoryManager = unsafe {
+static mut php_uri_parser_rfc3986_memory_manager: UriMemoryManager = {
     UriMemoryManagerStruct {
         malloc: Some(
             php_uri_parser_rfc3986_memory_manager_malloc
@@ -1767,7 +1767,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_destroy(mut uri: *mut ::core::ffi::c
     _efree(uriparser_uris as *mut ::core::ffi::c_void);
 }
 #[no_mangle]
-pub static mut php_uri_parser_rfc3986: php_uri_parser = unsafe {
+pub static mut php_uri_parser_rfc3986: php_uri_parser = {
     php_uri_parser {
         name: PHP_URI_PARSER_RFC3986.as_ptr(),
         parse: Some(

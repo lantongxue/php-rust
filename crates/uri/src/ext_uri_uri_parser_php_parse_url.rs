@@ -474,7 +474,7 @@ unsafe extern "C" fn uri_parser_php_parse_url_destroy(mut uri: *mut ::core::ffi:
     php_url_free(parse_url_uri);
 }
 #[no_mangle]
-pub static mut php_uri_parser_php_parse_url: php_uri_parser = unsafe {
+pub static mut php_uri_parser_php_parse_url: php_uri_parser = {
     php_uri_parser {
         name: PHP_URI_PARSER_PHP_PARSE_URL.as_ptr(),
         parse: Some(

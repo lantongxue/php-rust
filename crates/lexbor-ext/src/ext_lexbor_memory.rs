@@ -38,19 +38,19 @@ pub const LXB_STATUS_ERROR: C2RustUnnamed = 1;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
-static mut lexbor_memory_malloc: lexbor_memory_malloc_f = unsafe {
+static mut lexbor_memory_malloc: lexbor_memory_malloc_f = {
     Some(malloc)
 };
-static mut lexbor_memory_realloc: lexbor_memory_realloc_f = unsafe {
+static mut lexbor_memory_realloc: lexbor_memory_realloc_f = {
     Some(
         realloc
            ,
     )
 };
-static mut lexbor_memory_calloc: lexbor_memory_calloc_f = unsafe {
+static mut lexbor_memory_calloc: lexbor_memory_calloc_f = {
     Some(calloc)
 };
-static mut lexbor_memory_free: lexbor_memory_free_f = unsafe {
+static mut lexbor_memory_free: lexbor_memory_free_f = {
     Some(free)
 };
 #[no_mangle]

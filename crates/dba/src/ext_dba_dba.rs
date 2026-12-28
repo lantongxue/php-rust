@@ -1151,7 +1151,7 @@ unsafe extern "C" fn php_dba_make_key(mut key: *const HashTable) -> *mut zend_st
     zend_string_release_ex(name_str as *mut zend_string, false_0 != 0);
     return key_str;
 }
-static mut handler: [dba_handler; 12] = unsafe {
+static mut handler: [dba_handler; 12] = {
     [
         dba_handler {
             name: b"gdbm\0" as *const u8 as *const ::core::ffi::c_char,

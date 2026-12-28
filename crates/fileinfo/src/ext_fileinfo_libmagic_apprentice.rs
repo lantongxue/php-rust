@@ -2113,7 +2113,7 @@ unsafe extern "C" fn set_text_binary(
 ) -> uint32_t {
     static mut text: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"text\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     static mut binary: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"binary\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-    static mut len: size_t = unsafe {
+    static mut len: size_t = {
         ::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t
     };
     let mut i: uint32_t = starttest;

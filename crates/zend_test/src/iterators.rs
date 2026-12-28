@@ -542,7 +542,7 @@ unsafe extern "C" fn test_traversable_it_current(
     let mut iterator: *mut test_traversable_it = test_traversable_it_fetch(iter);
     return &raw mut (*iterator).current;
 }
-static mut test_traversable_it_vtable: zend_object_iterator_funcs = unsafe {
+static mut test_traversable_it_vtable: zend_object_iterator_funcs = {
     _zend_object_iterator_funcs {
         dtor: Some(
             test_traversable_it_dtor

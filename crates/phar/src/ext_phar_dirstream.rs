@@ -556,7 +556,7 @@ unsafe extern "C" fn phar_is_magic_phar(mut path: *const zend_string) -> bool {
         (*path).len,
     );
 }
-static mut phar_dir_ops: php_stream_ops = unsafe {
+static mut phar_dir_ops: php_stream_ops = {
     _php_stream_ops {
         write: Some(
             phar_dir_write

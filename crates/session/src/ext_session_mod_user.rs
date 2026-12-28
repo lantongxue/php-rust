@@ -342,7 +342,7 @@ use php_zend_helpers::zend_string_init;
 use php_zend_helpers::zend_string_copy;
 
 #[no_mangle]
-pub static mut ps_mod_user: ps_module = unsafe {
+pub static mut ps_mod_user: ps_module = {
     ps_module_struct {
         s_name: b"user\0" as *const u8 as *const ::core::ffi::c_char,
         s_open: Some(

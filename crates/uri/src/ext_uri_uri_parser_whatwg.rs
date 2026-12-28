@@ -1802,7 +1802,7 @@ unsafe extern "C" fn php_uri_parser_whatwg_destroy(mut uri: *mut ::core::ffi::c_
     lxb_url_destroy(lexbor_uri);
 }
 #[no_mangle]
-pub static mut php_uri_parser_whatwg: php_uri_parser = unsafe {
+pub static mut php_uri_parser_whatwg: php_uri_parser = {
     php_uri_parser {
         name: PHP_URI_PARSER_WHATWG.as_ptr(),
         parse: Some(

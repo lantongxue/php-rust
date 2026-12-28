@@ -556,7 +556,7 @@ unsafe extern "C" fn php_sodium_argon2i_hash(
 ) -> *mut zend_string {
     return php_sodium_argon2_hash(password, options, crypto_pwhash_ALG_ARGON2I13);
 }
-static mut sodium_algo_argon2i: php_password_algo = unsafe {
+static mut sodium_algo_argon2i: php_password_algo = {
     _php_password_algo {
         name: b"argon2i\0" as *const u8 as *const ::core::ffi::c_char,
         hash: Some(
@@ -584,7 +584,7 @@ unsafe extern "C" fn php_sodium_argon2id_hash(
 ) -> *mut zend_string {
     return php_sodium_argon2_hash(password, options, crypto_pwhash_ALG_ARGON2ID13);
 }
-static mut sodium_algo_argon2id: php_password_algo = unsafe {
+static mut sodium_algo_argon2id: php_password_algo = {
     _php_password_algo {
         name: b"argon2id\0" as *const u8 as *const ::core::ffi::c_char,
         hash: Some(

@@ -914,15 +914,15 @@ pub unsafe extern "C" fn uriFixEmptyTrailSegmentA(
     }
 }
 #[no_mangle]
-pub static mut uriSafeToPointToW: *const wchar_t = unsafe {
+pub static mut uriSafeToPointToW: *const wchar_t = {
     (b"X\0\0\0\0\0\0\0" as *const u8 as *const [u8; 8]) as *const wchar_t
 };
 #[no_mangle]
-pub static mut uriConstPwdW: *const wchar_t = unsafe {
+pub static mut uriConstPwdW: *const wchar_t = {
     (b".\0\0\0\0\0\0\0" as *const u8 as *const [u8; 8]) as *const wchar_t
 };
 #[no_mangle]
-pub static mut uriConstParentW: *const wchar_t = unsafe {
+pub static mut uriConstParentW: *const wchar_t = {
     (b".\0\0\0.\0\0\0\0\0\0\0" as *const u8 as *const [u8; 12]) as *const wchar_t
 };
 #[no_mangle]

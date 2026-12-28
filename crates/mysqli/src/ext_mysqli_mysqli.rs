@@ -2417,7 +2417,7 @@ unsafe extern "C" fn mysqli_convert_zv_to_mysqlnd(mut zv: *mut zval) -> *mut MYS
     }
     return ::core::ptr::null_mut::<MYSQLND>();
 }
-static mut mysqli_reverse_api: MYSQLND_REVERSE_API = unsafe {
+static mut mysqli_reverse_api: MYSQLND_REVERSE_API = {
     st_mysqlnd_reverse_api {
         module: &raw const mysqli_module_entry as *mut zend_module_entry,
         conversion_cb: Some(

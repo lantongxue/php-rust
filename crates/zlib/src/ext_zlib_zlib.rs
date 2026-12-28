@@ -833,7 +833,7 @@ unsafe fn rust_inflate_dictionary(
     len: usize,
 ) -> ::core::ffi::c_int {
     // The caller owns the initialized dictionary and passes a non-null pointer.
-    let slice = unsafe { ::core::slice::from_raw_parts(dict, len) };
+    let slice = { ::core::slice::from_raw_parts(dict, len) };
     unsafe { with_rust_inflate(stream, |state| zlib_rs::inflate::set_dictionary(state, slice)) }
 }
 

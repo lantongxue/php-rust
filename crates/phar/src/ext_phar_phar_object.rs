@@ -3683,7 +3683,7 @@ unsafe extern "C" fn phar_spl_foreign_clone(
         (*phar_data).refcount += 1;
     }
 }
-static mut phar_spl_foreign_handler: spl_other_handler = unsafe {
+static mut phar_spl_foreign_handler: spl_other_handler = {
     _spl_other_handler {
         dtor: Some(
             phar_spl_foreign_dtor

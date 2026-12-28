@@ -2671,7 +2671,7 @@ pub unsafe extern "C" fn zif_phpdbg_end_oplog(
         zend_arena_destroy(phpdbg_globals.oplog_arena);
     }
 }
-static mut sapi_phpdbg_module_entry: zend_module_entry = unsafe {
+static mut sapi_phpdbg_module_entry: zend_module_entry = {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -3192,7 +3192,7 @@ pub unsafe extern "C" fn phpdbg_register_file_handles() {
     zend_hash_del(executor_globals.zend_constants, ec.name as *mut zend_string);
     zend_register_constant(&raw mut ec);
 }
-static mut phpdbg_sapi_module: sapi_module_struct = unsafe {
+static mut phpdbg_sapi_module: sapi_module_struct = {
     _sapi_module_struct {
         name: b"phpdbg\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,

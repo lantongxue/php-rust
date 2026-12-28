@@ -55,7 +55,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const POLLIN: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const EINTR: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
-static mut poll_module: fpm_event_module_s = unsafe {
+static mut poll_module: fpm_event_module_s = {
     fpm_event_module_s {
         name: b"poll\0" as *const u8 as *const ::core::ffi::c_char,
         support_edge_trigger: 0 as ::core::ffi::c_int,

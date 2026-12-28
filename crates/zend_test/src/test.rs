@@ -8443,7 +8443,7 @@ unsafe extern "C" fn register_ZendTestClass_dnf_property(mut ce: *mut zend_class
         type_0,
     );
 }
-static mut arginfo_zend_test_internal_dnf_arguments: [zend_internal_arg_info; 2] = unsafe {
+static mut arginfo_zend_test_internal_dnf_arguments: [zend_internal_arg_info; 2] = {
     [
         _zend_internal_arg_info {
             name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
@@ -8563,7 +8563,7 @@ unsafe extern "C" fn zend_test_internal_dnf_arguments(
     (*__z_0).value.obj = __o as *mut zend_object;
     (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
-static mut dynamic_function_entries: [zend_function_entry; 2] = unsafe {
+static mut dynamic_function_entries: [zend_function_entry; 2] = {
     [
         _zend_function_entry {
             fname: b"zend_test_internal_dnf_arguments\0" as *const u8

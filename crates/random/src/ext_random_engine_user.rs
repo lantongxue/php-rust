@@ -329,7 +329,7 @@ unsafe extern "C" fn range(
     );
 }
 #[no_mangle]
-pub static mut php_random_algo_user: php_random_algo = unsafe {
+pub static mut php_random_algo_user: php_random_algo = {
     _php_random_algo {
         state_size: ::core::mem::size_of::<php_random_status_state_user>() as size_t,
         generate: Some(

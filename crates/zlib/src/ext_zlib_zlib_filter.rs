@@ -610,7 +610,7 @@ unsafe extern "C" fn php_zlib_inflate_dtor(mut thisfilter: *mut php_stream_filte
         };
     }
 }
-static mut php_zlib_inflate_ops: php_stream_filter_ops = unsafe {
+static mut php_zlib_inflate_ops: php_stream_filter_ops = {
     _php_stream_filter_ops {
         filter: Some(
             php_zlib_inflate_filter
@@ -755,7 +755,7 @@ unsafe extern "C" fn php_zlib_deflate_dtor(mut thisfilter: *mut php_stream_filte
         };
     }
 }
-static mut php_zlib_deflate_ops: php_stream_filter_ops = unsafe {
+static mut php_zlib_deflate_ops: php_stream_filter_ops = {
     _php_stream_filter_ops {
         filter: Some(
             php_zlib_deflate_filter
@@ -1209,7 +1209,7 @@ unsafe extern "C" fn php_zlib_filter_create(
     return _php_stream_filter_alloc(fops, data as *mut ::core::ffi::c_void, persistent);
 }
 #[no_mangle]
-pub static mut php_zlib_filter_factory: php_stream_filter_factory = unsafe {
+pub static mut php_zlib_filter_factory: php_stream_filter_factory = {
     _php_stream_filter_factory {
         create_filter: Some(
             php_zlib_filter_create

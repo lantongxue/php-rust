@@ -5483,7 +5483,7 @@ unsafe extern "C" fn php_openssl_sockop_cast(
         _ => return FAILURE as ::core::ffi::c_int,
     };
 }
-static mut php_openssl_socket_ops: php_stream_ops = unsafe {
+static mut php_openssl_socket_ops: php_stream_ops = {
     _php_stream_ops {
         write: Some(
             php_openssl_sockop_write

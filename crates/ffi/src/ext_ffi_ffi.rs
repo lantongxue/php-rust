@@ -5395,7 +5395,7 @@ unsafe extern "C" fn zend_ffi_cdata_it_rewind(mut it: *mut zend_object_iterator)
     let mut iter: *mut zend_ffi_cdata_iterator = it as *mut zend_ffi_cdata_iterator;
     (*iter).key = 0 as zend_long;
 }
-static mut zend_ffi_cdata_it_funcs: zend_object_iterator_funcs = unsafe {
+static mut zend_ffi_cdata_it_funcs: zend_object_iterator_funcs = {
     _zend_object_iterator_funcs {
         dtor: Some(
             zend_ffi_cdata_it_dtor
@@ -16770,7 +16770,7 @@ static mut zend_ffi_type_long_double: zend_ffi_type = _zend_ffi_type {
         },
     },
 };
-static mut zend_ffi_type_ptr: zend_ffi_type = unsafe {
+static mut zend_ffi_type_ptr: zend_ffi_type = {
     _zend_ffi_type {
         kind: ZEND_FFI_TYPE_POINTER,
         size: ::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t,
@@ -16783,7 +16783,7 @@ static mut zend_ffi_type_ptr: zend_ffi_type = unsafe {
         },
     }
 };
-static mut zend_ffi_types: [C2RustUnnamed_21; 23] = unsafe {
+static mut zend_ffi_types: [C2RustUnnamed_21; 23] = {
     [
         C2RustUnnamed_21 {
             name: b"void\0" as *const u8 as *const ::core::ffi::c_char,

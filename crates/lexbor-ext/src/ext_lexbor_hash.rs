@@ -121,7 +121,7 @@ pub const LEXBOR_HASH_TABLE_MIN_SIZE: ::core::ffi::c_int = 32 as ::core::ffi::c_
 use php_lexbor_helpers::lexbor_hash_entry_str;
 
 #[no_mangle]
-pub static mut lexbor_hash_insert_var: lexbor_hash_insert_t = unsafe {
+pub static mut lexbor_hash_insert_var: lexbor_hash_insert_t = {
     lexbor_hash_insert {
         hash: Some(
             lexbor_hash_make_id
@@ -138,7 +138,7 @@ pub static mut lexbor_hash_insert_var: lexbor_hash_insert_t = unsafe {
     }
 };
 #[no_mangle]
-pub static mut lexbor_hash_insert_lower_var: lexbor_hash_insert_t = unsafe {
+pub static mut lexbor_hash_insert_lower_var: lexbor_hash_insert_t = {
     lexbor_hash_insert {
         hash: Some(
             lexbor_hash_make_id_lower
@@ -155,7 +155,7 @@ pub static mut lexbor_hash_insert_lower_var: lexbor_hash_insert_t = unsafe {
     }
 };
 #[no_mangle]
-pub static mut lexbor_hash_insert_upper_var: lexbor_hash_insert_t = unsafe {
+pub static mut lexbor_hash_insert_upper_var: lexbor_hash_insert_t = {
     lexbor_hash_insert {
         hash: Some(
             lexbor_hash_make_id_upper
@@ -172,19 +172,19 @@ pub static mut lexbor_hash_insert_upper_var: lexbor_hash_insert_t = unsafe {
     }
 };
 #[no_mangle]
-pub static mut lexbor_hash_insert_raw: *const lexbor_hash_insert_t = unsafe {
+pub static mut lexbor_hash_insert_raw: *const lexbor_hash_insert_t = {
     &raw const lexbor_hash_insert_var
 };
 #[no_mangle]
-pub static mut lexbor_hash_insert_lower: *const lexbor_hash_insert_t = unsafe {
+pub static mut lexbor_hash_insert_lower: *const lexbor_hash_insert_t = {
     &raw const lexbor_hash_insert_lower_var
 };
 #[no_mangle]
-pub static mut lexbor_hash_insert_upper: *const lexbor_hash_insert_t = unsafe {
+pub static mut lexbor_hash_insert_upper: *const lexbor_hash_insert_t = {
     &raw const lexbor_hash_insert_upper_var
 };
 #[no_mangle]
-pub static mut lexbor_hash_search_var: lexbor_hash_search_t = unsafe {
+pub static mut lexbor_hash_search_var: lexbor_hash_search_t = {
     lexbor_hash_search {
         hash: Some(
             lexbor_hash_make_id
@@ -197,7 +197,7 @@ pub static mut lexbor_hash_search_var: lexbor_hash_search_t = unsafe {
     }
 };
 #[no_mangle]
-pub static mut lexbor_hash_search_lower_var: lexbor_hash_search_t = unsafe {
+pub static mut lexbor_hash_search_lower_var: lexbor_hash_search_t = {
     lexbor_hash_search {
         hash: Some(
             lexbor_hash_make_id_lower
@@ -210,7 +210,7 @@ pub static mut lexbor_hash_search_lower_var: lexbor_hash_search_t = unsafe {
     }
 };
 #[no_mangle]
-pub static mut lexbor_hash_search_upper_var: lexbor_hash_search_t = unsafe {
+pub static mut lexbor_hash_search_upper_var: lexbor_hash_search_t = {
     lexbor_hash_search {
         hash: Some(
             lexbor_hash_make_id_upper
@@ -223,15 +223,15 @@ pub static mut lexbor_hash_search_upper_var: lexbor_hash_search_t = unsafe {
     }
 };
 #[no_mangle]
-pub static mut lexbor_hash_search_raw: *const lexbor_hash_search_t = unsafe {
+pub static mut lexbor_hash_search_raw: *const lexbor_hash_search_t = {
     &raw const lexbor_hash_search_var
 };
 #[no_mangle]
-pub static mut lexbor_hash_search_lower: *const lexbor_hash_search_t = unsafe {
+pub static mut lexbor_hash_search_lower: *const lexbor_hash_search_t = {
     &raw const lexbor_hash_search_lower_var
 };
 #[no_mangle]
-pub static mut lexbor_hash_search_upper: *const lexbor_hash_search_t = unsafe {
+pub static mut lexbor_hash_search_upper: *const lexbor_hash_search_t = {
     &raw const lexbor_hash_search_upper_var
 };
 #[inline]

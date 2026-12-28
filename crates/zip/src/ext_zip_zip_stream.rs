@@ -651,7 +651,7 @@ unsafe extern "C" fn php_zip_ops_stat(
     return 0 as ::core::ffi::c_int;
 }
 #[no_mangle]
-pub static mut php_stream_zipio_ops: php_stream_ops = unsafe {
+pub static mut php_stream_zipio_ops: php_stream_ops = {
     _php_stream_ops {
         write: Some(
             php_zip_ops_write
@@ -1117,7 +1117,7 @@ pub unsafe extern "C" fn php_stream_zip_opener(
         return stream
     };
 }
-static mut zip_stream_wops: php_stream_wrapper_ops = unsafe {
+static mut zip_stream_wops: php_stream_wrapper_ops = {
     _php_stream_wrapper_ops {
         stream_opener: Some(
             php_stream_zip_opener
@@ -1136,7 +1136,7 @@ static mut zip_stream_wops: php_stream_wrapper_ops = unsafe {
     }
 };
 #[no_mangle]
-pub static mut php_stream_zip_wrapper: php_stream_wrapper = unsafe {
+pub static mut php_stream_zip_wrapper: php_stream_wrapper = {
     _php_stream_wrapper {
         wops: &raw const zip_stream_wops,
         abstract_0: NULL,

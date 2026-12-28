@@ -584,7 +584,7 @@ pub const PHAR_ENT_COMPRESSION_MASK: ::core::ffi::c_int = 0xf000 as ::core::ffi:
 pub const PHAR_ENT_PERM_MASK: ::core::ffi::c_int = 0x1ff as ::core::ffi::c_int;
 use php_zend_helpers::phar_get_pharfp;
 
-static mut phar_ops: php_stream_ops = unsafe {
+static mut phar_ops: php_stream_ops = {
     _php_stream_ops {
         write: Some(
             phar_stream_write
@@ -615,7 +615,7 @@ static mut phar_ops: php_stream_ops = unsafe {
         set_option: None,
     }
 };
-static mut phar_stream_wops: php_stream_wrapper_ops = unsafe {
+static mut phar_stream_wops: php_stream_wrapper_ops = {
     _php_stream_wrapper_ops {
         stream_opener: Some(
             phar_wrapper_open_url
@@ -652,7 +652,7 @@ static mut phar_stream_wops: php_stream_wrapper_ops = unsafe {
     }
 };
 #[no_mangle]
-pub static mut php_stream_phar_wrapper: php_stream_wrapper = unsafe {
+pub static mut php_stream_phar_wrapper: php_stream_wrapper = {
     _php_stream_wrapper {
         wops: &raw const phar_stream_wops,
         abstract_0: NULL_0,

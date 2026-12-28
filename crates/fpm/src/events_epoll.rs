@@ -95,7 +95,7 @@ pub const FPM_EV_EDGE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
 pub const EINTR: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const EPOLL_CTL_ADD: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const EPOLL_CTL_DEL: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-static mut epoll_module: fpm_event_module_s = unsafe {
+static mut epoll_module: fpm_event_module_s = {
     fpm_event_module_s {
         name: b"epoll\0" as *const u8 as *const ::core::ffi::c_char,
         support_edge_trigger: 1 as ::core::ffi::c_int,

@@ -526,7 +526,7 @@ unsafe extern "C" fn php_gziop_set_option(
     return PHP_STREAM_OPTION_RETURN_NOTIMPL;
 }
 #[no_mangle]
-pub static mut php_stream_gzio_ops: php_stream_ops = unsafe {
+pub static mut php_stream_gzio_ops: php_stream_ops = {
     _php_stream_ops {
         write: Some(
             php_gziop_write
@@ -570,10 +570,10 @@ unsafe extern "C" fn rust_gzip_read(
     if php_zend_type_core::value_is_zero(len) { return 0; }
     if php_zend_type_core::ptr_is_absent(dst.is_null()) || len > isize::MAX as usize { return -1; }
     // PHP supplies writable output storage, which need not have been initialized.
-    let out = unsafe {
+    let out = {
         ::core::slice::from_raw_parts_mut(dst.cast::<::core::mem::MaybeUninit<u8>>(), len)
     };
-    let state = unsafe { &mut *(*stream).abstract_0.cast::<RustGzipStream>() };
+    let state = { &mut *(*stream).abstract_0.cast::<RustGzipStream>() };
     let mut read = 0;
     for chunk in out.chunks_mut(i32::MAX as usize) {
         let n = state.reader.read(chunk);
@@ -623,7 +623,7 @@ unsafe extern "C" fn rust_gzip_seek(
         }
         _ => return -1,
     };
-    let state = unsafe { &mut *(*stream).abstract_0.cast::<RustGzipStream>() };
+    let state = { &mut *(*stream).abstract_0.cast::<RustGzipStream>() };
     match state.reader.seek(offset as i64, relative) {
         Some(pos) => {
             unsafe { *newoffs = pos as zend_off_t; }
@@ -639,7 +639,7 @@ unsafe extern "C" fn rust_gzip_close(
 ) -> ::core::ffi::c_int {
     use std::os::fd::IntoRawFd;
     // The abstract state was allocated by Box::into_raw in try_open_rust_gzip.
-    let state = unsafe { Box::from_raw((*stream).abstract_0.cast::<RustGzipStream>()) };
+    let state = { Box::from_raw((*stream).abstract_0.cast::<RustGzipStream>()) };
     let RustGzipStream { reader, inner } = *state;
     let (file, incomplete) = reader.into_file();
     let fd = file.into_raw_fd();
@@ -657,7 +657,7 @@ unsafe extern "C" fn rust_gzip_close(
 unsafe extern "C" fn rust_gzip_write(
     stream: *mut php_stream, _: *const ::core::ffi::c_char, _: usize,
 ) -> ssize_t {
-    let state = unsafe { &*(*stream).abstract_0.cast::<RustGzipStream>() };
+    let state = { &*(*stream).abstract_0.cast::<RustGzipStream>() };
     if state.reader.failed() { -1 } else { 0 }
 }
 
@@ -671,7 +671,7 @@ unsafe extern "C" fn rust_gzip_set_option(
     stream: *mut php_stream, option: ::core::ffi::c_int, value: ::core::ffi::c_int,
     ptrparam: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
-    let state = unsafe { &*(*stream).abstract_0.cast::<RustGzipStream>() };
+    let state = { &*(*stream).abstract_0.cast::<RustGzipStream>() };
     match option {
         PHP_STREAM_OPTION_LOCKING | PHP_STREAM_OPTION_META_DATA_API => unsafe {
             (*(*state.inner).ops).set_option.expect("non-null function pointer")(
@@ -722,11 +722,11 @@ unsafe fn try_open_rust_gzip(
         reader: crate::gzip_reader::Reader::new(ManuallyDrop::into_inner(file), start),
         inner,
     }));
-    let stream = unsafe {
+    let stream = {
         _php_stream_alloc(&raw const RUST_GZIP_OPS, state.cast(), ::core::ptr::null(), mode)
     };
     if php_zend_type_core::ptr_is_absent(stream.is_null()) {
-        let state = unsafe { Box::from_raw(state) };
+        let state = { Box::from_raw(state) };
         let (file, _) = state.reader.into_file();
         let _ = file.into_raw_fd();
         return None;
@@ -984,7 +984,7 @@ pub unsafe extern "C" fn php_stream_gzopen(
     }
     return ::core::ptr::null_mut::<php_stream>();
 }
-static mut gzip_stream_wops: php_stream_wrapper_ops = unsafe {
+static mut gzip_stream_wops: php_stream_wrapper_ops = {
     _php_stream_wrapper_ops {
         stream_opener: Some(
             php_stream_gzopen
@@ -1003,7 +1003,7 @@ static mut gzip_stream_wops: php_stream_wrapper_ops = unsafe {
     }
 };
 #[no_mangle]
-pub static mut php_stream_gzip_wrapper: php_stream_wrapper = unsafe {
+pub static mut php_stream_gzip_wrapper: php_stream_wrapper = {
     _php_stream_wrapper {
         wops: &raw const gzip_stream_wops,
         abstract_0: NULL,

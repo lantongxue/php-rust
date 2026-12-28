@@ -47,7 +47,7 @@ pub const __NFDBITS: ::core::ffi::c_int = 8 as ::core::ffi::c_int
 pub const FD_SETSIZE: ::core::ffi::c_int = __FD_SETSIZE;
 pub const __FD_SETSIZE: ::core::ffi::c_int = 1024 as ::core::ffi::c_int;
 pub const EINTR: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
-static mut select_module: fpm_event_module_s = unsafe {
+static mut select_module: fpm_event_module_s = {
     fpm_event_module_s {
         name: b"select\0" as *const u8 as *const ::core::ffi::c_char,
         support_edge_trigger: 0 as ::core::ffi::c_int,

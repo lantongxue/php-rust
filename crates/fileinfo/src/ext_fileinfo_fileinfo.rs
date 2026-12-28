@@ -744,7 +744,7 @@ pub unsafe extern "C" fn zm_startup_finfo(
     return SUCCESS;
 }
 #[no_mangle]
-pub static mut fileinfo_module_entry: zend_module_entry = unsafe {
+pub static mut fileinfo_module_entry: zend_module_entry = {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,

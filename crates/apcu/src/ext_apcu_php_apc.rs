@@ -3425,7 +3425,7 @@ pub unsafe extern "C" fn zif_apcu_entry(
     );
 }
 #[no_mangle]
-pub static mut apcu_module_entry: zend_module_entry = unsafe {
+pub static mut apcu_module_entry: zend_module_entry = {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,

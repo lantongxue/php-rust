@@ -1238,7 +1238,7 @@ pub static mut xml_module_entry: zend_module_entry = unsafe {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-static mut xml_encodings: [xml_encoding; 4] = unsafe {
+static mut xml_encodings: [xml_encoding; 4] = {
     [
         xml_encoding {
             name: b"ISO-8859-1\0" as *const u8 as *const ::core::ffi::c_char

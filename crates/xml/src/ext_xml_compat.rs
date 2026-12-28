@@ -919,7 +919,7 @@ unsafe extern "C" fn get_entity(
     }
     return ret;
 }
-static mut php_xml_compat_handlers: xmlSAXHandler = unsafe {
+static mut php_xml_compat_handlers: xmlSAXHandler = {
     _xmlSAXHandler {
         internalSubset: None,
         isStandalone: None,

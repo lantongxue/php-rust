@@ -2754,7 +2754,7 @@ unsafe extern "C" fn php_cgi_startup(
     return php_module_startup(sapi_module_0, &raw mut cgi_module_entry)
         as ::core::ffi::c_int;
 }
-static mut cgi_sapi_module: sapi_module_struct = unsafe {
+static mut cgi_sapi_module: sapi_module_struct = {
     _sapi_module_struct {
         name: b"fpm-fcgi\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
@@ -5983,7 +5983,7 @@ pub unsafe extern "C" fn zif_fpm_get_status(
         return;
     }
 }
-static mut cgi_module_entry: zend_module_entry = unsafe {
+static mut cgi_module_entry: zend_module_entry = {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
