@@ -4724,11 +4724,7 @@ pub unsafe extern "C" fn zif_mysqli_num_rows(
 extern "C" fn mysqli_options_get_option_zval_type(
     mut option: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    match option {
-        202 | 203 | 201 | 0 | 8 | 2 | 9 | 11 | 12 | 21 | 1 | 37 => return IS_LONG,
-        4 | 5 | 3 | 7 | 35 | 43 => return IS_STRING,
-        _ => return IS_NULL,
-    };
+    return crate::mysqli_core::options_get_option_zval_type(option);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_mysqli_options(

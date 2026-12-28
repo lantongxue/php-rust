@@ -8,6 +8,7 @@
 //! modules so existing paths keep working and main-line merges
 //! stay small.
 
+pub mod mysqli_core;
 pub mod ext_mysqli_mysqli;
 pub mod ext_mysqli_mysqli_api;
 pub mod ext_mysqli_mysqli_driver;
