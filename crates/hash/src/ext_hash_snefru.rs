@@ -215,27 +215,13 @@ pub type php_hash_unserialize_func_t = Option<
     unsafe extern "C" fn(*mut php_hashcontext_object, zend_long, *const zval) -> hash_spec_result,
 >;
 pub type php_hashcontext_object = _php_hashcontext_object;
-pub type php_hash_serialize_func_t = Option<
-    unsafe extern "C" fn(
-        *const php_hashcontext_object,
-        *mut zend_long,
-        *mut zval,
-    ) -> hash_spec_result,
->;
-pub type php_hash_copy_func_t = Option<
-    unsafe extern "C" fn(
-        *const ::core::ffi::c_void,
-        *const ::core::ffi::c_void,
-        *mut ::core::ffi::c_void,
-    ) -> zend_result,
->;
-pub type php_hash_final_func_t =
-    Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut ::core::ffi::c_void) -> ()>;
+pub type php_hash_serialize_func_t = php_zend_layout::PhpHashSerializeFuncT<php_hashcontext_object, zval, hash_spec_result>;
+pub type php_hash_copy_func_t = php_zend_layout::PhpHashCopyFuncT;
+pub type php_hash_final_func_t = php_zend_layout::PhpHashFinalFuncT;
 pub type php_hash_update_func_t = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void, *const ::core::ffi::c_uchar, size_t) -> (),
 >;
-pub type php_hash_init_func_t =
-    Option<unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut HashTable) -> ()>;
+pub type php_hash_init_func_t = php_zend_layout::PhpHashInitFuncT<HashTable>;
 // Thin FFI adapters over the safe kernel in
 // php_hash_algorithms::snefru (forbid(unsafe_code) crate). The
 // context layout (state, split bit count, length, buffer) is

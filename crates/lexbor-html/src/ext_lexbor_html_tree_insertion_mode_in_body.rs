@@ -378,20 +378,8 @@ pub type lxb_html_head_element_t = lxb_html_head_element;
 pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElementV2<lxb_html_element_t>;
 pub type lxb_html_element_t = lxb_html_element;
 pub type lxb_html_element = php_lexbor_layout::LxbHtmlElement<lxb_dom_element_t>;
-pub type lxb_html_tokenizer_token_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_html_tokenizer_t,
-        *mut lxb_html_token_t,
-        *mut ::core::ffi::c_void,
-    ) -> *mut lxb_html_token_t,
->;
-pub type lxb_html_tokenizer_state_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_html_tokenizer_t,
-        *const lxb_char_t,
-        *const lxb_char_t,
-    ) -> *const lxb_char_t,
->;
+pub type lxb_html_tokenizer_token_f = php_zend_layout::LxbHtmlTokenizerTokenF<lxb_html_tokenizer_t, lxb_html_token_t>;
+pub type lxb_html_tokenizer_state_f = php_zend_layout::LxbHtmlTokenizerStateF<lxb_html_tokenizer_t, lxb_char_t>;
 pub type C2RustUnnamed_1 = ::core::ffi::c_uint;
 pub const LXB_HTML_STATUS_OK: C2RustUnnamed_1 = 0;
 pub type C2RustUnnamed_2 = ::core::ffi::c_uint;

@@ -22789,3 +22789,26 @@ pub type PdoDbhLastIdFunc<PdoDbhT, ZendString> = Option<unsafe extern "C" fn(*mu
 pub type PdoDbhSetAttrFunc<PdoDbhT, Zval> = Option<unsafe extern "C" fn(*mut PdoDbhT, i64, *mut Zval) -> bool>;
 pub type PdoDbhDoFunc<PdoDbhT, ZendString> = Option<unsafe extern "C" fn(*mut PdoDbhT, *const ZendString) -> i64>;
 pub type PdoDbhCloseFunc<PdoDbhT> = Option<unsafe extern "C" fn(*mut PdoDbhT) -> ()>;
+
+/// Fn-typedef nominal cluster (round 109): duplicated
+/// callback typedefs, anchored types as parameters.
+pub type LxbCssParserStateF<LxbCssParserT, LxbCssSyntaxTokenT> = Option<unsafe extern "C" fn(*mut LxbCssParserT, *const LxbCssSyntaxTokenT, *mut core::ffi::c_void,) -> bool>;
+pub type LxbCssSyntaxCbDoneF<LxbCssParserT, LxbCssSyntaxTokenT, LxbStatusT> = Option<unsafe extern "C" fn(*mut LxbCssParserT, *const LxbCssSyntaxTokenT, *mut core::ffi::c_void, bool,) -> LxbStatusT>;
+pub type LxbCssSyntaxBeginQualifiedRuleF<LxbCssParserT, LxbCssSyntaxTokenT, LxbCssSyntaxCbQualifiedRuleT> = Option<unsafe extern "C" fn(*mut LxbCssParserT, *const LxbCssSyntaxTokenT, *mut core::ffi::c_void, *mut *mut core::ffi::c_void,) -> *const LxbCssSyntaxCbQualifiedRuleT>;
+pub type LxbCssSyntaxBeginBlockF<LxbCssParserT, LxbCssSyntaxTokenT, LxbCssSyntaxCbBlockT> = Option<unsafe extern "C" fn(*mut LxbCssParserT, *const LxbCssSyntaxTokenT, *mut core::ffi::c_void, *mut *mut core::ffi::c_void,) -> *const LxbCssSyntaxCbBlockT>;
+pub type LxbCssSyntaxBeginDeclarationsF<LxbCssParserT, LxbCssSyntaxTokenT, LxbCssSyntaxCbDeclarationsT> = Option<unsafe extern "C" fn(*mut LxbCssParserT, *const LxbCssSyntaxTokenT, *mut core::ffi::c_void, *mut *mut core::ffi::c_void,) -> *const LxbCssSyntaxCbDeclarationsT>;
+pub type LxbCssSyntaxDeclarationEndF<LxbCssParserT, LxbCssSyntaxTokenT, LxbCssSyntaxDeclarationOffsetT, LxbStatusT> = Option<unsafe extern "C" fn(*mut LxbCssParserT, *mut core::ffi::c_void, *mut core::ffi::c_void, *const LxbCssSyntaxTokenT, *mut LxbCssSyntaxDeclarationOffsetT, bool, bool,) -> LxbStatusT>;
+pub type LxbCssSyntaxDeclarationNameF<LxbCssParserT, LxbCssSyntaxTokenT, LxbCssParserStateF> = Option<unsafe extern "C" fn(*mut LxbCssParserT, *const LxbCssSyntaxTokenT, *mut core::ffi::c_void, *mut *mut core::ffi::c_void,) -> LxbCssParserStateF>;
+pub type LxbCssSyntaxBeginAtRuleF<LxbCssParserT, LxbCssSyntaxTokenT, LxbCssSyntaxCbAtRuleT> = Option<unsafe extern "C" fn(*mut LxbCssParserT, *const LxbCssSyntaxTokenT, *mut core::ffi::c_void, *mut *mut core::ffi::c_void,) -> *const LxbCssSyntaxCbAtRuleT>;
+pub type LxbCssSyntaxStateF<LxbCssParserT, LxbCssSyntaxTokenT, LxbCssSyntaxRuleT> = Option<unsafe extern "C" fn(*mut LxbCssParserT, *const LxbCssSyntaxTokenT, *mut LxbCssSyntaxRuleT,) -> *const LxbCssSyntaxTokenT>;
+pub type UriFuncFree<UriMemoryManagerStruct> = Option<unsafe extern "C" fn(*mut UriMemoryManagerStruct, *mut core::ffi::c_void) -> ()>;
+pub type UriFuncReallocarray<UriMemoryManagerStruct> = Option<unsafe extern "C" fn(*mut UriMemoryManagerStruct, *mut core::ffi::c_void, usize, usize,) -> *mut core::ffi::c_void>;
+pub type UriFuncRealloc<UriMemoryManagerStruct> = Option<unsafe extern "C" fn(*mut UriMemoryManagerStruct, *mut core::ffi::c_void, usize,) -> *mut core::ffi::c_void>;
+pub type UriFuncMalloc<UriMemoryManagerStruct> = Option<unsafe extern "C" fn(*mut UriMemoryManagerStruct, usize) -> *mut core::ffi::c_void>;
+pub type CopyCtorFuncT<Zval> = Option<unsafe extern "C" fn(*mut Zval) -> ()>;
+pub type UriFuncCalloc<UriMemoryManagerStruct> = Option<unsafe extern "C" fn(*mut UriMemoryManagerStruct, usize, usize,) -> *mut core::ffi::c_void>;
+pub type PhpHashSerializeFuncT<PhpHashcontextObject, Zval, HashSpecResult> = Option<unsafe extern "C" fn(*const PhpHashcontextObject, *mut i64, *mut Zval,) -> HashSpecResult>;
+pub type PhpHashCopyFuncT = Option<unsafe extern "C" fn(*const core::ffi::c_void, *const core::ffi::c_void, *mut core::ffi::c_void,) -> core::ffi::c_int>;
+pub type PhpHashFinalFuncT = Option<unsafe extern "C" fn(*mut core::ffi::c_uchar, *mut core::ffi::c_void) -> ()>;
+pub type PhpHashInitFuncT<HashTable> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *mut HashTable) -> ()>;
+pub type CompareFuncT = Option<unsafe extern "C" fn(*const core::ffi::c_void, *const core::ffi::c_void,) -> core::ffi::c_int>;

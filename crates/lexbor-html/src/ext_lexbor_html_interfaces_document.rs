@@ -487,20 +487,8 @@ pub type lxb_html_document_parse_cb_t = php_lexbor_layout::LxbHtmlDocumentParseC
 pub type lxb_html_document_parse_cb_f = php_zend_layout::LxbHtmlDocumentParseCbF<lxb_html_tree_t, lxb_dom_node_t, lxb_status_t>;
 pub type lxb_html_body_element_t = lxb_html_body_element;
 pub type lxb_html_head_element_t = lxb_html_head_element;
-pub type lxb_html_tokenizer_token_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_html_tokenizer_t,
-        *mut lxb_html_token_t,
-        *mut ::core::ffi::c_void,
-    ) -> *mut lxb_html_token_t,
->;
-pub type lxb_html_tokenizer_state_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_html_tokenizer_t,
-        *const lxb_char_t,
-        *const lxb_char_t,
-    ) -> *const lxb_char_t,
->;
+pub type lxb_html_tokenizer_token_f = php_zend_layout::LxbHtmlTokenizerTokenF<lxb_html_tokenizer_t, lxb_html_token_t>;
+pub type lxb_html_tokenizer_state_f = php_zend_layout::LxbHtmlTokenizerStateF<lxb_html_tokenizer_t, lxb_char_t>;
 pub type lxb_html_element = php_lexbor_layout::LxbHtmlElement<lxb_dom_element_t>;
 pub type lxb_html_element_t = lxb_html_element;
 pub type lxb_html_title_element = php_lexbor_layout::LxbHtmlTitleElement<lxb_html_element_t, lexbor_str_t>;

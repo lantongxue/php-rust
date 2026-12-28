@@ -214,13 +214,7 @@ pub type lxb_css_syntax_token_dimension = php_lexbor_layout::LxbCssSyntaxTokenDi
 pub type lxb_css_syntax_token_comment_t = lxb_css_syntax_token_string_t;
 pub type lxb_css_parser_state_t = lxb_css_parser_state;
 pub type lxb_css_parser_state = php_lexbor_layout::LxbCssParserState<lxb_css_parser_state_f>;
-pub type lxb_css_parser_state_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_css_parser_t,
-        *const lxb_css_syntax_token_t,
-        *mut ::core::ffi::c_void,
-    ) -> bool,
->;
+pub type lxb_css_parser_state_f = php_zend_layout::LxbCssParserStateF<lxb_css_parser_t, lxb_css_syntax_token_t>;
 pub type lxb_css_parser_t = lxb_css_parser;
 pub type lxb_css_syntax_rule_t = lxb_css_syntax_rule;
 #[derive(Copy, Clone)]
@@ -248,14 +242,7 @@ pub type lxb_css_syntax_cb_pipe_t = lxb_css_syntax_cb_pipe;
 pub type lxb_css_syntax_cb_pipe = php_lexbor_layout::LxbCssSyntaxCbPipe<lxb_css_syntax_cb_base_t, lxb_css_parser_state_f>;
 pub type lxb_css_syntax_cb_base_t = lxb_css_syntax_cb_base;
 pub type lxb_css_syntax_cb_base = php_lexbor_layout::LxbCssSyntaxCbBase<lxb_css_parser_state_f, lxb_css_syntax_cb_done_f>;
-pub type lxb_css_syntax_cb_done_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_css_parser_t,
-        *const lxb_css_syntax_token_t,
-        *mut ::core::ffi::c_void,
-        bool,
-    ) -> lxb_status_t,
->;
+pub type lxb_css_syntax_cb_done_f = php_zend_layout::LxbCssSyntaxCbDoneF<lxb_css_parser_t, lxb_css_syntax_token_t, lxb_status_t>;
 pub type lxb_css_syntax_cb_block_t = lxb_css_syntax_cb_block;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -266,61 +253,16 @@ pub struct lxb_css_syntax_cb_block {
     pub declarations: lxb_css_syntax_begin_declarations_f,
     pub qualified_rule: lxb_css_syntax_begin_qualified_rule_f,
 }
-pub type lxb_css_syntax_begin_qualified_rule_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_css_parser_t,
-        *const lxb_css_syntax_token_t,
-        *mut ::core::ffi::c_void,
-        *mut *mut ::core::ffi::c_void,
-    ) -> *const lxb_css_syntax_cb_qualified_rule_t,
->;
+pub type lxb_css_syntax_begin_qualified_rule_f = php_zend_layout::LxbCssSyntaxBeginQualifiedRuleF<lxb_css_parser_t, lxb_css_syntax_token_t, lxb_css_syntax_cb_qualified_rule_t>;
 pub type lxb_css_syntax_cb_qualified_rule_t = lxb_css_syntax_cb_qualified_rule;
 pub type lxb_css_syntax_cb_qualified_rule = php_lexbor_layout::LxbCssSyntaxCbQualifiedRule<lxb_css_syntax_cb_base_t, lxb_css_parser_state_f, lxb_css_syntax_cb_done_f, lxb_css_syntax_begin_block_f>;
-pub type lxb_css_syntax_begin_block_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_css_parser_t,
-        *const lxb_css_syntax_token_t,
-        *mut ::core::ffi::c_void,
-        *mut *mut ::core::ffi::c_void,
-    ) -> *const lxb_css_syntax_cb_block_t,
->;
-pub type lxb_css_syntax_begin_declarations_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_css_parser_t,
-        *const lxb_css_syntax_token_t,
-        *mut ::core::ffi::c_void,
-        *mut *mut ::core::ffi::c_void,
-    ) -> *const lxb_css_syntax_cb_declarations_t,
->;
+pub type lxb_css_syntax_begin_block_f = php_zend_layout::LxbCssSyntaxBeginBlockF<lxb_css_parser_t, lxb_css_syntax_token_t, lxb_css_syntax_cb_block_t>;
+pub type lxb_css_syntax_begin_declarations_f = php_zend_layout::LxbCssSyntaxBeginDeclarationsF<lxb_css_parser_t, lxb_css_syntax_token_t, lxb_css_syntax_cb_declarations_t>;
 pub type lxb_css_syntax_cb_declarations_t = lxb_css_syntax_cb_declarations;
 pub type lxb_css_syntax_cb_declarations = php_lexbor_layout::LxbCssSyntaxCbDeclarations<lxb_css_syntax_cb_base_t, lxb_css_syntax_declaration_name_f, lxb_css_syntax_declaration_end_f>;
-pub type lxb_css_syntax_declaration_end_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_css_parser_t,
-        *mut ::core::ffi::c_void,
-        *mut ::core::ffi::c_void,
-        *const lxb_css_syntax_token_t,
-        *mut lxb_css_syntax_declaration_offset_t,
-        bool,
-        bool,
-    ) -> lxb_status_t,
->;
-pub type lxb_css_syntax_declaration_name_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_css_parser_t,
-        *const lxb_css_syntax_token_t,
-        *mut ::core::ffi::c_void,
-        *mut *mut ::core::ffi::c_void,
-    ) -> lxb_css_parser_state_f,
->;
-pub type lxb_css_syntax_begin_at_rule_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_css_parser_t,
-        *const lxb_css_syntax_token_t,
-        *mut ::core::ffi::c_void,
-        *mut *mut ::core::ffi::c_void,
-    ) -> *const lxb_css_syntax_cb_at_rule_t,
->;
+pub type lxb_css_syntax_declaration_end_f = php_zend_layout::LxbCssSyntaxDeclarationEndF<lxb_css_parser_t, lxb_css_syntax_token_t, lxb_css_syntax_declaration_offset_t, lxb_status_t>;
+pub type lxb_css_syntax_declaration_name_f = php_zend_layout::LxbCssSyntaxDeclarationNameF<lxb_css_parser_t, lxb_css_syntax_token_t, lxb_css_parser_state_f>;
+pub type lxb_css_syntax_begin_at_rule_f = php_zend_layout::LxbCssSyntaxBeginAtRuleF<lxb_css_parser_t, lxb_css_syntax_token_t, lxb_css_syntax_cb_at_rule_t>;
 pub type lxb_css_syntax_cb_at_rule_t = lxb_css_syntax_cb_at_rule;
 pub type lxb_css_syntax_cb_at_rule = php_lexbor_layout::LxbCssSyntaxCbAtRule<lxb_css_syntax_cb_base_t, lxb_css_parser_state_f, lxb_css_syntax_cb_done_f, lxb_css_syntax_begin_block_f>;
 pub type lxb_css_syntax_cb_function_t = lxb_css_syntax_cb_function;
@@ -329,13 +271,7 @@ pub type lxb_css_syntax_cb_components_t = lxb_css_syntax_cb_components;
 pub type lxb_css_syntax_cb_components = php_lexbor_layout::LxbCssSyntaxCbComponents<lxb_css_syntax_cb_base_t, lxb_css_parser_state_f>;
 pub type lxb_css_syntax_cb_list_rules_t = lxb_css_syntax_cb_list_rules;
 pub type lxb_css_syntax_cb_list_rules = php_lexbor_layout::LxbCssSyntaxCbListRules<lxb_css_syntax_cb_base_t, lxb_css_parser_state_f, lxb_css_syntax_begin_at_rule_f, lxb_css_syntax_begin_qualified_rule_f>;
-pub type lxb_css_syntax_state_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_css_parser_t,
-        *const lxb_css_syntax_token_t,
-        *mut lxb_css_syntax_rule_t,
-    ) -> *const lxb_css_syntax_token_t,
->;
+pub type lxb_css_syntax_state_f = php_zend_layout::LxbCssSyntaxStateF<lxb_css_parser_t, lxb_css_syntax_token_t, lxb_css_syntax_rule_t>;
 pub type lxb_css_selectors_t = lxb_css_selectors;
 pub type lxb_css_selectors = php_lexbor_layout::LxbCssSelectors<lxb_css_selector_list_t, lxb_css_selector_t, lxb_css_selector_combinator_t, uintptr_t>;
 pub type lxb_css_selector_combinator_t = ::core::ffi::c_uint;
