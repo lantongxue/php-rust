@@ -1125,14 +1125,14 @@ pub unsafe extern "C" fn zif_ftp_connect(
     {
         return;
     }
-    if php_zend_type_core::value_is_nonpositive(timeout_sec) {
+    if crate::ftp_core::timeout_error(timeout_sec) == Some(crate::ftp_core::TimeoutError::NonPositive) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
     }
-    if timeout_sec as uint64_t >= PHP_FTP_TIMEOUT_SEC_MAX {
+    if crate::ftp_core::timeout_error(timeout_sec) == Some(crate::ftp_core::TimeoutError::TooLarge) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be less than %lu\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1178,14 +1178,14 @@ pub unsafe extern "C" fn zif_ftp_ssl_connect(
     {
         return;
     }
-    if php_zend_type_core::value_is_nonpositive(timeout_sec) {
+    if crate::ftp_core::timeout_error(timeout_sec) == Some(crate::ftp_core::TimeoutError::NonPositive) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
     }
-    if timeout_sec as uint64_t >= PHP_FTP_TIMEOUT_SEC_MAX {
+    if crate::ftp_core::timeout_error(timeout_sec) == Some(crate::ftp_core::TimeoutError::TooLarge) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be less than %lu\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2220,9 +2220,7 @@ pub unsafe extern "C" fn zif_ftp_fget(
         );
         return;
     }
-    if mode != FTPTYPE_ASCII as ::core::ffi::c_int as zend_long
-        && mode != FTPTYPE_IMAGE as ::core::ffi::c_int as zend_long
-    {
+    if !crate::ftp_core::mode_valid(mode) {
         zend_argument_value_error(
             4 as uint32_t,
             b"must be either FTP_ASCII or FTP_BINARY\0" as *const u8
@@ -2502,9 +2500,7 @@ pub unsafe extern "C" fn zif_ftp_nb_fget(
         );
         return;
     }
-    if mode != FTPTYPE_ASCII as ::core::ffi::c_int as zend_long
-        && mode != FTPTYPE_IMAGE as ::core::ffi::c_int as zend_long
-    {
+    if !crate::ftp_core::mode_valid(mode) {
         zend_argument_value_error(
             4 as uint32_t,
             b"must be either FTP_ASCII or FTP_BINARY\0" as *const u8
@@ -2640,9 +2636,7 @@ pub unsafe extern "C" fn zif_ftp_get(
         );
         return;
     }
-    if mode != FTPTYPE_ASCII as ::core::ffi::c_int as zend_long
-        && mode != FTPTYPE_IMAGE as ::core::ffi::c_int as zend_long
-    {
+    if !crate::ftp_core::mode_valid(mode) {
         zend_argument_value_error(
             4 as uint32_t,
             b"must be either FTP_ASCII or FTP_BINARY\0" as *const u8
@@ -2786,9 +2780,7 @@ pub unsafe extern "C" fn zif_ftp_nb_get(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if mode != FTPTYPE_ASCII as ::core::ffi::c_int as zend_long
-        && mode != FTPTYPE_IMAGE as ::core::ffi::c_int as zend_long
-    {
+    if !crate::ftp_core::mode_valid(mode) {
         zend_argument_value_error(
             4 as uint32_t,
             b"must be either FTP_ASCII or FTP_BINARY\0" as *const u8
@@ -3195,9 +3187,7 @@ pub unsafe extern "C" fn zif_ftp_fput(
         );
         return;
     }
-    if mode != FTPTYPE_ASCII as ::core::ffi::c_int as zend_long
-        && mode != FTPTYPE_IMAGE as ::core::ffi::c_int as zend_long
-    {
+    if !crate::ftp_core::mode_valid(mode) {
         zend_argument_value_error(
             4 as uint32_t,
             b"must be either FTP_ASCII or FTP_BINARY\0" as *const u8
@@ -3480,9 +3470,7 @@ pub unsafe extern "C" fn zif_ftp_nb_fput(
         );
         return;
     }
-    if mode != FTPTYPE_ASCII as ::core::ffi::c_int as zend_long
-        && mode != FTPTYPE_IMAGE as ::core::ffi::c_int as zend_long
-    {
+    if !crate::ftp_core::mode_valid(mode) {
         zend_argument_value_error(
             4 as uint32_t,
             b"must be either FTP_ASCII or FTP_BINARY\0" as *const u8
@@ -3580,9 +3568,7 @@ pub unsafe extern "C" fn zif_ftp_put(
         );
         return;
     }
-    if mode != FTPTYPE_ASCII as ::core::ffi::c_int as zend_long
-        && mode != FTPTYPE_IMAGE as ::core::ffi::c_int as zend_long
-    {
+    if !crate::ftp_core::mode_valid(mode) {
         zend_argument_value_error(
             4 as uint32_t,
             b"must be either FTP_ASCII or FTP_BINARY\0" as *const u8
@@ -3678,9 +3664,7 @@ pub unsafe extern "C" fn zif_ftp_append(
         );
         return;
     }
-    if mode != FTPTYPE_ASCII as ::core::ffi::c_int as zend_long
-        && mode != FTPTYPE_IMAGE as ::core::ffi::c_int as zend_long
-    {
+    if !crate::ftp_core::mode_valid(mode) {
         zend_argument_value_error(
             4 as uint32_t,
             b"must be either FTP_ASCII or FTP_BINARY\0" as *const u8
@@ -3765,9 +3749,7 @@ pub unsafe extern "C" fn zif_ftp_nb_put(
         );
         return;
     }
-    if mode != FTPTYPE_ASCII as ::core::ffi::c_int as zend_long
-        && mode != FTPTYPE_IMAGE as ::core::ffi::c_int as zend_long
-    {
+    if !crate::ftp_core::mode_valid(mode) {
         zend_argument_value_error(
             4 as uint32_t,
             b"must be either FTP_ASCII or FTP_BINARY\0" as *const u8
@@ -4129,7 +4111,7 @@ pub unsafe extern "C" fn zif_ftp_set_option(
                 );
                 return;
             }
-            if php_zend_type_core::value_is_nonpositive((*z_value).value.lval) {
+            if crate::ftp_core::timeout_error((*z_value).value.lval) == Some(crate::ftp_core::TimeoutError::NonPositive) {
                 zend_argument_value_error(
                     3 as uint32_t,
                     b"must be greater than 0 for the FTP_TIMEOUT_SEC option\0"
@@ -4137,7 +4119,7 @@ pub unsafe extern "C" fn zif_ftp_set_option(
                 );
                 return;
             }
-            if (*z_value).value.lval as uint64_t >= PHP_FTP_TIMEOUT_SEC_MAX {
+            if crate::ftp_core::timeout_error((*z_value).value.lval) == Some(crate::ftp_core::TimeoutError::TooLarge) {
                 zend_argument_value_error(
                     3 as uint32_t,
                     b"must be less than %lu for the FTP_TIMEOUT_SEC option\0"
