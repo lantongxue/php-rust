@@ -1236,16 +1236,8 @@ pub const BUG_GH16013_A: bug_gh16013_enum = 1;
 pub struct bug_gh16013_int_struct {
     pub field: ::core::ffi::c_int,
 }
-#[inline]
-unsafe extern "C" fn atoll(
-    mut __nptr: *const ::core::ffi::c_char,
-) -> ::core::ffi::c_longlong {
-    return strtoll(
-        __nptr,
-        NULL as *mut *mut ::core::ffi::c_char,
-        10 as ::core::ffi::c_int,
-    );
-}
+use php_zend_helpers::atoll;
+
 pub const UINTPTR_MAX: ::core::ffi::c_ulong = 18446744073709551615
     as ::core::ffi::c_ulong;
 pub const RTLD_NEXT: *mut ::core::ffi::c_void = -(1 as ::core::ffi::c_long)

@@ -1126,16 +1126,8 @@ unsafe extern "C" fn atol(
         10 as ::core::ffi::c_int,
     );
 }
-#[inline]
-unsafe extern "C" fn atoll(
-    mut __nptr: *const ::core::ffi::c_char,
-) -> ::core::ffi::c_longlong {
-    return strtoll(
-        __nptr,
-        NULL as *mut *mut ::core::ffi::c_char,
-        10 as ::core::ffi::c_int,
-    );
-}
+use php_zend_helpers::atoll;
+
 pub const INT64_MAX: i64 = i64::MAX;
 pub const ZEND_LONG_MAX: zend_long = zend_long::MAX;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

@@ -1141,14 +1141,8 @@ pub struct range_list {
     pub low: ::core::ffi::c_int,
     pub high: ::core::ffi::c_int,
 }
-#[inline]
-unsafe extern "C" fn atoi(mut __nptr: *const ::core::ffi::c_char) -> ::core::ffi::c_int {
-    return strtol(
-        __nptr,
-        NULL as *mut *mut ::core::ffi::c_char,
-        10 as ::core::ffi::c_int,
-    ) as ::core::ffi::c_int;
-}
+use php_zend_helpers::atoi;
+
 pub const _ZEND_TYPE_MASK: ::core::ffi::c_uint = ((1 as ::core::ffi::c_uint)
     << 25 as ::core::ffi::c_int)
     .wrapping_sub(1 as ::core::ffi::c_uint);

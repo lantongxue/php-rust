@@ -535,14 +535,8 @@ pub type sdlContentModel = _sdlContentModel;
 pub type _sdlExtraAttribute = php_zend_layout::Sdlextraattribute;
 pub type sdlExtraAttribute = _sdlExtraAttribute;
 pub type sdlExtraAttributePtr = *mut _sdlExtraAttribute;
-#[inline]
-unsafe extern "C" fn atoi(mut __nptr: *const ::core::ffi::c_char) -> ::core::ffi::c_int {
-    return strtol(
-        __nptr,
-        NULL as *mut *mut ::core::ffi::c_char,
-        10 as ::core::ffi::c_int,
-    ) as ::core::ffi::c_int;
-}
+use php_zend_helpers::atoi;
+
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
 use php_zend_helpers::zval_get_type;

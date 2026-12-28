@@ -896,13 +896,8 @@ pub const BPF_LD: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const BPF_RET: ::core::ffi::c_int = 0x6 as ::core::ffi::c_int;
 pub const BPF_W: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const BPF_ABS: ::core::ffi::c_int = 0x20 as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn __bswap_16(mut __bsx: __uint16_t) -> __uint16_t {
-    return (__bsx as ::core::ffi::c_int >> 8 as ::core::ffi::c_int
-        & 0xff as ::core::ffi::c_int
-        | (__bsx as ::core::ffi::c_int & 0xff as ::core::ffi::c_int)
-            << 8 as ::core::ffi::c_int) as __uint16_t;
-}
+use php_zend_helpers::__bswap_16;
+
 pub const __NFDBITS: ::core::ffi::c_int = 8 as ::core::ffi::c_int
     * ::core::mem::size_of::<__fd_mask>() as ::core::ffi::c_int;
 pub const FD_SETSIZE: ::core::ffi::c_int = __FD_SETSIZE;

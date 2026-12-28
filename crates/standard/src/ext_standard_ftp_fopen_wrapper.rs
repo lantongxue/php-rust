@@ -527,14 +527,8 @@ pub struct _php_ftp_dirstream_data {
     pub controlstream: *mut php_stream,
     pub dirstream: *mut php_stream,
 }
-#[inline]
-unsafe extern "C" fn atoi(mut __nptr: *const ::core::ffi::c_char) -> ::core::ffi::c_int {
-    return strtol(
-        __nptr,
-        NULL as *mut *mut ::core::ffi::c_char,
-        10 as ::core::ffi::c_int,
-    ) as ::core::ffi::c_int;
-}
+use php_zend_helpers::atoi;
+
 pub const EOF: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;

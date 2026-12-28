@@ -75,14 +75,8 @@ pub const ZEND_GDBJIT_NOACTION: C2RustUnnamed = 0;
 pub type zend_gdbjit_code_entry = _zend_gdbjit_code_entry;
 pub const ZEND_GDBJIT_UNREGISTER: C2RustUnnamed = 2;
 pub type C2RustUnnamed = ::core::ffi::c_uint;
-#[inline]
-unsafe extern "C" fn atoi(mut __nptr: *const ::core::ffi::c_char) -> ::core::ffi::c_int {
-    return strtol(
-        __nptr,
-        NULL as *mut *mut ::core::ffi::c_char,
-        10 as ::core::ffi::c_int,
-    ) as ::core::ffi::c_int;
-}
+use php_zend_helpers::atoi;
+
 #[no_mangle]
 pub static mut __jit_debug_descriptor: zend_gdbjit_descriptor = _zend_gdbjit_descriptor {
     version: 1 as uint32_t,

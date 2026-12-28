@@ -821,14 +821,8 @@ pub struct xdebug_breakpoint_entry {
     pub value: ::core::ffi::c_int,
     pub name: *const ::core::ffi::c_char,
 }
-#[inline]
-unsafe extern "C" fn atoi(mut __nptr: *const ::core::ffi::c_char) -> ::core::ffi::c_int {
-    return strtol(
-        __nptr,
-        NULL as *mut *mut ::core::ffi::c_char,
-        10 as ::core::ffi::c_int,
-    ) as ::core::ffi::c_int;
-}
+use php_zend_helpers::atoi;
+
 #[inline]
 unsafe extern "C" fn atol(
     mut __nptr: *const ::core::ffi::c_char,

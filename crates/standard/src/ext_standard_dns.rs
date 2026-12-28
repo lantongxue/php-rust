@@ -541,12 +541,8 @@ pub union querybuf {
     pub qb1: HEADER,
     pub qb2: [uint8_t; 65536],
 }
-#[inline]
-unsafe extern "C" fn __bswap_16(mut __bsx: __uint16_t) -> __uint16_t {
-    return (__bsx as ::core::ffi::c_int >> 8 as ::core::ffi::c_int & 0xff as ::core::ffi::c_int
-        | (__bsx as ::core::ffi::c_int & 0xff as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
-        as __uint16_t;
-}
+use php_zend_helpers::__bswap_16;
+
 pub const HT_MIN_SIZE: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

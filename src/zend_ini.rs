@@ -401,14 +401,8 @@ pub const _ISxdigit: C2RustUnnamed_15 = 4096;
 pub const _ISalpha: C2RustUnnamed_15 = 1024;
 pub const _ISlower: C2RustUnnamed_15 = 512;
 pub const _ISupper: C2RustUnnamed_15 = 256;
-#[inline]
-unsafe extern "C" fn atoi(mut __nptr: *const ::core::ffi::c_char) -> ::core::ffi::c_int {
-    return strtol(
-        __nptr,
-        NULL as *mut *mut ::core::ffi::c_char,
-        10 as ::core::ffi::c_int,
-    ) as ::core::ffi::c_int;
-}
+use php_zend_helpers::atoi;
+
 pub const INT64_MIN: ::core::ffi::c_long =
     -(9223372036854775807 as ::core::ffi::c_long) - 1 as ::core::ffi::c_long;
 pub const INT64_MAX: ::core::ffi::c_long = 9223372036854775807 as ::core::ffi::c_long;

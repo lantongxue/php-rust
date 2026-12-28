@@ -2016,14 +2016,8 @@ pub type redis_kw_cmd_cb = php_zend_layout::RedisKwCmdCb<zend_execute_data, zval
 pub type redis_cmd_cb = php_zend_layout::RedisCmdCb<zend_execute_data, zval, RedisSock, RedisCmd>;
 pub type SuccessCallback = php_zend_layout::SuccessCallback<RedisSock>;
 pub type redisBlessArgs = php_zend_layout::Redisblessargs<zend_string, zval>;
-#[inline]
-unsafe extern "C" fn atoi(mut __nptr: *const ::core::ffi::c_char) -> ::core::ffi::c_int {
-    return strtol(
-        __nptr,
-        NULL as *mut *mut ::core::ffi::c_char,
-        10 as ::core::ffi::c_int,
-    ) as ::core::ffi::c_int;
-}
+use php_zend_helpers::atoi;
+
 #[inline]
 unsafe extern "C" fn atol(
     mut __nptr: *const ::core::ffi::c_char,

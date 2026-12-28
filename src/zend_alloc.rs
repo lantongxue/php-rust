@@ -787,16 +787,8 @@ pub const ZEND_STR_CLASS: _zend_known_string_id = 3;
 pub const ZEND_STR_FUNCTION: _zend_known_string_id = 2;
 pub const ZEND_STR_LINE: _zend_known_string_id = 1;
 pub const ZEND_STR_FILE: _zend_known_string_id = 0;
-#[inline]
-unsafe extern "C" fn atoll(
-    mut __nptr: *const ::core::ffi::c_char,
-) -> ::core::ffi::c_longlong {
-    return strtoll(
-        __nptr,
-        NULL as *mut *mut ::core::ffi::c_char,
-        10 as ::core::ffi::c_int,
-    );
-}
+use php_zend_helpers::atoll;
+
 pub const SIZE_MAX: ::core::ffi::c_ulong = 18446744073709551615 as ::core::ffi::c_ulong;
 #[inline(always)]
 unsafe extern "C" fn zend_atomic_bool_store_ex(

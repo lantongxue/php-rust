@@ -1018,14 +1018,8 @@ pub const REDIS_GEOSEARCH_WITHCOORD: C2RustUnnamed_17 = 1;
 pub type SuccessCallback = php_zend_layout::SuccessCallback<RedisSock>;
 pub type subscribeCallback = php_zend_layout::Subscribecallback<zend_fcall_info, zend_fcall_info_cache>;
 pub type subscribeContext = php_zend_layout::Subscribecontext<subscribeCallback>;
-#[inline]
-unsafe extern "C" fn atoi(mut __nptr: *const ::core::ffi::c_char) -> ::core::ffi::c_int {
-    return strtol(
-        __nptr,
-        NULL as *mut *mut ::core::ffi::c_char,
-        10 as ::core::ffi::c_int,
-    ) as ::core::ffi::c_int;
-}
+use php_zend_helpers::atoi;
+
 #[inline]
 unsafe extern "C" fn atol(
     mut __nptr: *const ::core::ffi::c_char,
@@ -1036,16 +1030,8 @@ unsafe extern "C" fn atol(
         10 as ::core::ffi::c_int,
     );
 }
-#[inline]
-unsafe extern "C" fn atoll(
-    mut __nptr: *const ::core::ffi::c_char,
-) -> ::core::ffi::c_longlong {
-    return strtoll(
-        __nptr,
-        NULL as *mut *mut ::core::ffi::c_char,
-        10 as ::core::ffi::c_int,
-    );
-}
+use php_zend_helpers::atoll;
+
 #[inline]
 unsafe extern "C" fn atof(
     mut __nptr: *const ::core::ffi::c_char,

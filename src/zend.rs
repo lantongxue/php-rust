@@ -1149,22 +1149,10 @@ pub type activate_func_t = php_zend_layout::ActivateFuncT;
 pub type shutdown_func_t = php_zend_layout::ShutdownFuncT<zend_extension>;
 pub type zend_extension = _zend_extension;
 pub type startup_func_t = php_zend_layout::StartupFuncT<zend_extension>;
-#[inline]
-unsafe extern "C" fn atoi(mut __nptr: *const ::core::ffi::c_char) -> ::core::ffi::c_int {
-    return strtol(
-        __nptr,
-        NULL as *mut *mut ::core::ffi::c_char,
-        10 as ::core::ffi::c_int,
-    ) as ::core::ffi::c_int;
-}
-#[inline]
-unsafe extern "C" fn atoll(mut __nptr: *const ::core::ffi::c_char) -> ::core::ffi::c_longlong {
-    return strtoll(
-        __nptr,
-        NULL as *mut *mut ::core::ffi::c_char,
-        10 as ::core::ffi::c_int,
-    );
-}
+use php_zend_helpers::atoi;
+
+use php_zend_helpers::atoll;
+
 pub const ZEND_ALLOCA_MAX_SIZE: ::core::ffi::c_int =
     32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int;
 #[inline(always)]
