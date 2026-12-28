@@ -416,15 +416,10 @@ pub const IS_OBJ_LAZY_UNINITIALIZED: ::core::ffi::c_uint =
     (1 as ::core::ffi::c_uint) << 31 as ::core::ffi::c_int;
 pub const IS_OBJ_LAZY_PROXY: ::core::ffi::c_uint =
     (1 as ::core::ffi::c_uint) << 30 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_gc_refcount(mut p: *const zend_refcounted_h) -> uint32_t {
-    return (*p).refcount;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
-    (*p).refcount = (*p).refcount.wrapping_add(1);
-    return (*p).refcount;
-}
+use php_zend_helpers::zend_gc_refcount;
+
+use php_zend_helpers::zend_gc_addref;
+
 #[inline(always)]
 unsafe extern "C" fn zend_gc_try_addref(mut p: *mut zend_refcounted_h) {
     if crate::zend_type_core::flags_are_clear((*p).u.type_info, GC_IMMUTABLE as uint32_t) {
@@ -433,10 +428,8 @@ unsafe extern "C" fn zend_gc_try_addref(mut p: *mut zend_refcounted_h) {
 }
 use php_zend_helpers::zend_gc_delref;
 
-#[inline(always)]
-unsafe extern "C" fn zval_addref_p(mut pz: *mut zval) -> uint32_t {
-    return zend_gc_addref(&raw mut (*(*pz).value.counted).gc);
-}
+use php_zend_helpers::zval_addref_p;
+
 pub const IS_PROP_UNINIT: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 pub const IS_PROP_REINITABLE: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
@@ -726,10 +719,8 @@ pub const ZEND_HASH_APPLY_REMOVE: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 pub const ZEND_HASH_APPLY_STOP: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_hash_num_elements(mut ht: *const HashTable) -> uint32_t {
-    return (*ht).nNumOfElements;
-}
+use php_zend_helpers::zend_hash_num_elements;
+
 #[inline(always)]
 unsafe extern "C" fn zend_array_release(mut array: *mut zend_array) {
     if crate::zend_type_core::flags_are_clear(zval_gc_flags((*array).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {

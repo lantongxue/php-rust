@@ -838,25 +838,16 @@ unsafe extern "C" fn zstr_has_ce_cache(mut s: *const zend_string) -> bool {
     let mut type_info: uint32_t = zend_atomic_load_acquire_32(&raw const (*s).gc.u.type_info);
     return type_info & (IS_STR_CLASS_NAME_MAP_PTR << GC_FLAGS_SHIFT) as uint32_t != 0 as uint32_t;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_gc_refcount(mut p: *const zend_refcounted_h) -> uint32_t {
-    return (*p).refcount;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
-    (*p).refcount = (*p).refcount.wrapping_add(1);
-    return (*p).refcount;
-}
+use php_zend_helpers::zend_gc_refcount;
+
+use php_zend_helpers::zend_gc_addref;
+
 use php_zend_helpers::zend_gc_delref;
 
-#[inline(always)]
-unsafe extern "C" fn zval_addref_p(mut pz: *mut zval) -> uint32_t {
-    return zend_gc_addref(&raw mut (*(*pz).value.counted).gc);
-}
-#[inline(always)]
-unsafe extern "C" fn zval_delref_p(mut pz: *mut zval) -> uint32_t {
-    return zend_gc_delref(&raw mut (*(*pz).value.counted).gc);
-}
+use php_zend_helpers::zval_addref_p;
+
+use php_zend_helpers::zval_delref_p;
+
 pub const IS_PROP_UNINIT: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 pub const ZEND_ACC_PUBLIC: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
@@ -1044,44 +1035,16 @@ unsafe extern "C" fn zend_string_addref(mut s: *mut zend_string) -> uint32_t {
     }
     return 1 as uint32_t;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
-    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        zend_gc_addref(&raw mut (*s).gc);
-    }
-    return s;
-}
+use php_zend_helpers::zend_string_copy;
+
 #[inline(always)]
 unsafe extern "C" fn zend_string_efree(mut s: *mut zend_string) {
     _efree(s as *mut ::core::ffi::c_void);
 }
-#[inline(always)]
-unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
-            if zval_gc_flags((*s).gc.u.type_info)
-                & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
-                != 0
-            {
-                free(s as *mut ::core::ffi::c_void);
-            } else {
-                _efree(s as *mut ::core::ffi::c_void);
-            };
-        }
-    }
-}
-#[inline(always)]
-unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
-            if persistent {
-                free(s as *mut ::core::ffi::c_void);
-            } else {
-                _efree(s as *mut ::core::ffi::c_void);
-            }
-        }
-    }
-}
+use php_zend_helpers::zend_string_release;
+
+use php_zend_helpers::zend_string_release_ex;
+
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
 pub const HASH_FLAG_UNINITIALIZED: ::core::ffi::c_int =
@@ -1096,10 +1059,8 @@ unsafe extern "C" fn zend_hash_exists(mut ht: *const HashTable, mut key: *mut ze
 unsafe extern "C" fn zend_hash_index_exists(mut ht: *const HashTable, mut h: zend_ulong) -> bool {
     return !zend_hash_index_find(ht, h).is_null();
 }
-#[inline(always)]
-unsafe extern "C" fn zend_hash_num_elements(mut ht: *const HashTable) -> uint32_t {
-    return (*ht).nNumOfElements;
-}
+use php_zend_helpers::zend_hash_num_elements;
+
 #[inline(always)]
 unsafe extern "C" fn zend_hash_add_ptr(
     mut ht: *mut HashTable,
@@ -1196,19 +1157,8 @@ unsafe extern "C" fn zend_hash_next_index_insert_ptr(
         return NULL;
     };
 }
-#[inline(always)]
-unsafe extern "C" fn zend_hash_find_ptr(
-    mut ht: *const HashTable,
-    mut key: *mut zend_string,
-) -> *mut ::core::ffi::c_void {
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    zv = zend_hash_find(ht, key);
-    if crate::zend_type_core::ptr_is_present(zv.is_null()) {
-        return (*zv).value.ptr;
-    } else {
-        return NULL;
-    };
-}
+use php_zend_helpers::zend_hash_find_ptr;
+
 #[inline(always)]
 unsafe extern "C" fn zend_hash_index_find_ptr(
     mut ht: *const HashTable,

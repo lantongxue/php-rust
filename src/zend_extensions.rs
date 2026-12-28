@@ -392,10 +392,8 @@ pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 use php_zend_helpers::zval_get_type;
 
 pub const ZEND_INTERNAL_FUNCTION: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_hash_num_elements(mut ht: *const HashTable) -> uint32_t {
-    return (*ht).nNumOfElements;
-}
+use php_zend_helpers::zend_hash_num_elements;
+
 #[no_mangle]
 pub static mut zend_extensions: zend_llist = _zend_llist {
     head: ::core::ptr::null::<zend_llist_element>() as *mut zend_llist_element,

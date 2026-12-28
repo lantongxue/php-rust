@@ -626,35 +626,22 @@ pub const IS_OBJECT_EX: ::core::ffi::c_int = IS_OBJECT
     | IS_TYPE_REFCOUNTED << Z_TYPE_FLAGS_SHIFT
     | IS_TYPE_COLLECTABLE << Z_TYPE_FLAGS_SHIFT;
 pub const IS_STR_INTERNED: ::core::ffi::c_int = GC_IMMUTABLE;
-#[inline(always)]
-unsafe extern "C" fn zend_gc_refcount(mut p: *const zend_refcounted_h) -> uint32_t {
-    return (*p).refcount;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
-    (*p).refcount = (*p).refcount.wrapping_add(1);
-    return (*p).refcount;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_gc_try_delref(mut p: *mut zend_refcounted_h) {
-    if crate::zend_type_core::flags_are_clear((*p).u.type_info, GC_IMMUTABLE as uint32_t) {
-        (*p).refcount = (*p).refcount.wrapping_sub(1);
-    }
-}
+use php_zend_helpers::zend_gc_refcount;
+
+use php_zend_helpers::zend_gc_addref;
+
+use php_zend_helpers::zend_gc_try_delref;
+
 use php_zend_helpers::zend_gc_delref;
 
 #[inline(always)]
 unsafe extern "C" fn zval_refcount_p(mut pz: *const zval) -> uint32_t {
     return zend_gc_refcount(&raw mut (*(*pz).value.counted).gc);
 }
-#[inline(always)]
-unsafe extern "C" fn zval_addref_p(mut pz: *mut zval) -> uint32_t {
-    return zend_gc_addref(&raw mut (*(*pz).value.counted).gc);
-}
-#[inline(always)]
-unsafe extern "C" fn zval_delref_p(mut pz: *mut zval) -> uint32_t {
-    return zend_gc_delref(&raw mut (*(*pz).value.counted).gc);
-}
+use php_zend_helpers::zval_addref_p;
+
+use php_zend_helpers::zval_delref_p;
+
 pub const ZEND_ACC_PUBLIC: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 pub const ZEND_ACC_STATIC: ::core::ffi::c_int =
@@ -917,33 +904,10 @@ unsafe extern "C" fn zend_string_addref(mut s: *mut zend_string) -> uint32_t {
     }
     return 1 as uint32_t;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
-            if zval_gc_flags((*s).gc.u.type_info)
-                & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
-                != 0
-            {
-                free(s as *mut ::core::ffi::c_void);
-            } else {
-                _efree(s as *mut ::core::ffi::c_void);
-            };
-        }
-    }
-}
-#[inline(always)]
-unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
-            if persistent {
-                free(s as *mut ::core::ffi::c_void);
-            } else {
-                _efree(s as *mut ::core::ffi::c_void);
-            }
-        }
-    }
-}
+use php_zend_helpers::zend_string_release;
+
+use php_zend_helpers::zend_string_release_ex;
+
 #[inline(always)]
 unsafe extern "C" fn zend_string_equal_content(
     mut s1: *const zend_string,
@@ -958,10 +922,8 @@ unsafe extern "C" fn zend_string_equals(
 ) -> bool {
     return s1 == s2 || crate::zend_type_core::value_is_nonzero(zend_string_equal_content(s1, s2) as ::core::ffi::c_int);
 }
-#[inline(always)]
-unsafe extern "C" fn zend_hash_num_elements(mut ht: *const HashTable) -> uint32_t {
-    return (*ht).nNumOfElements;
-}
+use php_zend_helpers::zend_hash_num_elements;
+
 #[inline(always)]
 unsafe extern "C" fn instanceof_function(
     mut instance_ce: *const zend_class_entry,

@@ -680,18 +680,8 @@ static mut func_infos: [func_info_t; 522] = [_func_info_t {
     info_func: None,
 }; 522];
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-#[inline(always)]
-unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
-            if persistent {
-                free(s as *mut ::core::ffi::c_void);
-            } else {
-                _efree(s as *mut ::core::ffi::c_void);
-            }
-        }
-    }
-}
+use php_zend_helpers::zend_string_release_ex;
+
 pub const MAY_BE_UNDEF: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << IS_UNDEF;
 pub const MAY_BE_NULL: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << IS_NULL;
 pub const MAY_BE_FALSE: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << IS_FALSE;

@@ -214,11 +214,8 @@ pub type zend_script = _zend_script;
 pub type _zend_optimizer_ctx = php_zend_layout::ZendOptimizerCtx<HashTable, zend_arena, zend_script>;
 pub type zend_optimizer_ctx = _zend_optimizer_ctx;
 pub const Z_TYPE_FLAGS_MASK: ::core::ffi::c_int = 0xff00 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
-    (*p).refcount = (*p).refcount.wrapping_add(1);
-    return (*p).refcount;
-}
+use php_zend_helpers::zend_gc_addref;
+
 pub const ZEND_ACC_HAS_FINALLY_BLOCK: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 15 as ::core::ffi::c_int;
 pub const IS_UNUSED: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

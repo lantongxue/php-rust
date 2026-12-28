@@ -524,27 +524,12 @@ pub const ZEND_FRAMELESS_ICALL_1: ::core::ffi::c_int = 205;
 pub const ZEND_FRAMELESS_ICALL_2: ::core::ffi::c_int = 206;
 pub const ZEND_FRAMELESS_ICALL_3: ::core::ffi::c_int = 207;
 pub const ZEND_JMP_FRAMELESS: ::core::ffi::c_int = 208;
-#[inline(always)]
-unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
-            if zval_gc_flags((*s).gc.u.type_info)
-                & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
-                != 0
-            {
-                free(s as *mut ::core::ffi::c_void);
-            } else {
-                _efree(s as *mut ::core::ffi::c_void);
-            };
-        }
-    }
-}
+use php_zend_helpers::zend_string_release;
+
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_hash_num_elements(mut ht: *const HashTable) -> uint32_t {
-    return (*ht).nNumOfElements;
-}
+use php_zend_helpers::zend_hash_num_elements;
+
 #[inline(always)]
 unsafe extern "C" fn _zend_handle_numeric_str(
     mut key: *const ::core::ffi::c_char,

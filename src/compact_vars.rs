@@ -228,18 +228,8 @@ pub const IS_TMP_VAR: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 1 as ::c
 pub const IS_VAR: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
 pub const IS_CV: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int;
 pub const ZEND_ROPE_INIT: ::core::ffi::c_int = 54 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
-            if persistent {
-                free(s as *mut ::core::ffi::c_void);
-            } else {
-                _efree(s as *mut ::core::ffi::c_void);
-            }
-        }
-    }
-}
+use php_zend_helpers::zend_string_release_ex;
+
 #[no_mangle]
 pub unsafe extern "C" fn zend_optimizer_compact_vars(mut op_array: *mut zend_op_array) {
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();

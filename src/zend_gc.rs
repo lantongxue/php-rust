@@ -412,15 +412,10 @@ pub const IS_OBJ_DESTRUCTOR_CALLED: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int;
 pub const IS_OBJ_FREE_CALLED: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_gc_refcount(mut p: *const zend_refcounted_h) -> uint32_t {
-    return (*p).refcount;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
-    (*p).refcount = (*p).refcount.wrapping_add(1);
-    return (*p).refcount;
-}
+use php_zend_helpers::zend_gc_refcount;
+
+use php_zend_helpers::zend_gc_addref;
+
 use php_zend_helpers::zend_gc_delref;
 
 pub const ZEND_LIVE_TMPVAR: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

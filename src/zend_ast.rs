@@ -928,21 +928,14 @@ pub const IS_OBJ_LAZY_PROXY: ::core::ffi::c_uint =
     (1 as ::core::ffi::c_uint) << 30 as ::core::ffi::c_int;
 use php_zend_helpers::zend_gc_set_refcount;
 
-#[inline(always)]
-unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
-    (*p).refcount = (*p).refcount.wrapping_add(1);
-    return (*p).refcount;
-}
+use php_zend_helpers::zend_gc_addref;
+
 use php_zend_helpers::zend_gc_delref;
 
-#[inline(always)]
-unsafe extern "C" fn zval_addref_p(mut pz: *mut zval) -> uint32_t {
-    return zend_gc_addref(&raw mut (*(*pz).value.counted).gc);
-}
-#[inline(always)]
-unsafe extern "C" fn zval_delref_p(mut pz: *mut zval) -> uint32_t {
-    return zend_gc_delref(&raw mut (*(*pz).value.counted).gc);
-}
+use php_zend_helpers::zval_addref_p;
+
+use php_zend_helpers::zval_delref_p;
+
 pub const ZEND_ACC_PUBLIC: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 pub const ZEND_ACC_PROTECTED: ::core::ffi::c_int =
@@ -7852,33 +7845,10 @@ pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int =
 pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_MM_MAX_LARGE_SIZE: size_t =
     ZEND_MM_CHUNK_SIZE.wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
-#[inline(always)]
-unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
-            if zval_gc_flags((*s).gc.u.type_info)
-                & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
-                != 0
-            {
-                free(s as *mut ::core::ffi::c_void);
-            } else {
-                _efree(s as *mut ::core::ffi::c_void);
-            };
-        }
-    }
-}
-#[inline(always)]
-unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
-            if persistent {
-                free(s as *mut ::core::ffi::c_void);
-            } else {
-                _efree(s as *mut ::core::ffi::c_void);
-            }
-        }
-    }
-}
+use php_zend_helpers::zend_string_release;
+
+use php_zend_helpers::zend_string_release_ex;
+
 
 // ---------------------------------------------------------------------------
 // Fixups (hand-written, round 5).

@@ -597,27 +597,16 @@ pub const IS_OBJECT_EX: ::core::ffi::c_int = IS_OBJECT
 pub const IS_REFERENCE_EX: ::core::ffi::c_int = IS_REFERENCE
     | IS_TYPE_REFCOUNTED << Z_TYPE_FLAGS_SHIFT
     | IS_TYPE_COLLECTABLE << Z_TYPE_FLAGS_SHIFT;
-#[inline(always)]
-unsafe extern "C" fn zend_gc_refcount(mut p: *const zend_refcounted_h) -> uint32_t {
-    return (*p).refcount;
-}
+use php_zend_helpers::zend_gc_refcount;
+
 use php_zend_helpers::zend_gc_set_refcount;
 
-#[inline(always)]
-unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
-    (*p).refcount = (*p).refcount.wrapping_add(1);
-    return (*p).refcount;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_gc_try_delref(mut p: *mut zend_refcounted_h) {
-    if crate::zend_type_core::flags_are_clear((*p).u.type_info, GC_IMMUTABLE as uint32_t) {
-        (*p).refcount = (*p).refcount.wrapping_sub(1);
-    }
-}
-#[inline(always)]
-unsafe extern "C" fn zval_addref_p(mut pz: *mut zval) -> uint32_t {
-    return zend_gc_addref(&raw mut (*(*pz).value.counted).gc);
-}
+use php_zend_helpers::zend_gc_addref;
+
+use php_zend_helpers::zend_gc_try_delref;
+
+use php_zend_helpers::zval_addref_p;
+
 pub const ZEND_ACC_FINAL: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int;
 pub const ZEND_ACC_USE_GUARDS: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 30 as ::core::ffi::c_int;
@@ -699,10 +688,8 @@ unsafe extern "C" fn zend_hash_has_more_elements_ex(
         SUCCESS as ::core::ffi::c_int
     }) as zend_result;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_hash_num_elements(mut ht: *const HashTable) -> uint32_t {
-    return (*ht).nNumOfElements;
-}
+use php_zend_helpers::zend_hash_num_elements;
+
 #[inline(always)]
 unsafe extern "C" fn zend_hash_index_add_new_ptr(
     mut ht: *mut HashTable,

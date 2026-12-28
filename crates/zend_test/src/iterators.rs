@@ -251,11 +251,8 @@ pub const IS_TYPE_COLLECTABLE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
 pub const IS_OBJECT_EX: ::core::ffi::c_int = IS_OBJECT
     | IS_TYPE_REFCOUNTED << Z_TYPE_FLAGS_SHIFT
     | IS_TYPE_COLLECTABLE << Z_TYPE_FLAGS_SHIFT;
-#[inline(always)]
-unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
-    (*p).refcount = (*p).refcount.wrapping_add(1);
-    return (*p).refcount;
-}
+use php_zend_helpers::zend_gc_addref;
+
 pub const ZEND_ACC_FINAL: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 5 as ::core::ffi::c_int;
 static mut arginfo_class_ZendTest_Iterators_TraversableTest___construct: [zend_internal_arg_info; 1] = [_zend_internal_arg_info {

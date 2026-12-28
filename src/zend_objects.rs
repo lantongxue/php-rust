@@ -375,27 +375,20 @@ pub const IS_OBJ_LAZY_UNINITIALIZED: ::core::ffi::c_uint =
     (1 as ::core::ffi::c_uint) << 31 as ::core::ffi::c_int;
 pub const IS_OBJ_LAZY_PROXY: ::core::ffi::c_uint =
     (1 as ::core::ffi::c_uint) << 30 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_gc_refcount(mut p: *const zend_refcounted_h) -> uint32_t {
-    return (*p).refcount;
-}
+use php_zend_helpers::zend_gc_refcount;
+
 use php_zend_helpers::zend_gc_set_refcount;
 
-#[inline(always)]
-unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
-    (*p).refcount = (*p).refcount.wrapping_add(1);
-    return (*p).refcount;
-}
+use php_zend_helpers::zend_gc_addref;
+
 use php_zend_helpers::zend_gc_delref;
 
 #[inline(always)]
 unsafe extern "C" fn zval_refcount_p(mut pz: *const zval) -> uint32_t {
     return zend_gc_refcount(&raw mut (*(*pz).value.counted).gc);
 }
-#[inline(always)]
-unsafe extern "C" fn zval_delref_p(mut pz: *mut zval) -> uint32_t {
-    return zend_gc_delref(&raw mut (*(*pz).value.counted).gc);
-}
+use php_zend_helpers::zval_delref_p;
+
 pub const IS_PROP_REINITABLE: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
 pub const ZEND_ACC_PUBLIC: ::core::ffi::c_int =
@@ -463,28 +456,16 @@ unsafe extern "C" fn zend_string_addref(mut s: *mut zend_string) -> uint32_t {
     }
     return 1 as uint32_t;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
-            if persistent {
-                free(s as *mut ::core::ffi::c_void);
-            } else {
-                _efree(s as *mut ::core::ffi::c_void);
-            }
-        }
-    }
-}
+use php_zend_helpers::zend_string_release_ex;
+
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
 pub const HASH_FLAG_STATIC_KEYS: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int;
 pub const HASH_FLAG_HAS_EMPTY_IND: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_hash_num_elements(mut ht: *const HashTable) -> uint32_t {
-    return (*ht).nNumOfElements;
-}
+use php_zend_helpers::zend_hash_num_elements;
+
 #[inline(always)]
 unsafe extern "C" fn _zend_hash_append_ex(
     mut ht: *mut HashTable,

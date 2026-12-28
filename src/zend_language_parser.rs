@@ -1303,18 +1303,8 @@ pub const ZEND_IS_NOT_EQUAL: ::core::ffi::c_int = 19 as ::core::ffi::c_int;
 pub const ZEND_IS_SMALLER: ::core::ffi::c_int = 20 as ::core::ffi::c_int;
 pub const ZEND_IS_SMALLER_OR_EQUAL: ::core::ffi::c_int = 21 as ::core::ffi::c_int;
 pub const ZEND_SPACESHIP: ::core::ffi::c_int = 170 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
-            if persistent {
-                free(s as *mut ::core::ffi::c_void);
-            } else {
-                _efree(s as *mut ::core::ffi::c_void);
-            }
-        }
-    }
-}
+use php_zend_helpers::zend_string_release_ex;
+
 pub const YY_NULLPTR: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const YYSTACK_GAP_MAXIMUM: ::core::ffi::c_long =
     ::core::mem::size_of::<yyalloc>() as ::core::ffi::c_long - 1 as ::core::ffi::c_long;

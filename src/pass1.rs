@@ -463,17 +463,12 @@ unsafe extern "C" fn zval_gc_type(mut gc_type_info: uint32_t) -> uint8_t {
 }
 use php_zend_helpers::zval_gc_flags;
 
-#[inline(always)]
-unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
-    (*p).refcount = (*p).refcount.wrapping_add(1);
-    return (*p).refcount;
-}
+use php_zend_helpers::zend_gc_addref;
+
 use php_zend_helpers::zend_gc_delref;
 
-#[inline(always)]
-unsafe extern "C" fn zval_delref_p(mut pz: *mut zval) -> uint32_t {
-    return zend_gc_delref(&raw mut (*(*pz).value.counted).gc);
-}
+use php_zend_helpers::zval_delref_p;
+
 pub const IS_UNUSED: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_CONST: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 #[inline(always)]

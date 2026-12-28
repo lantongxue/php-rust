@@ -373,23 +373,10 @@ pub const ZEND_JMP_FRAMELESS: ::core::ffi::c_int = 208;
 pub const ZEND_MM_ALIGNMENT_MASK: size_t = !ZEND_MM_ALIGNMENT.wrapping_sub(1 as size_t);
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_hash_num_elements(mut ht: *const HashTable) -> uint32_t {
-    return (*ht).nNumOfElements;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_hash_find_ptr(
-    mut ht: *const HashTable,
-    mut key: *mut zend_string,
-) -> *mut ::core::ffi::c_void {
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    zv = zend_hash_find(ht, key);
-    if crate::zend_type_core::ptr_is_present(zv.is_null()) {
-        return (*zv).value.ptr;
-    } else {
-        return NULL;
-    };
-}
+use php_zend_helpers::zend_hash_num_elements;
+
+use php_zend_helpers::zend_hash_find_ptr;
+
 #[inline(always)]
 unsafe extern "C" fn zend_safe_address(
     mut nmemb: size_t,

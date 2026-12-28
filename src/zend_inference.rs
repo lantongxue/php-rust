@@ -694,28 +694,10 @@ pub const ZEND_JMP_FRAMELESS: ::core::ffi::c_int = 208;
 pub const ZEND_MM_ALIGNMENT_MASK: size_t = !ZEND_MM_ALIGNMENT.wrapping_sub(1 as size_t);
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 2 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_hash_num_elements(mut ht: *const HashTable) -> uint32_t {
-    return (*ht).nNumOfElements;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_hash_find_ptr(
-    mut ht: *const HashTable,
-    mut key: *mut zend_string,
-) -> *mut ::core::ffi::c_void {
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    zv = zend_hash_find(ht, key);
-    let mut current_block_5: u64;
-    if crate::zend_type_core::ptr_is_present(zv.is_null()) {
-        current_block_5 = 10771263883588581193;
-    } else {
-        current_block_5 = 16668937799742929182;
-    }
-    match current_block_5 {
-        16668937799742929182 => return NULL,
-        _ => return (*zv).value.ptr,
-    };
-}
+use php_zend_helpers::zend_hash_num_elements;
+
+use php_zend_helpers::zend_hash_find_ptr;
+
 #[inline(always)]
 unsafe extern "C" fn zend_safe_address(
     mut nmemb: size_t,
@@ -44582,48 +44564,8 @@ pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
-#[inline(always)]
-unsafe extern "C" fn zend_string_release_ex(
-    mut s: *mut zend_string,
-    mut persistent: bool,
-) {
-    let mut current_block_9: u64;
-    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        current_block_9 = 18088007599891946824;
-    } else {
-        current_block_9 = 14523784380283086299;
-    }
-    match current_block_9 {
-        18088007599891946824 => {
-            let mut current_block_7: u64;
-            if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
-                current_block_7 = 9386390421034826751;
-            } else {
-                current_block_7 = 10879442775620481940;
-            }
-            match current_block_7 {
-                9386390421034826751 => {
-                    let mut current_block_5: u64;
-                    if persistent {
-                        current_block_5 = 16668937799742929182;
-                    } else {
-                        current_block_5 = 12237857397564741460;
-                    }
-                    match current_block_5 {
-                        12237857397564741460 => {
-                            _efree(s as *mut ::core::ffi::c_void);
-                        }
-                        _ => {
-                            free(s as *mut ::core::ffi::c_void);
-                        }
-                    }
-                }
-                _ => {}
-            }
-        }
-        _ => {}
-    };
-}
+use php_zend_helpers::zend_string_release_ex;
+
 #[inline(always)]
 unsafe extern "C" fn zend_arena_alloc(
     mut arena_ptr: *mut *mut zend_arena,
