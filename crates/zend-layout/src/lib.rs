@@ -22036,3 +22036,333 @@ impl<Mysqlnd, PdoMysqlErrorInfo> PdoMysqlDbHandleV2<Mysqlnd, PdoMysqlErrorInfo> 
     }
 }
 
+
+/// Nominal core cluster (transition round 107): concrete,
+/// non-generic instantiations of the mutually recursive Zend
+/// core types, defined once here so translated TUs alias to a
+/// single nominal type instead of keeping per-TU anchor
+/// definitions of _zval_struct / _zend_function /
+/// _zend_object_handlers (519 copies each) plus generic
+/// instantiations over TU-local names. Layouts are identical
+/// to the canonical TU definitions by construction; the
+/// const assertions below pin sizes against the generic forms.
+pub type NominalZendValue = ZendValue<
+    ZendRefcounted, ZendString, NominalArray, NominalObject,
+    ZendResource, NominalReference, ZendAstRef, NominalZval,
+    NominalClassEntry, NominalFunction,
+>;
+/// zval, nominal form (breaks the alias cycle).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalZval {
+    pub value: NominalZendValue,
+    pub u1: ZvalU1,
+    pub u2: ZvalU2,
+}
+/// Bucket, nominal form.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalBucket {
+    pub val: NominalZval,
+    pub h: u64,
+    pub key: *mut ZendString,
+}
+pub type NominalArrayData = ZendArrayData<NominalBucket, NominalZval>;
+/// zend_array / HashTable, nominal form.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalArray {
+    pub gc: ZendRefcountedH,
+    pub u: ZendArrayU,
+    pub nTableMask: u32,
+    pub c2rust_unnamed: NominalArrayData,
+    pub nNumUsed: u32,
+    pub nNumOfElements: u32,
+    pub nTableSize: u32,
+    pub nInternalPointer: u32,
+    pub nNextFreeElement: i64,
+    pub pDestructor: Option<unsafe extern "C" fn(*mut NominalZval)>,
+}
+/// zend_object, nominal form.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalObject {
+    pub gc: ZendRefcountedH,
+    pub handle: u32,
+    pub extra_flags: u32,
+    pub ce: *mut NominalClassEntry,
+    pub handlers: *const NominalHandlers,
+    pub properties: *mut NominalArray,
+    pub properties_table: [NominalZval; 1],
+}
+pub type NominalPropertyInfoSourceList =
+    ZendPropertyInfoSourceList<NominalPropertyInfo>;
+pub type NominalReference =
+    ZendReference<NominalZval, NominalPropertyInfoSourceList>;
+pub type NominalPropertyInfo = ZendPropertyInfo<
+    ZendString, NominalArray, NominalClassEntry, ZendType, NominalFunction,
+>;
+pub type NominalClassMutableData =
+    ZendClassMutableData<NominalZval, NominalArray>;
+pub type NominalErrorInfo = ZendErrorInfo<ZendString>;
+pub type NominalClassIteratorFuncs = ZendClassIteratorFuncs<NominalFunction>;
+pub type NominalClassArrayAccessFuncs =
+    ZendClassArrayAccessFuncs<NominalFunction>;
+pub type NominalClassName = ZendClassName<ZendString>;
+pub type NominalTraitAlias = ZendTraitAlias<ZendString>;
+pub type NominalTraitPrecedence = ZendTraitPrecedence<ZendString>;
+pub type NominalTraitMethodReference = ZendTraitMethodReference<ZendString>;
+pub type NominalInheritanceCacheEntry =
+    ZendInheritanceCacheEntry<NominalClassEntry, ZendString, NominalErrorInfo>;
+pub type NominalClassDependency =
+    ZendClassDependency<ZendString, NominalClassEntry>;
+pub type NominalObjectIterator = ZendObjectIterator<
+    NominalObject, NominalZval, NominalObjectIteratorFuncs,
+>;
+pub type NominalObjectIteratorFuncs = ZendObjectIteratorFuncs<
+    NominalObject, NominalZval, NominalArray, core::ffi::c_int,
+>;
+pub type NominalInternalArgInfo = ZendInternalArgInfo<ZendType>;
+pub type NominalArgInfo = ZendArgInfo<ZendString, ZendType>;
+pub type NominalFunctionEntry = ZendFunctionEntry<
+    NominalZifHandler, NominalInternalArgInfo, ZendFramelessFunctionInfo,
+>;
+pub type NominalIniEntry = ZendIniEntry<ZendString>;
+pub type NominalIniEntryDef = ZendIniEntryDef<NominalIniEntry, ZendString>;
+pub type NominalModuleEntry = ZendModuleEntry<
+    NominalIniEntry, ZendModuleDep, NominalFunctionEntry, core::ffi::c_int,
+>;
+pub type NominalOp = ZendOp<*const core::ffi::c_void, ZnodeOp>;
+pub type NominalExecuteData =
+    ZendExecuteData<NominalOp, NominalZval, NominalFunction, NominalArray>;
+pub type NominalZifHandler =
+    Option<unsafe extern "C" fn(*mut NominalExecuteData, *mut NominalZval)>;
+pub type NominalDtorFunc = Option<unsafe extern "C" fn(*mut NominalZval)>;
+pub type NominalFunctionCommon = ZendFunctionCommon<
+    ZendString, NominalClassEntry, NominalFunction, NominalArgInfo,
+    NominalArray, NominalPropertyInfo,
+>;
+pub type NominalOpArray = ZendOpArray<
+    ZendString, NominalClassEntry, NominalFunction, NominalArgInfo,
+    NominalArray, NominalPropertyInfo, NominalOp, ZendLiveRange,
+    ZendTryCatchElement, NominalZval,
+>;
+pub type NominalInternalFunction = ZendInternalFunction<
+    ZendString, NominalClassEntry, NominalFunction,
+    NominalInternalArgInfo, NominalArray, NominalPropertyInfo,
+    NominalZifHandler, NominalModuleEntry, ZendFramelessFunctionInfo,
+>;
+pub type NominalClassParent = ZendClassParent<NominalClassEntry, ZendString>;
+pub type NominalClassCreateObject =
+    ZendClassCreateObject<NominalClassEntry, NominalObject>;
+pub type NominalClassInterfaces =
+    ZendClassInterfaces<NominalClassEntry, NominalClassName>;
+pub type NominalClassInfoUser = ZendClassInfoUser<ZendString>;
+pub type NominalClassInfoInternal =
+    ZendClassInfoInternal<NominalFunctionEntry, NominalModuleEntry>;
+pub type NominalClassInfo =
+    ZendClassInfo<NominalClassInfoUser, NominalClassInfoInternal>;
+pub type NominalClassEntry = ZendClassEntry<
+    ZendString, NominalZval, NominalArray, NominalClassMutableData,
+    NominalErrorInfo, ZendType, NominalFunction, NominalHandlers,
+    NominalClassIteratorFuncs, NominalClassArrayAccessFuncs,
+    core::ffi::c_int, ZendSerializeData, ZendUnserializeData,
+    NominalClassName, NominalTraitAlias, NominalTraitPrecedence,
+    NominalFunctionEntry, NominalModuleEntry,
+>;
+
+/// zend_function union, nominal form.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub union NominalFunction {
+    pub type_0: u8,
+    pub quick_arg_flags: u32,
+    pub common: NominalFunctionCommon,
+    pub op_array: NominalOpArray,
+    pub internal_function: NominalInternalFunction,
+}
+
+pub type NominalObjectFreeObj =
+    Option<unsafe extern "C" fn(*mut NominalObject)>;
+pub type NominalObjectDtorObj =
+    Option<unsafe extern "C" fn(*mut NominalObject)>;
+pub type NominalObjectCloneObj =
+    Option<unsafe extern "C" fn(*mut NominalObject) -> *mut NominalObject>;
+pub type NominalObjectCloneObjWith = Option<
+    unsafe extern "C" fn(
+        *mut NominalObject,
+        *const NominalClassEntry,
+        *const NominalArray,
+    ) -> *mut NominalObject,
+>;
+pub type NominalObjectReadProperty = Option<
+    unsafe extern "C" fn(
+        *mut NominalObject,
+        *mut ZendString,
+        core::ffi::c_int,
+        *mut *mut core::ffi::c_void,
+        *mut NominalZval,
+    ) -> *mut NominalZval,
+>;
+pub type NominalObjectWriteProperty = Option<
+    unsafe extern "C" fn(
+        *mut NominalObject,
+        *mut ZendString,
+        *mut NominalZval,
+        *mut *mut core::ffi::c_void,
+    ) -> *mut NominalZval,
+>;
+pub type NominalObjectReadDimension = Option<
+    unsafe extern "C" fn(
+        *mut NominalObject,
+        *mut NominalZval,
+        core::ffi::c_int,
+        *mut NominalZval,
+    ) -> *mut NominalZval,
+>;
+pub type NominalObjectWriteDimension = Option<
+    unsafe extern "C" fn(
+        *mut NominalObject,
+        *mut NominalZval,
+        *mut NominalZval,
+    ),
+>;
+pub type NominalObjectGetPropertyPtrPtr = Option<
+    unsafe extern "C" fn(
+        *mut NominalObject,
+        *mut ZendString,
+        core::ffi::c_int,
+        *mut *mut core::ffi::c_void,
+    ) -> *mut NominalZval,
+>;
+pub type NominalObjectHasProperty = Option<
+    unsafe extern "C" fn(
+        *mut NominalObject,
+        *mut ZendString,
+        core::ffi::c_int,
+        *mut *mut core::ffi::c_void,
+    ) -> core::ffi::c_int,
+>;
+pub type NominalObjectUnsetProperty = Option<
+    unsafe extern "C" fn(
+        *mut NominalObject,
+        *mut ZendString,
+        *mut *mut core::ffi::c_void,
+    ),
+>;
+pub type NominalObjectHasDimension = Option<
+    unsafe extern "C" fn(
+        *mut NominalObject,
+        *mut NominalZval,
+        core::ffi::c_int,
+    ) -> core::ffi::c_int,
+>;
+pub type NominalObjectUnsetDimension = Option<
+    unsafe extern "C" fn(*mut NominalObject, *mut NominalZval),
+>;
+pub type NominalObjectGetProperties =
+    Option<unsafe extern "C" fn(*mut NominalObject) -> *mut NominalArray>;
+pub type NominalObjectGetMethod = Option<
+    unsafe extern "C" fn(
+        *mut *mut NominalObject,
+        *mut ZendString,
+        *const NominalZval,
+    ) -> *mut NominalFunction,
+>;
+pub type NominalObjectGetConstructor =
+    Option<unsafe extern "C" fn(*mut NominalObject) -> *mut NominalFunction>;
+pub type NominalObjectGetClassName =
+    Option<unsafe extern "C" fn(*const NominalObject) -> *mut ZendString>;
+pub type NominalObjectCastObject = Option<
+    unsafe extern "C" fn(
+        *mut NominalObject,
+        *mut NominalZval,
+        core::ffi::c_int,
+    ) -> core::ffi::c_int,
+>;
+pub type NominalObjectCountElements = Option<
+    unsafe extern "C" fn(*mut NominalObject, *mut i64) -> core::ffi::c_int,
+>;
+pub type NominalObjectGetDebugInfo = Option<
+    unsafe extern "C" fn(
+        *mut NominalObject,
+        *mut core::ffi::c_int,
+    ) -> *mut NominalArray,
+>;
+pub type NominalObjectGetClosure = Option<
+    unsafe extern "C" fn(
+        *mut NominalObject,
+        *mut *mut NominalClassEntry,
+        *mut *mut NominalFunction,
+        *mut *mut NominalObject,
+        bool,
+    ) -> core::ffi::c_int,
+>;
+pub type NominalObjectGetGc = Option<
+    unsafe extern "C" fn(
+        *mut NominalObject,
+        *mut *mut NominalZval,
+        *mut core::ffi::c_int,
+    ) -> *mut NominalArray,
+>;
+pub type NominalObjectDoOperation = Option<
+    unsafe extern "C" fn(
+        u8,
+        *mut NominalZval,
+        *mut NominalZval,
+        *mut NominalZval,
+    ) -> core::ffi::c_int,
+>;
+pub type NominalObjectCompare = Option<
+    unsafe extern "C" fn(*mut NominalZval, *mut NominalZval) -> core::ffi::c_int,
+>;
+pub type NominalObjectGetPropertiesFor = Option<
+    unsafe extern "C" fn(*mut NominalObject, core::ffi::c_uint) -> *mut NominalArray,
+>;
+
+/// zend_object_handlers, nominal form.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalHandlers {
+    pub offset: core::ffi::c_int,
+    pub free_obj: NominalObjectFreeObj,
+    pub dtor_obj: NominalObjectDtorObj,
+    pub clone_obj: NominalObjectCloneObj,
+    pub clone_obj_with: NominalObjectCloneObjWith,
+    pub read_property: NominalObjectReadProperty,
+    pub write_property: NominalObjectWriteProperty,
+    pub read_dimension: NominalObjectReadDimension,
+    pub write_dimension: NominalObjectWriteDimension,
+    pub get_property_ptr_ptr: NominalObjectGetPropertyPtrPtr,
+    pub has_property: NominalObjectHasProperty,
+    pub unset_property: NominalObjectUnsetProperty,
+    pub has_dimension: NominalObjectHasDimension,
+    pub unset_dimension: NominalObjectUnsetDimension,
+    pub get_properties: NominalObjectGetProperties,
+    pub get_method: NominalObjectGetMethod,
+    pub get_constructor: NominalObjectGetConstructor,
+    pub get_class_name: NominalObjectGetClassName,
+    pub cast_object: NominalObjectCastObject,
+    pub count_elements: NominalObjectCountElements,
+    pub get_debug_info: NominalObjectGetDebugInfo,
+    pub get_closure: NominalObjectGetClosure,
+    pub get_gc: NominalObjectGetGc,
+    pub do_operation: NominalObjectDoOperation,
+    pub compare: NominalObjectCompare,
+    pub get_properties_for: NominalObjectGetPropertiesFor,
+}
+
+const _: () = {
+    assert!(core::mem::size_of::<NominalZval>() == 16);
+    assert!(core::mem::size_of::<NominalArray>() == 56);
+    assert!(core::mem::size_of::<NominalObject>() == 56);
+    assert!(core::mem::size_of::<NominalHandlers>() == 208);
+    assert!(core::mem::offset_of!(NominalHandlers, free_obj) == 8);
+    assert!(core::mem::size_of::<NominalClassEntry>() == 520);
+    assert!(core::mem::offset_of!(NominalClassEntry, function_table) == 64);
+    assert!(core::mem::offset_of!(NominalClassEntry, info) == 504);
+    assert!(
+        core::mem::size_of::<NominalFunction>()
+            == core::mem::size_of::<NominalOpArray>()
+    );
+};
