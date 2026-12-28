@@ -405,16 +405,8 @@ pub type zend_observer_fcall_begin_handler = php_zend_layout::ZendObserverFcallB
 pub type zend_observer_fcall_handlers = _zend_observer_fcall_handlers;
 pub type _zend_observer_fcall_handlers = php_zend_layout::ZendObserverFcallHandlers<zend_observer_fcall_begin_handler, zend_observer_fcall_end_handler>;
 pub type zend_observer_fcall_init = php_zend_layout::ZendObserverFcallInit<zend_execute_data, zend_observer_fcall_handlers>;
-#[inline(always)]
-unsafe extern "C" fn zend_atomic_bool_store_ex(
-    mut obj: *mut zend_atomic_bool,
-    mut desired: bool,
-) {
-    // Stable equivalent of core::intrinsics::atomic_store_seqcst
-    // (nightly-only); AtomicBool::from_ptr is stable since 1.83.
-    ::core::sync::atomic::AtomicBool::from_ptr(&raw mut (*obj).value)
-        .store(desired, ::core::sync::atomic::Ordering::SeqCst);
-}
+use php_zend_helpers::zend_atomic_bool_store_ex;
+
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_OBJECT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;

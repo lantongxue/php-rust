@@ -323,18 +323,8 @@ unsafe extern "C" fn zend_bitset_excl(mut set: zend_bitset, mut n: uint32_t) {
         & !((1 as ::core::ffi::c_ulong) << (n as zend_ulong & 0x3f as zend_ulong)))
         as zend_ulong;
 }
-#[inline]
-unsafe extern "C" fn zend_bitset_empty(mut set: zend_bitset, mut len: uint32_t) -> bool {
-    let mut i: uint32_t = 0;
-    i = 0 as uint32_t;
-    while i < len {
-        if *set.offset(i as isize) != 0 {
-            return false;
-        }
-        i = i.wrapping_add(1);
-    }
-    return true;
-}
+use php_zend_helpers::zend_bitset_empty;
+
 #[inline]
 unsafe extern "C" fn zend_bitset_first(
     mut set: zend_bitset,

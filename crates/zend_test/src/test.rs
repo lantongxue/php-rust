@@ -1233,16 +1233,8 @@ pub const UINTPTR_MAX: ::core::ffi::c_ulong = 18446744073709551615
     as ::core::ffi::c_ulong;
 pub const RTLD_NEXT: *mut ::core::ffi::c_void = -(1 as ::core::ffi::c_long)
     as *mut ::core::ffi::c_void;
-#[inline(always)]
-unsafe extern "C" fn zend_atomic_bool_store_ex(
-    mut obj: *mut zend_atomic_bool,
-    mut desired: bool,
-) {
-    // Stable equivalent of core::intrinsics::atomic_store_seqcst
-    // (nightly-only); AtomicBool::from_ptr is stable since 1.83.
-    ::core::sync::atomic::AtomicBool::from_ptr(&raw mut (*obj).value)
-        .store(desired, ::core::sync::atomic::Ordering::SeqCst);
-}
+use php_zend_helpers::zend_atomic_bool_store_ex;
+
 pub const _ZEND_TYPE_LIST_BIT: ::core::ffi::c_uint = (1 as ::core::ffi::c_uint)
     << 22 as ::core::ffi::c_int;
 pub const _ZEND_TYPE_INTERSECTION_BIT: ::core::ffi::c_uint = (1 as ::core::ffi::c_uint)
@@ -1441,24 +1433,8 @@ use php_zend_helpers::zend_parse_arg_string;
 
 use php_zend_helpers::zend_parse_arg_path_str;
 
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_iterable(
-    mut arg: *mut zval,
-    mut dest: *mut *mut zval,
-    mut check_null: bool,
-) -> bool {
-    if zend_is_iterable(arg) {
-        *dest = arg;
-        return true;
-    }
-    if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-    {
-        *dest = ::core::ptr::null_mut::<zval>();
-        return true;
-    }
-    return false;
-}
+use php_zend_helpers::zend_parse_arg_iterable;
+
 use php_zend_helpers::zend_parse_arg_array;
 
 use php_zend_helpers::zend_parse_arg_array_ht;

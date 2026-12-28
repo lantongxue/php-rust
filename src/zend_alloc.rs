@@ -784,16 +784,8 @@ pub const ZEND_STR_FILE: _zend_known_string_id = 0;
 use php_zend_helpers::atoll;
 
 pub const SIZE_MAX: ::core::ffi::c_ulong = 18446744073709551615 as ::core::ffi::c_ulong;
-#[inline(always)]
-unsafe extern "C" fn zend_atomic_bool_store_ex(
-    mut obj: *mut zend_atomic_bool,
-    mut desired: bool,
-) {
-    // Stable equivalent of core::intrinsics::atomic_store_seqcst
-    // (nightly-only); AtomicBool::from_ptr is stable since 1.83.
-    ::core::sync::atomic::AtomicBool::from_ptr(&raw mut (*obj).value)
-        .store(desired, ::core::sync::atomic::Ordering::SeqCst);
-}
+use php_zend_helpers::zend_atomic_bool_store_ex;
+
 pub const IS_LONG: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;

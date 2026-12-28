@@ -351,16 +351,8 @@ pub const Z_EXPECTED_BOOL: _zend_expected_type = 2;
 pub const Z_EXPECTED_LONG_OR_NULL: _zend_expected_type = 1;
 pub const Z_EXPECTED_LONG: _zend_expected_type = 0;
 pub type zend_uchar = ::core::ffi::c_uchar;
-#[inline(always)]
-unsafe extern "C" fn zend_atomic_bool_store_ex(
-    mut obj: *mut zend_atomic_bool,
-    mut desired: bool,
-) {
-    // Stable equivalent of core::intrinsics::atomic_store_seqcst
-    // (nightly-only); AtomicBool::from_ptr is stable since 1.83.
-    ::core::sync::atomic::AtomicBool::from_ptr(&raw mut (*obj).value)
-        .store(desired, ::core::sync::atomic::Ordering::SeqCst);
-}
+use php_zend_helpers::zend_atomic_bool_store_ex;
+
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

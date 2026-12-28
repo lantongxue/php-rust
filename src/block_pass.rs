@@ -706,19 +706,8 @@ unsafe extern "C" fn zend_bitset_copy(
         (len as size_t).wrapping_mul(ZEND_BITSET_ELM_SIZE as size_t),
     );
 }
-#[inline]
-unsafe extern "C" fn zend_bitset_union(
-    mut set1: zend_bitset,
-    mut set2: zend_bitset,
-    mut len: uint32_t,
-) {
-    let mut i: uint32_t = 0;
-    i = 0 as uint32_t;
-    while i < len {
-        *set1.offset(i as isize) |= *set2.offset(i as isize);
-        i = i.wrapping_add(1);
-    }
-}
+use php_zend_helpers::zend_bitset_union;
+
 pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;
 #[no_mangle]
 pub unsafe extern "C" fn zend_optimizer_get_persistent_constant(

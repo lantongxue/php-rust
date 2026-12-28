@@ -1009,12 +1009,8 @@ unsafe extern "C" fn zend_ast_create_ex_2(
     (*ast).attr = attr;
     return ast;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_ast_size(mut children: uint32_t) -> size_t {
-    return (8 as size_t).wrapping_add(
-        (::core::mem::size_of::<*mut zend_ast>() as size_t).wrapping_mul(children as size_t),
-    );
-}
+use php_zend_helpers::zend_ast_size;
+
 use php_zend_helpers::zend_ast_is_special;
 
 #[inline(always)]

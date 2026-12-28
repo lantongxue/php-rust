@@ -2128,6 +2128,7 @@ unsafe extern "C" fn zend_vm_init_call_frame(
     (*call).This.u1.type_info = call_info;
     (*call).This.u2.num_args = num_args;
 }
+
 #[inline(always)]
 unsafe extern "C" fn zend_vm_stack_push_call_frame_ex(
     mut used_stack: uint32_t,
@@ -2269,6 +2270,7 @@ unsafe extern "C" fn zend_vm_stack_free_call_frame_ex(
 unsafe extern "C" fn zend_vm_stack_free_call_frame(mut call: *mut zend_execute_data) {
     zend_vm_stack_free_call_frame_ex((*call).This.u1.type_info, call);
 }
+
 #[inline(always)]
 unsafe extern "C" fn zend_vm_stack_extend_call_frame(
     mut call: *mut *mut zend_execute_data,

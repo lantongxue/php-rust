@@ -668,19 +668,8 @@ use php_zend_helpers::zend_get_gc_buffer_use;
 
 use php_zend_helpers::instanceof_function;
 
-#[inline(always)]
-unsafe extern "C" fn zend_vm_init_call_frame(
-    mut call: *mut zend_execute_data,
-    mut call_info: uint32_t,
-    mut func: *mut zend_function,
-    mut num_args: uint32_t,
-    mut object_or_called_scope: *mut ::core::ffi::c_void,
-) {
-    (*call).func = func;
-    (*call).This.value.ptr = object_or_called_scope;
-    (*call).This.u1.type_info = call_info;
-    (*call).This.u2.num_args = num_args;
-}
+use php_zend_helpers::zend_vm_init_call_frame;
+
 #[inline(always)]
 unsafe extern "C" fn zend_vm_stack_push_call_frame_ex(
     mut used_stack: uint32_t,
@@ -711,28 +700,8 @@ unsafe extern "C" fn zend_vm_stack_push_call_frame_ex(
         return call;
     };
 }
-#[inline(always)]
-unsafe extern "C" fn zend_vm_calc_used_stack(
-    mut num_args: uint32_t,
-    mut func: *mut zend_function,
-) -> uint32_t {
-    let mut used_stack: uint32_t = (ZEND_CALL_FRAME_SLOT as uint32_t)
-        .wrapping_add(num_args)
-        .wrapping_add((*func).common.T);
-    if (crate::zend_type_core::value_is_not_one((*func).type_0 as ::core::ffi::c_int)) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
-        used_stack = used_stack.wrapping_add(((*func).op_array.last_var as uint32_t).wrapping_sub(
-            (if (*func).op_array.num_args < num_args {
-                (*func).op_array.num_args
-            } else {
-                num_args
-            }),
-        ));
-    }
-    return (used_stack as usize).wrapping_mul(::core::mem::size_of::<zval>() as usize) as uint32_t;
-}
+use php_zend_helpers::zend_vm_calc_used_stack;
+
 #[inline(always)]
 unsafe extern "C" fn zend_vm_stack_push_call_frame(
     mut call_info: uint32_t,
@@ -781,27 +750,10 @@ unsafe extern "C" fn zend_vm_stack_free_extra_args_ex(
 unsafe extern "C" fn zend_vm_stack_free_extra_args(mut call: *mut zend_execute_data) {
     zend_vm_stack_free_extra_args_ex((*call).This.u1.type_info, call);
 }
-#[inline(always)]
-unsafe extern "C" fn zend_vm_stack_free_call_frame_ex(
-    mut call_info: uint32_t,
-    mut call: *mut zend_execute_data,
-) {
-    if (call_info & ((1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int) as uint32_t != 0)
-    {
-        let mut p: zend_vm_stack = executor_globals.vm_stack;
-        let mut prev: zend_vm_stack = (*p).prev;
-        executor_globals.vm_stack_top = (*prev).top;
-        executor_globals.vm_stack_end = (*prev).end;
-        executor_globals.vm_stack = prev;
-        _efree(p as *mut ::core::ffi::c_void);
-    } else {
-        executor_globals.vm_stack_top = call as *mut zval;
-    };
-}
-#[inline(always)]
-unsafe extern "C" fn zend_vm_stack_free_call_frame(mut call: *mut zend_execute_data) {
-    zend_vm_stack_free_call_frame_ex((*call).This.u1.type_info, call);
-}
+use php_zend_helpers::zend_vm_stack_free_call_frame_ex;
+
+use php_zend_helpers::zend_vm_stack_free_call_frame;
+
 use php_zend_helpers::zend_object_release;
 
 use php_zend_helpers::zend_rethrow_exception;

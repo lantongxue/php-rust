@@ -789,12 +789,8 @@ pub const ZEND_INTERNAL_FUNCTION: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_USER_CLASS: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const ZEND_COMPILE_PRELOAD: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 15 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_ast_size(mut children: uint32_t) -> size_t {
-    return (8 as size_t).wrapping_add(
-        (::core::mem::size_of::<*mut zend_ast>() as size_t).wrapping_mul(children as size_t),
-    );
-}
+use php_zend_helpers::zend_ast_size;
+
 use php_zend_helpers::zend_ast_get_zval;
 
 pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int =
@@ -2949,11 +2945,8 @@ pub unsafe extern "C" fn zend_enum_get_case_cstr(
 }
 use php_zend_helpers::zend_enum_fetch_case_name;
 
-#[inline(always)]
-unsafe extern "C" fn zend_enum_fetch_case_value(mut zobj: *mut zend_object) -> *mut zval {
-    return (&raw mut (*zobj).properties_table as *mut zval).offset(1 as ::core::ffi::c_int as isize)
-        as *mut zval;
-}
+use php_zend_helpers::zend_enum_fetch_case_value;
+
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

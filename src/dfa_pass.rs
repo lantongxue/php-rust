@@ -7835,24 +7835,8 @@ pub const ZEND_DUMP_CFG: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 2 as 
 pub const ZEND_DUMP_SSA: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int;
 use php_zend_helpers::_const_op_type;
 
-#[inline(always)]
-unsafe extern "C" fn get_ssa_var_info(
-    mut ssa: *const zend_ssa,
-    mut ssa_var_num: ::core::ffi::c_int,
-) -> uint32_t {
-    if crate::zend_type_core::ptr_is_present((*ssa).var_info.is_null()) && ssa_var_num >= 0 as ::core::ffi::c_int {
-        return (*(*ssa).var_info.offset(ssa_var_num as isize)).type_0;
-    } else {
-        return (MAY_BE_UNDEF | MAY_BE_RC1) as uint32_t
-            | MAY_BE_RCN as uint32_t
-            | MAY_BE_REF as uint32_t
-            | MAY_BE_INDIRECT as uint32_t
-            | MAY_BE_ANY as uint32_t
-            | MAY_BE_ARRAY_KEY_ANY as uint32_t
-            | MAY_BE_ARRAY_OF_ANY as uint32_t
-            | MAY_BE_ARRAY_OF_REF as uint32_t;
-    };
-}
+use php_zend_helpers::get_ssa_var_info;
+
 #[inline(always)]
 unsafe extern "C" fn _ssa_op1_info(
     mut op_array: *const zend_op_array,

@@ -862,19 +862,8 @@ unsafe extern "C" fn zend_bitset_empty(mut set: zend_bitset, mut len: uint32_t) 
     }
     return true;
 }
-#[inline]
-unsafe extern "C" fn zend_bitset_union(
-    mut set1: zend_bitset,
-    mut set2: zend_bitset,
-    mut len: uint32_t,
-) {
-    let mut i: uint32_t = 0;
-    i = 0 as uint32_t;
-    while i < len {
-        *set1.offset(i as isize) |= *set2.offset(i as isize);
-        i = i.wrapping_add(1);
-    }
-}
+use php_zend_helpers::zend_bitset_union;
+
 #[inline]
 unsafe extern "C" fn zend_bitset_first(
     mut set: zend_bitset,

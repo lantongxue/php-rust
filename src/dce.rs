@@ -552,18 +552,8 @@ unsafe extern "C" fn zend_bitset_excl(mut set: zend_bitset, mut n: uint32_t) {
         & !((1 as ::core::ffi::c_ulong) << (n as zend_ulong & 0x3f as zend_ulong)))
         as zend_ulong;
 }
-#[inline]
-unsafe extern "C" fn zend_bitset_empty(mut set: zend_bitset, mut len: uint32_t) -> bool {
-    let mut i: uint32_t = 0;
-    i = 0 as uint32_t;
-    while i < len {
-        if *set.offset(i as isize) != 0 {
-            return false;
-        }
-        i = i.wrapping_add(1);
-    }
-    return true;
-}
+use php_zend_helpers::zend_bitset_empty;
+
 #[inline]
 unsafe extern "C" fn zend_bitset_first(
     mut set: zend_bitset,
@@ -601,24 +591,8 @@ pub const MAY_HAVE_DTOR: ::core::ffi::c_int = MAY_BE_OBJECT
     | MAY_BE_ARRAY_OF_RESOURCE;
 use php_zend_helpers::_const_op_type;
 
-#[inline(always)]
-unsafe extern "C" fn get_ssa_var_info(
-    mut ssa: *const zend_ssa,
-    mut ssa_var_num: ::core::ffi::c_int,
-) -> uint32_t {
-    if crate::zend_type_core::ptr_is_present((*ssa).var_info.is_null()) && ssa_var_num >= 0 as ::core::ffi::c_int {
-        return (*(*ssa).var_info.offset(ssa_var_num as isize)).type_0;
-    } else {
-        return (MAY_BE_UNDEF | MAY_BE_RC1) as uint32_t
-            | MAY_BE_RCN as uint32_t
-            | MAY_BE_REF as uint32_t
-            | MAY_BE_INDIRECT as uint32_t
-            | MAY_BE_ANY as uint32_t
-            | MAY_BE_ARRAY_KEY_ANY as uint32_t
-            | MAY_BE_ARRAY_OF_ANY as uint32_t
-            | MAY_BE_ARRAY_OF_REF as uint32_t;
-    };
-}
+use php_zend_helpers::get_ssa_var_info;
+
 #[inline(always)]
 unsafe extern "C" fn _ssa_op1_info(
     mut op_array: *const zend_op_array,

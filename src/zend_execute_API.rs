@@ -983,19 +983,8 @@ pub const SYMTABLE_CACHE_SIZE: ::core::ffi::c_int = 32 as ::core::ffi::c_int;
 pub const EG_FLAGS_INITIAL: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const EG_FLAGS_IN_RESOURCE_SHUTDOWN: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_vm_init_call_frame(
-    mut call: *mut zend_execute_data,
-    mut call_info: uint32_t,
-    mut func: *mut zend_function,
-    mut num_args: uint32_t,
-    mut object_or_called_scope: *mut ::core::ffi::c_void,
-) {
-    (*call).func = func;
-    (*call).This.value.ptr = object_or_called_scope;
-    (*call).This.u1.type_info = call_info;
-    (*call).This.u2.num_args = num_args;
-}
+use php_zend_helpers::zend_vm_init_call_frame;
+
 #[inline(always)]
 unsafe extern "C" fn zend_vm_stack_push_call_frame_ex(
     mut used_stack: uint32_t,
@@ -1104,10 +1093,8 @@ unsafe extern "C" fn zend_vm_stack_free_call_frame_ex(
         executor_globals.vm_stack_top = call as *mut zval;
     };
 }
-#[inline(always)]
-unsafe extern "C" fn zend_vm_stack_free_call_frame(mut call: *mut zend_execute_data) {
-    zend_vm_stack_free_call_frame_ex((*call).This.u1.type_info, call);
-}
+use php_zend_helpers::zend_vm_stack_free_call_frame;
+
 #[inline(always)]
 unsafe extern "C" fn zend_vm_stack_extend_call_frame(
     mut call: *mut *mut zend_execute_data,

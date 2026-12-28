@@ -358,28 +358,8 @@ use php_zend_helpers::zend_arena_checkpoint;
 
 use php_zend_helpers::zend_arena_release;
 
-#[inline(always)]
-unsafe extern "C" fn zend_vm_calc_used_stack(
-    mut num_args: uint32_t,
-    mut func: *mut zend_function,
-) -> uint32_t {
-    let mut used_stack: uint32_t = (ZEND_CALL_FRAME_SLOT as uint32_t)
-        .wrapping_add(num_args)
-        .wrapping_add((*func).common.T);
-    if (crate::zend_type_core::value_is_not_one((*func).type_0 as ::core::ffi::c_int)) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
-        used_stack = used_stack.wrapping_add(((*func).op_array.last_var as uint32_t).wrapping_sub(
-            (if (*func).op_array.num_args < num_args {
-                (*func).op_array.num_args
-            } else {
-                num_args
-            }),
-        ));
-    }
-    return (used_stack as usize).wrapping_mul(::core::mem::size_of::<zval>() as usize) as uint32_t;
-}
+use php_zend_helpers::zend_vm_calc_used_stack;
+
 pub const ZEND_OPTIMIZER_PASS_16: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 15 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

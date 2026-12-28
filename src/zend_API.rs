@@ -1342,49 +1342,10 @@ unsafe extern "C" fn zend_hash_index_find_deref(
     }
     return zv;
 }
-#[inline(always)]
-unsafe extern "C" fn _zend_hash_append_ptr_ex(
-    mut ht: *mut HashTable,
-    mut key: *mut zend_string,
-    mut ptr: *mut ::core::ffi::c_void,
-    mut key_guaranteed_interned: bool,
-) -> *mut zval {
-    let fresh0 = (*ht).nNumUsed;
-    (*ht).nNumUsed = (*ht).nNumUsed.wrapping_add(1);
-    let mut idx: uint32_t = fresh0;
-    let mut nIndex: uint32_t = 0;
-    let mut p: *mut Bucket = (*ht).c2rust_unnamed.arData.offset(idx as isize);
-    (*p).val.value.ptr = ptr;
-    (*p).val.u1.type_info = IS_PTR as uint32_t;
-    if !key_guaranteed_interned
-        && crate::zend_type_core::flags_are_clear(zval_gc_flags((*key).gc.u.type_info), IS_STR_INTERNED as uint32_t)
-    {
-        (*ht).u.flags &= !HASH_FLAG_STATIC_KEYS as uint32_t;
-        zend_string_addref(key);
-        zend_string_hash_val(key);
-    }
-    (*p).key = key as *mut zend_string;
-    (*p).h = (*key).h;
-    nIndex = (*p).h as uint32_t | (*ht).nTableMask;
-    (*p).val.u2.next = *(*ht)
-        .c2rust_unnamed
-        .arHash
-        .offset(nIndex as int32_t as isize);
-    *(*ht)
-        .c2rust_unnamed
-        .arHash
-        .offset(nIndex as int32_t as isize) = idx;
-    (*ht).nNumOfElements = (*ht).nNumOfElements.wrapping_add(1);
-    return &raw mut (*p).val;
-}
-#[inline(always)]
-unsafe extern "C" fn _zend_hash_append_ptr(
-    mut ht: *mut HashTable,
-    mut key: *mut zend_string,
-    mut ptr: *mut ::core::ffi::c_void,
-) -> *mut zval {
-    return _zend_hash_append_ptr_ex(ht, key, ptr, false);
-}
+use php_zend_helpers::_zend_hash_append_ptr_ex;
+
+use php_zend_helpers::_zend_hash_append_ptr;
+
 use php_zend_helpers::i_zval_ptr_dtor;
 
 use php_zend_helpers::zval_ptr_dtor_str;
