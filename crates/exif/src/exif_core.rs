@@ -59,6 +59,18 @@ pub fn ifd_get_double(b: &[u8; 8]) -> f64 {
     f64::from_bits(ifd_get64u(b, false))
 }
 
+/// php_tiff_bytes_per_format: TIFF field type 0..=13 byte
+/// width (0 unused, 13 IFD); callers bounds-check format
+/// against NUM_FORMATS first, out-of-range yields 0.
+pub fn tiff_bytes_per_format(format: i32) -> i32 {
+    const TABLE: [i32; 14] = [0, 1, 1, 2, 4, 8, 1, 1, 2, 4, 8, 4, 8, 1];
+    if (0..14).contains(&format) {
+        TABLE[format as usize]
+    } else {
+        0
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -78,5 +90,13 @@ mod tests {
         assert_eq!(ifd_set32u(0x01020304, false), [4, 3, 2, 1]);
         assert_eq!(ifd_get_float(&1.5f32.to_le_bytes()), 1.5);
         assert_eq!(ifd_get_double(&1.5f64.to_le_bytes()), 1.5);
+        assert_eq!(tiff_bytes_per_format(0), 0);
+        assert_eq!(tiff_bytes_per_format(1), 1);
+        assert_eq!(tiff_bytes_per_format(3), 2);
+        assert_eq!(tiff_bytes_per_format(5), 8);
+        assert_eq!(tiff_bytes_per_format(11), 4);
+        assert_eq!(tiff_bytes_per_format(13), 1);
+        assert_eq!(tiff_bytes_per_format(14), 0);
+        assert_eq!(tiff_bytes_per_format(-1), 0);
     }
 }

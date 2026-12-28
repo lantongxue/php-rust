@@ -1293,22 +1293,6 @@ static mut EXIF_ERROR_THUMBEOF: *const ::core::ffi::c_char = b"Thumbnail goes IF
     as *const u8 as *const ::core::ffi::c_char;
 static mut EXIF_ERROR_FSREALLOC: *const ::core::ffi::c_char = b"Illegal reallocating of undefined file section\0"
     as *const u8 as *const ::core::ffi::c_char;
-static php_tiff_bytes_per_format: [::core::ffi::c_int; 14] = [
-    0 as ::core::ffi::c_int,
-    1 as ::core::ffi::c_int,
-    1 as ::core::ffi::c_int,
-    2 as ::core::ffi::c_int,
-    4 as ::core::ffi::c_int,
-    8 as ::core::ffi::c_int,
-    1 as ::core::ffi::c_int,
-    1 as ::core::ffi::c_int,
-    2 as ::core::ffi::c_int,
-    4 as ::core::ffi::c_int,
-    8 as ::core::ffi::c_int,
-    4 as ::core::ffi::c_int,
-    8 as ::core::ffi::c_int,
-    1 as ::core::ffi::c_int,
-];
 pub const NUM_FORMATS: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
 pub const TAG_FMT_BYTE: ::core::ffi::c_int = 1;
 pub const TAG_FMT_STRING: ::core::ffi::c_int = 2;
@@ -6084,7 +6068,7 @@ unsafe extern "C" fn exif_iif_add_value(
                     if ((vptr_end as *mut ::core::ffi::c_char)
                         .offset_from(vptr as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long)
-                        < php_tiff_bytes_per_format[format as usize]
+                        < crate::exif_core::tiff_bytes_per_format(format)
                             as ::core::ffi::c_long
                     {
                         exif_error_docref(
@@ -6150,7 +6134,7 @@ unsafe extern "C" fn exif_iif_add_value(
                         }
                         idex = idex.wrapping_add(1);
                         vptr = (vptr as *mut ::core::ffi::c_char)
-                            .offset(php_tiff_bytes_per_format[format as usize] as isize)
+                            .offset(crate::exif_core::tiff_bytes_per_format(format) as isize)
                             as *mut ::core::ffi::c_void;
                     }
                 }
@@ -6822,7 +6806,7 @@ unsafe fn exif_ifd_make_value(
     let mut info_value: *mut image_info_value = ::core::ptr::null_mut::<
         image_info_value,
     >();
-    byte_count = (php_tiff_bytes_per_format[(*info_data).format as usize]
+    byte_count = (crate::exif_core::tiff_bytes_per_format((*info_data).format as i32)
         as ::core::ffi::c_uint)
         .wrapping_mul((*info_data).length) as size_t;
     value_ptr = _safe_emalloc(
@@ -6967,7 +6951,7 @@ unsafe fn exif_thumbnail_build(mut ImageInfo: *mut image_info_type) {
             i = 0 as ::core::ffi::c_int;
             while i < (*info_list).count {
                 info_data = (*info_list).list.offset(i as isize) as *mut image_info_data;
-                byte_count = (php_tiff_bytes_per_format[(*info_data).format as usize]
+                byte_count = (crate::exif_core::tiff_bytes_per_format((*info_data).format as i32)
                     as ::core::ffi::c_uint)
                     .wrapping_mul((*info_data).length) as ::core::ffi::c_int;
                 if byte_count > 4 as ::core::ffi::c_int {
@@ -7018,7 +7002,7 @@ unsafe fn exif_thumbnail_build(mut ImageInfo: *mut image_info_type) {
             i = 0 as ::core::ffi::c_int;
             while i < (*info_list).count {
                 info_data = (*info_list).list.offset(i as isize) as *mut image_info_data;
-                byte_count = (php_tiff_bytes_per_format[(*info_data).format as usize]
+                byte_count = (crate::exif_core::tiff_bytes_per_format((*info_data).format as i32)
                     as ::core::ffi::c_uint)
                     .wrapping_mul((*info_data).length) as ::core::ffi::c_int;
                 if (*info_data).tag as ::core::ffi::c_int == TAG_STRIP_OFFSETS
@@ -7597,7 +7581,7 @@ unsafe fn exif_process_IFD_TAG_impl(
         format = TAG_FMT_BYTE as ::core::ffi::c_uint;
     }
     byte_count_signed = components as int64_t
-        * php_tiff_bytes_per_format[format as usize] as int64_t;
+        * crate::exif_core::tiff_bytes_per_format(format as i32) as int64_t;
     if php_zend_type_core::value_is_negative(byte_count_signed) || byte_count_signed > INT32_MAX as int64_t {
         exif_error_docref(
             b"exif_read_data#error_ifd\0" as *const u8 as *const ::core::ffi::c_char,
@@ -9033,7 +9017,7 @@ unsafe fn exif_process_IFD_in_TIFF_impl(
                         (*ImageInfo).motorola_intel,
                     )
                     .wrapping_mul(
-                        php_tiff_bytes_per_format[entry_type as usize]
+                        crate::exif_core::tiff_bytes_per_format(entry_type)
                             as ::core::ffi::c_uint,
                     ) as size_t;
                 if entry_length <= 4 as size_t {

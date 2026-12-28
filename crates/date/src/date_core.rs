@@ -159,7 +159,7 @@ pub fn idate_value(
         b'Y' => y,
         b'o' => isoyear,
         b'B' => {
-            let mut v = ((sse - (sse % 86400 + 3600)) * 10) as i32;
+            let mut v = ((sse % 86400 + 3600) * 10) as i32;
             if v < 0 {
                 v += 864000;
             }
@@ -253,6 +253,6 @@ mod tests {
         assert_eq!(f(b'x'), -1);
         assert_eq!(idate_value(b'L', 1, 1, 2024, 0, 0, 0, 1, 1, 0, 1, 2024, 31, 0, 0, 0), 1);
         assert_eq!(idate_value(b'g', 1, 1, 2024, 0, 0, 0, 1, 1, 0, 1, 2024, 31, 0, 0, 0), 12);
-        assert_eq!(idate_value(b'B', 1, 1, 1970, 0, 0, 0, 4, 4, 0, 1, 1970, 31, 0, 0, 0), 958);
+        assert_eq!(idate_value(b'B', 1, 1, 1970, 0, 0, 0, 4, 4, 0, 1, 1970, 31, 0, 0, 0), 41);
     }
 }
