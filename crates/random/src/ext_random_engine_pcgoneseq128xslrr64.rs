@@ -310,15 +310,15 @@ use php_zend_helpers::zend_hash_num_elements;
 use php_zend_helpers::php_random_bytes_throw;
 
 #[inline]
-unsafe extern "C" fn php_random_uint128_hi(mut num: php_random_uint128_t) -> uint64_t {
+extern "C" fn php_random_uint128_hi(mut num: php_random_uint128_t) -> uint64_t {
     return (num >> 64 as ::core::ffi::c_int) as uint64_t;
 }
 #[inline]
-unsafe extern "C" fn php_random_uint128_lo(mut num: php_random_uint128_t) -> uint64_t {
+extern "C" fn php_random_uint128_lo(mut num: php_random_uint128_t) -> uint64_t {
     return num as uint64_t;
 }
 #[inline]
-unsafe extern "C" fn php_random_uint128_constant(
+extern "C" fn php_random_uint128_constant(
     mut hi: uint64_t,
     mut lo: uint64_t,
 ) -> php_random_uint128_t {
@@ -328,21 +328,21 @@ unsafe extern "C" fn php_random_uint128_constant(
     return r;
 }
 #[inline]
-unsafe extern "C" fn php_random_uint128_add(
+extern "C" fn php_random_uint128_add(
     mut num1: php_random_uint128_t,
     mut num2: php_random_uint128_t,
 ) -> php_random_uint128_t {
     return num1.wrapping_add(num2);
 }
 #[inline]
-unsafe extern "C" fn php_random_uint128_multiply(
+extern "C" fn php_random_uint128_multiply(
     mut num1: php_random_uint128_t,
     mut num2: php_random_uint128_t,
 ) -> php_random_uint128_t {
     return num1.wrapping_mul(num2);
 }
 #[inline]
-unsafe extern "C" fn php_random_pcgoneseq128xslrr64_rotr64(
+extern "C" fn php_random_pcgoneseq128xslrr64_rotr64(
     mut num: php_random_uint128_t,
 ) -> uint64_t {
     let v: uint64_t = (num >> 64 as ::core::ffi::c_uint) as uint64_t ^ num as uint64_t;

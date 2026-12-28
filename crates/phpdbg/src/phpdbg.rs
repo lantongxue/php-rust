@@ -2075,7 +2075,7 @@ pub unsafe extern "C" fn zif_phpdbg_start_oplog(
     (*phpdbg_globals.oplog_cur).next = ::core::ptr::null_mut::<phpdbg_oplog_entry>();
 }
 #[inline(always)]
-unsafe extern "C" fn phpdbg_is_ignored_opcode(mut opcode: uint8_t) -> bool {
+extern "C" fn phpdbg_is_ignored_opcode(mut opcode: uint8_t) -> bool {
     return opcode as ::core::ffi::c_int == ZEND_NOP
         || opcode as ::core::ffi::c_int == ZEND_OP_DATA
         || opcode as ::core::ffi::c_int == ZEND_FE_FREE
@@ -2720,22 +2720,22 @@ unsafe extern "C" fn php_sapi_phpdbg_module_startup(
     phpdbg_booted = true;
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_sapi_phpdbg_read_cookies() -> *mut ::core::ffi::c_char {
+extern "C" fn php_sapi_phpdbg_read_cookies() -> *mut ::core::ffi::c_char {
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
-unsafe extern "C" fn php_sapi_phpdbg_header_handler(
+extern "C" fn php_sapi_phpdbg_header_handler(
     mut h: *mut sapi_header_struct,
     mut op: sapi_header_op_enum,
     mut s: *mut sapi_headers_struct,
 ) -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_sapi_phpdbg_send_headers(
+extern "C" fn php_sapi_phpdbg_send_headers(
     mut sapi_headers: *mut sapi_headers_struct,
 ) -> ::core::ffi::c_int {
     return SAPI_HEADER_SENT_SUCCESSFULLY;
 }
-unsafe extern "C" fn php_sapi_phpdbg_send_header(
+extern "C" fn php_sapi_phpdbg_send_header(
     mut sapi_header: *mut sapi_header_struct,
     mut server_context: *mut ::core::ffi::c_void,
 ) {}
@@ -2799,7 +2799,7 @@ unsafe extern "C" fn php_sapi_phpdbg_log_message(
         fprintf(stdout, b"%s\n\0" as *const u8 as *const ::core::ffi::c_char, message);
     };
 }
-unsafe extern "C" fn php_sapi_phpdbg_activate() -> ::core::ffi::c_int {
+extern "C" fn php_sapi_phpdbg_activate() -> ::core::ffi::c_int {
     return SUCCESS as ::core::ffi::c_int;
 }
 unsafe extern "C" fn php_sapi_phpdbg_deactivate() -> ::core::ffi::c_int {

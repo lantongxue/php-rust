@@ -758,7 +758,7 @@ pub const SQLBINARY: ::core::ffi::c_int = SYBBINARY_0;
 pub const SQLVARBINARY: ::core::ffi::c_int = SYBVARBINARY_0;
 pub const SQLUNIQUE: ::core::ffi::c_int = 36 as ::core::ffi::c_int;
 pub const DATETIME_MAX_LEN: ::core::ffi::c_int = 63 as ::core::ffi::c_int;
-unsafe extern "C" fn pdo_dblib_get_field_name(
+extern "C" fn pdo_dblib_get_field_name(
     mut type_0: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
     match type_0 {

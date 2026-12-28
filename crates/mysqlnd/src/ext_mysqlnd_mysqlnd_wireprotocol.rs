@@ -1718,7 +1718,7 @@ pub unsafe extern "C" fn php_mysqlnd_net_store_length(
     return packet.offset(8 as ::core::ffi::c_int as isize);
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_mysqlnd_net_store_length_size(mut length: uint64_t) -> size_t {
+pub extern "C" fn php_mysqlnd_net_store_length_size(mut length: uint64_t) -> size_t {
     if length < 251 as ::core::ffi::c_longlong as uint64_t {
         return 1 as size_t;
     }

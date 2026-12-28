@@ -2693,7 +2693,7 @@ pub unsafe extern "C" fn ps_delete_redis(
     }) as zend_result;
 }
 #[no_mangle]
-pub unsafe extern "C" fn ps_gc_redis(
+pub extern "C" fn ps_gc_redis(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut maxlifetime: zend_long,
     mut nrdels: *mut zend_long,
@@ -3403,7 +3403,7 @@ pub unsafe extern "C" fn ps_close_rediscluster(
     return SUCCESS;
 }
 #[no_mangle]
-pub unsafe extern "C" fn ps_gc_rediscluster(
+pub extern "C" fn ps_gc_rediscluster(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut maxlifetime: zend_long,
     mut nrdels: *mut zend_long,

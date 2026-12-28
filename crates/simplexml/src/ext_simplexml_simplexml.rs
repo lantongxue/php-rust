@@ -3184,7 +3184,7 @@ unsafe extern "C" fn sxe_objects_compare(
     }
     return ZEND_UNCOMPARABLE;
 }
-unsafe extern "C" fn sxe_get_object_type_name(
+extern "C" fn sxe_get_object_type_name(
     mut type_0: xmlXPathObjectType,
 ) -> *const ::core::ffi::c_char {
     match type_0 as ::core::ffi::c_uint {

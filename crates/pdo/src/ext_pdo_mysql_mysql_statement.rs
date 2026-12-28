@@ -1338,13 +1338,13 @@ pub const UNIQUE_KEY_FLAG: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const MULTIPLE_KEY_FLAG: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const BLOB_FLAG: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn PDO_DBG_INF(mut msg: *mut ::core::ffi::c_char) {}
+extern "C" fn PDO_DBG_INF(mut msg: *mut ::core::ffi::c_char) {}
 #[inline]
-unsafe extern "C" fn PDO_DBG_ERR(mut msg: *mut ::core::ffi::c_char) {}
+extern "C" fn PDO_DBG_ERR(mut msg: *mut ::core::ffi::c_char) {}
 #[inline]
 unsafe extern "C" fn PDO_DBG_INF_FMT(mut format: *mut ::core::ffi::c_char, mut args: ...) {}
 #[inline]
-unsafe extern "C" fn PDO_DBG_ENTER(mut func_name: *mut ::core::ffi::c_char) {}
+extern "C" fn PDO_DBG_ENTER(mut func_name: *mut ::core::ffi::c_char) {}
 unsafe extern "C" fn pdo_mysql_free_result(mut S: *mut pdo_mysql_stmt) {
     if php_zend_type_core::ptr_is_present((*S).result.is_null()) {
         if php_zend_type_core::ptr_is_present((*S).current_row.is_null()) {
@@ -2026,7 +2026,7 @@ unsafe extern "C" fn pdo_mysql_stmt_get_col(
     }
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn type_to_name_native(
+extern "C" fn type_to_name_native(
     mut type_0: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
     match type_0 {

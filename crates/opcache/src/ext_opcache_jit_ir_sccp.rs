@@ -59,7 +59,7 @@ unsafe fn set_val_u64(insn: *mut ir_insn, v: u64) {
     (*insn).op3 = (v >> 32) as u32 as ir_ref;
 }
 /// insn->ops pointer (ops[0] is the optx slot).
-unsafe fn ops_ptr(insn: *const ir_insn) -> *mut ir_ref {
+fn ops_ptr(insn: *const ir_insn) -> *mut ir_ref {
     insn as *mut ir_ref
 }
 unsafe fn use_count(ctx: *const ir_ctx, ref_: ir_ref) -> ir_ref {

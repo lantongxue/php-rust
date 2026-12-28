@@ -1495,11 +1495,11 @@ pub const CLIENT_SSL_DONT_VERIFY_SERVER_CERT: ::core::ffi::c_int = CLIENT_ODBC;
 pub const CLIENT_SSL_VERIFY_SERVER_CERT: ::core::ffi::c_ulong =
     (1 as ::core::ffi::c_ulong) << 30 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn PDO_DBG_INF(mut msg: *mut ::core::ffi::c_char) {}
+extern "C" fn PDO_DBG_INF(mut msg: *mut ::core::ffi::c_char) {}
 #[inline]
 unsafe extern "C" fn PDO_DBG_INF_FMT(mut format: *mut ::core::ffi::c_char, mut args: ...) {}
 #[inline]
-unsafe extern "C" fn PDO_DBG_ENTER(mut func_name: *mut ::core::ffi::c_char) {}
+extern "C" fn PDO_DBG_ENTER(mut func_name: *mut ::core::ffi::c_char) {}
 #[no_mangle]
 pub unsafe extern "C" fn _pdo_mysql_error(
     mut dbh: *mut pdo_dbh_t,

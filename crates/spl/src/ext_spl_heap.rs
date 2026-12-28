@@ -2269,7 +2269,7 @@ unsafe extern "C" fn spl_heap_it_dtor(mut iter: *mut zend_object_iterator) {
     zend_user_it_invalidate_current(iter);
     zval_ptr_dtor(&raw mut (*iter).data);
 }
-unsafe extern "C" fn spl_heap_it_rewind(mut iter: *mut zend_object_iterator) {}
+extern "C" fn spl_heap_it_rewind(mut iter: *mut zend_object_iterator) {}
 unsafe extern "C" fn spl_heap_it_valid(mut iter: *mut zend_object_iterator) -> zend_result {
     return (if (*(*spl_heap_from_obj((*iter).data.value.obj as *mut zend_object)).heap).count
         != 0 as size_t

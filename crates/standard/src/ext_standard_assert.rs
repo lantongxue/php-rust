@@ -612,7 +612,7 @@ pub static mut assertion_error_ce: *mut zend_class_entry =
 pub const ZEND_INI_STAGE_ASSERT_OPTIONS: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn php_must_emit_ini_deprecation(mut stage: ::core::ffi::c_int) -> bool {
+extern "C" fn php_must_emit_ini_deprecation(mut stage: ::core::ffi::c_int) -> bool {
     return stage != ZEND_INI_STAGE_DEACTIVATE
         && stage != ZEND_INI_STAGE_SHUTDOWN
         && stage != ZEND_INI_STAGE_ASSERT_OPTIONS;

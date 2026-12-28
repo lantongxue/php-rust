@@ -19,7 +19,7 @@ extern "C" {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn ir_consistency_check() {
+pub extern "C" fn ir_consistency_check() {
     debug_assert!(php_zend_type_core::value_is_zero(IR_UNUSED));
     debug_assert!(php_zend_type_core::value_is_zero(IR_NOP));
 

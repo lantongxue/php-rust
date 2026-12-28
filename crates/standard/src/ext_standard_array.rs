@@ -1345,7 +1345,7 @@ pub unsafe extern "C" fn zm_startup_array(
     return SUCCESS;
 }
 #[no_mangle]
-pub unsafe extern "C" fn zm_shutdown_array(
+pub extern "C" fn zm_shutdown_array(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -2200,7 +2200,7 @@ unsafe extern "C" fn php_array_reverse_natural_case_compare(
     }
     return stable_sort_fallback(a, b);
 }
-unsafe extern "C" fn php_get_key_compare_func(
+extern "C" fn php_get_key_compare_func(
     mut sort_type: zend_long,
     mut reverse: ::core::ffi::c_int,
 ) -> bucket_compare_func_t {
@@ -2296,7 +2296,7 @@ unsafe extern "C" fn php_get_key_compare_func(
         }
     };
 }
-unsafe extern "C" fn php_get_data_compare_func(
+extern "C" fn php_get_data_compare_func(
     mut sort_type: zend_long,
     mut reverse: ::core::ffi::c_int,
 ) -> bucket_compare_func_t {
@@ -2392,7 +2392,7 @@ unsafe extern "C" fn php_get_data_compare_func(
         }
     };
 }
-unsafe extern "C" fn php_get_data_compare_func_unstable(
+extern "C" fn php_get_data_compare_func_unstable(
     mut sort_type: zend_long,
     mut reverse: ::core::ffi::c_int,
 ) -> bucket_compare_func_t {

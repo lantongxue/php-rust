@@ -690,7 +690,7 @@ unsafe extern "C" fn phar_tar_number(
     }
     return num;
 }
-unsafe extern "C" fn phar_tar_type_has_data(mut typeflag: ::core::ffi::c_char) -> bool {
+extern "C" fn phar_tar_type_has_data(mut typeflag: ::core::ffi::c_char) -> bool {
     match typeflag as ::core::ffi::c_int {
         TAR_LINK | TAR_SYMLINK | TAR_CHAR | TAR_BLOCK | TAR_DIR | TAR_FIFO => {
             return false_0 != 0;

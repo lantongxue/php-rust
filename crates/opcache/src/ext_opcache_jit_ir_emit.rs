@@ -30382,7 +30382,7 @@ pub unsafe fn ir_emit_load_params(ctx: *mut ir_ctx)
 }
 
 /// ir_get_free_reg (ir_emit_x86.h:29853-29863).
-pub unsafe fn ir_get_free_reg(type_: ir_type, mut available: ir_regset) -> ir_reg
+pub fn ir_get_free_reg(type_: ir_type, mut available: ir_regset) -> ir_reg
 {
     if ir_is_type_int(type_ as u8) {
         available &= ir_regset_gp();

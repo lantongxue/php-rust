@@ -782,7 +782,7 @@ pub unsafe extern "C" fn zend_shared_alloc(mut size: size_t) -> *mut ::core::ffi
     return NULL_0;
 }
 #[inline(always)]
-unsafe extern "C" fn zend_rotr3(mut key: zend_ulong) -> zend_ulong {
+extern "C" fn zend_rotr3(mut key: zend_ulong) -> zend_ulong {
     return key >> 3 as ::core::ffi::c_int
         | key
             << (::core::mem::size_of::<zend_ulong>() as usize)

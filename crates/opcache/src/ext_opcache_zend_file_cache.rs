@@ -567,7 +567,7 @@ use php_zend_helpers::zend_atomic_load_acquire_uintptr;
 use php_zend_helpers::zend_accel_hash_load_data;
 
 #[inline(always)]
-unsafe extern "C" fn zend_accel_hash_indirect_target(
+extern "C" fn zend_accel_hash_indirect_target(
     mut data: uintptr_t,
 ) -> *mut zend_accel_hash_entry {
     debug_assert!(php_zend_type_core::flags_any_set(data, ZEND_ACCEL_HASH_INDIRECT));
@@ -693,7 +693,7 @@ use php_zend_helpers::zend_ast_is_list;
 use php_zend_helpers::zend_ast_get_list;
 
 #[inline(always)]
-unsafe extern "C" fn zend_ast_get_op_array(mut ast: *mut zend_ast) -> *mut zend_ast_op_array {
+extern "C" fn zend_ast_get_op_array(mut ast: *mut zend_ast) -> *mut zend_ast_op_array {
     return ast as *mut zend_ast_op_array;
 }
 use php_zend_helpers::zend_ast_get_num_children;

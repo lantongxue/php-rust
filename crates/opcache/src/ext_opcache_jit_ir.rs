@@ -1547,7 +1547,7 @@ pub unsafe extern "C" fn ir_mem_unprotect(ptr: *mut c_void, size: usize) -> c_in
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn ir_mem_flush(ptr: *mut c_void, size: usize) -> c_int {
+pub extern "C" fn ir_mem_flush(ptr: *mut c_void, size: usize) -> c_int {
     // __builtin___clear_cache(ptr, ptr + size) on x86_64 is a
     // no-op (coherent icache); core::arch::x86_64::_mm_mfence
     // would be stronger than C. Keep the exact C semantics:
@@ -1804,7 +1804,7 @@ pub unsafe extern "C" fn ir_binding_find(ctx: *const ir_ctx, ref_: ir_ref) -> ir
 
 /// ir_reg_name (ir_x86.dasc:944-965).
 #[no_mangle]
-pub unsafe extern "C" fn ir_reg_name(reg: i8, mut type_: ir_type) -> *const c_char {
+pub extern "C" fn ir_reg_name(reg: i8, mut type_: ir_type) -> *const c_char {
     if reg >= IR_REG_NUM {
         debug_assert!(
             (reg as u8 as usize)
@@ -2275,7 +2275,7 @@ ir_const_typed!(ir_const_char, c_char, IR_CHAR, |c: c_char| c as i64 as u64);
 ir_const_typed!(ir_const_double, f64, IR_DOUBLE, |c: f64| c.to_bits());
 
 #[no_mangle]
-pub unsafe extern "C" fn ir_const_bool(ctx: *mut ir_ctx, c: bool) -> ir_ref {
+pub extern "C" fn ir_const_bool(ctx: *mut ir_ctx, c: bool) -> ir_ref {
     let _ = ctx;
     if c { IR_TRUE } else { IR_FALSE }
 }

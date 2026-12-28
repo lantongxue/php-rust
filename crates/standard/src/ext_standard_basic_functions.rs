@@ -2996,11 +2996,11 @@ unsafe extern "C" fn basic_globals_dtor(mut basic_globals_p: *mut php_basic_glob
     zend_hash_destroy(&raw mut (*basic_globals_p).url_adapt_output_hosts_ht);
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_get_nan() -> ::core::ffi::c_double {
+pub extern "C" fn php_get_nan() -> ::core::ffi::c_double {
     return ::core::f32::NAN as ::core::ffi::c_double;
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_get_inf() -> ::core::ffi::c_double {
+pub extern "C" fn php_get_inf() -> ::core::ffi::c_double {
     return ::core::f32::INFINITY as ::core::ffi::c_double;
 }
 #[no_mangle]

@@ -2279,7 +2279,7 @@ unsafe extern "C" fn pgsql_stmt_get_column_meta(
     );
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn pdo_pgsql_stmt_cursor_closer(
+extern "C" fn pdo_pgsql_stmt_cursor_closer(
     mut stmt: *mut pdo_stmt_t,
 ) -> ::core::ffi::c_int {
     return 1 as ::core::ffi::c_int;

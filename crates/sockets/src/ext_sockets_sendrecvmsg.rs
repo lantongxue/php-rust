@@ -1163,7 +1163,7 @@ pub unsafe extern "C" fn php_do_getsockopt_ipv6_rfc3542(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_socket_sendrecvmsg_init(
+pub extern "C" fn php_socket_sendrecvmsg_init(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) {}

@@ -437,7 +437,7 @@ unsafe extern "C" fn zend_mm_mem_alloc(
     });
     return NULL;
 }
-unsafe extern "C" fn zend_mm_mem_free(
+extern "C" fn zend_mm_mem_free(
     mut storage: *mut zend_mm_storage,
     mut ptr: *mut ::core::ffi::c_void,
     mut size: size_t,

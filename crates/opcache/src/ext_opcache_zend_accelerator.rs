@@ -1008,7 +1008,7 @@ use php_zend_helpers::zend_atomic_load_acquire_uintptr;
 use php_zend_helpers::zend_accel_hash_load_data;
 
 #[inline(always)]
-unsafe extern "C" fn zend_accel_hash_indirect_target(
+extern "C" fn zend_accel_hash_indirect_target(
     mut data: uintptr_t,
 ) -> *mut zend_accel_hash_entry {
     debug_assert!(php_zend_type_core::flags_any_set(data, ZEND_ACCEL_HASH_INDIRECT));
@@ -1755,7 +1755,7 @@ unsafe extern "C" fn accel_reader_enter() -> bool {
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn accel_activate_add() -> zend_result {
+extern "C" fn accel_activate_add() -> zend_result {
     return FAILURE;
 }
 #[inline]
@@ -9188,19 +9188,19 @@ unsafe extern "C" fn preload_ub_write(
 unsafe extern "C" fn preload_flush(mut server_context: *mut ::core::ffi::c_void) {
     fflush(stdout);
 }
-unsafe extern "C" fn preload_header_handler(
+extern "C" fn preload_header_handler(
     mut h: *mut sapi_header_struct,
     mut op: sapi_header_op_enum,
     mut s: *mut sapi_headers_struct,
 ) -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn preload_send_headers(
+extern "C" fn preload_send_headers(
     mut sapi_headers: *mut sapi_headers_struct,
 ) -> ::core::ffi::c_int {
     return SAPI_HEADER_SENT_SUCCESSFULLY;
 }
-unsafe extern "C" fn preload_send_header(
+extern "C" fn preload_send_header(
     mut sapi_header: *mut sapi_header_struct,
     mut server_context: *mut ::core::ffi::c_void,
 ) {

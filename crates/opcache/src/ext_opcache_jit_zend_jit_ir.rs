@@ -1006,7 +1006,7 @@ pub static mut zend_jit_stub_handlers: [*mut c_void; jit_stub_id::jit_last_stub 
 // discard_veneers, IR_HAS_VENEERS) is not compiled on
 // x86_64, exactly as in the C build.
 
-pub unsafe fn zend_jit_prefer_const_addr_load(
+pub fn zend_jit_prefer_const_addr_load(
     _jit: *mut zend_jit_ctx,
     addr: usize,
 ) -> bool {
@@ -1014,7 +1014,7 @@ pub unsafe fn zend_jit_prefer_const_addr_load(
     addr > 0xffffffff
 }
 
-pub unsafe fn zend_reg_name(reg: i8) -> *const c_char {
+pub fn zend_reg_name(reg: i8) -> *const c_char {
     ir_reg_name(
         reg,
         if ir_reg_is_int(reg as i32) {
@@ -4729,7 +4729,7 @@ pub unsafe fn zend_jit_setup_stubs() {
     }
 }
 
-pub unsafe fn zend_jit_setup_disasm() {
+pub fn zend_jit_setup_disasm() {
     // HAVE_CAPSTONE is not defined in this build: the
     // whole body (zend_jit_ir.c:3049-3258) is compiled
     // out, exactly as in C.
@@ -4932,7 +4932,7 @@ pub unsafe fn zend_cpu_supports_sse2() -> c_int {
 pub unsafe fn zend_cpu_supports_avx() -> c_int {
     zend_cpu_supports(268435456)
 }
-pub unsafe fn zend_cpu_supports_cldemote() -> c_int {
+pub fn zend_cpu_supports_cldemote() -> c_int {
     let cpuid = ::core::arch::x86_64::__cpuid_count(7, 0);
     ((cpuid.ecx >> 25) & 1) as c_int
 }
@@ -34174,7 +34174,7 @@ pub unsafe fn ssa_op2_info(
 // zend_jit.c:1401-1426 (pulled forward, see
 // header). EMPTY_SWITCH_DEFAULT_CASE() is
 // `default: ZEND_UNREACHABLE(); break;`.
-pub unsafe fn zend_jit_supported_binary_op(
+pub fn zend_jit_supported_binary_op(
     op: u8,
     op1_info: u32,
     op2_info: u32,
@@ -35750,7 +35750,7 @@ pub static zend_jit_trace_stop_description: JitPtrTable<29> = JitPtrTable([
 // (including ZEND_JIT_TRACE_START_SIDE); with none of
 // the three set upstream hits ZEND_UNREACHABLE and the
 // "???" return is dead (UB, not encoded here).
-pub unsafe fn zend_jit_trace_star_desc(trace_flags: u8) -> *const c_char {
+pub fn zend_jit_trace_star_desc(trace_flags: u8) -> *const c_char {
     if php_zend_type_core::flags_any_set(trace_flags, ZEND_JIT_TRACE_START_LOOP) {
         c"loop".as_ptr()
     } else if php_zend_type_core::flags_any_set(trace_flags, ZEND_JIT_TRACE_START_ENTER) {
@@ -36602,7 +36602,7 @@ unsafe fn zend_string_equals_http_response_header(
 
 /// zend_jit_trace_type_to_info_ex
 /// (zend_jit_trace.c:358-371).
-pub unsafe fn zend_jit_trace_type_to_info_ex(type_: u8, info: u32) -> u32 {
+pub fn zend_jit_trace_type_to_info_ex(type_: u8, info: u32) -> u32 {
     if type_ == IS_UNKNOWN {
         return info;
     }
@@ -36625,7 +36625,7 @@ pub unsafe fn zend_jit_trace_type_to_info_ex(type_: u8, info: u32) -> u32 {
 /// zend_jit_trace_type_to_info
 /// (zend_jit_trace.c:373-376). The C -1 info
 /// argument is the all-bits u32.
-pub unsafe fn zend_jit_trace_type_to_info(type_: u8) -> u32 {
+pub fn zend_jit_trace_type_to_info(type_: u8) -> u32 {
     zend_jit_trace_type_to_info_ex(type_, u32::MAX)
 }
 
@@ -38049,7 +38049,7 @@ pub unsafe fn instanceof_function(
 
 /// zend_jit_inc_call_level (zend_jit.c:854-870),
 /// pulled forward (see header).
-pub unsafe fn zend_jit_inc_call_level(opcode: u8) -> bool {
+pub fn zend_jit_inc_call_level(opcode: u8) -> bool {
     match opcode {
         ZEND_INIT_FCALL
         | ZEND_INIT_FCALL_BY_NAME
@@ -38066,7 +38066,7 @@ pub unsafe fn zend_jit_inc_call_level(opcode: u8) -> bool {
 
 /// zend_jit_dec_call_level (zend_jit.c:872-885),
 /// pulled forward (see header).
-pub unsafe fn zend_jit_dec_call_level(opcode: u8) -> bool {
+pub fn zend_jit_dec_call_level(opcode: u8) -> bool {
     match opcode {
         ZEND_DO_FCALL
         | ZEND_DO_ICALL
@@ -45938,11 +45938,11 @@ pub unsafe fn ssa_op2_has_range(
 
 // zend_add_will_overflow / zend_sub_will_overflow
 // (zend_operators.h static inline, verbatim).
-unsafe fn zend_add_will_overflow(a: zend_long, b: zend_long) -> bool {
+fn zend_add_will_overflow(a: zend_long, b: zend_long) -> bool {
     (php_zend_type_core::value_is_positive(b) && a > ZEND_LONG_MAX - b)
         || (php_zend_type_core::value_is_negative(b) && a < ZEND_LONG_MIN - b)
 }
-unsafe fn zend_sub_will_overflow(a: zend_long, b: zend_long) -> bool {
+fn zend_sub_will_overflow(a: zend_long, b: zend_long) -> bool {
     (php_zend_type_core::value_is_positive(b) && a < ZEND_LONG_MIN + b)
         || (php_zend_type_core::value_is_negative(b) && a > ZEND_LONG_MAX + b)
 }
@@ -60699,7 +60699,7 @@ unsafe fn ex_var_ptr(execute_data: *mut c_void, n: u32) -> *mut zval {
 
 // zend_vm_opcode_handler_t as the *const c_void the
 // zend_op view stores (setup_ret_counter pattern).
-unsafe fn trace_counter_handler_ptr(
+fn trace_counter_handler_ptr(
     handler: zend_vm_opcode_handler_t,
 ) -> *const c_void {
     match handler {
@@ -61889,7 +61889,7 @@ pub unsafe fn zend_worklist_peek(
 
 /// zend_jit_hash (jit/zend_jit_internal.h:152-166),
 /// static inline upstream; SIZEOF_SIZE_T == 8 arm.
-pub unsafe fn zend_jit_hash(ptr: *const c_void) -> zend_long {
+pub fn zend_jit_hash(ptr: *const c_void) -> zend_long {
     let mut x: usize = (ptr as usize) >> 3;
     x = (x ^ (x >> 30)).wrapping_mul(0xbf58476d1ce4e5b9);
     x = (x ^ (x >> 27)).wrapping_mul(0x94d049bb133111eb);

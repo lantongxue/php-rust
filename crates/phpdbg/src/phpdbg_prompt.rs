@@ -2181,7 +2181,7 @@ pub unsafe extern "C" fn phpdbg_do_step(
     return PHPDBG_NEXT;
 }
 #[no_mangle]
-pub unsafe extern "C" fn phpdbg_do_continue(
+pub extern "C" fn phpdbg_do_continue(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
     return PHPDBG_NEXT;

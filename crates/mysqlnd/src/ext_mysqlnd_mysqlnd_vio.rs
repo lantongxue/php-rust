@@ -2046,7 +2046,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_set_client_option_pub(
     return PASS;
 }
 #[no_mangle]
-pub unsafe extern "C" fn mysqlnd_mysqlnd_vio_consume_uneaten_data_pub(
+pub extern "C" fn mysqlnd_mysqlnd_vio_consume_uneaten_data_pub(
     net: *mut MYSQLND_VIO,
     mut cmd: php_mysqlnd_server_command,
 ) -> size_t {

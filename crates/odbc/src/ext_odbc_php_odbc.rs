@@ -1967,7 +1967,7 @@ pub unsafe extern "C" fn zm_activate_odbc(
     return SUCCESS;
 }
 #[no_mangle]
-pub unsafe extern "C" fn zm_deactivate_odbc(
+pub extern "C" fn zm_deactivate_odbc(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {

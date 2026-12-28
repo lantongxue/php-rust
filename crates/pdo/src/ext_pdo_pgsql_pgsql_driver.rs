@@ -1627,7 +1627,7 @@ unsafe extern "C" fn pgsql_lob_close(
     _efree(self_0 as *mut ::core::ffi::c_void);
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn pgsql_lob_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
+extern "C" fn pgsql_lob_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;
 }
 unsafe extern "C" fn pgsql_lob_seek(
@@ -4413,7 +4413,7 @@ pub unsafe extern "C" fn zim_PDO_PGSql_Ext_pgsqlSetNoticeCallback(
         return;
     };
 }
-unsafe extern "C" fn pdo_pgsql_get_driver_methods(
+extern "C" fn pdo_pgsql_get_driver_methods(
     mut dbh: *mut pdo_dbh_t,
     mut kind: ::core::ffi::c_int,
 ) -> *const zend_function_entry {

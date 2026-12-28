@@ -431,7 +431,7 @@ unsafe extern "C" fn php_get_address_from_array(
     zend_tmp_string_release(tmp_str);
     return SUCCESS;
 }
-unsafe extern "C" fn php_mcast_option_name(
+extern "C" fn php_mcast_option_name(
     mut optname: ::core::ffi::c_int,
 ) -> *const ::core::ffi::c_char {
     match optname {
@@ -1068,7 +1068,7 @@ unsafe extern "C" fn _php_mcast_source_op(
         ::core::mem::size_of::<group_source_req>() as socklen_t,
     );
 }
-unsafe extern "C" fn _php_source_op_to_rfc3678_op(
+extern "C" fn _php_source_op_to_rfc3678_op(
     mut sop: source_op,
 ) -> ::core::ffi::c_int {
     match sop as ::core::ffi::c_uint {

@@ -299,7 +299,7 @@ unsafe fn helpa_ex_var(execute_data: *mut zend_execute_data, n: u32) -> *mut zva
 
 /// EX_VAR_TO_NUM(n) (zend_compile.h:738):
 /// (uint32_t)(n / sizeof(zval) - ZEND_CALL_FRAME_SLOT).
-unsafe fn helpa_ex_var_to_num(n: u32) -> u32 {
+fn helpa_ex_var_to_num(n: u32) -> u32 {
     (n / 16).wrapping_sub(ZEND_CALL_FRAME_SLOT)
 }
 
@@ -5767,7 +5767,7 @@ unsafe fn help603b_ex_var(execute_data: *mut zend_execute_data, n: u32) -> *mut 
 
 /// EX_VAR_TO_NUM(n) (zend_compile.h:738):
 /// (uint32_t)(n / sizeof(zval) - ZEND_CALL_FRAME_SLOT).
-unsafe fn help603b_ex_var_to_num(n: u32) -> u32 {
+fn help603b_ex_var_to_num(n: u32) -> u32 {
     (n / 16).wrapping_sub(ZEND_CALL_FRAME_SLOT)
 }
 
@@ -6187,7 +6187,7 @@ pub unsafe fn promotes_to_array(val: *mut zval) -> bool {
 /// (zend_types.h:166-167); ZEND_TYPE_FULL_MASK is
 /// type_mask itself (275-276). Upstream returns
 /// the int literals 1/0-ish bool; same values.
-pub unsafe fn check_type_array_assignable(type_: zend_type) -> bool {
+pub fn check_type_array_assignable(type_: zend_type) -> bool {
     if php_zend_type_core::flags_are_clear(type_.type_mask, HELP603B_ZEND_TYPE_MASK) {
         return true;
     }

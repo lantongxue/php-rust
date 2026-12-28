@@ -1017,7 +1017,7 @@ pub unsafe extern "C" fn phpdbg_set_color_ex(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn phpdbg_get_colors() -> *const phpdbg_color_t {
+pub extern "C" fn phpdbg_get_colors() -> *const phpdbg_color_t {
     return &raw const colors as *const phpdbg_color_t;
 }
 #[no_mangle]

@@ -1231,7 +1231,7 @@ pub unsafe extern "C" fn php_random_range(
     return php_random_range32(engine, umax as uint32_t) as zend_long + min;
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_random_default_algo() -> *const php_random_algo {
+pub extern "C" fn php_random_default_algo() -> *const php_random_algo {
     return &raw const php_random_algo_mt19937;
 }
 #[no_mangle]

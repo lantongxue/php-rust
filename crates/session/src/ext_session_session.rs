@@ -1327,7 +1327,7 @@ use php_zend_helpers::php_random_bytes_throw;
 use php_zend_helpers::php_random_bytes_silent;
 
 #[inline]
-unsafe extern "C" fn php_random_uint128_constant(
+extern "C" fn php_random_uint128_constant(
     mut hi: uint64_t,
     mut lo: uint64_t,
 ) -> php_random_uint128_t {
@@ -4162,14 +4162,14 @@ pub unsafe extern "C" fn php_session_register_module(
     return ret;
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_session_validate_sid(
+pub extern "C" fn php_session_validate_sid(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
 ) -> zend_result {
     return SUCCESS;
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_session_update_timestamp(
+pub extern "C" fn php_session_update_timestamp(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
     mut val: *mut zend_string,

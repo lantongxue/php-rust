@@ -745,14 +745,14 @@ unsafe extern "C" fn phar_dir_read(
     (*dirent).d_name[php_str_len as usize] = '\0' as i32 as ::core::ffi::c_char;
     return ::core::mem::size_of::<php_stream_dirent>() as ssize_t;
 }
-unsafe extern "C" fn phar_dir_write(
+extern "C" fn phar_dir_write(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
     mut count: size_t,
 ) -> ssize_t {
     return -(1 as ::core::ffi::c_int) as ssize_t;
 }
-unsafe extern "C" fn phar_dir_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
+extern "C" fn phar_dir_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
     return EOF;
 }
 unsafe extern "C" fn phar_compare_dir_name(

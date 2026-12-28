@@ -423,7 +423,7 @@ pub unsafe extern "C" fn zend_jit_leave_nested_func_helper_impl(
 /// execute_data/opline in r14/r15.
 #[no_mangle]
 #[unsafe(naked)]
-pub unsafe extern "C" fn zend_jit_leave_nested_func_helper(_call_info: u32) {
+pub extern "C" fn zend_jit_leave_nested_func_helper(_call_info: u32) {
     ::core::arch::naked_asm!(
         "mov edx, edi",
         "mov rdi, r14",
@@ -479,7 +479,7 @@ pub unsafe extern "C" fn zend_jit_leave_top_func_helper_impl(
 
 #[no_mangle]
 #[unsafe(naked)]
-pub unsafe extern "C" fn zend_jit_leave_top_func_helper(_call_info: u32) {
+pub extern "C" fn zend_jit_leave_top_func_helper(_call_info: u32) {
     ::core::arch::naked_asm!(
         "mov edx, edi",
         "mov rdi, r14",
@@ -513,7 +513,7 @@ pub unsafe extern "C" fn zend_jit_leave_func_helper_impl(
 
 #[no_mangle]
 #[unsafe(naked)]
-pub unsafe extern "C" fn zend_jit_leave_func_helper() {
+pub extern "C" fn zend_jit_leave_func_helper() {
     ::core::arch::naked_asm!(
         "mov rdi, r14",
         "mov rsi, r15",
@@ -630,7 +630,7 @@ pub unsafe extern "C" fn zend_jit_copy_extra_args_helper_no_skip_recv_impl(
 
 #[no_mangle]
 #[unsafe(naked)]
-pub unsafe extern "C" fn zend_jit_copy_extra_args_helper() {
+pub extern "C" fn zend_jit_copy_extra_args_helper() {
     ::core::arch::naked_asm!(
         "mov rdi, r14",
         "mov rsi, r15",
@@ -646,7 +646,7 @@ pub unsafe extern "C" fn zend_jit_copy_extra_args_helper() {
 
 #[no_mangle]
 #[unsafe(naked)]
-pub unsafe extern "C" fn zend_jit_copy_extra_args_helper_no_skip_recv() {
+pub extern "C" fn zend_jit_copy_extra_args_helper_no_skip_recv() {
     ::core::arch::naked_asm!(
         "mov rdi, r14",
         "mov rsi, r15",
@@ -748,7 +748,7 @@ pub unsafe extern "C" fn zend_jit_deprecated_nodiscard_helper_impl(
 
 #[no_mangle]
 #[unsafe(naked)]
-pub unsafe extern "C" fn zend_jit_deprecated_helper() -> bool {
+pub extern "C" fn zend_jit_deprecated_helper() -> bool {
     ::core::arch::naked_asm!(
         "mov rdi, r14",
         "mov rsi, r15",
@@ -762,7 +762,7 @@ pub unsafe extern "C" fn zend_jit_deprecated_helper() -> bool {
 
 #[no_mangle]
 #[unsafe(naked)]
-pub unsafe extern "C" fn zend_jit_nodiscard_helper() -> bool {
+pub extern "C" fn zend_jit_nodiscard_helper() -> bool {
     ::core::arch::naked_asm!(
         "mov rdi, r14",
         "mov rsi, r15",
@@ -776,7 +776,7 @@ pub unsafe extern "C" fn zend_jit_nodiscard_helper() -> bool {
 
 #[no_mangle]
 #[unsafe(naked)]
-pub unsafe extern "C" fn zend_jit_deprecated_nodiscard_helper() -> bool {
+pub extern "C" fn zend_jit_deprecated_nodiscard_helper() -> bool {
     ::core::arch::naked_asm!(
         "mov rdi, r14",
         "mov rsi, r15",
@@ -816,7 +816,7 @@ pub unsafe extern "C" fn zend_jit_undefined_long_key_impl(execute_data: *mut zen
 
 #[no_mangle]
 #[unsafe(naked)]
-pub unsafe extern "C" fn zend_jit_undefined_long_key() {
+pub extern "C" fn zend_jit_undefined_long_key() {
     ::core::arch::naked_asm!(
         "mov rdi, r14",
         "sub rsp, 8",
@@ -842,7 +842,7 @@ pub unsafe extern "C" fn zend_jit_undefined_long_key_ex_impl(
 /// r14 becomes the impl's second argument.
 #[no_mangle]
 #[unsafe(naked)]
-pub unsafe extern "C" fn zend_jit_undefined_long_key_ex(_key: zend_long) {
+pub extern "C" fn zend_jit_undefined_long_key_ex(_key: zend_long) {
     ::core::arch::naked_asm!(
         "mov rsi, r14",
         "sub rsp, 8",
@@ -911,7 +911,7 @@ pub unsafe extern "C" fn zend_jit_undefined_string_key_impl(execute_data: *mut z
 
 #[no_mangle]
 #[unsafe(naked)]
-pub unsafe extern "C" fn zend_jit_undefined_string_key() {
+pub extern "C" fn zend_jit_undefined_string_key() {
     ::core::arch::naked_asm!(
         "mov rdi, r14",
         "sub rsp, 8",
@@ -1055,7 +1055,7 @@ pub unsafe extern "C" fn zend_jit_check_constant_impl(
 /// uint32_t flags); execute_data in r14.
 #[no_mangle]
 #[unsafe(naked)]
-pub unsafe extern "C" fn zend_jit_get_constant(
+pub extern "C" fn zend_jit_get_constant(
     _key: *const zval,
     _flags: u32,
 ) -> *mut zend_constant {
@@ -1075,7 +1075,7 @@ pub unsafe extern "C" fn zend_jit_get_constant(
 /// execute_data in r14.
 #[no_mangle]
 #[unsafe(naked)]
-pub unsafe extern "C" fn zend_jit_check_constant(_key: *const zval) -> *mut zend_constant {
+pub extern "C" fn zend_jit_check_constant(_key: *const zval) -> *mut zend_constant {
     ::core::arch::naked_asm!(
         "mov rsi, rdi",
         "mov rdi, r14",

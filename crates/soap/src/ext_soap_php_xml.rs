@@ -499,12 +499,12 @@ unsafe extern "C" fn is_nesting_too_deep(mut node: xmlNodePtr) -> ::core::ffi::c
     }
     return FALSE;
 }
-unsafe extern "C" fn soap_ignorableWhitespace(
+extern "C" fn soap_ignorableWhitespace(
     mut ctx: *mut ::core::ffi::c_void,
     mut ch: *const xmlChar,
     mut len: ::core::ffi::c_int,
 ) {}
-unsafe extern "C" fn soap_Comment(
+extern "C" fn soap_Comment(
     mut ctx: *mut ::core::ffi::c_void,
     mut value: *const xmlChar,
 ) {}

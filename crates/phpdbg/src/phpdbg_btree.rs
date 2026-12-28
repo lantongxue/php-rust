@@ -207,7 +207,7 @@ pub unsafe extern "C" fn phpdbg_btree_find_closest(
     return &raw mut (*branch).result;
 }
 #[no_mangle]
-pub unsafe extern "C" fn phpdbg_btree_find_between(
+pub extern "C" fn phpdbg_btree_find_between(
     mut tree: *mut phpdbg_btree,
     mut lower_idx: zend_ulong,
     mut higher_idx: zend_ulong,

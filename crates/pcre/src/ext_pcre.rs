@@ -1146,7 +1146,7 @@ unsafe extern "C" fn pcre_handle_exec_error(mut pcre_code: ::core::ffi::c_int) {
     }
     pcre_globals.error_code = preg_code as php_pcre_error_code;
 }
-unsafe extern "C" fn php_pcre_get_error_msg(
+extern "C" fn php_pcre_get_error_msg(
     mut error_code: php_pcre_error_code,
 ) -> *const ::core::ffi::c_char {
     match error_code as ::core::ffi::c_uint {

@@ -1205,17 +1205,17 @@ pub const V_ASN1_GENERALIZEDTIME: ::core::ffi::c_int = 24 as ::core::ffi::c_int;
 pub const MBSTRING_FLAG: ::core::ffi::c_int = 0x1000 as ::core::ffi::c_int;
 pub const MBSTRING_UTF8: ::core::ffi::c_int = 0x1000 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn ossl_check_X509_type(mut ptr: *mut X509) -> *mut X509 {
+extern "C" fn ossl_check_X509_type(mut ptr: *mut X509) -> *mut X509 {
     return ptr;
 }
 #[inline]
-unsafe extern "C" fn ossl_check_const_X509_sk_type(
+extern "C" fn ossl_check_const_X509_sk_type(
     mut sk: *const stack_st_X509,
 ) -> *const OPENSSL_STACK {
     return sk as *const OPENSSL_STACK;
 }
 #[inline]
-unsafe extern "C" fn ossl_check_X509_sk_type(
+extern "C" fn ossl_check_X509_sk_type(
     mut sk: *mut stack_st_X509,
 ) -> *mut OPENSSL_STACK {
     return sk as *mut OPENSSL_STACK;
@@ -1227,7 +1227,7 @@ unsafe extern "C" fn ossl_check_X509_freefunc_type(
     return ::core::mem::transmute::<sk_X509_freefunc, OPENSSL_sk_freefunc>(fr);
 }
 #[inline]
-unsafe extern "C" fn ossl_check_X509_INFO_sk_type(
+extern "C" fn ossl_check_X509_INFO_sk_type(
     mut sk: *mut stack_st_X509_INFO,
 ) -> *mut OPENSSL_STACK {
     return sk as *mut OPENSSL_STACK;
@@ -1239,7 +1239,7 @@ unsafe extern "C" fn ossl_check_X509_INFO_freefunc_type(
     return ::core::mem::transmute::<sk_X509_INFO_freefunc, OPENSSL_sk_freefunc>(fr);
 }
 #[inline]
-unsafe extern "C" fn ossl_check_const_X509_INFO_sk_type(
+extern "C" fn ossl_check_const_X509_INFO_sk_type(
     mut sk: *const stack_st_X509_INFO,
 ) -> *const OPENSSL_STACK {
     return sk as *const OPENSSL_STACK;
@@ -1249,13 +1249,13 @@ pub const GEN_EMAIL: ::core::ffi::c_int = 1;
 pub const GEN_DNS: ::core::ffi::c_int = 2;
 pub const GEN_URI: ::core::ffi::c_int = 6;
 #[inline]
-unsafe extern "C" fn ossl_check_const_GENERAL_NAME_sk_type(
+extern "C" fn ossl_check_const_GENERAL_NAME_sk_type(
     mut sk: *const stack_st_GENERAL_NAME,
 ) -> *const OPENSSL_STACK {
     return sk as *const OPENSSL_STACK;
 }
 #[inline]
-unsafe extern "C" fn ossl_check_GENERAL_NAME_sk_type(
+extern "C" fn ossl_check_GENERAL_NAME_sk_type(
     mut sk: *mut stack_st_GENERAL_NAME,
 ) -> *mut OPENSSL_STACK {
     return sk as *mut OPENSSL_STACK;
@@ -1267,7 +1267,7 @@ unsafe extern "C" fn ossl_check_GENERAL_NAME_freefunc_type(
     return ::core::mem::transmute::<sk_GENERAL_NAME_freefunc, OPENSSL_sk_freefunc>(fr);
 }
 #[inline]
-unsafe extern "C" fn ossl_check_const_CONF_VALUE_sk_type(
+extern "C" fn ossl_check_const_CONF_VALUE_sk_type(
     mut sk: *const stack_st_CONF_VALUE,
 ) -> *const OPENSSL_STACK {
     return sk as *const OPENSSL_STACK;
@@ -2160,7 +2160,7 @@ pub unsafe extern "C" fn php_openssl_backend_init_common() {
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_openssl_get_conf_filename() -> *const ::core::ffi::c_char {
+pub extern "C" fn php_openssl_get_conf_filename() -> *const ::core::ffi::c_char {
     return &raw mut default_ssl_conf_filename as *mut ::core::ffi::c_char;
 }
 #[no_mangle]
@@ -3751,7 +3751,7 @@ pub unsafe extern "C" fn php_openssl_pkey_derive(
     EVP_PKEY_CTX_free(ctx);
     return result;
 }
-unsafe extern "C" fn php_openssl_get_evp_pkey_type(
+extern "C" fn php_openssl_get_evp_pkey_type(
     mut key_type: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     match key_type {
@@ -3766,7 +3766,7 @@ unsafe extern "C" fn php_openssl_get_evp_pkey_type(
         _ => return -(1 as ::core::ffi::c_int),
     };
 }
-unsafe extern "C" fn php_openssl_get_evp_pkey_name(
+extern "C" fn php_openssl_get_evp_pkey_name(
     mut key_type: ::core::ffi::c_int,
 ) -> *const ::core::ffi::c_char {
     match key_type {

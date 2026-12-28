@@ -2498,7 +2498,7 @@ unsafe extern "C" fn cluster_validate_slots_inner(
             as ::core::ffi::c_int == TYPE_INT as ::core::ffi::c_int;
 }
 #[inline(always)]
-unsafe extern "C" fn cluster_validate_slot_range(
+extern "C" fn cluster_validate_slot_range(
     mut low: size_t,
     mut high: size_t,
 ) -> ::core::ffi::c_int {
@@ -2506,7 +2506,7 @@ unsafe extern "C" fn cluster_validate_slot_range(
         && high < REDIS_CLUSTER_SLOTS as size_t) as ::core::ffi::c_int;
 }
 #[inline(always)]
-unsafe extern "C" fn cluster_validate_port(mut port: size_t) -> ::core::ffi::c_int {
+extern "C" fn cluster_validate_port(mut port: size_t) -> ::core::ffi::c_int {
     return (port <= 65535 as size_t) as ::core::ffi::c_int;
 }
 #[inline(always)]
@@ -3725,7 +3725,7 @@ unsafe extern "C" fn cluster_set_redirection(
     (*c).redir_port = port_val as ::core::ffi::c_ushort;
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn cluster_is_reply_type(
+extern "C" fn cluster_is_reply_type(
     mut type_0: REDIS_REPLY_TYPE,
 ) -> ::core::ffi::c_int {
     return (type_0 as ::core::ffi::c_int == TYPE_LINE as ::core::ffi::c_int

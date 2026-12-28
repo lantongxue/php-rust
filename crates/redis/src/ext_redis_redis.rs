@@ -2325,7 +2325,7 @@ pub static mut redis_module_entry: zend_module_entry = {
     }
 };
 #[no_mangle]
-pub unsafe extern "C" fn get_module() -> *mut zend_module_entry {
+pub extern "C" fn get_module() -> *mut zend_module_entry {
     return &raw mut redis_module_entry;
 }
 #[no_mangle]
@@ -3334,7 +3334,7 @@ pub unsafe extern "C" fn zm_startup_redis(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn get_available_serializers() -> *const ::core::ffi::c_char {
+extern "C" fn get_available_serializers() -> *const ::core::ffi::c_char {
     return b"php, json, igbinary, msgpack\0" as *const u8 as *const ::core::ffi::c_char;
 }
 #[no_mangle]

@@ -887,7 +887,7 @@ pub unsafe extern "C" fn php_openssl_backend_init() {
     php_openssl_backend_init_common();
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_openssl_backend_shutdown() {}
+pub extern "C" fn php_openssl_backend_shutdown() {}
 pub const PHP_OPENSSL_DEFAULT_CONF_MFLAGS: ::core::ffi::c_int = CONF_MFLAGS_DEFAULT_SECTION
     | CONF_MFLAGS_IGNORE_MISSING_FILE | CONF_MFLAGS_IGNORE_RETURN_CODES;
 #[no_mangle]

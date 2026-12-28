@@ -15212,23 +15212,23 @@ unsafe extern "C" fn ossl_check_X509_freefunc_type(
     return ::core::mem::transmute::<sk_X509_freefunc, OPENSSL_sk_freefunc>(fr);
 }
 #[inline]
-unsafe extern "C" fn ossl_check_const_X509_sk_type(
+extern "C" fn ossl_check_const_X509_sk_type(
     mut sk: *const stack_st_X509,
 ) -> *const OPENSSL_STACK {
     return sk as *const OPENSSL_STACK;
 }
 #[inline]
-unsafe extern "C" fn ossl_check_X509_sk_type(
+extern "C" fn ossl_check_X509_sk_type(
     mut sk: *mut stack_st_X509,
 ) -> *mut OPENSSL_STACK {
     return sk as *mut OPENSSL_STACK;
 }
 #[inline]
-unsafe extern "C" fn ossl_check_X509_type(mut ptr: *mut X509) -> *mut X509 {
+extern "C" fn ossl_check_X509_type(mut ptr: *mut X509) -> *mut X509 {
     return ptr;
 }
 #[inline]
-unsafe extern "C" fn ossl_check_X509_CRL_sk_type(
+extern "C" fn ossl_check_X509_CRL_sk_type(
     mut sk: *mut stack_st_X509_CRL,
 ) -> *mut OPENSSL_STACK {
     return sk as *mut OPENSSL_STACK;
@@ -15240,7 +15240,7 @@ unsafe extern "C" fn ossl_check_X509_CRL_freefunc_type(
     return ::core::mem::transmute::<sk_X509_CRL_freefunc, OPENSSL_sk_freefunc>(fr);
 }
 #[inline]
-unsafe extern "C" fn ossl_check_const_X509_CRL_sk_type(
+extern "C" fn ossl_check_const_X509_CRL_sk_type(
     mut sk: *const stack_st_X509_CRL,
 ) -> *const OPENSSL_STACK {
     return sk as *const OPENSSL_STACK;

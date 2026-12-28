@@ -1212,7 +1212,7 @@ pub const ERR_SYSTEM_FLAG: ::core::ffi::c_uint = (INT_MAX as ::core::ffi::c_uint
 pub const ERR_SYSTEM_MASK: ::core::ffi::c_uint = INT_MAX as ::core::ffi::c_uint;
 pub const ERR_REASON_MASK: ::core::ffi::c_int = 0x7fffff as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn ERR_GET_REASON(
+extern "C" fn ERR_GET_REASON(
     mut errcode: ::core::ffi::c_ulong,
 ) -> ::core::ffi::c_int {
     if php_zend_type_core::flags_any_set(errcode, ERR_SYSTEM_FLAG as ::core::ffi::c_ulong) {
@@ -1221,7 +1221,7 @@ unsafe extern "C" fn ERR_GET_REASON(
     return (errcode & ERR_REASON_MASK as ::core::ffi::c_ulong) as ::core::ffi::c_int;
 }
 #[inline]
-unsafe extern "C" fn ossl_check_const_X509_sk_type(
+extern "C" fn ossl_check_const_X509_sk_type(
     mut sk: *const stack_st_X509,
 ) -> *const OPENSSL_STACK {
     return sk as *const OPENSSL_STACK;
@@ -1238,13 +1238,13 @@ unsafe extern "C" fn ossl_check_GENERAL_NAME_freefunc_type(
     return ::core::mem::transmute::<sk_GENERAL_NAME_freefunc, OPENSSL_sk_freefunc>(fr);
 }
 #[inline]
-unsafe extern "C" fn ossl_check_GENERAL_NAME_sk_type(
+extern "C" fn ossl_check_GENERAL_NAME_sk_type(
     mut sk: *mut stack_st_GENERAL_NAME,
 ) -> *mut OPENSSL_STACK {
     return sk as *mut OPENSSL_STACK;
 }
 #[inline]
-unsafe extern "C" fn ossl_check_const_GENERAL_NAME_sk_type(
+extern "C" fn ossl_check_const_GENERAL_NAME_sk_type(
     mut sk: *const stack_st_GENERAL_NAME,
 ) -> *const OPENSSL_STACK {
     return sk as *const OPENSSL_STACK;
@@ -2704,7 +2704,7 @@ unsafe extern "C" fn php_openssl_set_local_cert(
     return SUCCESS;
 }
 #[inline]
-unsafe extern "C" fn php_openssl_get_min_proto_version_flag(
+extern "C" fn php_openssl_get_min_proto_version_flag(
     mut flags: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     let mut ver: ::core::ffi::c_int = 0;
@@ -2718,7 +2718,7 @@ unsafe extern "C" fn php_openssl_get_min_proto_version_flag(
     return PHP_OPENSSL_MAX_PROTO_VERSION;
 }
 #[inline]
-unsafe extern "C" fn php_openssl_get_max_proto_version_flag(
+extern "C" fn php_openssl_get_max_proto_version_flag(
     mut flags: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     let mut ver: ::core::ffi::c_int = 0;
@@ -2732,7 +2732,7 @@ unsafe extern "C" fn php_openssl_get_max_proto_version_flag(
     return STREAM_CRYPTO_METHOD_TLSv1_3;
 }
 #[inline]
-unsafe extern "C" fn php_openssl_map_proto_version(
+extern "C" fn php_openssl_map_proto_version(
     mut flag: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     match flag {
@@ -2743,17 +2743,17 @@ unsafe extern "C" fn php_openssl_map_proto_version(
         _ => return TLS1_2_VERSION,
     };
 }
-unsafe extern "C" fn php_openssl_get_min_proto_version(
+extern "C" fn php_openssl_get_min_proto_version(
     mut flags: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     return php_openssl_map_proto_version(php_openssl_get_min_proto_version_flag(flags));
 }
-unsafe extern "C" fn php_openssl_get_max_proto_version(
+extern "C" fn php_openssl_get_max_proto_version(
     mut flags: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     return php_openssl_map_proto_version(php_openssl_get_max_proto_version_flag(flags));
 }
-unsafe extern "C" fn php_openssl_get_proto_version_flags(
+extern "C" fn php_openssl_get_proto_version_flags(
     mut flags: ::core::ffi::c_int,
     mut min: ::core::ffi::c_int,
     mut max: ::core::ffi::c_int,
@@ -4687,7 +4687,7 @@ unsafe extern "C" fn php_openssl_sockop_io(
         return nr_bytes_0 as ssize_t;
     };
 }
-unsafe extern "C" fn php_openssl_subtract_timeval(
+extern "C" fn php_openssl_subtract_timeval(
     mut a: timeval,
     mut b: timeval,
 ) -> timeval {
@@ -4700,7 +4700,7 @@ unsafe extern "C" fn php_openssl_subtract_timeval(
     }
     return difference;
 }
-unsafe extern "C" fn php_openssl_compare_timeval(
+extern "C" fn php_openssl_compare_timeval(
     mut a: timeval,
     mut b: timeval,
 ) -> ::core::ffi::c_int {

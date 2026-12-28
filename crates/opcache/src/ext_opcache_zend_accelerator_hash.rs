@@ -221,7 +221,7 @@ unsafe extern "C" fn zend_accel_hash_store_data(
     zend_atomic_store_release_uintptr(&raw mut (*entry).data, value);
 }
 #[inline(always)]
-unsafe extern "C" fn zend_accel_hash_indirect_target(
+extern "C" fn zend_accel_hash_indirect_target(
     mut data: uintptr_t,
 ) -> *mut zend_accel_hash_entry {
     debug_assert!(php_zend_type_core::flags_any_set(data, ZEND_ACCEL_HASH_INDIRECT));

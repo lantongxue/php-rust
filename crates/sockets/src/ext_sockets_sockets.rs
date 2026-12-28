@@ -1492,7 +1492,7 @@ pub unsafe extern "C" fn zm_globals_ctor_sockets(
     (*sockets_globals_0).last_error = 0 as ::core::ffi::c_int;
     (*sockets_globals_0).strerror_buf = ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
-unsafe extern "C" fn zm_globals_dtor_sockets(
+extern "C" fn zm_globals_dtor_sockets(
     mut sockets_globals_0: *mut zend_sockets_globals,
 ) {}
 pub unsafe extern "C" fn zm_startup_sockets(

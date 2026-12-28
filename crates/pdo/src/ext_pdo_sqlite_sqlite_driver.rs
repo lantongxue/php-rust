@@ -2464,7 +2464,7 @@ pub unsafe extern "C" fn zim_PDO_SQLite_Ext_sqliteCreateCollation(
         ),
     );
 }
-unsafe extern "C" fn get_driver_methods(
+extern "C" fn get_driver_methods(
     mut dbh: *mut pdo_dbh_t,
     mut kind: ::core::ffi::c_int,
 ) -> *const zend_function_entry {

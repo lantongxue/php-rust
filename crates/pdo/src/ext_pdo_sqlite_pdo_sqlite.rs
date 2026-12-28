@@ -1263,7 +1263,7 @@ unsafe extern "C" fn php_pdosqlite3_stream_close(
     _efree(sqlite3_stream as *mut ::core::ffi::c_void);
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_pdosqlite3_stream_flush(
+extern "C" fn php_pdosqlite3_stream_flush(
     mut stream: *mut php_stream,
 ) -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;
@@ -1338,7 +1338,7 @@ unsafe extern "C" fn php_pdosqlite3_stream_seek(
         }
     };
 }
-unsafe extern "C" fn php_pdosqlite3_stream_cast(
+extern "C" fn php_pdosqlite3_stream_cast(
     mut stream: *mut php_stream,
     mut castas: ::core::ffi::c_int,
     mut ret: *mut *mut ::core::ffi::c_void,

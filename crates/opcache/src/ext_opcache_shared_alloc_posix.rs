@@ -119,7 +119,7 @@ unsafe extern "C" fn detach_segment(
     close((*shared_segment).shm_fd);
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn segment_type_size() -> size_t {
+extern "C" fn segment_type_size() -> size_t {
     return ::core::mem::size_of::<zend_shared_segment_posix>() as size_t;
 }
 #[no_mangle]
