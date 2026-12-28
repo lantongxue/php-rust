@@ -4854,3 +4854,60 @@ forbid crate 15 个，crate 总数 93。
 与 class_entry 名义化（解 handlers 锚点）；
 批次边界合并主线必要维护提交。
 standard offset 下一片 1680。php-test 不刷新。
+
+## 第 107 轮（2026-12-28，转段轮：核心簇名义化）
+
+转段标记：用户 2026-12-27 定序「先去重，
+然后再 unsafe 化」。去重阶段收尾确认：
+unnamed 真定义第 105 轮清零；剩余副本
+均为已登记环/锚点（mysqlnd st_*、lxb
+css/html、fiber/mbfl/fpm/extension/
+hashcontext/watch/pdo/uri/dom-map/dba/
+RedisSock/xmlXPath/conf/spl/cluster/sdl
+等）。本轮起转入 safe 化阶段：class_entry
+名义化先行（解 handlers 锚点），叶子
+crate safe 化随后分批。
+
+本轮做法：zend-layout 新增名义核心簇
+（NominalZval/NominalArray/NominalObject/
+NominalClassEntry 具体 struct + 其余
+Nominal* 别名 + 25 个 handler typedef +
+zif/dtor，布局 const 断言钉死尺寸/偏移）。
+518 个 TU 的 zval/function/handlers 三锚点
+与整簇别名逐批换为名义类型（b1 ctype
+试点、b2-b6 共 516 TU、b7
+zend_execute_API）。唯一剩余锚点：
+src/zend_execute.rs（opcode handler 为
+fn 指针型，与名义 NominalOp 的 c_void
+handler 不同型，下一轮以 VM 变体处理，
+不硬换）。b2 首验 dba 两处 E0308
+（NominalClassEntry 别名内嵌泛型
+ZendObject 不等于 NominalObject），改为
+具体 struct 后重验，首跑如实保留。
+b4 隧道多次断开、验证重试 5 次，核 VPS
+日志 BUILD_EXIT=0 后续验，未重复推送。
+
+验证：单测 239/15/2/1；各批冒烟逐字节
+一致；standard offset1680 23/17 跳、
+1720 26/14、1760 21/1 双边同败/18、
+1800 18/22、1840 0/3 双边同败/37、
+1880 0/8 双边同败/32、1920 28/12，
+Rust 独有失败 0；php -m Rust 79 行差
+仅 oracle 缺 PECL。构建 64-230 秒、
+等锁 0；VPS 剩 15G、target 2.9G。
+主线仍 R630，无维护提交可合并，零落后。
+
+度量拆分（grep -raIo）：unsafe 本身
+90,406→79,287（-11,119，handler/zif/dtor
+typedef 副本消除）、extern "C"
+87,384→76,265；去重 *mut
+415,426→380,289，副本 census >=3
+2,436/51 型→1,007/60 型（519x3 锚点
+坍缩，余为登记环/锚点小族）。
+forbid crate 15 个，crate 总数 93。
+尚未真正纯 Rust，不假装已纯。
+下一步：zend_execute VM 变体名义化；
+叶子 crate safe 化（逻辑抽 forbid 核心、
+薄适配消 unsafe 本身）；批次边界合并
+主线维护提交。standard offset 1960。
+php-test 不刷新。
