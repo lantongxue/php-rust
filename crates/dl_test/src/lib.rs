@@ -336,9 +336,7 @@ pub type zend_object_clone_obj_with_t = php_zend_layout::NominalObjectCloneObjWi
 pub type zend_object_clone_obj_t = php_zend_layout::NominalObjectCloneObj;
 pub type zend_object_dtor_obj_t = php_zend_layout::NominalObjectDtorObj;
 pub type zend_object_free_obj_t = php_zend_layout::NominalObjectFreeObj;
-pub type zend_string_init_interned_func_t = Option<
-    unsafe extern "C" fn(*const ::core::ffi::c_char, size_t, bool) -> *mut zend_string,
->;
+pub type zend_string_init_interned_func_t = php_zend_layout::ZendStringInitInternedFuncT<zend_string>;
 pub type _zend_constant = php_zend_layout::ZendConstant<zval, zend_string, HashTable>;
 pub type zend_constant = _zend_constant;
 pub type zend_function_entry = php_zend_layout::NominalFunctionEntry;

@@ -22720,3 +22720,16 @@ pub type ZendObjectGetPropertiesT<ZendObject, HashTable> = Option<unsafe extern 
 pub type ZendObjectUnsetDimensionT<ZendObject, Zval> = Option<unsafe extern "C" fn(*mut ZendObject, *mut Zval) -> ()>;
 pub type ZendObjectWriteDimensionT<ZendObject, Zval> = Option<unsafe extern "C" fn(*mut ZendObject, *mut Zval, *mut Zval) -> ()>;
 pub type ZendObjectCloneObjT<ZendObject> = Option<unsafe extern "C" fn(*mut ZendObject) -> *mut ZendObject>;
+
+/// Fn-typedef nominal cluster (round 109): duplicated
+/// callback typedefs, anchored types as parameters.
+pub type LxbDomNodeCbSetValueF<LxbDomNodeT, LxbCharT, LxbStatusT> = Option<unsafe extern "C" fn(*mut LxbDomNodeT, *const LxbCharT, usize) -> LxbStatusT>;
+pub type LxbDomNodeCbDestroyF<LxbDomNodeT, LxbStatusT> = Option<unsafe extern "C" fn(*mut LxbDomNodeT) -> LxbStatusT>;
+pub type LxbDomNodeCbRemoveF<LxbDomNodeT, LxbStatusT> = Option<unsafe extern "C" fn(*mut LxbDomNodeT) -> LxbStatusT>;
+pub type LxbDomNodeCbInsertF<LxbDomNodeT, LxbStatusT> = Option<unsafe extern "C" fn(*mut LxbDomNodeT) -> LxbStatusT>;
+pub type LxbDomInterfaceDestroyF = Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> *mut core::ffi::c_void>;
+pub type LxbDomInterfaceCloneF<LxbDomDocumentT> = Option<unsafe extern "C" fn(*mut LxbDomDocumentT, *const core::ffi::c_void,) -> *mut core::ffi::c_void>;
+pub type LxbDomInterfaceCreateF<LxbDomDocumentT, LxbTagIdT, LxbNsIdT> = Option<unsafe extern "C" fn(*mut LxbDomDocumentT, LxbTagIdT, LxbNsIdT,) -> *mut core::ffi::c_void>;
+pub type ZendStringInitInternedFuncT<ZendString> = Option<unsafe extern "C" fn(*const core::ffi::c_char, usize, bool) -> *mut ZendString>;
+pub type LxbHtmlDocumentDoneCbF<LxbHtmlDocumentT, LxbStatusT> = Option<unsafe extern "C" fn(*mut LxbHtmlDocumentT) -> LxbStatusT>;
+pub type LxbHtmlDocumentParseCbF<LxbHtmlTreeT, LxbDomNodeT, LxbStatusT> = Option<unsafe extern "C" fn(*mut LxbHtmlTreeT, *mut LxbDomNodeT) -> LxbStatusT>;
