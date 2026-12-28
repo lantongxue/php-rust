@@ -9,4 +9,5 @@
 //! re-exports the modules so existing paths keep working and
 //! main-line merges stay small.
 
+pub mod reflection_core;
 pub mod ext_reflection;

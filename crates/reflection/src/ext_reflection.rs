@@ -4929,90 +4929,23 @@ pub unsafe extern "C" fn zim_Reflection_getModifierNames(
     let mut __z: *mut zval = return_value;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    if modifiers & (ZEND_ACC_ABSTRACT | ZEND_ACC_EXPLICIT_ABSTRACT_CLASS) as zend_long != 0 {
-        add_next_index_stringl(
-            return_value as *mut zval,
-            b"abstract\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        );
-    }
-    if php_zend_type_core::flags_any_set(modifiers, ZEND_ACC_FINAL as zend_long) {
-        add_next_index_stringl(
-            return_value as *mut zval,
-            b"final\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        );
-    }
-    if php_zend_type_core::flags_any_set(modifiers, ZEND_ACC_VIRTUAL as zend_long) {
-        add_next_index_stringl(
-            return_value as *mut zval,
-            b"virtual\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        );
-    }
-    match modifiers & ZEND_ACC_PPP_MASK as zend_long {
-        1 => {
+    for name in crate::reflection_core::modifier_names(modifiers) {
+        if name.is_empty() {
+            continue;
+        }
+        if name == "static" {
+            add_next_index_str(
+                return_value as *mut zval,
+                *zend_known_strings.offset(ZEND_STR_STATIC as ::core::ffi::c_int as isize)
+                    as *mut zend_string,
+            );
+        } else {
             add_next_index_stringl(
                 return_value as *mut zval,
-                b"public\0" as *const u8 as *const ::core::ffi::c_char,
-                (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
-                    .wrapping_sub(1 as size_t),
+                name.as_ptr() as *const ::core::ffi::c_char,
+                name.len() as size_t,
             );
         }
-        4 => {
-            add_next_index_stringl(
-                return_value as *mut zval,
-                b"private\0" as *const u8 as *const ::core::ffi::c_char,
-                (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            );
-        }
-        2 => {
-            add_next_index_stringl(
-                return_value as *mut zval,
-                b"protected\0" as *const u8 as *const ::core::ffi::c_char,
-                (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            );
-        }
-        _ => {}
-    }
-    match modifiers & ZEND_ACC_PPP_SET_MASK as zend_long {
-        2048 => {
-            add_next_index_stringl(
-                return_value as *mut zval,
-                b"protected(set)\0" as *const u8 as *const ::core::ffi::c_char,
-                (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            );
-        }
-        4096 => {
-            add_next_index_stringl(
-                return_value as *mut zval,
-                b"private(set)\0" as *const u8 as *const ::core::ffi::c_char,
-                (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            );
-        }
-        _ => {}
-    }
-    if php_zend_type_core::flags_any_set(modifiers, ZEND_ACC_STATIC as zend_long) {
-        add_next_index_str(
-            return_value as *mut zval,
-            *zend_known_strings.offset(ZEND_STR_STATIC as ::core::ffi::c_int as isize)
-                as *mut zend_string,
-        );
-    }
-    if modifiers & (ZEND_ACC_READONLY | ZEND_ACC_READONLY_CLASS) as zend_long != 0 {
-        add_next_index_stringl(
-            return_value as *mut zval,
-            b"readonly\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        );
     }
 }
 #[no_mangle]
