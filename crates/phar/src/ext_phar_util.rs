@@ -515,9 +515,7 @@ pub type llist_dtor_func_t = php_zend_layout::LlistDtorFuncT;
 pub type _zend_llist = php_zend_layout::ZendLlist;
 pub type zend_llist = _zend_llist;
 pub type zend_string_init_interned_func_t = php_zend_layout::ZendStringInitInternedFuncT<zend_string>;
-pub type apply_func_arg_t = Option<
-    unsafe extern "C" fn(*mut zval, *mut ::core::ffi::c_void) -> ::core::ffi::c_int,
->;
+pub type apply_func_arg_t = php_zend_layout::ApplyFuncArgT<zval>;
 pub type stat = php_zend_layout::Stat;
 pub type zend_stat_t = stat;
 pub type _php_stream = php_zend_layout::PhpStream<zval, zend_resource, zend_string, ssize_t>;

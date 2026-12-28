@@ -99,13 +99,7 @@ pub const LXB_STATUS_ERROR_OBJECT_IS_NULL: C2RustUnnamed = 3;
 pub const LXB_STATUS_ERROR_MEMORY_ALLOCATION: C2RustUnnamed = 2;
 pub const LXB_STATUS_ERROR: C2RustUnnamed = 1;
 pub const LXB_STATUS_OK: C2RustUnnamed = 0;
-pub type lexbor_serialize_cb_f = Option<
-    unsafe extern "C" fn(
-        *const lxb_char_t,
-        size_t,
-        *mut ::core::ffi::c_void,
-    ) -> lxb_status_t,
->;
+pub type lexbor_serialize_cb_f = php_zend_layout::LexborSerializeCbF<lxb_char_t, lxb_status_t>;
 pub type lexbor_serialize_cb_cp_f = Option<
     unsafe extern "C" fn(
         *const lxb_codepoint_t,

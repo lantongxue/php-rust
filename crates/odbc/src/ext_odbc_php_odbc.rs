@@ -968,9 +968,7 @@ pub const ZEND_STR_FUNCTION: _zend_known_string_id = 2;
 pub const ZEND_STR_LINE: _zend_known_string_id = 1;
 pub const ZEND_STR_FILE: _zend_known_string_id = 0;
 pub type apply_func_t = Option<unsafe extern "C" fn(*mut zval) -> ::core::ffi::c_int>;
-pub type apply_func_arg_t = Option<
-    unsafe extern "C" fn(*mut zval, *mut ::core::ffi::c_void) -> ::core::ffi::c_int,
->;
+pub type apply_func_arg_t = php_zend_layout::ApplyFuncArgT<zval>;
 pub type zend_error_handling_t = ::core::ffi::c_uint;
 pub const EH_THROW: zend_error_handling_t = 1;
 pub const EH_NORMAL: zend_error_handling_t = 0;
@@ -1015,7 +1013,7 @@ pub type _zend_objects_store = php_zend_layout::ZendObjectsStore<zend_object>;
 pub type zend_vm_stack = *mut _zend_vm_stack;
 pub type _zend_vm_stack = php_zend_layout::ZendVmStack<zval>;
 pub type zend_executor_globals = _zend_executor_globals;
-pub type rsrc_dtor_func_t = Option<unsafe extern "C" fn(*mut zend_resource) -> ()>;
+pub type rsrc_dtor_func_t = php_zend_layout::RsrcDtorFuncT<zend_resource>;
 pub type _zend_constant = php_zend_layout::ZendConstant<zval, zend_string, HashTable>;
 pub type zend_constant = _zend_constant;
 pub type zend_function_entry = php_zend_layout::NominalFunctionEntry;

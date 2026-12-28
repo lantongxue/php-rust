@@ -424,9 +424,7 @@ pub type zend_ast = _zend_ast;
 pub type zend_ast_attr = uint16_t;
 pub type zend_ast_kind = uint16_t;
 pub type compare_func_t = php_zend_layout::CompareFuncT;
-pub type swap_func_t = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_void) -> (),
->;
+pub type swap_func_t = php_zend_layout::SwapFuncT;
 pub type sort_func_t = Option<
     unsafe extern "C" fn(
         *mut ::core::ffi::c_void,
@@ -538,15 +536,8 @@ pub type _xdebug_llist_element = php_zend_layout::XdebugLlistElement;
 pub type xdebug_llist_element = _xdebug_llist_element;
 pub type _xdebug_llist = php_zend_layout::XdebugLlist<xdebug_llist_element>;
 pub type xdebug_llist = _xdebug_llist;
-pub type xdebug_hash_dtor_t = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
->;
-pub type xdebug_hash_apply_sorter_t = Option<
-    unsafe extern "C" fn(
-        *const ::core::ffi::c_void,
-        *const ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int,
->;
+pub type xdebug_hash_dtor_t = php_zend_layout::XdebugHashDtorT;
+pub type xdebug_hash_apply_sorter_t = php_zend_layout::XdebugHashApplySorterT;
 pub type _xdebug_hash = php_zend_layout::XdebugHash<xdebug_llist>;
 pub type xdebug_hash = _xdebug_hash;
 pub type _xdebug_hash_key = php_zend_layout::XdebugHashKey<C2RustUnnamed_15>;
@@ -555,9 +546,7 @@ pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V13;
 pub type xdebug_hash_key = _xdebug_hash_key;
 pub type _xdebug_hash_element = php_zend_layout::XdebugHashElement<xdebug_hash_key>;
 pub type xdebug_hash_element = _xdebug_hash_element;
-pub type xdebug_vector_dtor = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
->;
+pub type xdebug_vector_dtor = php_zend_layout::XdebugVectorDtor;
 pub type _xdebug_vector = php_zend_layout::XdebugVector;
 pub type xdebug_vector = _xdebug_vector;
 pub type _xdebug_nanotime_context = php_zend_layout::XdebugNanotimeContext;

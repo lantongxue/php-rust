@@ -186,8 +186,7 @@ pub type zend_object_clone_obj_t = php_zend_layout::ZendObjectCloneObjT<zend_obj
 pub type zend_object_dtor_obj_t = php_zend_layout::NominalObjectDtorObj;
 pub type zend_object_free_obj_t = php_zend_layout::NominalObjectFreeObj;
 pub type apply_func_t = Option<unsafe extern "C" fn(*mut zval) -> ::core::ffi::c_int>;
-pub type apply_func_arg_t =
-    Option<unsafe extern "C" fn(*mut zval, *mut ::core::ffi::c_void) -> ::core::ffi::c_int>;
+pub type apply_func_arg_t = php_zend_layout::ApplyFuncArgT<zval>;
 pub type func_status = ::core::ffi::c_uint;
 pub const FAIL: func_status = 1;
 pub const PASS: func_status = 0;

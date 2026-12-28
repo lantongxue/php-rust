@@ -675,30 +675,16 @@ pub struct _zend_extension {
     pub handle: *mut ::core::ffi::c_void,
     pub resource_number: ::core::ffi::c_int,
 }
-pub type op_array_persist_func_t = Option<
-    unsafe extern "C" fn(*mut zend_op_array, *mut ::core::ffi::c_void) -> size_t,
->;
-pub type op_array_persist_calc_func_t = Option<
-    unsafe extern "C" fn(*mut zend_op_array) -> size_t,
->;
-pub type op_array_dtor_func_t = Option<unsafe extern "C" fn(*mut zend_op_array) -> ()>;
-pub type op_array_ctor_func_t = Option<unsafe extern "C" fn(*mut zend_op_array) -> ()>;
-pub type fcall_end_handler_func_t = Option<
-    unsafe extern "C" fn(*mut zend_execute_data) -> (),
->;
-pub type fcall_begin_handler_func_t = Option<
-    unsafe extern "C" fn(*mut zend_execute_data) -> (),
->;
-pub type statement_handler_func_t = Option<
-    unsafe extern "C" fn(*mut zend_execute_data) -> (),
->;
-pub type op_array_handler_func_t = Option<
-    unsafe extern "C" fn(*mut zend_op_array) -> (),
->;
-pub type message_handler_func_t = Option<
-    unsafe extern "C" fn(::core::ffi::c_int, *mut ::core::ffi::c_void) -> (),
->;
-pub type deactivate_func_t = Option<unsafe extern "C" fn() -> ()>;
+pub type op_array_persist_func_t = php_zend_layout::OpArrayPersistFuncT<zend_op_array>;
+pub type op_array_persist_calc_func_t = php_zend_layout::OpArrayPersistCalcFuncT<zend_op_array>;
+pub type op_array_dtor_func_t = php_zend_layout::OpArrayDtorFuncT<zend_op_array>;
+pub type op_array_ctor_func_t = php_zend_layout::OpArrayCtorFuncT<zend_op_array>;
+pub type fcall_end_handler_func_t = php_zend_layout::FcallEndHandlerFuncT<zend_execute_data>;
+pub type fcall_begin_handler_func_t = php_zend_layout::FcallBeginHandlerFuncT<zend_execute_data>;
+pub type statement_handler_func_t = php_zend_layout::StatementHandlerFuncT<zend_execute_data>;
+pub type op_array_handler_func_t = php_zend_layout::OpArrayHandlerFuncT<zend_op_array>;
+pub type message_handler_func_t = php_zend_layout::MessageHandlerFuncT;
+pub type deactivate_func_t = php_zend_layout::DeactivateFuncT;
 pub type activate_func_t = Option<unsafe extern "C" fn() -> ()>;
 pub type shutdown_func_t = Option<unsafe extern "C" fn(*mut zend_extension) -> ()>;
 pub type zend_extension = _zend_extension;
@@ -710,20 +696,11 @@ pub type _xdebug_llist_element = php_zend_layout::XdebugLlistElement;
 pub type xdebug_llist_element = _xdebug_llist_element;
 pub type _xdebug_llist = php_zend_layout::XdebugLlist<xdebug_llist_element>;
 pub type xdebug_llist = _xdebug_llist;
-pub type xdebug_hash_dtor_t = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
->;
-pub type xdebug_hash_apply_sorter_t = Option<
-    unsafe extern "C" fn(
-        *const ::core::ffi::c_void,
-        *const ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int,
->;
+pub type xdebug_hash_dtor_t = php_zend_layout::XdebugHashDtorT;
+pub type xdebug_hash_apply_sorter_t = php_zend_layout::XdebugHashApplySorterT;
 pub type _xdebug_hash = php_zend_layout::XdebugHash<xdebug_llist>;
 pub type xdebug_hash = _xdebug_hash;
-pub type xdebug_vector_dtor = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
->;
+pub type xdebug_vector_dtor = php_zend_layout::XdebugVectorDtor;
 pub type _xdebug_vector = php_zend_layout::XdebugVector;
 pub type xdebug_vector = _xdebug_vector;
 pub type _xdebug_nanotime_context = php_zend_layout::XdebugNanotimeContext;

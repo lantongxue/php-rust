@@ -568,22 +568,8 @@ pub type uconv_t = _uconv_t;
 pub type _uconv_t = php_zend_layout::Uconv<UConverter, UChar>;
 pub type UChar = uint16_t;
 pub type iconv_t = *mut ::core::ffi::c_void;
-pub type xmlCharEncodingOutputFunc = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_uchar,
-        *mut ::core::ffi::c_int,
-        *const ::core::ffi::c_uchar,
-        *mut ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int,
->;
-pub type xmlCharEncodingInputFunc = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_uchar,
-        *mut ::core::ffi::c_int,
-        *const ::core::ffi::c_uchar,
-        *mut ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int,
->;
+pub type xmlCharEncodingOutputFunc = php_zend_layout::XmlCharEncodingOutputFunc;
+pub type xmlCharEncodingInputFunc = php_zend_layout::XmlCharEncodingInputFunc;
 pub type _xmlDoc = php_xml_layout::XmlDoc<_xmlDict>;
 pub type _xmlNs = php_xml_layout::XmlNs<_xmlDoc>;
 pub type xmlElementType = xmlNsType;
@@ -639,7 +625,7 @@ pub type xmlDocPtr = *mut xmlDoc;
 pub type xmlDoc = _xmlDoc;
 pub type xmlErrorPtr = *mut xmlError;
 pub type xmlNsPtr = *mut xmlNs;
-pub type xmlFreeFunc = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
+pub type xmlFreeFunc = php_zend_layout::XmlFreeFunc;
 pub type _encodeType = php_zend_layout::Encodetype<zend_string, sdlTypePtr, soapMappingPtr>;
 pub type soapMappingPtr = *mut _soapMapping;
 pub type _soapMapping = php_zend_layout::Soapmapping<zval>;
