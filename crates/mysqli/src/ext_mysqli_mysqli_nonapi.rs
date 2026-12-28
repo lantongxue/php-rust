@@ -1264,24 +1264,8 @@ use php_zend_helpers::zend_gc_delref;
 
 use php_zend_helpers::zval_delref_p;
 
-#[inline(always)]
-unsafe extern "C" fn add_index_zval(
-    mut arg: *mut zval,
-    mut index: zend_ulong,
-    mut value: *mut zval,
-) -> zend_result {
-    return (if !zend_hash_index_update(
-        (*arg).value.arr as *mut HashTable,
-        index,
-        value as *mut zval,
-    )
-    .is_null()
-    {
-        SUCCESS as ::core::ffi::c_int
-    } else {
-        FAILURE as ::core::ffi::c_int
-    }) as zend_result;
-}
+use php_zend_helpers::add_index_zval;
+
 use php_zend_helpers::add_next_index_zval;
 
 #[inline(always)]

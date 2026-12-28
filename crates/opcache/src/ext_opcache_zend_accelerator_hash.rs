@@ -490,14 +490,8 @@ pub unsafe extern "C" fn zend_accel_hash_unlink(
 }
 pub const ACCEL_LOG_FATAL: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-#[inline(always)]
-unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
-    return if php_zend_type_core::value_is_nonzero((*s).h) {
-        (*s).h
-    } else {
-        zend_string_hash_func(s)
-    };
-}
+use php_zend_helpers::zend_string_hash_val;
+
 use php_zend_helpers::zend_string_equal_content;
 
 use php_zend_helpers::zend_string_equals;

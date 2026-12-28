@@ -635,18 +635,8 @@ use php_zend_helpers::zend_hash_find_ptr;
 
 use php_zend_helpers::zval_ptr_dtor_nogc;
 
-#[inline(always)]
-unsafe extern "C" fn zend_print_ulong_to_buf(
-    mut buf: *mut ::core::ffi::c_char,
-    mut num: zend_ulong,
-) -> *mut ::core::ffi::c_char {
-    // pure-Rust line: logic in forbid php-zend-numeric-core.
-    let (buf_digits, start) = php_zend_numeric_core::print_ulong_to_buf(num);
-    let len = 21 - start;
-    let res = buf.offset(-((len - 1) as isize));
-    ::core::ptr::copy_nonoverlapping(buf_digits[start..].as_ptr(), res as *mut u8, len);
-    return res;
-}
+use php_zend_helpers::zend_print_ulong_to_buf;
+
 pub const PHPDBG_STDOUT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 #[inline]
 unsafe extern "C" fn phpdbg_append_individual_arg(
@@ -1265,19 +1255,8 @@ use php_zend_helpers::smart_str_fappendl_ex;
 
 use php_zend_helpers::smart_str_appendl_ex;
 
-#[inline(always)]
-unsafe extern "C" fn smart_str_append_ex(
-    mut dest: *mut smart_str,
-    mut src: *const zend_string,
-    mut persistent: bool,
-) {
-    smart_str_appendl_ex(
-        dest,
-        &raw const (*src).val as *const ::core::ffi::c_char,
-        (*src).len,
-        persistent,
-    );
-}
+use php_zend_helpers::smart_str_append_ex;
+
 #[inline(always)]
 unsafe extern "C" fn smart_str_append_unsigned_ex(
     mut dest: *mut smart_str,
@@ -1314,13 +1293,8 @@ unsafe extern "C" fn smart_str_append_unsigned(
 }
 use php_zend_helpers::smart_str_appends;
 
-#[inline(always)]
-unsafe extern "C" fn smart_str_append(
-    mut dest: *mut smart_str,
-    mut src: *const zend_string,
-) {
-    smart_str_append_ex(dest, src, false_0 != 0);
-}
+use php_zend_helpers::smart_str_append;
+
 use php_zend_helpers::smart_str_appendc;
 
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

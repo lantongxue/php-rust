@@ -1063,18 +1063,8 @@ unsafe extern "C" fn zend_string_dup(
         )
     };
 }
-#[inline(always)]
-unsafe extern "C" fn zend_string_free(mut s: *mut zend_string) {
-    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        if zval_gc_flags((*s).gc.u.type_info)
-            & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
-        {
-            free(s as *mut ::core::ffi::c_void);
-        } else {
-            _efree(s as *mut ::core::ffi::c_void);
-        };
-    }
-}
+use php_zend_helpers::zend_string_free;
+
 use php_zend_helpers::zend_string_release;
 
 use php_zend_helpers::zend_string_release_ex;
@@ -1091,40 +1081,14 @@ pub const HASH_FLAG_UNINITIALIZED: ::core::ffi::c_int = (1 as ::core::ffi::c_int
 pub const ZEND_HASH_APPLY_KEEP: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZEND_HASH_APPLY_REMOVE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 0 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_hash_str_exists(
-    mut ht: *const HashTable,
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-) -> bool {
-    return !zend_hash_str_find(ht, str, len).is_null();
-}
-#[inline(always)]
-unsafe extern "C" fn zend_hash_index_exists(
-    mut ht: *const HashTable,
-    mut h: zend_ulong,
-) -> bool {
-    return !zend_hash_index_find(ht, h).is_null();
-}
+use php_zend_helpers::zend_hash_str_exists;
+
+use php_zend_helpers::zend_hash_index_exists;
+
 use php_zend_helpers::zend_hash_num_elements;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_add_ptr(
-    mut ht: *mut HashTable,
-    mut key: *mut zend_string,
-    mut pData: *mut ::core::ffi::c_void,
-) -> *mut ::core::ffi::c_void {
-    let mut tmp: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    tmp.value.ptr = pData;
-    tmp.u1.type_info = IS_PTR as uint32_t;
-    zv = zend_hash_add(ht, key, &raw mut tmp);
-    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
-}
+use php_zend_helpers::zend_hash_add_ptr;
+
 #[inline(always)]
 unsafe extern "C" fn zend_hash_str_add_ptr(
     mut ht: *mut HashTable,

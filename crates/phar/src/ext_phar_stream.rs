@@ -537,10 +537,8 @@ use php_zend_helpers::zend_gc_delref;
 
 use php_zend_helpers::zval_addref_p;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
-    return if php_zend_type_core::value_is_nonzero((*s).h) { (*s).h } else { zend_string_hash_func(s) };
-}
+use php_zend_helpers::zend_string_hash_val;
+
 use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;
@@ -578,14 +576,8 @@ pub const REPORT_ERRORS: ::core::ffi::c_int = 0x8 as ::core::ffi::c_int;
 pub const STREAM_OPEN_FOR_INCLUDE: ::core::ffi::c_int = 0x80 as ::core::ffi::c_int;
 pub const HASH_FLAG_UNINITIALIZED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 3 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_hash_str_exists(
-    mut ht: *const HashTable,
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-) -> bool {
-    return !zend_hash_str_find(ht, str, len).is_null();
-}
+use php_zend_helpers::zend_hash_str_exists;
+
 use php_zend_helpers::zend_hash_num_elements;
 
 #[inline(always)]
@@ -606,24 +598,8 @@ unsafe extern "C" fn zend_hash_str_find_ind(
         zv
     };
 }
-#[inline(always)]
-unsafe extern "C" fn zend_hash_str_update_ptr(
-    mut ht: *mut HashTable,
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-    mut pData: *mut ::core::ffi::c_void,
-) -> *mut ::core::ffi::c_void {
-    let mut tmp: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    tmp.value.ptr = pData;
-    tmp.u1.type_info = IS_PTR as uint32_t;
-    zv = zend_hash_str_update(ht, str, len, &raw mut tmp);
-    return (*zv).value.ptr;
-}
+use php_zend_helpers::zend_hash_str_update_ptr;
+
 #[inline(always)]
 unsafe extern "C" fn zend_hash_str_update_mem(
     mut ht: *mut HashTable,

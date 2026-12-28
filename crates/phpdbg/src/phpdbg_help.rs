@@ -418,14 +418,8 @@ pub struct _phpdbg_help_text_t {
     pub key: *mut ::core::ffi::c_char,
     pub text: *mut ::core::ffi::c_char,
 }
-#[inline(always)]
-unsafe extern "C" fn zend_mempcpy(
-    mut dest: *mut ::core::ffi::c_void,
-    mut src: *const ::core::ffi::c_void,
-    mut n: size_t,
-) -> *mut ::core::ffi::c_void {
-    return mempcpy(dest, src, n);
-}
+use php_zend_helpers::zend_mempcpy;
+
 pub const PHPDBG_IS_COLOURED: ::core::ffi::c_ulonglong = (1 as ::core::ffi::c_ulonglong)
     << 17 as ::core::ffi::c_int;
 pub const PHPDBG_STDOUT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

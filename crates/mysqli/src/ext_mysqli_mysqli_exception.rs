@@ -222,15 +222,8 @@ pub const IS_STRING_EX: ::core::ffi::c_int = IS_STRING | IS_TYPE_REFCOUNTED << Z
 pub const IS_STR_INTERNED: ::core::ffi::c_int = GC_IMMUTABLE;
 use php_zend_helpers::zend_gc_addref;
 
-#[inline(always)]
-unsafe extern "C" fn zval_get_string(mut op: *mut zval) -> *mut zend_string {
-    return if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-    {
-        zend_string_copy((*op).value.str_0 as *mut zend_string) as *mut zend_string
-    } else {
-        zval_get_string_func(op)
-    };
-}
+use php_zend_helpers::zval_get_string;
+
 use php_zend_helpers::zend_string_copy;
 
 pub const MYSQLI_REPORT_STRICT: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

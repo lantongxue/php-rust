@@ -564,40 +564,10 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
 }
 use php_zend_helpers::zval_get_long;
 
-#[inline(always)]
-unsafe extern "C" fn zend_print_ulong_to_buf(
-    mut buf: *mut ::core::ffi::c_char,
-    mut num: zend_ulong,
-) -> *mut ::core::ffi::c_char {
-    *buf = '\0' as i32 as ::core::ffi::c_char;
-    loop {
-        buf = buf.offset(-1);
-        *buf = (num.wrapping_rem(10 as zend_ulong) as ::core::ffi::c_char
-            as ::core::ffi::c_int + '0' as i32) as ::core::ffi::c_char;
-        num = num.wrapping_div(10 as zend_ulong);
-        if !(num > 0 as zend_ulong) {
-            break;
-        }
-    }
-    return buf;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_print_long_to_buf(
-    mut buf: *mut ::core::ffi::c_char,
-    mut num: zend_long,
-) -> *mut ::core::ffi::c_char {
-    if num < 0 as zend_long {
-        let mut result: *mut ::core::ffi::c_char = zend_print_ulong_to_buf(
-            buf,
-            (!(num as zend_ulong)).wrapping_add(1 as zend_ulong),
-        );
-        result = result.offset(-1);
-        *result = '-' as i32 as ::core::ffi::c_char;
-        return result;
-    } else {
-        return zend_print_ulong_to_buf(buf, num as zend_ulong)
-    };
-}
+use php_zend_helpers::zend_print_ulong_to_buf;
+
+use php_zend_helpers::zend_print_long_to_buf;
+
 use php_zend_helpers::smart_str_falloc;
 
 use php_zend_helpers::smart_str_fappendl_ex;

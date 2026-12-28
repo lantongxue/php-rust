@@ -555,14 +555,8 @@ pub const PHP_STREAM_FREE_CLOSE: ::core::ffi::c_int = PHP_STREAM_FREE_CALL_DTOR
 pub const PHP_STREAM_COPY_ALL: size_t = -(1 as ::core::ffi::c_int) as size_t;
 pub const HASH_FLAG_UNINITIALIZED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 3 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_hash_str_exists(
-    mut ht: *const HashTable,
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-) -> bool {
-    return !zend_hash_str_find(ht, str, len).is_null();
-}
+use php_zend_helpers::zend_hash_str_exists;
+
 use php_zend_helpers::zend_hash_num_elements;
 
 use php_zend_helpers::zend_hash_str_find_ptr;

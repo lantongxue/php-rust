@@ -1134,25 +1134,12 @@ use php_zend_helpers::zend_gc_delref;
 
 use php_zend_helpers::zval_delref_p;
 
-#[inline(always)]
-unsafe extern "C" fn add_assoc_str(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut str: *mut zend_string,
-) {
-    add_assoc_str_ex(arg, key, strlen(key), str);
-}
+use php_zend_helpers::add_assoc_str;
+
 use php_zend_helpers::add_assoc_string;
 
-#[inline(always)]
-unsafe extern "C" fn add_assoc_stringl(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut str: *const ::core::ffi::c_char,
-    mut length: size_t,
-) {
-    add_assoc_stringl_ex(arg, key, strlen(key), str, length);
-}
+use php_zend_helpers::add_assoc_stringl;
+
 use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;
@@ -1170,18 +1157,8 @@ pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
 pub const S_IFREG: ::core::ffi::c_int = __S_IFREG;
 use php_zend_helpers::zval_ptr_dtor_str;
 
-#[inline(always)]
-unsafe extern "C" fn zval_try_get_string(mut op: *mut zval) -> *mut zend_string {
-    if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-    {
-        let mut ret: *mut zend_string = zend_string_copy(
-            (*op).value.str_0 as *mut zend_string,
-        ) as *mut zend_string;
-        return ret;
-    } else {
-        return zval_try_get_string_func(op)
-    };
-}
+use php_zend_helpers::zval_try_get_string;
+
 #[inline(always)]
 unsafe extern "C" fn try_convert_to_string(mut op: *mut zval) -> bool {
     if zval_get_type(op) as ::core::ffi::c_int == IS_STRING {

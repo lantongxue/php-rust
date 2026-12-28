@@ -1114,10 +1114,8 @@ use php_zend_helpers::zend_gc_addref;
 
 use php_zend_helpers::zend_gc_delref;
 
-#[inline(always)]
-unsafe extern "C" fn zval_refcount_p(mut pz: *const zval) -> uint32_t {
-    return zend_gc_refcount(&raw mut (*(*pz).value.counted).gc);
-}
+use php_zend_helpers::zval_refcount_p;
+
 use php_zend_helpers::zval_delref_p;
 
 pub const ZEND_CALL_HAS_SYMBOL_TABLE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
@@ -1180,41 +1178,14 @@ use php_zend_helpers::zend_string_copy;
 use php_zend_helpers::zend_string_release;
 
 pub const HASH_NOMEM: *mut zval = -(1 as ::core::ffi::c_int) as *mut zval;
-#[inline(always)]
-unsafe extern "C" fn zend_hash_str_exists(
-    mut ht: *const HashTable,
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-) -> bool {
-    return !zend_hash_str_find(ht, str, len).is_null();
-}
-#[inline(always)]
-unsafe extern "C" fn zend_hash_index_exists(
-    mut ht: *const HashTable,
-    mut h: zend_ulong,
-) -> bool {
-    return !zend_hash_index_find(ht, h).is_null();
-}
+use php_zend_helpers::zend_hash_str_exists;
+
+use php_zend_helpers::zend_hash_index_exists;
+
 use php_zend_helpers::zend_hash_num_elements;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_str_update_ptr(
-    mut ht: *mut HashTable,
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-    mut pData: *mut ::core::ffi::c_void,
-) -> *mut ::core::ffi::c_void {
-    let mut tmp: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    tmp.value.ptr = pData;
-    tmp.u1.type_info = IS_PTR as uint32_t;
-    zv = zend_hash_str_update(ht, str, len, &raw mut tmp);
-    return (*zv).value.ptr;
-}
+use php_zend_helpers::zend_hash_str_update_ptr;
+
 #[inline(always)]
 unsafe extern "C" fn zend_hash_index_fupdate_ptr(
     mut ht: *mut HashTable,
@@ -1256,15 +1227,8 @@ use php_zend_helpers::zend_hash_str_find_ptr;
 
 use php_zend_helpers::zval_get_long;
 
-#[inline(always)]
-unsafe extern "C" fn zval_get_string(mut op: *mut zval) -> *mut zend_string {
-    return if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-    {
-        zend_string_copy((*op).value.str_0 as *mut zend_string) as *mut zend_string
-    } else {
-        zval_get_string_func(op)
-    };
-}
+use php_zend_helpers::zval_get_string;
+
 #[inline(always)]
 unsafe extern "C" fn zend_unwrap_reference(mut op: *mut zval) {
     if zval_refcount_p(op) == 1 as uint32_t {

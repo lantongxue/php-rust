@@ -677,14 +677,8 @@ use php_zend_helpers::zend_string_init;
 
 use php_zend_helpers::zend_string_release;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_str_exists(
-    mut ht: *const HashTable,
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-) -> bool {
-    return !zend_hash_str_find(ht, str, len).is_null();
-}
+use php_zend_helpers::zend_hash_str_exists;
+
 #[inline(always)]
 unsafe extern "C" fn zend_hash_str_add_ptr(
     mut ht: *mut HashTable,

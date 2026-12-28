@@ -760,14 +760,8 @@ pub const ZEND_SEND_VAL_EX: ::core::ffi::c_int = 116 as ::core::ffi::c_int;
 pub const ZEND_OP_DATA: ::core::ffi::c_int = 137 as ::core::ffi::c_int;
 pub const ZEND_DECLARE_ATTRIBUTED_CONST: ::core::ffi::c_int = 210 as ::core::ffi::c_int;
 pub const _ZSTR_HEADER_SIZE: ::core::ffi::c_ulong = 24 as ::core::ffi::c_ulong;
-#[inline(always)]
-unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
-    return if php_zend_type_core::value_is_nonzero((*s).h) {
-        (*s).h
-    } else {
-        zend_string_hash_func(s)
-    };
-}
+use php_zend_helpers::zend_string_hash_val;
+
 use php_zend_helpers::zend_string_release_ex;
 
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int =

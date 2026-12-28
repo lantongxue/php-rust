@@ -970,55 +970,12 @@ use php_zend_helpers::zend_string_safe_falloc;
 
 use php_zend_helpers::zend_string_init;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_finit(
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-    mut persistent: bool,
-    mut fallible: bool,
-) -> *mut zend_string {
-    let mut ret: *mut zend_string = zend_string_safe_falloc(
-        len,
-        1 as size_t,
-        0 as size_t,
-        persistent,
-        fallible,
-    );
-    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
-    {
-        return ::core::ptr::null_mut::<zend_string>();
-    }
-    memcpy(
-        &raw mut (*ret).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
-        str as *const ::core::ffi::c_void,
-        len,
-    );
-    *(&raw mut (*ret).val as *mut ::core::ffi::c_char).offset(len as isize) = '\0' as i32
-        as ::core::ffi::c_char;
-    return ret;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_string_finit_fast(
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-    mut fallible: bool,
-) -> *mut zend_string {
-    if len > 1 as size_t {
-        return zend_string_finit(str, len, false, fallible)
-    } else if php_zend_type_core::value_is_zero(len) {
-        return zend_empty_string
-    } else {
-        return zend_one_char_string[*str as zend_uchar as usize]
-    };
-}
-#[inline(always)]
-unsafe extern "C" fn zend_string_init_fast(
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-) -> *mut zend_string {
-    return zend_string_finit_fast(str, len, false_0 != 0);
-}
+use php_zend_helpers::zend_string_finit;
+
+use php_zend_helpers::zend_string_finit_fast;
+
+use php_zend_helpers::zend_string_init_fast;
+
 use php_zend_helpers::zend_string_copy;
 
 use php_zend_helpers::zend_string_release;
@@ -1066,18 +1023,8 @@ unsafe extern "C" fn is_numeric_string(
         ::core::ptr::null_mut::<bool>(),
     );
 }
-#[inline(always)]
-unsafe extern "C" fn zval_try_get_string(mut op: *mut zval) -> *mut zend_string {
-    if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-    {
-        let mut ret: *mut zend_string = zend_string_copy(
-            (*op).value.str_0 as *mut zend_string,
-        ) as *mut zend_string;
-        return ret;
-    } else {
-        return zval_try_get_string_func(op)
-    };
-}
+use php_zend_helpers::zval_try_get_string;
+
 pub const FB_FALSE: ::core::ffi::c_int = '\0' as i32;
 pub const FB_TRUE: ::core::ffi::c_int = '\u{1}' as i32;
 pub const DSQL_close: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

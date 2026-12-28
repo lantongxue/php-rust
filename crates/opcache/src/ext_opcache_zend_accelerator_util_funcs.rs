@@ -443,14 +443,8 @@ pub const ZEND_ACC_EARLY_BINDING: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 16 as ::core::ffi::c_int;
 pub const ZEND_USER_FUNCTION: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const ZEND_DECLARE_CLASS_DELAYED: ::core::ffi::c_int = 145 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
-    return if php_zend_type_core::value_is_nonzero((*s).h) {
-        (*s).h
-    } else {
-        zend_string_hash_func(s)
-    };
-}
+use php_zend_helpers::zend_string_hash_val;
+
 use php_zend_helpers::zend_string_addref;
 
 use php_zend_helpers::zend_string_copy;

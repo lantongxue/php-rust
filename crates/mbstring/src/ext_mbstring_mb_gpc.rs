@@ -535,19 +535,8 @@ pub const IS_ARRAY_EX: ::core::ffi::c_int =
 pub const IS_STR_INTERNED: ::core::ffi::c_int = GC_IMMUTABLE;
 use php_zend_helpers::zend_gc_delref;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_free(mut s: *mut zend_string) {
-    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        if zval_gc_flags((*s).gc.u.type_info)
-            & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
-            != 0
-        {
-            free(s as *mut ::core::ffi::c_void);
-        } else {
-            _efree(s as *mut ::core::ffi::c_void);
-        };
-    }
-}
+use php_zend_helpers::zend_string_free;
+
 use php_zend_helpers::zend_string_release_ex;
 
 pub const PARSE_POST: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
