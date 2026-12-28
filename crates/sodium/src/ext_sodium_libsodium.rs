@@ -8570,29 +8570,8 @@ pub const crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_INTERACTIVE: ::core::ffi::
 pub const PHP_SODIUM_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 0 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_add_parameter_attribute(
-    mut func: *mut zend_function,
-    mut offset: uint32_t,
-    mut name: *mut zend_string,
-    mut argc: uint32_t,
-) -> *mut zend_attribute {
-    let mut flags: uint32_t = (if (*func).common.type_0 as ::core::ffi::c_int
-        != ZEND_USER_FUNCTION
-    {
-        ZEND_ATTRIBUTE_PERSISTENT
-    } else {
-        0 as ::core::ffi::c_int
-    }) as uint32_t;
-    return zend_add_attribute(
-        &raw mut (*func).common.attributes,
-        name,
-        argc,
-        flags,
-        offset.wrapping_add(1 as uint32_t),
-        0 as uint32_t,
-    );
-}
+use php_zend_helpers::zend_add_parameter_attribute;
+
 static mut arginfo_sodium_crypto_aead_aes256gcm_is_available: [zend_internal_arg_info; 1] = [_zend_internal_arg_info {
     name: ::core::ptr::null::<::core::ffi::c_char>(),
     type_0: zend_type {

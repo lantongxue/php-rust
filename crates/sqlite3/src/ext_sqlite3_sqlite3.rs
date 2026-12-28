@@ -1179,17 +1179,8 @@ unsafe extern "C" fn zend_fcc_dup(
     );
     zend_fcc_addref(dest);
 }
-#[inline(always)]
-unsafe extern "C" fn zend_fcc_dtor(mut fcc: *mut zend_fcall_info_cache) {
-    if php_zend_type_core::ptr_is_present((*fcc).object.is_null()) {
-        zend_object_release((*fcc).object);
-    }
-    zend_release_fcall_info_cache(fcc);
-    if php_zend_type_core::ptr_is_present((*fcc).closure.is_null()) {
-        zend_object_release((*fcc).closure);
-    }
-    *fcc = empty_fcall_info_cache;
-}
+use php_zend_helpers::zend_fcc_dtor;
+
 #[inline(always)]
 unsafe extern "C" fn zend_get_gc_buffer_add_fcc(
     mut gc_buffer: *mut zend_get_gc_buffer,
@@ -1202,105 +1193,8 @@ unsafe extern "C" fn zend_get_gc_buffer_add_fcc(
         zend_get_gc_buffer_add_obj(gc_buffer, (*fcc).closure as *mut zend_object);
     }
 }
-#[inline(always)]
-unsafe extern "C" fn zend_call_known_fcc(
-    mut fcc: *const zend_fcall_info_cache,
-    mut retval_ptr: *mut zval,
-    mut param_count: uint32_t,
-    mut params: *mut zval,
-    mut named_params: *mut HashTable,
-) {
-    let mut func: *mut zend_function = (*fcc).function_handler;
-    if ((*func).common.fn_flags
-        & ((1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int) as uint32_t
-        != 0)
-    {
-        func = (if false {
-            if ::core::mem::size_of::<zend_function>() as usize <= 8 as usize {
-                _emalloc_8()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 16 as usize {
-                _emalloc_16()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 24 as usize {
-                _emalloc_24()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 32 as usize {
-                _emalloc_32()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 40 as usize {
-                _emalloc_40()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 48 as usize {
-                _emalloc_48()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 56 as usize {
-                _emalloc_56()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 64 as usize {
-                _emalloc_64()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 80 as usize {
-                _emalloc_80()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 96 as usize {
-                _emalloc_96()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 112 as usize {
-                _emalloc_112()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 128 as usize {
-                _emalloc_128()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 160 as usize {
-                _emalloc_160()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 192 as usize {
-                _emalloc_192()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 224 as usize {
-                _emalloc_224()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 256 as usize {
-                _emalloc_256()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 320 as usize {
-                _emalloc_320()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 384 as usize {
-                _emalloc_384()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 448 as usize {
-                _emalloc_448()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 512 as usize {
-                _emalloc_512()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 640 as usize {
-                _emalloc_640()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 768 as usize {
-                _emalloc_768()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 896 as usize {
-                _emalloc_896()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 1024 as usize {
-                _emalloc_1024()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 1280 as usize {
-                _emalloc_1280()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 1536 as usize {
-                _emalloc_1536()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 1792 as usize {
-                _emalloc_1792()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 2048 as usize {
-                _emalloc_2048()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 2560 as usize {
-                _emalloc_2560()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 3072 as usize {
-                _emalloc_3072()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= ZEND_MM_MAX_LARGE_SIZE {
-                _emalloc_large(::core::mem::size_of::<zend_function>() as size_t)
-            } else {
-                _emalloc_huge(::core::mem::size_of::<zend_function>() as size_t)
-            }
-        } else {
-            _emalloc(::core::mem::size_of::<zend_function>() as size_t)
-        }) as *mut zend_function;
-        memcpy(
-            func as *mut ::core::ffi::c_void,
-            (*fcc).function_handler as *const ::core::ffi::c_void,
-            ::core::mem::size_of::<zend_function>() as size_t,
-        );
-        zend_string_addref((*func).op_array.function_name as *mut zend_string);
-    }
-    zend_call_known_function(
-        func,
-        (*fcc).object,
-        (*fcc).called_scope,
-        retval_ptr,
-        param_count,
-        params,
-        named_params,
-    );
-}
+use php_zend_helpers::zend_call_known_fcc;
+
 pub const ZPP_ERROR_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZPP_ERROR_FAILURE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZPP_ERROR_WRONG_CALLBACK: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
@@ -1560,16 +1454,8 @@ unsafe extern "C" fn zend_get_gc_buffer_add_obj(
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     (*gc_buffer).cur = (*gc_buffer).cur.offset(1);
 }
-#[inline(always)]
-unsafe extern "C" fn zend_get_gc_buffer_use(
-    mut gc_buffer: *mut zend_get_gc_buffer,
-    mut table: *mut *mut zval,
-    mut n: *mut ::core::ffi::c_int,
-) {
-    *table = (*gc_buffer).start;
-    *n = (*gc_buffer).cur.offset_from((*gc_buffer).start) as ::core::ffi::c_long
-        as ::core::ffi::c_int;
-}
+use php_zend_helpers::zend_get_gc_buffer_use;
+
 use php_zend_helpers::zval_get_string;
 
 use php_zend_helpers::zend_tmp_string_release;

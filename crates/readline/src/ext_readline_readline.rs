@@ -419,13 +419,8 @@ use php_zend_helpers::zend_hash_num_elements;
 
 use php_zend_helpers::zval_get_long;
 
-#[inline(always)]
-unsafe extern "C" fn try_convert_to_string(mut op: *mut zval) -> bool {
-    if zval_get_type(op) as ::core::ffi::c_int == IS_STRING {
-        return true;
-    }
-    return _try_convert_to_string(op);
-}
+use php_zend_helpers::try_convert_to_string;
+
 static mut _prepped_callback: zval = _zval_struct {
     value: _zend_value { lval: 0 },
     u1: C2RustUnnamed_0 { type_info: 0 },

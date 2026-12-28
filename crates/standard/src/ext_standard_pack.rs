@@ -543,20 +543,8 @@ use php_zend_helpers::zval_get_tmp_string;
 
 use php_zend_helpers::zend_tmp_string_release;
 
-#[inline(always)]
-unsafe extern "C" fn try_convert_to_string(mut op: *mut zval) -> bool {
-    let mut current_block_1: u64;
-    if zval_get_type(op) as ::core::ffi::c_int == IS_STRING {
-        current_block_1 = 18088007599891946824;
-    } else {
-        current_block_1 = 16668937799742929182;
-    }
-    match current_block_1 {
-        16668937799742929182 => {}
-        _ => return true,
-    }
-    return _try_convert_to_string(op);
-}
+use php_zend_helpers::try_convert_to_string;
+
 use php_zend_helpers::zend_print_ulong_to_buf;
 
 pub const MACHINE_LITTLE_ENDIAN: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

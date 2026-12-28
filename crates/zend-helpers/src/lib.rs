@@ -1841,3 +1841,179 @@ pub unsafe extern "C" fn zend_string_dup(
 pub unsafe extern "C" fn zend_hash_internal_pointer_reset(ht: *mut HashTable) {
     zend_hash_internal_pointer_reset_ex(ht, &raw mut (*ht).nInternalPointer);
 }
+
+// ---- round 112 b1: call/attribute/fcc/gc-buffer helpers ----
+use php_zend_layout::{
+    NominalClassEntry, NominalFunction, NominalObject, ZendAttribute, ZendAttributeArg,
+    ZendFcallInfoCache, ZendGetGcBuffer,
+};
+pub type zend_function = NominalFunction;
+pub type zend_attribute_arg = ZendAttributeArg<zend_string, zval>;
+pub type zend_attribute = ZendAttribute<zend_string, zend_attribute_arg>;
+pub type zend_fcall_info_cache =
+    ZendFcallInfoCache<zend_function, zend_class_entry, zend_object>;
+pub type zend_get_gc_buffer = ZendGetGcBuffer<zval>;
+pub type uint32_t = u32;
+const ZEND_USER_FUNCTION: ::core::ffi::c_int = 2;
+const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int = 1 << 0;
+const empty_fcall_info_cache: zend_fcall_info_cache = zend_fcall_info_cache {
+    function_handler: ::core::ptr::null_mut(),
+    calling_scope: ::core::ptr::null_mut(),
+    called_scope: ::core::ptr::null_mut(),
+    object: ::core::ptr::null_mut(),
+    closure: ::core::ptr::null_mut(),
+};
+extern "C" {
+    fn zend_call_known_function(
+        fn_0: *mut zend_function,
+        object: *mut zend_object,
+        called_scope: *mut zend_class_entry,
+        retval_ptr: *mut zval,
+        param_count: uint32_t,
+        params: *mut zval,
+        named_params: *mut HashTable,
+    );
+    fn zend_add_attribute(
+        attributes: *mut *mut HashTable,
+        name: *mut zend_string,
+        argc: uint32_t,
+        flags: uint32_t,
+        offset: uint32_t,
+        lineno: uint32_t,
+    ) -> *mut zend_attribute;
+    fn _try_convert_to_string(op: *mut zval) -> bool;
+    fn zend_release_fcall_info_cache(fcc: *mut zend_fcall_info_cache);
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_call_known_instance_method(
+    fn_0: *mut zend_function,
+    object: *mut zend_object,
+    retval_ptr: *mut zval,
+    param_count: uint32_t,
+    params: *mut zval,
+) {
+    zend_call_known_function(
+        fn_0,
+        object,
+        (*object).ce,
+        retval_ptr,
+        param_count,
+        params,
+        ::core::ptr::null_mut::<HashTable>(),
+    );
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_call_known_instance_method_with_0_params(
+    fn_0: *mut zend_function,
+    object: *mut zend_object,
+    retval_ptr: *mut zval,
+) {
+    zend_call_known_instance_method(
+        fn_0,
+        object,
+        retval_ptr,
+        0 as uint32_t,
+        ::core::ptr::null_mut::<zval>(),
+    );
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_add_function_attribute(
+    func: *mut zend_function,
+    name: *mut zend_string,
+    argc: uint32_t,
+) -> *mut zend_attribute {
+    let flags: uint32_t = (if (*func).common.type_0 as ::core::ffi::c_int != ZEND_USER_FUNCTION {
+        ZEND_ATTRIBUTE_PERSISTENT
+    } else {
+        0 as ::core::ffi::c_int
+    }) as uint32_t;
+    zend_add_attribute(
+        &raw mut (*func).common.attributes,
+        name,
+        argc,
+        flags,
+        0 as uint32_t,
+        0 as uint32_t,
+    )
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_add_parameter_attribute(
+    func: *mut zend_function,
+    offset: uint32_t,
+    name: *mut zend_string,
+    argc: uint32_t,
+) -> *mut zend_attribute {
+    let flags: uint32_t = (if (*func).common.type_0 as ::core::ffi::c_int != ZEND_USER_FUNCTION {
+        ZEND_ATTRIBUTE_PERSISTENT
+    } else {
+        0 as ::core::ffi::c_int
+    }) as uint32_t;
+    zend_add_attribute(
+        &raw mut (*func).common.attributes,
+        name,
+        argc,
+        flags,
+        offset.wrapping_add(1 as uint32_t),
+        0 as uint32_t,
+    )
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_call_known_fcc(
+    fcc: *const zend_fcall_info_cache,
+    retval_ptr: *mut zval,
+    param_count: uint32_t,
+    params: *mut zval,
+    named_params: *mut HashTable,
+) {
+    let mut func: *mut zend_function = (*fcc).function_handler;
+    if (*func).common.fn_flags & ((1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int) as uint32_t
+        != 0
+    {
+        // TU copies carried a dead `if false` size-class allocator
+        // branch; the live path is plain _emalloc (round 111 rule).
+        func = _emalloc(::core::mem::size_of::<zend_function>()) as *mut zend_function;
+        memcpy(
+            func as *mut ::core::ffi::c_void,
+            (*fcc).function_handler as *const ::core::ffi::c_void,
+            ::core::mem::size_of::<zend_function>(),
+        );
+        zend_string_addref((*func).op_array.function_name);
+    }
+    zend_call_known_function(
+        func,
+        (*fcc).object,
+        (*fcc).called_scope,
+        retval_ptr,
+        param_count,
+        params,
+        named_params,
+    );
+}
+#[inline(always)]
+pub unsafe extern "C" fn try_convert_to_string(op: *mut zval) -> bool {
+    if zval_get_type(op) as ::core::ffi::c_int == IS_STRING {
+        return true;
+    }
+    _try_convert_to_string(op)
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_get_gc_buffer_use(
+    gc_buffer: *mut zend_get_gc_buffer,
+    table: *mut *mut zval,
+    n: *mut ::core::ffi::c_int,
+) {
+    *table = (*gc_buffer).start;
+    *n = (*gc_buffer).cur.offset_from((*gc_buffer).start) as ::core::ffi::c_long
+        as ::core::ffi::c_int;
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_fcc_dtor(fcc: *mut zend_fcall_info_cache) {
+    if php_zend_type_core::ptr_is_present((*fcc).object.is_null()) {
+        zend_object_release((*fcc).object);
+    }
+    zend_release_fcall_info_cache(fcc);
+    if php_zend_type_core::ptr_is_present((*fcc).closure.is_null()) {
+        zend_object_release((*fcc).closure);
+    }
+    *fcc = empty_fcall_info_cache;
+}

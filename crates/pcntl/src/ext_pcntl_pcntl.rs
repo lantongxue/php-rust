@@ -1135,13 +1135,8 @@ use php_zend_helpers::zval_get_long;
 
 use php_zend_helpers::zval_try_get_string;
 
-#[inline(always)]
-unsafe extern "C" fn try_convert_to_string(mut op: *mut zval) -> bool {
-    if zval_get_type(op) as ::core::ffi::c_int == IS_STRING {
-        return true;
-    }
-    return _try_convert_to_string(op);
-}
+use php_zend_helpers::try_convert_to_string;
+
 static mut QosClass_ce: *mut zend_class_entry = ::core::ptr::null::<zend_class_entry>()
     as *mut zend_class_entry;
 #[no_mangle]

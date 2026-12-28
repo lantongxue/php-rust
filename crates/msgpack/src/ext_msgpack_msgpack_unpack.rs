@@ -497,24 +497,8 @@ unsafe extern "C" fn zend_class_constants_table(
         return &raw mut (*ce).constants_table
     };
 }
-#[inline(always)]
-unsafe extern "C" fn zend_call_known_instance_method(
-    mut fn_0: *mut zend_function,
-    mut object: *mut zend_object,
-    mut retval_ptr: *mut zval,
-    mut param_count: uint32_t,
-    mut params: *mut zval,
-) {
-    zend_call_known_function(
-        fn_0,
-        object,
-        (*object).ce as *mut zend_class_entry,
-        retval_ptr,
-        param_count,
-        params,
-        ::core::ptr::null_mut::<HashTable>(),
-    );
-}
+use php_zend_helpers::zend_call_known_instance_method;
+
 #[inline(always)]
 unsafe extern "C" fn zend_call_known_instance_method_with_1_params(
     mut fn_0: *mut zend_function,

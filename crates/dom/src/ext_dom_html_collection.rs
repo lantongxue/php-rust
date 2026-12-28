@@ -437,16 +437,8 @@ unsafe extern "C" fn zend_get_gc_buffer_add_obj(
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     (*gc_buffer).cur = (*gc_buffer).cur.offset(1);
 }
-#[inline(always)]
-unsafe extern "C" fn zend_get_gc_buffer_use(
-    mut gc_buffer: *mut zend_get_gc_buffer,
-    mut table: *mut *mut zval,
-    mut n: *mut ::core::ffi::c_int,
-) {
-    *table = (*gc_buffer).start;
-    *n = (*gc_buffer).cur.offset_from((*gc_buffer).start) as ::core::ffi::c_long
-        as ::core::ffi::c_int;
-}
+use php_zend_helpers::zend_get_gc_buffer_use;
+
 #[inline]
 unsafe extern "C" fn php_dom_obj_from_obj(mut obj: *mut zend_object) -> *mut dom_object {
     return (obj as *mut ::core::ffi::c_char)

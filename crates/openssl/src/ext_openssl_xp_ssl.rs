@@ -1112,13 +1112,8 @@ use php_zend_helpers::zval_get_long;
 
 use php_zend_helpers::zval_try_get_string;
 
-#[inline(always)]
-unsafe extern "C" fn try_convert_to_string(mut op: *mut zval) -> bool {
-    if zval_get_type(op) as ::core::ffi::c_int == IS_STRING {
-        return true;
-    }
-    return _try_convert_to_string(op);
-}
+use php_zend_helpers::try_convert_to_string;
+
 pub const PHP_STREAM_NOTIFIER_PROGRESS: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PHP_STREAM_NOTIFY_PROGRESS: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const PHP_STREAM_NOTIFY_SEVERITY_INFO: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

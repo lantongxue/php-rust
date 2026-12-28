@@ -973,38 +973,10 @@ pub const empty_fcall_info_cache: zend_fcall_info_cache = _zend_fcall_info_cache
     object: ::core::ptr::null_mut::<zend_object>(),
     closure: ::core::ptr::null_mut::<zend_object>(),
 };
-#[inline(always)]
-unsafe extern "C" fn zend_call_known_instance_method(
-    mut fn_0: *mut zend_function,
-    mut object: *mut zend_object,
-    mut retval_ptr: *mut zval,
-    mut param_count: uint32_t,
-    mut params: *mut zval,
-) {
-    zend_call_known_function(
-        fn_0,
-        object,
-        (*object).ce as *mut zend_class_entry,
-        retval_ptr,
-        param_count,
-        params,
-        ::core::ptr::null_mut::<HashTable>(),
-    );
-}
-#[inline(always)]
-unsafe extern "C" fn zend_call_known_instance_method_with_0_params(
-    mut fn_0: *mut zend_function,
-    mut object: *mut zend_object,
-    mut retval_ptr: *mut zval,
-) {
-    zend_call_known_instance_method(
-        fn_0,
-        object,
-        retval_ptr,
-        0 as uint32_t,
-        ::core::ptr::null_mut::<zval>(),
-    );
-}
+use php_zend_helpers::zend_call_known_instance_method;
+
+use php_zend_helpers::zend_call_known_instance_method_with_0_params;
+
 #[inline(always)]
 unsafe extern "C" fn zend_forbid_dynamic_call() -> zend_result {
     let mut ex: *mut zend_execute_data =

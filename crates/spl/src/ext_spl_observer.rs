@@ -736,38 +736,10 @@ use php_zend_helpers::add_index_zval;
 
 use php_zend_helpers::add_next_index_zval;
 
-#[inline(always)]
-unsafe extern "C" fn zend_call_known_instance_method(
-    mut fn_0: *mut zend_function,
-    mut object: *mut zend_object,
-    mut retval_ptr: *mut zval,
-    mut param_count: uint32_t,
-    mut params: *mut zval,
-) {
-    zend_call_known_function(
-        fn_0,
-        object,
-        (*object).ce as *mut zend_class_entry,
-        retval_ptr,
-        param_count,
-        params,
-        ::core::ptr::null_mut::<HashTable>(),
-    );
-}
-#[inline(always)]
-unsafe extern "C" fn zend_call_known_instance_method_with_0_params(
-    mut fn_0: *mut zend_function,
-    mut object: *mut zend_object,
-    mut retval_ptr: *mut zval,
-) {
-    zend_call_known_instance_method(
-        fn_0,
-        object,
-        retval_ptr,
-        0 as uint32_t,
-        ::core::ptr::null_mut::<zval>(),
-    );
-}
+use php_zend_helpers::zend_call_known_instance_method;
+
+use php_zend_helpers::zend_call_known_instance_method_with_0_params;
+
 pub const ZPP_ERROR_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZPP_ERROR_FAILURE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZPP_ERROR_WRONG_CLASS: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
@@ -1076,16 +1048,8 @@ unsafe extern "C" fn zend_get_gc_buffer_add_obj(
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     (*gc_buffer).cur = (*gc_buffer).cur.offset(1);
 }
-#[inline(always)]
-unsafe extern "C" fn zend_get_gc_buffer_use(
-    mut gc_buffer: *mut zend_get_gc_buffer,
-    mut table: *mut *mut zval,
-    mut n: *mut ::core::ffi::c_int,
-) {
-    *table = (*gc_buffer).start;
-    *n = (*gc_buffer).cur.offset_from((*gc_buffer).start) as ::core::ffi::c_long
-        as ::core::ffi::c_int;
-}
+use php_zend_helpers::zend_get_gc_buffer_use;
+
 use php_zend_helpers::instanceof_function;
 
 #[inline(always)]
@@ -1202,27 +1166,8 @@ unsafe extern "C" fn zend_call_method_with_1_params(
 }
 pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_add_function_attribute(
-    mut func: *mut zend_function,
-    mut name: *mut zend_string,
-    mut argc: uint32_t,
-) -> *mut zend_attribute {
-    let mut flags: uint32_t = (if (*func).common.type_0 as ::core::ffi::c_int != ZEND_USER_FUNCTION
-    {
-        ZEND_ATTRIBUTE_PERSISTENT
-    } else {
-        0 as ::core::ffi::c_int
-    }) as uint32_t;
-    return zend_add_attribute(
-        &raw mut (*func).common.attributes,
-        name,
-        argc,
-        flags,
-        0 as uint32_t,
-        0 as uint32_t,
-    );
-}
+use php_zend_helpers::zend_add_function_attribute;
+
 #[no_mangle]
 pub static mut spl_ce_SplObserver: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;

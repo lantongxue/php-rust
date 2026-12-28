@@ -947,29 +947,8 @@ pub const PHP_STREAM_FREE_CLOSE: ::core::ffi::c_int = PHP_STREAM_FREE_CALL_DTOR
 pub const PHP_TIMEOUT_ULL_MAX: ::core::ffi::c_ulonglong = ULLONG_MAX;
 pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 0 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_add_parameter_attribute(
-    mut func: *mut zend_function,
-    mut offset: uint32_t,
-    mut name: *mut zend_string,
-    mut argc: uint32_t,
-) -> *mut zend_attribute {
-    let mut flags: uint32_t = (if (*func).common.type_0 as ::core::ffi::c_int
-        != ZEND_USER_FUNCTION
-    {
-        ZEND_ATTRIBUTE_PERSISTENT
-    } else {
-        0 as ::core::ffi::c_int
-    }) as uint32_t;
-    return zend_add_attribute(
-        &raw mut (*func).common.attributes,
-        name,
-        argc,
-        flags,
-        offset.wrapping_add(1 as uint32_t),
-        0 as uint32_t,
-    );
-}
+use php_zend_helpers::zend_add_parameter_attribute;
+
 pub const PHP_FTP_TIMEOUT_SEC_MAX: uint64_t = (PHP_TIMEOUT_ULL_MAX
     as ::core::ffi::c_double / 1000000.0f64) as uint64_t;
 static mut php_ftp_ce: *mut zend_class_entry = ::core::ptr::null::<zend_class_entry>()

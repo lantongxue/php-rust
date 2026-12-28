@@ -1254,13 +1254,8 @@ unsafe extern "C" fn add_property_stringl(
 ) {
     add_property_stringl_ex(arg, key, strlen(key), str, length);
 }
-#[inline(always)]
-unsafe extern "C" fn try_convert_to_string(mut op: *mut zval) -> bool {
-    if zval_get_type(op) as ::core::ffi::c_int == IS_STRING {
-        return true;
-    }
-    return _try_convert_to_string(op);
-}
+use php_zend_helpers::try_convert_to_string;
+
 pub const PTR_STACK_BLOCK_SIZE: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
 #[inline(always)]
 unsafe extern "C" fn zend_ptr_stack_push(

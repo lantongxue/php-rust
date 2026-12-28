@@ -251,38 +251,10 @@ pub type _php_random_algo_with_state = php_zend_layout::PhpRandomAlgoWithState<p
 pub type php_random_algo_with_state = _php_random_algo_with_state;
 use php_zend_helpers::zval_get_type;
 
-#[inline(always)]
-unsafe extern "C" fn zend_call_known_instance_method(
-    mut fn_0: *mut zend_function,
-    mut object: *mut zend_object,
-    mut retval_ptr: *mut zval,
-    mut param_count: uint32_t,
-    mut params: *mut zval,
-) {
-    zend_call_known_function(
-        fn_0,
-        object,
-        (*object).ce as *mut zend_class_entry,
-        retval_ptr,
-        param_count,
-        params,
-        ::core::ptr::null_mut::<HashTable>(),
-    );
-}
-#[inline(always)]
-unsafe extern "C" fn zend_call_known_instance_method_with_0_params(
-    mut fn_0: *mut zend_function,
-    mut object: *mut zend_object,
-    mut retval_ptr: *mut zval,
-) {
-    zend_call_known_instance_method(
-        fn_0,
-        object,
-        retval_ptr,
-        0 as uint32_t,
-        ::core::ptr::null_mut::<zval>(),
-    );
-}
+use php_zend_helpers::zend_call_known_instance_method;
+
+use php_zend_helpers::zend_call_known_instance_method_with_0_params;
+
 unsafe extern "C" fn generate(mut state: *mut ::core::ffi::c_void) -> php_random_result {
     let mut s: *mut php_random_status_state_user = state as *mut php_random_status_state_user;
     let mut result: uint64_t = 0 as uint64_t;

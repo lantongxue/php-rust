@@ -1343,16 +1343,8 @@ unsafe extern "C" fn zend_get_gc_buffer_add_zval(
         (*gc_buffer).cur = (*gc_buffer).cur.offset(1);
     }
 }
-#[inline(always)]
-unsafe extern "C" fn zend_get_gc_buffer_use(
-    mut gc_buffer: *mut zend_get_gc_buffer,
-    mut table: *mut *mut zval,
-    mut n: *mut ::core::ffi::c_int,
-) {
-    *table = (*gc_buffer).start;
-    *n = (*gc_buffer).cur.offset_from((*gc_buffer).start) as ::core::ffi::c_long
-        as ::core::ffi::c_int;
-}
+use php_zend_helpers::zend_get_gc_buffer_use;
+
 use php_zend_helpers::instanceof_function;
 
 use php_zend_helpers::is_numeric_string_ex;
@@ -1373,28 +1365,8 @@ use php_zend_helpers::zend_object_alloc;
 
 pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_add_parameter_attribute(
-    mut func: *mut zend_function,
-    mut offset: uint32_t,
-    mut name: *mut zend_string,
-    mut argc: uint32_t,
-) -> *mut zend_attribute {
-    let mut flags: uint32_t = (if (*func).common.type_0 as ::core::ffi::c_int != ZEND_USER_FUNCTION
-    {
-        ZEND_ATTRIBUTE_PERSISTENT
-    } else {
-        0 as ::core::ffi::c_int
-    }) as uint32_t;
-    return zend_add_attribute(
-        &raw mut (*func).common.attributes,
-        name,
-        argc,
-        flags,
-        offset.wrapping_add(1 as uint32_t),
-        0 as uint32_t,
-    );
-}
+use php_zend_helpers::zend_add_parameter_attribute;
+
 #[no_mangle]
 pub unsafe extern "C" fn pdo_throw_exception(
     mut driver_errcode: ::core::ffi::c_uint,

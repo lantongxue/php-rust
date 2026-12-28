@@ -1501,24 +1501,8 @@ pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int = (1 as ::core::ffi::c_int
     << 1 as ::core::ffi::c_int;
 use php_zend_helpers::add_next_index_zval;
 
-#[inline(always)]
-unsafe extern "C" fn zend_call_known_instance_method(
-    mut fn_0: *mut zend_function,
-    mut object: *mut zend_object,
-    mut retval_ptr: *mut zval,
-    mut param_count: uint32_t,
-    mut params: *mut zval,
-) {
-    zend_call_known_function(
-        fn_0,
-        object,
-        (*object).ce as *mut zend_class_entry,
-        retval_ptr,
-        param_count,
-        params,
-        ::core::ptr::null_mut::<HashTable>(),
-    );
-}
+use php_zend_helpers::zend_call_known_instance_method;
+
 use php_zend_helpers::zend_str_has_nul_byte;
 
 #[inline(always)]

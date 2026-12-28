@@ -1082,13 +1082,8 @@ use php_zend_helpers::zend_string_init_fast;
 
 use php_zend_helpers::zval_get_double;
 
-#[inline(always)]
-unsafe extern "C" fn try_convert_to_string(mut op: *mut zval) -> bool {
-    if zval_get_type(op) as ::core::ffi::c_int == IS_STRING {
-        return true;
-    }
-    return _try_convert_to_string(op);
-}
+use php_zend_helpers::try_convert_to_string;
+
 pub const UNSIGNED_FLAG: ::core::ffi::c_int = 32 as ::core::ffi::c_int;
 pub const ZEROFILL_FLAG: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
 #[inline]

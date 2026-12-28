@@ -1159,13 +1159,8 @@ use php_zend_helpers::zval_ptr_dtor_str;
 
 use php_zend_helpers::zval_try_get_string;
 
-#[inline(always)]
-unsafe extern "C" fn try_convert_to_string(mut op: *mut zval) -> bool {
-    if zval_get_type(op) as ::core::ffi::c_int == IS_STRING {
-        return true;
-    }
-    return _try_convert_to_string(op);
-}
+use php_zend_helpers::try_convert_to_string;
+
 pub const OPENSSL_RAW_DATA: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const OPENSSL_ZERO_PADDING: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const OPENSSL_DONT_ZERO_PAD_KEY: ::core::ffi::c_int = 4 as ::core::ffi::c_int;

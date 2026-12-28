@@ -16117,29 +16117,8 @@ pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
     .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
 pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 0 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_add_parameter_attribute(
-    mut func: *mut zend_function,
-    mut offset: uint32_t,
-    mut name: *mut zend_string,
-    mut argc: uint32_t,
-) -> *mut zend_attribute {
-    let mut flags: uint32_t = (if (*func).common.type_0 as ::core::ffi::c_int
-        != ZEND_USER_FUNCTION
-    {
-        ZEND_ATTRIBUTE_PERSISTENT
-    } else {
-        0 as ::core::ffi::c_int
-    }) as uint32_t;
-    return zend_add_attribute(
-        &raw mut (*func).common.attributes,
-        name,
-        argc,
-        flags,
-        offset.wrapping_add(1 as uint32_t),
-        0 as uint32_t,
-    );
-}
+use php_zend_helpers::zend_add_parameter_attribute;
+
 pub const __INT_MAX__: ::core::ffi::c_int = 2147483647 as ::core::ffi::c_int;
 unsafe extern "C" fn run_static_initializers() {
     class_RedisBlessScanIterator_methods = [

@@ -610,16 +610,8 @@ unsafe extern "C" fn zend_get_gc_buffer_add_zval(
         (*gc_buffer).cur = (*gc_buffer).cur.offset(1);
     }
 }
-#[inline(always)]
-unsafe extern "C" fn zend_get_gc_buffer_use(
-    mut gc_buffer: *mut zend_get_gc_buffer,
-    mut table: *mut *mut zval,
-    mut n: *mut ::core::ffi::c_int,
-) {
-    *table = (*gc_buffer).start;
-    *n = (*gc_buffer).cur.offset_from((*gc_buffer).start) as ::core::ffi::c_long
-        as ::core::ffi::c_int;
-}
+use php_zend_helpers::zend_get_gc_buffer_use;
+
 use php_zend_helpers::zval_get_long;
 
 use php_zend_helpers::zend_object_properties_size;
