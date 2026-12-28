@@ -513,32 +513,8 @@ use php_zend_helpers::zend_parse_arg_array_ht;
 
 use php_zend_helpers::zend_parse_arg_object;
 
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_obj(
-    mut arg: *const zval,
-    mut dest: *mut *mut zend_object,
-    mut ce: *mut zend_class_entry,
-    mut check_null: bool,
-) -> bool {
-    if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-        && (php_zend_type_core::ptr_is_absent(ce.is_null())
-            || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
-                != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
-                as ::core::ffi::c_long
-                != 0)
-    {
-        *dest = (*arg).value.obj as *mut zend_object;
-    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-    {
-        *dest = ::core::ptr::null_mut::<zend_object>();
-    } else {
-        return false;
-    }
-    return true;
-}
+use php_zend_helpers::zend_parse_arg_obj;
+
 use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;
@@ -571,11 +547,8 @@ unsafe extern "C" fn php_random_randomizer_from_obj(
     return (object as *mut ::core::ffi::c_char).offset(-(24 as ::core::ffi::c_ulong as isize))
         as *mut php_random_randomizer;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_enum_fetch_case_name(mut zobj: *mut zend_object) -> *mut zval {
-    return (&raw mut (*zobj).properties_table as *mut zval).offset(0 as ::core::ffi::c_int as isize)
-        as *mut zval;
-}
+use php_zend_helpers::zend_enum_fetch_case_name;
+
 #[inline]
 unsafe extern "C" fn randomizer_common_init(
     mut randomizer: *mut php_random_randomizer,

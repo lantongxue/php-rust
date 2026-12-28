@@ -402,11 +402,8 @@ pub type _zend_string_table = php_zend_layout::ZendStringTable<zend_string>;
 pub type zend_string_table = _zend_string_table;
 pub type _zend_accel_shared_globals = php_zend_layout::ZendAccelSharedGlobals<zend_accel_hash, time_t, zend_accel_restart_reason, zend_persistent_script, zend_string_table>;
 pub type zend_accel_shared_globals = _zend_accel_shared_globals;
-#[inline(always)]
-unsafe extern "C" fn zend_atomic_load_acquire_32(mut ptr: *const uint32_t) -> uint32_t {
-    return ::core::sync::atomic::AtomicU32::from_ptr(ptr as *mut u32)
-        .load(::core::sync::atomic::Ordering::Acquire);
-}
+use php_zend_helpers::zend_atomic_load_acquire_32;
+
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
 use php_zend_helpers::zval_get_type;
@@ -424,11 +421,8 @@ pub const IS_INTERNED_STRING_EX: ::core::ffi::c_int = IS_STRING;
 pub const IS_STRING_EX: ::core::ffi::c_int = IS_STRING | IS_TYPE_REFCOUNTED << Z_TYPE_FLAGS_SHIFT;
 pub const IS_STR_CLASS_NAME_MAP_PTR: ::core::ffi::c_int = GC_PROTECTED;
 pub const IS_STR_INTERNED: ::core::ffi::c_int = GC_IMMUTABLE;
-#[inline(always)]
-unsafe extern "C" fn zstr_has_ce_cache(mut s: *const zend_string) -> bool {
-    let mut type_info: uint32_t = zend_atomic_load_acquire_32(&raw const (*s).gc.u.type_info);
-    return type_info & (IS_STR_CLASS_NAME_MAP_PTR << GC_FLAGS_SHIFT) as uint32_t != 0 as uint32_t;
-}
+use php_zend_helpers::zstr_has_ce_cache;
+
 use php_zend_helpers::zend_gc_refcount;
 
 use php_zend_helpers::zend_gc_addref;

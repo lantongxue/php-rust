@@ -855,10 +855,8 @@ pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 2 as ::core::ffi::c_int;
 use php_zend_helpers::zend_hash_str_exists;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_move_forward(mut ht: *mut HashTable) -> zend_result {
-    return zend_hash_move_forward_ex(ht, &raw mut (*ht).nInternalPointer);
-}
+use php_zend_helpers::zend_hash_move_forward;
+
 use php_zend_helpers::zend_hash_internal_pointer_reset;
 
 use php_zend_helpers::zend_hash_num_elements;

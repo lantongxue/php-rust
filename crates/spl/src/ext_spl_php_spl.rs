@@ -649,13 +649,8 @@ pub struct autoload_func_info {
     pub closure: *mut zend_object,
     pub ce: *mut zend_class_entry,
 }
-#[inline(always)]
-unsafe extern "C" fn zend_atomic_load_acquire_32(mut ptr: *const uint32_t) -> uint32_t {
-    // Stable equivalent of the atomic_load_acquire intrinsic
-    // (nightly-only); AtomicU32::from_ptr is stable since 1.83.
-    return ::core::sync::atomic::AtomicU32::from_ptr(ptr as *mut u32)
-        .load(::core::sync::atomic::Ordering::Acquire);
-}
+use php_zend_helpers::zend_atomic_load_acquire_32;
+
 pub const _ZEND_TYPE_NULLABLE_BIT: ::core::ffi::c_uint = 0x2 as ::core::ffi::c_uint;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
@@ -691,11 +686,8 @@ pub const IS_ARRAY_EX: ::core::ffi::c_int =
 pub const IS_STR_CLASS_NAME_MAP_PTR: ::core::ffi::c_int = GC_PROTECTED;
 pub const IS_STR_INTERNED: ::core::ffi::c_int = GC_IMMUTABLE;
 pub const IS_STR_PERSISTENT: ::core::ffi::c_int = GC_PERSISTENT;
-#[inline(always)]
-unsafe extern "C" fn zstr_has_ce_cache(mut s: *const zend_string) -> bool {
-    let mut type_info: uint32_t = zend_atomic_load_acquire_32(&raw const (*s).gc.u.type_info);
-    return type_info & (IS_STR_CLASS_NAME_MAP_PTR << GC_FLAGS_SHIFT) as uint32_t != 0 as uint32_t;
-}
+use php_zend_helpers::zstr_has_ce_cache;
+
 use php_zend_helpers::zend_gc_refcount;
 
 use php_zend_helpers::zend_gc_set_refcount;
@@ -736,32 +728,8 @@ use php_zend_helpers::zend_parse_arg_bool_ex;
 
 use php_zend_helpers::zend_parse_arg_bool;
 
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_obj(
-    mut arg: *const zval,
-    mut dest: *mut *mut zend_object,
-    mut ce: *mut zend_class_entry,
-    mut check_null: bool,
-) -> bool {
-    if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-        && (php_zend_type_core::ptr_is_absent(ce.is_null())
-            || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
-                != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
-                as ::core::ffi::c_long
-                != 0)
-    {
-        *dest = (*arg).value.obj as *mut zend_object;
-    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-    {
-        *dest = ::core::ptr::null_mut::<zend_object>();
-    } else {
-        return false;
-    }
-    return true;
-}
+use php_zend_helpers::zend_parse_arg_obj;
+
 use php_zend_helpers::zend_parse_arg_func;
 
 use php_zend_helpers::zend_string_addref;

@@ -1009,12 +1009,8 @@ use php_zend_helpers::zend_gc_set_refcount;
 
 use php_zend_helpers::zend_gc_addref;
 
-#[inline(always)]
-unsafe extern "C" fn zend_gc_try_addref(mut p: *mut zend_refcounted_h) {
-    if php_zend_type_core::flags_are_clear((*p).u.type_info, GC_IMMUTABLE as uint32_t) {
-        (*p).refcount = (*p).refcount.wrapping_add(1);
-    }
-}
+use php_zend_helpers::zend_gc_try_addref;
+
 use php_zend_helpers::zend_gc_try_delref;
 
 use php_zend_helpers::zend_gc_delref;

@@ -1403,63 +1403,8 @@ use php_zend_helpers::zend_array_release;
 
 use php_zend_helpers::zval_ptr_dtor_str;
 
-#[inline(always)]
-unsafe extern "C" fn zend_memnstr(
-    mut haystack: *const ::core::ffi::c_char,
-    mut needle: *const ::core::ffi::c_char,
-    mut needle_len: size_t,
-    mut end: *const ::core::ffi::c_char,
-) -> *const ::core::ffi::c_char {
-    let mut p: *const ::core::ffi::c_char = haystack;
-    let mut off_s: size_t = 0;
-    if php_zend_type_core::value_is_one(needle_len) {
-        return memchr(
-            p as *const ::core::ffi::c_void,
-            *needle as ::core::ffi::c_int,
-            end.offset_from(p) as ::core::ffi::c_long as size_t,
-        ) as *const ::core::ffi::c_char;
-    } else if (php_zend_type_core::value_is_zero(needle_len)) {
-        return p;
-    }
-    off_s = end.offset_from(p) as ::core::ffi::c_long as size_t;
-    if needle_len > off_s {
-        return ::core::ptr::null::<::core::ffi::c_char>();
-    }
-    if (off_s < 1024 as size_t || needle_len < 9 as size_t) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
-        let ne: ::core::ffi::c_char = *needle.offset(needle_len.wrapping_sub(1 as size_t) as isize);
-        end = end.offset(-(needle_len as isize));
-        while p <= end {
-            p = memchr(
-                p as *const ::core::ffi::c_void,
-                *needle as ::core::ffi::c_int,
-                (end.offset_from(p) as ::core::ffi::c_long + 1 as ::core::ffi::c_long) as size_t,
-            ) as *const ::core::ffi::c_char;
-            if php_zend_type_core::ptr_is_present(p.is_null()) {
-                if ne as ::core::ffi::c_int
-                    == *p.offset(needle_len.wrapping_sub(1 as size_t) as isize)
-                        as ::core::ffi::c_int
-                    && memcmp(
-                        needle.offset(1 as ::core::ffi::c_int as isize)
-                            as *const ::core::ffi::c_void,
-                        p.offset(1 as ::core::ffi::c_int as isize) as *const ::core::ffi::c_void,
-                        needle_len.wrapping_sub(2 as size_t),
-                    ) == 0
-                {
-                    return p;
-                }
-            } else {
-                return ::core::ptr::null::<::core::ffi::c_char>();
-            }
-            p = p.offset(1);
-        }
-        return ::core::ptr::null::<::core::ffi::c_char>();
-    } else {
-        return zend_memnstr_ex(haystack, needle, needle_len, end);
-    };
-}
+use php_zend_helpers::zend_memnstr;
+
 use php_zend_helpers::zend_memrchr;
 
 #[inline(always)]
@@ -1810,59 +1755,8 @@ unsafe extern "C" fn mb_convert_buf_init(
     (*buf).replacement_char = repl_char;
     (*buf).error_mode = err_mode;
 }
-#[inline]
-unsafe extern "C" fn mb_convert_buf_ensure(
-    mut buf: *mut mb_convert_buf,
-    mut out: *mut *mut ::core::ffi::c_uchar,
-    mut limit: *mut *mut ::core::ffi::c_uchar,
-    mut needed: size_t,
-) -> zend_result {
-    if ((*limit).offset_from(*out) as ::core::ffi::c_long as size_t) < needed {
-        let mut oldsize: size_t = (*limit).offset_from(
-            &raw mut (*(*buf).str_0).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar,
-        ) as ::core::ffi::c_long as size_t;
-        let mut newsize: size_t = oldsize.wrapping_add(
-            (if oldsize >> 1 as ::core::ffi::c_int > needed {
-                oldsize >> 1 as ::core::ffi::c_int
-            } else {
-                needed
-            }),
-        );
-        let mut newstr: *mut zend_string = (if true {
-            _safe_ferealloc(
-                (*buf).str_0 as *mut ::core::ffi::c_void,
-                1 as size_t,
-                newsize,
-                (24 as size_t)
-                    .wrapping_add(0 as size_t)
-                    .wrapping_add(1 as size_t),
-            )
-        } else {
-            _safe_erealloc(
-                (*buf).str_0 as *mut ::core::ffi::c_void,
-                1 as size_t,
-                newsize,
-                (24 as size_t)
-                    .wrapping_add(0 as size_t)
-                    .wrapping_add(1 as size_t),
-            )
-        }) as *mut zend_string;
-        if php_zend_type_core::ptr_is_absent(newstr.is_null()) {
-            (*buf).out = *out;
-            (*buf).limit = *limit;
-            return FAILURE;
-        }
-        *out = (&raw mut (*newstr).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar)
-            .offset((*out).offset_from(
-                &raw mut (*(*buf).str_0).val as *mut ::core::ffi::c_char
-                    as *mut ::core::ffi::c_uchar,
-            ) as ::core::ffi::c_long as isize);
-        *limit = (&raw mut (*newstr).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar)
-            .offset(newsize as isize);
-        (*buf).str_0 = newstr;
-    }
-    return SUCCESS;
-}
+use php_zend_helpers::mb_convert_buf_ensure;
+
 use php_zend_helpers::mb_convert_buf_add;
 
 use php_zend_helpers::mb_convert_buf_add2;

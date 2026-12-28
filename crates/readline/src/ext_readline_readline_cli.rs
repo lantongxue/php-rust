@@ -570,10 +570,8 @@ unsafe extern "C" fn zend_hash_has_more_elements(
 ) -> zend_result {
     return zend_hash_has_more_elements_ex(ht, &raw const (*ht).nInternalPointer);
 }
-#[inline(always)]
-unsafe extern "C" fn zend_hash_move_forward(mut ht: *mut HashTable) -> zend_result {
-    return zend_hash_move_forward_ex(ht, &raw mut (*ht).nInternalPointer);
-}
+use php_zend_helpers::zend_hash_move_forward;
+
 #[inline(always)]
 unsafe extern "C" fn zend_hash_get_current_key(
     mut ht: *const HashTable,

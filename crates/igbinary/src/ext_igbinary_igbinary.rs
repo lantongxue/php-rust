@@ -1041,11 +1041,8 @@ use php_zend_helpers::zend_call_stack_position;
 
 use php_zend_helpers::zend_call_stack_overflowed;
 
-#[inline(always)]
-unsafe extern "C" fn zend_enum_fetch_case_name(mut zobj: *mut zend_object) -> *mut zval {
-    return (&raw mut (*zobj).properties_table as *mut zval)
-        .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
-}
+use php_zend_helpers::zend_enum_fetch_case_name;
+
 pub const INCOMPLETE_CLASS: [::core::ffi::c_char; 23] = unsafe {
     ::core::mem::transmute::<
         [u8; 23],

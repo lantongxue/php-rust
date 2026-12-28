@@ -550,11 +550,8 @@ pub const MAGIC_MEMBER: [::core::ffi::c_char; 28] = unsafe {
         [::core::ffi::c_char; 28],
     >(*b"__PHP_Incomplete_Class_Name\0")
 };
-#[inline(always)]
-unsafe extern "C" fn zend_enum_fetch_case_name(mut zobj: *mut zend_object) -> *mut zval {
-    return (&raw mut (*zobj).properties_table as *mut zval)
-        .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
-}
+use php_zend_helpers::zend_enum_fetch_case_name;
+
 #[inline]
 unsafe extern "C" fn msgpack_var_add(
     mut var_hash: *mut HashTable,

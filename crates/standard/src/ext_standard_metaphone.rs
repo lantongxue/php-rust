@@ -364,14 +364,8 @@ use php_zend_helpers::zend_string_alloc;
 
 use php_zend_helpers::zend_string_fextend;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_extend(
-    mut s: *mut zend_string,
-    mut len: size_t,
-    mut persistent: bool,
-) -> *mut zend_string {
-    return zend_string_fextend(s, len, persistent, php_zend_type_core::value_is_nonzero(false_0));
-}
+use php_zend_helpers::zend_string_extend;
+
 #[no_mangle]
 pub unsafe extern "C" fn zif_metaphone(
     mut execute_data: *mut zend_execute_data,

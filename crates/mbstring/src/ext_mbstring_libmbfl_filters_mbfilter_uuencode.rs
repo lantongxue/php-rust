@@ -162,59 +162,8 @@ pub const uudec_state_b: C2RustUnnamed_0 = 5;
 pub const uudec_state_until_newline: C2RustUnnamed_0 = 2;
 pub const uudec_state_inbegin: C2RustUnnamed_0 = 1;
 pub type C2RustUnnamed_0 = ::core::ffi::c_uint;
-#[inline]
-unsafe extern "C" fn mb_convert_buf_ensure(
-    mut buf: *mut mb_convert_buf,
-    mut out: *mut *mut ::core::ffi::c_uchar,
-    mut limit: *mut *mut ::core::ffi::c_uchar,
-    mut needed: size_t,
-) -> zend_result {
-    if ((*limit).offset_from(*out) as ::core::ffi::c_long as size_t) < needed {
-        let mut oldsize: size_t = (*limit).offset_from(
-            &raw mut (*(*buf).str_0).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar,
-        ) as ::core::ffi::c_long as size_t;
-        let mut newsize: size_t = oldsize.wrapping_add(
-            (if oldsize >> 1 as ::core::ffi::c_int > needed {
-                oldsize >> 1 as ::core::ffi::c_int
-            } else {
-                needed
-            }),
-        );
-        let mut newstr: *mut zend_string = (if true {
-            _safe_ferealloc(
-                (*buf).str_0 as *mut ::core::ffi::c_void,
-                1 as size_t,
-                newsize,
-                (24 as size_t)
-                    .wrapping_add(0 as size_t)
-                    .wrapping_add(1 as size_t),
-            )
-        } else {
-            _safe_erealloc(
-                (*buf).str_0 as *mut ::core::ffi::c_void,
-                1 as size_t,
-                newsize,
-                (24 as size_t)
-                    .wrapping_add(0 as size_t)
-                    .wrapping_add(1 as size_t),
-            )
-        }) as *mut zend_string;
-        if php_zend_type_core::ptr_is_absent(newstr.is_null()) {
-            (*buf).out = *out;
-            (*buf).limit = *limit;
-            return FAILURE;
-        }
-        *out = (&raw mut (*newstr).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar)
-            .offset((*out).offset_from(
-                &raw mut (*(*buf).str_0).val as *mut ::core::ffi::c_char
-                    as *mut ::core::ffi::c_uchar,
-            ) as ::core::ffi::c_long as isize);
-        *limit = (&raw mut (*newstr).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar)
-            .offset(newsize as isize);
-        (*buf).str_0 = newstr;
-    }
-    return SUCCESS;
-}
+use php_zend_helpers::mb_convert_buf_ensure;
+
 use php_zend_helpers::mb_convert_buf_add;
 
 use php_zend_helpers::mb_convert_buf_add2;

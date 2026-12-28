@@ -2755,3 +2755,214 @@ pub unsafe extern "C" fn toupper(c: ::core::ffi::c_int) -> ::core::ffi::c_int {
         c
     }
 }
+
+// ---- round 112 b6: mb/enum/atomic/memnstr/parse-obj helpers ----
+use php_zend_layout::{MbConvertBuf, ZendClassConstant};
+pub type mb_convert_buf = MbConvertBuf<zend_string>;
+pub type zend_class_constant =
+    ZendClassConstant<zval, zend_string, HashTable, zend_class_entry, php_zend_layout::ZendType>;
+const ZEND_USER_CLASS: ::core::ffi::c_int = 2;
+const IS_STR_CLASS_NAME_MAP_PTR: ::core::ffi::c_int = 1 << 5;
+extern "C" {
+    fn memchr(
+        s: *const ::core::ffi::c_void,
+        c: ::core::ffi::c_int,
+        n: size_t,
+    ) -> *mut ::core::ffi::c_void;
+    fn zend_memnstr_ex(
+        haystack: *const ::core::ffi::c_char,
+        needle: *const ::core::ffi::c_char,
+        needle_len: size_t,
+        end: *const ::core::ffi::c_char,
+    ) -> *const ::core::ffi::c_char;
+    fn zend_hash_move_forward_ex(
+        ht: *mut HashTable,
+        pos: *mut HashPosition,
+    ) -> zend_result;
+}
+#[inline]
+pub unsafe extern "C" fn mb_convert_buf_ensure(
+    buf: *mut mb_convert_buf,
+    out: *mut *mut ::core::ffi::c_uchar,
+    limit: *mut *mut ::core::ffi::c_uchar,
+    needed: size_t,
+) -> zend_result {
+    if ((*limit).offset_from(*out) as ::core::ffi::c_long as size_t) < needed {
+        let oldsize: size_t = (*limit).offset_from(
+            &raw mut (*(*buf).str_0).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar,
+        ) as ::core::ffi::c_long as size_t;
+        let newsize: size_t =
+            oldsize.wrapping_add(if oldsize >> 1 > needed { oldsize >> 1 } else { needed });
+        // TU copies carried a dead `if true` branch; live path is
+        // _safe_ferealloc.
+        let newstr: *mut zend_string = _safe_ferealloc(
+            (*buf).str_0 as *mut ::core::ffi::c_void,
+            1 as size_t,
+            newsize,
+            24usize.wrapping_add(1),
+        ) as *mut zend_string;
+        if php_zend_type_core::ptr_is_absent(newstr.is_null()) {
+            (*buf).out = *out;
+            (*buf).limit = *limit;
+            return FAILURE;
+        }
+        *out = (&raw mut (*newstr).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar)
+            .offset((*out).offset_from(
+                &raw mut (*(*buf).str_0).val as *mut ::core::ffi::c_char
+                    as *mut ::core::ffi::c_uchar,
+            ) as ::core::ffi::c_long as isize);
+        *limit = (&raw mut (*newstr).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar)
+            .offset(newsize as isize);
+        (*buf).str_0 = newstr;
+    }
+    SUCCESS
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_enum_fetch_case_name(zobj: *mut zend_object) -> *mut zval {
+    &raw mut (*zobj).properties_table as *mut zval
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_atomic_load_acquire_32(ptr: *const uint32_t) -> uint32_t {
+    ::core::sync::atomic::AtomicU32::from_ptr(ptr as *mut u32)
+        .load(::core::sync::atomic::Ordering::Acquire)
+}
+#[inline(always)]
+pub unsafe extern "C" fn zstr_has_ce_cache(s: *const zend_string) -> bool {
+    let type_info: uint32_t = zend_atomic_load_acquire_32(&raw const (*s).gc.u.type_info);
+    type_info & (IS_STR_CLASS_NAME_MAP_PTR << GC_FLAGS_SHIFT) as uint32_t != 0 as uint32_t
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_memnstr(
+    haystack: *const ::core::ffi::c_char,
+    needle: *const ::core::ffi::c_char,
+    needle_len: size_t,
+    mut end: *const ::core::ffi::c_char,
+) -> *const ::core::ffi::c_char {
+    let mut p: *const ::core::ffi::c_char = haystack;
+    if php_zend_type_core::value_is_one(needle_len) {
+        return memchr(
+            p as *const ::core::ffi::c_void,
+            *needle as ::core::ffi::c_int,
+            end.offset_from(p) as ::core::ffi::c_long as size_t,
+        ) as *const ::core::ffi::c_char;
+    } else if php_zend_type_core::value_is_zero(needle_len) {
+        return p;
+    }
+    let off_s: size_t = end.offset_from(p) as ::core::ffi::c_long as size_t;
+    if needle_len > off_s {
+        return ::core::ptr::null::<::core::ffi::c_char>();
+    }
+    if off_s < 1024 as size_t || needle_len < 9 as size_t {
+        let ne: ::core::ffi::c_char =
+            *needle.offset(needle_len.wrapping_sub(1 as size_t) as isize);
+        end = end.offset(-(needle_len as isize));
+        while p <= end {
+            p = memchr(
+                p as *const ::core::ffi::c_void,
+                *needle as ::core::ffi::c_int,
+                (end.offset_from(p) as ::core::ffi::c_long + 1 as ::core::ffi::c_long) as size_t,
+            ) as *const ::core::ffi::c_char;
+            if php_zend_type_core::ptr_is_present(p.is_null()) {
+                if ne as ::core::ffi::c_int
+                    == *p.offset(needle_len.wrapping_sub(1 as size_t) as isize)
+                        as ::core::ffi::c_int
+                    && memcmp(
+                        needle.offset(1) as *const ::core::ffi::c_void,
+                        p.offset(1) as *const ::core::ffi::c_void,
+                        needle_len.wrapping_sub(2 as size_t),
+                    ) == 0
+                {
+                    return p;
+                }
+            } else {
+                return ::core::ptr::null::<::core::ffi::c_char>();
+            }
+            p = p.offset(1);
+        }
+        ::core::ptr::null::<::core::ffi::c_char>()
+    } else {
+        zend_memnstr_ex(haystack, needle, needle_len, end)
+    }
+}
+#[inline]
+pub unsafe extern "C" fn zend_bitset_len(n: uint32_t) -> uint32_t {
+    (n as usize)
+        .wrapping_add(
+            (::core::mem::size_of::<zend_long>() as usize)
+                .wrapping_mul(8 as usize)
+                .wrapping_sub(1 as usize),
+        )
+        .wrapping_div((::core::mem::size_of::<zend_long>() as usize).wrapping_mul(8 as usize))
+        as uint32_t
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_string_extend(
+    s: *mut zend_string,
+    len: size_t,
+    persistent: bool,
+) -> *mut zend_string {
+    zend_string_fextend(s, len, persistent, false)
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_parse_arg_obj(
+    arg: *const zval,
+    dest: *mut *mut zend_object,
+    ce: *mut zend_class_entry,
+    check_null: bool,
+) -> bool {
+    if zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int
+        && (php_zend_type_core::ptr_is_absent(ce.is_null())
+            || instanceof_function((*(*arg).value.obj).ce, ce))
+    {
+        *dest = (*arg).value.obj;
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
+        && php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int)
+    {
+        *dest = ::core::ptr::null_mut::<zend_object>();
+    } else {
+        return false;
+    }
+    true
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_gc_try_addref(p: *mut zend_refcounted_h) {
+    if php_zend_type_core::flags_are_clear((*p).u.type_info, GC_IMMUTABLE as uint32_t) {
+        (*p).refcount = (*p).refcount.wrapping_add(1);
+    }
+}
+#[inline(always)]
+pub unsafe extern "C" fn i_zval_ptr_dtor(zval_ptr: *mut zval) {
+    if php_zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero() {
+        let ref_0: *mut zend_refcounted = (*zval_ptr).value.counted;
+        if zend_gc_delref(&raw mut (*ref_0).gc) == 0 {
+            rc_dtor_func(ref_0);
+        } else {
+            gc_check_possible_root(ref_0);
+        }
+    }
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_hash_move_forward(ht: *mut HashTable) -> zend_result {
+    zend_hash_move_forward_ex(ht, &raw mut (*ht).nInternalPointer)
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_add_class_constant_attribute(
+    ce: *mut zend_class_entry,
+    c: *mut zend_class_constant,
+    name: *mut zend_string,
+    argc: uint32_t,
+) -> *mut zend_attribute {
+    let flags: uint32_t = (if (*ce).type_0 as ::core::ffi::c_int != ZEND_USER_CLASS {
+        ZEND_ATTRIBUTE_PERSISTENT
+    } else {
+        0 as ::core::ffi::c_int
+    }) as uint32_t;
+    zend_add_attribute(
+        &raw mut (*c).attributes,
+        name,
+        argc,
+        flags,
+        0 as uint32_t,
+        0 as uint32_t,
+    )
+}
