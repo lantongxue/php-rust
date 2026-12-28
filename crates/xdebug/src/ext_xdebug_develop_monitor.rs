@@ -348,11 +348,8 @@ pub const IS_ARRAY_EX: ::core::ffi::c_int = IS_ARRAY
     | IS_TYPE_REFCOUNTED << Z_TYPE_FLAGS_SHIFT
     | IS_TYPE_COLLECTABLE << Z_TYPE_FLAGS_SHIFT;
 pub const IS_STR_INTERNED: ::core::ffi::c_int = GC_IMMUTABLE;
-#[inline(always)]
-unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
-    (*p).refcount = (*p).refcount.wrapping_add(1);
-    return (*p).refcount;
-}
+use php_zend_helpers::zend_gc_addref;
+
 use php_zend_helpers::zend_gc_delref;
 
 #[inline(always)]
@@ -379,33 +376,14 @@ unsafe extern "C" fn add_next_index_zval(
         FAILURE as ::core::ffi::c_int
     }) as zend_result;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
-    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        zend_gc_addref(&raw mut (*s).gc);
-    }
-    return s;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
-            if zval_gc_flags((*s).gc.u.type_info)
-                & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
-            {
-                free(s as *mut ::core::ffi::c_void);
-            } else {
-                _efree(s as *mut ::core::ffi::c_void);
-            };
-        }
-    }
-}
+use php_zend_helpers::zend_string_copy;
+
+use php_zend_helpers::zend_string_release;
+
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 2 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_hash_num_elements(mut ht: *const HashTable) -> uint32_t {
-    return (*ht).nNumOfElements;
-}
+use php_zend_helpers::zend_hash_num_elements;
+
 unsafe extern "C" fn init_function_monitor_hash(
     mut internal: *mut xdebug_hash,
     mut functions_to_monitor: *mut HashTable,

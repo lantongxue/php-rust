@@ -292,25 +292,10 @@ pub const IS_TYPE_COLLECTABLE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
 pub const IS_ARRAY_EX: ::core::ffi::c_int = IS_ARRAY
     | IS_TYPE_REFCOUNTED << Z_TYPE_FLAGS_SHIFT
     | IS_TYPE_COLLECTABLE << Z_TYPE_FLAGS_SHIFT;
-#[inline(always)]
-unsafe extern "C" fn zend_gc_refcount(mut p: *const zend_refcounted_h) -> uint32_t {
-    return (*p).refcount;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_gc_try_delref(mut p: *mut zend_refcounted_h) {
-    let mut current_block_3: u64;
-    if php_zend_type_core::flags_are_clear((*p).u.type_info, GC_IMMUTABLE as uint32_t) {
-        current_block_3 = 18088007599891946824;
-    } else {
-        current_block_3 = 4644295000439058019;
-    }
-    match current_block_3 {
-        18088007599891946824 => {
-            (*p).refcount = (*p).refcount.wrapping_sub(1);
-        }
-        _ => {}
-    };
-}
+use php_zend_helpers::zend_gc_refcount;
+
+use php_zend_helpers::zend_gc_try_delref;
+
 pub const ZEND_CALL_FRAME_SLOT: ::core::ffi::c_int = (::core::mem::size_of::<
     zend_execute_data,
 >() as ::core::ffi::c_ulong)

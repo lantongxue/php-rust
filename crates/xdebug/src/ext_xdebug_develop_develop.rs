@@ -349,16 +349,8 @@ pub type _xdebug_gc_stats_settings_t = php_zend_layout::XdebugGcStatsSettings;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZEND_BEGIN_SILENCE: ::core::ffi::c_int = 57 as ::core::ffi::c_int;
 pub const ZEND_END_SILENCE: ::core::ffi::c_int = 58 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_hash_str_find_ptr(
-    mut ht: *const HashTable,
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-) -> *mut ::core::ffi::c_void {
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL };
-}
+use php_zend_helpers::zend_hash_str_find_ptr;
+
 pub const ZEND_USER_OPCODE_CONTINUE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XDEBUG_LAST_EXCEPTION_TRACE_SLOTS: ::core::ffi::c_int = 8
     as ::core::ffi::c_int;

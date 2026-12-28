@@ -444,16 +444,10 @@ pub const IS_OBJECT_EX: ::core::ffi::c_int = IS_OBJECT
     | IS_TYPE_REFCOUNTED << Z_TYPE_FLAGS_SHIFT
     | IS_TYPE_COLLECTABLE << Z_TYPE_FLAGS_SHIFT;
 pub const IS_STR_INTERNED: ::core::ffi::c_int = GC_IMMUTABLE;
-#[inline(always)]
-unsafe extern "C" fn zend_gc_refcount(mut p: *const zend_refcounted_h) -> uint32_t {
-    return (*p).refcount;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_gc_try_delref(mut p: *mut zend_refcounted_h) {
-    if php_zend_type_core::flags_are_clear((*p).u.type_info, GC_IMMUTABLE as uint32_t) {
-        (*p).refcount = (*p).refcount.wrapping_sub(1);
-    }
-}
+use php_zend_helpers::zend_gc_refcount;
+
+use php_zend_helpers::zend_gc_try_delref;
+
 pub const ZEND_CALL_FRAME_SLOT: ::core::ffi::c_int = (::core::mem::size_of::<zend_execute_data>()
     as ::core::ffi::c_ulong)
     .wrapping_add(::core::mem::size_of::<zval>() as ::core::ffi::c_ulong)
