@@ -2918,7 +2918,7 @@ unsafe fn write_s3row_data(
     mut arr: *mut zval,
 ) {
     let mut key: [::core::ffi::c_char; 9] =
-        ::core::mem::transmute::<[u8; 9], [::core::ffi::c_char; 9]>(*b"\0\0\0\0\0\0\0\0\0");
+        { const __S: &[u8; 9] = b"\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     let mut entity: [::core::ffi::c_char; 33] = [
         '&' as i32 as ::core::ffi::c_char,
         0,

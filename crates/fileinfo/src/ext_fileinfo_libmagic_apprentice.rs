@@ -2795,34 +2795,22 @@ unsafe fn get_cond(
     static mut cond_tbl: [cond_tbl_s; 4] = unsafe {
         [
             cond_tbl_s {
-                name: ::core::mem::transmute::<
-                    [u8; 8],
-                    [::core::ffi::c_char; 8],
-                >(*b"if\0\0\0\0\0\0"),
+                name: { const __S: &[u8; 8] = b"if\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
                 len: 2 as size_t,
                 cond: COND_IF,
             },
             cond_tbl_s {
-                name: ::core::mem::transmute::<
-                    [u8; 8],
-                    [::core::ffi::c_char; 8],
-                >(*b"elif\0\0\0\0"),
+                name: { const __S: &[u8; 8] = b"elif\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
                 len: 4 as size_t,
                 cond: COND_ELIF,
             },
             cond_tbl_s {
-                name: ::core::mem::transmute::<
-                    [u8; 8],
-                    [::core::ffi::c_char; 8],
-                >(*b"else\0\0\0\0"),
+                name: { const __S: &[u8; 8] = b"else\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
                 len: 4 as size_t,
                 cond: COND_ELSE,
             },
             cond_tbl_s {
-                name: ::core::mem::transmute::<
-                    [u8; 8],
-                    [::core::ffi::c_char; 8],
-                >(*b"\0\0\0\0\0\0\0\0"),
+                name: { const __S: &[u8; 8] = b"\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
                 len: 0 as size_t,
                 cond: COND_NONE,
             },
@@ -6194,610 +6182,427 @@ unsafe extern "C" fn run_static_initializers() {
     apprentice_len = (::core::mem::size_of::<magic>() as size_t).wrapping_mul(ALLOC_CHUNK);
     type_tbl = [
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"invalid\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"invalid\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_INVALID,
             format: FILE_FMT_NONE,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"byte\0\0\0\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"byte\0\0\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_BYTE,
             format: FILE_FMT_NUM,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"short\0\0\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"short\0\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_SHORT,
             format: FILE_FMT_NUM,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"default\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"default\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_DEFAULT,
             format: FILE_FMT_NONE,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"long\0\0\0\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"long\0\0\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_LONG,
             format: FILE_FMT_NUM,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"string\0\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"string\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_STRING,
             format: FILE_FMT_STR,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"date\0\0\0\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"date\0\0\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_DATE,
             format: FILE_FMT_STR,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"beshort\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"beshort\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_BESHORT,
             format: FILE_FMT_NUM,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"belong\0\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"belong\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_BELONG,
             format: FILE_FMT_NUM,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"bedate\0\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"bedate\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_BEDATE,
             format: FILE_FMT_STR,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"leshort\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"leshort\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_LESHORT,
             format: FILE_FMT_NUM,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"lelong\0\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"lelong\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_LELONG,
             format: FILE_FMT_NUM,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"ledate\0\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"ledate\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_LEDATE,
             format: FILE_FMT_STR,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"pstring\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"pstring\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_PSTRING,
             format: FILE_FMT_STR,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"ldate\0\0\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"ldate\0\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_LDATE,
             format: FILE_FMT_STR,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"beldate\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"beldate\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_BELDATE,
             format: FILE_FMT_STR,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"leldate\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"leldate\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_LELDATE,
             format: FILE_FMT_STR,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"regex\0\0\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"regex\0\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_REGEX,
             format: FILE_FMT_STR,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"bestring16\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"bestring16\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_BESTRING16,
             format: FILE_FMT_STR,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"lestring16\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"lestring16\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_LESTRING16,
             format: FILE_FMT_STR,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"search\0\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"search\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_SEARCH,
             format: FILE_FMT_STR,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"medate\0\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"medate\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_MEDATE,
             format: FILE_FMT_STR,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"meldate\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"meldate\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_MELDATE,
             format: FILE_FMT_STR,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"melong\0\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"melong\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_MELONG,
             format: FILE_FMT_NUM,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"quad\0\0\0\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"quad\0\0\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_QUAD,
             format: FILE_FMT_QUAD,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"lequad\0\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"lequad\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_LEQUAD,
             format: FILE_FMT_QUAD,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"bequad\0\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"bequad\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_BEQUAD,
             format: FILE_FMT_QUAD,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"qdate\0\0\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"qdate\0\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_QDATE,
             format: FILE_FMT_STR,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"leqdate\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"leqdate\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_LEQDATE,
             format: FILE_FMT_STR,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"beqdate\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"beqdate\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_BEQDATE,
             format: FILE_FMT_STR,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"qldate\0\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"qldate\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_QLDATE,
             format: FILE_FMT_STR,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"leqldate\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"leqldate\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_LEQLDATE,
             format: FILE_FMT_STR,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"beqldate\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"beqldate\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_BEQLDATE,
             format: FILE_FMT_STR,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"float\0\0\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"float\0\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_FLOAT,
             format: FILE_FMT_FLOAT,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"befloat\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"befloat\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_BEFLOAT,
             format: FILE_FMT_FLOAT,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"lefloat\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"lefloat\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_LEFLOAT,
             format: FILE_FMT_FLOAT,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"double\0\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"double\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_DOUBLE,
             format: FILE_FMT_DOUBLE,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"bedouble\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"bedouble\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_BEDOUBLE,
             format: FILE_FMT_DOUBLE,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"ledouble\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"ledouble\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_LEDOUBLE,
             format: FILE_FMT_DOUBLE,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"leid3\0\0\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"leid3\0\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_LEID3,
             format: FILE_FMT_NUM,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"beid3\0\0\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"beid3\0\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_BEID3,
             format: FILE_FMT_NUM,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"indirect\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"indirect\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_INDIRECT,
             format: FILE_FMT_NUM,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"qwdate\0\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"qwdate\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_QWDATE,
             format: FILE_FMT_STR,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"leqwdate\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"leqwdate\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_LEQWDATE,
             format: FILE_FMT_STR,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"beqwdate\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"beqwdate\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_BEQWDATE,
             format: FILE_FMT_STR,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"name\0\0\0\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"name\0\0\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_NAME,
             format: FILE_FMT_NONE,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"use\0\0\0\0\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"use\0\0\0\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_USE,
             format: FILE_FMT_NONE,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"clear\0\0\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"clear\0\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_CLEAR,
             format: FILE_FMT_NONE,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"der\0\0\0\0\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"der\0\0\0\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_DER,
             format: FILE_FMT_STR,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"guid\0\0\0\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"guid\0\0\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_GUID,
             format: FILE_FMT_STR,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"offset\0\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"offset\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_OFFSET,
             format: FILE_FMT_QUAD,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"bevarint\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"bevarint\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_BEVARINT,
             format: FILE_FMT_STR,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"levarint\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"levarint\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_LEVARINT,
             format: FILE_FMT_STR,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"msdosdate\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"msdosdate\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_MSDOSDATE,
             format: FILE_FMT_STR,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"lemsdosdate\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"lemsdosdate\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_LEMSDOSDATE,
             format: FILE_FMT_STR,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"bemsdosdate\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"bemsdosdate\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_BEMSDOSDATE,
             format: FILE_FMT_STR,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"msdostime\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"msdostime\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_MSDOSTIME,
             format: FILE_FMT_STR,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"lemsdostime\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"lemsdostime\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_LEMSDOSTIME,
             format: FILE_FMT_STR,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"bemsdostime\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"bemsdostime\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_BEMSDOSTIME,
             format: FILE_FMT_STR,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"octal\0\0\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"octal\0\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_OCTAL,
             format: FILE_FMT_STR,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: 0 as size_t,
             type_0: FILE_INVALID,
             format: FILE_FMT_NONE,
@@ -6805,50 +6610,35 @@ unsafe extern "C" fn run_static_initializers() {
     ];
     special_tbl = [
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"der\0\0\0\0\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"der\0\0\0\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_DER,
             format: FILE_FMT_STR,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"name\0\0\0\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"name\0\0\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_NAME,
             format: FILE_FMT_STR,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"use\0\0\0\0\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"use\0\0\0\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_USE,
             format: FILE_FMT_STR,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"octal\0\0\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"octal\0\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
                 .wrapping_sub(1 as size_t),
             type_0: FILE_OCTAL,
             format: FILE_FMT_STR,
         },
         type_tbl_s {
-            name: ::core::mem::transmute::<
-                [u8; 16],
-                [::core::ffi::c_char; 16],
-            >(*b"\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"),
+            name: { const __S: &[u8; 16] = b"\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
             len: 0 as size_t,
             type_0: FILE_INVALID,
             format: FILE_FMT_NONE,

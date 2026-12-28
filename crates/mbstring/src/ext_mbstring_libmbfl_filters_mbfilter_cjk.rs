@@ -190,16 +190,16 @@ use php_zend_helpers::mb_convert_buf_add4;
 
 static mut nflags_s: [[::core::ffi::c_char; 2]; 10] = unsafe {
     [
-        ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"CN"),
-        ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"DE"),
-        ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"ES"),
-        ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"FR"),
-        ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"GB"),
-        ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"IT"),
-        ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"JP"),
-        ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"KR"),
-        ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"RU"),
-        ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"US"),
+        { const __S: &[u8; 2] = b"CN"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
+        { const __S: &[u8; 2] = b"DE"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
+        { const __S: &[u8; 2] = b"ES"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
+        { const __S: &[u8; 2] = b"FR"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
+        { const __S: &[u8; 2] = b"GB"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
+        { const __S: &[u8; 2] = b"IT"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
+        { const __S: &[u8; 2] = b"JP"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
+        { const __S: &[u8; 2] = b"KR"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
+        { const __S: &[u8; 2] = b"RU"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
+        { const __S: &[u8; 2] = b"US"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
     ]
 };
 static mut nflags_code_kddi: [::core::ffi::c_int; 10] = [
@@ -228,26 +228,26 @@ static mut nflags_code_sb: [::core::ffi::c_int; 10] = [
 ];
 static mut nflags_kddi: [[::core::ffi::c_char; 2]; 6] = unsafe {
     [
-        ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"FR"),
-        ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"DE"),
-        ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"IT"),
-        ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"GB"),
-        ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"CN"),
-        ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"KR"),
+        { const __S: &[u8; 2] = b"FR"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
+        { const __S: &[u8; 2] = b"DE"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
+        { const __S: &[u8; 2] = b"IT"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
+        { const __S: &[u8; 2] = b"GB"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
+        { const __S: &[u8; 2] = b"CN"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
+        { const __S: &[u8; 2] = b"KR"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
     ]
 };
 static mut nflags_sb: [[::core::ffi::c_char; 2]; 10] = unsafe {
     [
-        ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"JP"),
-        ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"US"),
-        ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"FR"),
-        ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"DE"),
-        ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"IT"),
-        ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"GB"),
-        ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"ES"),
-        ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"RU"),
-        ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"CN"),
-        ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"KR"),
+        { const __S: &[u8; 2] = b"JP"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
+        { const __S: &[u8; 2] = b"US"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
+        { const __S: &[u8; 2] = b"FR"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
+        { const __S: &[u8; 2] = b"DE"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
+        { const __S: &[u8; 2] = b"IT"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
+        { const __S: &[u8; 2] = b"GB"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
+        { const __S: &[u8; 2] = b"ES"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
+        { const __S: &[u8; 2] = b"RU"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
+        { const __S: &[u8; 2] = b"CN"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
+        { const __S: &[u8; 2] = b"KR"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
     ]
 };
 pub const DOCOMO_KEYPAD_HASH: ::core::ffi::c_int = 0x2964 as ::core::ffi::c_int;
@@ -2018,20 +2018,20 @@ pub unsafe extern "C" fn mbfilter_sjis_emoji_kddi2unicode(
     if s >= mb_tbl_code2uni_kddi1_min && s <= mb_tbl_code2uni_kddi1_max {
         if s == 0x24c0 as ::core::ffi::c_int {
             *snd = (0x1f1a5 as ::core::ffi::c_int as ::core::ffi::c_uint).wrapping_add(
-                ::core::mem::transmute::<[u8; 3], [::core::ffi::c_char; 3]>(*b"ES\0")
+                { const __S: &[u8; 3] = b"ES\0"; let mut __a = [0 as ::core::ffi::c_char; 3]; let mut __i = 0usize; while __i < 3 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }
                     [0 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint,
             ) as ::core::ffi::c_int;
             return (0x1f1a5 as ::core::ffi::c_int as ::core::ffi::c_uint).wrapping_add(
-                ::core::mem::transmute::<[u8; 3], [::core::ffi::c_char; 3]>(*b"ES\0")
+                { const __S: &[u8; 3] = b"ES\0"; let mut __a = [0 as ::core::ffi::c_char; 3]; let mut __i = 0usize; while __i < 3 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }
                     [1 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint,
             ) as ::core::ffi::c_int;
         } else if s == 0x24c1 as ::core::ffi::c_int {
             *snd = (0x1f1a5 as ::core::ffi::c_int as ::core::ffi::c_uint).wrapping_add(
-                ::core::mem::transmute::<[u8; 3], [::core::ffi::c_char; 3]>(*b"RU\0")
+                { const __S: &[u8; 3] = b"RU\0"; let mut __a = [0 as ::core::ffi::c_char; 3]; let mut __i = 0usize; while __i < 3 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }
                     [0 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint,
             ) as ::core::ffi::c_int;
             return (0x1f1a5 as ::core::ffi::c_int as ::core::ffi::c_uint).wrapping_add(
-                ::core::mem::transmute::<[u8; 3], [::core::ffi::c_char; 3]>(*b"RU\0")
+                { const __S: &[u8; 3] = b"RU\0"; let mut __a = [0 as ::core::ffi::c_char; 3]; let mut __i = 0usize; while __i < 3 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }
                     [1 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint,
             ) as ::core::ffi::c_int;
         } else if s >= 0x2545 as ::core::ffi::c_int && s <= 0x254a as ::core::ffi::c_int {
@@ -2056,11 +2056,11 @@ pub unsafe extern "C" fn mbfilter_sjis_emoji_kddi2unicode(
     } else if s >= mb_tbl_code2uni_kddi2_min && s <= mb_tbl_code2uni_kddi2_max {
         if s == 0x2750 as ::core::ffi::c_int {
             *snd = (0x1f1a5 as ::core::ffi::c_int as ::core::ffi::c_uint).wrapping_add(
-                ::core::mem::transmute::<[u8; 3], [::core::ffi::c_char; 3]>(*b"JP\0")
+                { const __S: &[u8; 3] = b"JP\0"; let mut __a = [0 as ::core::ffi::c_char; 3]; let mut __i = 0usize; while __i < 3 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }
                     [0 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint,
             ) as ::core::ffi::c_int;
             return (0x1f1a5 as ::core::ffi::c_int as ::core::ffi::c_uint).wrapping_add(
-                ::core::mem::transmute::<[u8; 3], [::core::ffi::c_char; 3]>(*b"JP\0")
+                { const __S: &[u8; 3] = b"JP\0"; let mut __a = [0 as ::core::ffi::c_char; 3]; let mut __i = 0usize; while __i < 3 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }
                     [1 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint,
             ) as ::core::ffi::c_int;
         } else if s >= 0x27a6 as ::core::ffi::c_int && s <= 0x27ae as ::core::ffi::c_int {
@@ -2068,11 +2068,11 @@ pub unsafe extern "C" fn mbfilter_sjis_emoji_kddi2unicode(
             return 0x20e3 as ::core::ffi::c_int;
         } else if s == 0x27f7 as ::core::ffi::c_int {
             *snd = (0x1f1a5 as ::core::ffi::c_int as ::core::ffi::c_uint).wrapping_add(
-                ::core::mem::transmute::<[u8; 3], [::core::ffi::c_char; 3]>(*b"US\0")
+                { const __S: &[u8; 3] = b"US\0"; let mut __a = [0 as ::core::ffi::c_char; 3]; let mut __i = 0usize; while __i < 3 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }
                     [0 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint,
             ) as ::core::ffi::c_int;
             return (0x1f1a5 as ::core::ffi::c_int as ::core::ffi::c_uint).wrapping_add(
-                ::core::mem::transmute::<[u8; 3], [::core::ffi::c_char; 3]>(*b"US\0")
+                { const __S: &[u8; 3] = b"US\0"; let mut __a = [0 as ::core::ffi::c_char; 3]; let mut __i = 0usize; while __i < 3 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }
                     [1 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint,
             ) as ::core::ffi::c_int;
         } else if s == 0x2830 as ::core::ffi::c_int {

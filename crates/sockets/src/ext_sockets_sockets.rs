@@ -7839,14 +7839,8 @@ pub unsafe extern "C" fn zif_socket_set_option(
                         opt_ptr = &raw mut ov as *mut ::core::ffi::c_void;
                     }
                     162359820444412279 => {
-                        let l_onoff_key: [::core::ffi::c_char; 8] = ::core::mem::transmute::<
-                            [u8; 8],
-                            [::core::ffi::c_char; 8],
-                        >(*b"l_onoff\0");
-                        let l_linger_key: [::core::ffi::c_char; 9] = ::core::mem::transmute::<
-                            [u8; 9],
-                            [::core::ffi::c_char; 9],
-                        >(*b"l_linger\0");
+                        let l_onoff_key: [::core::ffi::c_char; 8] = { const __S: &[u8; 8] = b"l_onoff\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+                        let l_linger_key: [::core::ffi::c_char; 9] = { const __S: &[u8; 9] = b"l_linger\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
                         let mut l_onoff: *mut zval = ::core::ptr::null_mut::<zval>();
                         let mut l_linger: *mut zval = ::core::ptr::null_mut::<zval>();
                         if zval_get_type(arg4) as ::core::ffi::c_int != IS_ARRAY {
@@ -8002,14 +7996,8 @@ pub unsafe extern "C" fn zif_socket_set_option(
                         }
                     }
                     _ => {
-                        let sec_key: [::core::ffi::c_char; 4] = ::core::mem::transmute::<
-                            [u8; 4],
-                            [::core::ffi::c_char; 4],
-                        >(*b"sec\0");
-                        let usec_key: [::core::ffi::c_char; 5] = ::core::mem::transmute::<
-                            [u8; 5],
-                            [::core::ffi::c_char; 5],
-                        >(*b"usec\0");
+                        let sec_key: [::core::ffi::c_char; 4] = { const __S: &[u8; 4] = b"sec\0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+                        let usec_key: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"usec\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
                         let mut sec: *mut zval = ::core::ptr::null_mut::<zval>();
                         let mut usec: *mut zval = ::core::ptr::null_mut::<zval>();
                         if zval_get_type(arg4) as ::core::ffi::c_int != IS_ARRAY {
@@ -8113,14 +8101,8 @@ pub unsafe extern "C" fn zif_socket_set_option(
                         opt_ptr = &raw mut ov as *mut ::core::ffi::c_void;
                     }
                     162359820444412279 => {
-                        let l_onoff_key: [::core::ffi::c_char; 8] = ::core::mem::transmute::<
-                            [u8; 8],
-                            [::core::ffi::c_char; 8],
-                        >(*b"l_onoff\0");
-                        let l_linger_key: [::core::ffi::c_char; 9] = ::core::mem::transmute::<
-                            [u8; 9],
-                            [::core::ffi::c_char; 9],
-                        >(*b"l_linger\0");
+                        let l_onoff_key: [::core::ffi::c_char; 8] = { const __S: &[u8; 8] = b"l_onoff\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+                        let l_linger_key: [::core::ffi::c_char; 9] = { const __S: &[u8; 9] = b"l_linger\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
                         let mut l_onoff: *mut zval = ::core::ptr::null_mut::<zval>();
                         let mut l_linger: *mut zval = ::core::ptr::null_mut::<zval>();
                         if zval_get_type(arg4) as ::core::ffi::c_int != IS_ARRAY {
@@ -8276,14 +8258,8 @@ pub unsafe extern "C" fn zif_socket_set_option(
                         }
                     }
                     _ => {
-                        let sec_key: [::core::ffi::c_char; 4] = ::core::mem::transmute::<
-                            [u8; 4],
-                            [::core::ffi::c_char; 4],
-                        >(*b"sec\0");
-                        let usec_key: [::core::ffi::c_char; 5] = ::core::mem::transmute::<
-                            [u8; 5],
-                            [::core::ffi::c_char; 5],
-                        >(*b"usec\0");
+                        let sec_key: [::core::ffi::c_char; 4] = { const __S: &[u8; 4] = b"sec\0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+                        let usec_key: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"usec\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
                         let mut sec: *mut zval = ::core::ptr::null_mut::<zval>();
                         let mut usec: *mut zval = ::core::ptr::null_mut::<zval>();
                         if zval_get_type(arg4) as ::core::ffi::c_int != IS_ARRAY {
@@ -8387,14 +8363,8 @@ pub unsafe extern "C" fn zif_socket_set_option(
                         opt_ptr = &raw mut ov as *mut ::core::ffi::c_void;
                     }
                     162359820444412279 => {
-                        let l_onoff_key: [::core::ffi::c_char; 8] = ::core::mem::transmute::<
-                            [u8; 8],
-                            [::core::ffi::c_char; 8],
-                        >(*b"l_onoff\0");
-                        let l_linger_key: [::core::ffi::c_char; 9] = ::core::mem::transmute::<
-                            [u8; 9],
-                            [::core::ffi::c_char; 9],
-                        >(*b"l_linger\0");
+                        let l_onoff_key: [::core::ffi::c_char; 8] = { const __S: &[u8; 8] = b"l_onoff\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+                        let l_linger_key: [::core::ffi::c_char; 9] = { const __S: &[u8; 9] = b"l_linger\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
                         let mut l_onoff: *mut zval = ::core::ptr::null_mut::<zval>();
                         let mut l_linger: *mut zval = ::core::ptr::null_mut::<zval>();
                         if zval_get_type(arg4) as ::core::ffi::c_int != IS_ARRAY {
@@ -8550,14 +8520,8 @@ pub unsafe extern "C" fn zif_socket_set_option(
                         }
                     }
                     _ => {
-                        let sec_key: [::core::ffi::c_char; 4] = ::core::mem::transmute::<
-                            [u8; 4],
-                            [::core::ffi::c_char; 4],
-                        >(*b"sec\0");
-                        let usec_key: [::core::ffi::c_char; 5] = ::core::mem::transmute::<
-                            [u8; 5],
-                            [::core::ffi::c_char; 5],
-                        >(*b"usec\0");
+                        let sec_key: [::core::ffi::c_char; 4] = { const __S: &[u8; 4] = b"sec\0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+                        let usec_key: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"usec\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
                         let mut sec: *mut zval = ::core::ptr::null_mut::<zval>();
                         let mut usec: *mut zval = ::core::ptr::null_mut::<zval>();
                         if zval_get_type(arg4) as ::core::ffi::c_int != IS_ARRAY {
@@ -8661,14 +8625,8 @@ pub unsafe extern "C" fn zif_socket_set_option(
                         opt_ptr = &raw mut ov as *mut ::core::ffi::c_void;
                     }
                     162359820444412279 => {
-                        let l_onoff_key: [::core::ffi::c_char; 8] = ::core::mem::transmute::<
-                            [u8; 8],
-                            [::core::ffi::c_char; 8],
-                        >(*b"l_onoff\0");
-                        let l_linger_key: [::core::ffi::c_char; 9] = ::core::mem::transmute::<
-                            [u8; 9],
-                            [::core::ffi::c_char; 9],
-                        >(*b"l_linger\0");
+                        let l_onoff_key: [::core::ffi::c_char; 8] = { const __S: &[u8; 8] = b"l_onoff\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+                        let l_linger_key: [::core::ffi::c_char; 9] = { const __S: &[u8; 9] = b"l_linger\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
                         let mut l_onoff: *mut zval = ::core::ptr::null_mut::<zval>();
                         let mut l_linger: *mut zval = ::core::ptr::null_mut::<zval>();
                         if zval_get_type(arg4) as ::core::ffi::c_int != IS_ARRAY {
@@ -8824,14 +8782,8 @@ pub unsafe extern "C" fn zif_socket_set_option(
                         }
                     }
                     _ => {
-                        let sec_key: [::core::ffi::c_char; 4] = ::core::mem::transmute::<
-                            [u8; 4],
-                            [::core::ffi::c_char; 4],
-                        >(*b"sec\0");
-                        let usec_key: [::core::ffi::c_char; 5] = ::core::mem::transmute::<
-                            [u8; 5],
-                            [::core::ffi::c_char; 5],
-                        >(*b"usec\0");
+                        let sec_key: [::core::ffi::c_char; 4] = { const __S: &[u8; 4] = b"sec\0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+                        let usec_key: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"usec\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
                         let mut sec: *mut zval = ::core::ptr::null_mut::<zval>();
                         let mut usec: *mut zval = ::core::ptr::null_mut::<zval>();
                         if zval_get_type(arg4) as ::core::ffi::c_int != IS_ARRAY {
@@ -8935,14 +8887,8 @@ pub unsafe extern "C" fn zif_socket_set_option(
                         opt_ptr = &raw mut ov as *mut ::core::ffi::c_void;
                     }
                     162359820444412279 => {
-                        let l_onoff_key: [::core::ffi::c_char; 8] = ::core::mem::transmute::<
-                            [u8; 8],
-                            [::core::ffi::c_char; 8],
-                        >(*b"l_onoff\0");
-                        let l_linger_key: [::core::ffi::c_char; 9] = ::core::mem::transmute::<
-                            [u8; 9],
-                            [::core::ffi::c_char; 9],
-                        >(*b"l_linger\0");
+                        let l_onoff_key: [::core::ffi::c_char; 8] = { const __S: &[u8; 8] = b"l_onoff\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+                        let l_linger_key: [::core::ffi::c_char; 9] = { const __S: &[u8; 9] = b"l_linger\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
                         let mut l_onoff: *mut zval = ::core::ptr::null_mut::<zval>();
                         let mut l_linger: *mut zval = ::core::ptr::null_mut::<zval>();
                         if zval_get_type(arg4) as ::core::ffi::c_int != IS_ARRAY {
@@ -9098,14 +9044,8 @@ pub unsafe extern "C" fn zif_socket_set_option(
                         }
                     }
                     _ => {
-                        let sec_key: [::core::ffi::c_char; 4] = ::core::mem::transmute::<
-                            [u8; 4],
-                            [::core::ffi::c_char; 4],
-                        >(*b"sec\0");
-                        let usec_key: [::core::ffi::c_char; 5] = ::core::mem::transmute::<
-                            [u8; 5],
-                            [::core::ffi::c_char; 5],
-                        >(*b"usec\0");
+                        let sec_key: [::core::ffi::c_char; 4] = { const __S: &[u8; 4] = b"sec\0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+                        let usec_key: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"usec\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
                         let mut sec: *mut zval = ::core::ptr::null_mut::<zval>();
                         let mut usec: *mut zval = ::core::ptr::null_mut::<zval>();
                         if zval_get_type(arg4) as ::core::ffi::c_int != IS_ARRAY {

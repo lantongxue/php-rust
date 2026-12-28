@@ -11007,10 +11007,7 @@ unsafe extern "C" fn parse_struct_or_union_specifier(
     } else {
         yy_error_sym(b"unexpected\0" as *const u8 as *const ::core::ffi::c_char, sym);
     }
-    if ::core::mem::transmute::<
-        [u8; 14],
-        [::core::ffi::c_char; 14],
-    >(*b"\0\0\0\0\0\0\xF0\x0F\0\0\0\0\0\0")[(sym >> 3 as ::core::ffi::c_int) as usize]
+    if { const __S: &[u8; 14] = b"\0\0\0\0\0\0\xF0\x0F\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize]
         as ::core::ffi::c_int
         & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
     {
@@ -11127,10 +11124,7 @@ unsafe extern "C" fn parse_struct_contents(
         );
     }
     sym = get_sym();
-    if ::core::mem::transmute::<
-        [u8; 14],
-        [::core::ffi::c_char; 14],
-    >(*b"\0\0\0\0\0\0\xF0\x0F\0\0\0\0\0\0")[(sym >> 3 as ::core::ffi::c_int) as usize]
+    if { const __S: &[u8; 14] = b"\0\0\0\0\0\0\xF0\x0F\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize]
         as ::core::ffi::c_int
         & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
     {
@@ -11264,10 +11258,7 @@ unsafe extern "C" fn parse_enum_specifier(
     }
     sym = get_sym();
     (*dcl).flags |= ZEND_FFI_DCL_ENUM as uint32_t;
-    if ::core::mem::transmute::<
-        [u8; 14],
-        [::core::ffi::c_char; 14],
-    >(*b"\0\0\0\0\0\0\xF0\x0F\0\0\0\0\0\0")[(sym >> 3 as ::core::ffi::c_int) as usize]
+    if { const __S: &[u8; 14] = b"\0\0\0\0\0\0\xF0\x0F\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize]
         as ::core::ffi::c_int
         & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
     {

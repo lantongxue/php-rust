@@ -103,18 +103,9 @@ pub union record {
 static mut rcsid: [::core::ffi::c_char; 62] = { const __S: &[u8; 62] = b"@(#)$File: is_tar.c,v 1.50 2022/12/26 17:31:14 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 62]; let mut __i = 0usize; while __i < 62 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 static mut tartype: [[::core::ffi::c_char; 32]; 3] = unsafe {
     [
-        ::core::mem::transmute::<
-            [u8; 32],
-            [::core::ffi::c_char; 32],
-        >(*b"tar archive\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"),
-        ::core::mem::transmute::<
-            [u8; 32],
-            [::core::ffi::c_char; 32],
-        >(*b"POSIX tar archive\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"),
-        ::core::mem::transmute::<
-            [u8; 32],
-            [::core::ffi::c_char; 32],
-        >(*b"POSIX tar archive (GNU)\0\0\0\0\0\0\0\0\0"),
+        { const __S: &[u8; 32] = b"tar archive\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 32]; let mut __i = 0usize; while __i < 32 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
+        { const __S: &[u8; 32] = b"POSIX tar archive\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 32]; let mut __i = 0usize; while __i < 32 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
+        { const __S: &[u8; 32] = b"POSIX tar archive (GNU)\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 32]; let mut __i = 0usize; while __i < 32 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
     ]
 };
 #[no_mangle]

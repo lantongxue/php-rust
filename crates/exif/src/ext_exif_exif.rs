@@ -9540,25 +9540,13 @@ unsafe fn exif_isobmff_parse_meta(
         p = box_offset;
         remain = end.offset_from(p) as ::core::ffi::c_long as size_t;
         if box_0.type_0
-            == (::core::mem::transmute::<
-                [u8; 5],
-                [::core::ffi::c_char; 5],
-            >(*b"iinf\0")[0 as ::core::ffi::c_int as usize] as uint32_t)
+            == ({ const __S: &[u8; 5] = b"iinf\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[0 as ::core::ffi::c_int as usize] as uint32_t)
                 << 24 as ::core::ffi::c_int
-                | ((::core::mem::transmute::<
-                    [u8; 5],
-                    [::core::ffi::c_char; 5],
-                >(*b"iinf\0")[1 as ::core::ffi::c_int as usize] as ::core::ffi::c_int)
+                | (({ const __S: &[u8; 5] = b"iinf\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[1 as ::core::ffi::c_int as usize] as ::core::ffi::c_int)
                     << 16 as ::core::ffi::c_int) as uint32_t
-                | ((::core::mem::transmute::<
-                    [u8; 5],
-                    [::core::ffi::c_char; 5],
-                >(*b"iinf\0")[2 as ::core::ffi::c_int as usize] as ::core::ffi::c_int)
+                | (({ const __S: &[u8; 5] = b"iinf\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[2 as ::core::ffi::c_int as usize] as ::core::ffi::c_int)
                     << 8 as ::core::ffi::c_int) as uint32_t
-                | ::core::mem::transmute::<
-                    [u8; 5],
-                    [::core::ffi::c_char; 5],
-                >(*b"iinf\0")[3 as ::core::ffi::c_int as usize] as uint32_t
+                | { const __S: &[u8; 5] = b"iinf\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize] as uint32_t
         {
             if remain < (header_size + 4 as ::core::ffi::c_int) as size_t {
                 return;
@@ -9634,25 +9622,13 @@ unsafe fn exif_isobmff_parse_meta(
                 break;
             }
         } else if box_0.type_0
-            == (::core::mem::transmute::<
-                [u8; 5],
-                [::core::ffi::c_char; 5],
-            >(*b"iloc\0")[0 as ::core::ffi::c_int as usize] as uint32_t)
+            == ({ const __S: &[u8; 5] = b"iloc\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[0 as ::core::ffi::c_int as usize] as uint32_t)
                 << 24 as ::core::ffi::c_int
-                | ((::core::mem::transmute::<
-                    [u8; 5],
-                    [::core::ffi::c_char; 5],
-                >(*b"iloc\0")[1 as ::core::ffi::c_int as usize] as ::core::ffi::c_int)
+                | (({ const __S: &[u8; 5] = b"iloc\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[1 as ::core::ffi::c_int as usize] as ::core::ffi::c_int)
                     << 16 as ::core::ffi::c_int) as uint32_t
-                | ((::core::mem::transmute::<
-                    [u8; 5],
-                    [::core::ffi::c_char; 5],
-                >(*b"iloc\0")[2 as ::core::ffi::c_int as usize] as ::core::ffi::c_int)
+                | (({ const __S: &[u8; 5] = b"iloc\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[2 as ::core::ffi::c_int as usize] as ::core::ffi::c_int)
                     << 8 as ::core::ffi::c_int) as uint32_t
-                | ::core::mem::transmute::<
-                    [u8; 5],
-                    [::core::ffi::c_char; 5],
-                >(*b"iloc\0")[3 as ::core::ffi::c_int as usize] as uint32_t
+                | { const __S: &[u8; 5] = b"iloc\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize] as uint32_t
         {
             if remain < (header_size + 6 as ::core::ffi::c_int) as size_t {
                 return;
@@ -9759,25 +9735,13 @@ unsafe fn exif_scan_HEIF_header(
             break;
         }
         if box_0.type_0
-            == (::core::mem::transmute::<
-                [u8; 5],
-                [::core::ffi::c_char; 5],
-            >(*b"meta\0")[0 as ::core::ffi::c_int as usize] as uint32_t)
+            == ({ const __S: &[u8; 5] = b"meta\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[0 as ::core::ffi::c_int as usize] as uint32_t)
                 << 24 as ::core::ffi::c_int
-                | ((::core::mem::transmute::<
-                    [u8; 5],
-                    [::core::ffi::c_char; 5],
-                >(*b"meta\0")[1 as ::core::ffi::c_int as usize] as ::core::ffi::c_int)
+                | (({ const __S: &[u8; 5] = b"meta\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[1 as ::core::ffi::c_int as usize] as ::core::ffi::c_int)
                     << 16 as ::core::ffi::c_int) as uint32_t
-                | ((::core::mem::transmute::<
-                    [u8; 5],
-                    [::core::ffi::c_char; 5],
-                >(*b"meta\0")[2 as ::core::ffi::c_int as usize] as ::core::ffi::c_int)
+                | (({ const __S: &[u8; 5] = b"meta\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[2 as ::core::ffi::c_int as usize] as ::core::ffi::c_int)
                     << 8 as ::core::ffi::c_int) as uint32_t
-                | ::core::mem::transmute::<
-                    [u8; 5],
-                    [::core::ffi::c_char; 5],
-                >(*b"meta\0")[3 as ::core::ffi::c_int as usize] as uint32_t
+                | { const __S: &[u8; 5] = b"meta\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[3 as ::core::ffi::c_int as usize] as uint32_t
         {
             limit = box_0.size.wrapping_sub(box_header_size as uint64_t);
             if limit < 36 as uint64_t || limit > (*ImageInfo).FileSize as uint64_t {

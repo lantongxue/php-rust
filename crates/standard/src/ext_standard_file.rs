@@ -2103,7 +2103,7 @@ pub unsafe extern "C" fn zif_file_put_contents(
     let mut context: *mut php_stream_context = ::core::ptr::null_mut::<php_stream_context>();
     let mut srcstream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut mode: [::core::ffi::c_char; 3] =
-        ::core::mem::transmute::<[u8; 3], [::core::ffi::c_char; 3]>(*b"wb\0");
+        { const __S: &[u8; 3] = b"wb\0"; let mut __a = [0 as ::core::ffi::c_char; 3]; let mut __i = 0usize; while __i < 3 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 2 as uint32_t;
     let mut _max_num_args: uint32_t = 4 as ::core::ffi::c_int as uint32_t;

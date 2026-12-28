@@ -6382,10 +6382,7 @@ pub unsafe extern "C" fn phar_flush_ex(
             .offset_from(&raw mut (*user_stub).val as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as size_t)
             .wrapping_add(strlen(&raw const halt_stub as *const ::core::ffi::c_char));
-        let end_sequence: [::core::ffi::c_char; 6] = ::core::mem::transmute::<
-            [u8; 6],
-            [::core::ffi::c_char; 6],
-        >(*b" ?>\r\n\0");
+        let end_sequence: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b" ?>\r\n\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
         let mut end_sequence_len: size_t = strlen(
             &raw const end_sequence as *const ::core::ffi::c_char,
         );

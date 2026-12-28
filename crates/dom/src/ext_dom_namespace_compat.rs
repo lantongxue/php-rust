@@ -417,10 +417,7 @@ pub static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token = {
 };
 static mut decl_php_dom_ns_is_html_magic_token: C2RustUnnamed_16 = unsafe {
     C2RustUnnamed_16 {
-        val: ::core::mem::transmute::<
-            [u8; 29],
-            [::core::ffi::c_char; 29],
-        >(*b"http://www.w3.org/1999/xhtml\0"),
+        val: { const __S: &[u8; 29] = b"http://www.w3.org/1999/xhtml\0"; let mut __a = [0 as ::core::ffi::c_char; 29]; let mut __i = 0usize; while __i < 29 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         align: 0.0f64,
     }
 };
@@ -430,10 +427,7 @@ pub static mut php_dom_ns_is_mathml_magic_token: *const php_dom_ns_magic_token =
 };
 static mut decl_php_dom_ns_is_mathml_magic_token: C2RustUnnamed_17 = unsafe {
     C2RustUnnamed_17 {
-        val: ::core::mem::transmute::<
-            [u8; 35],
-            [::core::ffi::c_char; 35],
-        >(*b"http://www.w3.org/1998/Math/MathML\0"),
+        val: { const __S: &[u8; 35] = b"http://www.w3.org/1998/Math/MathML\0"; let mut __a = [0 as ::core::ffi::c_char; 35]; let mut __i = 0usize; while __i < 35 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         align: 0.0f64,
     }
 };
@@ -443,10 +437,7 @@ pub static mut php_dom_ns_is_svg_magic_token: *const php_dom_ns_magic_token = {
 };
 static mut decl_php_dom_ns_is_svg_magic_token: C2RustUnnamed_18 = unsafe {
     C2RustUnnamed_18 {
-        val: ::core::mem::transmute::<
-            [u8; 27],
-            [::core::ffi::c_char; 27],
-        >(*b"http://www.w3.org/2000/svg\0"),
+        val: { const __S: &[u8; 27] = b"http://www.w3.org/2000/svg\0"; let mut __a = [0 as ::core::ffi::c_char; 27]; let mut __i = 0usize; while __i < 27 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         align: 0.0f64,
     }
 };
@@ -456,10 +447,7 @@ pub static mut php_dom_ns_is_xlink_magic_token: *const php_dom_ns_magic_token = 
 };
 static mut decl_php_dom_ns_is_xlink_magic_token: C2RustUnnamed_19 = unsafe {
     C2RustUnnamed_19 {
-        val: ::core::mem::transmute::<
-            [u8; 29],
-            [::core::ffi::c_char; 29],
-        >(*b"http://www.w3.org/1999/xlink\0"),
+        val: { const __S: &[u8; 29] = b"http://www.w3.org/1999/xlink\0"; let mut __a = [0 as ::core::ffi::c_char; 29]; let mut __i = 0usize; while __i < 29 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         align: 0.0f64,
     }
 };
@@ -469,10 +457,7 @@ pub static mut php_dom_ns_is_xml_magic_token: *const php_dom_ns_magic_token = {
 };
 static mut decl_php_dom_ns_is_xml_magic_token: C2RustUnnamed_20 = unsafe {
     C2RustUnnamed_20 {
-        val: ::core::mem::transmute::<
-            [u8; 37],
-            [::core::ffi::c_char; 37],
-        >(*b"http://www.w3.org/XML/1998/namespace\0"),
+        val: { const __S: &[u8; 37] = b"http://www.w3.org/XML/1998/namespace\0"; let mut __a = [0 as ::core::ffi::c_char; 37]; let mut __i = 0usize; while __i < 37 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         align: 0.0f64,
     }
 };
@@ -482,10 +467,7 @@ pub static mut php_dom_ns_is_xmlns_magic_token: *const php_dom_ns_magic_token = 
 };
 static mut decl_php_dom_ns_is_xmlns_magic_token: C2RustUnnamed_15 = unsafe {
     C2RustUnnamed_15 {
-        val: ::core::mem::transmute::<
-            [u8; 30],
-            [::core::ffi::c_char; 30],
-        >(*b"http://www.w3.org/2000/xmlns/\0"),
+        val: { const __S: &[u8; 30] = b"http://www.w3.org/2000/xmlns/\0"; let mut __a = [0 as ::core::ffi::c_char; 30]; let mut __i = 0usize; while __i < 30 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         align: 0.0f64,
     }
 };

@@ -2429,250 +2429,175 @@ unsafe extern "C" fn run_static_initializers() {
                 as *mut ::core::ffi::c_char,
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                 .wrapping_sub(1 as size_t),
-            code: ::core::mem::transmute::<
-                [u8; 12],
-                [::core::ffi::c_char; 12],
-            >(*b"0;0\0\0\0\0\0\0\0\0\0"),
+            code: { const __S: &[u8; 12] = b"0;0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         },
         _phpdbg_color_t {
             name: b"white\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
                 .wrapping_sub(1 as size_t),
-            code: ::core::mem::transmute::<
-                [u8; 12],
-                [::core::ffi::c_char; 12],
-            >(*b"0;64\0\0\0\0\0\0\0\0"),
+            code: { const __S: &[u8; 12] = b"0;64\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         },
         _phpdbg_color_t {
             name: b"white-bold\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
                 .wrapping_sub(1 as size_t),
-            code: ::core::mem::transmute::<
-                [u8; 12],
-                [::core::ffi::c_char; 12],
-            >(*b"1;64\0\0\0\0\0\0\0\0"),
+            code: { const __S: &[u8; 12] = b"1;64\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         },
         _phpdbg_color_t {
             name: b"white-underline\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
                 .wrapping_sub(1 as size_t),
-            code: ::core::mem::transmute::<
-                [u8; 12],
-                [::core::ffi::c_char; 12],
-            >(*b"4;64\0\0\0\0\0\0\0\0"),
+            code: { const __S: &[u8; 12] = b"4;64\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         },
         _phpdbg_color_t {
             name: b"red\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
                 .wrapping_sub(1 as size_t),
-            code: ::core::mem::transmute::<
-                [u8; 12],
-                [::core::ffi::c_char; 12],
-            >(*b"0;31\0\0\0\0\0\0\0\0"),
+            code: { const __S: &[u8; 12] = b"0;31\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         },
         _phpdbg_color_t {
             name: b"red-bold\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                 .wrapping_sub(1 as size_t),
-            code: ::core::mem::transmute::<
-                [u8; 12],
-                [::core::ffi::c_char; 12],
-            >(*b"1;31\0\0\0\0\0\0\0\0"),
+            code: { const __S: &[u8; 12] = b"1;31\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         },
         _phpdbg_color_t {
             name: b"red-underline\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
                 .wrapping_sub(1 as size_t),
-            code: ::core::mem::transmute::<
-                [u8; 12],
-                [::core::ffi::c_char; 12],
-            >(*b"4;31\0\0\0\0\0\0\0\0"),
+            code: { const __S: &[u8; 12] = b"4;31\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         },
         _phpdbg_color_t {
             name: b"green\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
                 .wrapping_sub(1 as size_t),
-            code: ::core::mem::transmute::<
-                [u8; 12],
-                [::core::ffi::c_char; 12],
-            >(*b"0;32\0\0\0\0\0\0\0\0"),
+            code: { const __S: &[u8; 12] = b"0;32\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         },
         _phpdbg_color_t {
             name: b"green-bold\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
                 .wrapping_sub(1 as size_t),
-            code: ::core::mem::transmute::<
-                [u8; 12],
-                [::core::ffi::c_char; 12],
-            >(*b"1;32\0\0\0\0\0\0\0\0"),
+            code: { const __S: &[u8; 12] = b"1;32\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         },
         _phpdbg_color_t {
             name: b"green-underline\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
                 .wrapping_sub(1 as size_t),
-            code: ::core::mem::transmute::<
-                [u8; 12],
-                [::core::ffi::c_char; 12],
-            >(*b"4;32\0\0\0\0\0\0\0\0"),
+            code: { const __S: &[u8; 12] = b"4;32\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         },
         _phpdbg_color_t {
             name: b"yellow\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
                 .wrapping_sub(1 as size_t),
-            code: ::core::mem::transmute::<
-                [u8; 12],
-                [::core::ffi::c_char; 12],
-            >(*b"0;33\0\0\0\0\0\0\0\0"),
+            code: { const __S: &[u8; 12] = b"0;33\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         },
         _phpdbg_color_t {
             name: b"yellow-bold\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                 .wrapping_sub(1 as size_t),
-            code: ::core::mem::transmute::<
-                [u8; 12],
-                [::core::ffi::c_char; 12],
-            >(*b"1;33\0\0\0\0\0\0\0\0"),
+            code: { const __S: &[u8; 12] = b"1;33\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         },
         _phpdbg_color_t {
             name: b"yellow-underline\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
                 .wrapping_sub(1 as size_t),
-            code: ::core::mem::transmute::<
-                [u8; 12],
-                [::core::ffi::c_char; 12],
-            >(*b"4;33\0\0\0\0\0\0\0\0"),
+            code: { const __S: &[u8; 12] = b"4;33\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         },
         _phpdbg_color_t {
             name: b"blue\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                 .wrapping_sub(1 as size_t),
-            code: ::core::mem::transmute::<
-                [u8; 12],
-                [::core::ffi::c_char; 12],
-            >(*b"0;34\0\0\0\0\0\0\0\0"),
+            code: { const __S: &[u8; 12] = b"0;34\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         },
         _phpdbg_color_t {
             name: b"blue-bold\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                 .wrapping_sub(1 as size_t),
-            code: ::core::mem::transmute::<
-                [u8; 12],
-                [::core::ffi::c_char; 12],
-            >(*b"1;34\0\0\0\0\0\0\0\0"),
+            code: { const __S: &[u8; 12] = b"1;34\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         },
         _phpdbg_color_t {
             name: b"blue-underline\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
                 .wrapping_sub(1 as size_t),
-            code: ::core::mem::transmute::<
-                [u8; 12],
-                [::core::ffi::c_char; 12],
-            >(*b"4;34\0\0\0\0\0\0\0\0"),
+            code: { const __S: &[u8; 12] = b"4;34\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         },
         _phpdbg_color_t {
             name: b"purple\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
                 .wrapping_sub(1 as size_t),
-            code: ::core::mem::transmute::<
-                [u8; 12],
-                [::core::ffi::c_char; 12],
-            >(*b"0;35\0\0\0\0\0\0\0\0"),
+            code: { const __S: &[u8; 12] = b"0;35\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         },
         _phpdbg_color_t {
             name: b"purple-bold\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                 .wrapping_sub(1 as size_t),
-            code: ::core::mem::transmute::<
-                [u8; 12],
-                [::core::ffi::c_char; 12],
-            >(*b"1;35\0\0\0\0\0\0\0\0"),
+            code: { const __S: &[u8; 12] = b"1;35\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         },
         _phpdbg_color_t {
             name: b"purple-underline\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
                 .wrapping_sub(1 as size_t),
-            code: ::core::mem::transmute::<
-                [u8; 12],
-                [::core::ffi::c_char; 12],
-            >(*b"4;35\0\0\0\0\0\0\0\0"),
+            code: { const __S: &[u8; 12] = b"4;35\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         },
         _phpdbg_color_t {
             name: b"cyan\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                 .wrapping_sub(1 as size_t),
-            code: ::core::mem::transmute::<
-                [u8; 12],
-                [::core::ffi::c_char; 12],
-            >(*b"0;36\0\0\0\0\0\0\0\0"),
+            code: { const __S: &[u8; 12] = b"0;36\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         },
         _phpdbg_color_t {
             name: b"cyan-bold\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                 .wrapping_sub(1 as size_t),
-            code: ::core::mem::transmute::<
-                [u8; 12],
-                [::core::ffi::c_char; 12],
-            >(*b"1;36\0\0\0\0\0\0\0\0"),
+            code: { const __S: &[u8; 12] = b"1;36\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         },
         _phpdbg_color_t {
             name: b"cyan-underline\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
                 .wrapping_sub(1 as size_t),
-            code: ::core::mem::transmute::<
-                [u8; 12],
-                [::core::ffi::c_char; 12],
-            >(*b"4;36\0\0\0\0\0\0\0\0"),
+            code: { const __S: &[u8; 12] = b"4;36\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         },
         _phpdbg_color_t {
             name: b"black\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
                 .wrapping_sub(1 as size_t),
-            code: ::core::mem::transmute::<
-                [u8; 12],
-                [::core::ffi::c_char; 12],
-            >(*b"0;30\0\0\0\0\0\0\0\0"),
+            code: { const __S: &[u8; 12] = b"0;30\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         },
         _phpdbg_color_t {
             name: b"black-bold\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
                 .wrapping_sub(1 as size_t),
-            code: ::core::mem::transmute::<
-                [u8; 12],
-                [::core::ffi::c_char; 12],
-            >(*b"1;30\0\0\0\0\0\0\0\0"),
+            code: { const __S: &[u8; 12] = b"1;30\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         },
         _phpdbg_color_t {
             name: b"black-underline\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
                 .wrapping_sub(1 as size_t),
-            code: ::core::mem::transmute::<
-                [u8; 12],
-                [::core::ffi::c_char; 12],
-            >(*b"4;30\0\0\0\0\0\0\0\0"),
+            code: { const __S: &[u8; 12] = b"4;30\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         },
         _phpdbg_color_t {
             name: ::core::ptr::null_mut::<::core::ffi::c_char>(),

@@ -1994,16 +1994,16 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_utf8_mobile(
 }
 static mut nflags_s: [[::core::ffi::c_char; 2]; 10] = unsafe {
     [
-        ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"CN"),
-        ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"DE"),
-        ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"ES"),
-        ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"FR"),
-        ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"GB"),
-        ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"IT"),
-        ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"JP"),
-        ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"KR"),
-        ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"RU"),
-        ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"US"),
+        { const __S: &[u8; 2] = b"CN"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
+        { const __S: &[u8; 2] = b"DE"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
+        { const __S: &[u8; 2] = b"ES"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
+        { const __S: &[u8; 2] = b"FR"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
+        { const __S: &[u8; 2] = b"GB"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
+        { const __S: &[u8; 2] = b"IT"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
+        { const __S: &[u8; 2] = b"JP"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
+        { const __S: &[u8; 2] = b"KR"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
+        { const __S: &[u8; 2] = b"RU"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
+        { const __S: &[u8; 2] = b"US"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
     ]
 };
 static mut nflags_code_kddi: [::core::ffi::c_int; 10] = [

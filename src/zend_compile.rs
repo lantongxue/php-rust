@@ -18777,10 +18777,7 @@ unsafe fn zend_compile_halt_compiler(mut ast: *mut zend_ast) {
     let mut offset: zend_long = (*zend_ast_get_zval(offset_ast)).value.lval;
     let mut filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    let const_name: [::core::ffi::c_char; 25] = ::core::mem::transmute::<
-        [u8; 25],
-        [::core::ffi::c_char; 25],
-    >(*b"__COMPILER_HALT_OFFSET__\0");
+    let const_name: [::core::ffi::c_char; 25] = { const __S: &[u8; 25] = b"__COMPILER_HALT_OFFSET__\0"; let mut __a = [0 as ::core::ffi::c_char; 25]; let mut __i = 0usize; while __i < 25 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     if crate::zend_type_core::value_is_nonzero(compiler_globals.file_context.has_bracketed_namespaces as ::core::ffi::c_int)
         && crate::zend_type_core::value_is_nonzero(compiler_globals.file_context.in_namespace as ::core::ffi::c_int)
     {

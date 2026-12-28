@@ -9378,10 +9378,7 @@ unsafe fn php_ldap_do_escape(
     mut valuelen: size_t,
     mut flags: zend_long,
 ) -> *mut zend_string {
-    let mut hex: [::core::ffi::c_char; 17] = ::core::mem::transmute::<
-        [u8; 17],
-        [::core::ffi::c_char; 17],
-    >(*b"0123456789abcdef\0");
+    let mut hex: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"0123456789abcdef\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     let mut i: size_t = 0;
     let mut p: size_t = 0 as size_t;
     let mut len: size_t = 0 as size_t;

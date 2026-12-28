@@ -2275,7 +2275,7 @@ pub unsafe extern "C" fn _php_stream_puts(
 ) -> bool {
     let mut len: size_t = 0;
     let mut newline: [::core::ffi::c_char; 2] =
-        ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"\n\0");
+        { const __S: &[u8; 2] = b"\n\0"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     len = strlen(buf);
     if php_zend_type_core::value_is_positive(len)
         && _php_stream_write(stream, buf, len) > 0 as ssize_t
