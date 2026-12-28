@@ -803,16 +803,10 @@ pub const ZEND_USER_FUNCTION: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const ZEND_ISEMPTY: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 pub const ZEND_LAZY_OBJECT_SKIP_INITIALIZATION_ON_SERIALIZE: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_object_is_lazy(mut obj: *const zend_object) -> bool {
-    return (*obj).extra_flags
-        & (IS_OBJ_LAZY_UNINITIALIZED as uint32_t | IS_OBJ_LAZY_PROXY as uint32_t)
-        != 0;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_object_is_lazy_proxy(mut obj: *const zend_object) -> bool {
-    return crate::zend_type_core::flags_any_set((*obj).extra_flags, IS_OBJ_LAZY_PROXY as uint32_t);
-}
+use php_zend_helpers::zend_object_is_lazy;
+
+use php_zend_helpers::zend_object_is_lazy_proxy;
+
 #[inline(always)]
 unsafe extern "C" fn zend_lazy_object_initialized(mut obj: *const zend_object) -> bool {
     return crate::zend_type_core::flags_are_clear((*obj).extra_flags, IS_OBJ_LAZY_UNINITIALIZED as uint32_t);
@@ -6324,10 +6318,8 @@ unsafe extern "C" fn i_zend_is_true(mut op: *const zval) -> bool {
     }
 }
 pub const ZEND_UNCOMPARABLE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_string_tolower(mut str: *mut zend_string) -> *mut zend_string {
-    return zend_string_tolower_ex(str, false_0 != 0);
-}
+use php_zend_helpers::zend_string_tolower;
+
 #[inline(always)]
 unsafe extern "C" fn zend_unwrap_reference(mut op: *mut zval) {
     if zval_refcount_p(op) == 1 as uint32_t {

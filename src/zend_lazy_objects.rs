@@ -455,16 +455,10 @@ pub const ZEND_LAZY_OBJECT_INITIALIZED: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
 pub const ZEND_LAZY_OBJECT_SKIP_DESTRUCTOR: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_object_is_lazy(mut obj: *const zend_object) -> bool {
-    return (*obj).extra_flags
-        & (IS_OBJ_LAZY_UNINITIALIZED as uint32_t | IS_OBJ_LAZY_PROXY as uint32_t)
-        != 0;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_object_is_lazy_proxy(mut obj: *const zend_object) -> bool {
-    return crate::zend_type_core::flags_any_set((*obj).extra_flags, IS_OBJ_LAZY_PROXY as uint32_t);
-}
+use php_zend_helpers::zend_object_is_lazy;
+
+use php_zend_helpers::zend_object_is_lazy_proxy;
+
 #[inline(always)]
 unsafe extern "C" fn zend_lazy_object_initialized(mut obj: *const zend_object) -> bool {
     return crate::zend_type_core::flags_are_clear((*obj).extra_flags, IS_OBJ_LAZY_UNINITIALIZED as uint32_t);

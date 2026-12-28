@@ -1162,12 +1162,8 @@ pub const ZEND_COMPILE_NO_CONSTANT_SUBSTITUTION: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int;
 pub const ZEND_COMPILE_NO_PERSISTENT_CONSTANT_SUBSTITUTION: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_object_is_lazy(mut obj: *const zend_object) -> bool {
-    return (*obj).extra_flags
-        & (IS_OBJ_LAZY_UNINITIALIZED as uint32_t | IS_OBJ_LAZY_PROXY as uint32_t)
-        != 0;
-}
+use php_zend_helpers::zend_object_is_lazy;
+
 #[inline(always)]
 unsafe extern "C" fn zend_lazy_object_must_init(mut obj: *const zend_object) -> bool {
     return zend_object_is_lazy(obj);
@@ -1248,35 +1244,8 @@ use php_zend_helpers::zend_parse_arg_long_ex;
 
 use php_zend_helpers::zend_parse_arg_long;
 
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_double(
-    mut arg: *const zval,
-    mut dest: *mut ::core::ffi::c_double,
-    mut is_null: *mut bool,
-    mut check_null: bool,
-    mut arg_num: uint32_t,
-) -> bool {
-    if check_null {
-        *is_null = false;
-    }
-    // pure-Rust line: fast dispatch in forbid zend_type_core.
-    match crate::zend_type_core::parse_arg_double_decision(
-        zval_get_type(arg) as ::core::ffi::c_int,
-        check_null,
-    ) {
-        crate::zend_type_core::ParseScalarDecision::Direct => {
-            *dest = (*arg).value.dval;
-        }
-        crate::zend_type_core::ParseScalarDecision::Null => {
-            *is_null = true;
-            *dest = 0.0f64;
-        }
-        _ => {
-            return zend_parse_arg_double_slow(arg, dest, arg_num);
-        }
-    }
-    return true;
-}
+use php_zend_helpers::zend_parse_arg_double;
+
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_number(
     mut arg: *mut zval,
@@ -1317,29 +1286,8 @@ use php_zend_helpers::zend_parse_arg_array_ht;
 
 use php_zend_helpers::zend_parse_arg_object;
 
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_resource(
-    mut arg: *mut zval,
-    mut dest: *mut *mut zval,
-    mut check_null: bool,
-) -> bool {
-    // pure-Rust line: fast dispatch in forbid zend_type_core.
-    match crate::zend_type_core::parse_arg_resource_decision(
-        zval_get_type(arg) as ::core::ffi::c_int,
-        check_null,
-    ) {
-        crate::zend_type_core::ParseContainerDecision::Direct => {
-            *dest = arg;
-        }
-        crate::zend_type_core::ParseContainerDecision::Null => {
-            *dest = ::core::ptr::null_mut::<zval>();
-        }
-        _ => {
-            return false;
-        }
-    }
-    return true;
-}
+use php_zend_helpers::zend_parse_arg_resource;
+
 use php_zend_helpers::zend_parse_arg_zval_deref;
 
 pub const ZEND_MM_ALIGNMENT_MASK: size_t = !ZEND_MM_ALIGNMENT.wrapping_sub(1 as size_t);
@@ -1380,23 +1328,8 @@ use php_zend_helpers::zend_hash_num_elements;
 
 use php_zend_helpers::_zend_handle_numeric_str;
 
-#[inline(always)]
-unsafe extern "C" fn zend_symtable_update(
-    mut ht: *mut HashTable,
-    mut key: *mut zend_string,
-    mut pData: *mut zval,
-) -> *mut zval {
-    let mut idx: zend_ulong = 0;
-    if _zend_handle_numeric_str(
-        &raw mut (*key).val as *mut ::core::ffi::c_char,
-        (*key).len,
-        &raw mut idx,
-    ) {
-        return zend_hash_index_update(ht, idx, pData);
-    } else {
-        return zend_hash_update(ht, key, pData);
-    };
-}
+use php_zend_helpers::zend_symtable_update;
+
 #[inline(always)]
 unsafe extern "C" fn zend_symtable_str_update(
     mut ht: *mut HashTable,
@@ -12045,28 +11978,8 @@ pub unsafe extern "C" fn zend_get_default_from_internal_arg_info(
     }
     return get_default_via_ast(default_value_zval, default_value);
 }
-#[inline(always)]
-unsafe extern "C" fn zend_safe_address(
-    mut nmemb: size_t,
-    mut size: size_t,
-    mut offset: size_t,
-    mut overflow: *mut bool,
-) -> size_t {
-    // Faithful replacement for the x86-64 inline-asm version in
-    // Zend/zend_multiply.h: res = nmemb * size + offset, with overflow
-    // detected by the mul/adc carry chain. Checked arithmetic gives
-    // exactly the same result (overflow iff the product or the sum wraps).
-    match nmemb.checked_mul(size).and_then(|r| r.checked_add(offset)) {
-        Some(res) => {
-            *overflow = false;
-            res
-        }
-        None => {
-            *overflow = true;
-            0
-        }
-    }
-}
+use php_zend_helpers::zend_safe_address;
+
 #[inline(always)]
 unsafe extern "C" fn zend_arena_destroy(mut arena: *mut zend_arena) {
     loop {
@@ -12479,14 +12392,8 @@ unsafe extern "C" fn zend_dval_to_lval_safe(mut d: ::core::ffi::c_double) -> zen
     }
     return l;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_memrchr(
-    mut s: *const ::core::ffi::c_void,
-    mut c: ::core::ffi::c_int,
-    mut n: size_t,
-) -> *const ::core::ffi::c_void {
-    return memrchr(s, c, n) as *const ::core::ffi::c_void;
-}
+use php_zend_helpers::zend_memrchr;
+
 use php_zend_helpers::zval_get_tmp_string;
 
 use php_zend_helpers::zend_tmp_string_release;
@@ -12498,10 +12405,8 @@ unsafe extern "C" fn try_convert_to_string(mut op: *mut zval) -> bool {
     }
     return _try_convert_to_string(op);
 }
-#[inline(always)]
-unsafe extern "C" fn zend_string_tolower(mut str: *mut zend_string) -> *mut zend_string {
-    return zend_string_tolower_ex(str, false_0 != 0);
-}
+use php_zend_helpers::zend_string_tolower;
+
 #[inline(always)]
 unsafe extern "C" fn zend_object_store_ctor_failed(mut obj: *mut zend_object) {
     (*obj).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*obj).gc.u.type_info).with_gc_flags_set(1 << 8).bits();

@@ -398,12 +398,8 @@ pub const ZEND_ACC_USE_GUARDS: ::core::ffi::c_int =
 pub const ZEND_ACC_HAS_READONLY_PROPS: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 21 as ::core::ffi::c_int;
 pub const ZEND_INTERNAL_FUNCTION: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_object_is_lazy(mut obj: *const zend_object) -> bool {
-    return (*obj).extra_flags
-        & (IS_OBJ_LAZY_UNINITIALIZED as uint32_t | IS_OBJ_LAZY_PROXY as uint32_t)
-        != 0;
-}
+use php_zend_helpers::zend_object_is_lazy;
+
 pub const ZEND_HANDLE_EXCEPTION: ::core::ffi::c_int = 149 as ::core::ffi::c_int;
 #[inline(always)]
 unsafe extern "C" fn zend_call_known_instance_method(

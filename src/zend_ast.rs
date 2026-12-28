@@ -991,10 +991,8 @@ pub const ZEND_SYMBOL_FUNCTION: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
 pub const ZEND_SYMBOL_CONST: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_object_is_lazy_proxy(mut obj: *const zend_object) -> bool {
-    return crate::zend_type_core::flags_any_set((*obj).extra_flags, IS_OBJ_LAZY_PROXY as uint32_t);
-}
+use php_zend_helpers::zend_object_is_lazy_proxy;
+
 #[inline(always)]
 unsafe extern "C" fn zend_lazy_object_initialized(mut obj: *const zend_object) -> bool {
     return crate::zend_type_core::flags_are_clear((*obj).extra_flags, IS_OBJ_LAZY_UNINITIALIZED as uint32_t);
@@ -7303,14 +7301,8 @@ use php_zend_helpers::zend_array_release;
 
 use php_zend_helpers::zval_ptr_dtor_nogc;
 
-#[inline(always)]
-unsafe extern "C" fn zend_memrchr(
-    mut s: *const ::core::ffi::c_void,
-    mut c: ::core::ffi::c_int,
-    mut n: size_t,
-) -> *const ::core::ffi::c_void {
-    return memrchr(s, c, n) as *const ::core::ffi::c_void;
-}
+use php_zend_helpers::zend_memrchr;
+
 #[inline(always)]
 unsafe extern "C" fn try_convert_to_string(mut op: *mut zval) -> bool {
     if zval_get_type(op) as ::core::ffi::c_int == IS_STRING {
@@ -7318,10 +7310,8 @@ unsafe extern "C" fn try_convert_to_string(mut op: *mut zval) -> bool {
     }
     return _try_convert_to_string(op);
 }
-#[inline(always)]
-unsafe extern "C" fn zend_string_tolower(mut str: *mut zend_string) -> *mut zend_string {
-    return zend_string_tolower_ex(str, false_0 != 0);
-}
+use php_zend_helpers::zend_string_tolower;
+
 use php_zend_helpers::zend_print_ulong_to_buf;
 
 use php_zend_helpers::zend_print_long_to_buf;

@@ -751,23 +751,8 @@ use php_zend_helpers::zend_hash_num_elements;
 
 use php_zend_helpers::_zend_handle_numeric_str;
 
-#[inline(always)]
-unsafe extern "C" fn zend_symtable_update(
-    mut ht: *mut HashTable,
-    mut key: *mut zend_string,
-    mut pData: *mut zval,
-) -> *mut zval {
-    let mut idx: zend_ulong = 0;
-    if _zend_handle_numeric_str(
-        &raw mut (*key).val as *mut ::core::ffi::c_char,
-        (*key).len,
-        &raw mut idx,
-    ) {
-        return zend_hash_index_update(ht, idx, pData);
-    } else {
-        return zend_hash_update(ht, key, pData);
-    };
-}
+use php_zend_helpers::zend_symtable_update;
+
 #[inline(always)]
 unsafe extern "C" fn zend_symtable_del(
     mut ht: *mut HashTable,
@@ -804,29 +789,8 @@ use php_zend_helpers::zend_hash_find_ptr;
 
 use php_zend_helpers::zval_ptr_dtor_nogc;
 
-#[inline(always)]
-unsafe extern "C" fn zend_safe_address(
-    mut nmemb: size_t,
-    mut size: size_t,
-    mut offset: size_t,
-    mut overflow: *mut bool,
-) -> size_t {
-    // Faithful replacement for the x86-64 inline-asm version in
-    // Zend/zend_multiply.h: res = nmemb * size + offset, with overflow
-    // detected by the mul/adc carry chain. Checked arithmetic gives
-    // exactly the same result (overflow iff the product or the sum wraps).
-    // (Same replacement as round 3's fixup-zend_alloc.py.)
-    match nmemb.checked_mul(size).and_then(|r| r.checked_add(offset)) {
-        Some(res) => {
-            *overflow = false;
-            res
-        }
-        None => {
-            *overflow = true;
-            0
-        }
-    }
-}
+use php_zend_helpers::zend_safe_address;
+
 #[inline(always)]
 unsafe extern "C" fn zend_dval_to_lval_silent(mut d: ::core::ffi::c_double) -> zend_long {
     // pure-Rust line: logic in forbid php-zend-numeric-core.
@@ -840,47 +804,10 @@ unsafe extern "C" fn zend_is_long_compatible(
     // pure-Rust line: logic in forbid php-zend-numeric-core.
     php_zend_numeric_core::is_long_compatible(d, l)
 }
-#[inline(always)]
-unsafe extern "C" fn is_numeric_string_ex(
-    mut str: *const ::core::ffi::c_char,
-    mut length: size_t,
-    mut lval: *mut zend_long,
-    mut dval: *mut ::core::ffi::c_double,
-    mut allow_errors: bool,
-    mut oflow_info: *mut ::core::ffi::c_int,
-    mut trailing_data: *mut bool,
-) -> uint8_t {
-    if *str as ::core::ffi::c_int > '9' as i32 {
-        return 0 as uint8_t;
-    }
-    return _is_numeric_string_ex(
-        str,
-        length,
-        lval,
-        dval,
-        allow_errors,
-        oflow_info,
-        trailing_data,
-    );
-}
-#[inline(always)]
-unsafe extern "C" fn is_numeric_string(
-    mut str: *const ::core::ffi::c_char,
-    mut length: size_t,
-    mut lval: *mut zend_long,
-    mut dval: *mut ::core::ffi::c_double,
-    mut allow_errors: bool,
-) -> uint8_t {
-    return is_numeric_string_ex(
-        str,
-        length,
-        lval,
-        dval,
-        allow_errors,
-        ::core::ptr::null_mut::<::core::ffi::c_int>(),
-        ::core::ptr::null_mut::<bool>(),
-    );
-}
+use php_zend_helpers::is_numeric_string_ex;
+
+use php_zend_helpers::is_numeric_string;
+
 #[inline(always)]
 unsafe extern "C" fn zend_arena_alloc(
     mut arena_ptr: *mut *mut zend_arena,
@@ -5117,19 +5044,8 @@ unsafe extern "C" fn scdf_is_edge_feasible(
     return zend_bitset_in((*scdf).feasible_edges, edge);
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-#[inline]
-unsafe extern "C" fn zend_bitset_in(mut set: zend_bitset, mut n: uint32_t) -> bool {
-    return *set.offset(
-        (n as usize)
-            .wrapping_div((::core::mem::size_of::<zend_ulong>() as usize).wrapping_mul(8 as usize))
-            as isize,
-    ) >> (n as usize
-        & (::core::mem::size_of::<zend_ulong>() as usize)
-            .wrapping_mul(8 as usize)
-            .wrapping_sub(1 as usize))
-        & 1 as zend_ulong
-        != 0;
-}
+use php_zend_helpers::zend_bitset_in;
+
 #[inline]
 unsafe extern "C" fn zend_bitset_incl(mut set: zend_bitset, mut n: uint32_t) {
     let ref mut fresh6 = *set.offset((n >> 6 as ::core::ffi::c_int) as isize);

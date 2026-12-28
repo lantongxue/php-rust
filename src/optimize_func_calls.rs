@@ -348,29 +348,8 @@ pub const ZEND_INIT_PARENT_PROPERTY_HOOK_CALL: ::core::ffi::c_int = 209;
 pub const ZEND_MM_ALIGNMENT_MASK: size_t = !ZEND_MM_ALIGNMENT.wrapping_sub(1 as size_t);
 use php_zend_helpers::zval_ptr_dtor_nogc;
 
-#[inline(always)]
-unsafe extern "C" fn zend_safe_address(
-    mut nmemb: size_t,
-    mut size: size_t,
-    mut offset: size_t,
-    mut overflow: *mut bool,
-) -> size_t {
-    // Faithful replacement for the x86-64 inline-asm version in
-    // Zend/zend_multiply.h: res = nmemb * size + offset, with overflow
-    // detected by the mul/adc carry chain. Checked arithmetic gives
-    // exactly the same result (overflow iff the product or the sum wraps).
-    // (Same replacement as round 3's fixup-zend_alloc.py.)
-    match nmemb.checked_mul(size).and_then(|r| r.checked_add(offset)) {
-        Some(res) => {
-            *overflow = false;
-            res
-        }
-        None => {
-            *overflow = true;
-            0
-        }
-    }
-}
+use php_zend_helpers::zend_safe_address;
+
 #[inline(always)]
 unsafe extern "C" fn zend_arena_alloc(
     mut arena_ptr: *mut *mut zend_arena,

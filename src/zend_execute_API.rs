@@ -1106,10 +1106,8 @@ use php_zend_helpers::zend_string_equals_cstr;
 
 use php_zend_helpers::zend_string_equal_content;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_tolower(mut str: *mut zend_string) -> *mut zend_string {
-    return zend_string_tolower_ex(str, false_0 != 0);
-}
+use php_zend_helpers::zend_string_tolower;
+
 pub const SYMTABLE_CACHE_SIZE: ::core::ffi::c_int = 32 as ::core::ffi::c_int;
 pub const EG_FLAGS_INITIAL: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const EG_FLAGS_IN_RESOURCE_SHUTDOWN: ::core::ffi::c_int =

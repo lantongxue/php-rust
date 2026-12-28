@@ -536,10 +536,8 @@ use php_zend_helpers::instanceof_function;
 
 use php_zend_helpers::zval_get_double;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_tolower(mut str: *mut zend_string) -> *mut zend_string {
-    return zend_string_tolower_ex(str, false_0 != 0);
-}
+use php_zend_helpers::zend_string_tolower;
+
 #[inline(always)]
 unsafe extern "C" fn zend_arena_checkpoint(mut arena: *mut zend_arena) -> *mut ::core::ffi::c_void {
     return (*arena).ptr as *mut ::core::ffi::c_void;

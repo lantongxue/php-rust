@@ -1502,24 +1502,8 @@ unsafe extern "C" fn zend_parse_arg_obj(
     }
     return true;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_resource(
-    mut arg: *mut zval,
-    mut dest: *mut *mut zval,
-    mut check_null: bool,
-) -> bool {
-    if (zval_get_type(arg) as ::core::ffi::c_int == 9 as ::core::ffi::c_int)
-    {
-        *dest = arg;
-    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-    {
-        *dest = ::core::ptr::null_mut::<zval>();
-    } else {
-        return false
-    }
-    return true;
-}
+use php_zend_helpers::zend_parse_arg_resource;
+
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_func(
     mut arg: *mut zval,

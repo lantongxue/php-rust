@@ -376,19 +376,8 @@ pub const ZEND_FRAMELESS_ICALL_0: ::core::ffi::c_int = 204 as ::core::ffi::c_int
 pub const ZEND_FRAMELESS_ICALL_3: ::core::ffi::c_int = 207 as ::core::ffi::c_int;
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn zend_bitset_in(mut set: zend_bitset, mut n: uint32_t) -> bool {
-    return *set.offset(
-        (n as usize)
-            .wrapping_div((::core::mem::size_of::<zend_ulong>() as usize).wrapping_mul(8 as usize))
-            as isize,
-    ) >> (n as usize
-        & (::core::mem::size_of::<zend_ulong>() as usize)
-            .wrapping_mul(8 as usize)
-            .wrapping_sub(1 as usize))
-        & 1 as zend_ulong
-        != 0;
-}
+use php_zend_helpers::zend_bitset_in;
+
 pub const MAY_BE_PACKED_GUARD: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int;
 pub const MAY_BE_GUARD: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 28 as ::core::ffi::c_int;

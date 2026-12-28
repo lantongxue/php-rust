@@ -6044,28 +6044,8 @@ use php_zend_helpers::zend_string_release;
 
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 2 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_safe_address(
-    mut nmemb: size_t,
-    mut size: size_t,
-    mut offset: size_t,
-    mut overflow: *mut bool,
-) -> size_t {
-    // Faithful replacement for the x86-64 inline-asm version in
-    // Zend/zend_multiply.h: res = nmemb * size + offset, with overflow
-    // detected by the mul/adc carry chain. Checked arithmetic gives
-    // exactly the same result (overflow iff the product or the sum wraps).
-    match nmemb.checked_mul(size).and_then(|r| r.checked_add(offset)) {
-        Some(res) => {
-            *overflow = false;
-            res
-        }
-        None => {
-            *overflow = true;
-            0
-        }
-    }
-}
+use php_zend_helpers::zend_safe_address;
+
 #[inline(always)]
 unsafe extern "C" fn zend_ulong_ntz(mut num: zend_ulong) -> ::core::ffi::c_int {
     return num.trailing_zeros() as i32;

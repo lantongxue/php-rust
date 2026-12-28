@@ -377,29 +377,8 @@ use php_zend_helpers::zend_hash_num_elements;
 
 use php_zend_helpers::zend_hash_find_ptr;
 
-#[inline(always)]
-unsafe extern "C" fn zend_safe_address(
-    mut nmemb: size_t,
-    mut size: size_t,
-    mut offset: size_t,
-    mut overflow: *mut bool,
-) -> size_t {
-    // Faithful replacement for the x86-64 inline-asm version in
-    // Zend/zend_multiply.h: res = nmemb * size + offset, with overflow
-    // detected by the mul/adc carry chain. Checked arithmetic gives
-    // exactly the same result (overflow iff the product or the sum wraps).
-    // (Same replacement as round 3's fixup-zend_API.py.)
-    match nmemb.checked_mul(size).and_then(|r| r.checked_add(offset)) {
-        Some(res) => {
-            *overflow = false;
-            res
-        }
-        None => {
-            *overflow = true;
-            0
-        }
-    }
-}
+use php_zend_helpers::zend_safe_address;
+
 unsafe extern "C" fn zend_mark_reachable(
     mut opcodes: *mut zend_op,
     mut cfg: *mut zend_cfg,
@@ -3085,19 +3064,8 @@ unsafe extern "C" fn zend_bitset_len(mut n: uint32_t) -> uint32_t {
         .wrapping_div((::core::mem::size_of::<zend_long>() as usize).wrapping_mul(8 as usize))
         as uint32_t;
 }
-#[inline]
-unsafe extern "C" fn zend_bitset_in(mut set: zend_bitset, mut n: uint32_t) -> bool {
-    return *set.offset(
-        (n as usize)
-            .wrapping_div((::core::mem::size_of::<zend_ulong>() as usize).wrapping_mul(8 as usize))
-            as isize,
-    ) >> (n as usize
-        & (::core::mem::size_of::<zend_ulong>() as usize)
-            .wrapping_mul(8 as usize)
-            .wrapping_sub(1 as usize))
-        & 1 as zend_ulong
-        != 0;
-}
+use php_zend_helpers::zend_bitset_in;
+
 #[inline]
 unsafe extern "C" fn zend_bitset_incl(mut set: zend_bitset, mut n: uint32_t) {
     let ref mut fresh37 = *set.offset((n >> 6 as ::core::ffi::c_int) as isize);
