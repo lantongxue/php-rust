@@ -2450,63 +2450,8 @@ pub unsafe extern "C" fn php_stat(
             return;
         }
         FS_TYPE => {
-            if (*stat_sb).st_mode & __S_IFMT as __mode_t == 0o120000 as __mode_t {
-                let mut _s: *const ::core::ffi::c_char =
-                    b"link\0" as *const u8 as *const ::core::ffi::c_char;
-                let mut __z_7: *mut zval = return_value;
-                let mut __s: *mut zend_string =
-                    zend_string_init(_s, strlen(_s), false)
-                        as *mut zend_string;
-                (*__z_7).value.str_0 = __s as *mut zend_string;
-                (*__z_7).u1.type_info = IS_STRING_EX as uint32_t;
-                return;
-            }
-            match (*stat_sb).st_mode & S_IFMT as __mode_t {
-                4096 => {
-                    let mut _s_0: *const ::core::ffi::c_char =
-                        b"fifo\0" as *const u8 as *const ::core::ffi::c_char;
-                    let mut __z_8: *mut zval = return_value;
-                    let mut __s_0: *mut zend_string =
-                        zend_string_init(_s_0, strlen(_s_0), false)
-                            as *mut zend_string;
-                    (*__z_8).value.str_0 = __s_0 as *mut zend_string;
-                    (*__z_8).u1.type_info = IS_STRING_EX as uint32_t;
-                    return;
-                }
-                8192 => {
-                    let mut _s_1: *const ::core::ffi::c_char =
-                        b"char\0" as *const u8 as *const ::core::ffi::c_char;
-                    let mut __z_9: *mut zval = return_value;
-                    let mut __s_1: *mut zend_string =
-                        zend_string_init(_s_1, strlen(_s_1), false)
-                            as *mut zend_string;
-                    (*__z_9).value.str_0 = __s_1 as *mut zend_string;
-                    (*__z_9).u1.type_info = IS_STRING_EX as uint32_t;
-                    return;
-                }
-                16384 => {
-                    let mut _s_2: *const ::core::ffi::c_char =
-                        b"dir\0" as *const u8 as *const ::core::ffi::c_char;
-                    let mut __z_10: *mut zval = return_value;
-                    let mut __s_2: *mut zend_string =
-                        zend_string_init(_s_2, strlen(_s_2), false)
-                            as *mut zend_string;
-                    (*__z_10).value.str_0 = __s_2 as *mut zend_string;
-                    (*__z_10).u1.type_info = IS_STRING_EX as uint32_t;
-                    return;
-                }
-                24576 => {
-                    let mut _s_3: *const ::core::ffi::c_char =
-                        b"block\0" as *const u8 as *const ::core::ffi::c_char;
-                    let mut __z_11: *mut zval = return_value;
-                    let mut __s_3: *mut zend_string =
-                        zend_string_init(_s_3, strlen(_s_3), false)
-                            as *mut zend_string;
-                    (*__z_11).value.str_0 = __s_3 as *mut zend_string;
-                    (*__z_11).u1.type_info = IS_STRING_EX as uint32_t;
-                    return;
-                }
-                32768 => {
+            match crate::filestat_core::file_type_name((*stat_sb).st_mode as u32) {
+                Some("file") => {
                     let mut __z_12: *mut zval = return_value;
                     let mut __s_4: *mut zend_string = *zend_known_strings
                         .offset(ZEND_STR_FILE as ::core::ffi::c_int as isize)
@@ -2520,18 +2465,18 @@ pub unsafe extern "C" fn php_stat(
                     }) as uint32_t;
                     return;
                 }
-                49152 => {
-                    let mut _s_4: *const ::core::ffi::c_char =
-                        b"socket\0" as *const u8 as *const ::core::ffi::c_char;
-                    let mut __z_13: *mut zval = return_value;
-                    let mut __s_5: *mut zend_string =
-                        zend_string_init(_s_4, strlen(_s_4), false)
-                            as *mut zend_string;
-                    (*__z_13).value.str_0 = __s_5 as *mut zend_string;
-                    (*__z_13).u1.type_info = IS_STRING_EX as uint32_t;
+                Some(name) => {
+                    let mut __z: *mut zval = return_value;
+                    let mut __s: *mut zend_string = zend_string_init(
+                        name.as_ptr() as *const ::core::ffi::c_char,
+                        name.len(),
+                        false,
+                    ) as *mut zend_string;
+                    (*__z).value.str_0 = __s as *mut zend_string;
+                    (*__z).u1.type_info = IS_STRING_EX as uint32_t;
                     return;
                 }
-                _ => {}
+                None => {}
             }
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),

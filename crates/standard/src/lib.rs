@@ -99,3 +99,4 @@ pub mod array_core;
 pub mod var_core;
 pub mod dns_core;
 pub mod head_core;
+pub mod filestat_core;
