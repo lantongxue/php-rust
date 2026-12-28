@@ -88,8 +88,7 @@ pub const FAILURE: ZEND_RESULT_CODE = -1;
 pub const SUCCESS: ZEND_RESULT_CODE = 0;
 pub type zend_result = ZEND_RESULT_CODE;
 pub type _zend_object_handlers = php_zend_layout::NominalHandlers;
-pub type zend_object_get_properties_for_t =
-    Option<unsafe extern "C" fn(*mut zend_object, zend_prop_purpose) -> *mut zend_array>;
+pub type zend_object_get_properties_for_t = php_zend_layout::ZendObjectGetPropertiesForT<zend_object, zend_array>;
 pub type zend_prop_purpose = _zend_prop_purpose;
 pub type _zend_prop_purpose = ::core::ffi::c_uint;
 pub const _ZEND_PROP_PURPOSE_NON_EXHAUSTIVE_ENUM: _zend_prop_purpose = 6;
@@ -203,39 +202,28 @@ pub type zend_resource = _zend_resource;
 pub type _zend_resource = php_zend_layout::ZendResource;
 pub type zend_refcounted = _zend_refcounted;
 pub type _zend_refcounted = php_zend_layout::ZendRefcounted;
-pub type zend_object_compare_t =
-    Option<unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int>;
-pub type zend_object_do_operation_t =
-    Option<unsafe extern "C" fn(uint8_t, *mut zval, *mut zval, *mut zval) -> zend_result>;
+pub type zend_object_compare_t = php_zend_layout::ZendObjectCompareT<zval>;
+pub type zend_object_do_operation_t = php_zend_layout::ZendObjectDoOperationT<zval>;
 pub type zend_object_get_gc_t = php_zend_layout::NominalObjectGetGc;
 pub type zend_object_get_closure_t = php_zend_layout::NominalObjectGetClosure;
-pub type zend_object_get_debug_info_t =
-    Option<unsafe extern "C" fn(*mut zend_object, *mut ::core::ffi::c_int) -> *mut HashTable>;
-pub type zend_object_count_elements_t =
-    Option<unsafe extern "C" fn(*mut zend_object, *mut zend_long) -> zend_result>;
-pub type zend_object_cast_t =
-    Option<unsafe extern "C" fn(*mut zend_object, *mut zval, ::core::ffi::c_int) -> zend_result>;
-pub type zend_object_get_class_name_t =
-    Option<unsafe extern "C" fn(*const zend_object) -> *mut zend_string>;
-pub type zend_object_get_constructor_t =
-    Option<unsafe extern "C" fn(*mut zend_object) -> *mut zend_function>;
+pub type zend_object_get_debug_info_t = php_zend_layout::ZendObjectGetDebugInfoT<zend_object, HashTable>;
+pub type zend_object_count_elements_t = php_zend_layout::ZendObjectCountElementsT<zend_object>;
+pub type zend_object_cast_t = php_zend_layout::ZendObjectCastT<zend_object, zval>;
+pub type zend_object_get_class_name_t = php_zend_layout::ZendObjectGetClassNameT<zend_object, zend_string>;
+pub type zend_object_get_constructor_t = php_zend_layout::ZendObjectGetConstructorT<zend_object, zend_function>;
 pub type zend_object_get_method_t = php_zend_layout::NominalObjectGetMethod;
-pub type zend_object_get_properties_t =
-    Option<unsafe extern "C" fn(*mut zend_object) -> *mut HashTable>;
-pub type zend_object_unset_dimension_t =
-    Option<unsafe extern "C" fn(*mut zend_object, *mut zval) -> ()>;
+pub type zend_object_get_properties_t = php_zend_layout::ZendObjectGetPropertiesT<zend_object, HashTable>;
+pub type zend_object_unset_dimension_t = php_zend_layout::ZendObjectUnsetDimensionT<zend_object, zval>;
 pub type zend_object_has_dimension_t = php_zend_layout::NominalObjectHasDimension;
 pub type zend_object_unset_property_t = php_zend_layout::NominalObjectUnsetProperty;
 pub type zend_object_has_property_t = php_zend_layout::NominalObjectHasProperty;
 pub type zend_object_get_property_ptr_ptr_t = php_zend_layout::NominalObjectGetPropertyPtrPtr;
-pub type zend_object_write_dimension_t =
-    Option<unsafe extern "C" fn(*mut zend_object, *mut zval, *mut zval) -> ()>;
+pub type zend_object_write_dimension_t = php_zend_layout::ZendObjectWriteDimensionT<zend_object, zval>;
 pub type zend_object_read_dimension_t = php_zend_layout::NominalObjectReadDimension;
 pub type zend_object_write_property_t = php_zend_layout::NominalObjectWriteProperty;
 pub type zend_object_read_property_t = php_zend_layout::NominalObjectReadProperty;
 pub type zend_object_clone_obj_with_t = php_zend_layout::NominalObjectCloneObjWith;
-pub type zend_object_clone_obj_t =
-    Option<unsafe extern "C" fn(*mut zend_object) -> *mut zend_object>;
+pub type zend_object_clone_obj_t = php_zend_layout::ZendObjectCloneObjT<zend_object>;
 pub type zend_object_dtor_obj_t = php_zend_layout::NominalObjectDtorObj;
 pub type zend_object_free_obj_t = php_zend_layout::NominalObjectFreeObj;
 pub type C2RustUnnamed_15 = ::core::ffi::c_uint;
