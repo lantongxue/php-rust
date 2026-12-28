@@ -2354,37 +2354,15 @@ pub unsafe extern "C" fn php_is_image_avif(mut stream: *mut php_stream) -> bool 
 pub unsafe extern "C" fn php_image_type_to_mime_type(
     mut image_type: ::core::ffi::c_int,
 ) -> *const ::core::ffi::c_char {
-    match image_type {
-        1 => return b"image/gif\0" as *const u8 as *const ::core::ffi::c_char,
-        2 => return b"image/jpeg\0" as *const u8 as *const ::core::ffi::c_char,
-        3 => return b"image/png\0" as *const u8 as *const ::core::ffi::c_char,
-        4 | 13 => {
-            return b"application/x-shockwave-flash\0" as *const u8 as *const ::core::ffi::c_char;
-        }
-        5 => return b"image/psd\0" as *const u8 as *const ::core::ffi::c_char,
-        6 => return b"image/bmp\0" as *const u8 as *const ::core::ffi::c_char,
-        7 | 8 => return b"image/tiff\0" as *const u8 as *const ::core::ffi::c_char,
-        14 => return b"image/iff\0" as *const u8 as *const ::core::ffi::c_char,
-        15 => return b"image/vnd.wap.wbmp\0" as *const u8 as *const ::core::ffi::c_char,
-        9 => {
-            return b"application/octet-stream\0" as *const u8 as *const ::core::ffi::c_char;
-        }
-        10 => return b"image/jp2\0" as *const u8 as *const ::core::ffi::c_char,
-        16 => return b"image/xbm\0" as *const u8 as *const ::core::ffi::c_char,
-        17 => {
-            return b"image/vnd.microsoft.icon\0" as *const u8 as *const ::core::ffi::c_char;
-        }
-        18 => return b"image/webp\0" as *const u8 as *const ::core::ffi::c_char,
-        19 => return b"image/avif\0" as *const u8 as *const ::core::ffi::c_char,
-        20 => return b"image/heif\0" as *const u8 as *const ::core::ffi::c_char,
-        0 => {}
-        _ => {
-            let mut handler: *const php_image_handler =
-                zend_hash_index_find_ptr(&raw mut php_image_handlers, image_type as zend_ulong)
-                    as *const php_image_handler;
-            if php_zend_type_core::ptr_is_present(handler.is_null()) {
-                return (*handler).mime_type;
-            }
+    if let Some(mime) = crate::image_core::image_type_mime(image_type) {
+        return mime.as_ptr() as *const ::core::ffi::c_char;
+    }
+    if image_type != 0 as ::core::ffi::c_int {
+        let mut handler: *const php_image_handler =
+            zend_hash_index_find_ptr(&raw mut php_image_handlers, image_type as zend_ulong)
+                as *const php_image_handler;
+        if php_zend_type_core::ptr_is_present(handler.is_null()) {
+            return (*handler).mime_type;
         }
     }
     return b"application/octet-stream\0" as *const u8 as *const ::core::ffi::c_char;

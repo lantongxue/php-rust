@@ -167,6 +167,35 @@ pub fn iptc_parse(src: &[u8]) -> Vec<(u8, u8, usize, usize)> {
     tags
 }
 
+
+/// Built-in NUL-terminated MIME type for an IMAGETYPE_*
+/// value, or None for 0 / unknown types (adapter then tries
+/// the registered-handler table for unknown types only;
+/// type 0 and handler misses yield octet-stream upstream).
+/// Note 9 (JPC) maps straight to octet-stream, and 11/12
+/// have no built-in entry.
+pub fn image_type_mime(image_type: i32) -> Option<&'static [u8]> {
+    Some(match image_type {
+        1 => b"image/gif\0",
+        2 => b"image/jpeg\0",
+        3 => b"image/png\0",
+        4 | 13 => b"application/x-shockwave-flash\0",
+        5 => b"image/psd\0",
+        6 => b"image/bmp\0",
+        7 | 8 => b"image/tiff\0",
+        14 => b"image/iff\0",
+        15 => b"image/vnd.wap.wbmp\0",
+        9 => b"application/octet-stream\0",
+        10 => b"image/jp2\0",
+        16 => b"image/xbm\0",
+        17 => b"image/vnd.microsoft.icon\0",
+        18 => b"image/webp\0",
+        19 => b"image/avif\0",
+        20 => b"image/heif\0",
+        _ => return None,
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -251,5 +280,14 @@ mod tests {
         assert_eq!(iptc_parse(&d), vec![(2, 0, 5, 6)]);
         d.truncate(5);
         assert!(iptc_parse(&d).is_empty());
+        assert_eq!(image_type_mime(1), Some(&b"image/gif\0"[..]));
+        assert_eq!(image_type_mime(4), image_type_mime(13));
+        assert_eq!(image_type_mime(7), image_type_mime(8));
+        assert_eq!(image_type_mime(9), Some(&b"application/octet-stream\0"[..]));
+        assert_eq!(image_type_mime(20), Some(&b"image/heif\0"[..]));
+        assert_eq!(image_type_mime(0), None);
+        assert_eq!(image_type_mime(11), None);
+        assert_eq!(image_type_mime(21), None);
+        assert_eq!(image_type_mime(-1), None);
     }
 }
