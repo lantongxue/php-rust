@@ -1819,57 +1819,16 @@ unsafe fn convert_zstr_to_gmp(
     mut base: zend_long,
     mut arg_pos: uint32_t,
 ) -> zend_result {
-    let mut num_str: *const ::core::ffi::c_char = &raw const (*val).val
-        as *const ::core::ffi::c_char;
-    let mut skip_lead: bool = false_0 != 0;
-    let mut num_len: size_t = (*val).len;
-    while *(*__ctype_b_loc())
-        .offset(*num_str as ::core::ffi::c_uchar as ::core::ffi::c_int as isize)
-        as ::core::ffi::c_int
-        & _ISspace as ::core::ffi::c_int as ::core::ffi::c_ushort as ::core::ffi::c_int
-        != 0
-    {
-        num_str = num_str.offset(1);
-        num_len = num_len.wrapping_sub(1);
-    }
-    if num_len >= 2 as size_t
-        && *num_str.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-            == '0' as i32
-    {
-        if (php_zend_type_core::value_is_zero(base) || base == 16 as zend_long)
-            && (*num_str.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                == 'x' as i32
-                || *num_str.offset(1 as ::core::ffi::c_int as isize)
-                    as ::core::ffi::c_int == 'X' as i32)
-        {
-            base = 16 as zend_long;
-            skip_lead = true_0 != 0;
-        } else if (php_zend_type_core::value_is_zero(base) || base == 8 as zend_long)
-            && (*num_str.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                == 'o' as i32
-                || *num_str.offset(1 as ::core::ffi::c_int as isize)
-                    as ::core::ffi::c_int == 'O' as i32)
-        {
-            base = 8 as zend_long;
-            skip_lead = true_0 != 0;
-        } else if (php_zend_type_core::value_is_zero(base) || base == 2 as zend_long)
-            && (*num_str.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                == 'b' as i32
-                || *num_str.offset(1 as ::core::ffi::c_int as isize)
-                    as ::core::ffi::c_int == 'B' as i32)
-        {
-            base = 2 as zend_long;
-            skip_lead = true_0 != 0;
-        }
-    }
+    let (detected_base, skip) = crate::gmp_core::detect_base(
+        ::core::slice::from_raw_parts(&raw const (*val).val as *const u8, (*val).len),
+        base,
+    );
+    base = detected_base;
+    let num_str: *const ::core::ffi::c_char =
+        (&raw const (*val).val as *const ::core::ffi::c_char).offset(skip as isize);
     let mut gmp_ret: ::core::ffi::c_int = __gmpz_set_str(
         gmp_number as mpz_ptr,
-        if php_zend_type_core::value_is_nonzero(skip_lead as ::core::ffi::c_int) {
-            num_str.offset(2 as ::core::ffi::c_int as isize)
-                as *const ::core::ffi::c_char
-        } else {
-            num_str
-        },
+        num_str,
         base as ::core::ffi::c_int,
     );
     if -(1 as ::core::ffi::c_int) == gmp_ret {
@@ -1928,7 +1887,7 @@ unsafe fn gmp_verify_base(
     mut base: zend_long,
     mut arg_num: uint32_t,
 ) -> bool {
-    if php_zend_type_core::value_is_nonzero(base) && (base < 2 as zend_long || base > GMP_MAX_BASE as zend_long) {
+    if !crate::gmp_core::base_valid(base) {
         zend_argument_value_error(
             arg_num,
             b"must be 0 or between 2 and %d\0" as *const u8

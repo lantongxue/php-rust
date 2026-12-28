@@ -9,3 +9,4 @@
 //! stay small.
 
 pub mod ext_gmp_gmp;
+pub mod gmp_core;
