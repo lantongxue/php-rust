@@ -302,7 +302,7 @@ use php_zend_helpers::zend_string_release_ex;
 use php_zend_helpers::zend_tmp_string_release;
 
 #[inline(always)]
-unsafe extern "C" fn zval_try_get_tmp_string(
+unsafe fn zval_try_get_tmp_string(
     mut op: *mut zval,
     mut tmp: *mut *mut zend_string,
 ) -> *mut zend_string {
@@ -352,7 +352,7 @@ pub unsafe extern "C" fn php_string_to_if_index(
         return SUCCESS;
     };
 }
-unsafe extern "C" fn php_get_if_index_from_zval(
+unsafe fn php_get_if_index_from_zval(
     mut val: *mut zval,
     mut out: *mut ::core::ffi::c_uint,
 ) -> zend_result {
@@ -387,7 +387,7 @@ unsafe extern "C" fn php_get_if_index_from_zval(
     }
     return ret as zend_result;
 }
-unsafe extern "C" fn php_get_if_index_from_array(
+unsafe fn php_get_if_index_from_array(
     mut ht: *const HashTable,
     mut key: *const ::core::ffi::c_char,
     mut sock: *mut php_socket,
@@ -401,7 +401,7 @@ unsafe extern "C" fn php_get_if_index_from_array(
     }
     return php_get_if_index_from_zval(val, if_index);
 }
-unsafe extern "C" fn php_get_address_from_array(
+unsafe fn php_get_address_from_array(
     mut ht: *const HashTable,
     mut key: *const ::core::ffi::c_char,
     mut sock: *mut php_socket,
@@ -460,7 +460,7 @@ extern "C" fn php_mcast_option_name(
         }
     };
 }
-unsafe extern "C" fn php_do_mcast_opt(
+unsafe fn php_do_mcast_opt(
     mut php_sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
     mut optname: ::core::ffi::c_int,
@@ -996,7 +996,7 @@ pub unsafe extern "C" fn php_mcast_unblock_source(
         UNBLOCK_SOURCE,
     );
 }
-unsafe extern "C" fn _php_mcast_join_leave(
+unsafe fn _php_mcast_join_leave(
     mut sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
     mut group: *mut sockaddr,
@@ -1026,7 +1026,7 @@ unsafe extern "C" fn _php_mcast_join_leave(
         ::core::mem::size_of::<group_req>() as socklen_t,
     );
 }
-unsafe extern "C" fn _php_mcast_source_op(
+unsafe fn _php_mcast_source_op(
     mut sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
     mut group: *mut sockaddr,

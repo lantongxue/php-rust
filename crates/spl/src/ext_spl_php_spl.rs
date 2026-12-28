@@ -786,7 +786,7 @@ static mut spl_autoload_functions: *mut HashTable =
     ::core::ptr::null::<HashTable>() as *mut HashTable;
 pub const SPL_DEFAULT_FILE_EXTENSIONS: [::core::ffi::c_char; 10] =
     { const __S: &[u8; 10] = b".inc,.php\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe extern "C" fn spl_find_ce_by_name(
+unsafe fn spl_find_ce_by_name(
     mut name: *mut zend_string,
     mut autoload: bool,
 ) -> *mut zend_class_entry {
@@ -1622,7 +1622,7 @@ pub unsafe extern "C" fn zif_spl_autoload_extensions(
         return;
     };
 }
-unsafe extern "C" fn autoload_func_info_destroy(mut alfi: *mut autoload_func_info) {
+unsafe fn autoload_func_info_destroy(mut alfi: *mut autoload_func_info) {
     if php_zend_type_core::ptr_is_present((*alfi).obj.is_null()) {
         zend_object_release((*alfi).obj);
     }
@@ -1651,7 +1651,7 @@ unsafe extern "C" fn autoload_func_info_destroy(mut alfi: *mut autoload_func_inf
 unsafe extern "C" fn autoload_func_info_zval_dtor(mut element: *mut zval) {
     autoload_func_info_destroy((*element).value.ptr as *mut autoload_func_info);
 }
-unsafe extern "C" fn autoload_func_info_from_fci(
+unsafe fn autoload_func_info_from_fci(
     mut fci: *mut zend_fcall_info,
     mut fcc: *mut zend_fcall_info_cache,
 ) -> *mut autoload_func_info {
@@ -1738,7 +1738,7 @@ unsafe extern "C" fn autoload_func_info_from_fci(
     }
     return alfi;
 }
-unsafe extern "C" fn autoload_func_info_equals(
+unsafe fn autoload_func_info_equals(
     mut alfi1: *const autoload_func_info,
     mut alfi2: *const autoload_func_info,
 ) -> bool {
@@ -1951,7 +1951,7 @@ pub unsafe extern "C" fn zif_spl_autoload_call(
     spl_perform_autoload(class_name, lc_name);
     zend_string_release(lc_name as *mut zend_string);
 }
-unsafe extern "C" fn spl_find_registered_function(
+unsafe fn spl_find_registered_function(
     mut find_alfi: *mut autoload_func_info,
 ) -> *mut Bucket {
     if php_zend_type_core::ptr_is_absent(spl_autoload_functions.is_null()) {
@@ -2863,7 +2863,7 @@ pub unsafe extern "C" fn php_spl_object_hash(mut obj: *mut zend_object) -> *mut 
         (*obj).handle as intptr_t,
     );
 }
-unsafe extern "C" fn spl_build_class_list_string(
+unsafe fn spl_build_class_list_string(
     mut entry: *mut zval,
     mut list: *mut *mut ::core::ffi::c_char,
 ) {

@@ -447,7 +447,7 @@ use php_zend_helpers::zend_string_release;
 use php_zend_helpers::zend_string_release_ex;
 
 pub const PHP_TIMEOUT_ULL_MAX: ::core::ffi::c_ulonglong = ULLONG_MAX;
-unsafe extern "C" fn php_fsockopen_format_host_port(
+unsafe fn php_fsockopen_format_host_port(
     mut message: *mut *mut ::core::ffi::c_char,
     mut prefix: *const ::core::ffi::c_char,
     mut prefix_len: size_t,
@@ -555,7 +555,7 @@ unsafe extern "C" fn php_fsockopen_format_host_port(
     *message = result;
     return total_len;
 }
-unsafe extern "C" fn php_fsockopen_stream(
+unsafe fn php_fsockopen_stream(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut persistent: ::core::ffi::c_int,

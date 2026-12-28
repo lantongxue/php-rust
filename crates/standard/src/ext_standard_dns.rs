@@ -783,7 +783,7 @@ pub unsafe extern "C" fn zif_gethostbyaddr(
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     };
 }
-unsafe extern "C" fn php_gethostbyaddr(mut ip: *mut ::core::ffi::c_char) -> *mut zend_string {
+unsafe fn php_gethostbyaddr(mut ip: *mut ::core::ffi::c_char) -> *mut zend_string {
     let mut sa4: sockaddr_in = sockaddr_in {
         sin_family: 0,
         sin_port: 0,
@@ -1110,7 +1110,7 @@ pub unsafe extern "C" fn zif_gethostbynamel(
         i += 1;
     }
 }
-unsafe extern "C" fn php_gethostbyname(mut name: *mut ::core::ffi::c_char) -> *mut zend_string {
+unsafe fn php_gethostbyname(mut name: *mut ::core::ffi::c_char) -> *mut zend_string {
     let mut hp: *mut hostent = ::core::ptr::null_mut::<hostent>();
     let mut h_addr_0: *mut in_addr = ::core::ptr::null_mut::<in_addr>();
     let mut in_0: in_addr = in_addr { s_addr: 0 };
@@ -1148,7 +1148,7 @@ unsafe extern "C" fn php_gethostbyname(mut name: *mut ::core::ffi::c_char) -> *m
     return zend_string_init(address, strlen(address), false)
         as *mut zend_string;
 }
-unsafe extern "C" fn _php_dns_free_res(mut res: *mut __res_state) {
+unsafe fn _php_dns_free_res(mut res: *mut __res_state) {
     let mut ns: ::core::ffi::c_int = 0;
     ns = 0 as ::core::ffi::c_int;
     while ns < MAXNS {
@@ -1523,7 +1523,7 @@ pub unsafe extern "C" fn zif_dns_check_record(
         IS_FALSE
     }) as uint32_t;
 }
-unsafe extern "C" fn php_parserr(
+unsafe fn php_parserr(
     mut cp: *mut uint8_t,
     mut end: *mut uint8_t,
     mut answer: *mut querybuf,

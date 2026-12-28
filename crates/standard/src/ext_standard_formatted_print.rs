@@ -565,7 +565,7 @@ pub const MAX_FLOAT_PRECISION: ::core::ffi::c_int = 53 as ::core::ffi::c_int;
 static mut hexchars: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"0123456789abcdef\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 static mut HEXCHARS: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"0123456789ABCDEF\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline]
-unsafe extern "C" fn php_sprintf_appendchar(
+unsafe fn php_sprintf_appendchar(
     mut buffer: *mut *mut zend_string,
     mut pos: *mut size_t,
     mut add: ::core::ffi::c_char,
@@ -582,7 +582,7 @@ unsafe extern "C" fn php_sprintf_appendchar(
     *(&raw mut (**buffer).val as *mut ::core::ffi::c_char).offset(fresh0 as isize) = add;
 }
 #[inline]
-unsafe extern "C" fn php_sprintf_appendchars(
+unsafe fn php_sprintf_appendchars(
     mut buffer: *mut *mut zend_string,
     mut pos: *mut size_t,
     mut add: *mut ::core::ffi::c_char,
@@ -778,7 +778,7 @@ unsafe extern "C" fn php_sprintf_appenduint(
     );
 }
 #[inline]
-unsafe extern "C" fn php_sprintf_appenddouble(
+unsafe fn php_sprintf_appenddouble(
     mut buffer: *mut *mut zend_string,
     mut pos: *mut size_t,
     mut number: ::core::ffi::c_double,
@@ -972,7 +972,7 @@ unsafe extern "C" fn php_sprintf_append2n(
     );
 }
 #[inline]
-unsafe extern "C" fn php_sprintf_getnumber(
+unsafe fn php_sprintf_getnumber(
     mut buffer: *mut *mut ::core::ffi::c_char,
     mut len: *mut size_t,
 ) -> ::core::ffi::c_int {
@@ -1023,7 +1023,7 @@ pub unsafe extern "C" fn php_sprintf_get_argnum(
     *format_len = (*format_len).wrapping_sub(1);
     return argnum - 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_formatted_print(
+unsafe fn php_formatted_print(
     mut format: *mut ::core::ffi::c_char,
     mut format_len: size_t,
     mut args: *mut zval,
@@ -1523,7 +1523,7 @@ unsafe extern "C" fn php_formatted_print(
     zend_string_efree(result as *mut zend_string);
     return ::core::ptr::null_mut::<zend_string>();
 }
-unsafe extern "C" fn php_formatted_print_get_array(
+unsafe fn php_formatted_print_get_array(
     mut array: *mut zend_array,
     mut argc: *mut ::core::ffi::c_int,
 ) -> *mut zval {

@@ -912,7 +912,7 @@ use php_zend_helpers::_zend_handle_numeric_str;
 use php_zend_helpers::zend_symtable_update;
 
 #[inline(always)]
-unsafe extern "C" fn zend_symtable_del(
+unsafe fn zend_symtable_del(
     mut ht: *mut HashTable,
     mut key: *mut zend_string,
 ) -> zend_result {
@@ -930,7 +930,7 @@ unsafe extern "C" fn zend_symtable_del(
 use php_zend_helpers::zend_symtable_find;
 
 #[inline(always)]
-unsafe extern "C" fn zend_symtable_exists(
+unsafe fn zend_symtable_exists(
     mut ht: *const HashTable,
     mut key: *mut zend_string,
 ) -> bool {
@@ -1092,14 +1092,14 @@ static mut spl_handlers_dual_it: zend_object_handlers = _zend_object_handlers {
     get_properties_for: None,
 };
 #[inline]
-unsafe extern "C" fn spl_recursive_it_from_obj(
+unsafe fn spl_recursive_it_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut spl_recursive_it_object {
     return (obj as *mut ::core::ffi::c_char).offset(-(152 as ::core::ffi::c_ulong as isize))
         as *mut spl_recursive_it_object;
 }
 #[inline]
-unsafe extern "C" fn spl_dual_it_from_obj(mut obj: *mut zend_object) -> *mut spl_dual_it_object {
+unsafe fn spl_dual_it_from_obj(mut obj: *mut zend_object) -> *mut spl_dual_it_object {
     return (obj as *mut ::core::ffi::c_char).offset(-(136 as ::core::ffi::c_ulong as isize))
         as *mut spl_dual_it_object;
 }
@@ -1131,7 +1131,7 @@ unsafe extern "C" fn spl_recursive_it_dtor(mut _iter: *mut zend_object_iterator)
     }
     zval_ptr_dtor(&raw mut (*iter).intern.data);
 }
-unsafe extern "C" fn spl_recursive_it_valid_ex(
+unsafe fn spl_recursive_it_valid_ex(
     mut object: *mut spl_recursive_it_object,
     mut zthis: *mut zval,
 ) -> zend_result {
@@ -1203,12 +1203,12 @@ unsafe extern "C" fn spl_recursive_it_get_current_key(
         (*__z).u1.type_info = IS_LONG as uint32_t;
     };
 }
-unsafe extern "C" fn spl_can_catch_exception(mut flags: zend_long) -> bool {
+unsafe fn spl_can_catch_exception(mut flags: zend_long) -> bool {
     return flags & CIT_CATCH_GET_CHILD as ::core::ffi::c_int as zend_long != 0
         && !zend_is_unwind_exit(executor_globals.exception)
         && !zend_is_graceful_exit(executor_globals.exception);
 }
-unsafe extern "C" fn spl_recursive_it_move_forward_ex(
+unsafe fn spl_recursive_it_move_forward_ex(
     mut object: *mut spl_recursive_it_object,
     mut zthis: *mut zval,
 ) {
@@ -1608,7 +1608,7 @@ unsafe extern "C" fn spl_recursive_it_move_forward_ex(
         }
     }
 }
-unsafe extern "C" fn spl_recursive_it_rewind_ex(
+unsafe fn spl_recursive_it_rewind_ex(
     mut object: *mut spl_recursive_it_object,
     mut zthis: *mut zval,
 ) {
@@ -1806,7 +1806,7 @@ unsafe extern "C" fn spl_recursive_it_get_iterator(
     (*iterator).intern.funcs = &raw const spl_recursive_it_iterator_funcs;
     return iterator as *mut zend_object_iterator;
 }
-unsafe extern "C" fn spl_get_iterator_from_aggregate(
+unsafe fn spl_get_iterator_from_aggregate(
     mut retval: *mut zval,
     mut ce: *mut zend_class_entry,
     mut obj: *mut zend_object,
@@ -1841,7 +1841,7 @@ unsafe extern "C" fn spl_get_iterator_from_aggregate(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn spl_RecursiveIteratorIterator_free_iterators(
+unsafe fn spl_RecursiveIteratorIterator_free_iterators(
     mut object: *mut spl_recursive_it_object,
 ) {
     if php_zend_type_core::ptr_is_present((*object).iterators.is_null()) {
@@ -1856,7 +1856,7 @@ unsafe extern "C" fn spl_RecursiveIteratorIterator_free_iterators(
         (*object).iterators = ::core::ptr::null_mut::<spl_sub_iterator>();
     }
 }
-unsafe extern "C" fn spl_recursive_it_it_construct(
+unsafe fn spl_recursive_it_it_construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut ce_base: *mut zend_class_entry,
@@ -2708,7 +2708,7 @@ unsafe extern "C" fn spl_RecursiveIteratorIterator_get_gc(
     zend_get_gc_buffer_use(gc_buffer, table as *mut *mut zval, n);
     return zend_std_get_properties(obj);
 }
-unsafe extern "C" fn spl_RecursiveIteratorIterator_new_ex(
+unsafe fn spl_RecursiveIteratorIterator_new_ex(
     mut class_type: *mut zend_class_entry,
     mut init_prefix: ::core::ffi::c_int,
 ) -> *mut zend_object {
@@ -2757,7 +2757,7 @@ unsafe extern "C" fn spl_RecursiveTreeIterator_new(
 ) -> *mut zend_object {
     return spl_RecursiveIteratorIterator_new_ex(class_type, 1 as ::core::ffi::c_int);
 }
-unsafe extern "C" fn spl_recursive_tree_iterator_get_prefix(
+unsafe fn spl_recursive_tree_iterator_get_prefix(
     mut object: *mut spl_recursive_it_object,
 ) -> *mut zend_string {
     let mut str: smart_str = smart_str {
@@ -2833,7 +2833,7 @@ unsafe extern "C" fn spl_recursive_tree_iterator_get_prefix(
     smart_str_0(&raw mut str);
     return str.s;
 }
-unsafe extern "C" fn spl_recursive_tree_iterator_get_entry(
+unsafe fn spl_recursive_tree_iterator_get_entry(
     mut object: *mut spl_recursive_it_object,
 ) -> *mut zend_string {
     let mut iterator: *mut zend_object_iterator =
@@ -2858,7 +2858,7 @@ unsafe extern "C" fn spl_recursive_tree_iterator_get_entry(
     }
     return zval_get_string(data as *mut zval);
 }
-unsafe extern "C" fn spl_recursive_tree_iterator_get_postfix(
+unsafe fn spl_recursive_tree_iterator_get_postfix(
     mut object: *mut spl_recursive_it_object,
 ) -> *mut zend_string {
     return zend_string_copy((*object).postfix[0 as ::core::ffi::c_int as usize])
@@ -3250,7 +3250,7 @@ extern "C" fn spl_cit_check_flags(mut flags: zend_long) -> zend_result {
         FAILURE as ::core::ffi::c_int
     }) as zend_result;
 }
-unsafe extern "C" fn spl_dual_it_construct(
+unsafe fn spl_dual_it_construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut ce_base: *mut zend_class_entry,
@@ -3613,7 +3613,7 @@ pub unsafe extern "C" fn zim_IteratorIterator_getInnerIterator(
     };
 }
 #[inline]
-unsafe extern "C" fn spl_dual_it_free(mut intern: *mut spl_dual_it_object) {
+unsafe fn spl_dual_it_free(mut intern: *mut spl_dual_it_object) {
     if php_zend_type_core::ptr_is_present((*intern).inner.iterator.is_null())
         && (*(*(*intern).inner.iterator).funcs)
             .invalidate_current
@@ -3648,7 +3648,7 @@ unsafe extern "C" fn spl_dual_it_free(mut intern: *mut spl_dual_it_object) {
     }
 }
 #[inline]
-unsafe extern "C" fn spl_dual_it_rewind(mut intern: *mut spl_dual_it_object) {
+unsafe fn spl_dual_it_rewind(mut intern: *mut spl_dual_it_object) {
     spl_dual_it_free(intern);
     (*intern).current.pos = 0 as zend_long;
     if php_zend_type_core::ptr_is_present((*intern).inner.iterator.is_null()) && (*(*(*intern).inner.iterator).funcs).rewind.is_some()
@@ -3661,7 +3661,7 @@ unsafe extern "C" fn spl_dual_it_rewind(mut intern: *mut spl_dual_it_object) {
     }
 }
 #[inline]
-unsafe extern "C" fn spl_dual_it_valid(mut intern: *mut spl_dual_it_object) -> zend_result {
+unsafe fn spl_dual_it_valid(mut intern: *mut spl_dual_it_object) -> zend_result {
     if php_zend_type_core::ptr_is_absent((*intern).inner.iterator.is_null()) {
         return FAILURE;
     }
@@ -3672,7 +3672,7 @@ unsafe extern "C" fn spl_dual_it_valid(mut intern: *mut spl_dual_it_object) -> z
     );
 }
 #[inline]
-unsafe extern "C" fn spl_dual_it_fetch(
+unsafe fn spl_dual_it_fetch(
     mut intern: *mut spl_dual_it_object,
     mut check_more: ::core::ffi::c_int,
 ) -> zend_result {
@@ -3725,7 +3725,7 @@ unsafe extern "C" fn spl_dual_it_fetch(
     return FAILURE;
 }
 #[inline]
-unsafe extern "C" fn spl_dual_it_next(
+unsafe fn spl_dual_it_next(
     mut intern: *mut spl_dual_it_object,
     mut do_free: ::core::ffi::c_int,
 ) {
@@ -3936,7 +3936,7 @@ pub unsafe extern "C" fn zim_IteratorIterator_next(
     spl_dual_it_fetch(intern, 1 as ::core::ffi::c_int);
 }
 #[inline]
-unsafe extern "C" fn spl_filter_it_fetch(
+unsafe fn spl_filter_it_fetch(
     mut zthis: *mut zval,
     mut intern: *mut spl_dual_it_object,
 ) {
@@ -3974,7 +3974,7 @@ unsafe extern "C" fn spl_filter_it_fetch(
     spl_dual_it_free(intern);
 }
 #[inline]
-unsafe extern "C" fn spl_filter_it_rewind(
+unsafe fn spl_filter_it_rewind(
     mut zthis: *mut zval,
     mut intern: *mut spl_dual_it_object,
 ) {
@@ -3982,7 +3982,7 @@ unsafe extern "C" fn spl_filter_it_rewind(
     spl_filter_it_fetch(zthis, intern);
 }
 #[inline]
-unsafe extern "C" fn spl_filter_it_next(mut zthis: *mut zval, mut intern: *mut spl_dual_it_object) {
+unsafe fn spl_filter_it_next(mut zthis: *mut zval, mut intern: *mut spl_dual_it_object) {
     spl_dual_it_next(intern, 1 as ::core::ffi::c_int);
     spl_filter_it_fetch(zthis, intern);
 }
@@ -4945,17 +4945,17 @@ unsafe extern "C" fn spl_dual_it_new(mut class_type: *mut zend_class_entry) -> *
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
 }
-unsafe extern "C" fn spl_limit_it_relative_pos(mut intern: *mut spl_dual_it_object) -> zend_long {
+unsafe fn spl_limit_it_relative_pos(mut intern: *mut spl_dual_it_object) -> zend_long {
     return (*intern).current.pos - (*intern).u.limit.offset;
 }
-unsafe extern "C" fn spl_limit_it_relative_pos_for(
+unsafe fn spl_limit_it_relative_pos_for(
     mut intern: *mut spl_dual_it_object,
     mut pos: zend_long,
 ) -> zend_long {
     return pos - (*intern).u.limit.offset;
 }
 #[inline]
-unsafe extern "C" fn spl_limit_it_valid(mut intern: *mut spl_dual_it_object) -> zend_result {
+unsafe fn spl_limit_it_valid(mut intern: *mut spl_dual_it_object) -> zend_result {
     if (*intern).u.limit.count != -(1 as ::core::ffi::c_int) as zend_long
         && spl_limit_it_relative_pos(intern) >= (*intern).u.limit.count
     {
@@ -4964,7 +4964,7 @@ unsafe extern "C" fn spl_limit_it_valid(mut intern: *mut spl_dual_it_object) -> 
     return spl_dual_it_valid(intern);
 }
 #[inline]
-unsafe extern "C" fn spl_limit_it_seek(mut intern: *mut spl_dual_it_object, mut pos: zend_long) {
+unsafe fn spl_limit_it_seek(mut intern: *mut spl_dual_it_object, mut pos: zend_long) {
     let mut zpos: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -5199,7 +5199,7 @@ pub unsafe extern "C" fn zim_LimitIterator_getPosition(
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
 #[inline]
-unsafe extern "C" fn spl_caching_it_valid(
+unsafe fn spl_caching_it_valid(
     mut intern: *mut spl_dual_it_object,
 ) -> ::core::ffi::c_int {
     return if (*intern).u.caching.flags & CIT_VALID as ::core::ffi::c_int as zend_long != 0 {
@@ -5209,13 +5209,13 @@ unsafe extern "C" fn spl_caching_it_valid(
     };
 }
 #[inline]
-unsafe extern "C" fn spl_caching_it_has_next(
+unsafe fn spl_caching_it_has_next(
     mut intern: *mut spl_dual_it_object,
 ) -> ::core::ffi::c_int {
     return spl_dual_it_valid(intern) as ::core::ffi::c_int;
 }
 #[inline]
-unsafe extern "C" fn spl_caching_it_next(mut intern: *mut spl_dual_it_object) {
+unsafe fn spl_caching_it_next(mut intern: *mut spl_dual_it_object) {
     if spl_dual_it_fetch(intern, 1 as ::core::ffi::c_int) as ::core::ffi::c_int
         == SUCCESS as ::core::ffi::c_int
     {
@@ -5330,7 +5330,7 @@ unsafe extern "C" fn spl_caching_it_next(mut intern: *mut spl_dual_it_object) {
     };
 }
 #[inline]
-unsafe extern "C" fn spl_caching_it_rewind(mut intern: *mut spl_dual_it_object) {
+unsafe fn spl_caching_it_rewind(mut intern: *mut spl_dual_it_object) {
     spl_dual_it_rewind(intern);
     zend_hash_clean((*intern).u.caching.zcache.value.arr as *mut HashTable);
     spl_caching_it_next(intern);
@@ -6368,7 +6368,7 @@ pub unsafe extern "C" fn zim_EmptyIterator_next(
         return;
     }
 }
-unsafe extern "C" fn spl_append_it_next_iterator(
+unsafe fn spl_append_it_next_iterator(
     mut intern: *mut spl_dual_it_object,
 ) -> zend_result {
     spl_dual_it_free(intern);
@@ -6417,7 +6417,7 @@ unsafe extern "C" fn spl_append_it_next_iterator(
         return FAILURE;
     };
 }
-unsafe extern "C" fn spl_append_it_fetch(mut intern: *mut spl_dual_it_object) {
+unsafe fn spl_append_it_fetch(mut intern: *mut spl_dual_it_object) {
     while spl_dual_it_valid(intern) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int {
         (*(*(*intern).u.append.iterator).funcs)
             .move_forward
@@ -6432,7 +6432,7 @@ unsafe extern "C" fn spl_append_it_fetch(mut intern: *mut spl_dual_it_object) {
     }
     spl_dual_it_fetch(intern, 0 as ::core::ffi::c_int);
 }
-unsafe extern "C" fn spl_append_it_next(mut intern: *mut spl_dual_it_object) {
+unsafe fn spl_append_it_next(mut intern: *mut spl_dual_it_object) {
     if spl_dual_it_valid(intern) as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int {
         spl_dual_it_next(intern, 1 as ::core::ffi::c_int);
     }
@@ -7965,7 +7965,7 @@ static mut class_RecursiveTreeIterator_methods: [zend_function_entry; 9] = [_zen
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 9];
-unsafe extern "C" fn register_class_EmptyIterator(
+unsafe fn register_class_EmptyIterator(
     mut class_entry_Iterator: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -8124,7 +8124,7 @@ unsafe extern "C" fn register_class_EmptyIterator(
     zend_class_implements(class_entry, 1 as ::core::ffi::c_int, class_entry_Iterator);
     return class_entry;
 }
-unsafe extern "C" fn register_class_CallbackFilterIterator(
+unsafe fn register_class_CallbackFilterIterator(
     mut class_entry_FilterIterator: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -8282,7 +8282,7 @@ unsafe extern "C" fn register_class_CallbackFilterIterator(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_RecursiveCallbackFilterIterator(
+unsafe fn register_class_RecursiveCallbackFilterIterator(
     mut class_entry_CallbackFilterIterator: *mut zend_class_entry,
     mut class_entry_RecursiveIterator: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
@@ -8446,7 +8446,7 @@ unsafe extern "C" fn register_class_RecursiveCallbackFilterIterator(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_RecursiveIterator(
+unsafe fn register_class_RecursiveIterator(
     mut class_entry_Iterator: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -8601,7 +8601,7 @@ unsafe extern "C" fn register_class_RecursiveIterator(
     zend_class_implements(class_entry, 1 as ::core::ffi::c_int, class_entry_Iterator);
     return class_entry;
 }
-unsafe extern "C" fn register_class_RecursiveIteratorIterator(
+unsafe fn register_class_RecursiveIteratorIterator(
     mut class_entry_OuterIterator: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -8868,7 +8868,7 @@ unsafe extern "C" fn register_class_RecursiveIteratorIterator(
     zend_string_release(const_CATCH_GET_CHILD_name as *mut zend_string);
     return class_entry;
 }
-unsafe extern "C" fn register_class_OuterIterator(
+unsafe fn register_class_OuterIterator(
     mut class_entry_Iterator: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -9023,7 +9023,7 @@ unsafe extern "C" fn register_class_OuterIterator(
     zend_class_implements(class_entry, 1 as ::core::ffi::c_int, class_entry_Iterator);
     return class_entry;
 }
-unsafe extern "C" fn register_class_IteratorIterator(
+unsafe fn register_class_IteratorIterator(
     mut class_entry_OuterIterator: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -9186,7 +9186,7 @@ unsafe extern "C" fn register_class_IteratorIterator(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_FilterIterator(
+unsafe fn register_class_FilterIterator(
     mut class_entry_IteratorIterator: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -9344,7 +9344,7 @@ unsafe extern "C" fn register_class_FilterIterator(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_RecursiveFilterIterator(
+unsafe fn register_class_RecursiveFilterIterator(
     mut class_entry_FilterIterator: *mut zend_class_entry,
     mut class_entry_RecursiveIterator: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
@@ -9508,7 +9508,7 @@ unsafe extern "C" fn register_class_RecursiveFilterIterator(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_ParentIterator(
+unsafe fn register_class_ParentIterator(
     mut class_entry_RecursiveFilterIterator: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -9666,7 +9666,7 @@ unsafe extern "C" fn register_class_ParentIterator(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_SeekableIterator(
+unsafe fn register_class_SeekableIterator(
     mut class_entry_Iterator: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -9821,7 +9821,7 @@ unsafe extern "C" fn register_class_SeekableIterator(
     zend_class_implements(class_entry, 1 as ::core::ffi::c_int, class_entry_Iterator);
     return class_entry;
 }
-unsafe extern "C" fn register_class_LimitIterator(
+unsafe fn register_class_LimitIterator(
     mut class_entry_IteratorIterator: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -9979,7 +9979,7 @@ unsafe extern "C" fn register_class_LimitIterator(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_CachingIterator(
+unsafe fn register_class_CachingIterator(
     mut class_entry_IteratorIterator: *mut zend_class_entry,
     mut class_entry_ArrayAccess: *mut zend_class_entry,
     mut class_entry_Countable: *mut zend_class_entry,
@@ -10303,7 +10303,7 @@ unsafe extern "C" fn register_class_CachingIterator(
     zend_string_release(const_FULL_CACHE_name as *mut zend_string);
     return class_entry;
 }
-unsafe extern "C" fn register_class_RecursiveCachingIterator(
+unsafe fn register_class_RecursiveCachingIterator(
     mut class_entry_CachingIterator: *mut zend_class_entry,
     mut class_entry_RecursiveIterator: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
@@ -10467,7 +10467,7 @@ unsafe extern "C" fn register_class_RecursiveCachingIterator(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_NoRewindIterator(
+unsafe fn register_class_NoRewindIterator(
     mut class_entry_IteratorIterator: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -10625,7 +10625,7 @@ unsafe extern "C" fn register_class_NoRewindIterator(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_AppendIterator(
+unsafe fn register_class_AppendIterator(
     mut class_entry_IteratorIterator: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -10783,7 +10783,7 @@ unsafe extern "C" fn register_class_AppendIterator(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_InfiniteIterator(
+unsafe fn register_class_InfiniteIterator(
     mut class_entry_IteratorIterator: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -10941,7 +10941,7 @@ unsafe extern "C" fn register_class_InfiniteIterator(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_RegexIterator(
+unsafe fn register_class_RegexIterator(
     mut class_entry_FilterIterator: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -11306,7 +11306,7 @@ unsafe extern "C" fn register_class_RegexIterator(
     zend_string_release(property_replacement_name as *mut zend_string);
     return class_entry;
 }
-unsafe extern "C" fn register_class_RecursiveRegexIterator(
+unsafe fn register_class_RecursiveRegexIterator(
     mut class_entry_RegexIterator: *mut zend_class_entry,
     mut class_entry_RecursiveIterator: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
@@ -11470,7 +11470,7 @@ unsafe extern "C" fn register_class_RecursiveRegexIterator(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_RecursiveTreeIterator(
+unsafe fn register_class_RecursiveTreeIterator(
     mut class_entry_RecursiveIteratorIterator: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {

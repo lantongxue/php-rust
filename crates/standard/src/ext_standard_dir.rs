@@ -791,7 +791,7 @@ unsafe extern "C" fn dir_class_get_constructor(mut object: *mut zend_object) -> 
     );
     return ::core::ptr::null_mut::<zend_function>();
 }
-unsafe extern "C" fn php_set_default_dir(mut res: *mut zend_resource) {
+unsafe fn php_set_default_dir(mut res: *mut zend_resource) {
     if php_zend_type_core::ptr_is_present(dir_globals.default_dir.is_null()) {
         zend_list_delete(dir_globals.default_dir);
     }
@@ -835,7 +835,7 @@ pub unsafe extern "C" fn zm_startup_dir(
     );
     return SUCCESS;
 }
-unsafe extern "C" fn _php_do_opendir(
+unsafe fn _php_do_opendir(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut createobject: ::core::ffi::c_int,
@@ -1002,7 +1002,7 @@ pub unsafe extern "C" fn zif_dir(
 ) {
     _php_do_opendir(execute_data, return_value, 1 as ::core::ffi::c_int);
 }
-unsafe extern "C" fn php_dir_get_directory_stream_from_user_arg(
+unsafe fn php_dir_get_directory_stream_from_user_arg(
     mut dir_stream: *mut php_stream,
 ) -> *mut php_stream {
     if php_zend_type_core::ptr_is_absent(dir_stream.is_null()) {
@@ -1029,7 +1029,7 @@ unsafe extern "C" fn php_dir_get_directory_stream_from_user_arg(
     }
     return dir_stream;
 }
-unsafe extern "C" fn php_dir_get_directory_stream_from_this(
+unsafe fn php_dir_get_directory_stream_from_this(
     mut this_z: *mut zval,
 ) -> *mut php_stream {
     let mut handle_zv: *mut zval = (&raw mut (*(*this_z).value.obj).properties_table as *mut zval)
@@ -2197,7 +2197,7 @@ static mut class_Directory_methods: [zend_function_entry; 4] = [_zend_function_e
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 4];
-unsafe extern "C" fn register_dir_symbols(mut module_number: ::core::ffi::c_int) {
+unsafe fn register_dir_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_string_constant(
         b"DIRECTORY_SEPARATOR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t).wrapping_sub(1 as size_t),
@@ -2297,7 +2297,7 @@ unsafe extern "C" fn register_dir_symbols(mut module_number: ::core::ffi::c_int)
         module_number,
     );
 }
-unsafe extern "C" fn register_class_Directory() -> *mut zend_class_entry {
+unsafe fn register_class_Directory() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),

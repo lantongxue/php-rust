@@ -228,7 +228,7 @@ static mut itoa64: [::core::ffi::c_uchar; 65] = unsafe {
         [::core::ffi::c_uchar; 65],
     >(*b"./0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz\0")
 };
-unsafe extern "C" fn to64(
+unsafe fn to64(
     mut s: *mut ::core::ffi::c_char,
     mut v: int32_t,
     mut n: ::core::ffi::c_int,

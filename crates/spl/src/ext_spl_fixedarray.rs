@@ -595,7 +595,7 @@ use php_zend_helpers::zend_dval_to_lval_safe;
 use php_zend_helpers::zval_get_long;
 
 #[inline(always)]
-unsafe extern "C" fn zend_safe_assign_to_variable_noref(
+unsafe fn zend_safe_assign_to_variable_noref(
     mut variable_ptr: *mut zval,
     mut value: *mut zval,
 ) {
@@ -756,7 +756,7 @@ static mut class_SplFixedArray_methods: [zend_function_entry; 16] = [_zend_funct
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 16];
-unsafe extern "C" fn register_class_SplFixedArray(
+unsafe fn register_class_SplFixedArray(
     mut class_entry_IteratorAggregate: *mut zend_class_entry,
     mut class_entry_ArrayAccess: *mut zend_class_entry,
     mut class_entry_Countable: *mut zend_class_entry,
@@ -1020,21 +1020,21 @@ unsafe extern "C" fn spl_fixed_array_from_obj(
     return (obj as *mut ::core::ffi::c_char).offset(-(32 as ::core::ffi::c_ulong as isize))
         as *mut spl_fixedarray_object;
 }
-unsafe extern "C" fn spl_fixedarray_empty(mut array: *mut spl_fixedarray) -> bool {
+unsafe fn spl_fixedarray_empty(mut array: *mut spl_fixedarray) -> bool {
     if php_zend_type_core::ptr_is_present((*array).elements.is_null()) {
         return false_0 != 0;
     }
     return true_0 != 0;
 }
-unsafe extern "C" fn spl_fixedarray_resize_in_progress(mut array: *const spl_fixedarray) -> bool {
+unsafe fn spl_fixedarray_resize_in_progress(mut array: *const spl_fixedarray) -> bool {
     return php_zend_type_core::value_is_nonnegative((*array).cached_resize);
 }
-unsafe extern "C" fn spl_fixedarray_default_ctor(mut array: *mut spl_fixedarray) {
+unsafe fn spl_fixedarray_default_ctor(mut array: *mut spl_fixedarray) {
     (*array).size = 0 as zend_long;
     (*array).elements = ::core::ptr::null_mut::<zval>();
     (*array).cached_resize = -(1 as ::core::ffi::c_int) as zend_long;
 }
-unsafe extern "C" fn spl_fixedarray_init_elems(
+unsafe fn spl_fixedarray_init_elems(
     mut array: *mut spl_fixedarray,
     mut from: zend_long,
     mut to: zend_long,
@@ -1047,7 +1047,7 @@ unsafe extern "C" fn spl_fixedarray_init_elems(
         (*fresh0).u1.type_info = IS_NULL as uint32_t;
     }
 }
-unsafe extern "C" fn spl_fixedarray_init_non_empty_struct(
+unsafe fn spl_fixedarray_init_non_empty_struct(
     mut array: *mut spl_fixedarray,
     mut size: zend_long,
 ) -> zend_result {
@@ -1076,7 +1076,7 @@ unsafe extern "C" fn spl_fixedarray_init_non_empty_struct(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn spl_fixedarray_init(
+unsafe fn spl_fixedarray_init(
     mut array: *mut spl_fixedarray,
     mut size: zend_long,
 ) -> zend_result {
@@ -1094,7 +1094,7 @@ unsafe extern "C" fn spl_fixedarray_init(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn spl_fixedarray_copy_range(
+unsafe fn spl_fixedarray_copy_range(
     mut array: *mut spl_fixedarray,
     mut offset: zend_long,
     mut begin: *mut zval,
@@ -1117,7 +1117,7 @@ unsafe extern "C" fn spl_fixedarray_copy_range(
         }
     }
 }
-unsafe extern "C" fn spl_fixedarray_copy_ctor(
+unsafe fn spl_fixedarray_copy_ctor(
     mut to: *mut spl_fixedarray,
     mut from: *mut spl_fixedarray,
 ) -> zend_result {
@@ -1133,7 +1133,7 @@ unsafe extern "C" fn spl_fixedarray_copy_ctor(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn spl_fixedarray_dtor_range(
+unsafe fn spl_fixedarray_dtor_range(
     mut array: *mut spl_fixedarray,
     mut from: zend_long,
     mut to: zend_long,
@@ -1147,7 +1147,7 @@ unsafe extern "C" fn spl_fixedarray_dtor_range(
         zval_ptr_dtor(fresh1);
     }
 }
-unsafe extern "C" fn spl_fixedarray_dtor(mut array: *mut spl_fixedarray) {
+unsafe fn spl_fixedarray_dtor(mut array: *mut spl_fixedarray) {
     if !spl_fixedarray_empty(array) {
         let mut begin: *mut zval = (*array).elements;
         let mut end: *mut zval = (*array).elements.offset((*array).size as isize);
@@ -1160,7 +1160,7 @@ unsafe extern "C" fn spl_fixedarray_dtor(mut array: *mut spl_fixedarray) {
         _efree(begin as *mut ::core::ffi::c_void);
     }
 }
-unsafe extern "C" fn spl_fixedarray_resize(
+unsafe fn spl_fixedarray_resize(
     mut array: *mut spl_fixedarray,
     mut size: zend_long,
 ) -> zend_result {
@@ -1317,7 +1317,7 @@ unsafe extern "C" fn spl_fixedarray_object_free_storage(mut object: *mut zend_ob
     spl_fixedarray_dtor(&raw mut (*intern).array);
     zend_object_std_dtor(&raw mut (*intern).std);
 }
-unsafe extern "C" fn spl_fixedarray_object_new_ex(
+unsafe fn spl_fixedarray_object_new_ex(
     mut class_type: *mut zend_class_entry,
     mut orig: *mut zend_object,
     mut clone_orig: bool,
@@ -1374,7 +1374,7 @@ unsafe extern "C" fn spl_fixedarray_object_clone(
     return new_object;
 }
 #[inline(never)]
-unsafe extern "C" fn spl_offset_convert_to_ulong_slow(mut offset: *const zval) -> zend_ulong {
+unsafe fn spl_offset_convert_to_ulong_slow(mut offset: *const zval) -> zend_ulong {
     loop {
         match zval_get_type(offset) as ::core::ffi::c_int {
             IS_STRING => {
@@ -1414,7 +1414,7 @@ unsafe extern "C" fn spl_offset_convert_to_ulong_slow(mut offset: *const zval) -
     return 0 as zend_ulong;
 }
 #[inline(always)]
-unsafe extern "C" fn spl_offset_convert_to_ulong(mut offset: *const zval) -> zend_ulong {
+unsafe fn spl_offset_convert_to_ulong(mut offset: *const zval) -> zend_ulong {
     if (zval_get_type(offset) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
     {
         return (*offset).value.lval as zend_ulong;
@@ -1422,7 +1422,7 @@ unsafe extern "C" fn spl_offset_convert_to_ulong(mut offset: *const zval) -> zen
         return spl_offset_convert_to_ulong_slow(offset);
     };
 }
-unsafe extern "C" fn spl_fixedarray_object_read_dimension_helper(
+unsafe fn spl_fixedarray_object_read_dimension_helper(
     mut intern: *mut spl_fixedarray_object,
     mut offset: *mut zval,
 ) -> *mut zval {
@@ -1490,7 +1490,7 @@ unsafe extern "C" fn spl_fixedarray_object_read_dimension(
     let mut intern: *mut spl_fixedarray_object = spl_fixed_array_from_obj(object);
     return spl_fixedarray_object_read_dimension_helper(intern, offset);
 }
-unsafe extern "C" fn spl_fixedarray_object_write_dimension_helper(
+unsafe fn spl_fixedarray_object_write_dimension_helper(
     mut intern: *mut spl_fixedarray_object,
     mut offset: *mut zval,
     mut value: *mut zval,
@@ -1555,7 +1555,7 @@ unsafe extern "C" fn spl_fixedarray_object_write_dimension(
     let mut intern: *mut spl_fixedarray_object = spl_fixed_array_from_obj(object);
     spl_fixedarray_object_write_dimension_helper(intern, offset, value);
 }
-unsafe extern "C" fn spl_fixedarray_object_unset_dimension_helper(
+unsafe fn spl_fixedarray_object_unset_dimension_helper(
     mut intern: *mut spl_fixedarray_object,
     mut offset: *mut zval,
 ) {
@@ -1606,7 +1606,7 @@ unsafe extern "C" fn spl_fixedarray_object_unset_dimension(
     let mut intern: *mut spl_fixedarray_object = spl_fixed_array_from_obj(object);
     spl_fixedarray_object_unset_dimension_helper(intern, offset);
 }
-unsafe extern "C" fn spl_fixedarray_object_has_dimension_helper(
+unsafe fn spl_fixedarray_object_has_dimension_helper(
     mut intern: *mut spl_fixedarray_object,
     mut offset: *mut zval,
     mut check_empty: bool,

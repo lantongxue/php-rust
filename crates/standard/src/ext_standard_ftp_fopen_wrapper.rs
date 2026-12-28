@@ -580,7 +580,7 @@ pub const S_IXUSR: ::core::ffi::c_int = __S_IEXEC;
 pub const S_IXGRP: ::core::ffi::c_int = S_IXUSR >> 3 as ::core::ffi::c_int;
 pub const S_IXOTH: ::core::ffi::c_int = S_IXGRP >> 3 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn get_ftp_result(
+unsafe fn get_ftp_result(
     mut stream: *mut php_stream,
     mut buffer: *mut ::core::ffi::c_char,
     mut buffer_size: size_t,
@@ -668,7 +668,7 @@ unsafe extern "C" fn php_stream_ftp_stream_close(
     }
     return ret;
 }
-unsafe extern "C" fn php_ftp_url_decode(mut component: *const zend_string) -> *mut zend_string {
+unsafe fn php_ftp_url_decode(mut component: *const zend_string) -> *mut zend_string {
     let mut decoded: *mut zend_string =
         zend_string_alloc((*component).len, php_zend_type_core::value_is_nonzero(false_0)) as *mut zend_string;
     (*decoded).len = php_raw_url_decode_ex(
@@ -678,7 +678,7 @@ unsafe extern "C" fn php_ftp_url_decode(mut component: *const zend_string) -> *m
     );
     return decoded;
 }
-unsafe extern "C" fn php_ftp_has_cntrl(mut str: *const zend_string) -> bool {
+unsafe fn php_ftp_has_cntrl(mut str: *const zend_string) -> bool {
     let mut i: size_t = 0 as size_t;
     while i < (*str).len {
         if *(*__ctype_b_loc()).offset(
@@ -694,7 +694,7 @@ unsafe extern "C" fn php_ftp_has_cntrl(mut str: *const zend_string) -> bool {
     }
     return php_zend_type_core::value_is_nonzero(false_0);
 }
-unsafe extern "C" fn php_ftp_fopen_connect(
+unsafe fn php_ftp_fopen_connect(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
@@ -1092,7 +1092,7 @@ unsafe extern "C" fn php_ftp_fopen_connect(
     }
     return ::core::ptr::null_mut::<php_stream>();
 }
-unsafe extern "C" fn php_fopen_do_pasv(
+unsafe fn php_fopen_do_pasv(
     mut stream: *mut php_stream,
     mut ip: *mut ::core::ffi::c_char,
     mut ip_size: size_t,

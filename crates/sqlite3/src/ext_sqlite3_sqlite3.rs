@@ -2100,7 +2100,7 @@ pub unsafe extern "C" fn zim_SQLite3_query(
         }
     };
 }
-unsafe extern "C" fn sqlite_value_to_zval(
+unsafe fn sqlite_value_to_zval(
     mut db_obj: *mut php_sqlite3_db_object,
     mut stmt: *mut sqlite3_stmt,
     mut column: ::core::ffi::c_int,
@@ -2313,7 +2313,7 @@ pub unsafe extern "C" fn zim_SQLite3_querySingle(
     }
     sqlite3_finalize(stmt);
 }
-unsafe extern "C" fn sqlite3_do_callback(
+unsafe fn sqlite3_do_callback(
     mut fcc: *mut zend_fcall_info_cache,
     mut argc: uint32_t,
     mut argv: *mut *mut sqlite3_value,
@@ -3926,7 +3926,7 @@ pub unsafe extern "C" fn zim_SQLite3Stmt_setExplain(
             IS_FALSE
         }) as uint32_t;
 }
-unsafe extern "C" fn php_sqlite3_bind_params(
+unsafe fn php_sqlite3_bind_params(
     mut stmt_obj: *mut php_sqlite3_stmt,
 ) -> ::core::ffi::c_int {
     let mut param: *mut php_sqlite3_bound_param =
@@ -4255,7 +4255,7 @@ pub unsafe extern "C" fn zim_SQLite3Stmt_getSQL(
         (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
     };
 }
-unsafe extern "C" fn register_bound_parameter_to_sqlite(
+unsafe fn register_bound_parameter_to_sqlite(
     mut param: *mut php_sqlite3_bound_param,
     mut stmt: *mut php_sqlite3_stmt,
 ) -> ::core::ffi::c_int {
@@ -4397,7 +4397,7 @@ unsafe extern "C" fn register_bound_parameter_to_sqlite(
     }
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn sqlite3stmt_bind(
+unsafe fn sqlite3stmt_bind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4944,7 +4944,7 @@ pub unsafe extern "C" fn zim_SQLite3Result_columnType(
             as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-unsafe extern "C" fn sqlite3result_fill_column_names_cache(
+unsafe fn sqlite3result_fill_column_names_cache(
     mut result_obj: *mut php_sqlite3_result,
     mut nb_cols: ::core::ffi::c_int,
 ) {
@@ -5096,7 +5096,7 @@ pub unsafe extern "C" fn zim_SQLite3Result_fetchArray(
         }
     };
 }
-unsafe extern "C" fn sqlite3result_clear_column_names_cache(mut result: *mut php_sqlite3_result) {
+unsafe fn sqlite3result_clear_column_names_cache(mut result: *mut php_sqlite3_result) {
     if php_zend_type_core::ptr_is_present((*result).column_names.is_null()) {
         let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
         while i < (*result).column_count {
@@ -5590,7 +5590,7 @@ unsafe extern "C" fn php_sqlite3_object_free_storage(mut object: *mut zend_objec
     }
     zend_object_std_dtor(&raw mut (*intern).zo);
 }
-unsafe extern "C" fn php_sqlite3_gc_buffer_add_fcc(
+unsafe fn php_sqlite3_gc_buffer_add_fcc(
     mut gc_buffer: *mut zend_get_gc_buffer,
     mut fcc: *mut zend_fcall_info_cache,
 ) {
@@ -5808,7 +5808,7 @@ unsafe extern "C" fn sqlite3_param_dtor(mut data: *mut zval) {
     _efree(param as *mut ::core::ffi::c_void);
 }
 #[inline(always)]
-unsafe extern "C" fn php_sqlite3_fetch_one(
+unsafe fn php_sqlite3_fetch_one(
     mut n_cols: ::core::ffi::c_int,
     mut result_obj: *mut php_sqlite3_result,
     mut mode: zend_long,
@@ -6022,21 +6022,21 @@ pub const SQLITE_TEXT: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const SQLITE3_TEXT: ::core::ffi::c_int = 3;
 pub const SQLITE_UTF8: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn php_sqlite3_db_from_obj(
+unsafe fn php_sqlite3_db_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut php_sqlite3_db_object {
     return (obj as *mut ::core::ffi::c_char).offset(-(136 as ::core::ffi::c_ulong as isize))
         as *mut php_sqlite3_db_object;
 }
 #[inline]
-unsafe extern "C" fn php_sqlite3_result_from_obj(
+unsafe fn php_sqlite3_result_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut php_sqlite3_result {
     return (obj as *mut ::core::ffi::c_char).offset(-(32 as ::core::ffi::c_ulong as isize))
         as *mut php_sqlite3_result;
 }
 #[inline]
-unsafe extern "C" fn php_sqlite3_stmt_from_obj(mut obj: *mut zend_object) -> *mut php_sqlite3_stmt {
+unsafe fn php_sqlite3_stmt_from_obj(mut obj: *mut zend_object) -> *mut php_sqlite3_stmt {
     return (obj as *mut ::core::ffi::c_char).offset(-(32 as ::core::ffi::c_ulong as isize))
         as *mut php_sqlite3_stmt;
 }
@@ -6373,7 +6373,7 @@ static mut class_SQLite3Result_methods: [zend_function_entry; 9] = [_zend_functi
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 9];
-unsafe extern "C" fn register_sqlite3_symbols(mut module_number: ::core::ffi::c_int) {
+unsafe fn register_sqlite3_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_long_constant(
         b"SQLITE3_ASSOC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t).wrapping_sub(1 as size_t),
@@ -6460,7 +6460,7 @@ unsafe extern "C" fn register_sqlite3_symbols(mut module_number: ::core::ffi::c_
         module_number,
     );
 }
-unsafe extern "C" fn register_class_SQLite3Exception(
+unsafe fn register_class_SQLite3Exception(
     mut class_entry_Exception: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -6616,7 +6616,7 @@ unsafe extern "C" fn register_class_SQLite3Exception(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_SQLite3() -> *mut zend_class_entry {
+unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -7734,7 +7734,7 @@ unsafe extern "C" fn register_class_SQLite3() -> *mut zend_class_entry {
     zend_string_release(const_RECURSIVE_name as *mut zend_string);
     return class_entry;
 }
-unsafe extern "C" fn register_class_SQLite3Stmt() -> *mut zend_class_entry {
+unsafe fn register_class_SQLite3Stmt() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -7969,7 +7969,7 @@ unsafe extern "C" fn register_class_SQLite3Stmt() -> *mut zend_class_entry {
     zend_string_release(const_EXPLAIN_MODE_EXPLAIN_QUERY_PLAN_name as *mut zend_string);
     return class_entry;
 }
-unsafe extern "C" fn register_class_SQLite3Result() -> *mut zend_class_entry {
+unsafe fn register_class_SQLite3Result() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),

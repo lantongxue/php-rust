@@ -871,7 +871,7 @@ use php_zend_helpers::zend_gc_try_delref;
 use php_zend_helpers::zend_gc_delref;
 
 #[inline(always)]
-unsafe extern "C" fn zend_gc_addref_ex(
+unsafe fn zend_gc_addref_ex(
     mut p: *mut zend_refcounted_h,
     mut rc: uint32_t,
 ) -> uint32_t {
@@ -879,7 +879,7 @@ unsafe extern "C" fn zend_gc_addref_ex(
     return (*p).refcount;
 }
 #[inline(always)]
-unsafe extern "C" fn zend_gc_delref_ex(
+unsafe fn zend_gc_delref_ex(
     mut p: *mut zend_refcounted_h,
     mut rc: uint32_t,
 ) -> uint32_t {
@@ -893,7 +893,7 @@ use php_zend_helpers::zval_addref_p;
 use php_zend_helpers::zval_delref_p;
 
 #[inline(always)]
-unsafe extern "C" fn zend_may_modify_arg_in_place(mut arg: *const zval) -> bool {
+unsafe fn zend_may_modify_arg_in_place(mut arg: *const zval) -> bool {
     return php_zend_type_core::TypeFlags::new((*arg).u1.v.type_flags).is_nonzero()
         && zval_gc_flags((*(*arg).value.counted).gc.u.type_info)
             & (GC_IMMUTABLE | GC_PERSISTENT) as uint32_t
@@ -947,7 +947,7 @@ use php_zend_helpers::zend_call_known_instance_method;
 use php_zend_helpers::zend_call_known_instance_method_with_0_params;
 
 #[inline(always)]
-unsafe extern "C" fn zend_forbid_dynamic_call() -> zend_result {
+unsafe fn zend_forbid_dynamic_call() -> zend_result {
     let mut ex: *mut zend_execute_data =
         executor_globals.current_execute_data as *mut zend_execute_data;
     if php_zend_type_core::flags_any_set((*ex).This.u1.type_info, ZEND_CALL_DYNAMIC as uint32_t) {
@@ -980,7 +980,7 @@ use php_zend_helpers::zend_parse_arg_long;
 use php_zend_helpers::zend_parse_arg_number;
 
 #[inline(always)]
-unsafe extern "C" fn zend_parse_arg_number_or_str(
+unsafe fn zend_parse_arg_number_or_str(
     mut arg: *mut zval,
     mut dest: *mut *mut zval,
     mut check_null: bool,
@@ -1045,11 +1045,11 @@ use php_zend_helpers::zend_hash_index_exists;
 use php_zend_helpers::zend_hash_move_forward;
 
 #[inline(always)]
-unsafe extern "C" fn zend_hash_move_backwards(mut ht: *mut HashTable) -> zend_result {
+unsafe fn zend_hash_move_backwards(mut ht: *mut HashTable) -> zend_result {
     return zend_hash_move_backwards_ex(ht, &raw mut (*ht).nInternalPointer);
 }
 #[inline(always)]
-unsafe extern "C" fn zend_hash_get_current_key_zval(mut ht: *const HashTable, mut key: *mut zval) {
+unsafe fn zend_hash_get_current_key_zval(mut ht: *const HashTable, mut key: *mut zval) {
     zend_hash_get_current_key_zval_ex(ht, key, &raw const (*ht).nInternalPointer);
 }
 use php_zend_helpers::zend_hash_get_current_data;
@@ -1057,13 +1057,13 @@ use php_zend_helpers::zend_hash_get_current_data;
 use php_zend_helpers::zend_hash_internal_pointer_reset;
 
 #[inline(always)]
-unsafe extern "C" fn zend_hash_internal_pointer_end(mut ht: *mut HashTable) {
+unsafe fn zend_hash_internal_pointer_end(mut ht: *mut HashTable) {
     zend_hash_internal_pointer_end_ex(ht, &raw mut (*ht).nInternalPointer);
 }
 use php_zend_helpers::zend_hash_sort;
 
 #[inline(always)]
-unsafe extern "C" fn zend_array_sort(
+unsafe fn zend_array_sort(
     mut ht: *mut HashTable,
     mut compare_func: bucket_compare_func_t,
     mut renumber: bool,
@@ -1081,7 +1081,7 @@ unsafe extern "C" fn zend_array_sort(
 use php_zend_helpers::zend_hash_num_elements;
 
 #[inline(always)]
-unsafe extern "C" fn zend_hash_iterators_update(
+unsafe fn zend_hash_iterators_update(
     mut ht: *const HashTable,
     mut from: HashPosition,
     mut to: HashPosition,
@@ -1094,7 +1094,7 @@ unsafe extern "C" fn zend_hash_iterators_update(
 use php_zend_helpers::_zend_handle_numeric_str;
 
 #[inline(always)]
-unsafe extern "C" fn zend_hash_find_ind(
+unsafe fn zend_hash_find_ind(
     mut ht: *const HashTable,
     mut key: *mut zend_string,
 ) -> *mut zval {
@@ -1115,7 +1115,7 @@ use php_zend_helpers::zend_symtable_update;
 use php_zend_helpers::zend_symtable_find;
 
 #[inline(always)]
-unsafe extern "C" fn zend_symtable_exists(
+unsafe fn zend_symtable_exists(
     mut ht: *const HashTable,
     mut key: *mut zend_string,
 ) -> bool {
@@ -1133,7 +1133,7 @@ unsafe extern "C" fn zend_symtable_exists(
 use php_zend_helpers::zend_hash_find_ptr;
 
 #[inline(always)]
-unsafe extern "C" fn _zend_hash_append_ex(
+unsafe fn _zend_hash_append_ex(
     mut ht: *mut HashTable,
     mut key: *mut zend_string,
     mut zv: *mut zval,
@@ -1199,7 +1199,7 @@ unsafe extern "C" fn zend_string_toupper(mut str: *mut zend_string) -> *mut zend
     return zend_string_toupper_ex(str, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
-unsafe extern "C" fn zend_fast_equal_strings(
+unsafe fn zend_fast_equal_strings(
     mut s1: *mut zend_string,
     mut s2: *mut zend_string,
 ) -> bool {
@@ -1218,7 +1218,7 @@ unsafe extern "C" fn zend_fast_equal_strings(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn fast_equal_check_function(mut op1: *mut zval, mut op2: *mut zval) -> bool {
+unsafe fn fast_equal_check_function(mut op1: *mut zval, mut op2: *mut zval) -> bool {
     if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -1252,7 +1252,7 @@ unsafe extern "C" fn fast_equal_check_function(mut op1: *mut zval, mut op2: *mut
     return zend_compare(op1, op2) == 0 as ::core::ffi::c_int;
 }
 #[inline(always)]
-unsafe extern "C" fn fast_equal_check_long(mut op1: *mut zval, mut op2: *mut zval) -> bool {
+unsafe fn fast_equal_check_long(mut op1: *mut zval, mut op2: *mut zval) -> bool {
     if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -1262,7 +1262,7 @@ unsafe extern "C" fn fast_equal_check_long(mut op1: *mut zval, mut op2: *mut zva
     return zend_compare(op1, op2) == 0 as ::core::ffi::c_int;
 }
 #[inline(always)]
-unsafe extern "C" fn fast_equal_check_string(mut op1: *mut zval, mut op2: *mut zval) -> bool {
+unsafe fn fast_equal_check_string(mut op1: *mut zval, mut op2: *mut zval) -> bool {
     if (zval_get_type(op2) as ::core::ffi::c_int == 6 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -1275,7 +1275,7 @@ unsafe extern "C" fn fast_equal_check_string(mut op1: *mut zval, mut op2: *mut z
     return zend_compare(op1, op2) == 0 as ::core::ffi::c_int;
 }
 #[inline(always)]
-unsafe extern "C" fn fast_is_identical_function(mut op1: *mut zval, mut op2: *mut zval) -> bool {
+unsafe fn fast_is_identical_function(mut op1: *mut zval, mut op2: *mut zval) -> bool {
     if zval_get_type(op1) as ::core::ffi::c_int != zval_get_type(op2) as ::core::ffi::c_int {
         return false;
     } else if zval_get_type(op1) as ::core::ffi::c_int <= IS_TRUE {
@@ -1329,7 +1329,7 @@ pub static mut array_globals: zend_array_globals = _zend_array_globals {
     multisort_func: ::core::ptr::null::<bucket_compare_func_t>() as *mut bucket_compare_func_t,
     compare_deprecation_thrown: false,
 };
-unsafe extern "C" fn php_array_init_globals(mut array_globals_0: *mut zend_array_globals) {
+unsafe fn php_array_init_globals(mut array_globals_0: *mut zend_array_globals) {
     memset(
         array_globals_0 as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -1352,7 +1352,7 @@ pub extern "C" fn zm_shutdown_array(
     return SUCCESS;
 }
 #[inline(never)]
-unsafe extern "C" fn stable_sort_fallback(
+unsafe fn stable_sort_fallback(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -1365,7 +1365,7 @@ unsafe extern "C" fn stable_sort_fallback(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn php_array_key_compare_unstable_i(
+unsafe fn php_array_key_compare_unstable_i(
     mut f: *mut Bucket,
     mut s: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -1421,7 +1421,7 @@ unsafe extern "C" fn php_array_key_compare_unstable_i(
     return zend_compare(&raw mut first, &raw mut second);
 }
 #[inline(always)]
-unsafe extern "C" fn php_array_key_compare_numeric_unstable_i(
+unsafe fn php_array_key_compare_numeric_unstable_i(
     mut f: *mut Bucket,
     mut s: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -1460,7 +1460,7 @@ unsafe extern "C" fn php_array_key_compare_numeric_unstable_i(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn php_array_key_compare_string_case_unstable_i(
+unsafe fn php_array_key_compare_string_case_unstable_i(
     mut f: *mut Bucket,
     mut s: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -1503,7 +1503,7 @@ unsafe extern "C" fn php_array_key_compare_string_case_unstable_i(
     return zend_binary_strcasecmp(s1, l1, s2, l2);
 }
 #[inline(always)]
-unsafe extern "C" fn php_array_key_compare_string_unstable_i(
+unsafe fn php_array_key_compare_string_unstable_i(
     mut f: *mut Bucket,
     mut s: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -1545,7 +1545,7 @@ unsafe extern "C" fn php_array_key_compare_string_unstable_i(
     }
     return zend_binary_strcmp(s1, l1, s2, l2);
 }
-unsafe extern "C" fn php_array_key_compare_string_natural_general(
+unsafe fn php_array_key_compare_string_natural_general(
     mut f: *mut Bucket,
     mut s: *mut Bucket,
     mut fold_case: ::core::ffi::c_int,
@@ -1633,7 +1633,7 @@ unsafe extern "C" fn php_array_reverse_key_compare_string_natural(
     return stable_sort_fallback(a, b);
 }
 #[inline(always)]
-unsafe extern "C" fn php_array_key_compare_string_locale_unstable_i(
+unsafe fn php_array_key_compare_string_locale_unstable_i(
     mut f: *mut Bucket,
     mut s: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -1664,7 +1664,7 @@ unsafe extern "C" fn php_array_key_compare_string_locale_unstable_i(
     return strcoll(s1, s2);
 }
 #[inline(always)]
-unsafe extern "C" fn php_array_data_compare_unstable_i(
+unsafe fn php_array_data_compare_unstable_i(
     mut f: *mut Bucket,
     mut s: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -1706,27 +1706,27 @@ unsafe extern "C" fn php_array_data_compare_unstable_i(
     return result;
 }
 #[inline(always)]
-unsafe extern "C" fn php_array_data_compare_numeric_unstable_i(
+unsafe fn php_array_data_compare_numeric_unstable_i(
     mut f: *mut Bucket,
     mut s: *mut Bucket,
 ) -> ::core::ffi::c_int {
     return numeric_compare_function(&raw mut (*f).val, &raw mut (*s).val);
 }
 #[inline(always)]
-unsafe extern "C" fn php_array_data_compare_string_case_unstable_i(
+unsafe fn php_array_data_compare_string_case_unstable_i(
     mut f: *mut Bucket,
     mut s: *mut Bucket,
 ) -> ::core::ffi::c_int {
     return string_case_compare_function(&raw mut (*f).val, &raw mut (*s).val);
 }
 #[inline(always)]
-unsafe extern "C" fn php_array_data_compare_string_unstable_i(
+unsafe fn php_array_data_compare_string_unstable_i(
     mut f: *mut Bucket,
     mut s: *mut Bucket,
 ) -> ::core::ffi::c_int {
     return string_compare_function(&raw mut (*f).val, &raw mut (*s).val);
 }
-unsafe extern "C" fn php_array_natural_general_compare(
+unsafe fn php_array_natural_general_compare(
     mut f: *mut Bucket,
     mut s: *mut Bucket,
     mut fold_case: ::core::ffi::c_int,
@@ -1747,27 +1747,27 @@ unsafe extern "C" fn php_array_natural_general_compare(
     return result;
 }
 #[inline(always)]
-unsafe extern "C" fn php_array_natural_compare_unstable_i(
+unsafe fn php_array_natural_compare_unstable_i(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     return php_array_natural_general_compare(a, b, 0 as ::core::ffi::c_int);
 }
 #[inline(always)]
-unsafe extern "C" fn php_array_natural_case_compare_unstable_i(
+unsafe fn php_array_natural_case_compare_unstable_i(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     return php_array_natural_general_compare(a, b, 1 as ::core::ffi::c_int);
 }
-unsafe extern "C" fn php_array_data_compare_string_locale_unstable_i(
+unsafe fn php_array_data_compare_string_locale_unstable_i(
     mut f: *mut Bucket,
     mut s: *mut Bucket,
 ) -> ::core::ffi::c_int {
     return string_locale_compare_function(&raw mut (*f).val, &raw mut (*s).val);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_reverse_key_compare_unstable(
+unsafe fn php_array_reverse_key_compare_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -1796,7 +1796,7 @@ unsafe extern "C" fn php_array_key_compare(
     return stable_sort_fallback(a, b);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_key_compare_unstable(
+unsafe fn php_array_key_compare_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -1825,21 +1825,21 @@ unsafe extern "C" fn php_array_reverse_key_compare_numeric(
     return stable_sort_fallback(a, b);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_key_compare_numeric_unstable(
+unsafe fn php_array_key_compare_numeric_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     return php_array_key_compare_numeric_unstable_i(a, b);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_reverse_key_compare_numeric_unstable(
+unsafe fn php_array_reverse_key_compare_numeric_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     return php_array_key_compare_numeric_unstable(a, b) * -(1 as ::core::ffi::c_int);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_key_compare_string_case_unstable(
+unsafe fn php_array_key_compare_string_case_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -1857,7 +1857,7 @@ unsafe extern "C" fn php_array_key_compare_string_case(
     return stable_sort_fallback(a, b);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_reverse_key_compare_string_case_unstable(
+unsafe fn php_array_reverse_key_compare_string_case_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -1875,7 +1875,7 @@ unsafe extern "C" fn php_array_reverse_key_compare_string_case(
     return stable_sort_fallback(a, b);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_reverse_key_compare_string_unstable(
+unsafe fn php_array_reverse_key_compare_string_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -1923,14 +1923,14 @@ unsafe extern "C" fn php_array_reverse_key_compare_string_locale(
     return stable_sort_fallback(a, b);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_reverse_key_compare_string_locale_unstable(
+unsafe fn php_array_reverse_key_compare_string_locale_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     return php_array_key_compare_string_locale_unstable(a, b) * -(1 as ::core::ffi::c_int);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_key_compare_string_locale_unstable(
+unsafe fn php_array_key_compare_string_locale_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -2821,7 +2821,7 @@ pub unsafe extern "C" fn php_count_recursive(mut ht: *mut HashTable) -> zend_lon
     return cnt;
 }
 #[inline(always)]
-unsafe extern "C" fn php_get_long(mut zv: *mut zval) -> zend_long {
+unsafe fn php_get_long(mut zv: *mut zval) -> zend_long {
     if (zval_get_type(zv) as ::core::ffi::c_int == 4 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -2993,7 +2993,7 @@ pub unsafe extern "C" fn zif_count(
         zend_zval_value_name(array),
     );
 }
-unsafe extern "C" fn php_natsort(
+unsafe fn php_natsort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut fold_case: ::core::ffi::c_int,
@@ -3751,7 +3751,7 @@ unsafe extern "C" fn php_array_user_compare(
     }
     return stable_sort_fallback(a, b);
 }
-unsafe extern "C" fn php_usort(
+unsafe fn php_usort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut compare_func: bucket_compare_func_t,
@@ -4115,7 +4115,7 @@ pub unsafe extern "C" fn zif_uksort(
     );
 }
 #[inline]
-unsafe extern "C" fn get_ht_for_iap(mut zv: *mut zval, mut separate: bool) -> *mut HashTable {
+unsafe fn get_ht_for_iap(mut zv: *mut zval, mut separate: bool) -> *mut HashTable {
     if (zval_get_type(zv) as ::core::ffi::c_int == 7 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -4145,7 +4145,7 @@ unsafe extern "C" fn get_ht_for_iap(mut zv: *mut zval, mut separate: bool) -> *m
         .get_properties
         .expect("non-null function pointer")(zobj);
 }
-unsafe extern "C" fn php_array_iter_seek_current(
+unsafe fn php_array_iter_seek_current(
     mut array: *mut HashTable,
     mut forward_direction: bool,
 ) -> *mut zval {
@@ -4174,7 +4174,7 @@ unsafe extern "C" fn php_array_iter_seek_current(
     }
     return entry;
 }
-unsafe extern "C" fn php_array_iter_return_current(
+unsafe fn php_array_iter_return_current(
     mut return_value: *mut zval,
     mut array: *mut HashTable,
     mut forward_direction: bool,
@@ -5406,7 +5406,7 @@ pub unsafe extern "C" fn zflf_max_2(
         }
     };
 }
-unsafe extern "C" fn php_array_walk(
+unsafe fn php_array_walk(
     mut context: *mut php_array_walk_context,
     mut array: *mut zval,
     mut userdata: *mut zval,
@@ -6243,7 +6243,7 @@ pub unsafe extern "C" fn zif_array_walk_recursive(
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
 #[inline]
-unsafe extern "C" fn _php_search_array(
+unsafe fn _php_search_array(
     mut return_value: *mut zval,
     mut value: *mut zval,
     mut array: *mut zval,
@@ -6591,7 +6591,7 @@ unsafe extern "C" fn _php_search_array(
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
 #[inline]
-unsafe extern "C" fn php_search_array(
+unsafe fn php_search_array(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut behavior: ::core::ffi::c_int,
@@ -6781,7 +6781,7 @@ pub unsafe extern "C" fn zif_array_search(
     php_search_array(execute_data, return_value, 1 as ::core::ffi::c_int);
 }
 #[inline(always)]
-unsafe extern "C" fn php_valid_var_name(
+unsafe fn php_valid_var_name(
     mut var_name: *const ::core::ffi::c_char,
     mut var_name_len: size_t,
 ) -> ::core::ffi::c_int {
@@ -6897,7 +6897,7 @@ pub unsafe extern "C" fn php_prefix_varname(
     );
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_extract_ref_if_exists(
+unsafe fn php_extract_ref_if_exists(
     mut arr: *mut zend_array,
     mut symbol_table: *mut zend_array,
 ) -> zend_long {
@@ -7169,7 +7169,7 @@ unsafe extern "C" fn php_extract_ref_if_exists(
     }
     return count;
 }
-unsafe extern "C" fn php_extract_if_exists(
+unsafe fn php_extract_if_exists(
     mut arr: *mut zend_array,
     mut symbol_table: *mut zend_array,
 ) -> zend_long {
@@ -7310,7 +7310,7 @@ unsafe extern "C" fn php_extract_if_exists(
     }
     return count;
 }
-unsafe extern "C" fn php_extract_ref_overwrite(
+unsafe fn php_extract_ref_overwrite(
     mut arr: *mut zend_array,
     mut symbol_table: *mut zend_array,
 ) -> zend_long {
@@ -7708,7 +7708,7 @@ unsafe extern "C" fn php_extract_ref_overwrite(
     }
     return count;
 }
-unsafe extern "C" fn php_extract_overwrite(
+unsafe fn php_extract_overwrite(
     mut arr: *mut zend_array,
     mut symbol_table: *mut zend_array,
 ) -> zend_long {
@@ -7858,7 +7858,7 @@ unsafe extern "C" fn php_extract_overwrite(
     }
     return count;
 }
-unsafe extern "C" fn php_extract_ref_prefix_if_exists(
+unsafe fn php_extract_ref_prefix_if_exists(
     mut arr: *mut zend_array,
     mut symbol_table: *mut zend_array,
     mut prefix: *mut zend_string,
@@ -8313,7 +8313,7 @@ unsafe extern "C" fn php_extract_ref_prefix_if_exists(
     }
     return count;
 }
-unsafe extern "C" fn php_extract_prefix_if_exists(
+unsafe fn php_extract_prefix_if_exists(
     mut arr: *mut zend_array,
     mut symbol_table: *mut zend_array,
     mut prefix: *mut zend_string,
@@ -8514,7 +8514,7 @@ unsafe extern "C" fn php_extract_prefix_if_exists(
     }
     return count;
 }
-unsafe extern "C" fn php_extract_ref_prefix_same(
+unsafe fn php_extract_ref_prefix_same(
     mut arr: *mut zend_array,
     mut symbol_table: *mut zend_array,
     mut prefix: *mut zend_string,
@@ -9138,7 +9138,7 @@ unsafe extern "C" fn php_extract_ref_prefix_same(
     }
     return count;
 }
-unsafe extern "C" fn php_extract_prefix_same(
+unsafe fn php_extract_prefix_same(
     mut arr: *mut zend_array,
     mut symbol_table: *mut zend_array,
     mut prefix: *mut zend_string,
@@ -9369,7 +9369,7 @@ unsafe extern "C" fn php_extract_prefix_same(
     }
     return count;
 }
-unsafe extern "C" fn php_extract_ref_prefix_all(
+unsafe fn php_extract_ref_prefix_all(
     mut arr: *mut zend_array,
     mut symbol_table: *mut zend_array,
     mut prefix: *mut zend_string,
@@ -9650,7 +9650,7 @@ unsafe extern "C" fn php_extract_ref_prefix_all(
     }
     return count;
 }
-unsafe extern "C" fn php_extract_prefix_all(
+unsafe fn php_extract_prefix_all(
     mut arr: *mut zend_array,
     mut symbol_table: *mut zend_array,
     mut prefix: *mut zend_string,
@@ -9843,7 +9843,7 @@ unsafe extern "C" fn php_extract_prefix_all(
     }
     return count;
 }
-unsafe extern "C" fn php_extract_ref_prefix_invalid(
+unsafe fn php_extract_ref_prefix_invalid(
     mut arr: *mut zend_array,
     mut symbol_table: *mut zend_array,
     mut prefix: *mut zend_string,
@@ -10147,7 +10147,7 @@ unsafe extern "C" fn php_extract_ref_prefix_invalid(
     }
     return count;
 }
-unsafe extern "C" fn php_extract_prefix_invalid(
+unsafe fn php_extract_prefix_invalid(
     mut arr: *mut zend_array,
     mut symbol_table: *mut zend_array,
     mut prefix: *mut zend_string,
@@ -10364,7 +10364,7 @@ unsafe extern "C" fn php_extract_prefix_invalid(
     }
     return count;
 }
-unsafe extern "C" fn php_extract_ref_skip(
+unsafe fn php_extract_ref_skip(
     mut arr: *mut zend_array,
     mut symbol_table: *mut zend_array,
 ) -> zend_long {
@@ -10770,7 +10770,7 @@ unsafe extern "C" fn php_extract_ref_skip(
     }
     return count;
 }
-unsafe extern "C" fn php_extract_skip(
+unsafe fn php_extract_skip(
     mut arr: *mut zend_array,
     mut symbol_table: *mut zend_array,
 ) -> zend_long {
@@ -11186,7 +11186,7 @@ pub unsafe extern "C" fn zif_extract(
     (*__z_3).value.lval = count;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
 }
-unsafe extern "C" fn php_compact_var(
+unsafe fn php_compact_var(
     mut eg_active_symbol_table: *mut HashTable,
     mut return_value: *mut zval,
     mut entry: *mut zval,
@@ -11815,7 +11815,7 @@ pub unsafe extern "C" fn zif_array_fill_keys(
         _count = _count.wrapping_sub(1);
     }
 }
-unsafe extern "C" fn php_range_process_input(
+unsafe fn php_range_process_input(
     mut input: *const zval,
     mut arg_num: uint32_t,
     mut lval: *mut zend_long,
@@ -13012,7 +13012,7 @@ pub unsafe extern "C" fn zif_shuffle(
     php_array_data_shuffle(php_random_default_engine(), array);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-unsafe extern "C" fn php_splice(
+unsafe fn php_splice(
     mut in_hash: *mut HashTable,
     mut offset: zend_long,
     mut length: zend_long,
@@ -14372,7 +14372,7 @@ pub unsafe extern "C" fn zif_array_splice(
     );
 }
 #[inline]
-unsafe extern "C" fn find_bucket_at_offset(
+unsafe fn find_bucket_at_offset(
     mut ht: *mut HashTable,
     mut offset: zend_long,
 ) -> *mut Bucket {
@@ -14409,7 +14409,7 @@ unsafe extern "C" fn find_bucket_at_offset(
     return (*ht).c2rust_unnamed.arData.offset((*ht).nNumUsed as isize);
 }
 #[inline]
-unsafe extern "C" fn find_packed_val_at_offset(
+unsafe fn find_packed_val_at_offset(
     mut ht: *mut HashTable,
     mut offset: zend_long,
 ) -> *mut zval {
@@ -15607,7 +15607,7 @@ pub unsafe extern "C" fn php_array_replace_recursive(
     return 1 as ::core::ffi::c_int;
 }
 #[inline(always)]
-unsafe extern "C" fn php_array_replace_wrapper(
+unsafe fn php_array_replace_wrapper(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut recursive: ::core::ffi::c_int,
@@ -15712,7 +15712,7 @@ unsafe extern "C" fn php_array_replace_wrapper(
     }
 }
 #[inline(always)]
-unsafe extern "C" fn php_array_merge_wrapper(
+unsafe fn php_array_merge_wrapper(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut recursive: ::core::ffi::c_int,
@@ -17090,7 +17090,7 @@ pub unsafe extern "C" fn zif_array_count_values(
     }
 }
 #[inline]
-unsafe extern "C" fn array_column_fetch_prop(
+unsafe fn array_column_fetch_prop(
     mut data: *mut zval,
     mut name_str: *mut zend_string,
     mut name_long: zend_long,
@@ -17719,7 +17719,7 @@ pub unsafe extern "C" fn zif_array_reverse(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn php_array_pad_release(mut pad_value: *mut zval, mut num_pads: zend_long) {
+unsafe fn php_array_pad_release(mut pad_value: *mut zval, mut num_pads: zend_long) {
     if php_zend_type_core::TypeFlags::new((*pad_value).u1.v.type_flags).is_nonzero() {
         zend_gc_delref_ex(
             &raw mut (*(*pad_value).value.counted).gc,
@@ -19138,7 +19138,7 @@ unsafe extern "C" fn zval_user_compare(mut a: *mut zval, mut b: *mut zval) -> ::
         0 as ::core::ffi::c_int
     };
 }
-unsafe extern "C" fn php_array_intersect_key(
+unsafe fn php_array_intersect_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut data_compare_type: ::core::ffi::c_int,
@@ -19345,7 +19345,7 @@ unsafe extern "C" fn php_array_intersect_key(
     basic_globals.user_compare_fci = old_user_compare_fci;
     basic_globals.user_compare_fci_cache = old_user_compare_fci_cache;
 }
-unsafe extern "C" fn php_array_intersect(
+unsafe fn php_array_intersect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut behavior: ::core::ffi::c_int,
@@ -20110,7 +20110,7 @@ pub unsafe extern "C" fn zif_array_uintersect_uassoc(
         INTERSECT_COMP_KEY_USER,
     );
 }
-unsafe extern "C" fn php_array_diff_key(
+unsafe fn php_array_diff_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut data_compare_type: ::core::ffi::c_int,
@@ -20326,7 +20326,7 @@ unsafe extern "C" fn php_array_diff_key(
     basic_globals.user_compare_fci = old_user_compare_fci;
     basic_globals.user_compare_fci_cache = old_user_compare_fci_cache;
 }
-unsafe extern "C" fn php_array_diff(
+unsafe fn php_array_diff(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut behavior: ::core::ffi::c_int,
@@ -22228,7 +22228,7 @@ pub unsafe extern "C" fn zif_array_rand(
         return;
     }
 }
-unsafe extern "C" fn php_array_binop(
+unsafe fn php_array_binop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut op_name: *const ::core::ffi::c_char,
@@ -22663,7 +22663,7 @@ pub unsafe extern "C" fn zif_array_reduce(
         _count = _count.wrapping_sub(1);
     }
 }
-unsafe extern "C" fn php_is_true(mut zv: *mut zval) -> bool {
+unsafe fn php_is_true(mut zv: *mut zval) -> bool {
     match zval_get_type(zv) as ::core::ffi::c_int {
         IS_TRUE => return php_zend_type_core::value_is_nonzero(true_0),
         IS_FALSE => return php_zend_type_core::value_is_nonzero(false_0),
@@ -22988,7 +22988,7 @@ pub unsafe extern "C" fn zif_array_filter(
         _count = _count.wrapping_sub(1);
     }
 }
-unsafe extern "C" fn php_array_find(
+unsafe fn php_array_find(
     mut array: *const HashTable,
     mut fci: zend_fcall_info,
     mut fci_cache: *mut zend_fcall_info_cache,
@@ -24933,7 +24933,7 @@ use php_zend_helpers::zend_bitset_len;
 use php_zend_helpers::zend_bitset_in;
 
 #[inline]
-unsafe extern "C" fn zend_bitset_incl(mut set: zend_bitset, mut n: uint32_t) {
+unsafe fn zend_bitset_incl(mut set: zend_bitset, mut n: uint32_t) {
     let ref mut fresh1 = *set.offset((n >> 6 as ::core::ffi::c_int) as isize);
     *fresh1 = (*fresh1 as ::core::ffi::c_ulong
         | (1 as ::core::ffi::c_ulong) << (n as zend_ulong & 0x3f as zend_ulong))

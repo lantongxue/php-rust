@@ -757,7 +757,7 @@ pub unsafe extern "C" fn zm_startup_exec(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn strip_trailing_whitespace(
+unsafe fn strip_trailing_whitespace(
     mut buf: *mut ::core::ffi::c_char,
     mut bufl: size_t,
 ) -> size_t {
@@ -781,7 +781,7 @@ unsafe extern "C" fn strip_trailing_whitespace(
     }
     return bufl;
 }
-unsafe extern "C" fn handle_line(
+unsafe fn handle_line(
     mut type_0: ::core::ffi::c_int,
     mut array: *mut zval,
     mut buf: *mut ::core::ffi::c_char,
@@ -967,7 +967,7 @@ pub unsafe extern "C" fn php_exec(
     }
     return pclose_return;
 }
-unsafe extern "C" fn php_exec_ex(
+unsafe fn php_exec_ex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut mode: ::core::ffi::c_int,

@@ -654,7 +654,7 @@ pub unsafe extern "C" fn php_password_algo_unregister(
 ) {
     zend_hash_str_del(&raw mut php_password_algos, ident, strlen(ident));
 }
-unsafe extern "C" fn php_password_salt_to64(
+unsafe fn php_password_salt_to64(
     mut str: *const ::core::ffi::c_char,
     str_len: size_t,
     out_len: size_t,
@@ -691,7 +691,7 @@ unsafe extern "C" fn php_password_salt_to64(
     zend_string_free(buffer as *mut zend_string);
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_password_make_salt(mut length: size_t) -> *mut zend_string {
+unsafe fn php_password_make_salt(mut length: size_t) -> *mut zend_string {
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut buffer: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if length > (INT_MAX / 3 as ::core::ffi::c_int) as size_t {
@@ -741,7 +741,7 @@ unsafe extern "C" fn php_password_make_salt(mut length: size_t) -> *mut zend_str
         as ::core::ffi::c_char;
     return ret;
 }
-unsafe extern "C" fn php_password_get_salt(
+unsafe fn php_password_get_salt(
     mut unused_: *mut zval,
     mut required_salt_len: size_t,
     mut options: *mut HashTable,
@@ -763,7 +763,7 @@ unsafe extern "C" fn php_password_get_salt(
     }
     return php_password_make_salt(required_salt_len);
 }
-unsafe extern "C" fn php_password_bcrypt_get_cost(
+unsafe fn php_password_bcrypt_get_cost(
     mut hash: *const zend_string,
     mut cost: *mut zend_long,
 ) -> bool {
@@ -975,7 +975,7 @@ pub static mut php_password_algo_bcrypt: php_password_algo = {
         ),
     }
 };
-unsafe extern "C" fn extract_argon2_parameters(
+unsafe fn extract_argon2_parameters(
     mut hash: *const zend_string,
     mut v: *mut zend_long,
     mut memory_cost: *mut zend_long,
@@ -1398,7 +1398,7 @@ pub unsafe extern "C" fn php_password_algo_find(
     }
     return (*tmp).value.ptr as *const php_password_algo;
 }
-unsafe extern "C" fn php_password_algo_find_zval(
+unsafe fn php_password_algo_find_zval(
     mut arg_str: *mut zend_string,
     mut arg_long: zend_long,
     mut arg_is_null: bool,
@@ -2148,7 +2148,7 @@ pub const PHP_PASSWORD_ARGON2_MEMORY_COST: ::core::ffi::c_int = (64
 pub const PHP_PASSWORD_ARGON2_TIME_COST: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const PHP_PASSWORD_ARGON2_THREADS: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn php_password_algo_identify(
+unsafe fn php_password_algo_identify(
     mut hash: *const zend_string,
 ) -> *const php_password_algo {
     return php_password_algo_identify_ex(hash, php_password_algo_default());
@@ -2156,7 +2156,7 @@ unsafe extern "C" fn php_password_algo_identify(
 use php_zend_helpers::php_base64_encode;
 
 #[inline]
-unsafe extern "C" fn php_random_bytes_throw(
+unsafe fn php_random_bytes_throw(
     mut bytes: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> zend_result {

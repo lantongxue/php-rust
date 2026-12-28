@@ -573,7 +573,7 @@ static mut shmop_object_handlers: zend_object_handlers = _zend_object_handlers {
     get_properties_for: None,
 };
 #[inline]
-unsafe extern "C" fn shmop_from_obj(mut obj: *mut zend_object) -> *mut php_shmop {
+unsafe fn shmop_from_obj(mut obj: *mut zend_object) -> *mut php_shmop {
     return (obj as *mut ::core::ffi::c_char)
         .offset(-(32 as ::core::ffi::c_ulong as isize)) as *mut php_shmop;
 }
@@ -1032,7 +1032,7 @@ pub static mut ext_functions: [zend_function_entry; 7] = [_zend_function_entry {
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 7];
-unsafe extern "C" fn register_shmop_symbols(mut module_number: ::core::ffi::c_int) {
+unsafe fn register_shmop_symbols(mut module_number: ::core::ffi::c_int) {
     let mut attribute_Deprecated_func_shmop_close_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
             compiler_globals.function_table,
@@ -1092,7 +1092,7 @@ unsafe extern "C" fn register_shmop_symbols(mut module_number: ::core::ffi::c_in
     *fresh1 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
 }
-unsafe extern "C" fn register_class_Shmop() -> *mut zend_class_entry {
+unsafe fn register_class_Shmop() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),

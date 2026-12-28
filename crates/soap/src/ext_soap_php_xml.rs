@@ -419,7 +419,7 @@ pub const XML_PARSE_RECOVER: C2RustUnnamed_15 = 1;
 pub const TRUE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const FALSE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const SOAP_MAX_XML_DEPTH: ::core::ffi::c_int = 2048 as ::core::ffi::c_int;
-unsafe extern "C" fn is_blank(mut str: *const xmlChar) -> bool {
+unsafe fn is_blank(mut str: *const xmlChar) -> bool {
     while *str as ::core::ffi::c_int != '\0' as i32 {
         if *str as ::core::ffi::c_int != ' ' as i32
             && *str as ::core::ffi::c_int != 0x9 as ::core::ffi::c_int
@@ -432,7 +432,7 @@ unsafe extern "C" fn is_blank(mut str: *const xmlChar) -> bool {
     }
     return true_0 != 0;
 }
-unsafe extern "C" fn cleanup_xml_node(mut node: xmlNodePtr) {
+unsafe fn cleanup_xml_node(mut node: xmlNodePtr) {
     let mut parent: xmlNodePtr = node;
     let mut trav: xmlNodePtr = (*node).children as xmlNodePtr;
     while php_zend_type_core::ptr_is_present(trav.is_null()) {
@@ -471,7 +471,7 @@ unsafe extern "C" fn cleanup_xml_node(mut node: xmlNodePtr) {
         trav = next;
     }
 }
-unsafe extern "C" fn is_nesting_too_deep(mut node: xmlNodePtr) -> ::core::ffi::c_int {
+unsafe fn is_nesting_too_deep(mut node: xmlNodePtr) -> ::core::ffi::c_int {
     let mut trav: xmlNodePtr = (*node).children as xmlNodePtr;
     let mut depth: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
     while php_zend_type_core::ptr_is_present(trav.is_null()) {
@@ -508,7 +508,7 @@ extern "C" fn soap_Comment(
     mut ctx: *mut ::core::ffi::c_void,
     mut value: *const xmlChar,
 ) {}
-unsafe extern "C" fn soap_xmlParse_ex(mut ctxt: xmlParserCtxtPtr) -> xmlDocPtr {
+unsafe fn soap_xmlParse_ex(mut ctxt: xmlParserCtxtPtr) -> xmlDocPtr {
     let mut ret: xmlDocPtr = ::core::ptr::null_mut::<xmlDoc>();
     if php_zend_type_core::ptr_is_present(ctxt.is_null()) {
         php_libxml_sanitize_parse_ctxt_options(ctxt);

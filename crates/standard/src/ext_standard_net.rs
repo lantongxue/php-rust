@@ -421,7 +421,7 @@ pub unsafe extern "C" fn php_inet_ntop(mut addr: *const sockaddr) -> *mut zend_s
     }
     return ::core::ptr::null_mut::<zend_string>();
 }
-unsafe extern "C" fn iface_append_unicast(
+unsafe fn iface_append_unicast(
     mut unicast: *mut zval,
     mut flags: zend_long,
     mut addr: *mut sockaddr,

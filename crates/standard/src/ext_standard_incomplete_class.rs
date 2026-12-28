@@ -310,7 +310,7 @@ static mut php_incomplete_object_handlers: zend_object_handlers = _zend_object_h
     compare: None,
     get_properties_for: None,
 };
-unsafe extern "C" fn incomplete_class_message(mut object: *mut zend_object) {
+unsafe fn incomplete_class_message(mut object: *mut zend_object) {
     let mut class_name: *mut zend_string = php_lookup_class_name(object);
     php_error_docref(
         ::core::ptr::null::<::core::ffi::c_char>(),
@@ -327,7 +327,7 @@ unsafe extern "C" fn incomplete_class_message(mut object: *mut zend_object) {
         zend_string_release_ex(class_name as *mut zend_string, false);
     }
 }
-unsafe extern "C" fn throw_incomplete_class_error(
+unsafe fn throw_incomplete_class_error(
     mut object: *mut zend_object,
     mut what: *const ::core::ffi::c_char,
 ) {

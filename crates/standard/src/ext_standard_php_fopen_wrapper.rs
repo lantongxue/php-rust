@@ -617,7 +617,7 @@ static mut php_stream_input_ops: php_stream_ops = {
         set_option: None,
     }
 };
-unsafe extern "C" fn php_stream_apply_filter_list(
+unsafe fn php_stream_apply_filter_list(
     mut stream: *mut php_stream,
     mut filterlist: *mut ::core::ffi::c_char,
     mut read_chain: ::core::ffi::c_int,

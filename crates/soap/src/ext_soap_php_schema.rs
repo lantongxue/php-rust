@@ -559,7 +559,7 @@ use php_zend_helpers::zend_hash_str_exists;
 use php_zend_helpers::zend_hash_move_forward;
 
 #[inline(always)]
-unsafe extern "C" fn zend_hash_get_current_key(
+unsafe fn zend_hash_get_current_key(
     mut ht: *const HashTable,
     mut str_index: *mut *mut zend_string,
     mut num_index: *mut zend_ulong,
@@ -572,7 +572,7 @@ unsafe extern "C" fn zend_hash_get_current_key(
     );
 }
 #[inline(always)]
-unsafe extern "C" fn zend_hash_get_current_key_type(
+unsafe fn zend_hash_get_current_key_type(
     mut ht: *const HashTable,
 ) -> zend_hash_key_type {
     return zend_hash_get_current_key_type_ex(ht, &raw const (*ht).nInternalPointer);
@@ -653,7 +653,7 @@ pub const XSD_1999_NAMESPACE: [::core::ffi::c_char; 33] = { const __S: &[u8; 33]
 pub const XSD_DRAFT_2000_NAMESPACE: [::core::ffi::c_char; 36] = { const __S: &[u8; 36] = b"http://www.w3.org/2000/10/XMLSchema\0"; let mut __a = [0 as ::core::ffi::c_char; 36]; let mut __i = 0usize; while __i < 36 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_NAMESPACE: [::core::ffi::c_char; 33] = { const __S: &[u8; 33] = b"http://www.w3.org/2001/XMLSchema\0"; let mut __a = [0 as ::core::ffi::c_char; 33]; let mut __i = 0usize; while __i < 33 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_ANYXML: ::core::ffi::c_int = 147 as ::core::ffi::c_int;
-unsafe extern "C" fn node_is_equal_xsd(
+unsafe fn node_is_equal_xsd(
     mut node: xmlNodePtr,
     mut name: *const ::core::ffi::c_char,
 ) -> bool {
@@ -669,7 +669,7 @@ unsafe extern "C" fn node_is_equal_xsd(
         &raw mut ns as *mut *const ::core::ffi::c_char,
     ) != 0;
 }
-unsafe extern "C" fn create_encoder(
+unsafe fn create_encoder(
     mut sdl: sdlPtr,
     mut cur_type: sdlTypePtr,
     mut ns: *const xmlChar,
@@ -888,7 +888,7 @@ unsafe extern "C" fn create_encoder(
     smart_str_free(&raw mut nscat);
     return enc;
 }
-unsafe extern "C" fn get_create_encoder(
+unsafe fn get_create_encoder(
     mut sdl: sdlPtr,
     mut cur_type: sdlTypePtr,
     mut ns: *const xmlChar,
@@ -904,13 +904,13 @@ unsafe extern "C" fn get_create_encoder(
     }
     return enc;
 }
-unsafe extern "C" fn requestify_string(mut str: *mut *mut xmlChar) {
+unsafe fn requestify_string(mut str: *mut *mut xmlChar) {
     let mut copy: *mut xmlChar = _estrdup(*str as *const ::core::ffi::c_char)
         as *mut xmlChar;
     xmlFree.expect("non-null function pointer")(*str as *mut ::core::ffi::c_void);
     *str = copy;
 }
-unsafe extern "C" fn schema_load_file(
+unsafe fn schema_load_file(
     mut ctx: *mut sdlCtx,
     mut ns: xmlAttrPtr,
     mut location: *mut xmlChar,
@@ -1525,7 +1525,7 @@ pub unsafe extern "C" fn load_schema(
     }
     return TRUE;
 }
-unsafe extern "C" fn schema_simpleType(
+unsafe fn schema_simpleType(
     mut sdl: sdlPtr,
     mut tns: xmlAttrPtr,
     mut simpleType: xmlNodePtr,
@@ -2124,7 +2124,7 @@ unsafe extern "C" fn schema_simpleType(
     }
     return TRUE;
 }
-unsafe extern "C" fn schema_list(
+unsafe fn schema_list(
     mut sdl: sdlPtr,
     mut tns: xmlAttrPtr,
     mut listType: xmlNodePtr,
@@ -3010,7 +3010,7 @@ unsafe extern "C" fn schema_list(
     }
     return TRUE;
 }
-unsafe extern "C" fn schema_union(
+unsafe fn schema_union(
     mut sdl: sdlPtr,
     mut tns: xmlAttrPtr,
     mut unionType: xmlNodePtr,
@@ -4008,7 +4008,7 @@ unsafe extern "C" fn schema_union(
     }
     return TRUE;
 }
-unsafe extern "C" fn schema_simpleContent(
+unsafe fn schema_simpleContent(
     mut sdl: sdlPtr,
     mut tns: xmlAttrPtr,
     mut simpCompType: xmlNodePtr,
@@ -4070,7 +4070,7 @@ unsafe extern "C" fn schema_simpleContent(
     }
     return TRUE;
 }
-unsafe extern "C" fn schema_restriction_simpleContent(
+unsafe fn schema_restriction_simpleContent(
     mut sdl: sdlPtr,
     mut tns: xmlAttrPtr,
     mut restType: xmlNodePtr,
@@ -4523,7 +4523,7 @@ unsafe extern "C" fn schema_restriction_simpleContent(
     }
     return TRUE;
 }
-unsafe extern "C" fn schema_restriction_complexContent(
+unsafe fn schema_restriction_complexContent(
     mut sdl: sdlPtr,
     mut tns: xmlAttrPtr,
     mut restType: xmlNodePtr,
@@ -4673,7 +4673,7 @@ unsafe extern "C" fn schema_restriction_complexContent(
     }
     return TRUE;
 }
-unsafe extern "C" fn schema_restriction_var_int(
+unsafe fn schema_restriction_var_int(
     mut val: xmlNodePtr,
     mut valptr: *mut sdlRestrictionIntPtr,
 ) -> ::core::ffi::c_int {
@@ -4842,7 +4842,7 @@ unsafe extern "C" fn schema_restriction_var_int(
     (**valptr).value = atoi((*(*value).children).content as *mut ::core::ffi::c_char);
     return TRUE;
 }
-unsafe extern "C" fn schema_restriction_var_char(
+unsafe fn schema_restriction_var_char(
     mut val: xmlNodePtr,
     mut valptr: *mut sdlRestrictionCharPtr,
 ) -> ::core::ffi::c_int {
@@ -5022,7 +5022,7 @@ unsafe extern "C" fn schema_restriction_var_char(
     );
     return TRUE;
 }
-unsafe extern "C" fn schema_extension_simpleContent(
+unsafe fn schema_extension_simpleContent(
     mut sdl: sdlPtr,
     mut tns: xmlAttrPtr,
     mut extType: xmlNodePtr,
@@ -5121,7 +5121,7 @@ unsafe extern "C" fn schema_extension_simpleContent(
     }
     return TRUE;
 }
-unsafe extern "C" fn schema_extension_complexContent(
+unsafe fn schema_extension_complexContent(
     mut sdl: sdlPtr,
     mut tns: xmlAttrPtr,
     mut extType: xmlNodePtr,
@@ -5310,7 +5310,7 @@ pub unsafe extern "C" fn schema_min_max(
         (*model).max_occurs = 1 as ::core::ffi::c_int;
     };
 }
-unsafe extern "C" fn schema_all(
+unsafe fn schema_all(
     mut sdl: sdlPtr,
     mut tns: xmlAttrPtr,
     mut all: xmlNodePtr,
@@ -5503,7 +5503,7 @@ unsafe extern "C" fn schema_all(
     }
     return TRUE;
 }
-unsafe extern "C" fn schema_group(
+unsafe fn schema_group(
     mut sdl: sdlPtr,
     mut tns: xmlAttrPtr,
     mut groupType: xmlNodePtr,
@@ -6249,7 +6249,7 @@ unsafe extern "C" fn schema_group(
     }
     return TRUE;
 }
-unsafe extern "C" fn schema_choice(
+unsafe fn schema_choice(
     mut sdl: sdlPtr,
     mut tns: xmlAttrPtr,
     mut choiceType: xmlNodePtr,
@@ -6462,7 +6462,7 @@ unsafe extern "C" fn schema_choice(
     }
     return TRUE;
 }
-unsafe extern "C" fn schema_sequence(
+unsafe fn schema_sequence(
     mut sdl: sdlPtr,
     mut tns: xmlAttrPtr,
     mut seqType: xmlNodePtr,
@@ -6675,7 +6675,7 @@ unsafe extern "C" fn schema_sequence(
     }
     return TRUE;
 }
-unsafe extern "C" fn schema_any(
+unsafe fn schema_any(
     mut sdl: sdlPtr,
     mut tns: xmlAttrPtr,
     mut anyType: xmlNodePtr,
@@ -6786,7 +6786,7 @@ unsafe extern "C" fn schema_any(
     }
     return TRUE;
 }
-unsafe extern "C" fn schema_complexContent(
+unsafe fn schema_complexContent(
     mut sdl: sdlPtr,
     mut tns: xmlAttrPtr,
     mut compCont: xmlNodePtr,
@@ -6842,7 +6842,7 @@ unsafe extern "C" fn schema_complexContent(
     }
     return TRUE;
 }
-unsafe extern "C" fn schema_complexType(
+unsafe fn schema_complexType(
     mut sdl: sdlPtr,
     mut tns: xmlAttrPtr,
     mut compType: xmlNodePtr,
@@ -7369,7 +7369,7 @@ unsafe extern "C" fn schema_complexType(
     }
     return TRUE;
 }
-unsafe extern "C" fn schema_element(
+unsafe fn schema_element(
     mut sdl: sdlPtr,
     mut tns: xmlAttrPtr,
     mut element: xmlNodePtr,
@@ -8226,7 +8226,7 @@ unsafe extern "C" fn schema_element(
     }
     return TRUE;
 }
-unsafe extern "C" fn schema_attribute(
+unsafe fn schema_attribute(
     mut sdl: sdlPtr,
     mut tns: xmlAttrPtr,
     mut attrType: xmlNodePtr,
@@ -9674,7 +9674,7 @@ unsafe extern "C" fn schema_attribute(
     }
     return TRUE;
 }
-unsafe extern "C" fn schema_attributeGroup(
+unsafe fn schema_attributeGroup(
     mut sdl: sdlPtr,
     mut tns: xmlAttrPtr,
     mut attrGroup: xmlNodePtr,
@@ -10275,7 +10275,7 @@ unsafe extern "C" fn copy_extra_attribute(mut zv: *mut zval) {
         (*new_attr).val = _estrdup((*new_attr).val);
     }
 }
-unsafe extern "C" fn schema_find_by_ref(
+unsafe fn schema_find_by_ref(
     mut ht: *mut HashTable,
     mut ref_0: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_void {
@@ -10296,7 +10296,7 @@ unsafe extern "C" fn schema_find_by_ref(
     }
     return NULL_1;
 }
-unsafe extern "C" fn schema_attribute_fixup(
+unsafe fn schema_attribute_fixup(
     mut ctx: *mut sdlCtx,
     mut attr: sdlAttributePtr,
 ) {
@@ -10491,7 +10491,7 @@ unsafe extern "C" fn schema_attribute_fixup(
         (*attr).ref_0 = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
 }
-unsafe extern "C" fn schema_attributegroup_fixup(
+unsafe fn schema_attributegroup_fixup(
     mut ctx: *mut sdlCtx,
     mut attr: sdlAttributePtr,
     mut ht: *mut HashTable,
@@ -10878,7 +10878,7 @@ unsafe extern "C" fn schema_attributegroup_fixup(
         (*attr).ref_0 = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
 }
-unsafe extern "C" fn schema_content_model_fixup(
+unsafe fn schema_content_model_fixup(
     mut ctx: *mut sdlCtx,
     mut model: sdlContentModelPtr,
 ) {
@@ -10999,7 +10999,7 @@ unsafe extern "C" fn schema_content_model_fixup(
         _ => {}
     };
 }
-unsafe extern "C" fn schema_type_fixup(mut ctx: *mut sdlCtx, mut type_0: sdlTypePtr) {
+unsafe fn schema_type_fixup(mut ctx: *mut sdlCtx, mut type_0: sdlTypePtr) {
     let mut tmp: sdlTypePtr = ::core::ptr::null_mut::<_sdlType>();
     let mut attr: sdlAttributePtr = ::core::ptr::null_mut::<_sdlAttribute>();
     zend_hash_index_add_ptr(
@@ -11262,7 +11262,7 @@ pub unsafe extern "C" fn delete_model(mut zv: *mut zval) {
     }
     _efree(tmp as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn delete_model_persistent_int(mut tmp: sdlContentModelPtr) {
+unsafe fn delete_model_persistent_int(mut tmp: sdlContentModelPtr) {
     match (*tmp).kind as ::core::ffi::c_uint {
         1 | 2 | 3 => {
             zend_hash_destroy((*tmp).u.content);

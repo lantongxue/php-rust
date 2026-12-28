@@ -1183,7 +1183,7 @@ static mut address_info_object_handlers: zend_object_handlers = _zend_object_han
     get_properties_for: None,
 };
 #[inline]
-unsafe extern "C" fn address_info_from_obj(
+unsafe fn address_info_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut php_addrinfo {
     return (obj as *mut ::core::ffi::c_char)
@@ -1275,7 +1275,7 @@ pub static mut sockets_module_entry: zend_module_entry = unsafe {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-unsafe extern "C" fn php_open_listen_sock(
+unsafe fn php_open_listen_sock(
     mut sock: *mut php_socket,
     mut port: ::core::ffi::c_ushort,
     mut backlog: ::core::ffi::c_int,
@@ -1372,7 +1372,7 @@ unsafe extern "C" fn php_open_listen_sock(
     }
     return true;
 }
-unsafe extern "C" fn php_accept_connect(
+unsafe fn php_accept_connect(
     mut in_sock: *mut php_socket,
     mut out_sock: *mut php_socket,
     mut la: *mut sockaddr,
@@ -1410,7 +1410,7 @@ unsafe extern "C" fn php_accept_connect(
     (*out_sock).type_0 = (*la).sa_family as ::core::ffi::c_int;
     return true;
 }
-unsafe extern "C" fn php_read(
+unsafe fn php_read(
     mut sock: *mut php_socket,
     mut buf: *mut ::core::ffi::c_void,
     mut maxlen: size_t,
@@ -1583,7 +1583,7 @@ pub unsafe extern "C" fn zm_deactivate_sockets(
     sockets_globals.last_error = 0 as ::core::ffi::c_int;
     return SUCCESS;
 }
-unsafe extern "C" fn php_sock_array_to_fd_set(
+unsafe fn php_sock_array_to_fd_set(
     mut arg_num: uint32_t,
     mut sock_array: *mut zval,
     mut fds: *mut fd_set,
@@ -1653,7 +1653,7 @@ unsafe extern "C" fn php_sock_array_to_fd_set(
     }
     return num;
 }
-unsafe extern "C" fn php_sock_array_from_fd_set(
+unsafe fn php_sock_array_from_fd_set(
     mut sock_array: *mut zval,
     mut fds: *mut fd_set,
 ) {
@@ -11339,7 +11339,7 @@ pub const SKF_AD_OFF: ::core::ffi::c_int = -(0x1000 as ::core::ffi::c_int);
 pub const SKF_AD_QUEUE: uint32_t = 24 as uint32_t;
 pub const SKF_AD_CPU: uint32_t = 36 as uint32_t;
 #[inline]
-unsafe extern "C" fn _php_check_fd_setsize(
+unsafe fn _php_check_fd_setsize(
     mut max_fd: *mut php_socket_t,
     mut setsize: ::core::ffi::c_int,
 ) -> bool {
@@ -11616,7 +11616,7 @@ pub static mut ext_functions: [zend_function_entry; 38] = [_zend_function_entry 
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 38];
-unsafe extern "C" fn register_sockets_symbols(mut module_number: ::core::ffi::c_int) {
+unsafe fn register_sockets_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_long_constant(
         b"AF_UNIX\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
@@ -13562,7 +13562,7 @@ unsafe extern "C" fn register_sockets_symbols(mut module_number: ::core::ffi::c_
         module_number,
     );
 }
-unsafe extern "C" fn register_class_Socket() -> *mut zend_class_entry {
+unsafe fn register_class_Socket() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -13722,7 +13722,7 @@ unsafe extern "C" fn register_class_Socket() -> *mut zend_class_entry {
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_AddressInfo() -> *mut zend_class_entry {
+unsafe fn register_class_AddressInfo() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),

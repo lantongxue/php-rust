@@ -554,7 +554,7 @@ use php_zend_helpers::zend_parse_arg_str;
 use php_zend_helpers::zend_parse_arg_zval_deref;
 
 #[inline(always)]
-unsafe extern "C" fn zend_parse_arg_obj_or_str(
+unsafe fn zend_parse_arg_obj_or_str(
     mut arg: *mut zval,
     mut destination_object: *mut *mut zend_object,
     mut base_ce: *mut zend_class_entry,
@@ -849,7 +849,7 @@ static mut ini_entries: [zend_ini_entry_def; 6] = [_zend_ini_entry_def {
     name_length: 0,
     modifiable: 0,
 }; 6];
-unsafe extern "C" fn php_assert_init_globals(mut assert_globals_p: *mut zend_assert_globals) {
+unsafe fn php_assert_init_globals(mut assert_globals_p: *mut zend_assert_globals) {
     (*assert_globals_p).callback.u1.type_info = IS_UNDEF as uint32_t;
     (*assert_globals_p).cb = ::core::ptr::null_mut::<::core::ffi::c_char>();
 }

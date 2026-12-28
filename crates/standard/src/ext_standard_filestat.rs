@@ -708,7 +708,7 @@ pub const PHP_STREAM_URL_STAT_LINK: ::core::ffi::c_int = 1 as ::core::ffi::c_int
 pub const PHP_STREAM_URL_STAT_QUIET: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const PHP_STREAM_URL_STAT_IGNORE_OPEN_BASEDIR: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn php_is_stream_path(mut filename: *const ::core::ffi::c_char) -> bool {
+unsafe fn php_is_stream_path(mut filename: *const ::core::ffi::c_char) -> bool {
     let mut p: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     p = filename;
     while *p as ::core::ffi::c_int >= 'a' as i32 && *p as ::core::ffi::c_int <= 'z' as i32
@@ -756,7 +756,7 @@ pub unsafe extern "C" fn zm_deactivate_filestat(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn php_disk_total_space(
+unsafe fn php_disk_total_space(
     mut path: *mut ::core::ffi::c_char,
     mut space: *mut ::core::ffi::c_double,
 ) -> zend_result {
@@ -886,7 +886,7 @@ pub unsafe extern "C" fn zif_disk_total_space(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-unsafe extern "C" fn php_disk_free_space(
+unsafe fn php_disk_free_space(
     mut path: *mut ::core::ffi::c_char,
     mut space: *mut ::core::ffi::c_double,
 ) -> zend_result {
@@ -1028,7 +1028,7 @@ pub unsafe extern "C" fn php_get_gid_by_name(
     *gid = (*gr).gr_gid as gid_t;
     return SUCCESS;
 }
-unsafe extern "C" fn php_do_chgrp(
+unsafe fn php_do_chgrp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut do_lchgrp: ::core::ffi::c_int,
@@ -1270,7 +1270,7 @@ pub unsafe extern "C" fn php_get_uid_by_name(
     *uid = (*pw).pw_uid as uid_t;
     return SUCCESS;
 }
-unsafe extern "C" fn php_do_chown(
+unsafe fn php_do_chown(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut do_lchown: ::core::ffi::c_int,

@@ -581,7 +581,7 @@ use php_zend_helpers::zend_string_copy;
 use php_zend_helpers::zend_string_safe_frealloc;
 
 #[inline(always)]
-unsafe extern "C" fn zend_string_safe_realloc(
+unsafe fn zend_string_safe_realloc(
     mut s: *mut zend_string,
     mut n: size_t,
     mut m: size_t,
@@ -620,7 +620,7 @@ unsafe extern "C" fn zend_safe_addmult(
     }
     return ret;
 }
-unsafe extern "C" fn get_default_charset() -> *mut ::core::ffi::c_char {
+unsafe fn get_default_charset() -> *mut ::core::ffi::c_char {
     if php_zend_type_core::ptr_is_present(core_globals.internal_encoding.is_null())
         && *core_globals
             .internal_encoding
@@ -1158,7 +1158,7 @@ pub unsafe extern "C" fn php_next_utf8_char(
 ) -> ::core::ffi::c_uint {
     return get_next_char(cs_utf_8, str, str_len, cursor, status);
 }
-unsafe extern "C" fn determine_charset(
+unsafe fn determine_charset(
     mut charset_hint: *const ::core::ffi::c_char,
     mut quiet: bool,
 ) -> entity_charset {
@@ -1193,7 +1193,7 @@ unsafe extern "C" fn determine_charset(
     return cs_utf_8;
 }
 #[inline]
-unsafe extern "C" fn php_utf32_utf8(
+unsafe fn php_utf32_utf8(
     mut buf: *mut ::core::ffi::c_uchar,
     mut k: ::core::ffi::c_uint,
 ) -> size_t {
@@ -1232,7 +1232,7 @@ unsafe extern "C" fn php_utf32_utf8(
     return retval;
 }
 #[inline]
-unsafe extern "C" fn unimap_bsearch(
+unsafe fn unimap_bsearch(
     mut table: *const uni_to_enc,
     mut code_key_a: ::core::ffi::c_uint,
     mut num: size_t,
@@ -1259,7 +1259,7 @@ unsafe extern "C" fn unimap_bsearch(
     return 0 as ::core::ffi::c_uchar;
 }
 #[inline]
-unsafe extern "C" fn map_from_unicode(
+unsafe fn map_from_unicode(
     mut code: ::core::ffi::c_uint,
     mut charset: entity_charset,
     mut res: *mut ::core::ffi::c_uint,
@@ -1406,7 +1406,7 @@ unsafe extern "C" fn map_from_unicode(
     return SUCCESS;
 }
 #[inline]
-unsafe extern "C" fn map_to_unicode(
+unsafe fn map_to_unicode(
     mut code: ::core::ffi::c_uint,
     mut table: *const enc_to_uni,
     mut res: *mut ::core::ffi::c_uint,
@@ -1488,7 +1488,7 @@ extern "C" fn numeric_entity_is_allowed(
     };
 }
 #[inline]
-unsafe extern "C" fn process_numeric_entity(
+unsafe fn process_numeric_entity(
     mut buf: *mut *const ::core::ffi::c_char,
     mut code_point: *mut ::core::ffi::c_uint,
 ) -> zend_result {
@@ -1536,7 +1536,7 @@ unsafe extern "C" fn process_numeric_entity(
     return SUCCESS;
 }
 #[inline]
-unsafe extern "C" fn process_named_entity_html(
+unsafe fn process_named_entity_html(
     mut buf: *mut *const ::core::ffi::c_char,
     mut start: *mut *const ::core::ffi::c_char,
     mut length: *mut size_t,
@@ -1557,7 +1557,7 @@ unsafe extern "C" fn process_named_entity_html(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn resolve_named_entity_html(
+unsafe fn resolve_named_entity_html(
     mut start: *const ::core::ffi::c_char,
     mut length: size_t,
     mut ht: *const entity_ht,
@@ -1588,7 +1588,7 @@ unsafe extern "C" fn resolve_named_entity_html(
     return FAILURE;
 }
 #[inline]
-unsafe extern "C" fn write_octet_sequence(
+unsafe fn write_octet_sequence(
     mut buf: *mut ::core::ffi::c_uchar,
     mut charset: entity_charset,
     mut code: ::core::ffi::c_uint,
@@ -1610,7 +1610,7 @@ unsafe extern "C" fn write_octet_sequence(
         _ => return 0 as size_t,
     };
 }
-unsafe extern "C" fn traverse_for_entities(
+unsafe fn traverse_for_entities(
     mut input: *const zend_string,
     mut output: *mut zend_string,
     all: ::core::ffi::c_int,
@@ -1943,7 +1943,7 @@ pub unsafe extern "C" fn php_escape_html_entities(
     );
 }
 #[inline]
-unsafe extern "C" fn find_entity_for_char(
+unsafe fn find_entity_for_char(
     mut k: ::core::ffi::c_uint,
     mut charset: entity_charset,
     mut table: *const entity_stage1_row,
@@ -2017,7 +2017,7 @@ unsafe extern "C" fn find_entity_for_char(
     };
 }
 #[inline]
-unsafe extern "C" fn find_entity_for_char_basic(
+unsafe fn find_entity_for_char_basic(
     mut k: ::core::ffi::c_uint,
     mut table: *const entity_stage3_row,
     mut entity: *mut *const ::core::ffi::c_uchar,
@@ -2404,7 +2404,7 @@ pub unsafe extern "C" fn php_escape_html_entities_ex(
     (*replaced).len = len;
     return replaced;
 }
-unsafe extern "C" fn php_html_entities(
+unsafe fn php_html_entities(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut all: ::core::ffi::c_int,
@@ -2911,7 +2911,7 @@ pub unsafe extern "C" fn zif_htmlentities(
     php_html_entities(execute_data, return_value, 1 as ::core::ffi::c_int);
 }
 #[inline]
-unsafe extern "C" fn write_s3row_data(
+unsafe fn write_s3row_data(
     mut r: *const entity_stage3_row,
     mut orig_cp: ::core::ffi::c_uint,
     mut charset: entity_charset,

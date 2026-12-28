@@ -521,7 +521,7 @@ unsafe extern "C" fn ancillary_registery_free_elem(mut el: *mut zval) {
         _efree((*el).value.ptr);
     };
 }
-unsafe extern "C" fn init_ancillary_registry() {
+unsafe fn init_ancillary_registry() {
     let mut entry: ancillary_reg_entry = ancillary_reg_entry {
         size: 0,
         var_el_size: 0,
@@ -644,7 +644,7 @@ unsafe extern "C" fn init_ancillary_registry() {
         ::core::mem::size_of::<ancillary_reg_entry>() as size_t,
     );
 }
-unsafe extern "C" fn destroy_ancillary_registry() {
+unsafe fn destroy_ancillary_registry() {
     if php_zend_type_core::value_is_nonzero(ancillary_registry.initialized) {
         zend_hash_destroy(&raw mut ancillary_registry.ht);
         ancillary_registry.initialized = 0 as ::core::ffi::c_int;

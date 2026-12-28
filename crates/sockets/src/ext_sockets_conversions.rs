@@ -585,7 +585,7 @@ use php_zend_helpers::zend_hash_num_elements;
 use php_zend_helpers::_zend_handle_numeric_str;
 
 #[inline(always)]
-unsafe extern "C" fn zend_symtable_str_update(
+unsafe fn zend_symtable_str_update(
     mut ht: *mut HashTable,
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
@@ -624,7 +624,7 @@ pub const AF_UNIX: ::core::ffi::c_int = PF_UNIX;
 pub const AF_INET: ::core::ffi::c_int = PF_INET;
 pub const AF_INET6: ::core::ffi::c_int = PF_INET6;
 #[inline]
-unsafe extern "C" fn __cmsg_nxthdr(
+unsafe fn __cmsg_nxthdr(
     mut __mhdr: *mut msghdr,
     mut __cmsg: *mut cmsghdr,
 ) -> *mut cmsghdr {
@@ -683,7 +683,7 @@ pub static mut empty_key_value_list: [key_value; 1] = [
         value: ::core::ptr::null::<::core::ffi::c_void>() as *mut ::core::ffi::c_void,
     },
 ];
-unsafe extern "C" fn param_get_bool(
+unsafe fn param_get_bool(
     mut ctx: *mut ::core::ffi::c_void,
     mut key: *const ::core::ffi::c_char,
     mut def: ::core::ffi::c_int,
@@ -696,7 +696,7 @@ unsafe extern "C" fn param_get_bool(
     if php_zend_type_core::ptr_is_present(elem.is_null()) { return *elem } else { return def };
 }
 #[inline]
-unsafe extern "C" fn accounted_emalloc(
+unsafe fn accounted_emalloc(
     mut alloc_size: size_t,
     mut ctx: *mut ser_context,
 ) -> *mut ::core::ffi::c_void {
@@ -776,7 +776,7 @@ unsafe extern "C" fn accounted_emalloc(
     return ret;
 }
 #[inline]
-unsafe extern "C" fn accounted_ecalloc(
+unsafe fn accounted_ecalloc(
     mut nmemb: size_t,
     mut alloc_size: size_t,
     mut ctx: *mut ser_context,
@@ -789,7 +789,7 @@ unsafe extern "C" fn accounted_ecalloc(
     return ret;
 }
 #[inline]
-unsafe extern "C" fn accounted_safe_ecalloc(
+unsafe fn accounted_safe_ecalloc(
     mut nmemb: size_t,
     mut alloc_size: size_t,
     mut offset: size_t,
@@ -803,7 +803,7 @@ unsafe extern "C" fn accounted_safe_ecalloc(
     );
     return ret;
 }
-unsafe extern "C" fn do_from_to_zval_err(
+unsafe fn do_from_to_zval_err(
     mut err: *mut err_s,
     mut keys: *mut zend_llist,
     mut what_conv: *const ::core::ffi::c_char,
@@ -916,7 +916,7 @@ pub unsafe extern "C" fn allocations_dispose(mut allocations: *mut *mut zend_lli
     _efree(*allocations as *mut ::core::ffi::c_void);
     *allocations = ::core::ptr::null_mut::<zend_llist>();
 }
-unsafe extern "C" fn from_array_iterate(
+unsafe fn from_array_iterate(
     mut arr: *const zval,
     mut func: php_zend_layout::OptExternFn4<*mut zval, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void, *mut ser_context, ()>,
     mut args: *mut *mut ::core::ffi::c_void,
@@ -973,7 +973,7 @@ unsafe extern "C" fn from_array_iterate(
     }
     return i.wrapping_sub(1 as ::core::ffi::c_uint);
 }
-unsafe extern "C" fn from_zval_write_aggregation(
+unsafe fn from_zval_write_aggregation(
     mut container: *const zval,
     mut structure: *mut ::core::ffi::c_char,
     mut descriptors: *const field_descriptor,
@@ -1027,7 +1027,7 @@ unsafe extern "C" fn from_zval_write_aggregation(
         descr = descr.offset(1);
     }
 }
-unsafe extern "C" fn to_zval_read_aggregation(
+unsafe fn to_zval_read_aggregation(
     mut structure: *const ::core::ffi::c_char,
     mut zarr: *mut zval,
     mut descriptors: *const field_descriptor,
@@ -1072,7 +1072,7 @@ unsafe extern "C" fn to_zval_read_aggregation(
         }
     }
 }
-unsafe extern "C" fn from_zval_integer_common(
+unsafe fn from_zval_integer_common(
     mut arr_value: *const zval,
     mut ctx: *mut ser_context,
 ) -> zend_long {
@@ -1599,7 +1599,7 @@ static mut descriptors_sockaddr_in: [field_descriptor; 4] = {
         },
     ]
 };
-unsafe extern "C" fn from_zval_write_sockaddr_in(
+unsafe fn from_zval_write_sockaddr_in(
     mut container: *const zval,
     mut sockaddr: *mut ::core::ffi::c_char,
     mut ctx: *mut ser_context,
@@ -1611,7 +1611,7 @@ unsafe extern "C" fn from_zval_write_sockaddr_in(
         ctx,
     );
 }
-unsafe extern "C" fn to_zval_read_sockaddr_in(
+unsafe fn to_zval_read_sockaddr_in(
     mut data: *const ::core::ffi::c_char,
     mut zv: *mut zval,
     mut ctx: *mut res_context,
@@ -1797,7 +1797,7 @@ static mut descriptors_sockaddr_in6: [field_descriptor; 6] = {
         },
     ]
 };
-unsafe extern "C" fn from_zval_write_sockaddr_in6(
+unsafe fn from_zval_write_sockaddr_in6(
     mut container: *const zval,
     mut sockaddr6: *mut ::core::ffi::c_char,
     mut ctx: *mut ser_context,
@@ -1809,7 +1809,7 @@ unsafe extern "C" fn from_zval_write_sockaddr_in6(
         ctx,
     );
 }
-unsafe extern "C" fn to_zval_read_sockaddr_in6(
+unsafe fn to_zval_read_sockaddr_in6(
     mut data: *const ::core::ffi::c_char,
     mut zv: *mut zval,
     mut ctx: *mut res_context,
@@ -1933,7 +1933,7 @@ static mut descriptors_sockaddr_un: [field_descriptor; 3] = {
         },
     ]
 };
-unsafe extern "C" fn from_zval_write_sockaddr_un(
+unsafe fn from_zval_write_sockaddr_un(
     mut container: *const zval,
     mut sockaddr: *mut ::core::ffi::c_char,
     mut ctx: *mut ser_context,
@@ -1945,7 +1945,7 @@ unsafe extern "C" fn from_zval_write_sockaddr_un(
         ctx,
     );
 }
-unsafe extern "C" fn to_zval_read_sockaddr_un(
+unsafe fn to_zval_read_sockaddr_un(
     mut data: *const ::core::ffi::c_char,
     mut zv: *mut zval,
     mut ctx: *mut res_context,
@@ -1957,7 +1957,7 @@ unsafe extern "C" fn to_zval_read_sockaddr_un(
         ctx,
     );
 }
-unsafe extern "C" fn from_zval_write_sockaddr_aux(
+unsafe fn from_zval_write_sockaddr_aux(
     mut container: *const zval,
     mut sockaddr_ptr: *mut *mut sockaddr,
     mut sockaddr_len: *mut socklen_t,
@@ -2109,7 +2109,7 @@ unsafe extern "C" fn from_zval_write_sockaddr_aux(
         }
     };
 }
-unsafe extern "C" fn to_zval_read_sockaddr_aux(
+unsafe fn to_zval_read_sockaddr_aux(
     mut sockaddr_c: *const ::core::ffi::c_char,
     mut zv: *mut zval,
     mut ctx: *mut res_context,
@@ -2151,7 +2151,7 @@ unsafe extern "C" fn to_zval_read_sockaddr_aux(
         }
     };
 }
-unsafe extern "C" fn from_zval_write_control(
+unsafe fn from_zval_write_control(
     mut arr: *const zval,
     mut control_buf: *mut *mut ::core::ffi::c_void,
     mut alloc: *mut zend_llist_element,
@@ -2534,7 +2534,7 @@ unsafe extern "C" fn to_zval_read_cmsg_data(
             .wrapping_sub(1 as size_t),
     );
 }
-unsafe extern "C" fn to_zval_read_control(
+unsafe fn to_zval_read_control(
     mut cmsghdr_c: *const ::core::ffi::c_char,
     mut zv: *mut zval,
     mut ctx: *mut res_context,

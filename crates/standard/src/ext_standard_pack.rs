@@ -542,7 +542,7 @@ use php_zend_helpers::try_convert_to_string;
 use php_zend_helpers::zend_print_ulong_to_buf;
 
 pub const MACHINE_LITTLE_ENDIAN: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-unsafe extern "C" fn php_pack(
+unsafe fn php_pack(
     mut val: *const zval,
     mut size: size_t,
     mut endianness: php_pack_endianness,

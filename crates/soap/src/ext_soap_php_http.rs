@@ -938,7 +938,7 @@ pub unsafe extern "C" fn basic_authentication(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn http_context_add_header(
+unsafe fn http_context_add_header(
     mut s: *const ::core::ffi::c_char,
     mut has_authorization: bool,
     mut has_proxy_authorization: bool,
@@ -1151,7 +1151,7 @@ pub unsafe extern "C" fn http_context_headers(
         }
     }
 }
-unsafe extern "C" fn http_connect(
+unsafe fn http_connect(
     mut this_ptr: *mut zval,
     mut uri: *mut php_uri,
     mut use_ssl: ::core::ffi::c_int,
@@ -1403,7 +1403,7 @@ unsafe extern "C" fn http_connect(
     executor_globals.error_reporting = old_error_reporting;
     return stream;
 }
-unsafe extern "C" fn in_domain(
+unsafe fn in_domain(
     mut host: *const zend_string,
     mut domain: *const zend_string,
 ) -> bool {
@@ -4166,7 +4166,7 @@ pub unsafe extern "C" fn make_http_soap_request(
     }
     return TRUE;
 }
-unsafe extern "C" fn get_http_header_value_nodup(
+unsafe fn get_http_header_value_nodup(
     mut headers: *mut ::core::ffi::c_char,
     mut type_0: *mut ::core::ffi::c_char,
     mut len: *mut size_t,
@@ -4224,7 +4224,7 @@ unsafe extern "C" fn get_http_header_value_nodup(
     }
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
-unsafe extern "C" fn get_http_header_value(
+unsafe fn get_http_header_value(
     mut headers: *mut ::core::ffi::c_char,
     mut type_0: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
@@ -4238,7 +4238,7 @@ unsafe extern "C" fn get_http_header_value(
     }
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
-unsafe extern "C" fn get_http_body(
+unsafe fn get_http_body(
     mut stream: *mut php_stream,
     mut close: ::core::ffi::c_int,
     mut headers: *mut ::core::ffi::c_char,
@@ -4508,7 +4508,7 @@ unsafe extern "C" fn get_http_body(
     (*http_buf).len = http_buf_size;
     return http_buf;
 }
-unsafe extern "C" fn get_http_headers(mut stream: *mut php_stream) -> *mut zend_string {
+unsafe fn get_http_headers(mut stream: *mut php_stream) -> *mut zend_string {
     let mut tmp_response: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,

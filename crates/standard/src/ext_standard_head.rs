@@ -1021,7 +1021,7 @@ pub unsafe extern "C" fn php_setcookie(
     zend_string_release(buf.s as *mut zend_string);
     return result;
 }
-unsafe extern "C" fn php_head_parse_cookie_options_array(
+unsafe fn php_head_parse_cookie_options_array(
     mut options: *mut HashTable,
     mut expires: *mut zend_long,
     mut path: *mut *mut zend_string,
@@ -1183,7 +1183,7 @@ unsafe extern "C" fn php_head_parse_cookie_options_array(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn php_setcookie_common(
+unsafe fn php_setcookie_common(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut is_raw: bool,

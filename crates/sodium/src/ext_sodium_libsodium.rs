@@ -1071,7 +1071,7 @@ static mut sodium_exception_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
 #[inline(always)]
-unsafe extern "C" fn zend_string_checked_alloc(
+unsafe fn zend_string_checked_alloc(
     mut len: size_t,
     mut persistent: ::core::ffi::c_int,
 ) -> *mut zend_string {
@@ -1145,7 +1145,7 @@ pub static mut sodium_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-unsafe extern "C" fn sodium_remove_param_values_from_backtrace(
+unsafe fn sodium_remove_param_values_from_backtrace(
     mut obj: *mut zend_object,
 ) {
     let mut rv: zval = _zval_struct {
@@ -1210,7 +1210,7 @@ unsafe extern "C" fn sodium_exception_create_object(
     sodium_remove_param_values_from_backtrace(obj);
     return obj;
 }
-unsafe extern "C" fn sodium_separate_string(mut zv: *mut zval) {
+unsafe fn sodium_separate_string(mut zv: *mut zval) {
     if !(php_zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_nonzero())
         || zval_refcount_p(zv) > 1 as uint32_t
     {
@@ -9115,7 +9115,7 @@ pub static mut ext_functions: [zend_function_entry; 105] = [_zend_function_entry
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 105];
-unsafe extern "C" fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
+unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_string_constant(
         b"SODIUM_LIBRARY_VERSION\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
@@ -10948,7 +10948,7 @@ unsafe extern "C" fn register_libsodium_symbols(mut module_number: ::core::ffi::
         0 as uint32_t,
     );
 }
-unsafe extern "C" fn register_class_SodiumException(
+unsafe fn register_class_SodiumException(
     mut class_entry_Exception: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {

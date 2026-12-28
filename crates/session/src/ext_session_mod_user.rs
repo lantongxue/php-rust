@@ -383,7 +383,7 @@ pub static mut ps_mod_user: ps_module = {
         ),
     }
 };
-unsafe extern "C" fn ps_call_handler(
+unsafe fn ps_call_handler(
     mut func: *mut zval,
     mut argc: ::core::ffi::c_int,
     mut argv: *mut zval,
@@ -423,7 +423,7 @@ unsafe extern "C" fn ps_call_handler(
         i += 1;
     }
 }
-unsafe extern "C" fn verify_bool_return_type_userland_calls(
+unsafe fn verify_bool_return_type_userland_calls(
     mut value: *const zval,
 ) -> zend_result {
     if zval_get_type(value) as ::core::ffi::c_int == IS_UNDEF {

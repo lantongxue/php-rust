@@ -611,17 +611,17 @@ unsafe fn mail_string_slice<'a>(str: *const zend_string) -> &'a [u8] {
         ::core::slice::from_raw_parts(&raw const (*str).val as *const u8, (*str).len)
     }
 }
-unsafe extern "C" fn php_mail_build_headers_check_field_value(
+unsafe fn php_mail_build_headers_check_field_value(
     mut val: *mut zval,
 ) -> php_mail_header_value_error_type {
     crate::mail_core::check_header_field_value(mail_string_slice((*val).value.str_0))
         as php_mail_header_value_error_type
 }
-unsafe extern "C" fn php_mail_build_headers_check_field_name(mut key: *mut zend_string) -> bool {
+unsafe fn php_mail_build_headers_check_field_name(mut key: *mut zend_string) -> bool {
     // C returns FAILURE(!=0) for an invalid name, SUCCESS(==0) for valid
     !crate::mail_core::check_header_field_name(mail_string_slice(key))
 }
-unsafe extern "C" fn php_mail_build_headers_elem(
+unsafe fn php_mail_build_headers_elem(
     mut s: *mut smart_str,
     mut key: *mut zend_string,
     mut val: *mut zval,
@@ -712,7 +712,7 @@ unsafe extern "C" fn php_mail_build_headers_elem(
         }
     };
 }
-unsafe extern "C" fn php_mail_build_headers_elems(
+unsafe fn php_mail_build_headers_elems(
     mut s: *mut smart_str,
     mut key: *mut zend_string,
     mut val: *mut zval,
@@ -1680,21 +1680,21 @@ pub unsafe extern "C" fn zif_mail(
         _efree(subject_r as *mut ::core::ffi::c_void);
     }
 }
-unsafe extern "C" fn php_mail_log_crlf_to_spaces(mut message: *mut ::core::ffi::c_char) {
+unsafe fn php_mail_log_crlf_to_spaces(mut message: *mut ::core::ffi::c_char) {
     let len = strlen(message as *const ::core::ffi::c_char);
     if php_zend_type_core::value_is_positive(len) {
         let bytes = ::core::slice::from_raw_parts_mut(message as *mut u8, len);
         crate::mail_core::crlf_to_spaces(bytes);
     }
 }
-unsafe extern "C" fn php_mail_log_to_syslog(mut message: *mut ::core::ffi::c_char) {
+unsafe fn php_mail_log_to_syslog(mut message: *mut ::core::ffi::c_char) {
     php_syslog(
         LOG_NOTICE,
         b"%s\0" as *const u8 as *const ::core::ffi::c_char,
         message,
     );
 }
-unsafe extern "C" fn php_mail_log_to_file(
+unsafe fn php_mail_log_to_file(
     mut filename: *mut ::core::ffi::c_char,
     mut message: *mut ::core::ffi::c_char,
     mut message_size: size_t,

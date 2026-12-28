@@ -657,7 +657,7 @@ use php_zend_helpers::smart_str_append;
 
 use php_zend_helpers::smart_str_appendc;
 
-unsafe extern "C" fn php_url_encode_scalar(
+unsafe fn php_url_encode_scalar(
     mut scalar: *mut zval,
     mut form_str: *mut smart_str,
     mut encoding_type: ::core::ffi::c_int,
@@ -749,7 +749,7 @@ unsafe extern "C" fn php_url_encode_scalar(
     }
 }
 #[inline(always)]
-unsafe extern "C" fn php_url_check_stack_limit() -> bool {
+unsafe fn php_url_check_stack_limit() -> bool {
     return zend_call_stack_overflowed(executor_globals.stack_limit);
 }
 #[no_mangle]
@@ -1321,7 +1321,7 @@ pub unsafe extern "C" fn zif_http_build_query(
             IS_STRING_EX
         }) as uint32_t;
 }
-unsafe extern "C" fn cache_request_parse_body_option(
+unsafe fn cache_request_parse_body_option(
     mut options: *mut HashTable,
     mut option: *mut zval,
     mut cache_offset: ::core::ffi::c_int,
@@ -1363,7 +1363,7 @@ unsafe extern "C" fn cache_request_parse_body_option(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn cache_request_parse_body_options(mut options: *mut HashTable) -> zend_result {
+unsafe fn cache_request_parse_body_options(mut options: *mut HashTable) -> zend_result {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut __ht: *const HashTable = options;

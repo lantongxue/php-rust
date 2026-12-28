@@ -443,7 +443,7 @@ use php_zend_helpers::zend_parse_arg_str;
 use php_zend_helpers::zend_parse_arg_string;
 
 #[inline(always)]
-unsafe extern "C" fn zend_parse_arg_obj_or_long(
+unsafe fn zend_parse_arg_obj_or_long(
     mut arg: *mut zval,
     mut dest_obj: *mut *mut zend_object,
     mut ce: *mut zend_class_entry,

@@ -1133,7 +1133,7 @@ unsafe extern "C" fn file_context_dtor(mut res: *mut zend_resource) {
     }
     php_stream_context_free(context);
 }
-unsafe extern "C" fn file_globals_ctor(mut file_globals_p: *mut php_file_globals) {
+unsafe fn file_globals_ctor(mut file_globals_p: *mut php_file_globals) {
     memset(
         file_globals_p as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -1141,7 +1141,7 @@ unsafe extern "C" fn file_globals_ctor(mut file_globals_p: *mut php_file_globals
     );
     (*file_globals_p).def_chunk_size = PHP_SOCK_CHUNK_SIZE as size_t;
 }
-unsafe extern "C" fn file_globals_dtor(mut file_globals_p: *mut php_file_globals) {
+unsafe fn file_globals_dtor(mut file_globals_p: *mut php_file_globals) {
     if php_zend_type_core::ptr_is_present((*file_globals_p).tmp_host_buf.is_null()) {
         free((*file_globals_p).tmp_host_buf as *mut ::core::ffi::c_void);
     }
@@ -7063,7 +7063,7 @@ pub unsafe extern "C" fn zif_fread(
             IS_STRING_EX
         }) as uint32_t;
 }
-unsafe extern "C" fn php_fgetcsv_lookup_trailing_spaces(
+unsafe fn php_fgetcsv_lookup_trailing_spaces(
     mut ptr: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> *const ::core::ffi::c_char {

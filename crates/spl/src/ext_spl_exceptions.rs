@@ -188,7 +188,7 @@ pub type zend_object_clone_obj_t = php_zend_layout::ZendObjectCloneObjT<zend_obj
 pub type zend_object_dtor_obj_t = php_zend_layout::NominalObjectDtorObj;
 pub type zend_object_free_obj_t = php_zend_layout::NominalObjectFreeObj;
 pub type zend_string_init_interned_func_t = php_zend_layout::ZendStringInitInternedFuncT<zend_string>;
-unsafe extern "C" fn register_class_LogicException(
+unsafe fn register_class_LogicException(
     mut class_entry_Exception: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -341,7 +341,7 @@ unsafe extern "C" fn register_class_LogicException(
         zend_register_internal_class_with_flags(&raw mut ce, class_entry_Exception, 0 as uint32_t);
     return class_entry;
 }
-unsafe extern "C" fn register_class_BadFunctionCallException(
+unsafe fn register_class_BadFunctionCallException(
     mut class_entry_LogicException: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -497,7 +497,7 @@ unsafe extern "C" fn register_class_BadFunctionCallException(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_BadMethodCallException(
+unsafe fn register_class_BadMethodCallException(
     mut class_entry_BadFunctionCallException: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -653,7 +653,7 @@ unsafe extern "C" fn register_class_BadMethodCallException(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_DomainException(
+unsafe fn register_class_DomainException(
     mut class_entry_LogicException: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -809,7 +809,7 @@ unsafe extern "C" fn register_class_DomainException(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_InvalidArgumentException(
+unsafe fn register_class_InvalidArgumentException(
     mut class_entry_LogicException: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -965,7 +965,7 @@ unsafe extern "C" fn register_class_InvalidArgumentException(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_LengthException(
+unsafe fn register_class_LengthException(
     mut class_entry_LogicException: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -1121,7 +1121,7 @@ unsafe extern "C" fn register_class_LengthException(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_OutOfRangeException(
+unsafe fn register_class_OutOfRangeException(
     mut class_entry_LogicException: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -1277,7 +1277,7 @@ unsafe extern "C" fn register_class_OutOfRangeException(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_RuntimeException(
+unsafe fn register_class_RuntimeException(
     mut class_entry_Exception: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -1430,7 +1430,7 @@ unsafe extern "C" fn register_class_RuntimeException(
         zend_register_internal_class_with_flags(&raw mut ce, class_entry_Exception, 0 as uint32_t);
     return class_entry;
 }
-unsafe extern "C" fn register_class_OutOfBoundsException(
+unsafe fn register_class_OutOfBoundsException(
     mut class_entry_RuntimeException: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -1586,7 +1586,7 @@ unsafe extern "C" fn register_class_OutOfBoundsException(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_OverflowException(
+unsafe fn register_class_OverflowException(
     mut class_entry_RuntimeException: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -1742,7 +1742,7 @@ unsafe extern "C" fn register_class_OverflowException(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_RangeException(
+unsafe fn register_class_RangeException(
     mut class_entry_RuntimeException: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -1898,7 +1898,7 @@ unsafe extern "C" fn register_class_RangeException(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_UnderflowException(
+unsafe fn register_class_UnderflowException(
     mut class_entry_RuntimeException: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -2054,7 +2054,7 @@ unsafe extern "C" fn register_class_UnderflowException(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_UnexpectedValueException(
+unsafe fn register_class_UnexpectedValueException(
     mut class_entry_RuntimeException: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {

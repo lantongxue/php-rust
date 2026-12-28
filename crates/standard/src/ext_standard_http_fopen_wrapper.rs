@@ -780,7 +780,7 @@ pub const HTTP_WRAPPER_HEADER_INIT: ::core::ffi::c_int = 1 as ::core::ffi::c_int
 pub const HTTP_WRAPPER_REDIRECTED: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const HTTP_WRAPPER_KEEP_METHOD: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const HTTP_WRAPPER_STRIP_AUTH: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
-unsafe extern "C" fn next_header_line(
+unsafe fn next_header_line(
     mut line: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
     while *line as ::core::ffi::c_int != '\0' as i32
@@ -798,7 +798,7 @@ unsafe extern "C" fn next_header_line(
     return line;
 }
 #[inline]
-unsafe extern "C" fn strip_header(
+unsafe fn strip_header(
     mut header_bag: *mut ::core::ffi::c_char,
     mut lc_header_bag: *mut ::core::ffi::c_char,
     mut lc_header_name: *const ::core::ffi::c_char,
@@ -855,7 +855,7 @@ unsafe extern "C" fn strip_header(
         }
     }
 }
-unsafe extern "C" fn check_has_header(
+unsafe fn check_has_header(
     mut headers: *const ::core::ffi::c_char,
     mut header: *const ::core::ffi::c_char,
 ) -> bool {
@@ -876,7 +876,7 @@ unsafe extern "C" fn check_has_header(
     }
     return false;
 }
-unsafe extern "C" fn php_stream_http_url_decode(
+unsafe fn php_stream_http_url_decode(
     mut component: *const zend_string,
 ) -> *mut zend_string {
     let mut decoded: *mut zend_string =
@@ -888,7 +888,7 @@ unsafe extern "C" fn php_stream_http_url_decode(
     );
     return decoded;
 }
-unsafe extern "C" fn php_stream_http_url_component_has_cntrl(
+unsafe fn php_stream_http_url_component_has_cntrl(
     mut component: *const zend_string,
 ) -> bool {
     if php_zend_type_core::ptr_is_absent(component.is_null()) {
@@ -914,7 +914,7 @@ unsafe extern "C" fn php_stream_http_url_component_has_cntrl(
     zend_string_efree(decoded as *mut zend_string);
     return has_cntrl;
 }
-unsafe extern "C" fn php_stream_handle_proxy_authorization_header(
+unsafe fn php_stream_handle_proxy_authorization_header(
     mut s: *const ::core::ffi::c_char,
     mut header: *mut smart_str,
 ) -> zend_result {
@@ -978,7 +978,7 @@ unsafe extern "C" fn php_stream_handle_proxy_authorization_header(
     }
     return FAILURE;
 }
-unsafe extern "C" fn php_stream_http_response_header_info_init(
+unsafe fn php_stream_http_response_header_info_init(
     mut header_info: *mut php_stream_http_response_header_info,
 ) {
     memset(
@@ -988,7 +988,7 @@ unsafe extern "C" fn php_stream_http_response_header_info_init(
     );
     (*header_info).follow_location = true;
 }
-unsafe extern "C" fn php_stream_http_response_header_trim(
+unsafe fn php_stream_http_response_header_trim(
     mut http_header_line: *mut ::core::ffi::c_char,
     mut http_header_line_length: *mut size_t,
 ) -> bool {
@@ -1020,7 +1020,7 @@ unsafe extern "C" fn php_stream_http_response_header_trim(
         http_header_line_end.offset_from(http_header_line) as ::core::ffi::c_long as size_t;
     return space_trim;
 }
-unsafe extern "C" fn php_stream_http_response_headers_parse(
+unsafe fn php_stream_http_response_headers_parse(
     mut wrapper: *mut php_stream_wrapper,
     mut stream: *mut php_stream,
     mut context: *mut php_stream_context,
@@ -1343,7 +1343,7 @@ unsafe extern "C" fn php_stream_http_response_headers_parse(
     }
     return php_zend_type_core::value_is_nonzero(false_0);
 }
-unsafe extern "C" fn php_stream_url_wrap_http_ex(
+unsafe fn php_stream_url_wrap_http_ex(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,

@@ -1081,7 +1081,7 @@ unsafe extern "C" fn spl_filesystem_from_obj(
         as *mut spl_filesystem_object;
 }
 #[inline]
-unsafe extern "C" fn spl_filesystem_object_to_iterator(
+unsafe fn spl_filesystem_object_to_iterator(
     mut obj: *mut spl_filesystem_object,
 ) -> *mut spl_filesystem_iterator {
     let mut it: *mut spl_filesystem_iterator = ::core::ptr::null_mut::<spl_filesystem_iterator>();
@@ -1094,12 +1094,12 @@ unsafe extern "C" fn spl_filesystem_object_to_iterator(
     return it;
 }
 #[inline]
-unsafe extern "C" fn spl_filesystem_iterator_to_object(
+unsafe fn spl_filesystem_iterator_to_object(
     mut it: *mut spl_filesystem_iterator,
 ) -> *mut spl_filesystem_object {
     return (*it).object as *mut spl_filesystem_object;
 }
-unsafe extern "C" fn spl_filesystem_file_free_line(mut intern: *mut spl_filesystem_object) {
+unsafe fn spl_filesystem_file_free_line(mut intern: *mut spl_filesystem_object) {
     if php_zend_type_core::ptr_is_present((*intern).u.file.current_line.is_null()) {
         zend_string_release_ex(
             (*intern).u.file.current_line as *mut zend_string,
@@ -1361,7 +1361,7 @@ unsafe extern "C" fn spl_filesystem_object_new(
     return &raw mut (*intern).std;
 }
 #[inline]
-unsafe extern "C" fn spl_intern_is_glob(mut intern: *const spl_filesystem_object) -> bool {
+unsafe fn spl_intern_is_glob(mut intern: *const spl_filesystem_object) -> bool {
     return php_zend_type_core::ptr_is_present((*intern).u.dir.dirp.is_null())
         && (*(*intern).u.dir.dirp).ops == &raw const php_glob_stream_ops;
 }
@@ -1386,7 +1386,7 @@ pub unsafe extern "C" fn spl_filesystem_object_get_path(
     }
     return zend_string_copy((*intern).path as *mut zend_string) as *mut zend_string;
 }
-unsafe extern "C" fn spl_filesystem_object_get_file_name(
+unsafe fn spl_filesystem_object_get_file_name(
     mut intern: *mut spl_filesystem_object,
 ) -> zend_result {
     if php_zend_type_core::ptr_is_present((*intern).file_name.is_null()) {
@@ -1437,7 +1437,7 @@ unsafe extern "C" fn spl_filesystem_object_get_file_name(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn spl_filesystem_dir_read(mut intern: *mut spl_filesystem_object) {
+unsafe fn spl_filesystem_dir_read(mut intern: *mut spl_filesystem_object) {
     if php_zend_type_core::ptr_is_present((*intern).file_name.is_null()) {
         zend_string_release((*intern).file_name as *mut zend_string);
         (*intern).file_name = ::core::ptr::null_mut::<zend_string>();
@@ -1450,11 +1450,11 @@ unsafe extern "C" fn spl_filesystem_dir_read(mut intern: *mut spl_filesystem_obj
     }
 }
 #[inline]
-unsafe extern "C" fn spl_filesystem_is_dot(mut d_name: *const ::core::ffi::c_char) -> bool {
+unsafe fn spl_filesystem_is_dot(mut d_name: *const ::core::ffi::c_char) -> bool {
     return strcmp(d_name, b".\0" as *const u8 as *const ::core::ffi::c_char) == 0
         || strcmp(d_name, b"..\0" as *const u8 as *const ::core::ffi::c_char) == 0;
 }
-unsafe extern "C" fn spl_filesystem_dir_open(
+unsafe fn spl_filesystem_dir_open(
     mut intern: *mut spl_filesystem_object,
     mut path: *mut zend_string,
 ) {
@@ -1511,7 +1511,7 @@ unsafe extern "C" fn spl_filesystem_dir_open(
         }
     };
 }
-unsafe extern "C" fn spl_filesystem_file_open(
+unsafe fn spl_filesystem_file_open(
     mut intern: *mut spl_filesystem_object,
     mut use_include_path: bool,
 ) -> zend_result {
@@ -1673,7 +1673,7 @@ unsafe extern "C" fn spl_filesystem_object_clone(
     }
     return new_object;
 }
-unsafe extern "C" fn spl_filesystem_info_set_filename(
+unsafe fn spl_filesystem_info_set_filename(
     mut intern: *mut spl_filesystem_object,
     mut path: *mut zend_string,
 ) {
@@ -1725,7 +1725,7 @@ unsafe extern "C" fn spl_filesystem_info_set_filename(
         false,
     ) as *mut zend_string;
 }
-unsafe extern "C" fn spl_filesystem_object_create_info(
+unsafe fn spl_filesystem_object_create_info(
     mut file_path: *mut zend_string,
     mut ce: *mut zend_class_entry,
     mut return_value: *mut zval,
@@ -1764,7 +1764,7 @@ unsafe extern "C" fn spl_filesystem_object_create_info(
     }
     return intern;
 }
-unsafe extern "C" fn spl_filesystem_object_create_type(
+unsafe fn spl_filesystem_object_create_type(
     mut num_args: ::core::ffi::c_int,
     mut source: *mut spl_filesystem_object,
     mut type_0: ::core::ffi::c_int,
@@ -1933,13 +1933,13 @@ unsafe extern "C" fn spl_filesystem_object_create_type(
     }
     return ::core::ptr::null_mut::<spl_filesystem_object>();
 }
-unsafe extern "C" fn spl_filesystem_is_invalid_or_dot(
+unsafe fn spl_filesystem_is_invalid_or_dot(
     mut d_name: *const ::core::ffi::c_char,
 ) -> bool {
     return *d_name.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '\0' as i32
         || php_zend_type_core::value_is_nonzero(spl_filesystem_is_dot(d_name) as ::core::ffi::c_int);
 }
-unsafe extern "C" fn spl_filesystem_object_get_pathname(
+unsafe fn spl_filesystem_object_get_pathname(
     mut intern: *mut spl_filesystem_object,
 ) -> *mut zend_string {
     match (*intern).type_0 as ::core::ffi::c_uint {
@@ -1955,7 +1955,7 @@ unsafe extern "C" fn spl_filesystem_object_get_pathname(
     return ::core::ptr::null_mut::<zend_string>();
 }
 #[inline]
-unsafe extern "C" fn spl_filesystem_object_get_debug_info(
+unsafe fn spl_filesystem_object_get_debug_info(
     mut object: *mut zend_object,
 ) -> *mut HashTable {
     let mut intern: *mut spl_filesystem_object = spl_filesystem_from_obj(object);
@@ -2149,7 +2149,7 @@ unsafe extern "C" fn spl_filesystem_object_get_method_check(
 }
 pub const DIT_CTOR_FLAGS: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const DIT_CTOR_GLOB: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
-unsafe extern "C" fn spl_filesystem_object_construct(
+unsafe fn spl_filesystem_object_construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut ctor_flags: zend_long,
@@ -4670,7 +4670,7 @@ unsafe extern "C" fn spl_filesystem_tree_get_iterator(
     (*iterator).intern.funcs = &raw const spl_filesystem_tree_it_funcs;
     return &raw mut (*iterator).intern;
 }
-unsafe extern "C" fn spl_filesystem_file_cannot_read(mut intern: *mut spl_filesystem_object) {
+unsafe fn spl_filesystem_file_cannot_read(mut intern: *mut spl_filesystem_object) {
     zend_throw_exception_ex(
         spl_ce_RuntimeException,
         0 as zend_long,
@@ -4678,7 +4678,7 @@ unsafe extern "C" fn spl_filesystem_file_cannot_read(mut intern: *mut spl_filesy
         &raw mut (*(*intern).file_name).val as *mut ::core::ffi::c_char,
     );
 }
-unsafe extern "C" fn spl_filesystem_file_read_ex(
+unsafe fn spl_filesystem_file_read_ex(
     mut intern: *mut spl_filesystem_object,
     mut silent: bool,
     mut line_add: zend_long,
@@ -4753,7 +4753,7 @@ unsafe extern "C" fn spl_filesystem_file_read_ex(
     return SUCCESS;
 }
 #[inline]
-unsafe extern "C" fn spl_filesystem_file_read(
+unsafe fn spl_filesystem_file_read(
     mut intern: *mut spl_filesystem_object,
     mut silent: bool,
     mut csv: bool,
@@ -4765,7 +4765,7 @@ unsafe extern "C" fn spl_filesystem_file_read(
     }) as zend_long;
     return spl_filesystem_file_read_ex(intern, silent, line_add, csv);
 }
-unsafe extern "C" fn is_line_empty(mut intern: *const spl_filesystem_object) -> bool {
+unsafe fn is_line_empty(mut intern: *const spl_filesystem_object) -> bool {
     let mut current_line: *const ::core::ffi::c_char =
         &raw mut (*(*intern).u.file.current_line).val as *mut ::core::ffi::c_char;
     let mut current_line_len: size_t = (*(*intern).u.file.current_line).len;
@@ -4791,7 +4791,7 @@ unsafe extern "C" fn is_line_empty(mut intern: *const spl_filesystem_object) -> 
                         as ::core::ffi::c_int
                         == '\n' as i32);
 }
-unsafe extern "C" fn spl_filesystem_file_read_csv(
+unsafe fn spl_filesystem_file_read_csv(
     mut intern: *mut spl_filesystem_object,
     mut delimiter: ::core::ffi::c_char,
     mut enclosure: ::core::ffi::c_char,
@@ -4851,7 +4851,7 @@ unsafe extern "C" fn spl_filesystem_file_read_csv(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn spl_filesystem_file_read_line_ex(
+unsafe fn spl_filesystem_file_read_line_ex(
     mut this_ptr: *mut zval,
     mut intern: *mut spl_filesystem_object,
     mut silent: bool,
@@ -4919,7 +4919,7 @@ unsafe extern "C" fn spl_filesystem_file_read_line_ex(
         return spl_filesystem_file_read(intern, silent, false_0 != 0);
     };
 }
-unsafe extern "C" fn spl_filesystem_file_read_line(
+unsafe fn spl_filesystem_file_read_line(
     mut this_ptr: *mut zval,
     mut intern: *mut spl_filesystem_object,
     mut silent: bool,
@@ -4938,7 +4938,7 @@ unsafe extern "C" fn spl_filesystem_file_read_line(
     }
     return ret;
 }
-unsafe extern "C" fn spl_filesystem_file_rewind(
+unsafe fn spl_filesystem_file_rewind(
     mut this_ptr: *mut zval,
     mut intern: *mut spl_filesystem_object,
 ) {
@@ -5506,7 +5506,7 @@ pub unsafe extern "C" fn zim_SplFileObject_getChildren(
         return;
     }
 }
-unsafe extern "C" fn spl_csv_enclosure_param_handling(
+unsafe fn spl_csv_enclosure_param_handling(
     mut escape_str: *const zend_string,
     mut intern: *const spl_filesystem_object,
     mut arg_num: uint32_t,
@@ -6975,7 +6975,7 @@ static mut class_SplTempFileObject_methods: [zend_function_entry; 2] = [_zend_fu
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 2];
-unsafe extern "C" fn register_class_SplFileInfo(
+unsafe fn register_class_SplFileInfo(
     mut class_entry_Stringable: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -7168,7 +7168,7 @@ unsafe extern "C" fn register_class_SplFileInfo(
         as *mut zend_string;
     return class_entry;
 }
-unsafe extern "C" fn register_class_DirectoryIterator(
+unsafe fn register_class_DirectoryIterator(
     mut class_entry_SplFileInfo: *mut zend_class_entry,
     mut class_entry_SeekableIterator: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
@@ -7332,7 +7332,7 @@ unsafe extern "C" fn register_class_DirectoryIterator(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_FilesystemIterator(
+unsafe fn register_class_FilesystemIterator(
     mut class_entry_DirectoryIterator: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -7802,7 +7802,7 @@ unsafe extern "C" fn register_class_FilesystemIterator(
     zend_string_release(const_UNIX_PATHS_name as *mut zend_string);
     return class_entry;
 }
-unsafe extern "C" fn register_class_RecursiveDirectoryIterator(
+unsafe fn register_class_RecursiveDirectoryIterator(
     mut class_entry_FilesystemIterator: *mut zend_class_entry,
     mut class_entry_RecursiveIterator: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
@@ -7966,7 +7966,7 @@ unsafe extern "C" fn register_class_RecursiveDirectoryIterator(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_GlobIterator(
+unsafe fn register_class_GlobIterator(
     mut class_entry_FilesystemIterator: *mut zend_class_entry,
     mut class_entry_Countable: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
@@ -8126,7 +8126,7 @@ unsafe extern "C" fn register_class_GlobIterator(
     zend_class_implements(class_entry, 1 as ::core::ffi::c_int, class_entry_Countable);
     return class_entry;
 }
-unsafe extern "C" fn register_class_SplFileObject(
+unsafe fn register_class_SplFileObject(
     mut class_entry_SplFileInfo: *mut zend_class_entry,
     mut class_entry_RecursiveIterator: *mut zend_class_entry,
     mut class_entry_SeekableIterator: *mut zend_class_entry,
@@ -8396,7 +8396,7 @@ unsafe extern "C" fn register_class_SplFileObject(
     zend_string_release(const_READ_CSV_name as *mut zend_string);
     return class_entry;
 }
-unsafe extern "C" fn register_class_SplTempFileObject(
+unsafe fn register_class_SplTempFileObject(
     mut class_entry_SplFileObject: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {

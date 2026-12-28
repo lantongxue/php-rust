@@ -454,7 +454,7 @@ pub const M_SOS: ::core::ffi::c_uint = 218 as ::core::ffi::c_uint;
 pub const M_APP0: ::core::ffi::c_uint = 224 as ::core::ffi::c_uint;
 pub const M_APP1: ::core::ffi::c_uint = 225 as ::core::ffi::c_uint;
 pub const M_APP13: ::core::ffi::c_int = 0xed as ::core::ffi::c_int;
-unsafe extern "C" fn php_iptc_put1(
+unsafe fn php_iptc_put1(
     mut fp: *mut FILE,
     mut spool: ::core::ffi::c_int,
     mut c: ::core::ffi::c_uchar,
@@ -477,7 +477,7 @@ unsafe extern "C" fn php_iptc_put1(
     }
     return c as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_iptc_get1(
+unsafe fn php_iptc_get1(
     mut fp: *mut FILE,
     mut spool: ::core::ffi::c_int,
     mut spoolbuf: *mut *mut ::core::ffi::c_uchar,
@@ -506,7 +506,7 @@ unsafe extern "C" fn php_iptc_get1(
     }
     return c;
 }
-unsafe extern "C" fn php_iptc_read_remaining(
+unsafe fn php_iptc_read_remaining(
     mut fp: *mut FILE,
     mut spool: ::core::ffi::c_int,
     mut spoolbuf: *mut *mut ::core::ffi::c_uchar,
@@ -515,7 +515,7 @@ unsafe extern "C" fn php_iptc_read_remaining(
     while php_iptc_get1(fp, spool, spoolbuf, spoolbuf_end) != EOF {}
     return M_EOI;
 }
-unsafe extern "C" fn php_iptc_skip_variable(
+unsafe fn php_iptc_skip_variable(
     mut fp: *mut FILE,
     mut spool: ::core::ffi::c_int,
     mut spoolbuf: *mut *mut ::core::ffi::c_uchar,
@@ -547,7 +547,7 @@ unsafe extern "C" fn php_iptc_skip_variable(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_iptc_next_marker(
+unsafe fn php_iptc_next_marker(
     mut fp: *mut FILE,
     mut spool: ::core::ffi::c_int,
     mut spoolbuf: *mut *mut ::core::ffi::c_uchar,

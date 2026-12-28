@@ -631,7 +631,7 @@ use php_zend_helpers::zend_string_equals;
 use php_zend_helpers::zend_inline_hash_func;
 
 #[inline(always)]
-unsafe extern "C" fn zend_hash_add_new_ptr(
+unsafe fn zend_hash_add_new_ptr(
     mut ht: *mut HashTable,
     mut key: *mut zend_string,
     mut pData: *mut ::core::ffi::c_void,
@@ -723,10 +723,10 @@ unsafe fn browscap_pattern_slice<'a>(pattern: *const zend_string) -> &'a [u8] {
         )
     }
 }
-unsafe extern "C" fn browscap_compute_prefix_len(mut pattern: *const zend_string) -> uint8_t {
+unsafe fn browscap_compute_prefix_len(mut pattern: *const zend_string) -> uint8_t {
     crate::browscap_core::compute_prefix_len(browscap_pattern_slice(pattern))
 }
-unsafe extern "C" fn browscap_compute_contains(
+unsafe fn browscap_compute_contains(
     mut pattern: *mut zend_string,
     mut start_pos: size_t,
     mut contains_start: *mut uint16_t,
@@ -740,7 +740,7 @@ unsafe extern "C" fn browscap_compute_contains(
     *contains_len = len;
     end
 }
-unsafe extern "C" fn browscap_convert_pattern(
+unsafe fn browscap_convert_pattern(
     mut pattern: *const zend_string,
     mut persistent: bool,
 ) -> *mut zend_string {
@@ -759,7 +759,7 @@ unsafe extern "C" fn browscap_convert_pattern(
     (*res).len = j;
     res
 }
-unsafe extern "C" fn browscap_intern_str(
+unsafe fn browscap_intern_str(
     mut ctx: *mut browscap_parser_ctx,
     mut str: *mut zend_string,
     mut persistent: bool,
@@ -784,7 +784,7 @@ unsafe extern "C" fn browscap_intern_str(
     }
     return interned;
 }
-unsafe extern "C" fn browscap_intern_str_ci(
+unsafe fn browscap_intern_str_ci(
     mut ctx: *mut browscap_parser_ctx,
     mut str: *mut zend_string,
     mut persistent: bool,
@@ -1124,7 +1124,7 @@ unsafe extern "C" fn browscap_intern_str_ci(
     }
     return interned;
 }
-unsafe extern "C" fn browscap_add_kv(
+unsafe fn browscap_add_kv(
     mut bdata: *mut browser_data,
     mut key: *mut zend_string,
     mut value: *mut zend_string,
@@ -1154,7 +1154,7 @@ unsafe extern "C" fn browscap_add_kv(
     *fresh1 = value;
     (*bdata).kv_used = (*bdata).kv_used.wrapping_add(1);
 }
-unsafe extern "C" fn browscap_entry_add_kv_to_existing_array(
+unsafe fn browscap_entry_add_kv_to_existing_array(
     mut bdata: *mut browser_data,
     mut entry: *mut browscap_entry,
     mut ht: *mut HashTable,
@@ -1183,7 +1183,7 @@ unsafe extern "C" fn browscap_entry_add_kv_to_existing_array(
         i = i.wrapping_add(1);
     }
 }
-unsafe extern "C" fn browscap_entry_to_array(
+unsafe fn browscap_entry_to_array(
     mut bdata: *mut browser_data,
     mut entry: *mut browscap_entry,
 ) -> *mut HashTable {
@@ -1572,7 +1572,7 @@ unsafe extern "C" fn php_browscap_parser_cb(
         _ => {}
     };
 }
-unsafe extern "C" fn browscap_read_file(
+unsafe fn browscap_read_file(
     mut filename: *mut ::core::ffi::c_char,
     mut browdata: *mut browser_data,
     mut persistent: bool,
@@ -1917,7 +1917,7 @@ unsafe extern "C" fn browscap_read_file(
     zend_destroy_file_handle(&raw mut fh);
     return SUCCESS;
 }
-unsafe extern "C" fn browscap_bdata_dtor(mut bdata: *mut browser_data, mut persistent: bool) {
+unsafe fn browscap_bdata_dtor(mut bdata: *mut browser_data, mut persistent: bool) {
     if php_zend_type_core::ptr_is_present((*bdata).htab.is_null()) {
         let mut i: uint32_t = 0;
         zend_hash_destroy((*bdata).htab);
@@ -2013,7 +2013,7 @@ pub unsafe extern "C" fn zm_shutdown_browscap(
     return SUCCESS;
 }
 #[inline]
-unsafe extern "C" fn browscap_get_minimum_length(mut entry: *const browscap_entry) -> size_t {
+unsafe fn browscap_get_minimum_length(mut entry: *const browscap_entry) -> size_t {
     let mut len: size_t = (*entry).prefix_len as size_t;
     let mut i: ::core::ffi::c_int = 0;
     i = 0 as ::core::ffi::c_int;
@@ -2023,7 +2023,7 @@ unsafe extern "C" fn browscap_get_minimum_length(mut entry: *const browscap_entr
     }
     return len;
 }
-unsafe extern "C" fn browscap_match_string_wildcard(
+unsafe fn browscap_match_string_wildcard(
     mut s: *const ::core::ffi::c_char,
     mut s_end: *const ::core::ffi::c_char,
     mut pattern: *const ::core::ffi::c_char,
@@ -2084,7 +2084,7 @@ unsafe extern "C" fn browscap_match_string_wildcard(
     }
     return pattern_current == pattern_end;
 }
-unsafe extern "C" fn browser_reg_compare(
+unsafe fn browser_reg_compare(
     mut entry: *mut browscap_entry,
     mut agent_name: *const zend_string,
     mut found_entry_ptr: *mut *mut browscap_entry,

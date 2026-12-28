@@ -381,7 +381,7 @@ use php_zend_helpers::zend_parse_arg_long_ex;
 use php_zend_helpers::zend_parse_arg_long;
 
 pub const SEC_IN_MIN: ::core::ffi::c_int = 60 as ::core::ffi::c_int;
-unsafe extern "C" fn _php_gettimeofday(
+unsafe fn _php_gettimeofday(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut mode: ::core::ffi::c_int,

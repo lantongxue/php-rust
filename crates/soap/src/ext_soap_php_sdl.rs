@@ -962,7 +962,7 @@ pub unsafe extern "C" fn get_encoder_from_prefix(
     }
     return enc;
 }
-unsafe extern "C" fn get_element(
+unsafe fn get_element(
     mut sdl: sdlPtr,
     mut node: xmlNodePtr,
     mut type_0: *const xmlChar,
@@ -1583,7 +1583,7 @@ pub unsafe extern "C" fn get_encoder_ex(
     }
     return ::core::ptr::null_mut::<_encode>();
 }
-unsafe extern "C" fn is_wsdl_element(mut node: xmlNodePtr) -> ::core::ffi::c_int {
+unsafe fn is_wsdl_element(mut node: xmlNodePtr) -> ::core::ffi::c_int {
     if php_zend_type_core::ptr_is_present((*node).ns.is_null())
         && strcmp(
             (*(*node).ns).href as *mut ::core::ffi::c_char,
@@ -1850,7 +1850,7 @@ pub unsafe extern "C" fn sdl_restore_uri_credentials(mut ctx: *mut sdlCtx) {
     }
     (*ctx).context = ::core::ptr::null_mut::<php_stream_context>();
 }
-unsafe extern "C" fn load_wsdl_ex(
+unsafe fn load_wsdl_ex(
     mut this_ptr: *mut zval,
     mut struri: *mut ::core::ffi::c_char,
     mut ctx: *mut sdlCtx,
@@ -2187,7 +2187,7 @@ unsafe extern "C" fn load_wsdl_ex(
         }
     }
 }
-unsafe extern "C" fn wsdl_soap_binding_header(
+unsafe fn wsdl_soap_binding_header(
     mut ctx: *mut sdlCtx,
     mut header: xmlNodePtr,
     mut wsdl_soap_namespace: *mut ::core::ffi::c_char,
@@ -2687,7 +2687,7 @@ unsafe extern "C" fn wsdl_soap_binding_header(
     }
     return h;
 }
-unsafe extern "C" fn wsdl_soap_binding_body(
+unsafe fn wsdl_soap_binding_body(
     mut ctx: *mut sdlCtx,
     mut node: xmlNodePtr,
     mut wsdl_soap_namespace: *mut ::core::ffi::c_char,
@@ -3193,7 +3193,7 @@ unsafe extern "C" fn wsdl_soap_binding_body(
         trav = (*trav).next as xmlNodePtr;
     }
 }
-unsafe extern "C" fn wsdl_message(
+unsafe fn wsdl_message(
     mut ctx: *const sdlCtx,
     mut message_name: *const xmlChar,
 ) -> *mut HashTable {
@@ -3478,7 +3478,7 @@ unsafe extern "C" fn wsdl_message(
     }
     return parameters;
 }
-unsafe extern "C" fn load_wsdl(
+unsafe fn load_wsdl(
     mut this_ptr: *mut zval,
     mut struri: *mut ::core::ffi::c_char,
 ) -> sdlPtr {
@@ -6183,7 +6183,7 @@ unsafe extern "C" fn load_wsdl(
 }
 pub const WSDL_CACHE_VERSION: ::core::ffi::c_int = 0x11 as ::core::ffi::c_int;
 pub const WSDL_NO_STRING_MARKER: ::core::ffi::c_int = 0x7fffffff as ::core::ffi::c_int;
-unsafe extern "C" fn sdl_deserialize_string(
+unsafe fn sdl_deserialize_string(
     mut in_0: *mut *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
     let mut s: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -6275,7 +6275,7 @@ unsafe extern "C" fn sdl_deserialize_string(
         return s;
     };
 }
-unsafe extern "C" fn sdl_deserialize_key(
+unsafe fn sdl_deserialize_key(
     mut ht: *mut HashTable,
     mut data: *mut ::core::ffi::c_void,
     mut in_0: *mut *mut ::core::ffi::c_char,
@@ -6297,7 +6297,7 @@ unsafe extern "C" fn sdl_deserialize_key(
         *in_0 = (*in_0).offset(len as isize);
     };
 }
-unsafe extern "C" fn sdl_deserialize_attribute(
+unsafe fn sdl_deserialize_attribute(
     mut attr: sdlAttributePtr,
     mut encoders: *mut encodePtr,
     mut in_0: *mut *mut ::core::ffi::c_char,
@@ -6550,7 +6550,7 @@ unsafe extern "C" fn sdl_deserialize_attribute(
         }
     }
 }
-unsafe extern "C" fn sdl_deserialize_resriction_int(
+unsafe fn sdl_deserialize_resriction_int(
     mut in_0: *mut *mut ::core::ffi::c_char,
 ) -> sdlRestrictionIntPtr {
     if **in_0 as ::core::ffi::c_int == 1 as ::core::ffi::c_int {
@@ -6693,7 +6693,7 @@ unsafe extern "C" fn sdl_deserialize_resriction_int(
         return ::core::ptr::null_mut::<_sdlRestrictionInt>();
     };
 }
-unsafe extern "C" fn sdl_deserialize_resriction_char(
+unsafe fn sdl_deserialize_resriction_char(
     mut in_0: *mut *mut ::core::ffi::c_char,
 ) -> sdlRestrictionCharPtr {
     if **in_0 as ::core::ffi::c_int == 1 as ::core::ffi::c_int {
@@ -6836,7 +6836,7 @@ unsafe extern "C" fn sdl_deserialize_resriction_char(
         return ::core::ptr::null_mut::<_sdlRestrictionChar>();
     };
 }
-unsafe extern "C" fn sdl_deserialize_model(
+unsafe fn sdl_deserialize_model(
     mut types: *mut sdlTypePtr,
     mut elements: *mut sdlTypePtr,
     mut in_0: *mut *mut ::core::ffi::c_char,
@@ -7071,7 +7071,7 @@ unsafe extern "C" fn sdl_deserialize_model(
     }
     return model;
 }
-unsafe extern "C" fn sdl_deserialize_type(
+unsafe fn sdl_deserialize_type(
     mut type_0: sdlTypePtr,
     mut types: *mut sdlTypePtr,
     mut encoders: *mut encodePtr,
@@ -7706,7 +7706,7 @@ unsafe extern "C" fn sdl_deserialize_type(
         _efree(elements as *mut ::core::ffi::c_void);
     }
 }
-unsafe extern "C" fn sdl_deserialize_encoder(
+unsafe fn sdl_deserialize_encoder(
     mut enc: encodePtr,
     mut types: *mut sdlTypePtr,
     mut in_0: *mut *mut ::core::ffi::c_char,
@@ -7879,7 +7879,7 @@ unsafe extern "C" fn sdl_deserialize_encoder(
         }
     }
 }
-unsafe extern "C" fn sdl_deserialize_soap_body(
+unsafe fn sdl_deserialize_soap_body(
     mut body: sdlSoapBindingFunctionBodyPtr,
     mut encoders: *mut encodePtr,
     mut types: *mut sdlTypePtr,
@@ -8500,7 +8500,7 @@ unsafe extern "C" fn sdl_deserialize_soap_body(
         }
     }
 }
-unsafe extern "C" fn sdl_deserialize_parameters(
+unsafe fn sdl_deserialize_parameters(
     mut encoders: *mut encodePtr,
     mut types: *mut sdlTypePtr,
     mut in_0: *mut *mut ::core::ffi::c_char,
@@ -8706,7 +8706,7 @@ unsafe extern "C" fn sdl_deserialize_parameters(
     }
     return ht;
 }
-unsafe extern "C" fn get_sdl_from_cache(
+unsafe fn get_sdl_from_cache(
     mut fn_0: *const ::core::ffi::c_char,
     mut uri: *const ::core::ffi::c_char,
     mut uri_len: size_t,
@@ -10802,7 +10802,7 @@ unsafe extern "C" fn get_sdl_from_cache(
     _efree(buf as *mut ::core::ffi::c_void);
     return sdl;
 }
-unsafe extern "C" fn sdl_serialize_string(
+unsafe fn sdl_serialize_string(
     mut str: *const ::core::ffi::c_char,
     mut out: *mut smart_str,
 ) {
@@ -10847,7 +10847,7 @@ unsafe extern "C" fn sdl_serialize_string(
         );
     };
 }
-unsafe extern "C" fn sdl_serialize_key(
+unsafe fn sdl_serialize_key(
     mut key: *const zend_string,
     mut out: *mut smart_str,
 ) {
@@ -10896,7 +10896,7 @@ unsafe extern "C" fn sdl_serialize_key(
         );
     };
 }
-unsafe extern "C" fn sdl_serialize_encoder_ref(
+unsafe fn sdl_serialize_encoder_ref(
     enc: encodePtr,
     mut tmp_encoders: *const HashTable,
     mut out: *mut smart_str,
@@ -10972,7 +10972,7 @@ unsafe extern "C" fn sdl_serialize_encoder_ref(
         );
     };
 }
-unsafe extern "C" fn sdl_serialize_type_ref(
+unsafe fn sdl_serialize_type_ref(
     type_0: sdlTypePtr,
     mut tmp_types: *const HashTable,
     mut out: *mut smart_str,
@@ -11048,7 +11048,7 @@ unsafe extern "C" fn sdl_serialize_type_ref(
         );
     };
 }
-unsafe extern "C" fn sdl_serialize_attribute(
+unsafe fn sdl_serialize_attribute(
     attr: sdlAttributePtr,
     mut tmp_encoders: *const HashTable,
     mut out: *mut smart_str,
@@ -11113,7 +11113,7 @@ unsafe extern "C" fn sdl_serialize_attribute(
         }
     }
 }
-unsafe extern "C" fn sdl_serialize_model(
+unsafe fn sdl_serialize_model(
     model: sdlContentModelPtr,
     mut tmp_types: *const HashTable,
     mut tmp_elements: *const HashTable,
@@ -11212,7 +11212,7 @@ unsafe extern "C" fn sdl_serialize_model(
         _ => {}
     };
 }
-unsafe extern "C" fn sdl_serialize_resriction_int(
+unsafe fn sdl_serialize_resriction_int(
     x: sdlRestrictionIntPtr,
     mut out: *mut smart_str,
 ) {
@@ -11242,7 +11242,7 @@ unsafe extern "C" fn sdl_serialize_resriction_int(
         smart_str_appendc(out, 0 as ::core::ffi::c_char);
     };
 }
-unsafe extern "C" fn sdl_serialize_resriction_char(
+unsafe fn sdl_serialize_resriction_char(
     x: sdlRestrictionCharPtr,
     mut out: *mut smart_str,
 ) {
@@ -11254,7 +11254,7 @@ unsafe extern "C" fn sdl_serialize_resriction_char(
         smart_str_appendc(out, 0 as ::core::ffi::c_char);
     };
 }
-unsafe extern "C" fn sdl_serialize_type(
+unsafe fn sdl_serialize_type(
     type_0: sdlTypePtr,
     mut tmp_encoders: *const HashTable,
     mut tmp_types: *const HashTable,
@@ -11566,7 +11566,7 @@ unsafe extern "C" fn sdl_serialize_type(
         _efree(tmp_elements as *mut ::core::ffi::c_void);
     }
 }
-unsafe extern "C" fn sdl_serialize_encoder(
+unsafe fn sdl_serialize_encoder(
     enc: encodePtr,
     mut tmp_types: *const HashTable,
     mut out: *mut smart_str,
@@ -11594,7 +11594,7 @@ unsafe extern "C" fn sdl_serialize_encoder(
     sdl_serialize_string((*enc).details.ns, out);
     sdl_serialize_type_ref((*enc).details.sdl_type, tmp_types, out);
 }
-unsafe extern "C" fn sdl_serialize_parameters(
+unsafe fn sdl_serialize_parameters(
     mut ht: *const HashTable,
     mut tmp_encoders: *const HashTable,
     mut tmp_types: *const HashTable,
@@ -11689,7 +11689,7 @@ unsafe extern "C" fn sdl_serialize_parameters(
         }
     }
 }
-unsafe extern "C" fn sdl_serialize_soap_body(
+unsafe fn sdl_serialize_soap_body(
     body: sdlSoapBindingFunctionBodyPtr,
     mut tmp_encoders: *const HashTable,
     mut tmp_types: *const HashTable,
@@ -11831,7 +11831,7 @@ unsafe extern "C" fn sdl_serialize_soap_body(
         }
     }
 }
-unsafe extern "C" fn add_sdl_to_cache(
+unsafe fn add_sdl_to_cache(
     mut fn_0: *const ::core::ffi::c_char,
     mut uri: *const ::core::ffi::c_char,
     mut t: time_t,
@@ -12835,7 +12835,7 @@ unsafe extern "C" fn add_sdl_to_cache(
     zend_hash_destroy(&raw mut tmp_types);
     zend_string_release_ex(temp_file_path as *mut zend_string, false_0 != 0);
 }
-unsafe extern "C" fn make_persistent_restriction_int(
+unsafe fn make_persistent_restriction_int(
     mut data: *mut ::core::ffi::c_void,
 ) {
     let mut rest: *mut sdlRestrictionIntPtr = data as *mut sdlRestrictionIntPtr;
@@ -12845,7 +12845,7 @@ unsafe extern "C" fn make_persistent_restriction_int(
     *prest = **rest;
     *rest = prest;
 }
-unsafe extern "C" fn make_persistent_restriction_char_int(
+unsafe fn make_persistent_restriction_char_int(
     mut rest: *mut sdlRestrictionCharPtr,
 ) {
     let mut prest: sdlRestrictionCharPtr = ::core::ptr::null_mut::<
@@ -12862,7 +12862,7 @@ unsafe extern "C" fn make_persistent_restriction_char_int(
     (*prest).fixed = (**rest).fixed;
     *rest = prest;
 }
-unsafe extern "C" fn make_persistent_sdl_type_ref(
+unsafe fn make_persistent_sdl_type_ref(
     mut type_0: *mut sdlTypePtr,
     mut ptr_map: *mut HashTable,
     mut bp_types: *mut HashTable,
@@ -12879,7 +12879,7 @@ unsafe extern "C" fn make_persistent_sdl_type_ref(
         zend_hash_next_index_insert_ptr(bp_types, *type_0 as *mut ::core::ffi::c_void);
     };
 }
-unsafe extern "C" fn make_persistent_sdl_encoder_ref(
+unsafe fn make_persistent_sdl_encoder_ref(
     mut enc: *mut encodePtr,
     mut ptr_map: *mut HashTable,
     mut bp_encoders: *mut HashTable,
@@ -12903,7 +12903,7 @@ unsafe extern "C" fn make_persistent_sdl_encoder_ref(
         zend_hash_next_index_insert_ptr(bp_encoders, enc as *mut ::core::ffi::c_void);
     };
 }
-unsafe extern "C" fn make_persistent_sdl_function_headers(
+unsafe fn make_persistent_sdl_function_headers(
     mut headers: *mut HashTable,
     mut ptr_map: *mut HashTable,
 ) -> *mut HashTable {
@@ -13003,7 +13003,7 @@ unsafe extern "C" fn make_persistent_sdl_function_headers(
     }
     return pheaders;
 }
-unsafe extern "C" fn make_persistent_sdl_soap_body(
+unsafe fn make_persistent_sdl_soap_body(
     mut body: sdlSoapBindingFunctionBodyPtr,
     mut ptr_map: *mut HashTable,
 ) {
@@ -13014,7 +13014,7 @@ unsafe extern "C" fn make_persistent_sdl_soap_body(
         (*body).headers = make_persistent_sdl_function_headers((*body).headers, ptr_map);
     }
 }
-unsafe extern "C" fn make_persistent_sdl_parameters(
+unsafe fn make_persistent_sdl_parameters(
     mut params: *mut HashTable,
     mut ptr_map: *mut HashTable,
 ) -> *mut HashTable {
@@ -13118,7 +13118,7 @@ unsafe extern "C" fn make_persistent_sdl_parameters(
     }
     return pparams;
 }
-unsafe extern "C" fn make_persistent_sdl_function_faults(
+unsafe fn make_persistent_sdl_function_faults(
     mut func: sdlFunctionPtr,
     mut faults: *mut HashTable,
     mut ptr_map: *mut HashTable,
@@ -13210,7 +13210,7 @@ unsafe extern "C" fn make_persistent_sdl_function_faults(
     }
     return pfaults;
 }
-unsafe extern "C" fn make_persistent_sdl_attribute(
+unsafe fn make_persistent_sdl_attribute(
     mut attr: sdlAttributePtr,
     mut ptr_map: *mut HashTable,
     mut bp_types: *mut HashTable,
@@ -13309,7 +13309,7 @@ unsafe extern "C" fn make_persistent_sdl_attribute(
     }
     return pattr;
 }
-unsafe extern "C" fn make_persistent_sdl_model(
+unsafe fn make_persistent_sdl_model(
     mut model: sdlContentModelPtr,
     mut ptr_map: *mut HashTable,
     mut bp_types: *mut HashTable,
@@ -13395,7 +13395,7 @@ unsafe extern "C" fn make_persistent_sdl_model(
     }
     return pmodel;
 }
-unsafe extern "C" fn make_persistent_sdl_type(
+unsafe fn make_persistent_sdl_type(
     mut type_0: sdlTypePtr,
     mut ptr_map: *mut HashTable,
     mut bp_types: *mut HashTable,
@@ -13707,7 +13707,7 @@ unsafe extern "C" fn make_persistent_sdl_type(
     }
     return ptype;
 }
-unsafe extern "C" fn make_persistent_sdl_encoder(
+unsafe fn make_persistent_sdl_encoder(
     mut enc: encodePtr,
     mut ptr_map: *mut HashTable,
     mut bp_types: *mut HashTable,
@@ -13740,7 +13740,7 @@ unsafe extern "C" fn make_persistent_sdl_encoder(
     }
     return penc;
 }
-unsafe extern "C" fn make_persistent_sdl_binding(
+unsafe fn make_persistent_sdl_binding(
     mut bind: sdlBindingPtr,
     mut ptr_map: *mut HashTable,
 ) -> sdlBindingPtr {
@@ -13777,7 +13777,7 @@ unsafe extern "C" fn make_persistent_sdl_binding(
     }
     return pbind;
 }
-unsafe extern "C" fn make_persistent_sdl_function(
+unsafe fn make_persistent_sdl_function(
     mut func: sdlFunctionPtr,
     mut ptr_map: *mut HashTable,
 ) -> sdlFunctionPtr {
@@ -13852,7 +13852,7 @@ unsafe extern "C" fn make_persistent_sdl_function(
     }
     return pfunc;
 }
-unsafe extern "C" fn make_persistent_sdl(mut sdl: sdlPtr) -> sdlPtr {
+unsafe fn make_persistent_sdl(mut sdl: sdlPtr) -> sdlPtr {
     let mut psdl: sdlPtr = ::core::ptr::null_mut::<_sdl>();
     let mut ptr_map: HashTable = _zend_array {
         gc: _zend_refcounted_h {
@@ -14459,7 +14459,7 @@ unsafe extern "C" fn make_persistent_sdl(mut sdl: sdlPtr) -> sdlPtr {
     zend_hash_destroy(&raw mut bp_types);
     return psdl;
 }
-unsafe extern "C" fn delete_psdl_int(mut p: *mut sdl_cache_bucket) {
+unsafe fn delete_psdl_int(mut p: *mut sdl_cache_bucket) {
     let mut tmp: sdlPtr = (*p).sdl;
     zend_hash_destroy(&raw mut (*tmp).functions);
     if php_zend_type_core::ptr_is_present((*tmp).source.is_null()) {
@@ -15435,7 +15435,7 @@ pub unsafe extern "C" fn delete_sdl(mut handle: *mut sdl) {
         delete_sdl_impl(handle as *mut ::core::ffi::c_void);
     }
 }
-unsafe extern "C" fn delete_binding_ex(mut zv: *mut zval, mut persistent: bool) {
+unsafe fn delete_binding_ex(mut zv: *mut zval, mut persistent: bool) {
     let mut binding: sdlBindingPtr = (*zv).value.ptr as sdlBindingPtr;
     if php_zend_type_core::ptr_is_present((*binding).location.is_null()) {
         if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
@@ -15476,7 +15476,7 @@ unsafe extern "C" fn delete_binding(mut zv: *mut zval) {
 unsafe extern "C" fn delete_binding_persistent(mut zv: *mut zval) {
     delete_binding_ex(zv, true_0 != 0);
 }
-unsafe extern "C" fn delete_sdl_soap_binding_function_body(
+unsafe fn delete_sdl_soap_binding_function_body(
     mut body: sdlSoapBindingFunctionBody,
     mut persistent: bool,
 ) {
@@ -15496,7 +15496,7 @@ unsafe extern "C" fn delete_sdl_soap_binding_function_body(
         };
     }
 }
-unsafe extern "C" fn delete_function_ex(mut zv: *mut zval, mut persistent: bool) {
+unsafe fn delete_function_ex(mut zv: *mut zval, mut persistent: bool) {
     let mut function: sdlFunctionPtr = (*zv).value.ptr as sdlFunctionPtr;
     if php_zend_type_core::ptr_is_present((*function).functionName.is_null()) {
         if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
@@ -15576,7 +15576,7 @@ unsafe extern "C" fn delete_function(mut zv: *mut zval) {
 unsafe extern "C" fn delete_function_persistent(mut zv: *mut zval) {
     delete_function_ex(zv, true_0 != 0);
 }
-unsafe extern "C" fn delete_parameter_ex(mut zv: *mut zval, mut persistent: bool) {
+unsafe fn delete_parameter_ex(mut zv: *mut zval, mut persistent: bool) {
     let mut param: sdlParamPtr = (*zv).value.ptr as sdlParamPtr;
     if php_zend_type_core::ptr_is_present((*param).paramName.is_null()) {
         if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
@@ -15597,7 +15597,7 @@ unsafe extern "C" fn delete_parameter(mut zv: *mut zval) {
 unsafe extern "C" fn delete_parameter_persistent(mut zv: *mut zval) {
     delete_parameter_ex(zv, true_0 != 0);
 }
-unsafe extern "C" fn delete_header_int_ex(
+unsafe fn delete_header_int_ex(
     mut hdr: sdlSoapBindingFunctionHeaderPtr,
     mut persistent: bool,
 ) {
@@ -15629,7 +15629,7 @@ unsafe extern "C" fn delete_header_int_ex(
         _efree(hdr as *mut ::core::ffi::c_void);
     };
 }
-unsafe extern "C" fn delete_header_int(mut hdr: sdlSoapBindingFunctionHeaderPtr) {
+unsafe fn delete_header_int(mut hdr: sdlSoapBindingFunctionHeaderPtr) {
     delete_header_int_ex(hdr, false_0 != 0);
 }
 unsafe extern "C" fn delete_header(mut zv: *mut zval) {
@@ -15642,7 +15642,7 @@ unsafe extern "C" fn delete_header_persistent(mut zv: *mut zval) {
         as sdlSoapBindingFunctionHeaderPtr;
     delete_header_int_ex(hdr, true_0 != 0);
 }
-unsafe extern "C" fn delete_fault_ex(mut zv: *mut zval, mut persistent: bool) {
+unsafe fn delete_fault_ex(mut zv: *mut zval, mut persistent: bool) {
     let mut fault: sdlFaultPtr = (*zv).value.ptr as sdlFaultPtr;
     if php_zend_type_core::ptr_is_present((*fault).name.is_null()) {
         if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {

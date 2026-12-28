@@ -1425,7 +1425,7 @@ pub const ZEND_INI_ALL: ::core::ffi::c_int = ZEND_INI_USER | ZEND_INI_PERDIR | Z
 pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn zend_class_constants_table(mut ce: *mut zend_class_entry) -> *mut HashTable {
+unsafe fn zend_class_constants_table(mut ce: *mut zend_class_entry) -> *mut HashTable {
     if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_HAS_AST_CONSTANTS as uint32_t)
         && php_zend_type_core::ptr_is_present((*ce).mutable_data__ptr.is_null())
     {
@@ -1500,7 +1500,7 @@ use php_zend_helpers::zend_parse_arg_zval_deref;
 use php_zend_helpers::zend_parse_arg_str_or_long;
 
 #[inline(always)]
-unsafe extern "C" fn zend_parse_arg_obj_or_str(
+unsafe fn zend_parse_arg_obj_or_str(
     mut arg: *mut zval,
     mut destination_object: *mut *mut zend_object,
     mut base_ce: *mut zend_class_entry,
@@ -1542,7 +1542,7 @@ use php_zend_helpers::zend_hash_find_ptr;
 use php_zend_helpers::zend_hash_str_find_ptr;
 
 #[inline(always)]
-unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
+unsafe fn zend_array_is_list(mut array: *const zend_array) -> bool {
     let mut expected_idx: zend_ulong = 0 as zend_ulong;
     let mut num_idx: zend_ulong = 0;
     let mut str_idx: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -1680,7 +1680,7 @@ use php_zend_helpers::zend_object_is_lazy;
 use php_zend_helpers::zend_object_is_lazy_proxy;
 
 #[inline(always)]
-unsafe extern "C" fn zend_lazy_object_initialized(mut obj: *const zend_object) -> bool {
+unsafe fn zend_lazy_object_initialized(mut obj: *const zend_object) -> bool {
     return php_zend_type_core::flags_are_clear((*obj).extra_flags, IS_OBJ_LAZY_UNINITIALIZED as uint32_t);
 }
 pub const REFLECTION_ATTRIBUTE_IS_INSTANCEOF: ::core::ffi::c_int =
@@ -1692,12 +1692,12 @@ pub static mut reflection_globals: zend_reflection_globals = _zend_reflection_gl
     key: [0; 16],
 };
 #[inline(always)]
-unsafe extern "C" fn reflection_prop_name(mut object: *mut zval) -> *mut zval {
+unsafe fn reflection_prop_name(mut object: *mut zval) -> *mut zval {
     return (&raw mut (*(*object).value.obj).properties_table as *mut zval)
         .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
 }
 #[inline(always)]
-unsafe extern "C" fn reflection_prop_class(mut object: *mut zval) -> *mut zval {
+unsafe fn reflection_prop_class(mut object: *mut zval) -> *mut zval {
     return (&raw mut (*(*object).value.obj).properties_table as *mut zval)
         .offset(1 as ::core::ffi::c_int as isize) as *mut zval;
 }
@@ -1815,14 +1815,14 @@ static mut reflection_object_handlers: zend_object_handlers = _zend_object_handl
     get_properties_for: None,
 };
 #[inline(always)]
-unsafe extern "C" fn prop_get_flags(mut ref_0: *const property_reference) -> uint32_t {
+unsafe fn prop_get_flags(mut ref_0: *const property_reference) -> uint32_t {
     return if php_zend_type_core::ptr_is_present((*ref_0).prop.is_null()) {
         (*(*ref_0).prop).flags
     } else {
         ZEND_ACC_PUBLIC as uint32_t
     };
 }
-unsafe extern "C" fn _copy_function(mut fptr: *mut zend_function) -> *mut zend_function {
+unsafe fn _copy_function(mut fptr: *mut zend_function) -> *mut zend_function {
     if php_zend_type_core::ptr_is_present(fptr.is_null())
         && php_zend_type_core::flags_any_set((*fptr).internal_function.fn_flags, ZEND_ACC_CALL_VIA_TRAMPOLINE as uint32_t)
     {
@@ -1908,7 +1908,7 @@ unsafe extern "C" fn _copy_function(mut fptr: *mut zend_function) -> *mut zend_f
         return fptr;
     };
 }
-unsafe extern "C" fn _free_function(mut fptr: *mut zend_function) {
+unsafe fn _free_function(mut fptr: *mut zend_function) {
     if php_zend_type_core::ptr_is_present(fptr.is_null())
         && php_zend_type_core::flags_any_set((*fptr).internal_function.fn_flags, ZEND_ACC_CALL_VIA_TRAMPOLINE as uint32_t)
     {
@@ -1925,14 +1925,14 @@ unsafe extern "C" fn _free_function(mut fptr: *mut zend_function) {
         }
     }
 }
-unsafe extern "C" fn reflection_free_property_reference(mut reference: *mut property_reference) {
+unsafe fn reflection_free_property_reference(mut reference: *mut property_reference) {
     zend_string_release_ex(
         (*reference).unmangled_name as *mut zend_string,
         false,
     );
     _efree(reference as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn reflection_free_parameter_reference(mut reference: *mut parameter_reference) {
+unsafe fn reflection_free_parameter_reference(mut reference: *mut parameter_reference) {
     _free_function((*reference).fptr);
     _efree(reference as *mut ::core::ffi::c_void);
 }
@@ -1992,7 +1992,7 @@ unsafe extern "C" fn reflection_objects_new(
     object_properties_init(&raw mut (*intern).zo, class_type);
     return &raw mut (*intern).zo;
 }
-unsafe extern "C" fn _class_string(
+unsafe fn _class_string(
     mut str: *mut smart_str,
     mut ce: *mut zend_class_entry,
     mut obj: *mut zval,
@@ -2635,7 +2635,7 @@ unsafe extern "C" fn _class_string(
     );
     zend_string_release_ex(sub_indent as *mut zend_string, false);
 }
-unsafe extern "C" fn _const_string(
+unsafe fn _const_string(
     mut str: *mut smart_str,
     mut name: *const zend_string,
     mut value: *mut zval,
@@ -2710,7 +2710,7 @@ unsafe extern "C" fn _const_string(
     }
     smart_str_appends(str, b" }\n\0" as *const u8 as *const ::core::ffi::c_char);
 }
-unsafe extern "C" fn _class_const_string(
+unsafe fn _class_const_string(
     mut str: *mut smart_str,
     mut name: *const zend_string,
     mut c: *mut zend_class_constant,
@@ -2778,7 +2778,7 @@ unsafe extern "C" fn _class_const_string(
         zend_string_release(type_str as *mut zend_string);
     }
 }
-unsafe extern "C" fn _enum_case_string(
+unsafe fn _enum_case_string(
     mut str: *mut smart_str,
     mut name: *const zend_string,
     mut c: *mut zend_class_constant,
@@ -2815,7 +2815,7 @@ unsafe extern "C" fn _enum_case_string(
         zend_tmp_string_release(tmp_value_str);
     };
 }
-unsafe extern "C" fn get_recv_op(
+unsafe fn get_recv_op(
     mut op_array: *const zend_op_array,
     mut offset: uint32_t,
 ) -> *mut zend_op {
@@ -2834,7 +2834,7 @@ unsafe extern "C" fn get_recv_op(
     }
     return ::core::ptr::null_mut::<zend_op>();
 }
-unsafe extern "C" fn get_default_from_recv(
+unsafe fn get_default_from_recv(
     mut op_array: *mut zend_op_array,
     mut offset: uint32_t,
 ) -> *mut zval {
@@ -2845,7 +2845,7 @@ unsafe extern "C" fn get_default_from_recv(
     return (recv as *mut ::core::ffi::c_char).offset((*recv).op2.constant as int32_t as isize)
         as *mut zval;
 }
-unsafe extern "C" fn format_default_value(mut str: *mut smart_str, mut value: *mut zval) {
+unsafe fn format_default_value(mut str: *mut smart_str, mut value: *mut zval) {
     if !(smart_str_append_zval(str, value, SIZE_MAX as size_t) as ::core::ffi::c_int
         == SUCCESS as ::core::ffi::c_int)
     {
@@ -2939,11 +2939,11 @@ unsafe extern "C" fn format_default_value(mut str: *mut smart_str, mut value: *m
     }
 }
 #[inline]
-unsafe extern "C" fn has_internal_arg_info(mut fptr: *const zend_function) -> bool {
+unsafe fn has_internal_arg_info(mut fptr: *const zend_function) -> bool {
     return (*fptr).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_FUNCTION
         && php_zend_type_core::flags_are_clear((*fptr).common.fn_flags, ZEND_ACC_USER_ARG_INFO as uint32_t);
 }
-unsafe extern "C" fn _parameter_string(
+unsafe fn _parameter_string(
     mut str: *mut smart_str,
     mut fptr: *mut zend_function,
     mut arg_info: *mut _zend_arg_info,
@@ -3020,7 +3020,7 @@ unsafe extern "C" fn _parameter_string(
     }
     smart_str_appends(str, b" ]\0" as *const u8 as *const ::core::ffi::c_char);
 }
-unsafe extern "C" fn _function_parameter_string(
+unsafe fn _function_parameter_string(
     mut str: *mut smart_str,
     mut fptr: *mut zend_function,
     mut indent: *mut ::core::ffi::c_char,
@@ -3061,7 +3061,7 @@ unsafe extern "C" fn _function_parameter_string(
         indent,
     );
 }
-unsafe extern "C" fn _function_closure_string(
+unsafe fn _function_closure_string(
     mut str: *mut smart_str,
     mut fptr: *const zend_function,
     mut indent: *const ::core::ffi::c_char,
@@ -3132,7 +3132,7 @@ unsafe extern "C" fn _function_closure_string(
         indent,
     );
 }
-unsafe extern "C" fn _function_string(
+unsafe fn _function_string(
     mut str: *mut smart_str,
     mut fptr: *mut zend_function,
     mut scope: *mut zend_class_entry,
@@ -3358,7 +3358,7 @@ unsafe extern "C" fn _function_string(
         indent,
     );
 }
-unsafe extern "C" fn property_get_default(mut prop_info: *mut zend_property_info) -> *mut zval {
+unsafe fn property_get_default(mut prop_info: *mut zend_property_info) -> *mut zval {
     let mut ce: *mut zend_class_entry = (*prop_info).ce;
     if php_zend_type_core::flags_any_set((*prop_info).flags, ZEND_ACC_STATIC as uint32_t) {
         let mut prop: *mut zval = (*ce)
@@ -3381,7 +3381,7 @@ unsafe extern "C" fn property_get_default(mut prop_info: *mut zend_property_info
         ) as *mut zval;
     };
 }
-unsafe extern "C" fn _property_string(
+unsafe fn _property_string(
     mut str: *mut smart_str,
     mut prop: *mut zend_property_info,
     mut prop_name: *const zend_string,
@@ -3526,7 +3526,7 @@ unsafe extern "C" fn _property_string(
     }
     smart_str_appends(str, b" ]\n\0" as *const u8 as *const ::core::ffi::c_char);
 }
-unsafe extern "C" fn _extension_ini_string(
+unsafe fn _extension_ini_string(
     mut ini_entry: *const zend_ini_entry,
     mut str: *mut smart_str,
     mut indent: *const ::core::ffi::c_char,
@@ -3606,7 +3606,7 @@ unsafe extern "C" fn _extension_ini_string(
         );
     }
 }
-unsafe extern "C" fn _extension_class_string(
+unsafe fn _extension_class_string(
     mut ce: *mut zend_class_entry,
     mut key: *mut zend_string,
     mut str: *mut smart_str,
@@ -3632,7 +3632,7 @@ unsafe extern "C" fn _extension_class_string(
         }
     }
 }
-unsafe extern "C" fn _extension_string(
+unsafe fn _extension_string(
     mut str: *mut smart_str,
     mut module: *const zend_module_entry,
     mut indent: *const ::core::ffi::c_char,
@@ -3925,7 +3925,7 @@ unsafe extern "C" fn _extension_string(
         indent,
     );
 }
-unsafe extern "C" fn reflection_attribute_factory(
+unsafe fn reflection_attribute_factory(
     mut object: *mut zval,
     mut attributes: *mut HashTable,
     mut data: *mut zend_attribute,
@@ -4027,7 +4027,7 @@ unsafe extern "C" fn reflection_attribute_factory(
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     };
 }
-unsafe extern "C" fn read_attributes(
+unsafe fn read_attributes(
     mut ret: *mut zval,
     mut attributes: *mut HashTable,
     mut scope: *mut zend_class_entry,
@@ -4132,7 +4132,7 @@ unsafe extern "C" fn read_attributes(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn reflect_attributes(
+unsafe fn reflect_attributes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut attributes: *mut HashTable,
@@ -4206,7 +4206,7 @@ unsafe extern "C" fn reflect_attributes(
         return;
     }
 }
-unsafe extern "C" fn _zend_extension_string(
+unsafe fn _zend_extension_string(
     mut str: *mut smart_str,
     mut extension: *const zend_extension,
     mut indent: *const ::core::ffi::c_char,
@@ -4247,7 +4247,7 @@ unsafe extern "C" fn _zend_extension_string(
     }
     smart_str_appends(str, b"]\n\0" as *const u8 as *const ::core::ffi::c_char);
 }
-unsafe extern "C" fn _function_check_flag(
+unsafe fn _function_check_flag(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut mask: ::core::ffi::c_int,
@@ -4309,7 +4309,7 @@ pub unsafe extern "C" fn zend_reflection_class_factory(
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     };
 }
-unsafe extern "C" fn reflection_extension_factory_ex(
+unsafe fn reflection_extension_factory_ex(
     mut object: *mut zval,
     mut module: *mut zend_module_entry,
 ) {
@@ -4326,7 +4326,7 @@ unsafe extern "C" fn reflection_extension_factory_ex(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-unsafe extern "C" fn reflection_extension_factory(
+unsafe fn reflection_extension_factory(
     mut object: *mut zval,
     mut name_str: *const ::core::ffi::c_char,
 ) {
@@ -4347,7 +4347,7 @@ unsafe extern "C" fn reflection_extension_factory(
     }
     reflection_extension_factory_ex(object, module as *mut zend_module_entry);
 }
-unsafe extern "C" fn reflection_parameter_factory(
+unsafe fn reflection_parameter_factory(
     mut fptr: *mut zend_function,
     mut closure_object: *mut zval,
     mut arg_info: *mut _zend_arg_info,
@@ -4494,7 +4494,7 @@ extern "C" fn get_type_kind(mut type_0: zend_type) -> reflection_type_kind {
     }
     return NAMED_TYPE;
 }
-unsafe extern "C" fn reflection_type_factory(
+unsafe fn reflection_type_factory(
     mut type_0: zend_type,
     mut object: *mut zval,
     mut legacy_behavior: bool,
@@ -4603,7 +4603,7 @@ unsafe extern "C" fn reflection_type_factory(
         zend_string_addref(type_0.ptr as *mut zend_string);
     }
 }
-unsafe extern "C" fn reflection_function_factory(
+unsafe fn reflection_function_factory(
     mut function: *mut zend_function,
     mut closure_object: *mut zval,
     mut object: *mut zval,
@@ -4631,7 +4631,7 @@ unsafe extern "C" fn reflection_function_factory(
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     };
 }
-unsafe extern "C" fn reflection_method_factory(
+unsafe fn reflection_method_factory(
     mut ce: *mut zend_class_entry,
     mut method: *mut zend_function,
     mut closure_object: *mut zval,
@@ -4669,7 +4669,7 @@ unsafe extern "C" fn reflection_method_factory(
         (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
     };
 }
-unsafe extern "C" fn reflection_property_factory(
+unsafe fn reflection_property_factory(
     mut ce: *mut zend_class_entry,
     mut name: *mut zend_string,
     mut prop: *mut zend_property_info,
@@ -4782,7 +4782,7 @@ unsafe extern "C" fn reflection_property_factory(
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     };
 }
-unsafe extern "C" fn reflection_property_factory_str(
+unsafe fn reflection_property_factory_str(
     mut ce: *mut zend_class_entry,
     mut name_str: *const ::core::ffi::c_char,
     mut name_len: size_t,
@@ -4794,7 +4794,7 @@ unsafe extern "C" fn reflection_property_factory_str(
     reflection_property_factory(ce, name, prop, object);
     zend_string_release(name as *mut zend_string);
 }
-unsafe extern "C" fn reflection_class_constant_factory(
+unsafe fn reflection_class_constant_factory(
     mut name_str: *mut zend_string,
     mut constant: *mut zend_class_constant,
     mut object: *mut zval,
@@ -4824,7 +4824,7 @@ unsafe extern "C" fn reflection_class_constant_factory(
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     };
 }
-unsafe extern "C" fn reflection_enum_case_factory(
+unsafe fn reflection_enum_case_factory(
     mut ce: *mut zend_class_entry,
     mut name_str: *mut zend_string,
     mut constant: *mut zend_class_constant,
@@ -4861,7 +4861,7 @@ unsafe extern "C" fn reflection_enum_case_factory(
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     };
 }
-unsafe extern "C" fn get_parameter_default(
+unsafe fn get_parameter_default(
     mut result: *mut zval,
     mut param: *mut parameter_reference,
 ) -> zend_result {
@@ -7664,7 +7664,7 @@ pub unsafe extern "C" fn zim_ReflectionType_allowsNull(
         IS_FALSE
     }) as uint32_t;
 }
-unsafe extern "C" fn zend_named_reflection_type_to_string(
+unsafe fn zend_named_reflection_type_to_string(
     mut type_0: zend_type,
 ) -> *mut zend_string {
     if type_0.type_mask & _ZEND_TYPE_ITERABLE_BIT as uint32_t != 0 as uint32_t {
@@ -7683,7 +7683,7 @@ unsafe extern "C" fn zend_named_reflection_type_to_string(
     }
     return zend_type_to_string(type_0);
 }
-unsafe extern "C" fn zend_type_to_string_without_null(mut type_0: zend_type) -> *mut zend_string {
+unsafe fn zend_type_to_string_without_null(mut type_0: zend_type) -> *mut zend_string {
     type_0.type_mask &= !MAY_BE_NULL as uint32_t;
     return zend_named_reflection_type_to_string(type_0);
 }
@@ -7823,7 +7823,7 @@ pub unsafe extern "C" fn zim_ReflectionNamedType_isBuiltin(
         IS_FALSE
     }) as uint32_t;
 }
-unsafe extern "C" fn append_type(mut return_value: *mut zval, mut type_0: zend_type) {
+unsafe fn append_type(mut return_value: *mut zval, mut type_0: zend_type) {
     let mut reflection_type: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -7843,7 +7843,7 @@ unsafe extern "C" fn append_type(mut return_value: *mut zval, mut type_0: zend_t
         &raw mut reflection_type,
     );
 }
-unsafe extern "C" fn append_type_mask(mut return_value: *mut zval, mut type_mask: uint32_t) {
+unsafe fn append_type_mask(mut return_value: *mut zval, mut type_mask: uint32_t) {
     append_type(
         return_value,
         zend_type {
@@ -8069,7 +8069,7 @@ pub unsafe extern "C" fn zim_ReflectionMethod___toString(
             IS_STRING_EX
         }) as uint32_t;
 }
-unsafe extern "C" fn reflection_method_invoke(
+unsafe fn reflection_method_invoke(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut variadic: ::core::ffi::c_int,
@@ -9321,7 +9321,7 @@ pub unsafe extern "C" fn zim_ReflectionClassConstant_hasType(
         IS_FALSE
     }) as uint32_t;
 }
-unsafe extern "C" fn _class_constant_check_flag(
+unsafe fn _class_constant_check_flag(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut mask: ::core::ffi::c_int,
@@ -9660,7 +9660,7 @@ pub unsafe extern "C" fn zim_ReflectionClassConstant_isDeprecated(
         IS_FALSE
     }) as uint32_t;
 }
-unsafe extern "C" fn reflection_class_object_ctor(
+unsafe fn reflection_class_object_ctor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut is_object: ::core::ffi::c_int,
@@ -9871,7 +9871,7 @@ pub unsafe extern "C" fn zim_ReflectionClass___construct(
 ) {
     reflection_class_object_ctor(execute_data, return_value, 0 as ::core::ffi::c_int);
 }
-unsafe extern "C" fn add_class_vars(
+unsafe fn add_class_vars(
     mut ce: *mut zend_class_entry,
     mut statics: bool,
     mut return_value: *mut zval,
@@ -10184,7 +10184,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getStaticPropertyValue(
  * copies in zend_execute.rs / zend_API.rs. IS_CONST = (1<<0),
  * IS_TMP_VAR = (1<<1), IS_VAR = (1<<2), IS_CV = (1<<3). */
 #[inline(always)]
-unsafe extern "C" fn zend_copy_to_variable(
+unsafe fn zend_copy_to_variable(
     mut variable_ptr: *mut zval,
     mut value: *mut zval,
     mut value_type: uint8_t,
@@ -10947,7 +10947,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getMethod(
     }
     zend_string_release(lc_name as *mut zend_string);
 }
-unsafe extern "C" fn _addmethod(
+unsafe fn _addmethod(
     mut mptr: *mut zend_function,
     mut ce: *mut zend_class_entry,
     mut ht: *mut HashTable,
@@ -11810,7 +11810,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getProperty(
         );
     };
 }
-unsafe extern "C" fn _addproperty(
+unsafe fn _addproperty(
     mut pptr: *mut zend_property_info,
     mut key: *mut zend_string,
     mut ce: *mut zend_class_entry,
@@ -11830,7 +11830,7 @@ unsafe extern "C" fn _addproperty(
         zend_hash_next_index_insert_new(ht, &raw mut property);
     }
 }
-unsafe extern "C" fn _adddynproperty(
+unsafe fn _adddynproperty(
     mut ptr: *mut zval,
     mut key: *mut zend_string,
     mut ce: *mut zend_class_entry,
@@ -12359,7 +12359,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getReflectionConstant(
     }
     reflection_class_constant_factory(name, constant, return_value);
 }
-unsafe extern "C" fn _class_check_flag(
+unsafe fn _class_check_flag(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut mask: ::core::ffi::c_int,
@@ -15150,7 +15150,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getMangledName(
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     };
 }
-unsafe extern "C" fn _property_check_flag(
+unsafe fn _property_check_flag(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut mask: ::core::ffi::c_int,
@@ -15248,7 +15248,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_isVirtual(
 ) {
     _property_check_flag(execute_data, return_value, ZEND_ACC_VIRTUAL);
 }
-unsafe extern "C" fn _property_check_dynamic(
+unsafe fn _property_check_dynamic(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut dynamic_true: bool,
@@ -15762,7 +15762,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_setValue(
         executor_globals.fake_scope = old_scope;
     };
 }
-unsafe extern "C" fn reflection_property_get_effective_prop(
+unsafe fn reflection_property_get_effective_prop(
     mut ref_0: *mut property_reference,
     mut scope: *mut zend_class_entry,
     mut object: *mut zend_object,
@@ -15991,7 +15991,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getRawValue(
         );
     };
 }
-unsafe extern "C" fn reflection_property_set_raw_value(
+unsafe fn reflection_property_set_raw_value(
     mut prop: *mut zend_property_info,
     mut unmangled_name: *mut zend_string,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
@@ -16162,7 +16162,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_setRawValue(
         value,
     );
 }
-unsafe extern "C" fn reflection_property_check_lazy_compatible(
+unsafe fn reflection_property_check_lazy_compatible(
     mut prop: *mut zend_property_info,
     mut unmangled_name: *mut zend_string,
     mut intern: *mut reflection_object,
@@ -18096,7 +18096,7 @@ pub unsafe extern "C" fn zim_ReflectionExtension_getConstants(
         _p = _p.offset(1);
     }
 }
-unsafe extern "C" fn _addinientry(
+unsafe fn _addinientry(
     mut ini_entry: *mut zend_ini_entry,
     mut retval: *mut zval,
     mut number: ::core::ffi::c_int,
@@ -18191,7 +18191,7 @@ pub unsafe extern "C" fn zim_ReflectionExtension_getINIEntries(
         _p = _p.offset(1);
     }
 }
-unsafe extern "C" fn add_extension_class(
+unsafe fn add_extension_class(
     mut ce: *mut zend_class_entry,
     mut key: *mut zend_string,
     mut class_array: *mut zval,
@@ -18907,7 +18907,7 @@ pub unsafe extern "C" fn zim_ReflectionReference___construct(
         0 as zend_long,
     );
 }
-unsafe extern "C" fn is_ignorable_reference(mut ht: *mut HashTable, mut ref_0: *mut zval) -> bool {
+unsafe fn is_ignorable_reference(mut ht: *mut HashTable, mut ref_0: *mut zval) -> bool {
     if zval_refcount_p(ref_0) != 1 as uint32_t {
         return false_0 != 0;
     }
@@ -20838,7 +20838,7 @@ pub unsafe extern "C" fn zim_ReflectionConstant_getFileName(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-unsafe extern "C" fn reflection_constant_find_ext(
+unsafe fn reflection_constant_find_ext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut only_name: bool,
@@ -21262,7 +21262,7 @@ pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int =
 use php_zend_helpers::zend_add_function_attribute;
 
 #[inline(always)]
-unsafe extern "C" fn zend_object_store_ctor_failed(mut obj: *mut zend_object) {
+unsafe fn zend_object_store_ctor_failed(mut obj: *mut zend_object) {
     (*obj).gc.u.type_info = php_zend_type_core::TypeInfo::new((*obj).gc.u.type_info).with_gc_flags_set(1 << 8).bits();
 }
 use php_zend_helpers::zend_object_properties_size;
@@ -21270,7 +21270,7 @@ use php_zend_helpers::zend_object_properties_size;
 use php_zend_helpers::zend_object_alloc;
 
 #[inline(always)]
-unsafe extern "C" fn zend_generator_get_current(
+unsafe fn zend_generator_get_current(
     mut generator: *mut zend_generator,
 ) -> *mut zend_generator {
     if php_zend_type_core::ptr_is_absent((*generator).node.parent.is_null()) {
@@ -22376,7 +22376,7 @@ static mut class_ReflectionConstant_methods: [zend_function_entry; 12] = [_zend_
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 12];
-unsafe extern "C" fn register_class_ReflectionException(
+unsafe fn register_class_ReflectionException(
     mut class_entry_Exception: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -22529,7 +22529,7 @@ unsafe extern "C" fn register_class_ReflectionException(
         zend_register_internal_class_with_flags(&raw mut ce, class_entry_Exception, 0 as uint32_t);
     return class_entry;
 }
-unsafe extern "C" fn register_class_Reflection() -> *mut zend_class_entry {
+unsafe fn register_class_Reflection() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -22685,7 +22685,7 @@ unsafe extern "C" fn register_class_Reflection() -> *mut zend_class_entry {
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_Reflector(
+unsafe fn register_class_Reflector(
     mut class_entry_Stringable: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -22838,7 +22838,7 @@ unsafe extern "C" fn register_class_Reflector(
     zend_class_implements(class_entry, 1 as ::core::ffi::c_int, class_entry_Stringable);
     return class_entry;
 }
-unsafe extern "C" fn register_class_ReflectionFunctionAbstract(
+unsafe fn register_class_ReflectionFunctionAbstract(
     mut class_entry_Reflector: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -23015,7 +23015,7 @@ unsafe extern "C" fn register_class_ReflectionFunctionAbstract(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_ReflectionFunction(
+unsafe fn register_class_ReflectionFunction(
     mut class_entry_ReflectionFunctionAbstract: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -23260,7 +23260,7 @@ unsafe extern "C" fn register_class_ReflectionFunction(
         as *mut zend_string;
     return class_entry;
 }
-unsafe extern "C" fn register_class_ReflectionGenerator() -> *mut zend_class_entry {
+unsafe fn register_class_ReflectionGenerator() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -23416,7 +23416,7 @@ unsafe extern "C" fn register_class_ReflectionGenerator() -> *mut zend_class_ent
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_ReflectionMethod(
+unsafe fn register_class_ReflectionMethod(
     mut class_entry_ReflectionFunctionAbstract: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -23805,7 +23805,7 @@ unsafe extern "C" fn register_class_ReflectionMethod(
         as *mut zend_string;
     return class_entry;
 }
-unsafe extern "C" fn register_class_ReflectionClass(
+unsafe fn register_class_ReflectionClass(
     mut class_entry_Reflector: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -24139,7 +24139,7 @@ unsafe extern "C" fn register_class_ReflectionClass(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_ReflectionObject(
+unsafe fn register_class_ReflectionObject(
     mut class_entry_ReflectionClass: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -24297,7 +24297,7 @@ unsafe extern "C" fn register_class_ReflectionObject(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_PropertyHookType() -> *mut zend_class_entry {
+unsafe fn register_class_PropertyHookType() -> *mut zend_class_entry {
     let mut class_entry: *mut zend_class_entry = zend_register_internal_enum(
         b"PropertyHookType\0" as *const u8 as *const ::core::ffi::c_char,
         IS_STRING as uint8_t,
@@ -24353,7 +24353,7 @@ unsafe extern "C" fn register_class_PropertyHookType() -> *mut zend_class_entry 
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_ReflectionProperty(
+unsafe fn register_class_ReflectionProperty(
     mut class_entry_Reflector: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -24865,7 +24865,7 @@ unsafe extern "C" fn register_class_ReflectionProperty(
         as *mut zend_string;
     return class_entry;
 }
-unsafe extern "C" fn register_class_ReflectionClassConstant(
+unsafe fn register_class_ReflectionClassConstant(
     mut class_entry_Reflector: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -25164,7 +25164,7 @@ unsafe extern "C" fn register_class_ReflectionClassConstant(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_ReflectionParameter(
+unsafe fn register_class_ReflectionParameter(
     mut class_entry_Reflector: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -25499,7 +25499,7 @@ unsafe extern "C" fn register_class_ReflectionParameter(
         as *mut zend_string;
     return class_entry;
 }
-unsafe extern "C" fn register_class_ReflectionType(
+unsafe fn register_class_ReflectionType(
     mut class_entry_Stringable: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -25658,7 +25658,7 @@ unsafe extern "C" fn register_class_ReflectionType(
     zend_class_implements(class_entry, 1 as ::core::ffi::c_int, class_entry_Stringable);
     return class_entry;
 }
-unsafe extern "C" fn register_class_ReflectionNamedType(
+unsafe fn register_class_ReflectionNamedType(
     mut class_entry_ReflectionType: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -25816,7 +25816,7 @@ unsafe extern "C" fn register_class_ReflectionNamedType(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_ReflectionUnionType(
+unsafe fn register_class_ReflectionUnionType(
     mut class_entry_ReflectionType: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -25974,7 +25974,7 @@ unsafe extern "C" fn register_class_ReflectionUnionType(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_ReflectionIntersectionType(
+unsafe fn register_class_ReflectionIntersectionType(
     mut class_entry_ReflectionType: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -26132,7 +26132,7 @@ unsafe extern "C" fn register_class_ReflectionIntersectionType(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_ReflectionExtension(
+unsafe fn register_class_ReflectionExtension(
     mut class_entry_Reflector: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -26309,7 +26309,7 @@ unsafe extern "C" fn register_class_ReflectionExtension(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_ReflectionZendExtension(
+unsafe fn register_class_ReflectionZendExtension(
     mut class_entry_Reflector: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -26486,7 +26486,7 @@ unsafe extern "C" fn register_class_ReflectionZendExtension(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_ReflectionReference() -> *mut zend_class_entry {
+unsafe fn register_class_ReflectionReference() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -26642,7 +26642,7 @@ unsafe extern "C" fn register_class_ReflectionReference() -> *mut zend_class_ent
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_ReflectionAttribute(
+unsafe fn register_class_ReflectionAttribute(
     mut class_entry_Reflector: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -26845,7 +26845,7 @@ unsafe extern "C" fn register_class_ReflectionAttribute(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_ReflectionEnum(
+unsafe fn register_class_ReflectionEnum(
     mut class_entry_ReflectionClass: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -27003,7 +27003,7 @@ unsafe extern "C" fn register_class_ReflectionEnum(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_ReflectionEnumUnitCase(
+unsafe fn register_class_ReflectionEnumUnitCase(
     mut class_entry_ReflectionClassConstant: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -27161,7 +27161,7 @@ unsafe extern "C" fn register_class_ReflectionEnumUnitCase(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_ReflectionEnumBackedCase(
+unsafe fn register_class_ReflectionEnumBackedCase(
     mut class_entry_ReflectionEnumUnitCase: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -27319,7 +27319,7 @@ unsafe extern "C" fn register_class_ReflectionEnumBackedCase(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_ReflectionFiber() -> *mut zend_class_entry {
+unsafe fn register_class_ReflectionFiber() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -27475,7 +27475,7 @@ unsafe extern "C" fn register_class_ReflectionFiber() -> *mut zend_class_entry {
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_ReflectionConstant(
+unsafe fn register_class_ReflectionConstant(
     mut class_entry_Reflector: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -38535,7 +38535,7 @@ extern "C" {
 }
 
 #[inline]
-unsafe extern "C" fn is_closure_invoke(
+unsafe fn is_closure_invoke(
     mut ce: *const zend_class_entry,
     mut lcname: *const zend_string,
 ) -> bool {
@@ -38551,7 +38551,7 @@ unsafe extern "C" fn is_closure_invoke(
         ) == 0
 }
 
-unsafe extern "C" fn instantiate_reflection_method(
+unsafe fn instantiate_reflection_method(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut is_constructor: bool,

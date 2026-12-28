@@ -336,7 +336,7 @@ pub const crypto_pwhash_MEMLIMIT_MIN: ::core::ffi::c_uint = crypto_pwhash_argon2
 pub const PHP_SODIUM_PWHASH_MEMLIMIT: ::core::ffi::c_int = PHP_PASSWORD_ARGON2_MEMORY_COST;
 pub const PHP_SODIUM_PWHASH_OPSLIMIT: ::core::ffi::c_int = PHP_PASSWORD_ARGON2_TIME_COST;
 #[inline]
-unsafe extern "C" fn get_options(
+unsafe fn get_options(
     mut options: *mut zend_array,
     mut memlimit: *mut size_t,
     mut opslimit: *mut size_t,
@@ -407,7 +407,7 @@ unsafe extern "C" fn get_options(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_sodium_argon2_hash(
+unsafe fn php_sodium_argon2_hash(
     mut password: *const zend_string,
     mut options: *mut zend_array,
     mut alg: ::core::ffi::c_int,
@@ -640,7 +640,7 @@ pub unsafe extern "C" fn zm_startup_sodium_password_hash(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn register_sodium_pwhash_symbols(
+unsafe fn register_sodium_pwhash_symbols(
     mut module_number: ::core::ffi::c_int,
 ) {
     zend_register_string_constant(

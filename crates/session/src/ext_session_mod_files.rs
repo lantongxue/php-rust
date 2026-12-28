@@ -252,7 +252,7 @@ pub static mut ps_mod_files: ps_module = {
         ),
     }
 };
-unsafe extern "C" fn ps_files_path_create(
+unsafe fn ps_files_path_create(
     mut buf: *mut ::core::ffi::c_char,
     mut buflen: size_t,
     mut data: *mut ps_files,
@@ -318,13 +318,13 @@ unsafe extern "C" fn ps_files_path_create(
     *buf.offset(n as isize) = '\0' as i32 as ::core::ffi::c_char;
     return buf;
 }
-unsafe extern "C" fn ps_files_close(mut data: *mut ps_files) {
+unsafe fn ps_files_close(mut data: *mut ps_files) {
     if (*data).fd != -(1 as ::core::ffi::c_int) {
         close((*data).fd);
         (*data).fd = -(1 as ::core::ffi::c_int);
     }
 }
-unsafe extern "C" fn ps_files_open(mut data: *mut ps_files, mut key: *mut zend_string) {
+unsafe fn ps_files_open(mut data: *mut ps_files, mut key: *mut zend_string) {
     let mut buf: [::core::ffi::c_char; 4096] = [0; 4096];
     let mut sbuf: stat = stat {
         st_dev: 0 as __dev_t,
@@ -432,7 +432,7 @@ unsafe extern "C" fn ps_files_open(mut data: *mut ps_files, mut key: *mut zend_s
         }
     }
 }
-unsafe extern "C" fn ps_files_write(
+unsafe fn ps_files_write(
     mut data: *mut ps_files,
     mut key: *mut zend_string,
     mut val: *mut zend_string,
@@ -579,7 +579,7 @@ unsafe extern "C" fn ps_files_cleanup_dir(
     closedir(dir);
     return nrdels;
 }
-unsafe extern "C" fn ps_files_key_exists(
+unsafe fn ps_files_key_exists(
     mut data: *mut ps_files,
     mut key: *const zend_string,
 ) -> zend_result {

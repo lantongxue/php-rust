@@ -591,7 +591,7 @@ pub const PHP_API_VERSION: ::core::ffi::c_int = 20250925 as ::core::ffi::c_int;
 pub const ENT_HTML_QUOTE_SINGLE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ENT_HTML_QUOTE_DOUBLE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const ENT_QUOTES: ::core::ffi::c_int = ENT_HTML_QUOTE_DOUBLE | ENT_HTML_QUOTE_SINGLE;
-unsafe extern "C" fn php_info_print_html_esc(
+unsafe fn php_info_print_html_esc(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> size_t {
@@ -623,10 +623,10 @@ unsafe extern "C" fn php_info_printf(mut fmt: *const ::core::ffi::c_char, mut ar
     return written;
 }
 #[inline(always)]
-unsafe extern "C" fn php_info_print(mut str: *const ::core::ffi::c_char) -> size_t {
+unsafe fn php_info_print(mut str: *const ::core::ffi::c_char) -> size_t {
     return php_output_write(str, strlen(str));
 }
-unsafe extern "C" fn php_info_print_stream_hash(
+unsafe fn php_info_print_stream_hash(
     mut name: *const ::core::ffi::c_char,
     mut ht: *mut HashTable,
 ) {
@@ -757,7 +757,7 @@ pub unsafe extern "C" fn php_info_print_module(mut zend_module: *mut zend_module
         );
     };
 }
-unsafe extern "C" fn php_print_gpcse_array(
+unsafe fn php_print_gpcse_array(
     mut name: *mut ::core::ffi::c_char,
     mut name_length: size_t,
 ) {
@@ -1765,7 +1765,7 @@ pub unsafe extern "C" fn php_info_print_table_header(
         php_info_print(b"</tr>\n\0" as *const u8 as *const ::core::ffi::c_char);
     }
 }
-unsafe extern "C" fn php_info_print_table_row_internal(
+unsafe fn php_info_print_table_row_internal(
     mut num_cols: ::core::ffi::c_int,
     mut value_class: *const ::core::ffi::c_char,
     mut row_elements: ::core::ffi::VaList,

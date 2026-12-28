@@ -1226,7 +1226,7 @@ use php_zend_helpers::zend_parse_arg_str_ex;
 use php_zend_helpers::zend_parse_arg_str;
 
 #[inline(always)]
-unsafe extern "C" fn zend_parse_arg_array_ht_or_long(
+unsafe fn zend_parse_arg_array_ht_or_long(
     mut arg: *mut zval,
     mut dest_ht: *mut *mut HashTable,
     mut dest_long: *mut zend_long,
@@ -1471,7 +1471,7 @@ pub const PS_MAX_SID_LENGTH: ::core::ffi::c_int = 256 as ::core::ffi::c_int;
 pub const SESSION_FORBIDDEN_CHARS: [::core::ffi::c_char; 12] = { const __S: &[u8; 12] = b"=,;.[ \t\r\n\x0B\x0C\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 static mut my_module_number: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn php_rinit_session_globals() {
+unsafe fn php_rinit_session_globals() {
     ps_globals.id = ::core::ptr::null_mut::<zend_string>();
     ps_globals.session_status = php_session_none;
     ps_globals.in_save_handler = false;
@@ -1487,7 +1487,7 @@ unsafe extern "C" fn php_rinit_session_globals() {
     ps_globals.session_started_lineno = 0 as uint32_t;
 }
 #[inline]
-unsafe extern "C" fn php_session_headers_already_sent_error(
+unsafe fn php_session_headers_already_sent_error(
     mut severity: ::core::ffi::c_int,
     mut message: *const ::core::ffi::c_char,
 ) {
@@ -1512,7 +1512,7 @@ unsafe extern "C" fn php_session_headers_already_sent_error(
     };
 }
 #[inline]
-unsafe extern "C" fn php_session_session_already_started_error(
+unsafe fn php_session_session_already_started_error(
     mut severity: ::core::ffi::c_int,
     mut message: *const ::core::ffi::c_char,
 ) {
@@ -1545,14 +1545,14 @@ unsafe extern "C" fn php_session_session_already_started_error(
     };
 }
 #[inline]
-unsafe extern "C" fn php_session_cleanup_filename() {
+unsafe fn php_session_cleanup_filename() {
     if php_zend_type_core::ptr_is_present(ps_globals.session_started_filename.is_null()) {
         zend_string_release(ps_globals.session_started_filename as *mut zend_string);
         ps_globals.session_started_filename = ::core::ptr::null_mut::<zend_string>();
         ps_globals.session_started_lineno = 0 as uint32_t;
     }
 }
-unsafe extern "C" fn php_rshutdown_session_globals() {
+unsafe fn php_rshutdown_session_globals() {
     if !(zval_get_type(&raw mut ps_globals.http_session_vars) as ::core::ffi::c_int
         == IS_UNDEF)
     {
@@ -1740,7 +1740,7 @@ pub unsafe extern "C" fn php_get_session_var_str(
     }
     return ::core::ptr::null_mut::<zval>();
 }
-unsafe extern "C" fn php_session_track_init() {
+unsafe fn php_session_track_init() {
     let mut session_vars: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -1859,7 +1859,7 @@ unsafe extern "C" fn php_session_track_init() {
     );
     zend_string_release_ex(var_name as *mut zend_string, false);
 }
-unsafe extern "C" fn php_session_encode() -> *mut zend_string {
+unsafe fn php_session_encode() -> *mut zend_string {
     if zval_get_type(&raw mut ps_globals.http_session_vars) as ::core::ffi::c_int
         == IS_REFERENCE
         && zval_get_type(&raw mut (*ps_globals.http_session_vars.value.ref_0).val)
@@ -1876,7 +1876,7 @@ unsafe extern "C" fn php_session_encode() -> *mut zend_string {
     }
     return ::core::ptr::null_mut::<zend_string>();
 }
-unsafe extern "C" fn php_session_cancel_decode() {
+unsafe fn php_session_cancel_decode() {
     php_session_destroy();
     php_session_track_init();
     php_error_docref(
@@ -1886,7 +1886,7 @@ unsafe extern "C" fn php_session_cancel_decode() {
             as *const ::core::ffi::c_char,
     );
 }
-unsafe extern "C" fn php_session_decode(mut data: *mut zend_string) -> zend_result {
+unsafe fn php_session_decode(mut data: *mut zend_string) -> zend_result {
     let mut result: zend_result = SUCCESS;
     let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
@@ -1921,7 +1921,7 @@ unsafe extern "C" fn php_session_decode(mut data: *mut zend_string) -> zend_resu
     return result;
 }
 static mut hexconvtab: [::core::ffi::c_char; 65] = { const __S: &[u8; 65] = b"0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ,-\0"; let mut __a = [0 as ::core::ffi::c_char; 65]; let mut __i = 0usize; while __i < 65 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe extern "C" fn bin_to_readable(
+unsafe fn bin_to_readable(
     mut in_0: *mut ::core::ffi::c_uchar,
     mut inlen: size_t,
     mut out: *mut ::core::ffi::c_char,
@@ -1995,7 +1995,7 @@ pub unsafe extern "C" fn php_session_create_id(
     );
     return outid;
 }
-unsafe extern "C" fn php_session_valid_key_len(
+unsafe fn php_session_valid_key_len(
     mut key: *const ::core::ffi::c_char,
     mut key_len: size_t,
 ) -> zend_result {
@@ -2036,7 +2036,7 @@ pub unsafe extern "C" fn php_session_valid_key(
 ) -> zend_result {
     return php_session_valid_key_len(key, strlen(key));
 }
-unsafe extern "C" fn php_session_gc(mut immediate: bool) -> zend_long {
+unsafe fn php_session_gc(mut immediate: bool) -> zend_long {
     let mut sessions_deleted: zend_long = -(1 as ::core::ffi::c_int) as zend_long;
     let mut collect: bool = immediate;
     if php_zend_type_core::ptr_is_present(ps_globals.mod_data.is_null())
@@ -2084,7 +2084,7 @@ unsafe extern "C" fn php_session_gc(mut immediate: bool) -> zend_long {
     }
     return sessions_deleted;
 }
-unsafe extern "C" fn php_session_initialize() -> zend_result {
+unsafe fn php_session_initialize() -> zend_result {
     let mut val: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     ps_globals.session_status = php_session_active;
     if php_zend_type_core::ptr_is_absent(ps_globals.mod_0.is_null()) {
@@ -2251,7 +2251,7 @@ unsafe extern "C" fn php_session_initialize() -> zend_result {
     }
     return SUCCESS;
 }
-unsafe extern "C" fn php_session_save_current_state(mut write: ::core::ffi::c_int) {
+unsafe fn php_session_save_current_state(mut write: ::core::ffi::c_int) {
     let mut ret: zend_result = FAILURE;
     if php_zend_type_core::value_is_nonzero(write) {
         if zval_get_type(&raw mut ps_globals.http_session_vars) as ::core::ffi::c_int
@@ -2369,7 +2369,7 @@ unsafe extern "C" fn php_session_save_current_state(mut write: ::core::ffi::c_in
             .expect("non-null function pointer")(&raw mut ps_globals.mod_data);
     }
 }
-unsafe extern "C" fn php_session_normalize_vars() {
+unsafe fn php_session_normalize_vars() {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut num_key: zend_ulong = 0;
     let mut struc: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -3360,7 +3360,7 @@ pub static mut ini_entries: [zend_ini_entry_def; 32] = [_zend_ini_entry_def {
     name_length: 0,
     modifiable: 0,
 }; 32];
-unsafe extern "C" fn php_session_unserialize_init(
+unsafe fn php_session_unserialize_init(
     mut var_hash: *mut php_unserialize_data_t,
 ) {
     *var_hash = php_var_unserialize_init();
@@ -3368,7 +3368,7 @@ unsafe extern "C" fn php_session_unserialize_init(
         php_var_unserialize_set_incomplete_classes_only(*var_hash, true_0 != 0);
     }
 }
-unsafe extern "C" fn php_session_serialize_init(
+unsafe fn php_session_serialize_init(
     mut var_hash: *mut php_serialize_data_t,
 ) {
     *var_hash = php_var_serialize_init();
@@ -4202,7 +4202,7 @@ static mut week_days: [*const ::core::ffi::c_char; 8] = [
     b"Sun\0" as *const u8 as *const ::core::ffi::c_char,
 ];
 #[inline]
-unsafe extern "C" fn strcpy_gmt(
+unsafe fn strcpy_gmt(
     mut ubuf: *mut ::core::ffi::c_char,
     mut when: *const time_t,
 ) {
@@ -4249,7 +4249,7 @@ unsafe extern "C" fn strcpy_gmt(
     *ubuf.offset(n as isize) = '\0' as i32 as ::core::ffi::c_char;
 }
 #[inline]
-unsafe extern "C" fn last_modified() {
+unsafe fn last_modified() {
     let mut path: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -4429,7 +4429,7 @@ static mut php_session_cache_limiters: [php_session_cache_limiter_t; 5] = {
         },
     ]
 };
-unsafe extern "C" fn php_session_cache_limiter() -> ::core::ffi::c_int {
+unsafe fn php_session_cache_limiter() -> ::core::ffi::c_int {
     let mut lim: *const php_session_cache_limiter_t = ::core::ptr::null::<
         php_session_cache_limiter_t,
     >();
@@ -4464,7 +4464,7 @@ unsafe extern "C" fn php_session_cache_limiter() -> ::core::ffi::c_int {
     }
     return -(1 as ::core::ffi::c_int);
 }
-unsafe extern "C" fn php_session_remove_cookie() {
+unsafe fn php_session_remove_cookie() {
     let mut session_cookie: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -4494,7 +4494,7 @@ unsafe extern "C" fn php_session_remove_cookie() {
     );
     _efree(session_cookie as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn php_session_send_cookie() -> zend_result {
+unsafe fn php_session_send_cookie() -> zend_result {
     let mut ncookie: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
@@ -4635,7 +4635,7 @@ pub unsafe extern "C" fn _php_find_ps_serializer(
     }
     return found_serializer;
 }
-unsafe extern "C" fn should_invalidate_session_for_external_referer() -> bool {
+unsafe fn should_invalidate_session_for_external_referer() -> bool {
     let mut referer_data: *mut zval = ::core::ptr::null_mut::<zval>();
     if php_zend_type_core::ptr_is_absent(ps_globals.id.is_null())
         || *ps_globals.extern_referer_chk.offset(0 as ::core::ffi::c_int as isize)
@@ -4668,7 +4668,7 @@ unsafe extern "C" fn should_invalidate_session_for_external_referer() -> bool {
         )
         .is_null();
 }
-unsafe extern "C" fn try_find_session_id_in_global(
+unsafe fn try_find_session_id_in_global(
     mut global_name: *const ::core::ffi::c_char,
     mut global_name_len: size_t,
 ) {
@@ -4700,7 +4700,7 @@ unsafe extern "C" fn try_find_session_id_in_global(
         proposed_session_id_to_session_id(potential_session_id);
     }
 }
-unsafe extern "C" fn php_can_change_session_setting(
+unsafe fn php_can_change_session_setting(
     mut setting_name: *const ::core::ffi::c_char,
     mut check_cookies: bool,
 ) -> bool {
@@ -4740,7 +4740,7 @@ unsafe extern "C" fn php_can_change_session_setting(
     }
     return true_0 != 0;
 }
-unsafe extern "C" fn try_find_session_id_in_cookies() {
+unsafe fn try_find_session_id_in_cookies() {
     let mut cookie_data: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut potential_session_id: *mut zval = ::core::ptr::null_mut::<zval>();
     if !ps_globals.use_cookies || php_zend_type_core::ptr_is_present(ps_globals.id.is_null()) {
@@ -4772,7 +4772,7 @@ unsafe extern "C" fn try_find_session_id_in_cookies() {
         ps_globals.define_sid = false;
     }
 }
-unsafe extern "C" fn proposed_session_id_to_session_id(
+unsafe fn proposed_session_id_to_session_id(
     mut proposed_session_id: *mut zval,
 ) {
     if (zval_get_type(proposed_session_id) as ::core::ffi::c_int
@@ -5115,7 +5115,7 @@ pub unsafe extern "C" fn php_session_flush(
 pub unsafe extern "C" fn php_get_session_status() -> php_session_status {
     return ps_globals.session_status;
 }
-unsafe extern "C" fn php_session_abort() -> zend_result {
+unsafe fn php_session_abort() -> zend_result {
     if ps_globals.session_status as ::core::ffi::c_uint
         == php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -5131,7 +5131,7 @@ unsafe extern "C" fn php_session_abort() -> zend_result {
     }
     return FAILURE;
 }
-unsafe extern "C" fn php_session_reset() -> zend_result {
+unsafe fn php_session_reset() -> zend_result {
     if ps_globals.session_status as ::core::ffi::c_uint
         == php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
         && php_session_initialize() as ::core::ffi::c_int
@@ -6131,7 +6131,7 @@ pub unsafe extern "C" fn zif_session_module_name(
         );
     }
 }
-unsafe extern "C" fn can_session_handler_be_changed() -> bool {
+unsafe fn can_session_handler_be_changed() -> bool {
     if ps_globals.session_status as ::core::ffi::c_uint
         == php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -6153,7 +6153,7 @@ unsafe extern "C" fn can_session_handler_be_changed() -> bool {
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn set_user_save_handler_ini() {
+unsafe fn set_user_save_handler_ini() {
     let mut ini_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ini_val: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     ini_name = zend_string_init(
@@ -7626,7 +7626,7 @@ pub unsafe extern "C" fn zif_session_decode(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-unsafe extern "C" fn php_session_start_set_ini(
+unsafe fn php_session_start_set_ini(
     mut varname: *mut zend_string,
     mut new_value: *mut zend_string,
 ) -> zend_result {
@@ -8077,7 +8077,7 @@ pub unsafe extern "C" fn zif_session_register_shutdown(
         );
     }
 }
-unsafe extern "C" fn php_rinit_session(mut auto_start: bool) -> zend_result {
+unsafe fn php_rinit_session(mut auto_start: bool) -> zend_result {
     php_rinit_session_globals();
     ps_globals.mod_0 = ::core::ptr::null::<ps_module>();
     let mut value: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -8409,7 +8409,7 @@ static mut session_deps: [zend_module_dep; 2] = [
         type_0: 0 as ::core::ffi::c_uchar,
     },
 ];
-unsafe extern "C" fn early_find_sid_in(
+unsafe fn early_find_sid_in(
     mut dest: *mut zval,
     mut where_0: ::core::ffi::c_int,
     mut progress: *mut php_session_rfc1867_progress,
@@ -8452,7 +8452,7 @@ unsafe extern "C" fn early_find_sid_in(
     }
     return false;
 }
-unsafe extern "C" fn php_session_rfc1867_early_find_sid(
+unsafe fn php_session_rfc1867_early_find_sid(
     mut progress: *mut php_session_rfc1867_progress,
 ) {
     if ps_globals.use_cookies {
@@ -8484,7 +8484,7 @@ unsafe extern "C" fn php_session_rfc1867_early_find_sid(
     );
     early_find_sid_in(&raw mut (*progress).sid, TRACK_VARS_GET, progress);
 }
-unsafe extern "C" fn php_check_cancel_upload(
+unsafe fn php_check_cancel_upload(
     mut progress: *mut php_session_rfc1867_progress,
 ) -> bool {
     let mut progress_ary: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -8510,7 +8510,7 @@ unsafe extern "C" fn php_check_cancel_upload(
     }
     return zval_get_type(cancel_upload) as ::core::ffi::c_int == IS_TRUE;
 }
-unsafe extern "C" fn php_session_rfc1867_update(
+unsafe fn php_session_rfc1867_update(
     mut progress: *mut php_session_rfc1867_progress,
     mut force_update: bool,
 ) {
@@ -8579,7 +8579,7 @@ unsafe extern "C" fn php_session_rfc1867_update(
     php_session_flush(1 as ::core::ffi::c_int);
     ps_globals.in_rfc1867_update = false_0 != 0;
 }
-unsafe extern "C" fn php_session_rfc1867_cleanup(
+unsafe fn php_session_rfc1867_cleanup(
     mut progress: *mut php_session_rfc1867_progress,
 ) {
     ps_globals.in_rfc1867_update = true_0 != 0;
@@ -9280,7 +9280,7 @@ static mut class_SessionHandler_methods: [zend_function_entry; 8] = [_zend_funct
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 8];
-unsafe extern "C" fn register_session_symbols(mut module_number: ::core::ffi::c_int) {
+unsafe fn register_session_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_long_constant(
         b"PHP_SESSION_DISABLED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
@@ -9306,7 +9306,7 @@ unsafe extern "C" fn register_session_symbols(mut module_number: ::core::ffi::c_
         module_number,
     );
 }
-unsafe extern "C" fn register_class_SessionHandlerInterface() -> *mut zend_class_entry {
+unsafe fn register_class_SessionHandlerInterface() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -9462,7 +9462,7 @@ unsafe extern "C" fn register_class_SessionHandlerInterface() -> *mut zend_class
     class_entry = zend_register_internal_interface(&raw mut ce);
     return class_entry;
 }
-unsafe extern "C" fn register_class_SessionIdInterface() -> *mut zend_class_entry {
+unsafe fn register_class_SessionIdInterface() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -9618,7 +9618,7 @@ unsafe extern "C" fn register_class_SessionIdInterface() -> *mut zend_class_entr
     class_entry = zend_register_internal_interface(&raw mut ce);
     return class_entry;
 }
-unsafe extern "C" fn register_class_SessionUpdateTimestampHandlerInterface() -> *mut zend_class_entry {
+unsafe fn register_class_SessionUpdateTimestampHandlerInterface() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -9778,7 +9778,7 @@ unsafe extern "C" fn register_class_SessionUpdateTimestampHandlerInterface() -> 
     class_entry = zend_register_internal_interface(&raw mut ce);
     return class_entry;
 }
-unsafe extern "C" fn register_class_SessionHandler(
+unsafe fn register_class_SessionHandler(
     mut class_entry_SessionHandlerInterface: *mut zend_class_entry,
     mut class_entry_SessionIdInterface: *mut zend_class_entry,
 ) -> *mut zend_class_entry {

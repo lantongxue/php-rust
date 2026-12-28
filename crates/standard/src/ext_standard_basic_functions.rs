@@ -2338,7 +2338,7 @@ pub const empty_fcall_info_cache: zend_fcall_info_cache = _zend_fcall_info_cache
     closure: ::core::ptr::null_mut::<zend_object>(),
 };
 #[inline(always)]
-unsafe extern "C" fn zend_fcc_equals(
+unsafe fn zend_fcc_equals(
     mut a: *const zend_fcall_info_cache,
     mut b: *const zend_fcall_info_cache,
 ) -> bool {
@@ -2436,7 +2436,7 @@ use php_zend_helpers::zend_hash_num_elements;
 use php_zend_helpers::_zend_handle_numeric_str;
 
 #[inline(always)]
-unsafe extern "C" fn zend_hash_find_ex_ind(
+unsafe fn zend_hash_find_ex_ind(
     mut ht: *const HashTable,
     mut key: *mut zend_string,
     mut known_hash: bool,
@@ -2462,7 +2462,7 @@ use php_zend_helpers::zend_hash_add_mem;
 use php_zend_helpers::zend_hash_str_update_mem;
 
 #[inline(always)]
-unsafe extern "C" fn zend_hash_next_index_insert_mem(
+unsafe fn zend_hash_next_index_insert_mem(
     mut ht: *mut HashTable,
     mut pData: *mut ::core::ffi::c_void,
     mut size: size_t,
@@ -2960,7 +2960,7 @@ pub unsafe extern "C" fn php_putenv_destructor(mut zv: *mut zval) {
     zend_string_release((*pe).key as *mut zend_string);
     _efree(pe as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn basic_globals_ctor(mut basic_globals_p: *mut php_basic_globals) {
+unsafe fn basic_globals_ctor(mut basic_globals_p: *mut php_basic_globals) {
     memset(
         basic_globals_p as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -2983,7 +2983,7 @@ unsafe extern "C" fn basic_globals_ctor(mut basic_globals_p: *mut php_basic_glob
     (*basic_globals_p).page_uid = -(1 as ::core::ffi::c_int) as zend_long;
     (*basic_globals_p).page_gid = -(1 as ::core::ffi::c_int) as zend_long;
 }
-unsafe extern "C" fn basic_globals_dtor(mut basic_globals_p: *mut php_basic_globals) {
+unsafe fn basic_globals_dtor(mut basic_globals_p: *mut php_basic_globals) {
     if php_zend_type_core::ptr_is_present((*basic_globals_p).url_adapt_session_ex.tags.is_null()) {
         zend_hash_destroy((*basic_globals_p).url_adapt_session_ex.tags);
         free((*basic_globals_p).url_adapt_session_ex.tags as *mut ::core::ffi::c_void);
@@ -4039,7 +4039,7 @@ pub unsafe extern "C" fn zif_putenv(
         return;
     };
 }
-unsafe extern "C" fn free_argv(
+unsafe fn free_argv(
     mut argv: *mut *mut ::core::ffi::c_char,
     mut argc: ::core::ffi::c_int,
 ) {
@@ -4055,7 +4055,7 @@ unsafe extern "C" fn free_argv(
         _efree(argv as *mut ::core::ffi::c_void);
     }
 }
-unsafe extern "C" fn free_longopts(mut longopts: *mut opt_struct) {
+unsafe fn free_longopts(mut longopts: *mut opt_struct) {
     let mut p: *mut opt_struct = ::core::ptr::null_mut::<opt_struct>();
     if php_zend_type_core::ptr_is_present(longopts.is_null()) {
         p = longopts;
@@ -4067,7 +4067,7 @@ unsafe extern "C" fn free_longopts(mut longopts: *mut opt_struct) {
         }
     }
 }
-unsafe extern "C" fn parse_opts(
+unsafe fn parse_opts(
     mut opts: *mut ::core::ffi::c_char,
     mut result: *mut *mut opt_struct,
 ) -> ::core::ffi::c_int {
@@ -5075,7 +5075,7 @@ pub unsafe extern "C" fn zif_get_current_user(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-unsafe extern "C" fn add_config_entry(
+unsafe fn add_config_entry(
     mut h: zend_ulong,
     mut key: *mut zend_string,
     mut entry: *mut zval,
@@ -5159,7 +5159,7 @@ unsafe extern "C" fn add_config_entry(
         );
     }
 }
-unsafe extern "C" fn add_config_entries(mut hash: *mut HashTable, mut return_value: *mut zval) {
+unsafe fn add_config_entries(mut hash: *mut HashTable, mut return_value: *mut zval) {
     let mut h: zend_ulong = 0;
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();

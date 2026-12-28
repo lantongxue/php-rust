@@ -145,7 +145,7 @@ pub const AVIFINFO_MAX_TILES: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 pub const AVIFINFO_MAX_PROPS: ::core::ffi::c_int = 32 as ::core::ffi::c_int;
 pub const AVIFINFO_MAX_FEATURES: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const AVIFINFO_UNDEFINED: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-unsafe extern "C" fn AvifInfoInternalReadBigEndian(
+unsafe fn AvifInfoInternalReadBigEndian(
     mut input: *const uint8_t,
     mut num_bytes: uint32_t,
 ) -> uint32_t {
@@ -157,7 +157,7 @@ unsafe extern "C" fn AvifInfoInternalReadBigEndian(
     }
     return value;
 }
-unsafe extern "C" fn AvifInfoInternalRead(
+unsafe fn AvifInfoInternalRead(
     mut stream: *mut AvifInfoInternalStream,
     mut num_bytes: uint32_t,
     mut data: *mut *const uint8_t,
@@ -170,7 +170,7 @@ unsafe extern "C" fn AvifInfoInternalRead(
     (*stream).num_read_bytes = (*stream).num_read_bytes.wrapping_add(num_bytes as uint64_t);
     return kFound;
 }
-unsafe extern "C" fn AvifInfoInternalSkip(
+unsafe fn AvifInfoInternalSkip(
     mut stream: *mut AvifInfoInternalStream,
     mut num_bytes: uint32_t,
 ) -> AvifInfoInternalStatus {
@@ -195,7 +195,7 @@ unsafe extern "C" fn AvifInfoInternalSkip(
     }
     return kFound;
 }
-unsafe extern "C" fn AvifInfoInternalGetItemFeatures(
+unsafe fn AvifInfoInternalGetItemFeatures(
     mut f: *mut AvifInfoInternalFeatures,
     mut target_item_id: uint32_t,
     mut tile_depth: uint32_t,
@@ -268,7 +268,7 @@ unsafe extern "C" fn AvifInfoInternalGetItemFeatures(
     }
     return kNotFound;
 }
-unsafe extern "C" fn AvifInfoInternalGetPrimaryItemFeatures(
+unsafe fn AvifInfoInternalGetPrimaryItemFeatures(
     mut f: *mut AvifInfoInternalFeatures,
 ) -> AvifInfoInternalStatus {
     if php_zend_type_core::value_is_zero((*f).has_primary_item) {
@@ -331,7 +331,7 @@ unsafe extern "C" fn AvifInfoInternalGetPrimaryItemFeatures(
     }
     return kFound;
 }
-unsafe extern "C" fn AvifInfoInternalParseBox(
+unsafe fn AvifInfoInternalParseBox(
     mut nesting_level: ::core::ffi::c_int,
     mut stream: *mut AvifInfoInternalStream,
     mut num_remaining_bytes: uint32_t,
@@ -535,7 +535,7 @@ unsafe extern "C" fn AvifInfoInternalParseBox(
     }
     return kFound;
 }
-unsafe extern "C" fn ParseIpco(
+unsafe fn ParseIpco(
     mut nesting_level: ::core::ffi::c_int,
     mut stream: *mut AvifInfoInternalStream,
     mut num_remaining_bytes: uint32_t,
@@ -848,7 +848,7 @@ unsafe extern "C" fn ParseIpco(
     }
     return kNotFound;
 }
-unsafe extern "C" fn ParseIprp(
+unsafe fn ParseIprp(
     mut nesting_level: ::core::ffi::c_int,
     mut stream: *mut AvifInfoInternalStream,
     mut num_remaining_bytes: uint32_t,
@@ -1034,7 +1034,7 @@ unsafe extern "C" fn ParseIprp(
     }
     return kNotFound;
 }
-unsafe extern "C" fn ParseIref(
+unsafe fn ParseIref(
     mut nesting_level: ::core::ffi::c_int,
     mut stream: *mut AvifInfoInternalStream,
     mut num_remaining_bytes: uint32_t,
@@ -1158,7 +1158,7 @@ unsafe extern "C" fn ParseIref(
     }
     return kNotFound;
 }
-unsafe extern "C" fn ParseIinf(
+unsafe fn ParseIinf(
     mut nesting_level: ::core::ffi::c_int,
     mut stream: *mut AvifInfoInternalStream,
     mut num_remaining_bytes: uint32_t,
@@ -1295,7 +1295,7 @@ unsafe extern "C" fn ParseIinf(
     }
     return kNotFound;
 }
-unsafe extern "C" fn ParseMeta(
+unsafe fn ParseMeta(
     mut nesting_level: ::core::ffi::c_int,
     mut stream: *mut AvifInfoInternalStream,
     mut num_remaining_bytes: uint32_t,
@@ -1438,7 +1438,7 @@ unsafe extern "C" fn ParseMeta(
         kInvalid as ::core::ffi::c_int
     }) as AvifInfoInternalStatus;
 }
-unsafe extern "C" fn ParseFtyp(mut stream: *mut AvifInfoInternalStream) -> AvifInfoInternalStatus {
+unsafe fn ParseFtyp(mut stream: *mut AvifInfoInternalStream) -> AvifInfoInternalStatus {
     let mut box_0: AvifInfoInternalBox = AvifInfoInternalBox {
         size: 0,
         type_0: [0; 4],
@@ -1516,7 +1516,7 @@ unsafe extern "C" fn ParseFtyp(mut stream: *mut AvifInfoInternalStream) -> AvifI
     }
     return kInvalid;
 }
-unsafe extern "C" fn ParseFile(
+unsafe fn ParseFile(
     mut stream: *mut AvifInfoInternalStream,
     mut num_parsed_boxes: *mut uint32_t,
     mut features: *mut AvifInfoInternalFeatures,

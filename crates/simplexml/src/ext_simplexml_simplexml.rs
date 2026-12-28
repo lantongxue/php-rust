@@ -901,13 +901,13 @@ pub static mut ce_SimpleXMLElement: *mut zend_class_entry = ::core::ptr::null::<
 pub unsafe extern "C" fn sxe_get_element_class_entry() -> *mut zend_class_entry {
     return ce_SimpleXMLElement;
 }
-unsafe extern "C" fn sxe_unlink_node(mut node: xmlNodePtr) {
+unsafe fn sxe_unlink_node(mut node: xmlNodePtr) {
     xmlUnlinkNode(node);
     if php_zend_type_core::ptr_is_absent((*node)._private.is_null()) {
         php_libxml_node_free_resource(node);
     }
 }
-unsafe extern "C" fn node_as_zval(
+unsafe fn node_as_zval(
     mut sxe: *mut php_sxe_object,
     mut node: xmlNodePtr,
     mut value: *mut zval,
@@ -941,7 +941,7 @@ unsafe extern "C" fn node_as_zval(
     (*__z).value.obj = &raw mut (*subnode).zo as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
-unsafe extern "C" fn node_as_zval_str(
+unsafe fn node_as_zval_str(
     mut sxe: *mut php_sxe_object,
     mut node: xmlNodePtr,
     mut value: *mut zval,
@@ -970,7 +970,7 @@ unsafe extern "C" fn node_as_zval_str(
         zend_string_release_ex(ns_str as *mut zend_string, false_0 != 0);
     }
 }
-unsafe extern "C" fn php_sxe_get_first_node_non_destructive(
+unsafe fn php_sxe_get_first_node_non_destructive(
     mut sxe: *mut php_sxe_object,
     mut node: xmlNodePtr,
 ) -> xmlNodePtr {
@@ -984,7 +984,7 @@ unsafe extern "C" fn php_sxe_get_first_node_non_destructive(
     };
 }
 #[inline]
-unsafe extern "C" fn match_ns(
+unsafe fn match_ns(
     mut node: xmlNodePtr,
     mut name: *const zend_string,
     mut prefix: ::core::ffi::c_int,
@@ -1006,7 +1006,7 @@ unsafe extern "C" fn match_ns(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn sxe_get_element_by_offset(
+unsafe fn sxe_get_element_by_offset(
     mut sxe: *mut php_sxe_object,
     mut offset: zend_long,
     mut node: xmlNodePtr,
@@ -1053,7 +1053,7 @@ unsafe extern "C" fn sxe_get_element_by_offset(
     }
     return node;
 }
-unsafe extern "C" fn sxe_find_element_by_name(
+unsafe fn sxe_find_element_by_name(
     mut sxe: *mut php_sxe_object,
     mut node: xmlNodePtr,
     mut name: *const zend_string,
@@ -1073,7 +1073,7 @@ unsafe extern "C" fn sxe_find_element_by_name(
     }
     return ::core::ptr::null_mut::<xmlNode>();
 }
-unsafe extern "C" fn sxe_get_element_by_name(
+unsafe fn sxe_get_element_by_name(
     mut sxe: *mut php_sxe_object,
     mut node: xmlNodePtr,
     mut name: *mut ::core::ffi::c_char,
@@ -1116,7 +1116,7 @@ unsafe extern "C" fn sxe_get_element_by_name(
     }
     return ::core::ptr::null_mut::<xmlNode>();
 }
-unsafe extern "C" fn sxe_prop_dim_read(
+unsafe fn sxe_prop_dim_read(
     mut object: *mut zend_object,
     mut member: *mut zval,
     mut access_mode: sxe_access_mode,
@@ -1444,7 +1444,7 @@ unsafe extern "C" fn sxe_dimension_read(
 ) -> *mut zval {
     return sxe_prop_dim_read(object, offset, SXE_ACCESS_ATTRIBS, type_0, rv);
 }
-unsafe extern "C" fn change_node_zval(
+unsafe fn change_node_zval(
     mut node: xmlNodePtr,
     mut value: *mut zend_string,
 ) {
@@ -1457,7 +1457,7 @@ unsafe extern "C" fn change_node_zval(
         xmlFree.expect("non-null function pointer")(buffer as *mut ::core::ffi::c_void);
     }
 }
-unsafe extern "C" fn sxe_prop_dim_write(
+unsafe fn sxe_prop_dim_write(
     mut object: *mut zend_object,
     mut member: *mut zval,
     mut value: *mut zval,
@@ -2058,7 +2058,7 @@ unsafe extern "C" fn sxe_property_get_adr(
     (*_z1).u1.type_info = _t;
     return &raw mut (*sxe).tmp;
 }
-unsafe extern "C" fn sxe_prop_dim_exists(
+unsafe fn sxe_prop_dim_exists(
     mut object: *mut zend_object,
     mut member: *mut zval,
     mut check_empty: ::core::ffi::c_int,
@@ -2281,7 +2281,7 @@ unsafe extern "C" fn sxe_dimension_exists(
 ) -> ::core::ffi::c_int {
     return sxe_prop_dim_exists(object, member, check_empty, SXE_ACCESS_ATTRIBS);
 }
-unsafe extern "C" fn sxe_prop_dim_delete(
+unsafe fn sxe_prop_dim_delete(
     mut object: *mut zend_object,
     mut member: *mut zval,
     mut access_mode: sxe_access_mode,
@@ -2481,7 +2481,7 @@ unsafe extern "C" fn sxe_dimension_delete(
     sxe_prop_dim_delete(object, offset, SXE_ACCESS_ATTRIBS);
 }
 #[inline]
-unsafe extern "C" fn sxe_xmlNodeListGetString(
+unsafe fn sxe_xmlNodeListGetString(
     mut doc: xmlDocPtr,
     mut list: xmlNodePtr,
     mut inLine: ::core::ffi::c_int,
@@ -2505,7 +2505,7 @@ unsafe extern "C" fn sxe_xmlNodeListGetString(
     }
     return res;
 }
-unsafe extern "C" fn get_base_node_value(
+unsafe fn get_base_node_value(
     mut sxe_ref: *mut php_sxe_object,
     mut node: xmlNodePtr,
     mut value: *mut zval,
@@ -2563,7 +2563,7 @@ unsafe extern "C" fn get_base_node_value(
     }
     return true_0 != 0;
 }
-unsafe extern "C" fn sxe_properties_add(
+unsafe fn sxe_properties_add(
     mut rv: *mut HashTable,
     mut name: *mut ::core::ffi::c_char,
     mut namelen: ::core::ffi::c_int,
@@ -2599,7 +2599,7 @@ unsafe extern "C" fn sxe_properties_add(
     }
     zend_string_release_ex(key as *mut zend_string, false);
 }
-unsafe extern "C" fn sxe_prop_is_empty(
+unsafe fn sxe_prop_is_empty(
     mut object: *mut zend_object,
 ) -> ::core::ffi::c_int {
     let mut current_block: u64;
@@ -2746,7 +2746,7 @@ unsafe extern "C" fn sxe_prop_is_empty(
     }
     return is_empty;
 }
-unsafe extern "C" fn sxe_get_prop_hash(
+unsafe fn sxe_get_prop_hash(
     mut object: *mut zend_object,
     mut is_debug: ::core::ffi::c_int,
 ) -> *mut HashTable {
@@ -3551,7 +3551,7 @@ pub unsafe extern "C" fn zim_SimpleXMLElement_asXML(
     };
 }
 #[inline]
-unsafe extern "C" fn sxe_add_namespace_name_raw(
+unsafe fn sxe_add_namespace_name_raw(
     mut return_value: *mut zval,
     mut prefix: *const ::core::ffi::c_char,
     mut href: *const ::core::ffi::c_char,
@@ -3585,7 +3585,7 @@ unsafe extern "C" fn sxe_add_namespace_name_raw(
     zend_string_release_ex(key as *mut zend_string, false);
 }
 #[inline]
-unsafe extern "C" fn sxe_add_namespace_name(
+unsafe fn sxe_add_namespace_name(
     mut return_value: *mut zval,
     mut ns: xmlNsPtr,
 ) {
@@ -3600,7 +3600,7 @@ unsafe extern "C" fn sxe_add_namespace_name(
         (*ns).href as *const ::core::ffi::c_char,
     );
 }
-unsafe extern "C" fn sxe_add_namespaces(
+unsafe fn sxe_add_namespaces(
     mut sxe: *mut php_sxe_object,
     mut node: xmlNodePtr,
     mut recursive: bool,
@@ -3630,7 +3630,7 @@ unsafe extern "C" fn sxe_add_namespaces(
     }
 }
 #[inline]
-unsafe extern "C" fn sxe_object_free_iterxpath(mut sxe: *mut php_sxe_object) {
+unsafe fn sxe_object_free_iterxpath(mut sxe: *mut php_sxe_object) {
     if !(zval_get_type(&raw mut (*sxe).iter.data) as ::core::ffi::c_int == IS_UNDEF) {
         zval_ptr_dtor(&raw mut (*sxe).iter.data);
         (*sxe).iter.data.u1.type_info = IS_UNDEF as uint32_t;
@@ -3706,7 +3706,7 @@ pub unsafe extern "C" fn zim_SimpleXMLElement_getNamespaces(
         }
     }
 }
-unsafe extern "C" fn sxe_add_registered_namespaces(
+unsafe fn sxe_add_registered_namespaces(
     mut sxe: *mut php_sxe_object,
     mut node: xmlNodePtr,
     mut recursive: bool,
@@ -4271,7 +4271,7 @@ unsafe extern "C" fn cast_object(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn sxe_object_cast_ex(
+unsafe fn sxe_object_cast_ex(
     mut readobj: *mut zend_object,
     mut writeobj: *mut zval,
     mut type_0: ::core::ffi::c_int,
@@ -4391,7 +4391,7 @@ pub unsafe extern "C" fn zim_SimpleXMLElement___toString(
         return;
     }
 }
-unsafe extern "C" fn php_sxe_count_elements_helper(
+unsafe fn php_sxe_count_elements_helper(
     mut sxe: *mut php_sxe_object,
 ) -> zend_long {
     let mut count: zend_long = 0 as zend_long;
@@ -4804,7 +4804,7 @@ unsafe extern "C" fn sxe_object_free_storage(mut object: *mut zend_object) {
         zend_array_release((*sxe).properties as *mut zend_array);
     }
 }
-unsafe extern "C" fn php_sxe_find_fptr_count(
+unsafe fn php_sxe_find_fptr_count(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_function {
     if (*ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {
@@ -4818,7 +4818,7 @@ unsafe extern "C" fn php_sxe_find_fptr_count(
     }
     return ::core::ptr::null_mut::<zend_function>();
 }
-unsafe extern "C" fn php_sxe_object_new(
+unsafe fn php_sxe_object_new(
     mut ce: *mut zend_class_entry,
     mut fptr_count: *mut zend_function,
 ) -> *mut php_sxe_object {
@@ -5218,7 +5218,7 @@ static mut php_sxe_iterator_funcs: zend_object_iterator_funcs = {
         get_gc: None,
     }
 };
-unsafe extern "C" fn php_sxe_iterator_fetch(
+unsafe fn php_sxe_iterator_fetch(
     mut sxe: *mut php_sxe_object,
     mut node: xmlNodePtr,
     mut use_data: ::core::ffi::c_int,
@@ -5300,7 +5300,7 @@ unsafe extern "C" fn php_sxe_iterator_fetch(
     }
     return node;
 }
-unsafe extern "C" fn php_sxe_reset_iterator_no_clear_iter_data(
+unsafe fn php_sxe_reset_iterator_no_clear_iter_data(
     mut sxe: *mut php_sxe_object,
     mut use_data: ::core::ffi::c_int,
 ) -> xmlNodePtr {
@@ -5330,7 +5330,7 @@ unsafe extern "C" fn php_sxe_reset_iterator_no_clear_iter_data(
     }
     return ::core::ptr::null_mut::<xmlNode>();
 }
-unsafe extern "C" fn php_sxe_reset_iterator(mut sxe: *mut php_sxe_object) -> xmlNodePtr {
+unsafe fn php_sxe_reset_iterator(mut sxe: *mut php_sxe_object) -> xmlNodePtr {
     if !(zval_get_type(&raw mut (*sxe).iter.data) as ::core::ffi::c_int == IS_UNDEF) {
         zval_ptr_dtor(&raw mut (*sxe).iter.data);
         (*sxe).iter.data.u1.type_info = IS_UNDEF as uint32_t;
@@ -5822,7 +5822,7 @@ use php_dom_helpers::php_libxml_invalidate_node_list_cache_from_doc;
 
 pub const PHP_SIMPLEXML_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 #[inline]
-unsafe extern "C" fn php_sxe_fetch_object(
+unsafe fn php_sxe_fetch_object(
     mut obj: *mut zend_object,
 ) -> *mut php_sxe_object {
     return (obj as *mut ::core::ffi::c_char)
@@ -6006,7 +6006,7 @@ static mut class_SimpleXMLElement_methods: [zend_function_entry; 23] = [_zend_fu
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 23];
-unsafe extern "C" fn register_class_SimpleXMLElement(
+unsafe fn register_class_SimpleXMLElement(
     mut class_entry_Stringable: *mut zend_class_entry,
     mut class_entry_Countable: *mut zend_class_entry,
     mut class_entry_RecursiveIterator: *mut zend_class_entry,
@@ -6177,7 +6177,7 @@ unsafe extern "C" fn register_class_SimpleXMLElement(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_SimpleXMLIterator(
+unsafe fn register_class_SimpleXMLIterator(
     mut class_entry_SimpleXMLElement: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {

@@ -651,7 +651,7 @@ unsafe extern "C" fn spl_dllist_from_obj(mut obj: *mut zend_object) -> *mut spl_
     return (obj as *mut ::core::ffi::c_char).offset(-(72 as ::core::ffi::c_ulong as isize))
         as *mut spl_dllist_object;
 }
-unsafe extern "C" fn spl_ptr_llist_init() -> *mut spl_ptr_llist {
+unsafe fn spl_ptr_llist_init() -> *mut spl_ptr_llist {
     let mut llist: *mut spl_ptr_llist = (if false {
         if ::core::mem::size_of::<spl_ptr_llist>() as usize <= 8 as usize {
             _emalloc_8()
@@ -726,10 +726,10 @@ unsafe extern "C" fn spl_ptr_llist_init() -> *mut spl_ptr_llist {
     (*llist).count = 0 as ::core::ffi::c_int;
     return llist;
 }
-unsafe extern "C" fn spl_ptr_llist_count(mut llist: *mut spl_ptr_llist) -> zend_long {
+unsafe fn spl_ptr_llist_count(mut llist: *mut spl_ptr_llist) -> zend_long {
     return (*llist).count as zend_long;
 }
-unsafe extern "C" fn spl_ptr_llist_destroy(mut llist: *mut spl_ptr_llist) {
+unsafe fn spl_ptr_llist_destroy(mut llist: *mut spl_ptr_llist) {
     let mut current: *mut spl_ptr_llist_element = (*llist).head;
     let mut next: *mut spl_ptr_llist_element = ::core::ptr::null_mut::<spl_ptr_llist_element>();
     while php_zend_type_core::ptr_is_present(current.is_null()) {
@@ -743,7 +743,7 @@ unsafe extern "C" fn spl_ptr_llist_destroy(mut llist: *mut spl_ptr_llist) {
     }
     _efree(llist as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn spl_ptr_llist_offset(
+unsafe fn spl_ptr_llist_offset(
     mut llist: *mut spl_ptr_llist,
     mut offset: zend_long,
     mut backward: ::core::ffi::c_int,
@@ -765,7 +765,7 @@ unsafe extern "C" fn spl_ptr_llist_offset(
     }
     return current;
 }
-unsafe extern "C" fn spl_ptr_llist_unshift(mut llist: *mut spl_ptr_llist, mut data: *mut zval) {
+unsafe fn spl_ptr_llist_unshift(mut llist: *mut spl_ptr_llist, mut data: *mut zval) {
     let mut elem: *mut spl_ptr_llist_element = (if false {
         if ::core::mem::size_of::<spl_ptr_llist_element>() as usize <= 8 as usize {
             _emalloc_8()
@@ -856,7 +856,7 @@ unsafe extern "C" fn spl_ptr_llist_unshift(mut llist: *mut spl_ptr_llist, mut da
     (*llist).head = elem;
     (*llist).count += 1;
 }
-unsafe extern "C" fn spl_ptr_llist_push(mut llist: *mut spl_ptr_llist, mut data: *mut zval) {
+unsafe fn spl_ptr_llist_push(mut llist: *mut spl_ptr_llist, mut data: *mut zval) {
     let mut elem: *mut spl_ptr_llist_element = (if false {
         if ::core::mem::size_of::<spl_ptr_llist_element>() as usize <= 8 as usize {
             _emalloc_8()
@@ -947,7 +947,7 @@ unsafe extern "C" fn spl_ptr_llist_push(mut llist: *mut spl_ptr_llist, mut data:
     (*llist).tail = elem;
     (*llist).count += 1;
 }
-unsafe extern "C" fn spl_ptr_llist_pop(mut llist: *mut spl_ptr_llist, mut ret: *mut zval) {
+unsafe fn spl_ptr_llist_pop(mut llist: *mut spl_ptr_llist, mut ret: *mut zval) {
     let mut tail: *mut spl_ptr_llist_element = (*llist).tail;
     if php_zend_type_core::ptr_is_absent(tail.is_null()) {
         (*ret).u1.type_info = IS_UNDEF as uint32_t;
@@ -973,7 +973,7 @@ unsafe extern "C" fn spl_ptr_llist_pop(mut llist: *mut spl_ptr_llist, mut ret: *
         _efree(tail as *mut ::core::ffi::c_void);
     }
 }
-unsafe extern "C" fn spl_ptr_llist_last(mut llist: *mut spl_ptr_llist) -> *mut zval {
+unsafe fn spl_ptr_llist_last(mut llist: *mut spl_ptr_llist) -> *mut zval {
     let mut tail: *mut spl_ptr_llist_element = (*llist).tail;
     if php_zend_type_core::ptr_is_absent(tail.is_null()) {
         return ::core::ptr::null_mut::<zval>();
@@ -981,7 +981,7 @@ unsafe extern "C" fn spl_ptr_llist_last(mut llist: *mut spl_ptr_llist) -> *mut z
         return &raw mut (*tail).data;
     };
 }
-unsafe extern "C" fn spl_ptr_llist_first(mut llist: *mut spl_ptr_llist) -> *mut zval {
+unsafe fn spl_ptr_llist_first(mut llist: *mut spl_ptr_llist) -> *mut zval {
     let mut head: *mut spl_ptr_llist_element = (*llist).head;
     if php_zend_type_core::ptr_is_absent(head.is_null()) {
         return ::core::ptr::null_mut::<zval>();
@@ -989,7 +989,7 @@ unsafe extern "C" fn spl_ptr_llist_first(mut llist: *mut spl_ptr_llist) -> *mut 
         return &raw mut (*head).data;
     };
 }
-unsafe extern "C" fn spl_ptr_llist_shift(mut llist: *mut spl_ptr_llist, mut ret: *mut zval) {
+unsafe fn spl_ptr_llist_shift(mut llist: *mut spl_ptr_llist, mut ret: *mut zval) {
     let mut head: *mut spl_ptr_llist_element = (*llist).head;
     if php_zend_type_core::ptr_is_absent(head.is_null()) {
         (*ret).u1.type_info = IS_UNDEF as uint32_t;
@@ -1015,7 +1015,7 @@ unsafe extern "C" fn spl_ptr_llist_shift(mut llist: *mut spl_ptr_llist, mut ret:
         _efree(head as *mut ::core::ffi::c_void);
     }
 }
-unsafe extern "C" fn spl_ptr_llist_copy(mut from: *mut spl_ptr_llist, mut to: *mut spl_ptr_llist) {
+unsafe fn spl_ptr_llist_copy(mut from: *mut spl_ptr_llist, mut to: *mut spl_ptr_llist) {
     let mut current: *mut spl_ptr_llist_element = (*from).head;
     let mut next: *mut spl_ptr_llist_element = ::core::ptr::null_mut::<spl_ptr_llist_element>();
     while php_zend_type_core::ptr_is_present(current.is_null()) {
@@ -1047,7 +1047,7 @@ unsafe extern "C" fn spl_dllist_object_free_storage(mut object: *mut zend_object
         _efree((*intern).traverse_pointer as *mut ::core::ffi::c_void);
     }
 }
-unsafe extern "C" fn spl_dllist_object_new_ex(
+unsafe fn spl_dllist_object_new_ex(
     mut class_type: *mut zend_class_entry,
     mut orig: *mut zend_object,
     mut clone_orig: ::core::ffi::c_int,
@@ -1198,7 +1198,7 @@ unsafe extern "C" fn spl_dllist_object_count_elements(
     return SUCCESS;
 }
 #[inline]
-unsafe extern "C" fn spl_dllist_object_get_debug_info(mut obj: *mut zend_object) -> *mut HashTable {
+unsafe fn spl_dllist_object_get_debug_info(mut obj: *mut zend_object) -> *mut HashTable {
     let mut intern: *mut spl_dllist_object = spl_dllist_from_obj(obj);
     let mut current: *mut spl_ptr_llist_element = (*(*intern).llist).head;
     let mut tmp: zval = _zval_struct {
@@ -1824,7 +1824,7 @@ unsafe extern "C" fn spl_dllist_it_dtor(mut iter: *mut zend_object_iterator) {
     }
     zval_ptr_dtor(&raw mut (*iterator).intern.data);
 }
-unsafe extern "C" fn spl_dllist_it_helper_rewind(
+unsafe fn spl_dllist_it_helper_rewind(
     mut traverse_pointer_ptr: *mut *mut spl_ptr_llist_element,
     mut traverse_position_ptr: *mut ::core::ffi::c_int,
     mut llist: *mut spl_ptr_llist,
@@ -1849,7 +1849,7 @@ unsafe extern "C" fn spl_dllist_it_helper_rewind(
             (**traverse_pointer_ptr).data.u2.extra.wrapping_add(1);
     }
 }
-unsafe extern "C" fn spl_dllist_it_helper_move_forward(
+unsafe fn spl_dllist_it_helper_move_forward(
     mut traverse_pointer_ptr: *mut *mut spl_ptr_llist_element,
     mut traverse_position_ptr: *mut ::core::ffi::c_int,
     mut llist: *mut spl_ptr_llist,
@@ -2902,7 +2902,7 @@ static mut class_SplQueue_methods: [zend_function_entry; 3] = [_zend_function_en
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 3];
-unsafe extern "C" fn register_class_SplDoublyLinkedList(
+unsafe fn register_class_SplDoublyLinkedList(
     mut class_entry_Iterator: *mut zend_class_entry,
     mut class_entry_Countable: *mut zend_class_entry,
     mut class_entry_ArrayAccess: *mut zend_class_entry,
@@ -3175,7 +3175,7 @@ unsafe extern "C" fn register_class_SplDoublyLinkedList(
     zend_string_release(const_IT_MODE_KEEP_name as *mut zend_string);
     return class_entry;
 }
-unsafe extern "C" fn register_class_SplQueue(
+unsafe fn register_class_SplQueue(
     mut class_entry_SplDoublyLinkedList: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -3333,7 +3333,7 @@ unsafe extern "C" fn register_class_SplQueue(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_SplStack(
+unsafe fn register_class_SplStack(
     mut class_entry_SplDoublyLinkedList: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
