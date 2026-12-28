@@ -1474,7 +1474,7 @@ pub unsafe extern "C" fn zif_curl_multi_select(
         return;
     }
     mh = curl_multi_from_obj((*z_mh).value.obj as *mut zend_object);
-    if !(timeout >= 0.0f64 && timeout <= INT_MAX as ::core::ffi::c_double / 1000.0f64) {
+    if !crate::curl_core::multi_wait_timeout_valid(timeout) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be between 0 and %f\0" as *const u8 as *const ::core::ffi::c_char,

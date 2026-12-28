@@ -6180,12 +6180,12 @@ unsafe fn _php_curl_setopt(
     match current_block_327 {
         2315359788555594868 => {
             lval = zval_get_long(zvalue);
-            if (option == CURLOPT_PROTOCOLS as ::core::ffi::c_int as zend_long
-                || option == CURLOPT_REDIR_PROTOCOLS as ::core::ffi::c_int as zend_long)
-                && (php_zend_type_core::ptr_is_present(core_globals.open_basedir.is_null())
-                    && php_zend_type_core::value_is_nonzero(*core_globals.open_basedir as ::core::ffi::c_int))
-                && php_zend_type_core::flags_any_set(lval, CURLPROTO_FILE as zend_long)
-            {
+            if crate::curl_core::protocols_file_blocked(
+                option,
+                php_zend_type_core::ptr_is_present(core_globals.open_basedir.is_null())
+                    && php_zend_type_core::value_is_nonzero(*core_globals.open_basedir as ::core::ffi::c_int),
+                lval,
+            ) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     E_WARNING,

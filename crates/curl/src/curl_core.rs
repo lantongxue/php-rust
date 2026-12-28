@@ -34,6 +34,20 @@ pub fn valid_share_option(option: i64) -> bool {
     matches!(option, 1 | 2)
 }
 
+/// curl_multi_wait() timeout range 0..=INT_MAX/1000
+/// seconds; NaN rejected by the upstream negated
+/// conjunction, kept here.
+pub fn multi_wait_timeout_valid(timeout: f64) -> bool {
+    timeout >= 0.0 && timeout <= 2147483647.0 / 1000.0
+}
+
+/// CURLPROTO_FILE (1<<10) via CURLOPT_PROTOCOLS (181) or
+/// CURLOPT_REDIR_PROTOCOLS (182) is blocked while an
+/// open_basedir is set (adapter passes whether it is).
+pub fn protocols_file_blocked(option: i64, open_basedir_set: bool, value: i64) -> bool {
+    (option == 181 || option == 182) && open_basedir_set && value & (1 << 10) != 0
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -55,5 +69,15 @@ mod tests {
         assert!(valid_share_option(2));
         assert!(!valid_share_option(0));
         assert!(!valid_share_option(3));
+        assert!(multi_wait_timeout_valid(0.0));
+        assert!(multi_wait_timeout_valid(2147483.647));
+        assert!(!multi_wait_timeout_valid(-0.1));
+        assert!(!multi_wait_timeout_valid(2147483.648));
+        assert!(!multi_wait_timeout_valid(f64::NAN));
+        assert!(protocols_file_blocked(181, true, 1 << 10));
+        assert!(protocols_file_blocked(182, true, (1 << 10) | 1));
+        assert!(!protocols_file_blocked(181, false, 1 << 10));
+        assert!(!protocols_file_blocked(181, true, 1));
+        assert!(!protocols_file_blocked(180, true, 1 << 10));
     }
 }
