@@ -423,12 +423,7 @@ pub type _zend_ast = php_zend_layout::ZendAst;
 pub type zend_ast = _zend_ast;
 pub type zend_ast_attr = uint16_t;
 pub type zend_ast_kind = uint16_t;
-pub type compare_func_t = Option<
-    unsafe extern "C" fn(
-        *const ::core::ffi::c_void,
-        *const ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int,
->;
+pub type compare_func_t = php_zend_layout::CompareFuncT;
 pub type swap_func_t = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_void) -> (),
 >;
@@ -480,9 +475,7 @@ pub type _zend_declarables = php_zend_layout::ZendDeclarables;
 pub type zend_declarables = _zend_declarables;
 pub type _zend_file_context = php_zend_layout::ZendFileContext<zend_string, HashTable>;
 pub type zend_file_context = _zend_file_context;
-pub type user_opcode_handler_t = Option<
-    unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
->;
+pub type user_opcode_handler_t = php_zend_layout::UserOpcodeHandlerT<zend_execute_data>;
 pub type _zend_brk_cont_element = php_zend_layout::ZendBrkContElement;
 pub type zend_brk_cont_element = _zend_brk_cont_element;
 pub type _zend_oparray_context = php_zend_layout::ZendOparrayContext<zend_op_array, HashTable, zend_string>;
@@ -540,9 +533,7 @@ pub type zend_executor_globals = _zend_executor_globals;
 pub type _zend_constant = php_zend_layout::ZendConstant<zval, zend_string, HashTable>;
 pub type zend_constant = _zend_constant;
 pub type zend_bool = bool;
-pub type xdebug_llist_dtor = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_void) -> (),
->;
+pub type xdebug_llist_dtor = php_zend_layout::XdebugLlistDtor;
 pub type _xdebug_llist_element = php_zend_layout::XdebugLlistElement;
 pub type xdebug_llist_element = _xdebug_llist_element;
 pub type _xdebug_llist = php_zend_layout::XdebugLlist<xdebug_llist_element>;

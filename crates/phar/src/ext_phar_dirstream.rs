@@ -411,12 +411,7 @@ pub type zend_object_clone_obj_with_t = php_zend_layout::NominalObjectCloneObjWi
 pub type zend_object_clone_obj_t = php_zend_layout::NominalObjectCloneObj;
 pub type zend_object_dtor_obj_t = php_zend_layout::NominalObjectDtorObj;
 pub type zend_object_free_obj_t = php_zend_layout::NominalObjectFreeObj;
-pub type compare_func_t = Option<
-    unsafe extern "C" fn(
-        *const ::core::ffi::c_void,
-        *const ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int,
->;
+pub type compare_func_t = php_zend_layout::CompareFuncT;
 pub type swap_func_t = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_void) -> (),
 >;

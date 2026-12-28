@@ -257,14 +257,10 @@ pub type zend_object_dtor_obj_t = php_zend_layout::NominalObjectDtorObj;
 pub type zend_object_free_obj_t = php_zend_layout::NominalObjectFreeObj;
 pub type stat = php_zend_layout::Stat;
 pub type zend_stat_t = stat;
-pub type user_opcode_handler_t = Option<
-    unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
->;
+pub type user_opcode_handler_t = php_zend_layout::UserOpcodeHandlerT<zend_execute_data>;
 pub type dirent = php_zend_layout::Dirent<__ino_t, __off_t>;
 pub type zend_bool = bool;
-pub type xdebug_llist_dtor = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_void) -> (),
->;
+pub type xdebug_llist_dtor = php_zend_layout::XdebugLlistDtor;
 pub type _xdebug_llist_element = php_zend_layout::XdebugLlistElement;
 pub type xdebug_llist_element = _xdebug_llist_element;
 pub type _xdebug_llist = php_zend_layout::XdebugLlist<xdebug_llist_element>;

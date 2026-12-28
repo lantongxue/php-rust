@@ -435,28 +435,13 @@ pub struct UriMemoryManagerStruct {
     pub free: UriFuncFree,
     pub userData: *mut ::core::ffi::c_void,
 }
-pub type UriFuncFree =
-    Option<unsafe extern "C" fn(*mut UriMemoryManagerStruct, *mut ::core::ffi::c_void) -> ()>;
-pub type UriFuncReallocarray = Option<
-    unsafe extern "C" fn(
-        *mut UriMemoryManagerStruct,
-        *mut ::core::ffi::c_void,
-        size_t,
-        size_t,
-    ) -> *mut ::core::ffi::c_void,
->;
-pub type UriFuncRealloc = Option<
-    unsafe extern "C" fn(
-        *mut UriMemoryManagerStruct,
-        *mut ::core::ffi::c_void,
-        size_t,
-    ) -> *mut ::core::ffi::c_void,
->;
+pub type UriFuncFree = php_zend_layout::UriFuncFree<UriMemoryManagerStruct>;
+pub type UriFuncReallocarray = php_zend_layout::UriFuncReallocarray<UriMemoryManagerStruct>;
+pub type UriFuncRealloc = php_zend_layout::UriFuncRealloc<UriMemoryManagerStruct>;
 pub type UriFuncCalloc = Option<
     unsafe extern "C" fn(*mut UriMemoryManagerStruct, size_t, size_t) -> *mut ::core::ffi::c_void,
 >;
-pub type UriFuncMalloc =
-    Option<unsafe extern "C" fn(*mut UriMemoryManagerStruct, size_t) -> *mut ::core::ffi::c_void>;
+pub type UriFuncMalloc = php_zend_layout::UriFuncMalloc<UriMemoryManagerStruct>;
 pub type UriUriA = UriUriStructA;
 pub type UriUriStructA = php_zend_layout::Uriuristructa<UriTextRangeA, UriHostDataA, UriPathSegmentA, UriBool>;
 pub type UriBool = ::core::ffi::c_int;

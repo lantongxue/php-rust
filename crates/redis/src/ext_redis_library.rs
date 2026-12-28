@@ -854,23 +854,9 @@ pub type php_hash_unserialize_func_t = Option<
     ) -> hash_spec_result,
 >;
 pub type php_hashcontext_object = _php_hashcontext_object;
-pub type php_hash_serialize_func_t = Option<
-    unsafe extern "C" fn(
-        *const php_hashcontext_object,
-        *mut zend_long,
-        *mut zval,
-    ) -> hash_spec_result,
->;
-pub type php_hash_copy_func_t = Option<
-    unsafe extern "C" fn(
-        *const ::core::ffi::c_void,
-        *const ::core::ffi::c_void,
-        *mut ::core::ffi::c_void,
-    ) -> zend_result,
->;
-pub type php_hash_final_func_t = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut ::core::ffi::c_void) -> (),
->;
+pub type php_hash_serialize_func_t = php_zend_layout::PhpHashSerializeFuncT<php_hashcontext_object, zval, hash_spec_result>;
+pub type php_hash_copy_func_t = php_zend_layout::PhpHashCopyFuncT;
+pub type php_hash_final_func_t = php_zend_layout::PhpHashFinalFuncT;
 pub type php_hash_update_func_t = Option<
     unsafe extern "C" fn(
         *mut ::core::ffi::c_void,
@@ -878,9 +864,7 @@ pub type php_hash_update_func_t = Option<
         size_t,
     ) -> (),
 >;
-pub type php_hash_init_func_t = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut HashTable) -> (),
->;
+pub type php_hash_init_func_t = php_zend_layout::PhpHashInitFuncT<HashTable>;
 pub type php_serialize_data_t = *mut php_serialize_data;
 pub type php_unserialize_data_t = *mut php_unserialize_data;
 pub type RedisBackoff = php_zend_layout::Redisbackoff;
