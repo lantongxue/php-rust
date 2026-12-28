@@ -746,10 +746,8 @@ unsafe extern "C" fn zend_ast_is_list(mut ast: *const zend_ast) -> bool {
     return (*ast).kind as ::core::ffi::c_int >> ZEND_AST_IS_LIST_SHIFT & 1 as ::core::ffi::c_int
         != 0;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_ast_get_list(mut ast: *mut zend_ast) -> *mut zend_ast_list {
-    return ast as *mut zend_ast_list;
-}
+use php_zend_helpers::zend_ast_get_list;
+
 #[inline(always)]
 unsafe extern "C" fn zend_ast_get_num_children(mut ast: *const zend_ast) -> uint32_t {
     return ((*ast).kind as ::core::ffi::c_int >> ZEND_AST_NUM_CHILDREN_SHIFT) as uint32_t;

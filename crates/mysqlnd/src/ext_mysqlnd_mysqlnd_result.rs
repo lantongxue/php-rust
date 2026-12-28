@@ -1252,8 +1252,8 @@ pub const CR_CLIENT_INTERACTION_TIMEOUT: ::core::ffi::c_int = 4031 as ::core::ff
 pub const MYSQLND_NULL_LENGTH: zend_ulong = 18446744073709551615;
 use php_zend_helpers::DBG_INF;
 
-#[inline]
-unsafe extern "C" fn DBG_ERR(msg: *const ::core::ffi::c_char) {}
+use php_zend_helpers::DBG_ERR;
+
 use php_zend_helpers::DBG_INF_FMT;
 
 use php_zend_helpers::DBG_ERR_FMT;

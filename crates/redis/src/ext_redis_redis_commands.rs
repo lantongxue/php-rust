@@ -1014,16 +1014,8 @@ static mut keywords: [C2RustUnnamed_23; 4] = [C2RustUnnamed_23 {
     str_0: ::core::ptr::null::<::core::ffi::c_char>(),
     len: 0,
 }; 4];
-#[inline]
-unsafe extern "C" fn atol(
-    mut __nptr: *const ::core::ffi::c_char,
-) -> ::core::ffi::c_long {
-    return strtol(
-        __nptr,
-        NULL as *mut *mut ::core::ffi::c_char,
-        10 as ::core::ffi::c_int,
-    );
-}
+use php_zend_helpers::atol;
+
 pub const INT64_MAX: i64 = i64::MAX;
 pub const UINT16_MAX: ::core::ffi::c_int = 65535 as ::core::ffi::c_int;
 pub const ZEND_LONG_MAX: zend_long = zend_long::MAX;
@@ -1174,22 +1166,10 @@ use php_zend_helpers::zval_get_tmp_string;
 
 use php_zend_helpers::zend_tmp_string_release;
 
-#[inline]
-unsafe extern "C" fn tolower(mut __c: ::core::ffi::c_int) -> ::core::ffi::c_int {
-    return if __c >= -(128 as ::core::ffi::c_int) && __c < 256 as ::core::ffi::c_int {
-        *(*__ctype_tolower_loc()).offset(__c as isize) as ::core::ffi::c_int
-    } else {
-        __c
-    };
-}
-#[inline]
-unsafe extern "C" fn toupper(mut __c: ::core::ffi::c_int) -> ::core::ffi::c_int {
-    return if __c >= -(128 as ::core::ffi::c_int) && __c < 256 as ::core::ffi::c_int {
-        *(*__ctype_toupper_loc()).offset(__c as isize) as ::core::ffi::c_int
-    } else {
-        __c
-    };
-}
+use php_zend_helpers::tolower;
+
+use php_zend_helpers::toupper;
+
 #[inline]
 unsafe extern "C" fn php_hash_bin2hex(
     mut out: *mut ::core::ffi::c_char,

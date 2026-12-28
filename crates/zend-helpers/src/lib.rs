@@ -2470,3 +2470,288 @@ pub unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted)
         gc_possible_root(ref_0);
     }
 }
+
+// ---- round 112 b5: hash/ast/call-method/libc helpers ----
+use php_zend_layout::{BucketCompareFuncT, NominalBucket, ZendAst, ZendAstList, ZendAstZval};
+pub type Bucket = NominalBucket;
+pub type bucket_compare_func_t = BucketCompareFuncT<Bucket>;
+pub type HashPosition = uint32_t;
+pub type zend_ulong = u64;
+pub type zend_ast = ZendAst;
+pub type zend_ast_kind = u16;
+pub type zend_ast_attr = u16;
+pub type zend_ast_list = ZendAstList<zend_ast_kind, zend_ast_attr, zend_ast>;
+pub type zend_ast_zval = ZendAstZval<zval, zend_ast_kind, zend_ast_attr>;
+pub type __uint32_t = u32;
+pub type __int32_t = i32;
+const HASH_KEY_NON_EXISTENT: ::core::ffi::c_int = 0;
+extern "C" {
+    fn zend_call_method(
+        object: *mut zend_object,
+        obj_ce: *mut zend_class_entry,
+        fn_proxy: *mut *mut zend_function,
+        function_name: *const ::core::ffi::c_char,
+        function_name_len: size_t,
+        retval: *mut zval,
+        param_count: uint32_t,
+        arg1: *mut zval,
+        arg2: *mut zval,
+    ) -> *mut zval;
+    fn zend_sort(
+        base: *mut ::core::ffi::c_void,
+        nmemb: size_t,
+        siz: size_t,
+        cmp: Option<
+            unsafe extern "C" fn(
+                *const ::core::ffi::c_void,
+                *const ::core::ffi::c_void,
+            ) -> ::core::ffi::c_int,
+        >,
+        swp: Option<
+            unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_void),
+        >,
+    );
+    fn zend_hash_sort_ex(
+        ht: *mut HashTable,
+        sort_func: Option<
+            unsafe extern "C" fn(
+                *mut ::core::ffi::c_void,
+                size_t,
+                size_t,
+                Option<
+                    unsafe extern "C" fn(
+                        *const ::core::ffi::c_void,
+                        *const ::core::ffi::c_void,
+                    ) -> ::core::ffi::c_int,
+                >,
+                Option<
+                    unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_void),
+                >,
+            ),
+        >,
+        compare_func: bucket_compare_func_t,
+        renumber: bool,
+    );
+    fn zend_hash_get_current_key_type_ex(
+        ht: *const HashTable,
+        pos: *const HashPosition,
+    ) -> ::core::ffi::c_uint;
+    fn zend_hash_find_known_hash(ht: *const HashTable, key: *const zend_string) -> *mut zval;
+    fn add_assoc_null_ex(
+        arg: *mut zval,
+        key: *const ::core::ffi::c_char,
+        key_len: size_t,
+    ) -> zend_result;
+    fn __ctype_tolower_loc() -> *mut *const __int32_t;
+    fn __ctype_toupper_loc() -> *mut *const __int32_t;
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_get_gc_buffer_add_fcc(
+    gc_buffer: *mut zend_get_gc_buffer,
+    fcc: *mut zend_fcall_info_cache,
+) {
+    if php_zend_type_core::ptr_is_present((*fcc).object.is_null()) {
+        zend_get_gc_buffer_add_obj(gc_buffer, (*fcc).object);
+    }
+    if php_zend_type_core::ptr_is_present((*fcc).closure.is_null()) {
+        zend_get_gc_buffer_add_obj(gc_buffer, (*fcc).closure);
+    }
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_call_method_with_0_params(
+    object: *mut zend_object,
+    obj_ce: *mut zend_class_entry,
+    fn_proxy: *mut *mut zend_function,
+    function_name: *const ::core::ffi::c_char,
+    retval: *mut zval,
+) -> *mut zval {
+    zend_call_method(
+        object,
+        obj_ce,
+        fn_proxy,
+        function_name,
+        strlen(function_name),
+        retval,
+        0 as uint32_t,
+        ::core::ptr::null_mut::<zval>(),
+        ::core::ptr::null_mut::<zval>(),
+    )
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_call_method_with_1_params(
+    object: *mut zend_object,
+    obj_ce: *mut zend_class_entry,
+    fn_proxy: *mut *mut zend_function,
+    function_name: *const ::core::ffi::c_char,
+    retval: *mut zval,
+    arg1: *mut zval,
+) -> *mut zval {
+    zend_call_method(
+        object,
+        obj_ce,
+        fn_proxy,
+        function_name,
+        strlen(function_name),
+        retval,
+        1 as uint32_t,
+        arg1,
+        ::core::ptr::null_mut::<zval>(),
+    )
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_call_known_instance_method_with_1_params(
+    fn_0: *mut zend_function,
+    object: *mut zend_object,
+    retval_ptr: *mut zval,
+    param: *mut zval,
+) {
+    zend_call_known_instance_method(fn_0, object, retval_ptr, 1 as uint32_t, param);
+}
+#[inline(always)]
+pub unsafe extern "C" fn gc_check_possible_root_no_ref(ref_0: *mut zend_refcounted) {
+    if (*ref_0).gc.u.type_info
+        & (0xfffffc00 as uint32_t
+            | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
+                as uint32_t)
+        == 0 as uint32_t
+    {
+        gc_possible_root(ref_0);
+    }
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_hash_update_mem(
+    ht: *mut HashTable,
+    key: *mut zend_string,
+    p_data: *mut ::core::ffi::c_void,
+    size: size_t,
+) -> *mut ::core::ffi::c_void {
+    // TU copies carried a dead `else if false` size-class branch.
+    let p: *mut ::core::ffi::c_void = if zval_gc_flags((*ht).gc.u.type_info)
+        & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
+        != 0
+    {
+        __zend_malloc(size)
+    } else {
+        _emalloc(size)
+    };
+    memcpy(p, p_data, size);
+    zend_hash_update_ptr(ht, key, p)
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_hash_str_update_mem(
+    ht: *mut HashTable,
+    str: *const ::core::ffi::c_char,
+    len: size_t,
+    p_data: *mut ::core::ffi::c_void,
+    size: size_t,
+) -> *mut ::core::ffi::c_void {
+    let p: *mut ::core::ffi::c_void = if zval_gc_flags((*ht).gc.u.type_info)
+        & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
+        != 0
+    {
+        __zend_malloc(size)
+    } else {
+        _emalloc(size)
+    };
+    memcpy(p, p_data, size);
+    zend_hash_str_update_ptr(ht, str, len, p)
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_hash_sort(
+    ht: *mut HashTable,
+    compare_func: bucket_compare_func_t,
+    renumber: bool,
+) {
+    zend_hash_sort_ex(ht, Some(zend_sort), compare_func, renumber);
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_hash_has_more_elements_ex(
+    ht: *const HashTable,
+    pos: *const HashPosition,
+) -> zend_result {
+    if zend_hash_get_current_key_type_ex(ht, pos)
+        == HASH_KEY_NON_EXISTENT as ::core::ffi::c_uint
+    {
+        FAILURE
+    } else {
+        SUCCESS
+    }
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_symtable_find(
+    ht: *const HashTable,
+    key: *mut zend_string,
+) -> *mut zval {
+    let mut idx: zend_ulong = 0;
+    if _zend_handle_numeric_str(
+        &raw mut (*key).val as *mut ::core::ffi::c_char,
+        (*key).len,
+        &raw mut idx,
+    ) {
+        zend_hash_index_find(ht, idx)
+    } else {
+        zend_hash_find(ht, key)
+    }
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_ast_get_list(ast: *mut zend_ast) -> *mut zend_ast_list {
+    ast as *mut zend_ast_list
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_hash_find_ex(
+    ht: *const HashTable,
+    key: *mut zend_string,
+    known_hash: bool,
+) -> *mut zval {
+    if known_hash {
+        zend_hash_find_known_hash(ht, key)
+    } else {
+        zend_hash_find(ht, key)
+    }
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_ast_get_zval(ast: *mut zend_ast) -> *mut zval {
+    &raw mut (*(ast as *mut zend_ast_zval)).val
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_char_has_nul_byte(
+    s: *const ::core::ffi::c_char,
+    known_length: size_t,
+) -> bool {
+    known_length != strlen(s)
+}
+#[inline(always)]
+pub unsafe extern "C" fn add_assoc_null(arg: *mut zval, key: *const ::core::ffi::c_char) {
+    add_assoc_null_ex(arg, key, strlen(key));
+}
+#[inline]
+pub unsafe extern "C" fn __bswap_32(bsx: __uint32_t) -> __uint32_t {
+    (bsx & 0xff000000 as __uint32_t) >> 24 as ::core::ffi::c_int
+        | (bsx & 0xff0000 as __uint32_t) >> 8 as ::core::ffi::c_int
+        | (bsx & 0xff00 as __uint32_t) << 8 as ::core::ffi::c_int
+        | (bsx & 0xff as __uint32_t) << 24 as ::core::ffi::c_int
+}
+#[inline]
+pub unsafe extern "C" fn DBG_ERR(msg: *const ::core::ffi::c_char) {
+    let _ = msg;
+}
+#[inline]
+pub unsafe extern "C" fn atol(nptr: *const ::core::ffi::c_char) -> ::core::ffi::c_long {
+    strtol(nptr, ::core::ptr::null_mut(), 10 as ::core::ffi::c_int)
+}
+#[inline]
+pub unsafe extern "C" fn tolower(c: ::core::ffi::c_int) -> ::core::ffi::c_int {
+    if c >= -(128 as ::core::ffi::c_int) && c < 256 as ::core::ffi::c_int {
+        *(*__ctype_tolower_loc()).offset(c as isize) as ::core::ffi::c_int
+    } else {
+        c
+    }
+}
+#[inline]
+pub unsafe extern "C" fn toupper(c: ::core::ffi::c_int) -> ::core::ffi::c_int {
+    if c >= -(128 as ::core::ffi::c_int) && c < 256 as ::core::ffi::c_int {
+        *(*__ctype_toupper_loc()).offset(c as isize) as ::core::ffi::c_int
+    } else {
+        c
+    }
+}

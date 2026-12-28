@@ -459,18 +459,8 @@ use php_zend_helpers::zend_string_equals;
 
 pub const HASH_FLAG_STATIC_KEYS: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_hash_find_ex(
-    mut ht: *const HashTable,
-    mut key: *mut zend_string,
-    mut known_hash: bool,
-) -> *mut zval {
-    if known_hash {
-        return zend_hash_find_known_hash(ht, key);
-    } else {
-        return zend_hash_find(ht, key);
-    };
-}
+use php_zend_helpers::zend_hash_find_ex;
+
 use php_zend_helpers::zend_hash_exists;
 
 use php_zend_helpers::zend_hash_num_elements;

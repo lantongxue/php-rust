@@ -363,13 +363,8 @@ pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V38;
 pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V34;
 use php_zend_helpers::__bswap_16;
 
-#[inline]
-unsafe extern "C" fn __bswap_32(mut __bsx: __uint32_t) -> __uint32_t {
-    return (__bsx & 0xff000000 as __uint32_t) >> 24 as ::core::ffi::c_int
-        | (__bsx & 0xff0000 as __uint32_t) >> 8 as ::core::ffi::c_int
-        | (__bsx & 0xff00 as __uint32_t) << 8 as ::core::ffi::c_int
-        | (__bsx & 0xff as __uint32_t) << 24 as ::core::ffi::c_int;
-}
+use php_zend_helpers::__bswap_32;
+
 #[inline]
 unsafe extern "C" fn __bswap_64(mut __bsx: __uint64_t) -> __uint64_t {
     return ((__bsx as ::core::ffi::c_ulonglong

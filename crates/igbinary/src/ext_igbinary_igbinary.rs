@@ -941,15 +941,8 @@ use php_zend_helpers::zend_call_known_instance_method;
 
 use php_zend_helpers::zend_call_known_instance_method_with_0_params;
 
-#[inline(always)]
-unsafe extern "C" fn zend_call_known_instance_method_with_1_params(
-    mut fn_0: *mut zend_function,
-    mut object: *mut zend_object,
-    mut retval_ptr: *mut zval,
-    mut param: *mut zval,
-) {
-    zend_call_known_instance_method(fn_0, object, retval_ptr, 1 as uint32_t, param);
-}
+use php_zend_helpers::zend_call_known_instance_method_with_1_params;
+
 use php_zend_helpers::zend_string_addref;
 
 use php_zend_helpers::zend_string_falloc;

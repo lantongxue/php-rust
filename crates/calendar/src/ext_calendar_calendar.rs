@@ -377,13 +377,8 @@ pub const ZEND_MODULE_API_NO: ::core::ffi::c_int = 20250925 as ::core::ffi::c_in
 pub const USING_ZTS: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 use php_zend_helpers::add_assoc_long;
 
-#[inline(always)]
-unsafe extern "C" fn add_assoc_null(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-) {
-    add_assoc_null_ex(arg, key, strlen(key));
-}
+use php_zend_helpers::add_assoc_null;
+
 use php_zend_helpers::add_assoc_str;
 
 use php_zend_helpers::add_assoc_string;

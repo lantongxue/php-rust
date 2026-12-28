@@ -513,13 +513,8 @@ pub const ZEND_INI_STAGE_ACTIVATE: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
 pub const ZEND_INI_STAGE_DEACTIVATE: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_char_has_nul_byte(
-    mut s: *const ::core::ffi::c_char,
-    mut known_length: size_t,
-) -> bool {
-    return known_length != strlen(s);
-}
+use php_zend_helpers::zend_char_has_nul_byte;
+
 use php_zend_helpers::zend_string_forget_hash_val;
 
 #[inline(always)]

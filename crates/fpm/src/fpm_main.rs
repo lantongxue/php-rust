@@ -897,16 +897,8 @@ pub const PHP_PREFIX: [::core::ffi::c_char; 11] = unsafe {
 };
 use php_zend_helpers::atoi;
 
-#[inline]
-unsafe extern "C" fn atol(
-    mut __nptr: *const ::core::ffi::c_char,
-) -> ::core::ffi::c_long {
-    return strtol(
-        __nptr,
-        NULL as *mut *mut ::core::ffi::c_char,
-        10 as ::core::ffi::c_int,
-    );
-}
+use php_zend_helpers::atol;
+
 pub const PHP_VERSION: [::core::ffi::c_char; 11] = unsafe {
     ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(*b"8.5.15-dev\0")
 };
@@ -944,22 +936,8 @@ pub const ZEND_INI_STAGE_HTACCESS: ::core::ffi::c_int = (1 as ::core::ffi::c_int
     << 5 as ::core::ffi::c_int;
 pub const ZEND_INI_PARSER_ENTRY: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const STDOUT_FILENO: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_hash_sort(
-    mut ht: *mut HashTable,
-    mut compare_func: bucket_compare_func_t,
-    mut renumber: bool,
-) {
-    zend_hash_sort_ex(
-        ht,
-        Some(
-            zend_sort
-               ,
-        ),
-        compare_func,
-        renumber,
-    );
-}
+use php_zend_helpers::zend_hash_sort;
+
 use php_zend_helpers::zend_hash_num_elements;
 
 use php_zend_helpers::zend_hash_str_update_ptr;

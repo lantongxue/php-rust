@@ -1936,27 +1936,12 @@ use php_zend_helpers::zend_fcc_dup;
 
 use php_zend_helpers::zend_fcc_dtor;
 
-#[inline(always)]
-unsafe extern "C" fn zend_get_gc_buffer_add_fcc(
-    mut gc_buffer: *mut zend_get_gc_buffer,
-    mut fcc: *mut zend_fcall_info_cache,
-) {
-    if php_zend_type_core::ptr_is_present((*fcc).object.is_null()) {
-        zend_get_gc_buffer_add_obj(gc_buffer, (*fcc).object as *mut zend_object);
-    }
-    if php_zend_type_core::ptr_is_present((*fcc).closure.is_null()) {
-        zend_get_gc_buffer_add_obj(gc_buffer, (*fcc).closure as *mut zend_object);
-    }
-}
+use php_zend_helpers::zend_get_gc_buffer_add_fcc;
+
 use php_zend_helpers::zend_call_known_fcc;
 
-#[inline(always)]
-unsafe extern "C" fn zend_char_has_nul_byte(
-    mut s: *const ::core::ffi::c_char,
-    mut known_length: size_t,
-) -> bool {
-    return known_length != strlen(s);
-}
+use php_zend_helpers::zend_char_has_nul_byte;
+
 pub const ZPP_ERROR_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZPP_ERROR_FAILURE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZPP_ERROR_WRONG_CLASS: ::core::ffi::c_int = 3 as ::core::ffi::c_int;

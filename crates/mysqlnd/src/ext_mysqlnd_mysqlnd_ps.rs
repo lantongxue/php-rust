@@ -1243,8 +1243,8 @@ pub const SERVER_STATUS_CURSOR_EXISTS: ::core::ffi::c_int = 64 as ::core::ffi::c
 pub const SERVER_PS_OUT_PARAMS: ::core::ffi::c_int = 4096 as ::core::ffi::c_int;
 use php_zend_helpers::DBG_INF;
 
-#[inline]
-unsafe extern "C" fn DBG_ERR(msg: *const ::core::ffi::c_char) {}
+use php_zend_helpers::DBG_ERR;
+
 use php_zend_helpers::DBG_INF_FMT;
 
 use php_zend_helpers::DBG_ENTER;

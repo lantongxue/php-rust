@@ -1423,8 +1423,8 @@ pub const TRANS_COR_RELEASE: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const TRANS_COR_NO_RELEASE: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 use php_zend_helpers::DBG_INF;
 
-#[inline]
-unsafe extern "C" fn DBG_ERR(msg: *const ::core::ffi::c_char) {}
+use php_zend_helpers::DBG_ERR;
+
 use php_zend_helpers::DBG_INF_FMT;
 
 use php_zend_helpers::DBG_ERR_FMT;

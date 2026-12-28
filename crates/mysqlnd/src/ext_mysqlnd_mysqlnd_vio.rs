@@ -1416,8 +1416,8 @@ pub const FALSE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const CR_CONNECTION_ERROR: ::core::ffi::c_int = 2002 as ::core::ffi::c_int;
 use php_zend_helpers::DBG_INF;
 
-#[inline]
-unsafe extern "C" fn DBG_ERR(msg: *const ::core::ffi::c_char) {}
+use php_zend_helpers::DBG_ERR;
+
 use php_zend_helpers::DBG_INF_FMT;
 
 use php_zend_helpers::DBG_ERR_FMT;

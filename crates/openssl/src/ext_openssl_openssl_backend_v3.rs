@@ -883,22 +883,8 @@ use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_sort(
-    mut ht: *mut HashTable,
-    mut compare_func: bucket_compare_func_t,
-    mut renumber: bool,
-) {
-    zend_hash_sort_ex(
-        ht,
-        Some(
-            zend_sort
-               ,
-        ),
-        compare_func,
-        renumber,
-    );
-}
+use php_zend_helpers::zend_hash_sort;
+
 pub const CONF_MFLAGS_IGNORE_RETURN_CODES: ::core::ffi::c_int = 0x2
     as ::core::ffi::c_int;
 pub const CONF_MFLAGS_IGNORE_MISSING_FILE: ::core::ffi::c_int = 0x10

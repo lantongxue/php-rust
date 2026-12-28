@@ -1116,16 +1116,8 @@ pub struct php_session_cache_limiter_t {
 pub type zend_attribute_arg = php_zend_layout::ZendAttributeArg<zend_string, zval>;
 pub type zend_attribute = _zend_attribute;
 pub type _zend_attribute = php_zend_layout::ZendAttribute<zend_string, zend_attribute_arg>;
-#[inline]
-unsafe extern "C" fn atol(
-    mut __nptr: *const ::core::ffi::c_char,
-) -> ::core::ffi::c_long {
-    return strtol(
-        __nptr,
-        NULL as *mut *mut ::core::ffi::c_char,
-        10 as ::core::ffi::c_int,
-    );
-}
+use php_zend_helpers::atol;
+
 use php_zend_helpers::atoll;
 
 pub const INT64_MAX: i64 = i64::MAX;
@@ -1301,22 +1293,8 @@ use php_zend_helpers::zend_hash_exists;
 
 use php_zend_helpers::_zend_handle_numeric_str;
 
-#[inline(always)]
-unsafe extern "C" fn zend_symtable_find(
-    mut ht: *const HashTable,
-    mut key: *mut zend_string,
-) -> *mut zval {
-    let mut idx: zend_ulong = 0;
-    if _zend_handle_numeric_str(
-        &raw mut (*key).val as *mut ::core::ffi::c_char,
-        (*key).len,
-        &raw mut idx,
-    ) {
-        return zend_hash_index_find(ht, idx)
-    } else {
-        return zend_hash_find(ht, key)
-    };
-}
+use php_zend_helpers::zend_symtable_find;
+
 use php_zend_helpers::zend_hash_find_ptr;
 
 use php_zend_helpers::zend_hash_str_find_ptr;

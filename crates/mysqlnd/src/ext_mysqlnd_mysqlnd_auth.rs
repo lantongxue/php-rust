@@ -996,8 +996,8 @@ pub const SHA1_MAX_LENGTH: ::core::ffi::c_int = 20 as ::core::ffi::c_int;
 pub const SCRAMBLE_LENGTH: ::core::ffi::c_int = 20 as ::core::ffi::c_int;
 pub const CLIENT_CONNECT_ATTRS: ::core::ffi::c_ulong =
     (1 as ::core::ffi::c_ulong) << 20 as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn DBG_ERR(msg: *const ::core::ffi::c_char) {}
+use php_zend_helpers::DBG_ERR;
+
 use php_zend_helpers::DBG_INF_FMT;
 
 use php_zend_helpers::DBG_ERR_FMT;

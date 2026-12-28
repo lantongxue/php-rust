@@ -512,19 +512,8 @@ use php_zend_helpers::zend_string_starts_with_cstr;
 
 pub const HASH_FLAG_UNINITIALIZED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 3 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_hash_has_more_elements_ex(
-    mut ht: *const HashTable,
-    mut pos: *const HashPosition,
-) -> zend_result {
-    return (if zend_hash_get_current_key_type_ex(ht, pos) as ::core::ffi::c_uint
-        == HASH_KEY_NON_EXISTENT as ::core::ffi::c_int as ::core::ffi::c_uint
-    {
-        FAILURE as ::core::ffi::c_int
-    } else {
-        SUCCESS as ::core::ffi::c_int
-    }) as zend_result;
-}
+use php_zend_helpers::zend_hash_has_more_elements_ex;
+
 #[inline(always)]
 unsafe extern "C" fn zend_hash_has_more_elements(
     mut ht: *const HashTable,
@@ -550,22 +539,8 @@ unsafe extern "C" fn zend_hash_get_current_key(
 }
 use php_zend_helpers::zend_hash_internal_pointer_reset;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_sort(
-    mut ht: *mut HashTable,
-    mut compare_func: bucket_compare_func_t,
-    mut renumber: bool,
-) {
-    zend_hash_sort_ex(
-        ht,
-        Some(
-            zend_sort
-               ,
-        ),
-        compare_func,
-        renumber,
-    );
-}
+use php_zend_helpers::zend_hash_sort;
+
 use php_zend_helpers::zend_hash_num_elements;
 
 use php_zend_helpers::zend_hash_add_mem;

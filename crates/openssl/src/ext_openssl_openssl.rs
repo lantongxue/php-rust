@@ -1999,13 +1999,8 @@ use php_zend_helpers::add_next_index_zval;
 
 use php_zend_helpers::zend_str_has_nul_byte;
 
-#[inline(always)]
-unsafe extern "C" fn zend_char_has_nul_byte(
-    mut s: *const ::core::ffi::c_char,
-    mut known_length: size_t,
-) -> bool {
-    return known_length != strlen(s);
-}
+use php_zend_helpers::zend_char_has_nul_byte;
+
 use php_zend_helpers::zend_try_array_init_size;
 
 use php_zend_helpers::zend_try_array_init;

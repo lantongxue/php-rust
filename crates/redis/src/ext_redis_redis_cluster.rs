@@ -1991,19 +1991,8 @@ use php_zend_helpers::zend_string_release_ex;
 
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 2 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_hash_has_more_elements_ex(
-    mut ht: *const HashTable,
-    mut pos: *const HashPosition,
-) -> zend_result {
-    return (if zend_hash_get_current_key_type_ex(ht, pos) as ::core::ffi::c_uint
-        == HASH_KEY_NON_EXISTENT as ::core::ffi::c_int as ::core::ffi::c_uint
-    {
-        FAILURE as ::core::ffi::c_int
-    } else {
-        SUCCESS as ::core::ffi::c_int
-    }) as zend_result;
-}
+use php_zend_helpers::zend_hash_has_more_elements_ex;
+
 use php_zend_helpers::zend_hash_num_elements;
 
 use php_zend_helpers::zend_hash_str_find_ptr;

@@ -914,13 +914,8 @@ pub const ZEND_INI_STAGE_STARTUP: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 0 as ::core::ffi::c_int;
 use php_zend_helpers::add_assoc_long;
 
-#[inline(always)]
-unsafe extern "C" fn zend_char_has_nul_byte(
-    mut s: *const ::core::ffi::c_char,
-    mut known_length: size_t,
-) -> bool {
-    return known_length != strlen(s);
-}
+use php_zend_helpers::zend_char_has_nul_byte;
+
 #[inline(always)]
 unsafe extern "C" fn zend_strnieq(
     mut ptr1: *const ::core::ffi::c_char,

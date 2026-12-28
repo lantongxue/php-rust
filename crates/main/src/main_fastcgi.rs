@@ -605,13 +605,8 @@ use php_zend_helpers::atoi;
 
 use php_zend_helpers::__bswap_16;
 
-#[inline]
-unsafe extern "C" fn __bswap_32(mut __bsx: __uint32_t) -> __uint32_t {
-    return (__bsx & 0xff000000 as __uint32_t) >> 24 as ::core::ffi::c_int
-        | (__bsx & 0xff0000 as __uint32_t) >> 8 as ::core::ffi::c_int
-        | (__bsx & 0xff00 as __uint32_t) << 8 as ::core::ffi::c_int
-        | (__bsx & 0xff as __uint32_t) << 24 as ::core::ffi::c_int;
-}
+use php_zend_helpers::__bswap_32;
+
 pub const SOL_SOCKET: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const SO_REUSEADDR: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;

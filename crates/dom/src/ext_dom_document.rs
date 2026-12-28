@@ -1146,13 +1146,8 @@ pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int = (1 as ::core::ffi::c_int
     << 1 as ::core::ffi::c_int;
 use php_zend_helpers::zend_str_has_nul_byte;
 
-#[inline(always)]
-unsafe extern "C" fn zend_char_has_nul_byte(
-    mut s: *const ::core::ffi::c_char,
-    mut known_length: size_t,
-) -> bool {
-    return known_length != strlen(s);
-}
+use php_zend_helpers::zend_char_has_nul_byte;
+
 pub const ZPP_ERROR_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZPP_ERROR_FAILURE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZPP_ERROR_WRONG_ARG: ::core::ffi::c_int = 9 as ::core::ffi::c_int;

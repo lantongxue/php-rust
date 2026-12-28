@@ -2018,16 +2018,8 @@ pub type SuccessCallback = php_zend_layout::SuccessCallback<RedisSock>;
 pub type redisBlessArgs = php_zend_layout::Redisblessargs<zend_string, zval>;
 use php_zend_helpers::atoi;
 
-#[inline]
-unsafe extern "C" fn atol(
-    mut __nptr: *const ::core::ffi::c_char,
-) -> ::core::ffi::c_long {
-    return strtol(
-        __nptr,
-        NULL as *mut *mut ::core::ffi::c_char,
-        10 as ::core::ffi::c_int,
-    );
-}
+use php_zend_helpers::atol;
+
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

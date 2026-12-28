@@ -1398,10 +1398,8 @@ pub const ZEND_BIND_IMPLICIT: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const ZEND_BIND_EXPLICIT: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const ZEND_INVOKE_FUNC_NAME: [::core::ffi::c_char; 9] =
     unsafe { ::core::mem::transmute::<[u8; 9], [::core::ffi::c_char; 9]>(*b"__invoke\0") };
-#[inline(always)]
-unsafe extern "C" fn zend_ast_get_zval(mut ast: *mut zend_ast) -> *mut zval {
-    return &raw mut (*(ast as *mut zend_ast_zval)).val;
-}
+use php_zend_helpers::zend_ast_get_zval;
+
 #[inline(always)]
 unsafe extern "C" fn zend_ast_get_str(mut ast: *mut zend_ast) -> *mut zend_string {
     let mut zv: *const zval = zend_ast_get_zval(ast);
@@ -1475,15 +1473,8 @@ use php_zend_helpers::zend_call_known_instance_method;
 
 use php_zend_helpers::zend_call_known_instance_method_with_0_params;
 
-#[inline(always)]
-unsafe extern "C" fn zend_call_known_instance_method_with_1_params(
-    mut fn_0: *mut zend_function,
-    mut object: *mut zend_object,
-    mut retval_ptr: *mut zval,
-    mut param: *mut zval,
-) {
-    zend_call_known_instance_method(fn_0, object, retval_ptr, 1 as uint32_t, param);
-}
+use php_zend_helpers::zend_call_known_instance_method_with_1_params;
+
 pub const ZPP_ERROR_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZPP_ERROR_FAILURE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZPP_ERROR_WRONG_CALLBACK: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

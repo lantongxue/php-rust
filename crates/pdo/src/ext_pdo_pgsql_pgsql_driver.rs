@@ -1167,18 +1167,8 @@ use php_zend_helpers::zend_fcc_dup;
 
 use php_zend_helpers::zend_fcc_dtor;
 
-#[inline(always)]
-unsafe extern "C" fn zend_get_gc_buffer_add_fcc(
-    mut gc_buffer: *mut zend_get_gc_buffer,
-    mut fcc: *mut zend_fcall_info_cache,
-) {
-    if php_zend_type_core::ptr_is_present((*fcc).object.is_null()) {
-        zend_get_gc_buffer_add_obj(gc_buffer, (*fcc).object as *mut zend_object);
-    }
-    if php_zend_type_core::ptr_is_present((*fcc).closure.is_null()) {
-        zend_get_gc_buffer_add_obj(gc_buffer, (*fcc).closure as *mut zend_object);
-    }
-}
+use php_zend_helpers::zend_get_gc_buffer_add_fcc;
+
 use php_zend_helpers::zend_call_known_fcc;
 
 pub const ZPP_ERROR_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

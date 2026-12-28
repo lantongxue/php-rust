@@ -1360,8 +1360,8 @@ pub const MYSQLND_NULL_LENGTH: zend_ulong = !(0 as ::core::ffi::c_int) as zend_u
 pub const MYSQLND_INVALID_NET_FIELD_LENGTH: zend_ulong = -(2 as ::core::ffi::c_int) as zend_ulong;
 use php_zend_helpers::DBG_INF;
 
-#[inline]
-unsafe extern "C" fn DBG_ERR(msg: *const ::core::ffi::c_char) {}
+use php_zend_helpers::DBG_ERR;
+
 use php_zend_helpers::DBG_INF_FMT;
 
 use php_zend_helpers::DBG_ERR_FMT;

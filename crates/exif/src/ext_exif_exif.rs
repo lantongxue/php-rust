@@ -934,13 +934,8 @@ pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int = (1 as ::core::ffi::c_int
     << 1 as ::core::ffi::c_int;
 use php_zend_helpers::add_assoc_long;
 
-#[inline(always)]
-unsafe extern "C" fn add_assoc_null(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-) {
-    add_assoc_null_ex(arg, key, strlen(key));
-}
+use php_zend_helpers::add_assoc_null;
+
 #[inline(always)]
 unsafe extern "C" fn add_assoc_double(
     mut arg: *mut zval,
