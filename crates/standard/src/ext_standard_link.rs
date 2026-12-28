@@ -375,10 +375,8 @@ pub const IS_TRUE: ::core::ffi::c_int = 3;
 pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zval_get_type(mut pz: *const zval) -> uint8_t {
-    return (*pz).u1.v.type_0;
-}
+use php_zend_helpers::zval_get_type;
+
 pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const GC_NOT_COLLECTABLE: ::core::ffi::c_int =
@@ -398,14 +396,8 @@ pub const IS_STR_PERSISTENT: ::core::ffi::c_int = GC_PERSISTENT;
 unsafe extern "C" fn zend_gc_refcount(mut p: *const zend_refcounted_h) -> uint32_t {
     return (*p).refcount;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_gc_set_refcount(
-    mut p: *mut zend_refcounted_h,
-    mut rc: uint32_t,
-) -> uint32_t {
-    (*p).refcount = rc;
-    return (*p).refcount;
-}
+use php_zend_helpers::zend_gc_set_refcount;
+
 #[inline(always)]
 unsafe extern "C" fn zend_gc_try_delref(mut p: *mut zend_refcounted_h) {
     if php_zend_type_core::flags_are_clear((*p).u.type_info, GC_IMMUTABLE as uint32_t) {
