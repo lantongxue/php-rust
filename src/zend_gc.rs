@@ -450,7 +450,7 @@ pub const Z_FROM_WEAKMAP_KEY: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 pub const Z_FROM_WEAKMAP: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
 #[no_mangle]
-pub static mut gc_collect_cycles: Option<unsafe extern "C" fn() -> ::core::ffi::c_int> = None;
+pub static mut gc_collect_cycles: php_zend_layout::OptExternFn0<::core::ffi::c_int> = None;
 static mut gc_globals: zend_gc_globals = _zend_gc_globals {
     buf: ::core::ptr::null::<gc_root_buffer>() as *mut gc_root_buffer,
     gc_enabled: false,

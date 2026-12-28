@@ -369,15 +369,9 @@ pub type DB = __db;
 pub struct __db {
     pub pgsize: u_int32_t,
     pub priority: DB_CACHE_PRIORITY,
-    pub db_append_recno: Option<
-        unsafe extern "C" fn(*mut DB, *mut DBT, db_recno_t) -> ::core::ffi::c_int,
-    >,
-    pub db_feedback: Option<
-        unsafe extern "C" fn(*mut DB, ::core::ffi::c_int, ::core::ffi::c_int) -> (),
-    >,
-    pub dup_compare: Option<
-        unsafe extern "C" fn(*mut DB, *const DBT, *const DBT) -> ::core::ffi::c_int,
-    >,
+    pub db_append_recno: php_zend_layout::OptExternFn3<*mut DB, *mut DBT, db_recno_t, ::core::ffi::c_int>,
+    pub db_feedback: php_zend_layout::OptExternFn3<*mut DB, ::core::ffi::c_int, ::core::ffi::c_int, ()>,
+    pub dup_compare: php_zend_layout::OptExternFn3<*mut DB, *const DBT, *const DBT, ::core::ffi::c_int>,
     pub app_private: *mut ::core::ffi::c_void,
     pub dbenv: *mut DB_ENV,
     pub env: *mut ENV,
@@ -410,14 +404,7 @@ pub struct __db {
     pub s_secondaries: C2RustUnnamed_26,
     pub s_links: C2RustUnnamed_25,
     pub s_refcnt: u_int32_t,
-    pub s_callback: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *const DBT,
-            *const DBT,
-            *mut DBT,
-        ) -> ::core::ffi::c_int,
-    >,
+    pub s_callback: php_zend_layout::OptExternFn4<*mut DB, *const DBT, *const DBT, *mut DBT, ::core::ffi::c_int>,
     pub s_primary: *mut DB,
     pub s_assoc_flags: u_int32_t,
     pub f_primaries: C2RustUnnamed_24,
@@ -429,66 +416,12 @@ pub struct __db {
     pub heap_internal: *mut ::core::ffi::c_void,
     pub p_internal: *mut ::core::ffi::c_void,
     pub q_internal: *mut ::core::ffi::c_void,
-    pub associate: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut DB_TXN,
-            *mut DB,
-            Option<
-                unsafe extern "C" fn(
-                    *mut DB,
-                    *const DBT,
-                    *const DBT,
-                    *mut DBT,
-                ) -> ::core::ffi::c_int,
-            >,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub associate_foreign: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut DB,
-            Option<
-                unsafe extern "C" fn(
-                    *mut DB,
-                    *const DBT,
-                    *mut DBT,
-                    *const DBT,
-                    *mut ::core::ffi::c_int,
-                ) -> ::core::ffi::c_int,
-            >,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub close: Option<unsafe extern "C" fn(*mut DB, u_int32_t) -> ::core::ffi::c_int>,
-    pub compact: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut DB_TXN,
-            *mut DBT,
-            *mut DBT,
-            *mut DB_COMPACT,
-            u_int32_t,
-            *mut DBT,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub cursor: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut DB_TXN,
-            *mut *mut DBC,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub del: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut DB_TXN,
-            *mut DBT,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
+    pub associate: php_zend_layout::OptExternFn5<*mut DB, *mut DB_TXN, *mut DB, Option< unsafe extern "C" fn( *mut DB, *const DBT, *const DBT, *mut DBT, ) -> ::core::ffi::c_int, >, u_int32_t, ::core::ffi::c_int>,
+    pub associate_foreign: php_zend_layout::OptExternFn4<*mut DB, *mut DB, Option< unsafe extern "C" fn( *mut DB, *const DBT, *mut DBT, *const DBT, *mut ::core::ffi::c_int, ) -> ::core::ffi::c_int, >, u_int32_t, ::core::ffi::c_int>,
+    pub close: php_zend_layout::OptExternFn2<*mut DB, u_int32_t, ::core::ffi::c_int>,
+    pub compact: php_zend_layout::OptExternFn7<*mut DB, *mut DB_TXN, *mut DBT, *mut DBT, *mut DB_COMPACT, u_int32_t, *mut DBT, ::core::ffi::c_int>,
+    pub cursor: php_zend_layout::OptExternFn4<*mut DB, *mut DB_TXN, *mut *mut DBC, u_int32_t, ::core::ffi::c_int>,
+    pub del: php_zend_layout::OptExternFn4<*mut DB, *mut DB_TXN, *mut DBT, u_int32_t, ::core::ffi::c_int>,
     pub err: Option<
         unsafe extern "C" fn(
             *mut DB,
@@ -500,660 +433,108 @@ pub struct __db {
     pub errx: Option<
         unsafe extern "C" fn(*mut DB, *const ::core::ffi::c_char, ...) -> (),
     >,
-    pub exists: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut DB_TXN,
-            *mut DBT,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub fd: Option<
-        unsafe extern "C" fn(*mut DB, *mut ::core::ffi::c_int) -> ::core::ffi::c_int,
-    >,
-    pub get: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut DB_TXN,
-            *mut DBT,
-            *mut DBT,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_alloc: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut Option<unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void>,
-            *mut Option<
-                unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    size_t,
-                ) -> *mut ::core::ffi::c_void,
-            >,
-            *mut Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_append_recno: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut Option<
-                unsafe extern "C" fn(*mut DB, *mut DBT, db_recno_t) -> ::core::ffi::c_int,
-            >,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_assoc_flags: Option<
-        unsafe extern "C" fn(*mut DB, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub get_bt_compare: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut Option<
-                unsafe extern "C" fn(
-                    *mut DB,
-                    *const DBT,
-                    *const DBT,
-                ) -> ::core::ffi::c_int,
-            >,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_bt_compress: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut Option<
-                unsafe extern "C" fn(
-                    *mut DB,
-                    *const DBT,
-                    *const DBT,
-                    *const DBT,
-                    *const DBT,
-                    *mut DBT,
-                ) -> ::core::ffi::c_int,
-            >,
-            *mut Option<
-                unsafe extern "C" fn(
-                    *mut DB,
-                    *const DBT,
-                    *const DBT,
-                    *mut DBT,
-                    *mut DBT,
-                    *mut DBT,
-                ) -> ::core::ffi::c_int,
-            >,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_bt_minkey: Option<
-        unsafe extern "C" fn(*mut DB, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub get_bt_prefix: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut Option<unsafe extern "C" fn(*mut DB, *const DBT, *const DBT) -> size_t>,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_byteswapped: Option<
-        unsafe extern "C" fn(*mut DB, *mut ::core::ffi::c_int) -> ::core::ffi::c_int,
-    >,
-    pub get_cachesize: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut u_int32_t,
-            *mut u_int32_t,
-            *mut ::core::ffi::c_int,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_create_dir: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut *const ::core::ffi::c_char,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_dbname: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut *const ::core::ffi::c_char,
-            *mut *const ::core::ffi::c_char,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_dup_compare: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut Option<
-                unsafe extern "C" fn(
-                    *mut DB,
-                    *const DBT,
-                    *const DBT,
-                ) -> ::core::ffi::c_int,
-            >,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_encrypt_flags: Option<
-        unsafe extern "C" fn(*mut DB, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub get_env: Option<unsafe extern "C" fn(*mut DB) -> *mut DB_ENV>,
-    pub get_errcall: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut Option<
-                unsafe extern "C" fn(
-                    *const DB_ENV,
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                ) -> (),
-            >,
-        ) -> (),
-    >,
-    pub get_errfile: Option<unsafe extern "C" fn(*mut DB, *mut *mut FILE) -> ()>,
-    pub get_errpfx: Option<
-        unsafe extern "C" fn(*mut DB, *mut *const ::core::ffi::c_char) -> (),
-    >,
-    pub get_feedback: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut Option<
-                unsafe extern "C" fn(
-                    *mut DB,
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> (),
-            >,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_flags: Option<
-        unsafe extern "C" fn(*mut DB, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub get_h_compare: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut Option<
-                unsafe extern "C" fn(
-                    *mut DB,
-                    *const DBT,
-                    *const DBT,
-                ) -> ::core::ffi::c_int,
-            >,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_h_ffactor: Option<
-        unsafe extern "C" fn(*mut DB, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub get_h_hash: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut Option<
-                unsafe extern "C" fn(
-                    *mut DB,
-                    *const ::core::ffi::c_void,
-                    u_int32_t,
-                ) -> u_int32_t,
-            >,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_h_nelem: Option<
-        unsafe extern "C" fn(*mut DB, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub get_heapsize: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut u_int32_t,
-            *mut u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_heap_regionsize: Option<
-        unsafe extern "C" fn(*mut DB, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub get_lk_exclusive: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut ::core::ffi::c_int,
-            *mut ::core::ffi::c_int,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_lorder: Option<
-        unsafe extern "C" fn(*mut DB, *mut ::core::ffi::c_int) -> ::core::ffi::c_int,
-    >,
-    pub get_mpf: Option<unsafe extern "C" fn(*mut DB) -> *mut DB_MPOOLFILE>,
-    pub get_msgcall: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut Option<
-                unsafe extern "C" fn(*const DB_ENV, *const ::core::ffi::c_char) -> (),
-            >,
-        ) -> (),
-    >,
-    pub get_msgfile: Option<unsafe extern "C" fn(*mut DB, *mut *mut FILE) -> ()>,
-    pub get_multiple: Option<unsafe extern "C" fn(*mut DB) -> ::core::ffi::c_int>,
-    pub get_open_flags: Option<
-        unsafe extern "C" fn(*mut DB, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub get_pagesize: Option<
-        unsafe extern "C" fn(*mut DB, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub get_partition_callback: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut u_int32_t,
-            *mut Option<unsafe extern "C" fn(*mut DB, *mut DBT) -> u_int32_t>,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_partition_dirs: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut *mut *const ::core::ffi::c_char,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_partition_keys: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut u_int32_t,
-            *mut *mut DBT,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_priority: Option<
-        unsafe extern "C" fn(*mut DB, *mut DB_CACHE_PRIORITY) -> ::core::ffi::c_int,
-    >,
-    pub get_q_extentsize: Option<
-        unsafe extern "C" fn(*mut DB, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub get_re_delim: Option<
-        unsafe extern "C" fn(*mut DB, *mut ::core::ffi::c_int) -> ::core::ffi::c_int,
-    >,
-    pub get_re_len: Option<
-        unsafe extern "C" fn(*mut DB, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub get_re_pad: Option<
-        unsafe extern "C" fn(*mut DB, *mut ::core::ffi::c_int) -> ::core::ffi::c_int,
-    >,
-    pub get_re_source: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut *const ::core::ffi::c_char,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_transactional: Option<unsafe extern "C" fn(*mut DB) -> ::core::ffi::c_int>,
-    pub get_type: Option<
-        unsafe extern "C" fn(*mut DB, *mut DBTYPE) -> ::core::ffi::c_int,
-    >,
-    pub join: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut *mut DBC,
-            *mut *mut DBC,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub key_range: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut DB_TXN,
-            *mut DBT,
-            *mut DB_KEY_RANGE,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub open: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut DB_TXN,
-            *const ::core::ffi::c_char,
-            *const ::core::ffi::c_char,
-            DBTYPE,
-            u_int32_t,
-            ::core::ffi::c_int,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub pget: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut DB_TXN,
-            *mut DBT,
-            *mut DBT,
-            *mut DBT,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub put: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut DB_TXN,
-            *mut DBT,
-            *mut DBT,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub remove: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *const ::core::ffi::c_char,
-            *const ::core::ffi::c_char,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub rename: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *const ::core::ffi::c_char,
-            *const ::core::ffi::c_char,
-            *const ::core::ffi::c_char,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_alloc: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            Option<unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void>,
-            Option<
-                unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    size_t,
-                ) -> *mut ::core::ffi::c_void,
-            >,
-            Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_append_recno: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            Option<
-                unsafe extern "C" fn(*mut DB, *mut DBT, db_recno_t) -> ::core::ffi::c_int,
-            >,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_bt_compare: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            Option<
-                unsafe extern "C" fn(
-                    *mut DB,
-                    *const DBT,
-                    *const DBT,
-                ) -> ::core::ffi::c_int,
-            >,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_bt_compress: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            Option<
-                unsafe extern "C" fn(
-                    *mut DB,
-                    *const DBT,
-                    *const DBT,
-                    *const DBT,
-                    *const DBT,
-                    *mut DBT,
-                ) -> ::core::ffi::c_int,
-            >,
-            Option<
-                unsafe extern "C" fn(
-                    *mut DB,
-                    *const DBT,
-                    *const DBT,
-                    *mut DBT,
-                    *mut DBT,
-                    *mut DBT,
-                ) -> ::core::ffi::c_int,
-            >,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_bt_minkey: Option<
-        unsafe extern "C" fn(*mut DB, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub set_bt_prefix: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            Option<unsafe extern "C" fn(*mut DB, *const DBT, *const DBT) -> size_t>,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_cachesize: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            u_int32_t,
-            u_int32_t,
-            ::core::ffi::c_int,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_create_dir: Option<
-        unsafe extern "C" fn(*mut DB, *const ::core::ffi::c_char) -> ::core::ffi::c_int,
-    >,
-    pub set_dup_compare: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            Option<
-                unsafe extern "C" fn(
-                    *mut DB,
-                    *const DBT,
-                    *const DBT,
-                ) -> ::core::ffi::c_int,
-            >,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_encrypt: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *const ::core::ffi::c_char,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_errcall: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            Option<
-                unsafe extern "C" fn(
-                    *const DB_ENV,
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                ) -> (),
-            >,
-        ) -> (),
-    >,
-    pub set_errfile: Option<unsafe extern "C" fn(*mut DB, *mut FILE) -> ()>,
-    pub set_errpfx: Option<
-        unsafe extern "C" fn(*mut DB, *const ::core::ffi::c_char) -> (),
-    >,
-    pub set_feedback: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            Option<
-                unsafe extern "C" fn(
-                    *mut DB,
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> (),
-            >,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_flags: Option<
-        unsafe extern "C" fn(*mut DB, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub set_h_compare: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            Option<
-                unsafe extern "C" fn(
-                    *mut DB,
-                    *const DBT,
-                    *const DBT,
-                ) -> ::core::ffi::c_int,
-            >,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_h_ffactor: Option<
-        unsafe extern "C" fn(*mut DB, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub set_h_hash: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            Option<
-                unsafe extern "C" fn(
-                    *mut DB,
-                    *const ::core::ffi::c_void,
-                    u_int32_t,
-                ) -> u_int32_t,
-            >,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_h_nelem: Option<
-        unsafe extern "C" fn(*mut DB, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub set_heapsize: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            u_int32_t,
-            u_int32_t,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_heap_regionsize: Option<
-        unsafe extern "C" fn(*mut DB, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub set_lk_exclusive: Option<
-        unsafe extern "C" fn(*mut DB, ::core::ffi::c_int) -> ::core::ffi::c_int,
-    >,
-    pub set_lorder: Option<
-        unsafe extern "C" fn(*mut DB, ::core::ffi::c_int) -> ::core::ffi::c_int,
-    >,
-    pub set_msgcall: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            Option<unsafe extern "C" fn(*const DB_ENV, *const ::core::ffi::c_char) -> ()>,
-        ) -> (),
-    >,
-    pub set_msgfile: Option<unsafe extern "C" fn(*mut DB, *mut FILE) -> ()>,
-    pub set_pagesize: Option<
-        unsafe extern "C" fn(*mut DB, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub set_paniccall: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            Option<unsafe extern "C" fn(*mut DB_ENV, ::core::ffi::c_int) -> ()>,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_partition: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            u_int32_t,
-            *mut DBT,
-            Option<unsafe extern "C" fn(*mut DB, *mut DBT) -> u_int32_t>,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_partition_dirs: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut *const ::core::ffi::c_char,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_priority: Option<
-        unsafe extern "C" fn(*mut DB, DB_CACHE_PRIORITY) -> ::core::ffi::c_int,
-    >,
-    pub set_q_extentsize: Option<
-        unsafe extern "C" fn(*mut DB, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub set_re_delim: Option<
-        unsafe extern "C" fn(*mut DB, ::core::ffi::c_int) -> ::core::ffi::c_int,
-    >,
-    pub set_re_len: Option<
-        unsafe extern "C" fn(*mut DB, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub set_re_pad: Option<
-        unsafe extern "C" fn(*mut DB, ::core::ffi::c_int) -> ::core::ffi::c_int,
-    >,
-    pub set_re_source: Option<
-        unsafe extern "C" fn(*mut DB, *const ::core::ffi::c_char) -> ::core::ffi::c_int,
-    >,
-    pub sort_multiple: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut DBT,
-            *mut DBT,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub stat: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut DB_TXN,
-            *mut ::core::ffi::c_void,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub stat_print: Option<
-        unsafe extern "C" fn(*mut DB, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub sync: Option<unsafe extern "C" fn(*mut DB, u_int32_t) -> ::core::ffi::c_int>,
-    pub truncate: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut DB_TXN,
-            *mut u_int32_t,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub upgrade: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *const ::core::ffi::c_char,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub verify: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *const ::core::ffi::c_char,
-            *const ::core::ffi::c_char,
-            *mut FILE,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub dump: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *const ::core::ffi::c_char,
-            Option<
-                unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
-            >,
-            *mut ::core::ffi::c_void,
-            ::core::ffi::c_int,
-            ::core::ffi::c_int,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub db_am_remove: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut DB_THREAD_INFO,
-            *mut DB_TXN,
-            *const ::core::ffi::c_char,
-            *const ::core::ffi::c_char,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub db_am_rename: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut DB_THREAD_INFO,
-            *mut DB_TXN,
-            *const ::core::ffi::c_char,
-            *const ::core::ffi::c_char,
-            *const ::core::ffi::c_char,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub stored_get: Option<
-        unsafe extern "C" fn(
-            *mut DB,
-            *mut DB_TXN,
-            *mut DBT,
-            *mut DBT,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub stored_close: Option<
-        unsafe extern "C" fn(*mut DB, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub alt_close: Option<
-        unsafe extern "C" fn(*mut DB, u_int32_t) -> ::core::ffi::c_int,
-    >,
+    pub exists: php_zend_layout::OptExternFn4<*mut DB, *mut DB_TXN, *mut DBT, u_int32_t, ::core::ffi::c_int>,
+    pub fd: php_zend_layout::OptExternFn2<*mut DB, *mut ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub get: php_zend_layout::OptExternFn5<*mut DB, *mut DB_TXN, *mut DBT, *mut DBT, u_int32_t, ::core::ffi::c_int>,
+    pub get_alloc: php_zend_layout::OptExternFn4<*mut DB, *mut Option<unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void>, *mut Option< unsafe extern "C" fn( *mut ::core::ffi::c_void, size_t, ) -> *mut ::core::ffi::c_void, >, *mut Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>, ::core::ffi::c_int>,
+    pub get_append_recno: php_zend_layout::OptExternFn2<*mut DB, *mut Option< unsafe extern "C" fn(*mut DB, *mut DBT, db_recno_t) -> ::core::ffi::c_int, >, ::core::ffi::c_int>,
+    pub get_assoc_flags: php_zend_layout::OptExternFn2<*mut DB, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_bt_compare: php_zend_layout::OptExternFn2<*mut DB, *mut Option< unsafe extern "C" fn( *mut DB, *const DBT, *const DBT, ) -> ::core::ffi::c_int, >, ::core::ffi::c_int>,
+    pub get_bt_compress: php_zend_layout::OptExternFn3<*mut DB, *mut Option< unsafe extern "C" fn( *mut DB, *const DBT, *const DBT, *const DBT, *const DBT, *mut DBT, ) -> ::core::ffi::c_int, >, *mut Option< unsafe extern "C" fn( *mut DB, *const DBT, *const DBT, *mut DBT, *mut DBT, *mut DBT, ) -> ::core::ffi::c_int, >, ::core::ffi::c_int>,
+    pub get_bt_minkey: php_zend_layout::OptExternFn2<*mut DB, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_bt_prefix: php_zend_layout::OptExternFn2<*mut DB, *mut Option<unsafe extern "C" fn(*mut DB, *const DBT, *const DBT) -> size_t>, ::core::ffi::c_int>,
+    pub get_byteswapped: php_zend_layout::OptExternFn2<*mut DB, *mut ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub get_cachesize: php_zend_layout::OptExternFn4<*mut DB, *mut u_int32_t, *mut u_int32_t, *mut ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub get_create_dir: php_zend_layout::OptExternFn2<*mut DB, *mut *const ::core::ffi::c_char, ::core::ffi::c_int>,
+    pub get_dbname: php_zend_layout::OptExternFn3<*mut DB, *mut *const ::core::ffi::c_char, *mut *const ::core::ffi::c_char, ::core::ffi::c_int>,
+    pub get_dup_compare: php_zend_layout::OptExternFn2<*mut DB, *mut Option< unsafe extern "C" fn( *mut DB, *const DBT, *const DBT, ) -> ::core::ffi::c_int, >, ::core::ffi::c_int>,
+    pub get_encrypt_flags: php_zend_layout::OptExternFn2<*mut DB, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_env: php_zend_layout::OptExternFn1<*mut DB, *mut DB_ENV>,
+    pub get_errcall: php_zend_layout::OptExternFn2<*mut DB, *mut Option< unsafe extern "C" fn( *const DB_ENV, *const ::core::ffi::c_char, *const ::core::ffi::c_char, ) -> (), >, ()>,
+    pub get_errfile: php_zend_layout::OptExternFn2<*mut DB, *mut *mut FILE, ()>,
+    pub get_errpfx: php_zend_layout::OptExternFn2<*mut DB, *mut *const ::core::ffi::c_char, ()>,
+    pub get_feedback: php_zend_layout::OptExternFn2<*mut DB, *mut Option< unsafe extern "C" fn( *mut DB, ::core::ffi::c_int, ::core::ffi::c_int, ) -> (), >, ::core::ffi::c_int>,
+    pub get_flags: php_zend_layout::OptExternFn2<*mut DB, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_h_compare: php_zend_layout::OptExternFn2<*mut DB, *mut Option< unsafe extern "C" fn( *mut DB, *const DBT, *const DBT, ) -> ::core::ffi::c_int, >, ::core::ffi::c_int>,
+    pub get_h_ffactor: php_zend_layout::OptExternFn2<*mut DB, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_h_hash: php_zend_layout::OptExternFn2<*mut DB, *mut Option< unsafe extern "C" fn( *mut DB, *const ::core::ffi::c_void, u_int32_t, ) -> u_int32_t, >, ::core::ffi::c_int>,
+    pub get_h_nelem: php_zend_layout::OptExternFn2<*mut DB, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_heapsize: php_zend_layout::OptExternFn3<*mut DB, *mut u_int32_t, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_heap_regionsize: php_zend_layout::OptExternFn2<*mut DB, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_lk_exclusive: php_zend_layout::OptExternFn3<*mut DB, *mut ::core::ffi::c_int, *mut ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub get_lorder: php_zend_layout::OptExternFn2<*mut DB, *mut ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub get_mpf: php_zend_layout::OptExternFn1<*mut DB, *mut DB_MPOOLFILE>,
+    pub get_msgcall: php_zend_layout::OptExternFn2<*mut DB, *mut Option< unsafe extern "C" fn(*const DB_ENV, *const ::core::ffi::c_char) -> (), >, ()>,
+    pub get_msgfile: php_zend_layout::OptExternFn2<*mut DB, *mut *mut FILE, ()>,
+    pub get_multiple: php_zend_layout::OptExternFn1<*mut DB, ::core::ffi::c_int>,
+    pub get_open_flags: php_zend_layout::OptExternFn2<*mut DB, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_pagesize: php_zend_layout::OptExternFn2<*mut DB, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_partition_callback: php_zend_layout::OptExternFn3<*mut DB, *mut u_int32_t, *mut Option<unsafe extern "C" fn(*mut DB, *mut DBT) -> u_int32_t>, ::core::ffi::c_int>,
+    pub get_partition_dirs: php_zend_layout::OptExternFn2<*mut DB, *mut *mut *const ::core::ffi::c_char, ::core::ffi::c_int>,
+    pub get_partition_keys: php_zend_layout::OptExternFn3<*mut DB, *mut u_int32_t, *mut *mut DBT, ::core::ffi::c_int>,
+    pub get_priority: php_zend_layout::OptExternFn2<*mut DB, *mut DB_CACHE_PRIORITY, ::core::ffi::c_int>,
+    pub get_q_extentsize: php_zend_layout::OptExternFn2<*mut DB, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_re_delim: php_zend_layout::OptExternFn2<*mut DB, *mut ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub get_re_len: php_zend_layout::OptExternFn2<*mut DB, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_re_pad: php_zend_layout::OptExternFn2<*mut DB, *mut ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub get_re_source: php_zend_layout::OptExternFn2<*mut DB, *mut *const ::core::ffi::c_char, ::core::ffi::c_int>,
+    pub get_transactional: php_zend_layout::OptExternFn1<*mut DB, ::core::ffi::c_int>,
+    pub get_type: php_zend_layout::OptExternFn2<*mut DB, *mut DBTYPE, ::core::ffi::c_int>,
+    pub join: php_zend_layout::OptExternFn4<*mut DB, *mut *mut DBC, *mut *mut DBC, u_int32_t, ::core::ffi::c_int>,
+    pub key_range: php_zend_layout::OptExternFn5<*mut DB, *mut DB_TXN, *mut DBT, *mut DB_KEY_RANGE, u_int32_t, ::core::ffi::c_int>,
+    pub open: php_zend_layout::OptExternFn7<*mut DB, *mut DB_TXN, *const ::core::ffi::c_char, *const ::core::ffi::c_char, DBTYPE, u_int32_t, ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub pget: php_zend_layout::OptExternFn6<*mut DB, *mut DB_TXN, *mut DBT, *mut DBT, *mut DBT, u_int32_t, ::core::ffi::c_int>,
+    pub put: php_zend_layout::OptExternFn5<*mut DB, *mut DB_TXN, *mut DBT, *mut DBT, u_int32_t, ::core::ffi::c_int>,
+    pub remove: php_zend_layout::OptExternFn4<*mut DB, *const ::core::ffi::c_char, *const ::core::ffi::c_char, u_int32_t, ::core::ffi::c_int>,
+    pub rename: php_zend_layout::OptExternFn5<*mut DB, *const ::core::ffi::c_char, *const ::core::ffi::c_char, *const ::core::ffi::c_char, u_int32_t, ::core::ffi::c_int>,
+    pub set_alloc: php_zend_layout::OptExternFn4<*mut DB, Option<unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void>, Option< unsafe extern "C" fn( *mut ::core::ffi::c_void, size_t, ) -> *mut ::core::ffi::c_void, >, Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>, ::core::ffi::c_int>,
+    pub set_append_recno: php_zend_layout::OptExternFn2<*mut DB, Option< unsafe extern "C" fn(*mut DB, *mut DBT, db_recno_t) -> ::core::ffi::c_int, >, ::core::ffi::c_int>,
+    pub set_bt_compare: php_zend_layout::OptExternFn2<*mut DB, Option< unsafe extern "C" fn( *mut DB, *const DBT, *const DBT, ) -> ::core::ffi::c_int, >, ::core::ffi::c_int>,
+    pub set_bt_compress: php_zend_layout::OptExternFn3<*mut DB, Option< unsafe extern "C" fn( *mut DB, *const DBT, *const DBT, *const DBT, *const DBT, *mut DBT, ) -> ::core::ffi::c_int, >, Option< unsafe extern "C" fn( *mut DB, *const DBT, *const DBT, *mut DBT, *mut DBT, *mut DBT, ) -> ::core::ffi::c_int, >, ::core::ffi::c_int>,
+    pub set_bt_minkey: php_zend_layout::OptExternFn2<*mut DB, u_int32_t, ::core::ffi::c_int>,
+    pub set_bt_prefix: php_zend_layout::OptExternFn2<*mut DB, Option<unsafe extern "C" fn(*mut DB, *const DBT, *const DBT) -> size_t>, ::core::ffi::c_int>,
+    pub set_cachesize: php_zend_layout::OptExternFn4<*mut DB, u_int32_t, u_int32_t, ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub set_create_dir: php_zend_layout::OptExternFn2<*mut DB, *const ::core::ffi::c_char, ::core::ffi::c_int>,
+    pub set_dup_compare: php_zend_layout::OptExternFn2<*mut DB, Option< unsafe extern "C" fn( *mut DB, *const DBT, *const DBT, ) -> ::core::ffi::c_int, >, ::core::ffi::c_int>,
+    pub set_encrypt: php_zend_layout::OptExternFn3<*mut DB, *const ::core::ffi::c_char, u_int32_t, ::core::ffi::c_int>,
+    pub set_errcall: php_zend_layout::OptExternFn2<*mut DB, Option< unsafe extern "C" fn( *const DB_ENV, *const ::core::ffi::c_char, *const ::core::ffi::c_char, ) -> (), >, ()>,
+    pub set_errfile: php_zend_layout::OptExternFn2<*mut DB, *mut FILE, ()>,
+    pub set_errpfx: php_zend_layout::OptExternFn2<*mut DB, *const ::core::ffi::c_char, ()>,
+    pub set_feedback: php_zend_layout::OptExternFn2<*mut DB, Option< unsafe extern "C" fn( *mut DB, ::core::ffi::c_int, ::core::ffi::c_int, ) -> (), >, ::core::ffi::c_int>,
+    pub set_flags: php_zend_layout::OptExternFn2<*mut DB, u_int32_t, ::core::ffi::c_int>,
+    pub set_h_compare: php_zend_layout::OptExternFn2<*mut DB, Option< unsafe extern "C" fn( *mut DB, *const DBT, *const DBT, ) -> ::core::ffi::c_int, >, ::core::ffi::c_int>,
+    pub set_h_ffactor: php_zend_layout::OptExternFn2<*mut DB, u_int32_t, ::core::ffi::c_int>,
+    pub set_h_hash: php_zend_layout::OptExternFn2<*mut DB, Option< unsafe extern "C" fn( *mut DB, *const ::core::ffi::c_void, u_int32_t, ) -> u_int32_t, >, ::core::ffi::c_int>,
+    pub set_h_nelem: php_zend_layout::OptExternFn2<*mut DB, u_int32_t, ::core::ffi::c_int>,
+    pub set_heapsize: php_zend_layout::OptExternFn4<*mut DB, u_int32_t, u_int32_t, u_int32_t, ::core::ffi::c_int>,
+    pub set_heap_regionsize: php_zend_layout::OptExternFn2<*mut DB, u_int32_t, ::core::ffi::c_int>,
+    pub set_lk_exclusive: php_zend_layout::OptExternFn2<*mut DB, ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub set_lorder: php_zend_layout::OptExternFn2<*mut DB, ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub set_msgcall: php_zend_layout::OptExternFn2<*mut DB, Option<unsafe extern "C" fn(*const DB_ENV, *const ::core::ffi::c_char) -> ()>, ()>,
+    pub set_msgfile: php_zend_layout::OptExternFn2<*mut DB, *mut FILE, ()>,
+    pub set_pagesize: php_zend_layout::OptExternFn2<*mut DB, u_int32_t, ::core::ffi::c_int>,
+    pub set_paniccall: php_zend_layout::OptExternFn2<*mut DB, Option<unsafe extern "C" fn(*mut DB_ENV, ::core::ffi::c_int) -> ()>, ::core::ffi::c_int>,
+    pub set_partition: php_zend_layout::OptExternFn4<*mut DB, u_int32_t, *mut DBT, Option<unsafe extern "C" fn(*mut DB, *mut DBT) -> u_int32_t>, ::core::ffi::c_int>,
+    pub set_partition_dirs: php_zend_layout::OptExternFn2<*mut DB, *mut *const ::core::ffi::c_char, ::core::ffi::c_int>,
+    pub set_priority: php_zend_layout::OptExternFn2<*mut DB, DB_CACHE_PRIORITY, ::core::ffi::c_int>,
+    pub set_q_extentsize: php_zend_layout::OptExternFn2<*mut DB, u_int32_t, ::core::ffi::c_int>,
+    pub set_re_delim: php_zend_layout::OptExternFn2<*mut DB, ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub set_re_len: php_zend_layout::OptExternFn2<*mut DB, u_int32_t, ::core::ffi::c_int>,
+    pub set_re_pad: php_zend_layout::OptExternFn2<*mut DB, ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub set_re_source: php_zend_layout::OptExternFn2<*mut DB, *const ::core::ffi::c_char, ::core::ffi::c_int>,
+    pub sort_multiple: php_zend_layout::OptExternFn4<*mut DB, *mut DBT, *mut DBT, u_int32_t, ::core::ffi::c_int>,
+    pub stat: php_zend_layout::OptExternFn4<*mut DB, *mut DB_TXN, *mut ::core::ffi::c_void, u_int32_t, ::core::ffi::c_int>,
+    pub stat_print: php_zend_layout::OptExternFn2<*mut DB, u_int32_t, ::core::ffi::c_int>,
+    pub sync: php_zend_layout::OptExternFn2<*mut DB, u_int32_t, ::core::ffi::c_int>,
+    pub truncate: php_zend_layout::OptExternFn4<*mut DB, *mut DB_TXN, *mut u_int32_t, u_int32_t, ::core::ffi::c_int>,
+    pub upgrade: php_zend_layout::OptExternFn3<*mut DB, *const ::core::ffi::c_char, u_int32_t, ::core::ffi::c_int>,
+    pub verify: php_zend_layout::OptExternFn5<*mut DB, *const ::core::ffi::c_char, *const ::core::ffi::c_char, *mut FILE, u_int32_t, ::core::ffi::c_int>,
+    pub dump: php_zend_layout::OptExternFn6<*mut DB, *const ::core::ffi::c_char, Option< unsafe extern "C" fn( *mut ::core::ffi::c_void, *const ::core::ffi::c_void, ) -> ::core::ffi::c_int, >, *mut ::core::ffi::c_void, ::core::ffi::c_int, ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub db_am_remove: php_zend_layout::OptExternFn6<*mut DB, *mut DB_THREAD_INFO, *mut DB_TXN, *const ::core::ffi::c_char, *const ::core::ffi::c_char, u_int32_t, ::core::ffi::c_int>,
+    pub db_am_rename: php_zend_layout::OptExternFn6<*mut DB, *mut DB_THREAD_INFO, *mut DB_TXN, *const ::core::ffi::c_char, *const ::core::ffi::c_char, *const ::core::ffi::c_char, ::core::ffi::c_int>,
+    pub stored_get: php_zend_layout::OptExternFn5<*mut DB, *mut DB_TXN, *mut DBT, *mut DBT, u_int32_t, ::core::ffi::c_int>,
+    pub stored_close: php_zend_layout::OptExternFn2<*mut DB, u_int32_t, ::core::ffi::c_int>,
+    pub alt_close: php_zend_layout::OptExternFn2<*mut DB, u_int32_t, ::core::ffi::c_int>,
     pub am_ok: u_int32_t,
     pub preserve_fid: ::core::ffi::c_int,
     pub orig_flags: u_int32_t,
@@ -1198,44 +579,18 @@ pub struct __db_txn {
     pub api_internal: *mut ::core::ffi::c_void,
     pub xml_internal: *mut ::core::ffi::c_void,
     pub cursors: u_int32_t,
-    pub abort: Option<unsafe extern "C" fn(*mut DB_TXN) -> ::core::ffi::c_int>,
-    pub commit: Option<
-        unsafe extern "C" fn(*mut DB_TXN, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub discard: Option<
-        unsafe extern "C" fn(*mut DB_TXN, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub get_name: Option<
-        unsafe extern "C" fn(
-            *mut DB_TXN,
-            *mut *const ::core::ffi::c_char,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_priority: Option<
-        unsafe extern "C" fn(*mut DB_TXN, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub id: Option<unsafe extern "C" fn(*mut DB_TXN) -> u_int32_t>,
-    pub prepare: Option<
-        unsafe extern "C" fn(*mut DB_TXN, *mut u_int8_t) -> ::core::ffi::c_int,
-    >,
-    pub set_commit_token: Option<
-        unsafe extern "C" fn(*mut DB_TXN, *mut DB_TXN_TOKEN) -> ::core::ffi::c_int,
-    >,
-    pub set_name: Option<
-        unsafe extern "C" fn(
-            *mut DB_TXN,
-            *const ::core::ffi::c_char,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_priority: Option<
-        unsafe extern "C" fn(*mut DB_TXN, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub set_timeout: Option<
-        unsafe extern "C" fn(*mut DB_TXN, db_timeout_t, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub set_txn_lsnp: Option<
-        unsafe extern "C" fn(*mut DB_TXN, *mut *mut DB_LSN, *mut *mut DB_LSN) -> (),
-    >,
+    pub abort: php_zend_layout::OptExternFn1<*mut DB_TXN, ::core::ffi::c_int>,
+    pub commit: php_zend_layout::OptExternFn2<*mut DB_TXN, u_int32_t, ::core::ffi::c_int>,
+    pub discard: php_zend_layout::OptExternFn2<*mut DB_TXN, u_int32_t, ::core::ffi::c_int>,
+    pub get_name: php_zend_layout::OptExternFn2<*mut DB_TXN, *mut *const ::core::ffi::c_char, ::core::ffi::c_int>,
+    pub get_priority: php_zend_layout::OptExternFn2<*mut DB_TXN, *mut u_int32_t, ::core::ffi::c_int>,
+    pub id: php_zend_layout::OptExternFn1<*mut DB_TXN, u_int32_t>,
+    pub prepare: php_zend_layout::OptExternFn2<*mut DB_TXN, *mut u_int8_t, ::core::ffi::c_int>,
+    pub set_commit_token: php_zend_layout::OptExternFn2<*mut DB_TXN, *mut DB_TXN_TOKEN, ::core::ffi::c_int>,
+    pub set_name: php_zend_layout::OptExternFn2<*mut DB_TXN, *const ::core::ffi::c_char, ::core::ffi::c_int>,
+    pub set_priority: php_zend_layout::OptExternFn2<*mut DB_TXN, u_int32_t, ::core::ffi::c_int>,
+    pub set_timeout: php_zend_layout::OptExternFn3<*mut DB_TXN, db_timeout_t, u_int32_t, ::core::ffi::c_int>,
+    pub set_txn_lsnp: php_zend_layout::OptExternFn3<*mut DB_TXN, *mut *mut DB_LSN, *mut *mut DB_LSN, ()>,
     pub xa_thr_status: u_int32_t,
     pub flags: u_int32_t,
 }
@@ -1289,117 +644,30 @@ pub struct __dbc {
     pub mylock: DB_LOCK,
     pub dbtype: DBTYPE,
     pub internal: *mut DBC_INTERNAL,
-    pub close: Option<unsafe extern "C" fn(*mut DBC) -> ::core::ffi::c_int>,
-    pub cmp: Option<
-        unsafe extern "C" fn(
-            *mut DBC,
-            *mut DBC,
-            *mut ::core::ffi::c_int,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub count: Option<
-        unsafe extern "C" fn(*mut DBC, *mut db_recno_t, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub del: Option<unsafe extern "C" fn(*mut DBC, u_int32_t) -> ::core::ffi::c_int>,
-    pub dup: Option<
-        unsafe extern "C" fn(*mut DBC, *mut *mut DBC, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub get: Option<
-        unsafe extern "C" fn(
-            *mut DBC,
-            *mut DBT,
-            *mut DBT,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_priority: Option<
-        unsafe extern "C" fn(*mut DBC, *mut DB_CACHE_PRIORITY) -> ::core::ffi::c_int,
-    >,
-    pub pget: Option<
-        unsafe extern "C" fn(
-            *mut DBC,
-            *mut DBT,
-            *mut DBT,
-            *mut DBT,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub put: Option<
-        unsafe extern "C" fn(
-            *mut DBC,
-            *mut DBT,
-            *mut DBT,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_priority: Option<
-        unsafe extern "C" fn(*mut DBC, DB_CACHE_PRIORITY) -> ::core::ffi::c_int,
-    >,
-    pub c_close: Option<unsafe extern "C" fn(*mut DBC) -> ::core::ffi::c_int>,
-    pub c_count: Option<
-        unsafe extern "C" fn(*mut DBC, *mut db_recno_t, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub c_del: Option<unsafe extern "C" fn(*mut DBC, u_int32_t) -> ::core::ffi::c_int>,
-    pub c_dup: Option<
-        unsafe extern "C" fn(*mut DBC, *mut *mut DBC, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub c_get: Option<
-        unsafe extern "C" fn(
-            *mut DBC,
-            *mut DBT,
-            *mut DBT,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub c_pget: Option<
-        unsafe extern "C" fn(
-            *mut DBC,
-            *mut DBT,
-            *mut DBT,
-            *mut DBT,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub c_put: Option<
-        unsafe extern "C" fn(
-            *mut DBC,
-            *mut DBT,
-            *mut DBT,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub am_bulk: Option<
-        unsafe extern "C" fn(*mut DBC, *mut DBT, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub am_close: Option<
-        unsafe extern "C" fn(
-            *mut DBC,
-            db_pgno_t,
-            *mut ::core::ffi::c_int,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub am_del: Option<unsafe extern "C" fn(*mut DBC, u_int32_t) -> ::core::ffi::c_int>,
-    pub am_destroy: Option<unsafe extern "C" fn(*mut DBC) -> ::core::ffi::c_int>,
-    pub am_get: Option<
-        unsafe extern "C" fn(
-            *mut DBC,
-            *mut DBT,
-            *mut DBT,
-            u_int32_t,
-            *mut db_pgno_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub am_put: Option<
-        unsafe extern "C" fn(
-            *mut DBC,
-            *mut DBT,
-            *mut DBT,
-            u_int32_t,
-            *mut db_pgno_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub am_writelock: Option<unsafe extern "C" fn(*mut DBC) -> ::core::ffi::c_int>,
+    pub close: php_zend_layout::OptExternFn1<*mut DBC, ::core::ffi::c_int>,
+    pub cmp: php_zend_layout::OptExternFn4<*mut DBC, *mut DBC, *mut ::core::ffi::c_int, u_int32_t, ::core::ffi::c_int>,
+    pub count: php_zend_layout::OptExternFn3<*mut DBC, *mut db_recno_t, u_int32_t, ::core::ffi::c_int>,
+    pub del: php_zend_layout::OptExternFn2<*mut DBC, u_int32_t, ::core::ffi::c_int>,
+    pub dup: php_zend_layout::OptExternFn3<*mut DBC, *mut *mut DBC, u_int32_t, ::core::ffi::c_int>,
+    pub get: php_zend_layout::OptExternFn4<*mut DBC, *mut DBT, *mut DBT, u_int32_t, ::core::ffi::c_int>,
+    pub get_priority: php_zend_layout::OptExternFn2<*mut DBC, *mut DB_CACHE_PRIORITY, ::core::ffi::c_int>,
+    pub pget: php_zend_layout::OptExternFn5<*mut DBC, *mut DBT, *mut DBT, *mut DBT, u_int32_t, ::core::ffi::c_int>,
+    pub put: php_zend_layout::OptExternFn4<*mut DBC, *mut DBT, *mut DBT, u_int32_t, ::core::ffi::c_int>,
+    pub set_priority: php_zend_layout::OptExternFn2<*mut DBC, DB_CACHE_PRIORITY, ::core::ffi::c_int>,
+    pub c_close: php_zend_layout::OptExternFn1<*mut DBC, ::core::ffi::c_int>,
+    pub c_count: php_zend_layout::OptExternFn3<*mut DBC, *mut db_recno_t, u_int32_t, ::core::ffi::c_int>,
+    pub c_del: php_zend_layout::OptExternFn2<*mut DBC, u_int32_t, ::core::ffi::c_int>,
+    pub c_dup: php_zend_layout::OptExternFn3<*mut DBC, *mut *mut DBC, u_int32_t, ::core::ffi::c_int>,
+    pub c_get: php_zend_layout::OptExternFn4<*mut DBC, *mut DBT, *mut DBT, u_int32_t, ::core::ffi::c_int>,
+    pub c_pget: php_zend_layout::OptExternFn5<*mut DBC, *mut DBT, *mut DBT, *mut DBT, u_int32_t, ::core::ffi::c_int>,
+    pub c_put: php_zend_layout::OptExternFn4<*mut DBC, *mut DBT, *mut DBT, u_int32_t, ::core::ffi::c_int>,
+    pub am_bulk: php_zend_layout::OptExternFn3<*mut DBC, *mut DBT, u_int32_t, ::core::ffi::c_int>,
+    pub am_close: php_zend_layout::OptExternFn3<*mut DBC, db_pgno_t, *mut ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub am_del: php_zend_layout::OptExternFn2<*mut DBC, u_int32_t, ::core::ffi::c_int>,
+    pub am_destroy: php_zend_layout::OptExternFn1<*mut DBC, ::core::ffi::c_int>,
+    pub am_get: php_zend_layout::OptExternFn5<*mut DBC, *mut DBT, *mut DBT, u_int32_t, *mut db_pgno_t, ::core::ffi::c_int>,
+    pub am_put: php_zend_layout::OptExternFn5<*mut DBC, *mut DBT, *mut DBT, u_int32_t, *mut db_pgno_t, ::core::ffi::c_int>,
+    pub am_writelock: php_zend_layout::OptExternFn1<*mut DBC, ::core::ffi::c_int>,
     pub flags: u_int32_t,
 }
 pub type DBC = __dbc;
@@ -1460,63 +728,21 @@ pub type DB_ENV = __db_env;
 pub struct __db_env {
     pub env: *mut ENV,
     pub mtx_db_env: db_mutex_t,
-    pub db_errcall: Option<
-        unsafe extern "C" fn(
-            *const DB_ENV,
-            *const ::core::ffi::c_char,
-            *const ::core::ffi::c_char,
-        ) -> (),
-    >,
+    pub db_errcall: php_zend_layout::OptExternFn3<*const DB_ENV, *const ::core::ffi::c_char, *const ::core::ffi::c_char, ()>,
     pub db_errfile: *mut FILE,
     pub db_errpfx: *const ::core::ffi::c_char,
-    pub db_msgcall: Option<
-        unsafe extern "C" fn(*const DB_ENV, *const ::core::ffi::c_char) -> (),
-    >,
+    pub db_msgcall: php_zend_layout::OptExternFn2<*const DB_ENV, *const ::core::ffi::c_char, ()>,
     pub db_msgfile: *mut FILE,
-    pub app_dispatch: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut DBT,
-            *mut DB_LSN,
-            db_recops,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub db_event_func: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t, *mut ::core::ffi::c_void) -> (),
-    >,
-    pub db_feedback: Option<
-        unsafe extern "C" fn(*mut DB_ENV, ::core::ffi::c_int, ::core::ffi::c_int) -> (),
-    >,
-    pub db_free: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
-    pub db_paniccall: Option<
-        unsafe extern "C" fn(*mut DB_ENV, ::core::ffi::c_int) -> (),
-    >,
-    pub db_malloc: Option<unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void>,
-    pub db_realloc: Option<
-        unsafe extern "C" fn(
-            *mut ::core::ffi::c_void,
-            size_t,
-        ) -> *mut ::core::ffi::c_void,
-    >,
-    pub is_alive: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            pid_t,
-            db_threadid_t,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub thread_id: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut pid_t, *mut db_threadid_t) -> (),
-    >,
-    pub thread_id_string: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            pid_t,
-            db_threadid_t,
-            *mut ::core::ffi::c_char,
-        ) -> *mut ::core::ffi::c_char,
-    >,
+    pub app_dispatch: php_zend_layout::OptExternFn4<*mut DB_ENV, *mut DBT, *mut DB_LSN, db_recops, ::core::ffi::c_int>,
+    pub db_event_func: php_zend_layout::OptExternFn3<*mut DB_ENV, u_int32_t, *mut ::core::ffi::c_void, ()>,
+    pub db_feedback: php_zend_layout::OptExternFn3<*mut DB_ENV, ::core::ffi::c_int, ::core::ffi::c_int, ()>,
+    pub db_free: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+    pub db_paniccall: php_zend_layout::OptExternFn2<*mut DB_ENV, ::core::ffi::c_int, ()>,
+    pub db_malloc: php_zend_layout::OptExternFn1<size_t, *mut ::core::ffi::c_void>,
+    pub db_realloc: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void>,
+    pub is_alive: php_zend_layout::OptExternFn4<*mut DB_ENV, pid_t, db_threadid_t, u_int32_t, ::core::ffi::c_int>,
+    pub thread_id: php_zend_layout::OptExternFn3<*mut DB_ENV, *mut pid_t, *mut db_threadid_t, ()>,
+    pub thread_id_string: php_zend_layout::OptExternFn4<*mut DB_ENV, pid_t, db_threadid_t, *mut ::core::ffi::c_char, *mut ::core::ffi::c_char>,
     pub db_log_dir: *mut ::core::ffi::c_char,
     pub db_md_dir: *mut ::core::ffi::c_char,
     pub db_tmp_dir: *mut ::core::ffi::c_char,
@@ -1579,52 +805,13 @@ pub struct __db_env {
     pub registry_off: u_int32_t,
     pub envreg_timeout: db_timeout_t,
     pub flags: u_int32_t,
-    pub add_data_dir: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *const ::core::ffi::c_char,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub backup: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *const ::core::ffi::c_char,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub cdsgroup_begin: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut *mut DB_TXN) -> ::core::ffi::c_int,
-    >,
-    pub close: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub dbbackup: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *const ::core::ffi::c_char,
-            *const ::core::ffi::c_char,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub dbremove: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut DB_TXN,
-            *const ::core::ffi::c_char,
-            *const ::core::ffi::c_char,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub dbrename: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut DB_TXN,
-            *const ::core::ffi::c_char,
-            *const ::core::ffi::c_char,
-            *const ::core::ffi::c_char,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
+    pub add_data_dir: php_zend_layout::OptExternFn2<*mut DB_ENV, *const ::core::ffi::c_char, ::core::ffi::c_int>,
+    pub backup: php_zend_layout::OptExternFn3<*mut DB_ENV, *const ::core::ffi::c_char, u_int32_t, ::core::ffi::c_int>,
+    pub cdsgroup_begin: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut *mut DB_TXN, ::core::ffi::c_int>,
+    pub close: php_zend_layout::OptExternFn2<*mut DB_ENV, u_int32_t, ::core::ffi::c_int>,
+    pub dbbackup: php_zend_layout::OptExternFn4<*mut DB_ENV, *const ::core::ffi::c_char, *const ::core::ffi::c_char, u_int32_t, ::core::ffi::c_int>,
+    pub dbremove: php_zend_layout::OptExternFn5<*mut DB_ENV, *mut DB_TXN, *const ::core::ffi::c_char, *const ::core::ffi::c_char, u_int32_t, ::core::ffi::c_int>,
+    pub dbrename: php_zend_layout::OptExternFn6<*mut DB_ENV, *mut DB_TXN, *const ::core::ffi::c_char, *const ::core::ffi::c_char, *const ::core::ffi::c_char, u_int32_t, ::core::ffi::c_int>,
     pub err: Option<
         unsafe extern "C" fn(
             *const DB_ENV,
@@ -1636,405 +823,74 @@ pub struct __db_env {
     pub errx: Option<
         unsafe extern "C" fn(*const DB_ENV, *const ::core::ffi::c_char, ...) -> (),
     >,
-    pub failchk: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub fileid_reset: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *const ::core::ffi::c_char,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_alloc: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut Option<unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void>,
-            *mut Option<
-                unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    size_t,
-                ) -> *mut ::core::ffi::c_void,
-            >,
-            *mut Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_app_dispatch: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut Option<
-                unsafe extern "C" fn(
-                    *mut DB_ENV,
-                    *mut DBT,
-                    *mut DB_LSN,
-                    db_recops,
-                ) -> ::core::ffi::c_int,
-            >,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_cache_max: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut u_int32_t,
-            *mut u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_cachesize: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut u_int32_t,
-            *mut u_int32_t,
-            *mut ::core::ffi::c_int,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_create_dir: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut *const ::core::ffi::c_char,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_data_dirs: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut *mut *const ::core::ffi::c_char,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_data_len: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub get_backup_callbacks: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut Option<
-                unsafe extern "C" fn(
-                    *mut DB_ENV,
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                    *mut *mut ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
-            >,
-            *mut Option<
-                unsafe extern "C" fn(
-                    *mut DB_ENV,
-                    u_int32_t,
-                    u_int32_t,
-                    u_int32_t,
-                    *mut u_int8_t,
-                    *mut ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
-            >,
-            *mut Option<
-                unsafe extern "C" fn(
-                    *mut DB_ENV,
-                    *const ::core::ffi::c_char,
-                    *mut ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
-            >,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_backup_config: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            DB_BACKUP_CONFIG,
-            *mut u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_encrypt_flags: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub get_errcall: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut Option<
-                unsafe extern "C" fn(
-                    *const DB_ENV,
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                ) -> (),
-            >,
-        ) -> (),
-    >,
-    pub get_errfile: Option<unsafe extern "C" fn(*mut DB_ENV, *mut *mut FILE) -> ()>,
-    pub get_errpfx: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut *const ::core::ffi::c_char) -> (),
-    >,
-    pub get_flags: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub get_feedback: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut Option<
-                unsafe extern "C" fn(
-                    *mut DB_ENV,
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> (),
-            >,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_home: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut *const ::core::ffi::c_char,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_intermediate_dir_mode: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut *const ::core::ffi::c_char,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_isalive: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut Option<
-                unsafe extern "C" fn(
-                    *mut DB_ENV,
-                    pid_t,
-                    db_threadid_t,
-                    u_int32_t,
-                ) -> ::core::ffi::c_int,
-            >,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_lg_bsize: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub get_lg_dir: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut *const ::core::ffi::c_char,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_lg_filemode: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut ::core::ffi::c_int) -> ::core::ffi::c_int,
-    >,
-    pub get_lg_max: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub get_lg_regionmax: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub get_lk_conflicts: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut *const u_int8_t,
-            *mut ::core::ffi::c_int,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_lk_detect: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub get_lk_max_lockers: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub get_lk_max_locks: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub get_lk_max_objects: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub get_lk_partitions: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub get_lk_priority: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            u_int32_t,
-            *mut u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_lk_tablesize: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub get_memory_init: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            DB_MEM_CONFIG,
-            *mut u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_memory_max: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut u_int32_t,
-            *mut u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_metadata_dir: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut *const ::core::ffi::c_char,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_mp_max_openfd: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut ::core::ffi::c_int) -> ::core::ffi::c_int,
-    >,
-    pub get_mp_max_write: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut ::core::ffi::c_int,
-            *mut db_timeout_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_mp_mmapsize: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut size_t) -> ::core::ffi::c_int,
-    >,
-    pub get_mp_mtxcount: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub get_mp_pagesize: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub get_mp_tablesize: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub get_msgcall: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut Option<
-                unsafe extern "C" fn(*const DB_ENV, *const ::core::ffi::c_char) -> (),
-            >,
-        ) -> (),
-    >,
-    pub get_msgfile: Option<unsafe extern "C" fn(*mut DB_ENV, *mut *mut FILE) -> ()>,
-    pub get_open_flags: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub get_shm_key: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut ::core::ffi::c_long) -> ::core::ffi::c_int,
-    >,
-    pub get_thread_count: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub get_thread_id_fn: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut Option<
-                unsafe extern "C" fn(*mut DB_ENV, *mut pid_t, *mut db_threadid_t) -> (),
-            >,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_thread_id_string_fn: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut Option<
-                unsafe extern "C" fn(
-                    *mut DB_ENV,
-                    pid_t,
-                    db_threadid_t,
-                    *mut ::core::ffi::c_char,
-                ) -> *mut ::core::ffi::c_char,
-            >,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_timeout: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut db_timeout_t,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_tmp_dir: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut *const ::core::ffi::c_char,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_tx_max: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub get_tx_timestamp: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut time_t) -> ::core::ffi::c_int,
-    >,
-    pub get_verbose: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            u_int32_t,
-            *mut ::core::ffi::c_int,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub is_bigendian: Option<unsafe extern "C" fn() -> ::core::ffi::c_int>,
-    pub lock_detect: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            u_int32_t,
-            u_int32_t,
-            *mut ::core::ffi::c_int,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub lock_get: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            u_int32_t,
-            u_int32_t,
-            *mut DBT,
-            db_lockmode_t,
-            *mut DB_LOCK,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub lock_id: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub lock_id_free: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub lock_put: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut DB_LOCK) -> ::core::ffi::c_int,
-    >,
-    pub lock_stat: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut *mut DB_LOCK_STAT,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub lock_stat_print: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub lock_vec: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            u_int32_t,
-            u_int32_t,
-            *mut DB_LOCKREQ,
-            ::core::ffi::c_int,
-            *mut *mut DB_LOCKREQ,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub log_archive: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut *mut *mut ::core::ffi::c_char,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub log_cursor: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut *mut DB_LOGC,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub log_file: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *const DB_LSN,
-            *mut ::core::ffi::c_char,
-            size_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub log_flush: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *const DB_LSN) -> ::core::ffi::c_int,
-    >,
-    pub log_get_config: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            u_int32_t,
-            *mut ::core::ffi::c_int,
-        ) -> ::core::ffi::c_int,
-    >,
+    pub failchk: php_zend_layout::OptExternFn2<*mut DB_ENV, u_int32_t, ::core::ffi::c_int>,
+    pub fileid_reset: php_zend_layout::OptExternFn3<*mut DB_ENV, *const ::core::ffi::c_char, u_int32_t, ::core::ffi::c_int>,
+    pub get_alloc: php_zend_layout::OptExternFn4<*mut DB_ENV, *mut Option<unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void>, *mut Option< unsafe extern "C" fn( *mut ::core::ffi::c_void, size_t, ) -> *mut ::core::ffi::c_void, >, *mut Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>, ::core::ffi::c_int>,
+    pub get_app_dispatch: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut Option< unsafe extern "C" fn( *mut DB_ENV, *mut DBT, *mut DB_LSN, db_recops, ) -> ::core::ffi::c_int, >, ::core::ffi::c_int>,
+    pub get_cache_max: php_zend_layout::OptExternFn3<*mut DB_ENV, *mut u_int32_t, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_cachesize: php_zend_layout::OptExternFn4<*mut DB_ENV, *mut u_int32_t, *mut u_int32_t, *mut ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub get_create_dir: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut *const ::core::ffi::c_char, ::core::ffi::c_int>,
+    pub get_data_dirs: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut *mut *const ::core::ffi::c_char, ::core::ffi::c_int>,
+    pub get_data_len: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_backup_callbacks: php_zend_layout::OptExternFn4<*mut DB_ENV, *mut Option< unsafe extern "C" fn( *mut DB_ENV, *const ::core::ffi::c_char, *const ::core::ffi::c_char, *mut *mut ::core::ffi::c_void, ) -> ::core::ffi::c_int, >, *mut Option< unsafe extern "C" fn( *mut DB_ENV, u_int32_t, u_int32_t, u_int32_t, *mut u_int8_t, *mut ::core::ffi::c_void, ) -> ::core::ffi::c_int, >, *mut Option< unsafe extern "C" fn( *mut DB_ENV, *const ::core::ffi::c_char, *mut ::core::ffi::c_void, ) -> ::core::ffi::c_int, >, ::core::ffi::c_int>,
+    pub get_backup_config: php_zend_layout::OptExternFn3<*mut DB_ENV, DB_BACKUP_CONFIG, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_encrypt_flags: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_errcall: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut Option< unsafe extern "C" fn( *const DB_ENV, *const ::core::ffi::c_char, *const ::core::ffi::c_char, ) -> (), >, ()>,
+    pub get_errfile: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut *mut FILE, ()>,
+    pub get_errpfx: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut *const ::core::ffi::c_char, ()>,
+    pub get_flags: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_feedback: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut Option< unsafe extern "C" fn( *mut DB_ENV, ::core::ffi::c_int, ::core::ffi::c_int, ) -> (), >, ::core::ffi::c_int>,
+    pub get_home: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut *const ::core::ffi::c_char, ::core::ffi::c_int>,
+    pub get_intermediate_dir_mode: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut *const ::core::ffi::c_char, ::core::ffi::c_int>,
+    pub get_isalive: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut Option< unsafe extern "C" fn( *mut DB_ENV, pid_t, db_threadid_t, u_int32_t, ) -> ::core::ffi::c_int, >, ::core::ffi::c_int>,
+    pub get_lg_bsize: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_lg_dir: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut *const ::core::ffi::c_char, ::core::ffi::c_int>,
+    pub get_lg_filemode: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub get_lg_max: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_lg_regionmax: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_lk_conflicts: php_zend_layout::OptExternFn3<*mut DB_ENV, *mut *const u_int8_t, *mut ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub get_lk_detect: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_lk_max_lockers: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_lk_max_locks: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_lk_max_objects: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_lk_partitions: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_lk_priority: php_zend_layout::OptExternFn3<*mut DB_ENV, u_int32_t, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_lk_tablesize: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_memory_init: php_zend_layout::OptExternFn3<*mut DB_ENV, DB_MEM_CONFIG, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_memory_max: php_zend_layout::OptExternFn3<*mut DB_ENV, *mut u_int32_t, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_metadata_dir: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut *const ::core::ffi::c_char, ::core::ffi::c_int>,
+    pub get_mp_max_openfd: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub get_mp_max_write: php_zend_layout::OptExternFn3<*mut DB_ENV, *mut ::core::ffi::c_int, *mut db_timeout_t, ::core::ffi::c_int>,
+    pub get_mp_mmapsize: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut size_t, ::core::ffi::c_int>,
+    pub get_mp_mtxcount: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_mp_pagesize: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_mp_tablesize: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_msgcall: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut Option< unsafe extern "C" fn(*const DB_ENV, *const ::core::ffi::c_char) -> (), >, ()>,
+    pub get_msgfile: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut *mut FILE, ()>,
+    pub get_open_flags: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_shm_key: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut ::core::ffi::c_long, ::core::ffi::c_int>,
+    pub get_thread_count: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_thread_id_fn: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut Option< unsafe extern "C" fn(*mut DB_ENV, *mut pid_t, *mut db_threadid_t) -> (), >, ::core::ffi::c_int>,
+    pub get_thread_id_string_fn: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut Option< unsafe extern "C" fn( *mut DB_ENV, pid_t, db_threadid_t, *mut ::core::ffi::c_char, ) -> *mut ::core::ffi::c_char, >, ::core::ffi::c_int>,
+    pub get_timeout: php_zend_layout::OptExternFn3<*mut DB_ENV, *mut db_timeout_t, u_int32_t, ::core::ffi::c_int>,
+    pub get_tmp_dir: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut *const ::core::ffi::c_char, ::core::ffi::c_int>,
+    pub get_tx_max: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_tx_timestamp: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut time_t, ::core::ffi::c_int>,
+    pub get_verbose: php_zend_layout::OptExternFn3<*mut DB_ENV, u_int32_t, *mut ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub is_bigendian: php_zend_layout::OptExternFn0<::core::ffi::c_int>,
+    pub lock_detect: php_zend_layout::OptExternFn4<*mut DB_ENV, u_int32_t, u_int32_t, *mut ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub lock_get: php_zend_layout::OptExternFn6<*mut DB_ENV, u_int32_t, u_int32_t, *mut DBT, db_lockmode_t, *mut DB_LOCK, ::core::ffi::c_int>,
+    pub lock_id: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut u_int32_t, ::core::ffi::c_int>,
+    pub lock_id_free: php_zend_layout::OptExternFn2<*mut DB_ENV, u_int32_t, ::core::ffi::c_int>,
+    pub lock_put: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut DB_LOCK, ::core::ffi::c_int>,
+    pub lock_stat: php_zend_layout::OptExternFn3<*mut DB_ENV, *mut *mut DB_LOCK_STAT, u_int32_t, ::core::ffi::c_int>,
+    pub lock_stat_print: php_zend_layout::OptExternFn2<*mut DB_ENV, u_int32_t, ::core::ffi::c_int>,
+    pub lock_vec: php_zend_layout::OptExternFn6<*mut DB_ENV, u_int32_t, u_int32_t, *mut DB_LOCKREQ, ::core::ffi::c_int, *mut *mut DB_LOCKREQ, ::core::ffi::c_int>,
+    pub log_archive: php_zend_layout::OptExternFn3<*mut DB_ENV, *mut *mut *mut ::core::ffi::c_char, u_int32_t, ::core::ffi::c_int>,
+    pub log_cursor: php_zend_layout::OptExternFn3<*mut DB_ENV, *mut *mut DB_LOGC, u_int32_t, ::core::ffi::c_int>,
+    pub log_file: php_zend_layout::OptExternFn4<*mut DB_ENV, *const DB_LSN, *mut ::core::ffi::c_char, size_t, ::core::ffi::c_int>,
+    pub log_flush: php_zend_layout::OptExternFn2<*mut DB_ENV, *const DB_LSN, ::core::ffi::c_int>,
+    pub log_get_config: php_zend_layout::OptExternFn3<*mut DB_ENV, u_int32_t, *mut ::core::ffi::c_int, ::core::ffi::c_int>,
     pub log_printf: Option<
         unsafe extern "C" fn(
             *mut DB_ENV,
@@ -2043,14 +899,7 @@ pub struct __db_env {
             ...
         ) -> ::core::ffi::c_int,
     >,
-    pub log_put: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut DB_LSN,
-            *const DBT,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
+    pub log_put: php_zend_layout::OptExternFn4<*mut DB_ENV, *mut DB_LSN, *const DBT, u_int32_t, ::core::ffi::c_int>,
     pub log_put_record: Option<
         unsafe extern "C" fn(
             *mut DB_ENV,
@@ -2065,726 +914,129 @@ pub struct __db_env {
             ...
         ) -> ::core::ffi::c_int,
     >,
-    pub log_read_record: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut *mut DB,
-            *mut ::core::ffi::c_void,
-            *mut ::core::ffi::c_void,
-            *const DB_LOG_RECSPEC,
-            u_int32_t,
-            *mut *mut ::core::ffi::c_void,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub log_set_config: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            u_int32_t,
-            ::core::ffi::c_int,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub log_stat: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut *mut DB_LOG_STAT,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub log_stat_print: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub log_verify: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *const DB_LOG_VERIFY_CONFIG,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub lsn_reset: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *const ::core::ffi::c_char,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub memp_fcreate: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut *mut DB_MPOOLFILE,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub memp_register: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            ::core::ffi::c_int,
-            Option<
-                unsafe extern "C" fn(
-                    *mut DB_ENV,
-                    db_pgno_t,
-                    *mut ::core::ffi::c_void,
-                    *mut DBT,
-                ) -> ::core::ffi::c_int,
-            >,
-            Option<
-                unsafe extern "C" fn(
-                    *mut DB_ENV,
-                    db_pgno_t,
-                    *mut ::core::ffi::c_void,
-                    *mut DBT,
-                ) -> ::core::ffi::c_int,
-            >,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub memp_stat: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut *mut DB_MPOOL_STAT,
-            *mut *mut *mut DB_MPOOL_FSTAT,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub memp_stat_print: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub memp_sync: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut DB_LSN) -> ::core::ffi::c_int,
-    >,
-    pub memp_trickle: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            ::core::ffi::c_int,
-            *mut ::core::ffi::c_int,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub mutex_alloc: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            u_int32_t,
-            *mut db_mutex_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub mutex_free: Option<
-        unsafe extern "C" fn(*mut DB_ENV, db_mutex_t) -> ::core::ffi::c_int,
-    >,
-    pub mutex_get_align: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub mutex_get_increment: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub mutex_get_init: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub mutex_get_max: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub mutex_get_tas_spins: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub mutex_lock: Option<
-        unsafe extern "C" fn(*mut DB_ENV, db_mutex_t) -> ::core::ffi::c_int,
-    >,
-    pub mutex_set_align: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub mutex_set_increment: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub mutex_set_init: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub mutex_set_max: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub mutex_set_tas_spins: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub mutex_stat: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut *mut DB_MUTEX_STAT,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub mutex_stat_print: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub mutex_unlock: Option<
-        unsafe extern "C" fn(*mut DB_ENV, db_mutex_t) -> ::core::ffi::c_int,
-    >,
-    pub open: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *const ::core::ffi::c_char,
-            u_int32_t,
-            ::core::ffi::c_int,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub remove: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *const ::core::ffi::c_char,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub rep_elect: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            u_int32_t,
-            u_int32_t,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub rep_flush: Option<unsafe extern "C" fn(*mut DB_ENV) -> ::core::ffi::c_int>,
-    pub rep_get_clockskew: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut u_int32_t,
-            *mut u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub rep_get_config: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            u_int32_t,
-            *mut ::core::ffi::c_int,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub rep_get_limit: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut u_int32_t,
-            *mut u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub rep_get_nsites: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub rep_get_priority: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub rep_get_request: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut u_int32_t,
-            *mut u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub rep_get_timeout: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            ::core::ffi::c_int,
-            *mut u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub rep_process_message: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut DBT,
-            *mut DBT,
-            ::core::ffi::c_int,
-            *mut DB_LSN,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub rep_set_clockskew: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub rep_set_config: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            u_int32_t,
-            ::core::ffi::c_int,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub rep_set_limit: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub rep_set_nsites: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub rep_set_priority: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub rep_set_request: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub rep_set_timeout: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            ::core::ffi::c_int,
-            db_timeout_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub rep_set_transport: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            ::core::ffi::c_int,
-            Option<
-                unsafe extern "C" fn(
-                    *mut DB_ENV,
-                    *const DBT,
-                    *const DBT,
-                    *const DB_LSN,
-                    ::core::ffi::c_int,
-                    u_int32_t,
-                ) -> ::core::ffi::c_int,
-            >,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub rep_start: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut DBT, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub rep_stat: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut *mut DB_REP_STAT,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub rep_stat_print: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub rep_sync: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub repmgr_channel: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            ::core::ffi::c_int,
-            *mut *mut DB_CHANNEL,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub repmgr_get_ack_policy: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut ::core::ffi::c_int) -> ::core::ffi::c_int,
-    >,
-    pub repmgr_local_site: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut *mut DB_SITE) -> ::core::ffi::c_int,
-    >,
-    pub repmgr_msg_dispatch: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            Option<
-                unsafe extern "C" fn(
-                    *mut DB_ENV,
-                    *mut DB_CHANNEL,
-                    *mut DBT,
-                    u_int32_t,
-                    u_int32_t,
-                ) -> (),
-            >,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub repmgr_set_ack_policy: Option<
-        unsafe extern "C" fn(*mut DB_ENV, ::core::ffi::c_int) -> ::core::ffi::c_int,
-    >,
-    pub repmgr_site: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *const ::core::ffi::c_char,
-            u_int,
-            *mut *mut DB_SITE,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub repmgr_site_by_eid: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            ::core::ffi::c_int,
-            *mut *mut DB_SITE,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub repmgr_site_list: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut u_int,
-            *mut *mut DB_REPMGR_SITE,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub repmgr_start: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            ::core::ffi::c_int,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub repmgr_stat: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut *mut DB_REPMGR_STAT,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub repmgr_stat_print: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub set_alloc: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            Option<unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void>,
-            Option<
-                unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    size_t,
-                ) -> *mut ::core::ffi::c_void,
-            >,
-            Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_app_dispatch: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            Option<
-                unsafe extern "C" fn(
-                    *mut DB_ENV,
-                    *mut DBT,
-                    *mut DB_LSN,
-                    db_recops,
-                ) -> ::core::ffi::c_int,
-            >,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_cache_max: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub set_cachesize: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            u_int32_t,
-            u_int32_t,
-            ::core::ffi::c_int,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_create_dir: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *const ::core::ffi::c_char,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_data_dir: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *const ::core::ffi::c_char,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_data_len: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub set_backup_callbacks: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            Option<
-                unsafe extern "C" fn(
-                    *mut DB_ENV,
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                    *mut *mut ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
-            >,
-            Option<
-                unsafe extern "C" fn(
-                    *mut DB_ENV,
-                    u_int32_t,
-                    u_int32_t,
-                    u_int32_t,
-                    *mut u_int8_t,
-                    *mut ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
-            >,
-            Option<
-                unsafe extern "C" fn(
-                    *mut DB_ENV,
-                    *const ::core::ffi::c_char,
-                    *mut ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
-            >,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_backup_config: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            DB_BACKUP_CONFIG,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_encrypt: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *const ::core::ffi::c_char,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_errcall: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            Option<
-                unsafe extern "C" fn(
-                    *const DB_ENV,
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                ) -> (),
-            >,
-        ) -> (),
-    >,
-    pub set_errfile: Option<unsafe extern "C" fn(*mut DB_ENV, *mut FILE) -> ()>,
-    pub set_errpfx: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *const ::core::ffi::c_char) -> (),
-    >,
-    pub set_event_notify: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            Option<
-                unsafe extern "C" fn(
-                    *mut DB_ENV,
-                    u_int32_t,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
-            >,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_feedback: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            Option<
-                unsafe extern "C" fn(
-                    *mut DB_ENV,
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> (),
-            >,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_flags: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            u_int32_t,
-            ::core::ffi::c_int,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_intermediate_dir_mode: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *const ::core::ffi::c_char,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_isalive: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            Option<
-                unsafe extern "C" fn(
-                    *mut DB_ENV,
-                    pid_t,
-                    db_threadid_t,
-                    u_int32_t,
-                ) -> ::core::ffi::c_int,
-            >,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_lg_bsize: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub set_lg_dir: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *const ::core::ffi::c_char,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_lg_filemode: Option<
-        unsafe extern "C" fn(*mut DB_ENV, ::core::ffi::c_int) -> ::core::ffi::c_int,
-    >,
-    pub set_lg_max: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub set_lg_regionmax: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub set_lk_conflicts: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut u_int8_t,
-            ::core::ffi::c_int,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_lk_detect: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub set_lk_max_lockers: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub set_lk_max_locks: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub set_lk_max_objects: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub set_lk_partitions: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub set_lk_priority: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub set_lk_tablesize: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub set_memory_init: Option<
-        unsafe extern "C" fn(*mut DB_ENV, DB_MEM_CONFIG, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub set_memory_max: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub set_metadata_dir: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *const ::core::ffi::c_char,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_mp_max_openfd: Option<
-        unsafe extern "C" fn(*mut DB_ENV, ::core::ffi::c_int) -> ::core::ffi::c_int,
-    >,
-    pub set_mp_max_write: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            ::core::ffi::c_int,
-            db_timeout_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_mp_mmapsize: Option<
-        unsafe extern "C" fn(*mut DB_ENV, size_t) -> ::core::ffi::c_int,
-    >,
-    pub set_mp_mtxcount: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub set_mp_pagesize: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub set_mp_tablesize: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub set_msgcall: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            Option<unsafe extern "C" fn(*const DB_ENV, *const ::core::ffi::c_char) -> ()>,
-        ) -> (),
-    >,
-    pub set_msgfile: Option<unsafe extern "C" fn(*mut DB_ENV, *mut FILE) -> ()>,
-    pub set_paniccall: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            Option<unsafe extern "C" fn(*mut DB_ENV, ::core::ffi::c_int) -> ()>,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_shm_key: Option<
-        unsafe extern "C" fn(*mut DB_ENV, ::core::ffi::c_long) -> ::core::ffi::c_int,
-    >,
-    pub set_thread_count: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub set_thread_id: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            Option<
-                unsafe extern "C" fn(*mut DB_ENV, *mut pid_t, *mut db_threadid_t) -> (),
-            >,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_thread_id_string: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            Option<
-                unsafe extern "C" fn(
-                    *mut DB_ENV,
-                    pid_t,
-                    db_threadid_t,
-                    *mut ::core::ffi::c_char,
-                ) -> *mut ::core::ffi::c_char,
-            >,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_timeout: Option<
-        unsafe extern "C" fn(*mut DB_ENV, db_timeout_t, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub set_tmp_dir: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *const ::core::ffi::c_char,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_tx_max: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub set_tx_timestamp: Option<
-        unsafe extern "C" fn(*mut DB_ENV, *mut time_t) -> ::core::ffi::c_int,
-    >,
-    pub set_verbose: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            u_int32_t,
-            ::core::ffi::c_int,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub txn_applied: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut DB_TXN_TOKEN,
-            db_timeout_t,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub stat_print: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub txn_begin: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut DB_TXN,
-            *mut *mut DB_TXN,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub txn_checkpoint: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            u_int32_t,
-            u_int32_t,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub txn_recover: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut DB_PREPLIST,
-            ::core::ffi::c_long,
-            *mut ::core::ffi::c_long,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub txn_stat: Option<
-        unsafe extern "C" fn(
-            *mut DB_ENV,
-            *mut *mut DB_TXN_STAT,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub txn_stat_print: Option<
-        unsafe extern "C" fn(*mut DB_ENV, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub prdbt: Option<
-        unsafe extern "C" fn(
-            *mut DBT,
-            ::core::ffi::c_int,
-            *const ::core::ffi::c_char,
-            *mut ::core::ffi::c_void,
-            Option<
-                unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
-            >,
-            ::core::ffi::c_int,
-            ::core::ffi::c_int,
-        ) -> ::core::ffi::c_int,
-    >,
+    pub log_read_record: php_zend_layout::OptExternFn7<*mut DB_ENV, *mut *mut DB, *mut ::core::ffi::c_void, *mut ::core::ffi::c_void, *const DB_LOG_RECSPEC, u_int32_t, *mut *mut ::core::ffi::c_void, ::core::ffi::c_int>,
+    pub log_set_config: php_zend_layout::OptExternFn3<*mut DB_ENV, u_int32_t, ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub log_stat: php_zend_layout::OptExternFn3<*mut DB_ENV, *mut *mut DB_LOG_STAT, u_int32_t, ::core::ffi::c_int>,
+    pub log_stat_print: php_zend_layout::OptExternFn2<*mut DB_ENV, u_int32_t, ::core::ffi::c_int>,
+    pub log_verify: php_zend_layout::OptExternFn2<*mut DB_ENV, *const DB_LOG_VERIFY_CONFIG, ::core::ffi::c_int>,
+    pub lsn_reset: php_zend_layout::OptExternFn3<*mut DB_ENV, *const ::core::ffi::c_char, u_int32_t, ::core::ffi::c_int>,
+    pub memp_fcreate: php_zend_layout::OptExternFn3<*mut DB_ENV, *mut *mut DB_MPOOLFILE, u_int32_t, ::core::ffi::c_int>,
+    pub memp_register: php_zend_layout::OptExternFn4<*mut DB_ENV, ::core::ffi::c_int, Option< unsafe extern "C" fn( *mut DB_ENV, db_pgno_t, *mut ::core::ffi::c_void, *mut DBT, ) -> ::core::ffi::c_int, >, Option< unsafe extern "C" fn( *mut DB_ENV, db_pgno_t, *mut ::core::ffi::c_void, *mut DBT, ) -> ::core::ffi::c_int, >, ::core::ffi::c_int>,
+    pub memp_stat: php_zend_layout::OptExternFn4<*mut DB_ENV, *mut *mut DB_MPOOL_STAT, *mut *mut *mut DB_MPOOL_FSTAT, u_int32_t, ::core::ffi::c_int>,
+    pub memp_stat_print: php_zend_layout::OptExternFn2<*mut DB_ENV, u_int32_t, ::core::ffi::c_int>,
+    pub memp_sync: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut DB_LSN, ::core::ffi::c_int>,
+    pub memp_trickle: php_zend_layout::OptExternFn3<*mut DB_ENV, ::core::ffi::c_int, *mut ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub mutex_alloc: php_zend_layout::OptExternFn3<*mut DB_ENV, u_int32_t, *mut db_mutex_t, ::core::ffi::c_int>,
+    pub mutex_free: php_zend_layout::OptExternFn2<*mut DB_ENV, db_mutex_t, ::core::ffi::c_int>,
+    pub mutex_get_align: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut u_int32_t, ::core::ffi::c_int>,
+    pub mutex_get_increment: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut u_int32_t, ::core::ffi::c_int>,
+    pub mutex_get_init: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut u_int32_t, ::core::ffi::c_int>,
+    pub mutex_get_max: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut u_int32_t, ::core::ffi::c_int>,
+    pub mutex_get_tas_spins: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut u_int32_t, ::core::ffi::c_int>,
+    pub mutex_lock: php_zend_layout::OptExternFn2<*mut DB_ENV, db_mutex_t, ::core::ffi::c_int>,
+    pub mutex_set_align: php_zend_layout::OptExternFn2<*mut DB_ENV, u_int32_t, ::core::ffi::c_int>,
+    pub mutex_set_increment: php_zend_layout::OptExternFn2<*mut DB_ENV, u_int32_t, ::core::ffi::c_int>,
+    pub mutex_set_init: php_zend_layout::OptExternFn2<*mut DB_ENV, u_int32_t, ::core::ffi::c_int>,
+    pub mutex_set_max: php_zend_layout::OptExternFn2<*mut DB_ENV, u_int32_t, ::core::ffi::c_int>,
+    pub mutex_set_tas_spins: php_zend_layout::OptExternFn2<*mut DB_ENV, u_int32_t, ::core::ffi::c_int>,
+    pub mutex_stat: php_zend_layout::OptExternFn3<*mut DB_ENV, *mut *mut DB_MUTEX_STAT, u_int32_t, ::core::ffi::c_int>,
+    pub mutex_stat_print: php_zend_layout::OptExternFn2<*mut DB_ENV, u_int32_t, ::core::ffi::c_int>,
+    pub mutex_unlock: php_zend_layout::OptExternFn2<*mut DB_ENV, db_mutex_t, ::core::ffi::c_int>,
+    pub open: php_zend_layout::OptExternFn4<*mut DB_ENV, *const ::core::ffi::c_char, u_int32_t, ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub remove: php_zend_layout::OptExternFn3<*mut DB_ENV, *const ::core::ffi::c_char, u_int32_t, ::core::ffi::c_int>,
+    pub rep_elect: php_zend_layout::OptExternFn4<*mut DB_ENV, u_int32_t, u_int32_t, u_int32_t, ::core::ffi::c_int>,
+    pub rep_flush: php_zend_layout::OptExternFn1<*mut DB_ENV, ::core::ffi::c_int>,
+    pub rep_get_clockskew: php_zend_layout::OptExternFn3<*mut DB_ENV, *mut u_int32_t, *mut u_int32_t, ::core::ffi::c_int>,
+    pub rep_get_config: php_zend_layout::OptExternFn3<*mut DB_ENV, u_int32_t, *mut ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub rep_get_limit: php_zend_layout::OptExternFn3<*mut DB_ENV, *mut u_int32_t, *mut u_int32_t, ::core::ffi::c_int>,
+    pub rep_get_nsites: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut u_int32_t, ::core::ffi::c_int>,
+    pub rep_get_priority: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut u_int32_t, ::core::ffi::c_int>,
+    pub rep_get_request: php_zend_layout::OptExternFn3<*mut DB_ENV, *mut u_int32_t, *mut u_int32_t, ::core::ffi::c_int>,
+    pub rep_get_timeout: php_zend_layout::OptExternFn3<*mut DB_ENV, ::core::ffi::c_int, *mut u_int32_t, ::core::ffi::c_int>,
+    pub rep_process_message: php_zend_layout::OptExternFn5<*mut DB_ENV, *mut DBT, *mut DBT, ::core::ffi::c_int, *mut DB_LSN, ::core::ffi::c_int>,
+    pub rep_set_clockskew: php_zend_layout::OptExternFn3<*mut DB_ENV, u_int32_t, u_int32_t, ::core::ffi::c_int>,
+    pub rep_set_config: php_zend_layout::OptExternFn3<*mut DB_ENV, u_int32_t, ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub rep_set_limit: php_zend_layout::OptExternFn3<*mut DB_ENV, u_int32_t, u_int32_t, ::core::ffi::c_int>,
+    pub rep_set_nsites: php_zend_layout::OptExternFn2<*mut DB_ENV, u_int32_t, ::core::ffi::c_int>,
+    pub rep_set_priority: php_zend_layout::OptExternFn2<*mut DB_ENV, u_int32_t, ::core::ffi::c_int>,
+    pub rep_set_request: php_zend_layout::OptExternFn3<*mut DB_ENV, u_int32_t, u_int32_t, ::core::ffi::c_int>,
+    pub rep_set_timeout: php_zend_layout::OptExternFn3<*mut DB_ENV, ::core::ffi::c_int, db_timeout_t, ::core::ffi::c_int>,
+    pub rep_set_transport: php_zend_layout::OptExternFn3<*mut DB_ENV, ::core::ffi::c_int, Option< unsafe extern "C" fn( *mut DB_ENV, *const DBT, *const DBT, *const DB_LSN, ::core::ffi::c_int, u_int32_t, ) -> ::core::ffi::c_int, >, ::core::ffi::c_int>,
+    pub rep_start: php_zend_layout::OptExternFn3<*mut DB_ENV, *mut DBT, u_int32_t, ::core::ffi::c_int>,
+    pub rep_stat: php_zend_layout::OptExternFn3<*mut DB_ENV, *mut *mut DB_REP_STAT, u_int32_t, ::core::ffi::c_int>,
+    pub rep_stat_print: php_zend_layout::OptExternFn2<*mut DB_ENV, u_int32_t, ::core::ffi::c_int>,
+    pub rep_sync: php_zend_layout::OptExternFn2<*mut DB_ENV, u_int32_t, ::core::ffi::c_int>,
+    pub repmgr_channel: php_zend_layout::OptExternFn4<*mut DB_ENV, ::core::ffi::c_int, *mut *mut DB_CHANNEL, u_int32_t, ::core::ffi::c_int>,
+    pub repmgr_get_ack_policy: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub repmgr_local_site: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut *mut DB_SITE, ::core::ffi::c_int>,
+    pub repmgr_msg_dispatch: php_zend_layout::OptExternFn3<*mut DB_ENV, Option< unsafe extern "C" fn( *mut DB_ENV, *mut DB_CHANNEL, *mut DBT, u_int32_t, u_int32_t, ) -> (), >, u_int32_t, ::core::ffi::c_int>,
+    pub repmgr_set_ack_policy: php_zend_layout::OptExternFn2<*mut DB_ENV, ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub repmgr_site: php_zend_layout::OptExternFn5<*mut DB_ENV, *const ::core::ffi::c_char, u_int, *mut *mut DB_SITE, u_int32_t, ::core::ffi::c_int>,
+    pub repmgr_site_by_eid: php_zend_layout::OptExternFn3<*mut DB_ENV, ::core::ffi::c_int, *mut *mut DB_SITE, ::core::ffi::c_int>,
+    pub repmgr_site_list: php_zend_layout::OptExternFn3<*mut DB_ENV, *mut u_int, *mut *mut DB_REPMGR_SITE, ::core::ffi::c_int>,
+    pub repmgr_start: php_zend_layout::OptExternFn3<*mut DB_ENV, ::core::ffi::c_int, u_int32_t, ::core::ffi::c_int>,
+    pub repmgr_stat: php_zend_layout::OptExternFn3<*mut DB_ENV, *mut *mut DB_REPMGR_STAT, u_int32_t, ::core::ffi::c_int>,
+    pub repmgr_stat_print: php_zend_layout::OptExternFn2<*mut DB_ENV, u_int32_t, ::core::ffi::c_int>,
+    pub set_alloc: php_zend_layout::OptExternFn4<*mut DB_ENV, Option<unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void>, Option< unsafe extern "C" fn( *mut ::core::ffi::c_void, size_t, ) -> *mut ::core::ffi::c_void, >, Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>, ::core::ffi::c_int>,
+    pub set_app_dispatch: php_zend_layout::OptExternFn2<*mut DB_ENV, Option< unsafe extern "C" fn( *mut DB_ENV, *mut DBT, *mut DB_LSN, db_recops, ) -> ::core::ffi::c_int, >, ::core::ffi::c_int>,
+    pub set_cache_max: php_zend_layout::OptExternFn3<*mut DB_ENV, u_int32_t, u_int32_t, ::core::ffi::c_int>,
+    pub set_cachesize: php_zend_layout::OptExternFn4<*mut DB_ENV, u_int32_t, u_int32_t, ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub set_create_dir: php_zend_layout::OptExternFn2<*mut DB_ENV, *const ::core::ffi::c_char, ::core::ffi::c_int>,
+    pub set_data_dir: php_zend_layout::OptExternFn2<*mut DB_ENV, *const ::core::ffi::c_char, ::core::ffi::c_int>,
+    pub set_data_len: php_zend_layout::OptExternFn2<*mut DB_ENV, u_int32_t, ::core::ffi::c_int>,
+    pub set_backup_callbacks: php_zend_layout::OptExternFn4<*mut DB_ENV, Option< unsafe extern "C" fn( *mut DB_ENV, *const ::core::ffi::c_char, *const ::core::ffi::c_char, *mut *mut ::core::ffi::c_void, ) -> ::core::ffi::c_int, >, Option< unsafe extern "C" fn( *mut DB_ENV, u_int32_t, u_int32_t, u_int32_t, *mut u_int8_t, *mut ::core::ffi::c_void, ) -> ::core::ffi::c_int, >, Option< unsafe extern "C" fn( *mut DB_ENV, *const ::core::ffi::c_char, *mut ::core::ffi::c_void, ) -> ::core::ffi::c_int, >, ::core::ffi::c_int>,
+    pub set_backup_config: php_zend_layout::OptExternFn3<*mut DB_ENV, DB_BACKUP_CONFIG, u_int32_t, ::core::ffi::c_int>,
+    pub set_encrypt: php_zend_layout::OptExternFn3<*mut DB_ENV, *const ::core::ffi::c_char, u_int32_t, ::core::ffi::c_int>,
+    pub set_errcall: php_zend_layout::OptExternFn2<*mut DB_ENV, Option< unsafe extern "C" fn( *const DB_ENV, *const ::core::ffi::c_char, *const ::core::ffi::c_char, ) -> (), >, ()>,
+    pub set_errfile: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut FILE, ()>,
+    pub set_errpfx: php_zend_layout::OptExternFn2<*mut DB_ENV, *const ::core::ffi::c_char, ()>,
+    pub set_event_notify: php_zend_layout::OptExternFn2<*mut DB_ENV, Option< unsafe extern "C" fn( *mut DB_ENV, u_int32_t, *mut ::core::ffi::c_void, ) -> (), >, ::core::ffi::c_int>,
+    pub set_feedback: php_zend_layout::OptExternFn2<*mut DB_ENV, Option< unsafe extern "C" fn( *mut DB_ENV, ::core::ffi::c_int, ::core::ffi::c_int, ) -> (), >, ::core::ffi::c_int>,
+    pub set_flags: php_zend_layout::OptExternFn3<*mut DB_ENV, u_int32_t, ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub set_intermediate_dir_mode: php_zend_layout::OptExternFn2<*mut DB_ENV, *const ::core::ffi::c_char, ::core::ffi::c_int>,
+    pub set_isalive: php_zend_layout::OptExternFn2<*mut DB_ENV, Option< unsafe extern "C" fn( *mut DB_ENV, pid_t, db_threadid_t, u_int32_t, ) -> ::core::ffi::c_int, >, ::core::ffi::c_int>,
+    pub set_lg_bsize: php_zend_layout::OptExternFn2<*mut DB_ENV, u_int32_t, ::core::ffi::c_int>,
+    pub set_lg_dir: php_zend_layout::OptExternFn2<*mut DB_ENV, *const ::core::ffi::c_char, ::core::ffi::c_int>,
+    pub set_lg_filemode: php_zend_layout::OptExternFn2<*mut DB_ENV, ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub set_lg_max: php_zend_layout::OptExternFn2<*mut DB_ENV, u_int32_t, ::core::ffi::c_int>,
+    pub set_lg_regionmax: php_zend_layout::OptExternFn2<*mut DB_ENV, u_int32_t, ::core::ffi::c_int>,
+    pub set_lk_conflicts: php_zend_layout::OptExternFn3<*mut DB_ENV, *mut u_int8_t, ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub set_lk_detect: php_zend_layout::OptExternFn2<*mut DB_ENV, u_int32_t, ::core::ffi::c_int>,
+    pub set_lk_max_lockers: php_zend_layout::OptExternFn2<*mut DB_ENV, u_int32_t, ::core::ffi::c_int>,
+    pub set_lk_max_locks: php_zend_layout::OptExternFn2<*mut DB_ENV, u_int32_t, ::core::ffi::c_int>,
+    pub set_lk_max_objects: php_zend_layout::OptExternFn2<*mut DB_ENV, u_int32_t, ::core::ffi::c_int>,
+    pub set_lk_partitions: php_zend_layout::OptExternFn2<*mut DB_ENV, u_int32_t, ::core::ffi::c_int>,
+    pub set_lk_priority: php_zend_layout::OptExternFn3<*mut DB_ENV, u_int32_t, u_int32_t, ::core::ffi::c_int>,
+    pub set_lk_tablesize: php_zend_layout::OptExternFn2<*mut DB_ENV, u_int32_t, ::core::ffi::c_int>,
+    pub set_memory_init: php_zend_layout::OptExternFn3<*mut DB_ENV, DB_MEM_CONFIG, u_int32_t, ::core::ffi::c_int>,
+    pub set_memory_max: php_zend_layout::OptExternFn3<*mut DB_ENV, u_int32_t, u_int32_t, ::core::ffi::c_int>,
+    pub set_metadata_dir: php_zend_layout::OptExternFn2<*mut DB_ENV, *const ::core::ffi::c_char, ::core::ffi::c_int>,
+    pub set_mp_max_openfd: php_zend_layout::OptExternFn2<*mut DB_ENV, ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub set_mp_max_write: php_zend_layout::OptExternFn3<*mut DB_ENV, ::core::ffi::c_int, db_timeout_t, ::core::ffi::c_int>,
+    pub set_mp_mmapsize: php_zend_layout::OptExternFn2<*mut DB_ENV, size_t, ::core::ffi::c_int>,
+    pub set_mp_mtxcount: php_zend_layout::OptExternFn2<*mut DB_ENV, u_int32_t, ::core::ffi::c_int>,
+    pub set_mp_pagesize: php_zend_layout::OptExternFn2<*mut DB_ENV, u_int32_t, ::core::ffi::c_int>,
+    pub set_mp_tablesize: php_zend_layout::OptExternFn2<*mut DB_ENV, u_int32_t, ::core::ffi::c_int>,
+    pub set_msgcall: php_zend_layout::OptExternFn2<*mut DB_ENV, Option<unsafe extern "C" fn(*const DB_ENV, *const ::core::ffi::c_char) -> ()>, ()>,
+    pub set_msgfile: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut FILE, ()>,
+    pub set_paniccall: php_zend_layout::OptExternFn2<*mut DB_ENV, Option<unsafe extern "C" fn(*mut DB_ENV, ::core::ffi::c_int) -> ()>, ::core::ffi::c_int>,
+    pub set_shm_key: php_zend_layout::OptExternFn2<*mut DB_ENV, ::core::ffi::c_long, ::core::ffi::c_int>,
+    pub set_thread_count: php_zend_layout::OptExternFn2<*mut DB_ENV, u_int32_t, ::core::ffi::c_int>,
+    pub set_thread_id: php_zend_layout::OptExternFn2<*mut DB_ENV, Option< unsafe extern "C" fn(*mut DB_ENV, *mut pid_t, *mut db_threadid_t) -> (), >, ::core::ffi::c_int>,
+    pub set_thread_id_string: php_zend_layout::OptExternFn2<*mut DB_ENV, Option< unsafe extern "C" fn( *mut DB_ENV, pid_t, db_threadid_t, *mut ::core::ffi::c_char, ) -> *mut ::core::ffi::c_char, >, ::core::ffi::c_int>,
+    pub set_timeout: php_zend_layout::OptExternFn3<*mut DB_ENV, db_timeout_t, u_int32_t, ::core::ffi::c_int>,
+    pub set_tmp_dir: php_zend_layout::OptExternFn2<*mut DB_ENV, *const ::core::ffi::c_char, ::core::ffi::c_int>,
+    pub set_tx_max: php_zend_layout::OptExternFn2<*mut DB_ENV, u_int32_t, ::core::ffi::c_int>,
+    pub set_tx_timestamp: php_zend_layout::OptExternFn2<*mut DB_ENV, *mut time_t, ::core::ffi::c_int>,
+    pub set_verbose: php_zend_layout::OptExternFn3<*mut DB_ENV, u_int32_t, ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub txn_applied: php_zend_layout::OptExternFn4<*mut DB_ENV, *mut DB_TXN_TOKEN, db_timeout_t, u_int32_t, ::core::ffi::c_int>,
+    pub stat_print: php_zend_layout::OptExternFn2<*mut DB_ENV, u_int32_t, ::core::ffi::c_int>,
+    pub txn_begin: php_zend_layout::OptExternFn4<*mut DB_ENV, *mut DB_TXN, *mut *mut DB_TXN, u_int32_t, ::core::ffi::c_int>,
+    pub txn_checkpoint: php_zend_layout::OptExternFn4<*mut DB_ENV, u_int32_t, u_int32_t, u_int32_t, ::core::ffi::c_int>,
+    pub txn_recover: php_zend_layout::OptExternFn5<*mut DB_ENV, *mut DB_PREPLIST, ::core::ffi::c_long, *mut ::core::ffi::c_long, u_int32_t, ::core::ffi::c_int>,
+    pub txn_stat: php_zend_layout::OptExternFn3<*mut DB_ENV, *mut *mut DB_TXN_STAT, u_int32_t, ::core::ffi::c_int>,
+    pub txn_stat_print: php_zend_layout::OptExternFn2<*mut DB_ENV, u_int32_t, ::core::ffi::c_int>,
+    pub prdbt: php_zend_layout::OptExternFn7<*mut DBT, ::core::ffi::c_int, *const ::core::ffi::c_char, *mut ::core::ffi::c_void, Option< unsafe extern "C" fn( *mut ::core::ffi::c_void, *const ::core::ffi::c_void, ) -> ::core::ffi::c_int, >, ::core::ffi::c_int, ::core::ffi::c_int, ::core::ffi::c_int>,
 }
 pub type DB_TXN_STAT = __db_txn_stat;
 #[derive(Copy, Clone)]
@@ -2885,28 +1137,12 @@ pub struct __db_site {
     pub host: *const ::core::ffi::c_char,
     pub port: u_int,
     pub flags: u_int32_t,
-    pub get_address: Option<
-        unsafe extern "C" fn(
-            *mut DB_SITE,
-            *mut *const ::core::ffi::c_char,
-            *mut u_int,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_config: Option<
-        unsafe extern "C" fn(
-            *mut DB_SITE,
-            u_int32_t,
-            *mut u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_eid: Option<
-        unsafe extern "C" fn(*mut DB_SITE, *mut ::core::ffi::c_int) -> ::core::ffi::c_int,
-    >,
-    pub set_config: Option<
-        unsafe extern "C" fn(*mut DB_SITE, u_int32_t, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub remove: Option<unsafe extern "C" fn(*mut DB_SITE) -> ::core::ffi::c_int>,
-    pub close: Option<unsafe extern "C" fn(*mut DB_SITE) -> ::core::ffi::c_int>,
+    pub get_address: php_zend_layout::OptExternFn3<*mut DB_SITE, *mut *const ::core::ffi::c_char, *mut u_int, ::core::ffi::c_int>,
+    pub get_config: php_zend_layout::OptExternFn3<*mut DB_SITE, u_int32_t, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_eid: php_zend_layout::OptExternFn2<*mut DB_SITE, *mut ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub set_config: php_zend_layout::OptExternFn3<*mut DB_SITE, u_int32_t, u_int32_t, ::core::ffi::c_int>,
+    pub remove: php_zend_layout::OptExternFn1<*mut DB_SITE, ::core::ffi::c_int>,
+    pub close: php_zend_layout::OptExternFn1<*mut DB_SITE, ::core::ffi::c_int>,
 }
 pub type DB_CHANNEL = __db_channel;
 #[derive(Copy, Clone)]
@@ -2915,30 +1151,10 @@ pub struct __db_channel {
     pub channel: *mut CHANNEL,
     pub eid: ::core::ffi::c_int,
     pub timeout: db_timeout_t,
-    pub close: Option<
-        unsafe extern "C" fn(*mut DB_CHANNEL, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub send_msg: Option<
-        unsafe extern "C" fn(
-            *mut DB_CHANNEL,
-            *mut DBT,
-            u_int32_t,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub send_request: Option<
-        unsafe extern "C" fn(
-            *mut DB_CHANNEL,
-            *mut DBT,
-            u_int32_t,
-            *mut DBT,
-            db_timeout_t,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_timeout: Option<
-        unsafe extern "C" fn(*mut DB_CHANNEL, db_timeout_t) -> ::core::ffi::c_int,
-    >,
+    pub close: php_zend_layout::OptExternFn2<*mut DB_CHANNEL, u_int32_t, ::core::ffi::c_int>,
+    pub send_msg: php_zend_layout::OptExternFn4<*mut DB_CHANNEL, *mut DBT, u_int32_t, u_int32_t, ::core::ffi::c_int>,
+    pub send_request: php_zend_layout::OptExternFn6<*mut DB_CHANNEL, *mut DBT, u_int32_t, *mut DBT, db_timeout_t, u_int32_t, ::core::ffi::c_int>,
+    pub set_timeout: php_zend_layout::OptExternFn2<*mut DB_CHANNEL, db_timeout_t, ::core::ffi::c_int>,
 }
 pub type CHANNEL = __channel;
 pub type DB_REP_STAT = __db_rep_stat;
@@ -3110,105 +1326,28 @@ pub struct __db_mpoolfile {
     pub addr: *mut ::core::ffi::c_void,
     pub len: size_t,
     pub config_flags: u_int32_t,
-    pub close: Option<
-        unsafe extern "C" fn(*mut DB_MPOOLFILE, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub get: Option<
-        unsafe extern "C" fn(
-            *mut DB_MPOOLFILE,
-            *mut db_pgno_t,
-            *mut DB_TXN,
-            u_int32_t,
-            *mut ::core::ffi::c_void,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_clear_len: Option<
-        unsafe extern "C" fn(*mut DB_MPOOLFILE, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub get_fileid: Option<
-        unsafe extern "C" fn(*mut DB_MPOOLFILE, *mut u_int8_t) -> ::core::ffi::c_int,
-    >,
-    pub get_flags: Option<
-        unsafe extern "C" fn(*mut DB_MPOOLFILE, *mut u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub get_ftype: Option<
-        unsafe extern "C" fn(
-            *mut DB_MPOOLFILE,
-            *mut ::core::ffi::c_int,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_last_pgno: Option<
-        unsafe extern "C" fn(*mut DB_MPOOLFILE, *mut db_pgno_t) -> ::core::ffi::c_int,
-    >,
-    pub get_lsn_offset: Option<
-        unsafe extern "C" fn(*mut DB_MPOOLFILE, *mut int32_t) -> ::core::ffi::c_int,
-    >,
-    pub get_maxsize: Option<
-        unsafe extern "C" fn(
-            *mut DB_MPOOLFILE,
-            *mut u_int32_t,
-            *mut u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub get_pgcookie: Option<
-        unsafe extern "C" fn(*mut DB_MPOOLFILE, *mut DBT) -> ::core::ffi::c_int,
-    >,
-    pub get_priority: Option<
-        unsafe extern "C" fn(
-            *mut DB_MPOOLFILE,
-            *mut DB_CACHE_PRIORITY,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub open: Option<
-        unsafe extern "C" fn(
-            *mut DB_MPOOLFILE,
-            *const ::core::ffi::c_char,
-            u_int32_t,
-            ::core::ffi::c_int,
-            size_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub put: Option<
-        unsafe extern "C" fn(
-            *mut DB_MPOOLFILE,
-            *mut ::core::ffi::c_void,
-            DB_CACHE_PRIORITY,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_clear_len: Option<
-        unsafe extern "C" fn(*mut DB_MPOOLFILE, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub set_fileid: Option<
-        unsafe extern "C" fn(*mut DB_MPOOLFILE, *mut u_int8_t) -> ::core::ffi::c_int,
-    >,
-    pub set_flags: Option<
-        unsafe extern "C" fn(
-            *mut DB_MPOOLFILE,
-            u_int32_t,
-            ::core::ffi::c_int,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_ftype: Option<
-        unsafe extern "C" fn(*mut DB_MPOOLFILE, ::core::ffi::c_int) -> ::core::ffi::c_int,
-    >,
-    pub set_lsn_offset: Option<
-        unsafe extern "C" fn(*mut DB_MPOOLFILE, int32_t) -> ::core::ffi::c_int,
-    >,
-    pub set_maxsize: Option<
-        unsafe extern "C" fn(
-            *mut DB_MPOOLFILE,
-            u_int32_t,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub set_pgcookie: Option<
-        unsafe extern "C" fn(*mut DB_MPOOLFILE, *mut DBT) -> ::core::ffi::c_int,
-    >,
-    pub set_priority: Option<
-        unsafe extern "C" fn(*mut DB_MPOOLFILE, DB_CACHE_PRIORITY) -> ::core::ffi::c_int,
-    >,
-    pub sync: Option<unsafe extern "C" fn(*mut DB_MPOOLFILE) -> ::core::ffi::c_int>,
+    pub close: php_zend_layout::OptExternFn2<*mut DB_MPOOLFILE, u_int32_t, ::core::ffi::c_int>,
+    pub get: php_zend_layout::OptExternFn5<*mut DB_MPOOLFILE, *mut db_pgno_t, *mut DB_TXN, u_int32_t, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
+    pub get_clear_len: php_zend_layout::OptExternFn2<*mut DB_MPOOLFILE, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_fileid: php_zend_layout::OptExternFn2<*mut DB_MPOOLFILE, *mut u_int8_t, ::core::ffi::c_int>,
+    pub get_flags: php_zend_layout::OptExternFn2<*mut DB_MPOOLFILE, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_ftype: php_zend_layout::OptExternFn2<*mut DB_MPOOLFILE, *mut ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub get_last_pgno: php_zend_layout::OptExternFn2<*mut DB_MPOOLFILE, *mut db_pgno_t, ::core::ffi::c_int>,
+    pub get_lsn_offset: php_zend_layout::OptExternFn2<*mut DB_MPOOLFILE, *mut int32_t, ::core::ffi::c_int>,
+    pub get_maxsize: php_zend_layout::OptExternFn3<*mut DB_MPOOLFILE, *mut u_int32_t, *mut u_int32_t, ::core::ffi::c_int>,
+    pub get_pgcookie: php_zend_layout::OptExternFn2<*mut DB_MPOOLFILE, *mut DBT, ::core::ffi::c_int>,
+    pub get_priority: php_zend_layout::OptExternFn2<*mut DB_MPOOLFILE, *mut DB_CACHE_PRIORITY, ::core::ffi::c_int>,
+    pub open: php_zend_layout::OptExternFn5<*mut DB_MPOOLFILE, *const ::core::ffi::c_char, u_int32_t, ::core::ffi::c_int, size_t, ::core::ffi::c_int>,
+    pub put: php_zend_layout::OptExternFn4<*mut DB_MPOOLFILE, *mut ::core::ffi::c_void, DB_CACHE_PRIORITY, u_int32_t, ::core::ffi::c_int>,
+    pub set_clear_len: php_zend_layout::OptExternFn2<*mut DB_MPOOLFILE, u_int32_t, ::core::ffi::c_int>,
+    pub set_fileid: php_zend_layout::OptExternFn2<*mut DB_MPOOLFILE, *mut u_int8_t, ::core::ffi::c_int>,
+    pub set_flags: php_zend_layout::OptExternFn3<*mut DB_MPOOLFILE, u_int32_t, ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub set_ftype: php_zend_layout::OptExternFn2<*mut DB_MPOOLFILE, ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub set_lsn_offset: php_zend_layout::OptExternFn2<*mut DB_MPOOLFILE, int32_t, ::core::ffi::c_int>,
+    pub set_maxsize: php_zend_layout::OptExternFn3<*mut DB_MPOOLFILE, u_int32_t, u_int32_t, ::core::ffi::c_int>,
+    pub set_pgcookie: php_zend_layout::OptExternFn2<*mut DB_MPOOLFILE, *mut DBT, ::core::ffi::c_int>,
+    pub set_priority: php_zend_layout::OptExternFn2<*mut DB_MPOOLFILE, DB_CACHE_PRIORITY, ::core::ffi::c_int>,
+    pub sync: php_zend_layout::OptExternFn1<*mut DB_MPOOLFILE, ::core::ffi::c_int>,
     pub flags: u_int32_t,
 }
 pub type MPOOLFILE = __mpoolfile;
@@ -3301,24 +1440,9 @@ pub struct __db_log_cursor {
     pub bp_rlen: u_int32_t,
     pub bp_lsn: DB_LSN,
     pub bp_maxrec: u_int32_t,
-    pub close: Option<
-        unsafe extern "C" fn(*mut DB_LOGC, u_int32_t) -> ::core::ffi::c_int,
-    >,
-    pub get: Option<
-        unsafe extern "C" fn(
-            *mut DB_LOGC,
-            *mut DB_LSN,
-            *mut DBT,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub version: Option<
-        unsafe extern "C" fn(
-            *mut DB_LOGC,
-            *mut u_int32_t,
-            u_int32_t,
-        ) -> ::core::ffi::c_int,
-    >,
+    pub close: php_zend_layout::OptExternFn2<*mut DB_LOGC, u_int32_t, ::core::ffi::c_int>,
+    pub get: php_zend_layout::OptExternFn4<*mut DB_LOGC, *mut DB_LSN, *mut DBT, u_int32_t, ::core::ffi::c_int>,
+    pub version: php_zend_layout::OptExternFn3<*mut DB_LOGC, *mut u_int32_t, u_int32_t, ::core::ffi::c_int>,
     pub flags: u_int32_t,
 }
 pub type DB_LOCKREQ = __db_lockreq;

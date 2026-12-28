@@ -820,9 +820,9 @@ pub struct _zend_extension {
     pub fcall_end_handler: fcall_end_handler_func_t,
     pub op_array_ctor: op_array_ctor_func_t,
     pub op_array_dtor: op_array_dtor_func_t,
-    pub api_no_check: Option<unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int>,
+    pub api_no_check: php_zend_layout::OptExternFn1<::core::ffi::c_int, ::core::ffi::c_int>,
     pub build_id_check:
-        Option<unsafe extern "C" fn(*const ::core::ffi::c_char) -> ::core::ffi::c_int>,
+        php_zend_layout::OptExternFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,
     pub op_array_persist_calc: op_array_persist_calc_func_t,
     pub op_array_persist: op_array_persist_func_t,
     pub reserved5: *mut ::core::ffi::c_void,

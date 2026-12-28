@@ -494,17 +494,9 @@ unsafe extern "C" fn php_base64_decode_impl(
     }
 }
 #[no_mangle]
-pub static mut php_base64_encode_ptr: Option<
-    unsafe extern "C" fn(
-        *const ::core::ffi::c_uchar,
-        size_t,
-        zend_long,
-    ) -> *mut zend_string,
-> = None;
+pub static mut php_base64_encode_ptr: php_zend_layout::OptExternFn3<*const ::core::ffi::c_uchar, size_t, zend_long, *mut zend_string> = None;
 #[no_mangle]
-pub static mut php_base64_decode_ex_ptr: Option<
-    unsafe extern "C" fn(*const ::core::ffi::c_uchar, size_t, bool) -> *mut zend_string,
-> = None;
+pub static mut php_base64_decode_ex_ptr: php_zend_layout::OptExternFn3<*const ::core::ffi::c_uchar, size_t, bool, *mut zend_string> = None;
 // The AVX512 (+VBMI) encode/decode entry points could not be
 // translated (c2rust: "Unsupported vector default initializer"),
 // but `zm_startup_base64_intrin` dispatches to them on AVX512

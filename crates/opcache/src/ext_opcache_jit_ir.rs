@@ -779,7 +779,7 @@ pub struct ir_proto_t {
 pub type ir_regs = [i8; 4];
 
 pub type ir_snapshot_create_t =
-    Option<unsafe extern "C" fn(ctx: *mut ir_ctx, addr: ir_ref)>;
+    php_zend_layout::OptExternFn2<*mut ir_ctx, ir_ref, ()>;
 
 // Live info (ir_private.h:1197-1293).
 pub type ir_live_pos = ir_ref;

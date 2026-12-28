@@ -115,7 +115,7 @@ extern "C" {
     fn zend_llist_apply(l: *mut zend_llist, func: llist_apply_func_t);
     fn zend_llist_apply_with_del(
         l: *mut zend_llist,
-        func: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ::core::ffi::c_int>,
+        func: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ::core::ffi::c_int>,
     );
     fn zend_llist_apply_with_argument(
         l: *mut zend_llist,
@@ -350,9 +350,9 @@ pub struct _zend_extension {
     pub fcall_end_handler: fcall_end_handler_func_t,
     pub op_array_ctor: op_array_ctor_func_t,
     pub op_array_dtor: op_array_dtor_func_t,
-    pub api_no_check: Option<unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int>,
+    pub api_no_check: php_zend_layout::OptExternFn1<::core::ffi::c_int, ::core::ffi::c_int>,
     pub build_id_check:
-        Option<unsafe extern "C" fn(*const ::core::ffi::c_char) -> ::core::ffi::c_int>,
+        php_zend_layout::OptExternFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,
     pub op_array_persist_calc: op_array_persist_calc_func_t,
     pub op_array_persist: op_array_persist_func_t,
     pub reserved5: *mut ::core::ffi::c_void,
@@ -614,7 +614,7 @@ pub unsafe extern "C" fn zend_startup_extensions_mechanism() {
         &raw mut zend_extensions,
         ::core::mem::size_of::<zend_extension>() as size_t,
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_extension) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_extension, ()>,
             llist_dtor_func_t,
         >(Some(
             zend_extension_dtor,
@@ -630,8 +630,8 @@ pub unsafe extern "C" fn zend_startup_extensions() {
     zend_llist_apply_with_del(
         &raw mut zend_extensions,
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_extension) -> ::core::ffi::c_int>,
-            Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ::core::ffi::c_int>,
+            php_zend_layout::OptExternFn1<*mut zend_extension, ::core::ffi::c_int>,
+            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ::core::ffi::c_int>,
         >(Some(
             zend_extension_startup
                ,
@@ -643,7 +643,7 @@ pub unsafe extern "C" fn zend_shutdown_extensions() {
     zend_llist_apply(
         &raw mut zend_extensions,
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_extension) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_extension, ()>,
             llist_apply_func_t,
         >(Some(
             zend_extension_shutdown,
@@ -1088,12 +1088,7 @@ pub unsafe extern "C" fn zend_extensions_op_array_persist_calc(
         zend_llist_apply_with_argument(
             &raw mut zend_extensions,
             ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut zend_extension,
-                        *mut zend_extension_persist_data,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn2<*mut zend_extension, *mut zend_extension_persist_data, ()>,
                 llist_apply_with_arg_func_t,
             >(Some(
                 zend_extension_op_array_persist_calc_handler
@@ -1122,12 +1117,7 @@ pub unsafe extern "C" fn zend_extensions_op_array_persist(
         zend_llist_apply_with_argument(
             &raw mut zend_extensions,
             ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut zend_extension,
-                        *mut zend_extension_persist_data,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn2<*mut zend_extension, *mut zend_extension_persist_data, ()>,
                 llist_apply_with_arg_func_t,
             >(Some(
                 zend_extension_op_array_persist_handler

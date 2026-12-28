@@ -505,7 +505,7 @@ pub unsafe extern "C" fn php_load_extension(
     let mut handle: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     let mut libpath: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut module_entry: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
-    let mut get_module: Option<unsafe extern "C" fn() -> *mut zend_module_entry> = None;
+    let mut get_module: php_zend_layout::OptExternFn0<*mut zend_module_entry> = None;
     let mut error_type: ::core::ffi::c_int = 0;
     let mut slash_suffix: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut extension_dir: *mut ::core::ffi::c_char =
@@ -612,7 +612,7 @@ pub unsafe extern "C" fn php_load_extension(
     _efree(libpath as *mut ::core::ffi::c_void);
     get_module = ::core::mem::transmute::<
         *mut ::core::ffi::c_void,
-        Option<unsafe extern "C" fn() -> *mut zend_module_entry>,
+        php_zend_layout::OptExternFn0<*mut zend_module_entry>,
     >(dlsym(
         handle,
         b"get_module\0" as *const u8 as *const ::core::ffi::c_char,
@@ -620,7 +620,7 @@ pub unsafe extern "C" fn php_load_extension(
     if get_module.is_none() {
         get_module = ::core::mem::transmute::<
             *mut ::core::ffi::c_void,
-            Option<unsafe extern "C" fn() -> *mut zend_module_entry>,
+            php_zend_layout::OptExternFn0<*mut zend_module_entry>,
         >(dlsym(
             handle,
             b"_get_module\0" as *const u8 as *const ::core::ffi::c_char,

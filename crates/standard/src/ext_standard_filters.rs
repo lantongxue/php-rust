@@ -381,17 +381,9 @@ pub struct _php_conv {
     pub convert_op: php_conv_convert_func,
     pub dtor: php_conv_dtor_func,
 }
-pub type php_conv_dtor_func = Option<unsafe extern "C" fn(*mut php_conv) -> ()>;
+pub type php_conv_dtor_func = php_zend_layout::OptExternFn1<*mut php_conv, ()>;
 pub type php_conv = _php_conv;
-pub type php_conv_convert_func = Option<
-    unsafe extern "C" fn(
-        *mut php_conv,
-        *mut *const ::core::ffi::c_char,
-        *mut size_t,
-        *mut *mut ::core::ffi::c_char,
-        *mut size_t,
-    ) -> php_conv_err_t,
->;
+pub type php_conv_convert_func = php_zend_layout::OptExternFn5<*mut php_conv, *mut *const ::core::ffi::c_char, *mut size_t, *mut *mut ::core::ffi::c_char, *mut size_t, php_conv_err_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _php_conv_base64_encode {
@@ -951,22 +943,14 @@ unsafe extern "C" fn php_conv_base64_encode_ctor(
     mut persistent: bool,
 ) -> php_conv_err_t {
     (*inst)._super.convert_op = ::core::mem::transmute::<
-        Option<
-            unsafe extern "C" fn(
-                *mut php_conv_base64_encode,
-                *mut *const ::core::ffi::c_char,
-                *mut size_t,
-                *mut *mut ::core::ffi::c_char,
-                *mut size_t,
-            ) -> php_conv_err_t,
-        >,
+        php_zend_layout::OptExternFn5<*mut php_conv_base64_encode, *mut *const ::core::ffi::c_char, *mut size_t, *mut *mut ::core::ffi::c_char, *mut size_t, php_conv_err_t>,
         php_conv_convert_func,
     >(Some(
         php_conv_base64_encode_convert
            ,
     ));
     (*inst)._super.dtor = ::core::mem::transmute::<
-        Option<unsafe extern "C" fn(*mut php_conv_base64_encode) -> ()>,
+        php_zend_layout::OptExternFn1<*mut php_conv_base64_encode, ()>,
         php_conv_dtor_func,
     >(Some(
         php_conv_base64_encode_dtor,
@@ -1608,22 +1592,14 @@ static mut b64_tbl_dec: [::core::ffi::c_uint; 256] = [
 ];
 unsafe extern "C" fn php_conv_base64_decode_ctor(mut inst: *mut php_conv_base64_decode) {
     (*inst)._super.convert_op = ::core::mem::transmute::<
-        Option<
-            unsafe extern "C" fn(
-                *mut php_conv_base64_decode,
-                *mut *const ::core::ffi::c_char,
-                *mut size_t,
-                *mut *mut ::core::ffi::c_char,
-                *mut size_t,
-            ) -> php_conv_err_t,
-        >,
+        php_zend_layout::OptExternFn5<*mut php_conv_base64_decode, *mut *const ::core::ffi::c_char, *mut size_t, *mut *mut ::core::ffi::c_char, *mut size_t, php_conv_err_t>,
         php_conv_convert_func,
     >(Some(
         php_conv_base64_decode_convert
            ,
     ));
     (*inst)._super.dtor = ::core::mem::transmute::<
-        Option<unsafe extern "C" fn(*mut php_conv_base64_decode) -> ()>,
+        php_zend_layout::OptExternFn1<*mut php_conv_base64_decode, ()>,
         php_conv_dtor_func,
     >(Some(
         php_conv_base64_decode_dtor,

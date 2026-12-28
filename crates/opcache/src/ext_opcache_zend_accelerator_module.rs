@@ -36,7 +36,7 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static mut zend_resolve_path:
-        Option<unsafe extern "C" fn(*mut zend_string) -> *mut zend_string>;
+        php_zend_layout::OptExternFn1<*mut zend_string, *mut zend_string>;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn destroy_op_array(op_array: *mut zend_op_array);
     static mut module_registry: HashTable;

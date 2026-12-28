@@ -666,26 +666,20 @@ unsafe extern "C" fn run_static_initializers() {
             c2rust_padding: [0; 7],
             algo: b"haval128,3\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> ()>,
+                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_3HAVAL128Init,
             )),
             hash_update: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut PHP_HAVAL_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_HAVALUpdate
                    ,
             )),
             hash_final: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> ()>,
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_HAVAL128Final
@@ -718,26 +712,20 @@ unsafe extern "C" fn run_static_initializers() {
             c2rust_padding: [0; 7],
             algo: b"haval160,3\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> ()>,
+                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_3HAVAL160Init,
             )),
             hash_update: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut PHP_HAVAL_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_HAVALUpdate
                    ,
             )),
             hash_final: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> ()>,
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_HAVAL160Final
@@ -770,26 +758,20 @@ unsafe extern "C" fn run_static_initializers() {
             c2rust_padding: [0; 7],
             algo: b"haval192,3\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> ()>,
+                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_3HAVAL192Init,
             )),
             hash_update: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut PHP_HAVAL_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_HAVALUpdate
                    ,
             )),
             hash_final: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> ()>,
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_HAVAL192Final
@@ -822,26 +804,20 @@ unsafe extern "C" fn run_static_initializers() {
             c2rust_padding: [0; 7],
             algo: b"haval224,3\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> ()>,
+                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_3HAVAL224Init,
             )),
             hash_update: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut PHP_HAVAL_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_HAVALUpdate
                    ,
             )),
             hash_final: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> ()>,
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_HAVAL224Final
@@ -874,26 +850,20 @@ unsafe extern "C" fn run_static_initializers() {
             c2rust_padding: [0; 7],
             algo: b"haval256,3\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> ()>,
+                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_3HAVAL256Init,
             )),
             hash_update: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut PHP_HAVAL_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_HAVALUpdate
                    ,
             )),
             hash_final: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> ()>,
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_HAVAL256Final
@@ -926,26 +896,20 @@ unsafe extern "C" fn run_static_initializers() {
             c2rust_padding: [0; 7],
             algo: b"haval128,4\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> ()>,
+                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_4HAVAL128Init,
             )),
             hash_update: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut PHP_HAVAL_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_HAVALUpdate
                    ,
             )),
             hash_final: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> ()>,
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_HAVAL128Final
@@ -978,26 +942,20 @@ unsafe extern "C" fn run_static_initializers() {
             c2rust_padding: [0; 7],
             algo: b"haval160,4\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> ()>,
+                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_4HAVAL160Init,
             )),
             hash_update: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut PHP_HAVAL_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_HAVALUpdate
                    ,
             )),
             hash_final: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> ()>,
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_HAVAL160Final
@@ -1030,26 +988,20 @@ unsafe extern "C" fn run_static_initializers() {
             c2rust_padding: [0; 7],
             algo: b"haval192,4\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> ()>,
+                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_4HAVAL192Init,
             )),
             hash_update: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut PHP_HAVAL_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_HAVALUpdate
                    ,
             )),
             hash_final: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> ()>,
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_HAVAL192Final
@@ -1082,26 +1034,20 @@ unsafe extern "C" fn run_static_initializers() {
             c2rust_padding: [0; 7],
             algo: b"haval224,4\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> ()>,
+                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_4HAVAL224Init,
             )),
             hash_update: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut PHP_HAVAL_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_HAVALUpdate
                    ,
             )),
             hash_final: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> ()>,
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_HAVAL224Final
@@ -1134,26 +1080,20 @@ unsafe extern "C" fn run_static_initializers() {
             c2rust_padding: [0; 7],
             algo: b"haval256,4\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> ()>,
+                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_4HAVAL256Init,
             )),
             hash_update: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut PHP_HAVAL_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_HAVALUpdate
                    ,
             )),
             hash_final: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> ()>,
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_HAVAL256Final
@@ -1186,26 +1126,20 @@ unsafe extern "C" fn run_static_initializers() {
             c2rust_padding: [0; 7],
             algo: b"haval128,5\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> ()>,
+                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_5HAVAL128Init,
             )),
             hash_update: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut PHP_HAVAL_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_HAVALUpdate
                    ,
             )),
             hash_final: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> ()>,
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_HAVAL128Final
@@ -1238,26 +1172,20 @@ unsafe extern "C" fn run_static_initializers() {
             c2rust_padding: [0; 7],
             algo: b"haval160,5\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> ()>,
+                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_5HAVAL160Init,
             )),
             hash_update: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut PHP_HAVAL_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_HAVALUpdate
                    ,
             )),
             hash_final: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> ()>,
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_HAVAL160Final
@@ -1290,26 +1218,20 @@ unsafe extern "C" fn run_static_initializers() {
             c2rust_padding: [0; 7],
             algo: b"haval192,5\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> ()>,
+                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_5HAVAL192Init,
             )),
             hash_update: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut PHP_HAVAL_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_HAVALUpdate
                    ,
             )),
             hash_final: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> ()>,
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_HAVAL192Final
@@ -1342,26 +1264,20 @@ unsafe extern "C" fn run_static_initializers() {
             c2rust_padding: [0; 7],
             algo: b"haval224,5\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> ()>,
+                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_5HAVAL224Init,
             )),
             hash_update: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut PHP_HAVAL_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_HAVALUpdate
                    ,
             )),
             hash_final: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> ()>,
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_HAVAL224Final
@@ -1394,26 +1310,20 @@ unsafe extern "C" fn run_static_initializers() {
             c2rust_padding: [0; 7],
             algo: b"haval256,5\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut PHP_HAVAL_CTX, *mut HashTable) -> ()>,
+                php_zend_layout::OptExternFn2<*mut PHP_HAVAL_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_5HAVAL256Init,
             )),
             hash_update: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut PHP_HAVAL_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn3<*mut PHP_HAVAL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_HAVALUpdate
                    ,
             )),
             hash_final: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX) -> ()>,
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_HAVAL_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_HAVAL256Final

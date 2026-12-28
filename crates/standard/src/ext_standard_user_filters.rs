@@ -2237,7 +2237,7 @@ pub unsafe extern "C" fn zif_stream_filter_register(
         _zend_hash_init(
             basic_globals.user_filter_map,
             8 as uint32_t,
-            ::core::mem::transmute::<Option<unsafe extern "C" fn(*mut zval) -> ()>, dtor_func_t>(
+            ::core::mem::transmute::<php_zend_layout::OptExternFn1<*mut zval, ()>, dtor_func_t>(
                 Some(filter_item_dtor),
             ),
             false,

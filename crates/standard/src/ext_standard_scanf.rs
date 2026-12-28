@@ -281,13 +281,7 @@ pub type zend_object_clone_obj_with_t = php_zend_layout::NominalObjectCloneObjWi
 pub type zend_object_clone_obj_t = php_zend_layout::ZendObjectCloneObjT<zend_object>;
 pub type zend_object_dtor_obj_t = php_zend_layout::NominalObjectDtorObj;
 pub type zend_object_free_obj_t = php_zend_layout::NominalObjectFreeObj;
-pub type int_string_formater = Option<
-    unsafe extern "C" fn(
-        *const ::core::ffi::c_char,
-        *mut *mut ::core::ffi::c_char,
-        ::core::ffi::c_int,
-    ) -> zend_long,
->;
+pub type int_string_formater = php_zend_layout::OptExternFn3<*const ::core::ffi::c_char, *mut *mut ::core::ffi::c_char, ::core::ffi::c_int, zend_long>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct CharSet {
@@ -732,14 +726,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                             op = 'i' as i32 as ::core::ffi::c_char;
                             base = 10 as ::core::ffi::c_int;
                             fn_0 = ::core::mem::transmute::<
-                                Option<
-                                    unsafe extern "C" fn(
-                                        *const ::core::ffi::c_char,
-                                        *mut *mut ::core::ffi::c_char,
-                                        ::core::ffi::c_int,
-                                    )
-                                        -> ::core::ffi::c_longlong,
-                                >,
+                                php_zend_layout::OptExternFn3<*const ::core::ffi::c_char, *mut *mut ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_longlong>,
                                 int_string_formater,
                             >(Some(
                                 strtoll
@@ -750,14 +737,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                             op = 'i' as i32 as ::core::ffi::c_char;
                             base = 0 as ::core::ffi::c_int;
                             fn_0 = ::core::mem::transmute::<
-                                Option<
-                                    unsafe extern "C" fn(
-                                        *const ::core::ffi::c_char,
-                                        *mut *mut ::core::ffi::c_char,
-                                        ::core::ffi::c_int,
-                                    )
-                                        -> ::core::ffi::c_longlong,
-                                >,
+                                php_zend_layout::OptExternFn3<*const ::core::ffi::c_char, *mut *mut ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_longlong>,
                                 int_string_formater,
                             >(Some(
                                 strtoll
@@ -768,14 +748,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                             op = 'i' as i32 as ::core::ffi::c_char;
                             base = 8 as ::core::ffi::c_int;
                             fn_0 = ::core::mem::transmute::<
-                                Option<
-                                    unsafe extern "C" fn(
-                                        *const ::core::ffi::c_char,
-                                        *mut *mut ::core::ffi::c_char,
-                                        ::core::ffi::c_int,
-                                    )
-                                        -> ::core::ffi::c_longlong,
-                                >,
+                                php_zend_layout::OptExternFn3<*const ::core::ffi::c_char, *mut *mut ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_longlong>,
                                 int_string_formater,
                             >(Some(
                                 strtoll
@@ -786,14 +759,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                             op = 'i' as i32 as ::core::ffi::c_char;
                             base = 16 as ::core::ffi::c_int;
                             fn_0 = ::core::mem::transmute::<
-                                Option<
-                                    unsafe extern "C" fn(
-                                        *const ::core::ffi::c_char,
-                                        *mut *mut ::core::ffi::c_char,
-                                        ::core::ffi::c_int,
-                                    )
-                                        -> ::core::ffi::c_longlong,
-                                >,
+                                php_zend_layout::OptExternFn3<*const ::core::ffi::c_char, *mut *mut ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_longlong>,
                                 int_string_formater,
                             >(Some(
                                 strtoll
@@ -805,14 +771,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                             base = 10 as ::core::ffi::c_int;
                             flags |= SCAN_UNSIGNED;
                             fn_0 = ::core::mem::transmute::<
-                                Option<
-                                    unsafe extern "C" fn(
-                                        *const ::core::ffi::c_char,
-                                        *mut *mut ::core::ffi::c_char,
-                                        ::core::ffi::c_int,
-                                    )
-                                        -> ::core::ffi::c_ulonglong,
-                                >,
+                                php_zend_layout::OptExternFn3<*const ::core::ffi::c_char, *mut *mut ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_ulonglong>,
                                 int_string_formater,
                             >(Some(
                                 strtoull

@@ -273,7 +273,7 @@ pub struct _func_info_t {
     pub info_func: info_func_t,
 }
 pub type info_func_t =
-    Option<unsafe extern "C" fn(*const zend_call_info, *const zend_ssa) -> uint32_t>;
+    php_zend_layout::OptExternFn2<*const zend_call_info, *const zend_ssa, uint32_t>;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

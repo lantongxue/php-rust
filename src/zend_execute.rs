@@ -110,10 +110,10 @@ extern "C" {
         ...
     ) -> *mut zend_string;
     static mut zend_write: zend_write_func_t;
-    static mut zend_ticks_function: Option<unsafe extern "C" fn(::core::ffi::c_int) -> ()>;
-    static mut zend_interrupt_function: Option<unsafe extern "C" fn(*mut zend_execute_data) -> ()>;
+    static mut zend_ticks_function: php_zend_layout::OptExternFn1<::core::ffi::c_int, ()>;
+    static mut zend_interrupt_function: php_zend_layout::OptExternFn1<*mut zend_execute_data, ()>;
     static mut zend_resolve_path:
-        Option<unsafe extern "C" fn(*mut zend_string) -> *mut zend_string>;
+        php_zend_layout::OptExternFn1<*mut zend_string, *mut zend_string>;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_error_noreturn(
         type_0: ::core::ffi::c_int,
@@ -135,16 +135,8 @@ extern "C" {
     static mut zend_standard_class_def: *mut zend_class_entry;
     fn zend_message_dispatcher(message: zend_long, data: *const ::core::ffi::c_void);
     fn zend_visibility_string(fn_flags: uint32_t) -> *mut ::core::ffi::c_char;
-    static mut zend_compile_file: Option<
-        unsafe extern "C" fn(*mut zend_file_handle, ::core::ffi::c_int) -> *mut zend_op_array,
-    >;
-    static mut zend_compile_string: Option<
-        unsafe extern "C" fn(
-            *mut zend_string,
-            *const ::core::ffi::c_char,
-            zend_compile_position,
-        ) -> *mut zend_op_array,
-    >;
+    static mut zend_compile_file: php_zend_layout::OptExternFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
+    static mut zend_compile_string: php_zend_layout::OptExternFn3<*mut zend_string, *const ::core::ffi::c_char, zend_compile_position, *mut zend_op_array>;
     fn zend_bind_class_in_slot(
         class_table_slot: *mut zval,
         lcname: *mut zval,
@@ -411,9 +403,9 @@ extern "C" {
     fn zendi_smart_streq(s1: *mut zend_string, s2: *mut zend_string) -> bool;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
-    static mut zend_execute_ex: Option<unsafe extern "C" fn(*mut zend_execute_data) -> ()>;
+    static mut zend_execute_ex: php_zend_layout::OptExternFn1<*mut zend_execute_data, ()>;
     static mut zend_execute_internal:
-        Option<unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> ()>;
+        php_zend_layout::OptExternFn2<*mut zend_execute_data, *mut zval, ()>;
     fn zend_lookup_class_ex(
         name: *mut zend_string,
         lcname: *mut zend_string,
@@ -674,7 +666,7 @@ pub type _zend_op = php_zend_layout::NominalVmOp;
 pub type znode_op = _znode_op;
 pub type _znode_op = php_zend_layout::ZnodeOp;
 pub type zend_vm_opcode_handler_t =
-    Option<unsafe extern "C" fn(*mut _zend_execute_data, *const _zend_op) -> *const _zend_op>;
+    php_zend_layout::OptExternFn2<*mut _zend_execute_data, *const _zend_op, *const _zend_op>;
 pub type _zend_module_dep = php_zend_layout::ZendModuleDep;
 pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 pub type zend_ini_entry_def = _zend_ini_entry_def;
@@ -909,13 +901,13 @@ pub type zend_strtod_bigint = _zend_strtod_bigint;
 pub type _zend_strtod_state = php_zend_layout::ZendStrtodState<zend_strtod_bigint>;
 pub type zend_strtod_state = _zend_strtod_state;
 pub type zend_vm_opcode_handler_func_t =
-    Option<unsafe extern "C" fn(*mut _zend_execute_data, *const _zend_op) -> *const _zend_op>;
-pub type zend_frameless_function_0 = Option<unsafe extern "C" fn(*mut zval) -> ()>;
-pub type zend_frameless_function_1 = Option<unsafe extern "C" fn(*mut zval, *mut zval) -> ()>;
+    php_zend_layout::OptExternFn2<*mut _zend_execute_data, *const _zend_op, *const _zend_op>;
+pub type zend_frameless_function_0 = php_zend_layout::OptExternFn1<*mut zval, ()>;
+pub type zend_frameless_function_1 = php_zend_layout::OptExternFn2<*mut zval, *mut zval, ()>;
 pub type zend_frameless_function_2 =
-    Option<unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> ()>;
+    php_zend_layout::OptExternFn3<*mut zval, *mut zval, *mut zval, ()>;
 pub type zend_frameless_function_3 =
-    Option<unsafe extern "C" fn(*mut zval, *mut zval, *mut zval, *mut zval) -> ()>;
+    php_zend_layout::OptExternFn4<*mut zval, *mut zval, *mut zval, *mut zval, ()>;
 pub type zend_jmp_fl_result = ::core::ffi::c_uint;
 pub const ZEND_JMP_FL_HIT: zend_jmp_fl_result = 2;
 pub const ZEND_JMP_FL_MISS: zend_jmp_fl_result = 1;
@@ -1015,9 +1007,9 @@ pub struct _zend_extension {
     pub fcall_end_handler: fcall_end_handler_func_t,
     pub op_array_ctor: op_array_ctor_func_t,
     pub op_array_dtor: op_array_dtor_func_t,
-    pub api_no_check: Option<unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int>,
+    pub api_no_check: php_zend_layout::OptExternFn1<::core::ffi::c_int, ::core::ffi::c_int>,
     pub build_id_check:
-        Option<unsafe extern "C" fn(*const ::core::ffi::c_char) -> ::core::ffi::c_int>,
+        php_zend_layout::OptExternFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,
     pub op_array_persist_calc: op_array_persist_calc_func_t,
     pub op_array_persist: op_array_persist_func_t,
     pub reserved5: *mut ::core::ffi::c_void,
@@ -12399,9 +12391,7 @@ pub unsafe extern "C" fn zend_free_extra_named_params(mut extra_named_params: *m
     zend_array_release(extra_named_params as *mut zend_array);
 }
 #[no_mangle]
-pub static mut zend_touch_vm_stack_data: Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
-> = None;
+pub static mut zend_touch_vm_stack_data: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()> = None;
 #[no_mangle]
 pub unsafe extern "C" fn zend_set_user_opcode_handler(
     mut opcode: zend_uchar,
@@ -19005,7 +18995,7 @@ unsafe extern "C" fn ZEND_EXT_STMT_SPEC_HANDLER(
         zend_llist_apply_with_argument(
             &raw mut zend_extensions,
             ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*const zend_extension, *mut zend_execute_data) -> ()>,
+                php_zend_layout::OptExternFn2<*const zend_extension, *mut zend_execute_data, ()>,
                 llist_apply_with_arg_func_t,
             >(Some(
                 zend_extension_statement_handler
@@ -19030,7 +19020,7 @@ unsafe extern "C" fn ZEND_EXT_FCALL_BEGIN_SPEC_HANDLER(
         zend_llist_apply_with_argument(
             &raw mut zend_extensions,
             ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*const zend_extension, *mut zend_execute_data) -> ()>,
+                php_zend_layout::OptExternFn2<*const zend_extension, *mut zend_execute_data, ()>,
                 llist_apply_with_arg_func_t,
             >(Some(
                 zend_extension_fcall_begin_handler
@@ -19055,7 +19045,7 @@ unsafe extern "C" fn ZEND_EXT_FCALL_END_SPEC_HANDLER(
         zend_llist_apply_with_argument(
             &raw mut zend_extensions,
             ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*const zend_extension, *mut zend_execute_data) -> ()>,
+                php_zend_layout::OptExternFn2<*const zend_extension, *mut zend_execute_data, ()>,
                 llist_apply_with_arg_func_t,
             >(Some(
                 zend_extension_fcall_end_handler

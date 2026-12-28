@@ -708,42 +708,28 @@ unsafe extern "C" fn run_static_initializers() {
             c2rust_padding: [0; 7],
             algo: b"murmur3a\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut PHP_MURMUR3A_CTX, *mut HashTable) -> ()>,
+                php_zend_layout::OptExternFn2<*mut PHP_MURMUR3A_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_MURMUR3AInit
                    ,
             )),
             hash_update: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut PHP_MURMUR3A_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn3<*mut PHP_MURMUR3A_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_MURMUR3AUpdate
                    ,
             )),
             hash_final: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_MURMUR3A_CTX) -> (),
-                >,
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_MURMUR3A_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_MURMUR3AFinal
                    ,
             )),
             hash_copy: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *const php_hash_ops,
-                        *const PHP_MURMUR3A_CTX,
-                        *mut PHP_MURMUR3A_CTX,
-                    ) -> zend_result,
-                >,
+                php_zend_layout::OptExternFn3<*const php_hash_ops, *const PHP_MURMUR3A_CTX, *mut PHP_MURMUR3A_CTX, zend_result>,
                 php_hash_copy_func_t,
             >(Some(
                 PHP_MURMUR3ACopy
@@ -772,42 +758,28 @@ unsafe extern "C" fn run_static_initializers() {
             c2rust_padding: [0; 7],
             algo: b"murmur3c\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut PHP_MURMUR3C_CTX, *mut HashTable) -> ()>,
+                php_zend_layout::OptExternFn2<*mut PHP_MURMUR3C_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_MURMUR3CInit
                    ,
             )),
             hash_update: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut PHP_MURMUR3C_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn3<*mut PHP_MURMUR3C_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_MURMUR3CUpdate
                    ,
             )),
             hash_final: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_MURMUR3C_CTX) -> (),
-                >,
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_MURMUR3C_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_MURMUR3CFinal
                    ,
             )),
             hash_copy: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *const php_hash_ops,
-                        *const PHP_MURMUR3C_CTX,
-                        *mut PHP_MURMUR3C_CTX,
-                    ) -> zend_result,
-                >,
+                php_zend_layout::OptExternFn3<*const php_hash_ops, *const PHP_MURMUR3C_CTX, *mut PHP_MURMUR3C_CTX, zend_result>,
                 php_hash_copy_func_t,
             >(Some(
                 PHP_MURMUR3CCopy
@@ -836,42 +808,28 @@ unsafe extern "C" fn run_static_initializers() {
             c2rust_padding: [0; 7],
             algo: b"murmur3f\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut PHP_MURMUR3F_CTX, *mut HashTable) -> ()>,
+                php_zend_layout::OptExternFn2<*mut PHP_MURMUR3F_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_MURMUR3FInit
                    ,
             )),
             hash_update: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut PHP_MURMUR3F_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn3<*mut PHP_MURMUR3F_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_MURMUR3FUpdate
                    ,
             )),
             hash_final: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_MURMUR3F_CTX) -> (),
-                >,
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_MURMUR3F_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_MURMUR3FFinal
                    ,
             )),
             hash_copy: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *const php_hash_ops,
-                        *const PHP_MURMUR3F_CTX,
-                        *mut PHP_MURMUR3F_CTX,
-                    ) -> zend_result,
-                >,
+                php_zend_layout::OptExternFn3<*const php_hash_ops, *const PHP_MURMUR3F_CTX, *mut PHP_MURMUR3F_CTX, zend_result>,
                 php_hash_copy_func_t,
             >(Some(
                 PHP_MURMUR3FCopy

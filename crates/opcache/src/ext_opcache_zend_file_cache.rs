@@ -628,22 +628,13 @@ pub struct _zend_file_cache_metainfo {
     pub timestamp: accel_time_t,
     pub checksum: uint32_t,
 }
-pub type serialize_callback_t = Option<
-    unsafe extern "C" fn(
-        *mut zval,
-        *mut zend_persistent_script,
-        *mut zend_file_cache_metainfo,
-        *mut ::core::ffi::c_void,
-    ) -> (),
->;
+pub type serialize_callback_t = php_zend_layout::OptExternFn4<*mut zval, *mut zend_persistent_script, *mut zend_file_cache_metainfo, *mut ::core::ffi::c_void, ()>;
 pub type zend_jit_globals = _zend_jit_globals;
 pub type _zend_jit_globals = php_zend_layout::ZendJitGlobals<zend_sym_node, zend_jit_trace_rec, zend_jit_trace_stack_frame, zend_op>;
 pub type zend_jit_trace_stack_frame = _zend_jit_trace_stack_frame;
 pub type zend_jit_trace_rec = _zend_jit_trace_rec;
 pub type zend_sym_node = _sym_node;
-pub type unserialize_callback_t = Option<
-    unsafe extern "C" fn(*mut zval, *mut zend_persistent_script, *mut ::core::ffi::c_void) -> (),
->;
+pub type unserialize_callback_t = php_zend_layout::OptExternFn3<*mut zval, *mut zend_persistent_script, *mut ::core::ffi::c_void, ()>;
 pub type zend_smm_shared_globals = _zend_smm_shared_globals;
 pub type _zend_smm_shared_globals = php_zend_layout::ZendSmmSharedGlobals<zend_shared_segment, zend_shared_memory_state>;
 pub type zend_shared_memory_state = _zend_shared_memory_state;
@@ -2782,13 +2773,7 @@ unsafe extern "C" fn zend_file_cache_serialize_class(
     if (*ce).get_iterator.is_some() {
         (*ce).get_iterator = ::core::mem::transmute::<
             *mut ::core::ffi::c_void,
-            Option<
-                unsafe extern "C" fn(
-                    *mut zend_class_entry,
-                    *mut zval,
-                    ::core::ffi::c_int,
-                ) -> *mut zend_object_iterator,
-            >,
+            php_zend_layout::OptExternFn3<*mut zend_class_entry, *mut zval, ::core::ffi::c_int, *mut zend_object_iterator>,
         >(HOOKED_ITERATOR_PLACEHOLDER);
     }
 }

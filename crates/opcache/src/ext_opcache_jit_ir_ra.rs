@@ -368,9 +368,7 @@ pub struct ir_reg_alloc_data {
     pub handled: *mut *mut ir_live_interval,
 }
 
-pub type emit_copy_t = Option<
-    unsafe extern "C" fn(ctx: *mut ir_ctx, type_: u8, from: ir_ref, to: ir_ref, data: *mut c_void) -> c_int,
->;
+pub type emit_copy_t = php_zend_layout::OptExternFn5<*mut ir_ctx, u8, ir_ref, ir_ref, *mut c_void, c_int>;
 
 // Small accessors mirroring C array indexing.
 unsafe fn base(ctx: *const ir_ctx, ref_: ir_ref) -> *mut ir_insn {
@@ -707,7 +705,7 @@ struct ir_loader_layout {
     _pad: u32,
     _fns: [*mut c_void; 12],
     resolve_sym_name:
-        Option<unsafe extern "C" fn(*mut c_void, *const c_char, u32) -> *mut c_void>,
+        php_zend_layout::OptExternFn3<*mut c_void, *const c_char, u32, *mut c_void>,
 }
 pub const IR_RESOLVE_SYM_SILENT: u32 = 1 << 1;
 

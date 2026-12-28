@@ -221,12 +221,7 @@ extern "C" {
         namelist: *mut *mut *mut zend_string,
         flags: ::core::ffi::c_int,
         context: *mut php_stream_context,
-        compare: Option<
-            unsafe extern "C" fn(
-                *mut *const zend_string,
-                *mut *const zend_string,
-            ) -> ::core::ffi::c_int,
-        >,
+        compare: php_zend_layout::OptExternFn2<*mut *const zend_string, *mut *const zend_string, ::core::ffi::c_int>,
     ) -> ::core::ffi::c_int;
     fn php_check_open_basedir(path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn php_check_open_basedir_ex(
@@ -238,12 +233,7 @@ extern "C" {
     fn php_glob(
         _: *const ::core::ffi::c_char,
         _: ::core::ffi::c_int,
-        _: Option<
-            unsafe extern "C" fn(
-                *const ::core::ffi::c_char,
-                ::core::ffi::c_int,
-            ) -> ::core::ffi::c_int,
-        >,
+        _: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,
         _: *mut php_glob_t,
     ) -> ::core::ffi::c_int;
     fn php_globfree(_: *mut php_glob_t);
@@ -2121,19 +2111,9 @@ pub unsafe extern "C" fn zif_scandir(
             context,
             ::core::mem::transmute::<
                 *mut ::core::ffi::c_void,
-                Option<
-                    unsafe extern "C" fn(
-                        *mut *const zend_string,
-                        *mut *const zend_string,
-                    ) -> ::core::ffi::c_int,
-                >,
+                php_zend_layout::OptExternFn2<*mut *const zend_string, *mut *const zend_string, ::core::ffi::c_int>,
             >(::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut *const zend_string,
-                        *mut *const zend_string,
-                    ) -> ::core::ffi::c_int,
-                >,
+                php_zend_layout::OptExternFn2<*mut *const zend_string, *mut *const zend_string, ::core::ffi::c_int>,
                 *mut ::core::ffi::c_void,
             >(Some(
                 php_stream_dirent_alphasort
@@ -2156,19 +2136,9 @@ pub unsafe extern "C" fn zif_scandir(
             context,
             ::core::mem::transmute::<
                 *mut ::core::ffi::c_void,
-                Option<
-                    unsafe extern "C" fn(
-                        *mut *const zend_string,
-                        *mut *const zend_string,
-                    ) -> ::core::ffi::c_int,
-                >,
+                php_zend_layout::OptExternFn2<*mut *const zend_string, *mut *const zend_string, ::core::ffi::c_int>,
             >(::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut *const zend_string,
-                        *mut *const zend_string,
-                    ) -> ::core::ffi::c_int,
-                >,
+                php_zend_layout::OptExternFn2<*mut *const zend_string, *mut *const zend_string, ::core::ffi::c_int>,
                 *mut ::core::ffi::c_void,
             >(Some(
                 php_stream_dirent_alphasortr

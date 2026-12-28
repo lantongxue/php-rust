@@ -19136,7 +19136,7 @@ pub unsafe extern "C" fn zif_array_unique(
         ::core::mem::size_of::<bucketindex>() as size_t,
         ::core::mem::transmute::<bucket_compare_func_t, compare_func_t>(cmp),
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_void) -> ()>,
+            php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ()>,
             swap_func_t,
         >(Some(
             array_bucketindex_swap
@@ -19241,9 +19241,7 @@ unsafe extern "C" fn php_array_intersect_key(
     let mut argc: uint32_t = 0;
     let mut i: uint32_t = 0;
     let mut args: *mut zval = ::core::ptr::null_mut::<zval>();
-    let mut intersect_data_compare_func: Option<
-        unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    > = None;
+    let mut intersect_data_compare_func: php_zend_layout::OptExternFn2<*mut zval, *mut zval, ::core::ffi::c_int> = None;
     let mut ok: bool = false;
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut data: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -19898,7 +19896,7 @@ unsafe extern "C" fn php_array_intersect(
                             intersect_data_compare_func,
                         ),
                         ::core::mem::transmute::<
-                            Option<unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ()>,
+                            php_zend_layout::OptExternFn2<*mut Bucket, *mut Bucket, ()>,
                             swap_func_t,
                         >(Some(
                             zend_hash_bucket_swap
@@ -19914,7 +19912,7 @@ unsafe extern "C" fn php_array_intersect(
                             intersect_key_compare_func,
                         ),
                         ::core::mem::transmute::<
-                            Option<unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ()>,
+                            php_zend_layout::OptExternFn2<*mut Bucket, *mut Bucket, ()>,
                             swap_func_t,
                         >(Some(
                             zend_hash_bucket_swap
@@ -20215,9 +20213,7 @@ unsafe extern "C" fn php_array_diff_key(
     let mut argc: uint32_t = 0;
     let mut i: uint32_t = 0;
     let mut args: *mut zval = ::core::ptr::null_mut::<zval>();
-    let mut diff_data_compare_func: Option<
-        unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    > = None;
+    let mut diff_data_compare_func: php_zend_layout::OptExternFn2<*mut zval, *mut zval, ::core::ffi::c_int> = None;
     let mut ok: bool = false;
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut data: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -20879,7 +20875,7 @@ unsafe extern "C" fn php_array_diff(
                             diff_data_compare_func,
                         ),
                         ::core::mem::transmute::<
-                            Option<unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ()>,
+                            php_zend_layout::OptExternFn2<*mut Bucket, *mut Bucket, ()>,
                             swap_func_t,
                         >(Some(
                             zend_hash_bucket_swap
@@ -20895,7 +20891,7 @@ unsafe extern "C" fn php_array_diff(
                             diff_key_compare_func,
                         ),
                         ::core::mem::transmute::<
-                            Option<unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ()>,
+                            php_zend_layout::OptExternFn2<*mut Bucket, *mut Bucket, ()>,
                             swap_func_t,
                         >(Some(
                             zend_hash_bucket_swap
@@ -21843,7 +21839,7 @@ pub unsafe extern "C" fn zif_array_multisort(
                ,
         ),
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_void) -> ()>,
+            php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ()>,
             swap_func_t,
         >(Some(
             array_bucket_p_sawp

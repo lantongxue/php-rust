@@ -483,9 +483,9 @@ extern "C" {
         prop_name: *mut zend_string,
     );
     fn zend_vm_set_opcode_handler(opcode: *mut zend_op);
-    static mut zend_execute_ex: Option<unsafe extern "C" fn(*mut zend_execute_data) -> ()>;
+    static mut zend_execute_ex: php_zend_layout::OptExternFn1<*mut zend_execute_data, ()>;
     static mut zend_execute_internal:
-        Option<unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> ()>;
+        php_zend_layout::OptExternFn2<*mut zend_execute_data, *mut zval, ()>;
     fn execute_ex(execute_data: *mut zend_execute_data);
     fn zend_lookup_class_ex(
         name: *mut zend_string,
@@ -1908,17 +1908,9 @@ unsafe extern "C" fn zend_alloc_cache_slot() -> uint32_t {
     return zend_alloc_cache_slots(1 as ::core::ffi::c_uint);
 }
 #[no_mangle]
-pub static mut zend_compile_file: Option<
-    unsafe extern "C" fn(*mut zend_file_handle, ::core::ffi::c_int) -> *mut zend_op_array,
-> = None;
+pub static mut zend_compile_file: php_zend_layout::OptExternFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array> = None;
 #[no_mangle]
-pub static mut zend_compile_string: Option<
-    unsafe extern "C" fn(
-        *mut zend_string,
-        *const ::core::ffi::c_char,
-        zend_compile_position,
-    ) -> *mut zend_op_array,
-> = None;
+pub static mut zend_compile_string: php_zend_layout::OptExternFn3<*mut zend_string, *const ::core::ffi::c_char, zend_compile_position, *mut zend_op_array> = None;
 #[no_mangle]
 pub static mut compiler_globals: zend_compiler_globals = _zend_compiler_globals {
     loop_var_stack: _zend_stack {

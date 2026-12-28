@@ -126,21 +126,14 @@ unsafe extern "C" fn segment_type_size() -> size_t {
 pub static mut zend_alloc_posix_handlers: zend_shared_memory_handlers = unsafe {
     zend_shared_memory_handlers {
         create_segments: ::core::mem::transmute::<
-            Option<
-                unsafe extern "C" fn(
-                    size_t,
-                    *mut *mut *mut zend_shared_segment_posix,
-                    *mut ::core::ffi::c_int,
-                    *mut *const ::core::ffi::c_char,
-                ) -> ::core::ffi::c_int,
-            >,
+            php_zend_layout::OptExternFn4<size_t, *mut *mut *mut zend_shared_segment_posix, *mut ::core::ffi::c_int, *mut *const ::core::ffi::c_char, ::core::ffi::c_int>,
             create_segments_t,
         >(Some(
             create_segments
                ,
         )),
         detach_segment: ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_shared_segment_posix) -> ::core::ffi::c_int>,
+            php_zend_layout::OptExternFn1<*mut zend_shared_segment_posix, ::core::ffi::c_int>,
             detach_segment_t,
         >(Some(
             detach_segment

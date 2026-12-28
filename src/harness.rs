@@ -62,7 +62,7 @@ extern "C" {
     fn _zend_hash_init(
         ht: *mut bf::HashTable,
         nSize: u32,
-        pDestructor: Option<unsafe extern "C" fn(*mut bf::zval)>,
+        pDestructor: php_zend_layout::OptExternFn1<*mut bf::zval, ()>,
         persistent: bool,
     );
     fn zend_hash_destroy(ht: *mut bf::HashTable);
@@ -336,10 +336,10 @@ fn output_write(bytes: &[u8]) {
 #[repr(C)]
 pub struct CliShellCallbacks {
     pub cli_shell_write:
-        Option<unsafe extern "C" fn(*const c_char, usize) -> usize>,
+        php_zend_layout::OptExternFn2<*const c_char, usize, usize>,
     pub cli_shell_ub_write:
-        Option<unsafe extern "C" fn(*const c_char, usize) -> usize>,
-    pub cli_shell_run: Option<unsafe extern "C" fn() -> ::core::ffi::c_int>,
+        php_zend_layout::OptExternFn2<*const c_char, usize, usize>,
+    pub cli_shell_run: php_zend_layout::OptExternFn0<::core::ffi::c_int>,
 }
 
 pub static mut CLI_SHELL_CALLBACKS: CliShellCallbacks = CliShellCallbacks {

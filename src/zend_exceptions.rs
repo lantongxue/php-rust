@@ -57,14 +57,7 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> *mut zend_string;
-    static mut zend_error_cb: Option<
-        unsafe extern "C" fn(
-            ::core::ffi::c_int,
-            *mut zend_string,
-            uint32_t,
-            *mut zend_string,
-        ) -> (),
-    >;
+    static mut zend_error_cb: php_zend_layout::OptExternFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()>;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_error_noreturn(
         type_0: ::core::ffi::c_int,
@@ -998,7 +991,7 @@ static mut zend_ce_graceful_exit: zend_class_entry = _zend_class_entry {
     },
 };
 #[no_mangle]
-pub static mut zend_throw_exception_hook: Option<unsafe extern "C" fn(*mut zend_object) -> ()> =
+pub static mut zend_throw_exception_hook: php_zend_layout::OptExternFn1<*mut zend_object, ()> =
     None;
 static mut default_exception_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,

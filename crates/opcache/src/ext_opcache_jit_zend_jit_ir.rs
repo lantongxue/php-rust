@@ -461,7 +461,7 @@ pub fn rc_may_be_n(info: u32) -> bool {
     info & (MAY_BE_RCN | MAY_BE_REF) != 0
 }
 
-pub type zend_vm_opcode_handler_t = Option<unsafe extern "C" fn(*mut c_void) -> *mut c_void>;
+pub type zend_vm_opcode_handler_t = php_zend_layout::OptExternFn1<*mut c_void, *mut c_void>;
 
 extern "C" {
     fn zend_hash_index_lookup(ht: *mut HashTable, h: zend_ulong) -> *mut zval;
@@ -3100,7 +3100,7 @@ extern "C" {
     fn zend_get_opcode_handler_func(opline: *const zend_op) -> *const c_void;
     fn zend_timeout();
     fn zend_handle_delayed_oom();
-    static mut zend_interrupt_function: Option<unsafe extern "C" fn(*mut c_void)>;
+    static mut zend_interrupt_function: php_zend_layout::OptExternFn1<*mut c_void, ()>;
     fn zend_throw_error();
     static mut zend_ce_arithmetic_error: *mut c_void;
     static mut zend_ce_division_by_zero_error: *mut c_void;
@@ -4840,7 +4840,7 @@ pub const EG_UNINITIALIZED_ZVAL_OFFSET: usize = 0;
 
 extern "C" {
     fn execute_ex(execute_data: *mut c_void);
-    static mut zend_touch_vm_stack_data: Option<unsafe extern "C" fn(*mut c_void)>;
+    static mut zend_touch_vm_stack_data: php_zend_layout::OptExternFn1<*mut c_void, ()>;
     fn zend_cpu_supports(feature: c_int) -> c_int;
 }
 
@@ -4885,7 +4885,7 @@ pub struct zend_jit_unwind_arg {
 
 extern "C" {
     fn _Unwind_Backtrace(
-        trace: Option<unsafe extern "C" fn(*mut c_void, *mut c_void) -> c_int>,
+        trace: php_zend_layout::OptExternFn2<*mut c_void, *mut c_void, c_int>,
         arg: *mut c_void,
     ) -> c_int;
     fn _Unwind_GetCFA(ctx: *mut c_void) -> usize;
@@ -8368,8 +8368,7 @@ pub unsafe fn zend_jit_math(
 //   repr(C), sizeof 24). Range params are
 //   *mut zend_ssa_range as in C (non-const).
 // New type alias: binary_op_type =
-//   Option<unsafe extern "C" fn(*mut zval, *mut zval,
-//   *mut zval) -> c_int> (zend_compile.h:894;
+//   php_zend_layout::OptExternFn3<*mut zval, *mut zval, // *mut zval, c_int> (zend_compile.h:894;
 //   zend_result is c_int, ZEND_FASTCALL is empty on
 //   x86_64). New helper: zend_long_is_power_of_two
 //   (zend_jit_internal.h:747-750; distinct from the
@@ -8492,7 +8491,7 @@ pub struct zend_ssa_range {
 /// binary_op_type (zend_compile.h:894):
 /// zend_result (ZEND_FASTCALL *)(zval *, zval *, zval *).
 pub type binary_op_type =
-    Option<unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> c_int>;
+    php_zend_layout::OptExternFn3<*mut zval, *mut zval, *mut zval, c_int>;
 
 /// zend_long_is_power_of_two (zend_jit_internal.h:747).
 pub fn zend_long_is_power_of_two(x: zend_long) -> bool {
@@ -17726,7 +17725,7 @@ extern "C" {
         ce_is_instanceof: *mut bool,
     ) -> u32;
     static mut zend_execute_internal:
-        Option<unsafe extern "C" fn(*mut c_void, *mut zval)>;
+        php_zend_layout::OptExternFn2<*mut c_void, *mut zval, ()>;
 }
 
 // zend_jit_deprecated_helper real body: round 601 vm_helpers module.
@@ -21215,7 +21214,7 @@ pub const ZVAL_U2_FE_ITER_IDX_OFFSET: usize = 12;
 
 extern "C" {
     static mut zend_write:
-        Option<unsafe extern "C" fn(*const c_char, usize) -> usize>;
+        php_zend_layout::OptExternFn2<*const c_char, usize, usize>;
     fn zend_hash_find_known_hash(
         ht: *const HashTable,
         key: *const zend_string,
@@ -21319,8 +21318,7 @@ pub unsafe fn zend_hash_num_elements(ht: *const HashTable) -> u32 {
 // as IR constant unless noted; signatures from the
 // php-src headers):
 //   static mut zend_write:
-//     Option<unsafe extern "C" fn(*const c_char,
-//       usize) -> usize>
+//     php_zend_layout::OptExternFn2<*const c_char, // usize, usize>
 //     (zend.h:343: zend_write is a function-pointer
 //     variable, zend_write_func_t, not a function;
 //     ir_CONST_FUNC(zend_write) bakes in its current
@@ -69782,7 +69780,7 @@ extern "C" {
     // comparison target, is already declared in
     // the module.
     static mut zend_execute_ex:
-        Option<unsafe extern "C" fn(*mut c_void)>;
+        php_zend_layout::OptExternFn1<*mut c_void, ()>;
     // zend.h:413.
     static mut zend_dtrace_enabled: bool;
     // SAPI.h; sizeof(sapi_module_struct) == 288,

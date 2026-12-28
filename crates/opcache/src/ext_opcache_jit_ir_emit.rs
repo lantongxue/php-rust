@@ -339,7 +339,7 @@ struct ir_loader_layout {
     _pad: u32,
     _fns: [*mut c_void; 12],
     resolve_sym_name:
-        Option<unsafe extern "C" fn(*mut c_void, *const c_char, u32) -> *mut c_void>,
+        php_zend_layout::OptExternFn3<*mut c_void, *const c_char, u32, *mut c_void>,
 }
 pub const IR_RESOLVE_SYM_ADD_THUNK: u32 = 1 << 0; // ir.h:916
 
@@ -30807,9 +30807,7 @@ struct ir_loader_add_label_layout {
     default_func_flags: u32,
     _pad: u32,
     _fns: [*mut c_void; 15],
-    add_label: Option<
-        unsafe extern "C" fn(*mut c_void, *const c_char, *mut c_void) -> bool,
-    >,
+    add_label: php_zend_layout::OptExternFn3<*mut c_void, *const c_char, *mut c_void, bool>,
 }
 
 /// _ir_next_block (ir_emit_x86.h:30292-30301).

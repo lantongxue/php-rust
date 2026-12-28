@@ -322,14 +322,7 @@ pub const HASH_KEY_IS_LONG: zend_hash_key_type = 2;
 pub const HASH_KEY_IS_STRING: zend_hash_key_type = 1;
 pub type _zend_hash_key = php_zend_layout::ZendHashKey<zend_string>;
 pub type zend_hash_key = _zend_hash_key;
-pub type merge_checker_func_t = Option<
-    unsafe extern "C" fn(
-        *mut HashTable,
-        *mut zval,
-        *mut zend_hash_key,
-        *mut ::core::ffi::c_void,
-    ) -> bool,
->;
+pub type merge_checker_func_t = php_zend_layout::OptExternFn4<*mut HashTable, *mut zval, *mut zend_hash_key, *mut ::core::ffi::c_void, bool>;
 pub type zend_executor_globals = _zend_executor_globals;
 pub type _zend_executor_globals = php_zend_layout::ZendExecutorGlobals<zval, zend_array, HashTable, _zend_execute_data, zend_class_entry, zend_object, zend_op, _zend_module_entry, zend_ini_entry, zend_string, zend_error_info, zend_fiber_context, zend_fiber, zend_function, zend_strtod_bigint>;
 pub type zend_strtod_state = _zend_strtod_state;
@@ -11393,7 +11386,7 @@ pub unsafe extern "C" fn zend_hash_sort_internal(
         ::core::mem::size_of::<Bucket>() as size_t,
         ::core::mem::transmute::<bucket_compare_func_t, compare_func_t>(compar),
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ()>,
+            php_zend_layout::OptExternFn2<*mut Bucket, *mut Bucket, ()>,
             swap_func_t,
         >(if crate::zend_type_core::value_is_nonzero(renumber as ::core::ffi::c_int) {
             Some(

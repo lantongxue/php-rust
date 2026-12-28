@@ -308,29 +308,21 @@ unsafe extern "C" fn run_static_initializers() {
             c2rust_padding: [0; 7],
             algo: b"whirlpool\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut PHP_WHIRLPOOL_CTX, *mut HashTable) -> ()>,
+                php_zend_layout::OptExternFn2<*mut PHP_WHIRLPOOL_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_WHIRLPOOLInit
                    ,
             )),
             hash_update: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut PHP_WHIRLPOOL_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn3<*mut PHP_WHIRLPOOL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_WHIRLPOOLUpdate
                    ,
             )),
             hash_final: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_WHIRLPOOL_CTX) -> (),
-                >,
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_WHIRLPOOL_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_WHIRLPOOLFinal

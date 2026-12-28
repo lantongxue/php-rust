@@ -2014,15 +2014,7 @@ unsafe extern "C" fn browscap_read_file(
         persistent,
         ZEND_INI_SCANNER_RAW,
         ::core::mem::transmute::<
-            Option<
-                unsafe extern "C" fn(
-                    *mut zval,
-                    *mut zval,
-                    *mut zval,
-                    ::core::ffi::c_int,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
-            >,
+            php_zend_layout::OptExternFn5<*mut zval, *mut zval, *mut zval, ::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
             zend_ini_parser_cb_t,
         >(Some(
             php_browscap_parser_cb

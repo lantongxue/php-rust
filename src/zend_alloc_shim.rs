@@ -1077,15 +1077,7 @@ pub static mut CLI_SCRIPT_FILENAME: *mut ::core::ffi::c_char =
 // Round 35: extracted from sapi_cli_register_variables (it was a
 // nested fn) so the server register function below can share it.
 unsafe fn register_one(
-    input_filter: Option<
-        unsafe extern "C" fn(
-            ::core::ffi::c_int,
-            *const ::core::ffi::c_char,
-            *mut *mut ::core::ffi::c_char,
-            usize,
-            *mut usize,
-        ) -> ::core::ffi::c_uint,
-    >,
+    input_filter: php_zend_layout::OptExternFn5<::core::ffi::c_int, *const ::core::ffi::c_char, *mut *mut ::core::ffi::c_char, usize, *mut usize, ::core::ffi::c_uint>,
     name: *const ::core::ffi::c_char,
     mut value: *mut ::core::ffi::c_char,
     track_vars_array: *mut crate::ext_opcache_zend_accelerator::zval,
@@ -1262,7 +1254,7 @@ pub unsafe extern "C" fn sapi_cli_register_variables(
 // ---------------------------------------------------------------------------
 #[no_mangle]
 pub unsafe extern "C" fn sapi_register_default_post_reader(
-    default_post_reader: Option<unsafe extern "C" fn() -> ()>,
+    default_post_reader: php_zend_layout::OptExternFn0<()>,
 ) -> ::core::ffi::c_int {
     let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
     if (*sg).sapi_started
@@ -1279,13 +1271,7 @@ pub unsafe extern "C" fn sapi_register_default_post_reader(
 
 #[no_mangle]
 pub unsafe extern "C" fn sapi_register_treat_data(
-    treat_data: Option<
-        unsafe extern "C" fn(
-            ::core::ffi::c_int,
-            *mut ::core::ffi::c_char,
-            *mut crate::ext_opcache_zend_accelerator::zval,
-        ) -> (),
-    >,
+    treat_data: php_zend_layout::OptExternFn3<::core::ffi::c_int, *mut ::core::ffi::c_char, *mut crate::ext_opcache_zend_accelerator::zval, ()>,
 ) -> ::core::ffi::c_int {
     let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
     if (*sg).sapi_started
@@ -1302,16 +1288,8 @@ pub unsafe extern "C" fn sapi_register_treat_data(
 
 #[no_mangle]
 pub unsafe extern "C" fn sapi_register_input_filter(
-    input_filter: Option<
-        unsafe extern "C" fn(
-            ::core::ffi::c_int,
-            *const ::core::ffi::c_char,
-            *mut *mut ::core::ffi::c_char,
-            usize,
-            *mut usize,
-        ) -> ::core::ffi::c_uint,
-    >,
-    input_filter_init: Option<unsafe extern "C" fn() -> ::core::ffi::c_uint>,
+    input_filter: php_zend_layout::OptExternFn5<::core::ffi::c_int, *const ::core::ffi::c_char, *mut *mut ::core::ffi::c_char, usize, *mut usize, ::core::ffi::c_uint>,
+    input_filter_init: php_zend_layout::OptExternFn0<::core::ffi::c_uint>,
 ) -> ::core::ffi::c_int {
     let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
     if (*sg).sapi_started
@@ -1500,7 +1478,7 @@ pub unsafe extern "C" fn sapi_read_post_data() {
         lowered.as_ptr() as *const ::core::ffi::c_char,
         cut,
     );
-    let mut post_reader_func: Option<unsafe extern "C" fn() -> ()> = None;
+    let mut post_reader_func: php_zend_layout::OptExternFn0<()> = None;
     if crate::zend_type_core::ptr_is_present(found.is_null()) {
         // The stored pointer is a php_post_entries element (the
         // content-types module's copy); the opcache copy is

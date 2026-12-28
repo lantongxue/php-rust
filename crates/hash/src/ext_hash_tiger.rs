@@ -410,26 +410,20 @@ unsafe extern "C" fn run_static_initializers() {
             c2rust_padding: [0; 7],
             algo: b"tiger128,3\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut PHP_TIGER_CTX, *mut HashTable) -> ()>,
+                php_zend_layout::OptExternFn2<*mut PHP_TIGER_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_3TIGERInit,
             )),
             hash_update: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut PHP_TIGER_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn3<*mut PHP_TIGER_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_TIGERUpdate
                    ,
             )),
             hash_final: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_TIGER_CTX) -> ()>,
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_TIGER_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_TIGER128Final
@@ -462,26 +456,20 @@ unsafe extern "C" fn run_static_initializers() {
             c2rust_padding: [0; 7],
             algo: b"tiger160,3\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut PHP_TIGER_CTX, *mut HashTable) -> ()>,
+                php_zend_layout::OptExternFn2<*mut PHP_TIGER_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_3TIGERInit,
             )),
             hash_update: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut PHP_TIGER_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn3<*mut PHP_TIGER_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_TIGERUpdate
                    ,
             )),
             hash_final: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_TIGER_CTX) -> ()>,
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_TIGER_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_TIGER160Final
@@ -514,26 +502,20 @@ unsafe extern "C" fn run_static_initializers() {
             c2rust_padding: [0; 7],
             algo: b"tiger192,3\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut PHP_TIGER_CTX, *mut HashTable) -> ()>,
+                php_zend_layout::OptExternFn2<*mut PHP_TIGER_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_3TIGERInit,
             )),
             hash_update: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut PHP_TIGER_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn3<*mut PHP_TIGER_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_TIGERUpdate
                    ,
             )),
             hash_final: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_TIGER_CTX) -> ()>,
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_TIGER_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_TIGER192Final
@@ -566,26 +548,20 @@ unsafe extern "C" fn run_static_initializers() {
             c2rust_padding: [0; 7],
             algo: b"tiger128,4\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut PHP_TIGER_CTX, *mut HashTable) -> ()>,
+                php_zend_layout::OptExternFn2<*mut PHP_TIGER_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_4TIGERInit,
             )),
             hash_update: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut PHP_TIGER_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn3<*mut PHP_TIGER_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_TIGERUpdate
                    ,
             )),
             hash_final: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_TIGER_CTX) -> ()>,
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_TIGER_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_TIGER128Final
@@ -618,26 +594,20 @@ unsafe extern "C" fn run_static_initializers() {
             c2rust_padding: [0; 7],
             algo: b"tiger160,4\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut PHP_TIGER_CTX, *mut HashTable) -> ()>,
+                php_zend_layout::OptExternFn2<*mut PHP_TIGER_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_4TIGERInit,
             )),
             hash_update: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut PHP_TIGER_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn3<*mut PHP_TIGER_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_TIGERUpdate
                    ,
             )),
             hash_final: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_TIGER_CTX) -> ()>,
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_TIGER_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_TIGER160Final
@@ -670,26 +640,20 @@ unsafe extern "C" fn run_static_initializers() {
             c2rust_padding: [0; 7],
             algo: b"tiger192,4\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut PHP_TIGER_CTX, *mut HashTable) -> ()>,
+                php_zend_layout::OptExternFn2<*mut PHP_TIGER_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_4TIGERInit,
             )),
             hash_update: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut PHP_TIGER_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn3<*mut PHP_TIGER_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_TIGERUpdate
                    ,
             )),
             hash_final: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_TIGER_CTX) -> ()>,
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_TIGER_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_TIGER192Final

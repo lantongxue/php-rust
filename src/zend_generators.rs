@@ -139,7 +139,7 @@ extern "C" {
     ) -> bool;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
-    static mut zend_execute_ex: Option<unsafe extern "C" fn(*mut zend_execute_data) -> ()>;
+    static mut zend_execute_ex: php_zend_layout::OptExternFn1<*mut zend_execute_data, ()>;
     fn zend_vm_stack_extend(size: size_t) -> *mut ::core::ffi::c_void;
     fn zend_free_extra_named_params(extra_named_params: *mut zend_array);
     fn zend_clean_and_cache_symbol_table(symbol_table: *mut zend_array);

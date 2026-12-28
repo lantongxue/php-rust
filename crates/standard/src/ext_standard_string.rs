@@ -11200,7 +11200,7 @@ pub unsafe extern "C" fn php_addcslashes(
         wlength,
     );
 }
-static mut php_addslashes_ptr: Option<unsafe extern "C" fn(*mut zend_string) -> *mut zend_string> =
+static mut php_addslashes_ptr: php_zend_layout::OptExternFn1<*mut zend_string, *mut zend_string> =
     None;
 #[no_mangle]
 pub unsafe extern "C" fn php_addslashes(mut str: *mut zend_string) -> *mut zend_string {

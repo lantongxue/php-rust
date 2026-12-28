@@ -432,29 +432,21 @@ unsafe extern "C" fn run_static_initializers() {
             c2rust_padding: [0; 7],
             algo: b"ripemd128\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut PHP_RIPEMD128_CTX, *mut HashTable) -> ()>,
+                php_zend_layout::OptExternFn2<*mut PHP_RIPEMD128_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_RIPEMD128Init
                    ,
             )),
             hash_update: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut PHP_RIPEMD128_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn3<*mut PHP_RIPEMD128_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_RIPEMD128Update
                    ,
             )),
             hash_final: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_RIPEMD128_CTX) -> (),
-                >,
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_RIPEMD128_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_RIPEMD128Final
@@ -487,29 +479,21 @@ unsafe extern "C" fn run_static_initializers() {
             c2rust_padding: [0; 7],
             algo: b"ripemd160\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut PHP_RIPEMD160_CTX, *mut HashTable) -> ()>,
+                php_zend_layout::OptExternFn2<*mut PHP_RIPEMD160_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_RIPEMD160Init
                    ,
             )),
             hash_update: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut PHP_RIPEMD160_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn3<*mut PHP_RIPEMD160_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_RIPEMD160Update
                    ,
             )),
             hash_final: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_RIPEMD160_CTX) -> (),
-                >,
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_RIPEMD160_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_RIPEMD160Final
@@ -542,29 +526,21 @@ unsafe extern "C" fn run_static_initializers() {
             c2rust_padding: [0; 7],
             algo: b"ripemd256\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut PHP_RIPEMD256_CTX, *mut HashTable) -> ()>,
+                php_zend_layout::OptExternFn2<*mut PHP_RIPEMD256_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_RIPEMD256Init
                    ,
             )),
             hash_update: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut PHP_RIPEMD256_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn3<*mut PHP_RIPEMD256_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_RIPEMD256Update
                    ,
             )),
             hash_final: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_RIPEMD256_CTX) -> (),
-                >,
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_RIPEMD256_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_RIPEMD256Final
@@ -597,29 +573,21 @@ unsafe extern "C" fn run_static_initializers() {
             c2rust_padding: [0; 7],
             algo: b"ripemd320\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut PHP_RIPEMD320_CTX, *mut HashTable) -> ()>,
+                php_zend_layout::OptExternFn2<*mut PHP_RIPEMD320_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_RIPEMD320Init
                    ,
             )),
             hash_update: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut PHP_RIPEMD320_CTX,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn3<*mut PHP_RIPEMD320_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_RIPEMD320Update
                    ,
             )),
             hash_final: ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(*mut ::core::ffi::c_uchar, *mut PHP_RIPEMD320_CTX) -> (),
-                >,
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_RIPEMD320_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_RIPEMD320Final

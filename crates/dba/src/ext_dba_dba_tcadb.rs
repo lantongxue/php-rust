@@ -408,15 +408,7 @@ pub struct TCBDB {
     pub cnt_loadnode: int64_t,
     pub cnt_adjnodec: int64_t,
 }
-pub type TCCMP = Option<
-    unsafe extern "C" fn(
-        *const ::core::ffi::c_char,
-        ::core::ffi::c_int,
-        *const ::core::ffi::c_char,
-        ::core::ffi::c_int,
-        *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int,
->;
+pub type TCCMP = php_zend_layout::OptExternFn5<*const ::core::ffi::c_char, ::core::ffi::c_int, *const ::core::ffi::c_char, ::core::ffi::c_int, *mut ::core::ffi::c_void, ::core::ffi::c_int>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct TCMAP {
@@ -513,14 +505,7 @@ pub struct TCHDB {
     pub cnt_shiftrec: int64_t,
     pub cnt_trunc: int64_t,
 }
-pub type TCCODEC = Option<
-    unsafe extern "C" fn(
-        *const ::core::ffi::c_void,
-        ::core::ffi::c_int,
-        *mut ::core::ffi::c_int,
-        *mut ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_void,
->;
+pub type TCCODEC = php_zend_layout::OptExternFn4<*const ::core::ffi::c_void, ::core::ffi::c_int, *mut ::core::ffi::c_int, *mut ::core::ffi::c_void, *mut ::core::ffi::c_void>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct TCMDB {

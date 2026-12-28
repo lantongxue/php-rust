@@ -456,19 +456,11 @@ pub type php_password_algo = _php_password_algo;
 #[repr(C)]
 pub struct _php_password_algo {
     pub name: *const ::core::ffi::c_char,
-    pub hash: Option<
-        unsafe extern "C" fn(*const zend_string, *mut zend_array) -> *mut zend_string,
-    >,
-    pub verify: Option<
-        unsafe extern "C" fn(*const zend_string, *const zend_string) -> bool,
-    >,
-    pub needs_rehash: Option<
-        unsafe extern "C" fn(*const zend_string, *mut zend_array) -> bool,
-    >,
-    pub get_info: Option<
-        unsafe extern "C" fn(*mut zval, *const zend_string) -> ::core::ffi::c_int,
-    >,
-    pub valid: Option<unsafe extern "C" fn(*const zend_string) -> bool>,
+    pub hash: php_zend_layout::OptExternFn2<*const zend_string, *mut zend_array, *mut zend_string>,
+    pub verify: php_zend_layout::OptExternFn2<*const zend_string, *const zend_string, bool>,
+    pub needs_rehash: php_zend_layout::OptExternFn2<*const zend_string, *mut zend_array, bool>,
+    pub get_info: php_zend_layout::OptExternFn2<*mut zval, *const zend_string, ::core::ffi::c_int>,
+    pub valid: php_zend_layout::OptExternFn1<*const zend_string, bool>,
 }
 pub type argon2_type = Argon2_type;
 pub type Argon2_type = ::core::ffi::c_uint;

@@ -263,7 +263,7 @@ unsafe extern "C" fn find_preferred_mmap_base(
             }
         }
         if ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_execute_data) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_execute_data, ()>,
             uintptr_t,
         >(Some(
             execute_ex,
@@ -285,7 +285,7 @@ unsafe extern "C" fn find_preferred_mmap_base(
                 }
             }
             if ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut zend_execute_data) -> ()>,
+                php_zend_layout::OptExternFn1<*mut zend_execute_data, ()>,
                 uintptr_t,
             >(Some(
                 execute_ex,
