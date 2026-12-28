@@ -93,6 +93,35 @@ pub fn astro_sun_ra_dec(d: f64) -> (f64, f64, f64) {
     (ra, dec, r)
 }
 
+
+const ML_TABLE_COMMON: [i64; 13] = [0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+const ML_TABLE_LEAP: [i64; 13] = [0, 31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+fn is_leap(y: i64) -> bool {
+    y % 4 == 0 && (y % 100 != 0 || y % 400 == 0)
+}
+
+/// timelib_days_in_month: month is 1-based and indexes the
+/// tables directly, as upstream (callers normalize first).
+pub fn days_in_month(y: i64, m: i64) -> i64 {
+    if is_leap(y) {
+        ML_TABLE_LEAP[m as usize]
+    } else {
+        ML_TABLE_COMMON[m as usize]
+    }
+}
+
+/// timelib_valid_date: month range is checked before the
+/// days-in-month lookup, preserving upstream short-circuit.
+pub fn valid_date(y: i64, m: i64, d: i64) -> bool {
+    !(m < 1 || m > 12 || d < 1 || d > days_in_month(y, m))
+}
+
+/// timelib_valid_time: 0..=23 / 0..=59 / 0..=59.
+pub fn valid_time(h: i64, i: i64, s: i64) -> bool {
+    !(h < 0 || h > 23 || i < 0 || i > 59 || s < 0 || s > 59)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -122,5 +151,20 @@ mod tests {
         assert!((-23.5..=23.5).contains(&dec));
         assert!((-180.0..=180.0).contains(&ra));
         assert!((0.0..360.0).contains(&astro_gmst0(0.0)));
+        assert_eq!(days_in_month(2024, 2), 29);
+        assert_eq!(days_in_month(2023, 2), 28);
+        assert_eq!(days_in_month(2000, 2), 29);
+        assert_eq!(days_in_month(1900, 2), 28);
+        assert!(valid_date(2024, 2, 29));
+        assert!(!valid_date(2023, 2, 29));
+        assert!(!valid_date(2024, 13, 1));
+        assert!(!valid_date(2024, 0, 1));
+        assert!(!valid_date(2024, 1, 0));
+        assert!(!valid_date(2024, 4, 31));
+        assert!(valid_time(23, 59, 59));
+        assert!(valid_time(0, 0, 0));
+        assert!(!valid_time(24, 0, 0));
+        assert!(!valid_time(0, 60, 0));
+        assert!(!valid_time(0, 0, -1));
     }
 }

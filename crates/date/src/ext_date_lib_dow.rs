@@ -141,14 +141,7 @@ pub unsafe extern "C" fn timelib_days_in_month(
     mut y: timelib_sll,
     mut m: timelib_sll,
 ) -> timelib_sll {
-    return (if y % 4 as timelib_sll == 0 as timelib_sll
-        && (y % 100 as timelib_sll != 0 as timelib_sll
-            || y % 400 as timelib_sll == 0 as timelib_sll)
-    {
-        ml_table_leap[m as usize]
-    } else {
-        ml_table_common[m as usize]
-    }) as timelib_sll;
+    return crate::date_core::days_in_month(y, m);
 }
 #[no_mangle]
 pub unsafe extern "C" fn timelib_isoweek_from_date(
@@ -307,16 +300,7 @@ pub extern "C" fn timelib_valid_time(
     mut i: timelib_sll,
     mut s: timelib_sll,
 ) -> ::core::ffi::c_int {
-    if php_zend_type_core::value_is_negative(h)
-        || h > 23 as timelib_sll
-        || php_zend_type_core::value_is_negative(i)
-        || i > 59 as timelib_sll
-        || php_zend_type_core::value_is_negative(s)
-        || s > 59 as timelib_sll
-    {
-        return 0 as ::core::ffi::c_int;
-    }
-    return 1 as ::core::ffi::c_int;
+    return crate::date_core::valid_time(h, i, s) as ::core::ffi::c_int;
 }
 #[no_mangle]
 pub unsafe extern "C" fn timelib_valid_date(
@@ -324,12 +308,5 @@ pub unsafe extern "C" fn timelib_valid_date(
     mut m: timelib_sll,
     mut d: timelib_sll,
 ) -> ::core::ffi::c_int {
-    if m < 1 as timelib_sll
-        || m > 12 as timelib_sll
-        || d < 1 as timelib_sll
-        || d > timelib_days_in_month(y, m)
-    {
-        return 0 as ::core::ffi::c_int;
-    }
-    return 1 as ::core::ffi::c_int;
+    return crate::date_core::valid_date(y, m, d) as ::core::ffi::c_int;
 }
