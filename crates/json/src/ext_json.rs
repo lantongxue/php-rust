@@ -675,44 +675,8 @@ pub unsafe extern "C" fn php_json_encode(
 extern "C" fn php_json_get_error_msg(
     mut error_code: php_json_error_code,
 ) -> *const ::core::ffi::c_char {
-    match error_code as ::core::ffi::c_uint {
-        0 => return b"No error\0" as *const u8 as *const ::core::ffi::c_char,
-        1 => {
-            return b"Maximum stack depth exceeded\0" as *const u8 as *const ::core::ffi::c_char;
-        }
-        2 => {
-            return b"State mismatch (invalid or malformed JSON)\0" as *const u8
-                as *const ::core::ffi::c_char;
-        }
-        3 => {
-            return b"Control character error, possibly incorrectly encoded\0" as *const u8
-                as *const ::core::ffi::c_char;
-        }
-        4 => return b"Syntax error\0" as *const u8 as *const ::core::ffi::c_char,
-        5 => {
-            return b"Malformed UTF-8 characters, possibly incorrectly encoded\0" as *const u8
-                as *const ::core::ffi::c_char;
-        }
-        6 => return b"Recursion detected\0" as *const u8 as *const ::core::ffi::c_char,
-        7 => {
-            return b"Inf and NaN cannot be JSON encoded\0" as *const u8
-                as *const ::core::ffi::c_char;
-        }
-        8 => return b"Type is not supported\0" as *const u8 as *const ::core::ffi::c_char,
-        9 => {
-            return b"The decoded property name is invalid\0" as *const u8
-                as *const ::core::ffi::c_char;
-        }
-        10 => {
-            return b"Single unpaired UTF-16 surrogate in unicode escape\0" as *const u8
-                as *const ::core::ffi::c_char;
-        }
-        11 => {
-            return b"Non-backed enums have no default serialization\0" as *const u8
-                as *const ::core::ffi::c_char;
-        }
-        _ => return b"Unknown error\0" as *const u8 as *const ::core::ffi::c_char,
-    };
+    return crate::json_core::error_msg(error_code as ::core::ffi::c_uint).as_ptr()
+        as *const ::core::ffi::c_char;
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_json_decode_ex(

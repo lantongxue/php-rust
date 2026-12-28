@@ -31,6 +31,28 @@ pub fn is_valid_double(d: f64) -> bool {
     !d.is_infinite() && !d.is_nan()
 }
 
+
+/// NUL-terminated error message for a php_json_error_code
+/// (adapter returns the byte pointer as *const c_char).
+/// Unknown codes fall through to "Unknown error" upstream.
+pub fn error_msg(error_code: u32) -> &'static [u8] {
+    match error_code {
+        0 => b"No error\0",
+        1 => b"Maximum stack depth exceeded\0",
+        2 => b"State mismatch (invalid or malformed JSON)\0",
+        3 => b"Control character error, possibly incorrectly encoded\0",
+        4 => b"Syntax error\0",
+        5 => b"Malformed UTF-8 characters, possibly incorrectly encoded\0",
+        6 => b"Recursion detected\0",
+        7 => b"Inf and NaN cannot be JSON encoded\0",
+        8 => b"Type is not supported\0",
+        9 => b"The decoded property name is invalid\0",
+        10 => b"Single unpaired UTF-16 surrogate in unicode escape\0",
+        11 => b"Non-backed enums have no default serialization\0",
+        _ => b"Unknown error\0",
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -48,5 +70,10 @@ mod tests {
         assert!(!is_valid_double(f64::INFINITY));
         assert!(!is_valid_double(f64::NEG_INFINITY));
         assert!(!is_valid_double(f64::NAN));
+        assert_eq!(error_msg(0), b"No error\0");
+        assert_eq!(error_msg(4), b"Syntax error\0");
+        assert_eq!(error_msg(11), b"Non-backed enums have no default serialization\0");
+        assert_eq!(error_msg(12), b"Unknown error\0");
+        assert_eq!(error_msg(u32::MAX), b"Unknown error\0");
     }
 }
