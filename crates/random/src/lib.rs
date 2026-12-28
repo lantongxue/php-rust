@@ -19,3 +19,4 @@ pub mod ext_random_gammasection;
 pub mod ext_random_random;
 pub mod ext_random_randomizer;
 pub mod ext_random_zend_utils;
+pub mod random_core;

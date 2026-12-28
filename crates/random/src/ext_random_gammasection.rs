@@ -184,50 +184,32 @@ pub type php_random_algo = _php_random_algo;
 pub type _php_random_algo_with_state = php_zend_layout::PhpRandomAlgoWithState<php_random_algo>;
 pub type php_random_algo_with_state = _php_random_algo_with_state;
 unsafe fn gamma_low(mut x: ::core::ffi::c_double) -> ::core::ffi::c_double {
-    return x - nextafter(x, -DBL_MAX);
+    return crate::random_core::gamma_low(x);
 }
 unsafe fn gamma_high(mut x: ::core::ffi::c_double) -> ::core::ffi::c_double {
-    return nextafter(x, DBL_MAX) - x;
+    return crate::random_core::gamma_high(x);
 }
 unsafe fn gamma_max(
     mut x: ::core::ffi::c_double,
     mut y: ::core::ffi::c_double,
 ) -> ::core::ffi::c_double {
-    return if fabs(x) > fabs(y) {
-        gamma_high(x)
-    } else {
-        gamma_low(y)
-    };
+    return crate::random_core::gamma_max(x, y);
 }
 unsafe fn splitint64(
     mut v: uint64_t,
     mut vhi: *mut ::core::ffi::c_double,
     mut vlo: *mut ::core::ffi::c_double,
 ) {
-    *vhi = (v >> 2 as ::core::ffi::c_int) as ::core::ffi::c_double;
-    *vlo = (v & 0x3 as uint64_t) as ::core::ffi::c_double;
+    let (hi, lo) = crate::random_core::splitint64(v);
+    *vhi = hi;
+    *vlo = lo;
 }
 unsafe fn ceilint(
     mut a: ::core::ffi::c_double,
     mut b: ::core::ffi::c_double,
     mut g: ::core::ffi::c_double,
 ) -> uint64_t {
-    let mut s: ::core::ffi::c_double = b / g - a / g;
-    let mut e: ::core::ffi::c_double = 0.;
-    if fabs(a) <= fabs(b) {
-        e = -a / g - (s - b / g);
-    } else {
-        e = b / g - (s + a / g);
-    }
-    let mut si: ::core::ffi::c_double = ceil(s);
-    return if s != si {
-        si as uint64_t
-    } else {
-        (si as uint64_t).wrapping_add(
-            (e > 0 as ::core::ffi::c_int as ::core::ffi::c_double) as ::core::ffi::c_int
-                as uint64_t,
-        )
-    };
+    return crate::random_core::ceilint(a, b, g);
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_random_gammasection_closed_open(
