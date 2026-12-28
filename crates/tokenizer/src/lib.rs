@@ -8,5 +8,6 @@
 //! modules so existing paths keep working and main-line merges
 //! stay small.
 
+pub mod tokenizer_core;
 pub mod ext_tokenizer_tokenizer;
 pub mod ext_tokenizer_tokenizer_data;
