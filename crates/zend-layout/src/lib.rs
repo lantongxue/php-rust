@@ -21970,4 +21970,69 @@ impl<Str, Uintptr: Copy> Clone for ZendAccelHashEntry<Str, Uintptr> {
 }
 
 
+/// pdo_mysql_db_handle (shared layout, round 83).
+#[repr(C)]
+pub struct PdoMysqlDbHandleV2<Mysqlnd, PdoMysqlErrorInfo> {
+    pub server: *mut Mysqlnd,
+                            pub assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile:
+        [u8; 1],
+        pub c2rust_padding: [u8; 7],
+    pub einfo: PdoMysqlErrorInfo,
+}
+impl<Mysqlnd, PdoMysqlErrorInfo: Copy> Copy for PdoMysqlDbHandleV2<Mysqlnd, PdoMysqlErrorInfo> {}
+impl<Mysqlnd, PdoMysqlErrorInfo: Copy> Clone for PdoMysqlDbHandleV2<Mysqlnd, PdoMysqlErrorInfo> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+impl<Mysqlnd, PdoMysqlErrorInfo> PdoMysqlDbHandleV2<Mysqlnd, PdoMysqlErrorInfo> {
+    pub fn assume_national_character_set_strings(&self) -> ::core::ffi::c_uint {
+        ((u8::from_le_bytes(self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile) >> 0) & 1) as ::core::ffi::c_uint
+    }
+    pub fn set_assume_national_character_set_strings(&mut self, value: ::core::ffi::c_uint) {
+        let mut bits = u8::from_le_bytes(self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile);
+        bits = (bits & !(1 << 0)) | ((value as u8 & 1) << 0);
+        self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile = bits.to_le_bytes();
+    }
+    pub fn attached(&self) -> ::core::ffi::c_uint {
+        ((u8::from_le_bytes(self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile) >> 1) & 1) as ::core::ffi::c_uint
+    }
+    pub fn set_attached(&mut self, value: ::core::ffi::c_uint) {
+        let mut bits = u8::from_le_bytes(self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile);
+        bits = (bits & !(1 << 1)) | ((value as u8 & 1) << 1);
+        self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile = bits.to_le_bytes();
+    }
+    pub fn buffered(&self) -> ::core::ffi::c_uint {
+        ((u8::from_le_bytes(self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile) >> 2) & 1) as ::core::ffi::c_uint
+    }
+    pub fn set_buffered(&mut self, value: ::core::ffi::c_uint) {
+        let mut bits = u8::from_le_bytes(self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile);
+        bits = (bits & !(1 << 2)) | ((value as u8 & 1) << 2);
+        self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile = bits.to_le_bytes();
+    }
+    pub fn emulate_prepare(&self) -> ::core::ffi::c_uint {
+        ((u8::from_le_bytes(self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile) >> 3) & 1) as ::core::ffi::c_uint
+    }
+    pub fn set_emulate_prepare(&mut self, value: ::core::ffi::c_uint) {
+        let mut bits = u8::from_le_bytes(self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile);
+        bits = (bits & !(1 << 3)) | ((value as u8 & 1) << 3);
+        self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile = bits.to_le_bytes();
+    }
+    pub fn fetch_table_names(&self) -> ::core::ffi::c_uint {
+        ((u8::from_le_bytes(self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile) >> 4) & 1) as ::core::ffi::c_uint
+    }
+    pub fn set_fetch_table_names(&mut self, value: ::core::ffi::c_uint) {
+        let mut bits = u8::from_le_bytes(self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile);
+        bits = (bits & !(1 << 4)) | ((value as u8 & 1) << 4);
+        self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile = bits.to_le_bytes();
+    }
+    pub fn local_infile(&self) -> ::core::ffi::c_uint {
+        ((u8::from_le_bytes(self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile) >> 5) & 1) as ::core::ffi::c_uint
+    }
+    pub fn set_local_infile(&mut self, value: ::core::ffi::c_uint) {
+        let mut bits = u8::from_le_bytes(self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile);
+        bits = (bits & !(1 << 5)) | ((value as u8 & 1) << 5);
+        self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile = bits.to_le_bytes();
+    }
+}
 

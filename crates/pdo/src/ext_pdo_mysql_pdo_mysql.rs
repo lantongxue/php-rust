@@ -2179,66 +2179,8 @@ pub type func_mysqlnd_local_infile__init = Option<
 >;
 pub type MYSQLND_CHARSET = st_mysqlnd_charset;
 pub type st_mysqlnd_charset = php_zend_layout::StMysqlndCharset;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct pdo_mysql_db_handle {
-    pub server: *mut MYSQLND,
-                            pub assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile:
-        [u8; 1],
-        pub c2rust_padding: [u8; 7],
-    pub einfo: pdo_mysql_error_info,
-}
+pub type pdo_mysql_db_handle = php_zend_layout::PdoMysqlDbHandleV2<MYSQLND, pdo_mysql_error_info>;
 
-impl pdo_mysql_db_handle {
-    pub fn assume_national_character_set_strings(&self) -> ::core::ffi::c_uint {
-        ((u8::from_le_bytes(self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile) >> 0) & 1) as ::core::ffi::c_uint
-    }
-    pub fn set_assume_national_character_set_strings(&mut self, value: ::core::ffi::c_uint) {
-        let mut bits = u8::from_le_bytes(self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile);
-        bits = (bits & !(1 << 0)) | ((value as u8 & 1) << 0);
-        self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile = bits.to_le_bytes();
-    }
-    pub fn attached(&self) -> ::core::ffi::c_uint {
-        ((u8::from_le_bytes(self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile) >> 1) & 1) as ::core::ffi::c_uint
-    }
-    pub fn set_attached(&mut self, value: ::core::ffi::c_uint) {
-        let mut bits = u8::from_le_bytes(self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile);
-        bits = (bits & !(1 << 1)) | ((value as u8 & 1) << 1);
-        self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile = bits.to_le_bytes();
-    }
-    pub fn buffered(&self) -> ::core::ffi::c_uint {
-        ((u8::from_le_bytes(self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile) >> 2) & 1) as ::core::ffi::c_uint
-    }
-    pub fn set_buffered(&mut self, value: ::core::ffi::c_uint) {
-        let mut bits = u8::from_le_bytes(self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile);
-        bits = (bits & !(1 << 2)) | ((value as u8 & 1) << 2);
-        self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile = bits.to_le_bytes();
-    }
-    pub fn emulate_prepare(&self) -> ::core::ffi::c_uint {
-        ((u8::from_le_bytes(self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile) >> 3) & 1) as ::core::ffi::c_uint
-    }
-    pub fn set_emulate_prepare(&mut self, value: ::core::ffi::c_uint) {
-        let mut bits = u8::from_le_bytes(self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile);
-        bits = (bits & !(1 << 3)) | ((value as u8 & 1) << 3);
-        self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile = bits.to_le_bytes();
-    }
-    pub fn fetch_table_names(&self) -> ::core::ffi::c_uint {
-        ((u8::from_le_bytes(self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile) >> 4) & 1) as ::core::ffi::c_uint
-    }
-    pub fn set_fetch_table_names(&mut self, value: ::core::ffi::c_uint) {
-        let mut bits = u8::from_le_bytes(self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile);
-        bits = (bits & !(1 << 4)) | ((value as u8 & 1) << 4);
-        self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile = bits.to_le_bytes();
-    }
-    pub fn local_infile(&self) -> ::core::ffi::c_uint {
-        ((u8::from_le_bytes(self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile) >> 5) & 1) as ::core::ffi::c_uint
-    }
-    pub fn set_local_infile(&mut self, value: ::core::ffi::c_uint) {
-        let mut bits = u8::from_le_bytes(self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile);
-        bits = (bits & !(1 << 5)) | ((value as u8 & 1) << 5);
-        self.assume_national_character_set_strings_attached_buffered_emulate_prepare_fetch_table_names_local_infile = bits.to_le_bytes();
-    }
-}
 pub type pdo_mysql_error_info = php_zend_layout::PdoMysqlErrorInfo;
 pub type MYSQLND_REVERSE_API = st_mysqlnd_reverse_api;
 pub type st_mysqlnd_reverse_api = php_zend_layout::StMysqlndReverseApi<zval, zend_module_entry, MYSQLND>;
