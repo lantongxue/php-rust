@@ -679,7 +679,7 @@ pub static mut apc_iterator_object_handlers: zend_object_handlers = _zend_object
 pub unsafe extern "C" fn apc_iterator_get_ce() -> *mut zend_class_entry {
     return apc_iterator_ce;
 }
-unsafe extern "C" fn apc_iterator_item_ctor(
+unsafe fn apc_iterator_item_ctor(
     mut iterator: *mut apc_iterator_t,
     mut entry: *mut apc_cache_entry_t,
 ) -> *mut apc_iterator_item_t {
@@ -791,7 +791,7 @@ unsafe extern "C" fn apc_iterator_item_ctor(
     }
     return item;
 }
-unsafe extern "C" fn apc_iterator_item_dtor(mut item: *mut apc_iterator_item_t) {
+unsafe fn apc_iterator_item_dtor(mut item: *mut apc_iterator_item_t) {
     zend_string_release((*item).key as *mut zend_string);
     zval_ptr_dtor(&raw mut (*item).value);
     _efree(item as *mut ::core::ffi::c_void);
@@ -976,7 +976,7 @@ pub unsafe extern "C" fn apc_iterator_create(
     (*iterator).obj.handlers = &raw mut apc_iterator_object_handlers;
     return &raw mut (*iterator).obj;
 }
-unsafe extern "C" fn apc_iterator_search_match(
+unsafe fn apc_iterator_search_match(
     mut iterator: *mut apc_iterator_t,
     mut entry: *mut apc_cache_entry_t,
 ) -> ::core::ffi::c_int {
@@ -998,7 +998,7 @@ unsafe extern "C" fn apc_iterator_search_match(
     }
     return rval;
 }
-unsafe extern "C" fn apc_iterator_check_expiry(
+unsafe fn apc_iterator_check_expiry(
     mut cache: *mut apc_cache_t,
     mut entry: *mut apc_cache_entry_t,
     mut t: time_t,
@@ -1216,7 +1216,7 @@ unsafe extern "C" fn apc_iterator_fetch_deleted(
     }
     return count;
 }
-unsafe extern "C" fn apc_iterator_totals(mut iterator: *mut apc_iterator_t) {
+unsafe fn apc_iterator_totals(mut iterator: *mut apc_iterator_t) {
     let mut cache: *mut apc_cache_t = apc_user_cache as *mut apc_cache_t;
     let mut t: time_t = apc_time();
     if !apc_cache_rlock(cache) {

@@ -397,7 +397,7 @@ unsafe extern "C" fn itemHashScanner(
         (*priv_0).node = payload as *mut xmlNode;
     }
 }
-unsafe extern "C" fn php_dom_iterator_get_nnmap(
+unsafe fn php_dom_iterator_get_nnmap(
     mut iterator: *const php_dom_iterator,
 ) -> *mut dom_nnodemap_object {
     let mut object: *const zval = &raw const (*iterator).intern.data;

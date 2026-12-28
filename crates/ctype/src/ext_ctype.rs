@@ -321,7 +321,7 @@ unsafe extern "C" fn zm_info_ctype(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_end();
 }
 #[inline(never)]
-unsafe extern "C" fn ctype_fallback(
+unsafe fn ctype_fallback(
     mut c: *mut zval,
     mut return_value: *mut zval,
     mut iswhat: php_zend_layout::OptExternFn1<::core::ffi::c_int, ::core::ffi::c_int>,

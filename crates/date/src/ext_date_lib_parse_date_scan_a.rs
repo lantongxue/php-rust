@@ -8860,7 +8860,7 @@ unsafe extern "C" fn abbr_search(
     }
     return ::core::ptr::null::<timelib_tz_lookup_table>();
 }
-unsafe extern "C" fn timelib_lookup_abbr(
+unsafe fn timelib_lookup_abbr(
     mut ptr: *mut *const ::core::ffi::c_char,
     mut dst: *mut ::core::ffi::c_int,
     mut tz_abbr: *mut *mut ::core::ffi::c_char,
@@ -8929,7 +8929,7 @@ unsafe extern "C" fn timelib_lookup_abbr(
     *tz_abbr = word;
     return value;
 }
-unsafe extern "C" fn timelib_parse_tz_cor(
+unsafe fn timelib_parse_tz_cor(
     mut ptr: *mut *const ::core::ffi::c_char,
     mut tz_not_found: *mut ::core::ffi::c_int,
 ) -> timelib_long {
@@ -9279,7 +9279,7 @@ pub unsafe extern "C" fn timelib_parse_zone(
     }
     return retval;
 }
-unsafe extern "C" fn timelib_scan_a(
+unsafe fn timelib_scan_a(
     mut s: *mut Scanner,
     mut tz_get_wrapper: timelib_tz_get_wrapper,
     mut entry: ::core::ffi::c_int,

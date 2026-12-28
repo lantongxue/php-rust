@@ -63,7 +63,7 @@ use php_zend_helpers::zend_safe_address;
 use php_zend_helpers::zend_safe_address_guarded;
 
 pub const BC_ARENA_SIZE: ::core::ffi::c_int = 256 as ::core::ffi::c_int;
-unsafe extern "C" fn _bc_new_num_nonzeroed_ex_internal(
+unsafe fn _bc_new_num_nonzeroed_ex_internal(
     mut length: size_t,
     mut scale: size_t,
     mut persistent: bool,

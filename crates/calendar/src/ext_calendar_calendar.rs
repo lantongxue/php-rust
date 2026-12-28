@@ -496,7 +496,7 @@ pub unsafe extern "C" fn zm_info_calendar(mut zend_module: *mut zend_module_entr
     );
     php_info_print_table_end();
 }
-unsafe extern "C" fn _php_cal_info(mut cal: ::core::ffi::c_int, mut ret: *mut zval) {
+unsafe fn _php_cal_info(mut cal: ::core::ffi::c_int, mut ret: *mut zval) {
     let mut months: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -1471,7 +1471,7 @@ pub static mut ext_functions: [zend_function_entry; 19] = [_zend_function_entry 
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 19];
-unsafe extern "C" fn register_calendar_symbols(mut module_number: ::core::ffi::c_int) {
+unsafe fn register_calendar_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_long_constant(
         b"CAL_GREGORIAN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)

@@ -75,7 +75,7 @@ unsafe extern "C" fn apc_shm_create(mut size: size_t) -> ::core::ffi::c_int {
     }
     return shmid;
 }
-unsafe extern "C" fn apc_shm_destroy(mut shmid: ::core::ffi::c_int) {
+unsafe fn apc_shm_destroy(mut shmid: ::core::ffi::c_int) {
     shmctl(shmid, IPC_RMID, ::core::ptr::null_mut::<shmid_ds>());
 }
 #[no_mangle]

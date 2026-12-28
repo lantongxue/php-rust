@@ -620,7 +620,7 @@ pub unsafe extern "C" fn php_dom_remove_templated_content_in_subtree(
         }
     }
 }
-unsafe extern "C" fn php_dom_free_templated_content(
+unsafe fn php_dom_free_templated_content(
     mut private_data: *mut php_dom_private_data,
     mut base: xmlNodePtr,
 ) {

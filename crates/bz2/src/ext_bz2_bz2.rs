@@ -648,7 +648,7 @@ use php_zend_helpers::zend_string_safe_falloc;
 use php_zend_helpers::zend_string_init;
 
 #[inline(always)]
-unsafe extern "C" fn zend_string_safe_frealloc(
+unsafe fn zend_string_safe_frealloc(
     mut s: *mut zend_string,
     mut n: size_t,
     mut m: size_t,
@@ -733,7 +733,7 @@ unsafe extern "C" fn zend_string_safe_frealloc(
 use php_zend_helpers::zend_string_efree;
 
 #[inline(always)]
-unsafe extern "C" fn php_stream_zend_parse_arg_into_stream(
+unsafe fn php_stream_zend_parse_arg_into_stream(
     mut arg: *mut zval,
     mut destination_stream_ptr: *mut *mut php_stream,
     mut check_null: bool,
@@ -952,7 +952,7 @@ pub static mut php_stream_bz2io_ops: php_stream_ops = {
         set_option: None,
     }
 };
-unsafe extern "C" fn php_bz2_bzdopen(
+unsafe fn php_bz2_bzdopen(
     mut fd: php_socket_t,
     mut mode: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_void {
@@ -1882,7 +1882,7 @@ pub unsafe extern "C" fn zif_bzdecompress(
     }
     BZ2_bzDecompressEnd(&raw mut bzs);
 }
-unsafe extern "C" fn php_bz2_error(
+unsafe fn php_bz2_error(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut opt: ::core::ffi::c_int,

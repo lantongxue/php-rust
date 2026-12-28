@@ -139,7 +139,7 @@ pub const MINBLOCKSIZE: size_t = ((1 as size_t)
     );
 pub const BEST_FIT_LIMIT: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn link_free_block_at_start(
+unsafe fn link_free_block_at_start(
     mut smaheader: *mut sma_header_t,
     mut cur: *mut block_t,
 ) {
@@ -162,7 +162,7 @@ unsafe extern "C" fn link_free_block_at_start(
         .fprev = (*dst).fnext;
 }
 #[inline]
-unsafe extern "C" fn unlink_free_block(
+unsafe fn unlink_free_block(
     mut smaheader: *mut sma_header_t,
     mut cur: *mut block_t,
 ) {
@@ -174,7 +174,7 @@ unsafe extern "C" fn unlink_free_block(
         .fprev = (*cur).fprev;
 }
 #[inline]
-unsafe extern "C" fn find_block(
+unsafe fn find_block(
     mut smaheader: *mut sma_header_t,
     mut realsize: size_t,
 ) -> *mut block_t {
@@ -212,7 +212,7 @@ unsafe extern "C" fn find_block(
     }
     return found;
 }
-unsafe extern "C" fn sma_allocate(
+unsafe fn sma_allocate(
     mut smaheader: *mut sma_header_t,
     mut size: size_t,
 ) -> size_t {
@@ -264,7 +264,7 @@ unsafe extern "C" fn sma_allocate(
                 .wrapping_sub(1 as size_t) & ZEND_MM_ALIGNMENT_MASK,
         );
 }
-unsafe extern "C" fn sma_deallocate(
+unsafe fn sma_deallocate(
     mut smaheader: *mut sma_header_t,
     mut offset: size_t,
 ) -> size_t {

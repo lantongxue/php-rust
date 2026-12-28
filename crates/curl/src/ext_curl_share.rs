@@ -557,7 +557,7 @@ pub unsafe extern "C" fn zif_curl_share_close(
         return;
     }
 }
-unsafe extern "C" fn _php_curl_share_setopt(
+unsafe fn _php_curl_share_setopt(
     mut sh: *mut php_curlsh,
     mut option: zend_long,
     mut zvalue: *const zval,

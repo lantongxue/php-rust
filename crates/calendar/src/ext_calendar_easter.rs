@@ -185,7 +185,7 @@ pub const CAL_EASTER_DEFAULT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const CAL_EASTER_ROMAN: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const CAL_EASTER_ALWAYS_GREGORIAN: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const CAL_EASTER_ALWAYS_JULIAN: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
-unsafe extern "C" fn _cal_easter(
+unsafe fn _cal_easter(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut gm: bool,

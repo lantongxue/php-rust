@@ -1003,7 +1003,7 @@ pub const DOM_XML_NS_URI: [::core::ffi::c_char; 37] = { const __S: &[u8; 37] = b
 pub const DOM_XMLNS_NS_URI: [::core::ffi::c_char; 30] = { const __S: &[u8; 30] = b"http://www.w3.org/2000/xmlns/\0"; let mut __a = [0 as ::core::ffi::c_char; 30]; let mut __i = 0usize; while __i < 30 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const LEXBOR_HASH_SHORT_SIZE: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn lexbor_hash_entry_str(
+unsafe fn lexbor_hash_entry_str(
     mut entry: *const lexbor_hash_entry_t,
 ) -> *mut lxb_char_t {
     if (*entry).length <= LEXBOR_HASH_SHORT_SIZE as size_t {
@@ -1013,7 +1013,7 @@ unsafe extern "C" fn lexbor_hash_entry_str(
 }
 
 #[inline]
-unsafe extern "C" fn lxb_dom_attr_value(
+unsafe fn lxb_dom_attr_value(
     mut attr: *mut lxb_dom_attr_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
@@ -1042,7 +1042,7 @@ unsafe extern "C" fn lexbor_array_obj_get(
 }
 
 #[inline]
-unsafe extern "C" fn lxb_html_tree_node_is(
+unsafe fn lxb_html_tree_node_is(
     mut node: *const lxb_dom_node_t,
     mut tag_id: lxb_tag_id_t,
 ) -> bool {
@@ -1053,7 +1053,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
 #[inline]
-unsafe extern "C" fn lxb_dom_document_type_name(
+unsafe fn lxb_dom_document_type_name(
     mut doc_type: *mut lxb_dom_document_type_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
@@ -1080,7 +1080,7 @@ unsafe extern "C" fn lxb_dom_document_type_name(
     return lexbor_hash_entry_str(&raw const (*data).entry);
 }
 #[inline]
-unsafe extern "C" fn lxb_dom_document_type_public_id(
+unsafe fn lxb_dom_document_type_public_id(
     mut doc_type: *mut lxb_dom_document_type_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
@@ -1090,7 +1090,7 @@ unsafe extern "C" fn lxb_dom_document_type_public_id(
     return (*doc_type).public_id.data;
 }
 #[inline]
-unsafe extern "C" fn lxb_dom_document_type_system_id(
+unsafe fn lxb_dom_document_type_system_id(
     mut doc_type: *mut lxb_dom_document_type_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
@@ -1111,13 +1111,13 @@ pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
     .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
 #[inline]
-unsafe extern "C" fn lxb_html_parser_tokenizer(
+unsafe fn lxb_html_parser_tokenizer(
     mut parser: *mut lxb_html_parser_t,
 ) -> *mut lxb_html_tokenizer_t {
     return (*parser).tkz;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_parser_tree(
+unsafe fn lxb_html_parser_tree(
     mut parser: *mut lxb_html_parser_t,
 ) -> *mut lxb_html_tree_t {
     return (*parser).tree;
@@ -1126,7 +1126,7 @@ pub const LXML_INTERNED_STRINGS_SIZE: usize = (::core::mem::size_of::<
     *mut ::core::ffi::c_void,
 >() as usize)
     .wrapping_mul(2 as usize);
-unsafe extern "C" fn lexbor_libxml2_bridge_work_list_item_push(
+unsafe fn lexbor_libxml2_bridge_work_list_item_push(
     mut array: *mut lexbor_array_obj_t,
     mut node: *mut lxb_dom_node_t,
     mut current_active_namespace: uintptr_t,
@@ -1152,7 +1152,7 @@ extern "C" fn sanitize_line_nr(mut line: size_t) -> ::core::ffi::c_ushort {
     }
     return line as ::core::ffi::c_ushort;
 }
-unsafe extern "C" fn get_libxml_namespace_href(
+unsafe fn get_libxml_namespace_href(
     mut lexbor_namespace: uintptr_t,
 ) -> lxml_ns {
     if lexbor_namespace == LXB_NS_SVG as ::core::ffi::c_int as uintptr_t {
@@ -1182,7 +1182,7 @@ unsafe extern "C" fn get_libxml_namespace_href(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn lexbor_libxml2_bridge_new_text_node_fast(
+unsafe fn lexbor_libxml2_bridge_new_text_node_fast(
     mut lxml_doc: xmlDocPtr,
     mut data: *const lxb_char_t,
     mut data_length: size_t,
@@ -1223,7 +1223,7 @@ unsafe extern "C" fn lexbor_libxml2_bridge_new_text_node_fast(
         )
     };
 }
-unsafe extern "C" fn lexbor_libxml2_bridge_convert(
+unsafe fn lexbor_libxml2_bridge_convert(
     mut start_node: *mut lxb_dom_node_t,
     mut lxml_doc: xmlDocPtr,
     mut root: xmlNodePtr,

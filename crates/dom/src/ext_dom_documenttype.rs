@@ -640,7 +640,7 @@ pub unsafe extern "C" fn dom_documenttype_internal_subset_read(
     return SUCCESS;
 }
 #[inline(always)]
-unsafe extern "C" fn dom_get_dtd_namednodemap_ce(
+unsafe fn dom_get_dtd_namednodemap_ce(
     mut modern: bool,
 ) -> *mut zend_class_entry {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {

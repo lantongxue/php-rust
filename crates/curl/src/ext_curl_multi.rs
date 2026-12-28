@@ -1064,7 +1064,7 @@ unsafe extern "C" fn curl_compare_objects(
         && zval_get_type(z1) as ::core::ffi::c_int == IS_OBJECT
         && (*z1).value.obj == (*z2).value.obj) as ::core::ffi::c_int;
 }
-unsafe extern "C" fn _php_curl_multi_find_easy_handle(
+unsafe fn _php_curl_multi_find_easy_handle(
     mut mh: *mut php_curlm,
     mut easy: *mut ::core::ffi::c_void,
 ) -> *mut zval {
@@ -2310,7 +2310,7 @@ unsafe extern "C" fn _php_server_push_callback(
     }
     return rval;
 }
-unsafe extern "C" fn _php_curl_multi_setopt(
+unsafe fn _php_curl_multi_setopt(
     mut mh: *mut php_curlm,
     mut option: zend_long,
     mut zvalue: *mut zval,

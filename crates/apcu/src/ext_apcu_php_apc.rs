@@ -719,7 +719,7 @@ pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
 use php_zend_helpers::_zend_handle_numeric_str;
 
 #[inline(always)]
-unsafe extern "C" fn zend_symtable_add_new(
+unsafe fn zend_symtable_add_new(
     mut ht: *mut HashTable,
     mut key: *mut zend_string,
     mut pData: *mut zval,
@@ -1743,7 +1743,7 @@ pub unsafe extern "C" fn php_apc_update(
         ttl as zend_long,
     );
 }
-unsafe extern "C" fn apc_store_helper(
+unsafe fn apc_store_helper(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     exclusive: zend_bool,

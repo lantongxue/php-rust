@@ -118,21 +118,21 @@ unsafe extern "C" fn do_range_limit(
         *a -= adj * (*a / adj);
     }
 }
-unsafe extern "C" fn inc_month(mut y: *mut timelib_sll, mut m: *mut timelib_sll) {
+unsafe fn inc_month(mut y: *mut timelib_sll, mut m: *mut timelib_sll) {
     *m += 1;
     if *m > 12 as timelib_sll {
         *m -= 12 as timelib_sll;
         *y += 1;
     }
 }
-unsafe extern "C" fn dec_month(mut y: *mut timelib_sll, mut m: *mut timelib_sll) {
+unsafe fn dec_month(mut y: *mut timelib_sll, mut m: *mut timelib_sll) {
     *m -= 1;
     if *m < 1 as timelib_sll {
         *m += 12 as timelib_sll;
         *y -= 1;
     }
 }
-unsafe extern "C" fn do_range_limit_days_relative(
+unsafe fn do_range_limit_days_relative(
     mut base_y: *mut timelib_sll,
     mut base_m: *mut timelib_sll,
     mut y: *mut timelib_sll,
@@ -185,7 +185,7 @@ unsafe extern "C" fn do_range_limit_days_relative(
         }
     };
 }
-unsafe extern "C" fn do_range_limit_days(
+unsafe fn do_range_limit_days(
     mut y: *mut timelib_sll,
     mut m: *mut timelib_sll,
     mut d: *mut timelib_sll,
@@ -242,7 +242,7 @@ unsafe extern "C" fn do_range_limit_days(
     }
     return retval;
 }
-unsafe extern "C" fn do_adjust_for_weekday(mut time: *mut timelib_time) {
+unsafe fn do_adjust_for_weekday(mut time: *mut timelib_time) {
     let mut current_dow: timelib_sll = 0;
     let mut difference: timelib_sll = 0;
     current_dow = timelib_day_of_week((*time).y, (*time).m, (*time).d);
@@ -391,7 +391,7 @@ pub unsafe extern "C" fn timelib_do_normalize(mut time: *mut timelib_time) {
         &raw mut (*time).y,
     );
 }
-unsafe extern "C" fn do_adjust_relative(mut time: *mut timelib_time) {
+unsafe fn do_adjust_relative(mut time: *mut timelib_time) {
     if php_zend_type_core::value_is_nonzero((*time).relative.have_weekday_relative) {
         do_adjust_for_weekday(time);
     }
@@ -417,7 +417,7 @@ unsafe extern "C" fn do_adjust_relative(mut time: *mut timelib_time) {
     }
     timelib_do_normalize(time);
 }
-unsafe extern "C" fn do_adjust_special_weekday(mut time: *mut timelib_time) {
+unsafe fn do_adjust_special_weekday(mut time: *mut timelib_time) {
     let mut count: timelib_sll = 0;
     let mut dow: timelib_sll = 0;
     let mut rem: timelib_sll = 0;
@@ -450,7 +450,7 @@ unsafe extern "C" fn do_adjust_special_weekday(mut time: *mut timelib_time) {
     }
     (*time).d += rem;
 }
-unsafe extern "C" fn do_adjust_special(mut time: *mut timelib_time) {
+unsafe fn do_adjust_special(mut time: *mut timelib_time) {
     if php_zend_type_core::value_is_nonzero((*time).relative.have_special_relative) {
         match (*time).relative.special.type_0 {
             1 => {
@@ -466,7 +466,7 @@ unsafe extern "C" fn do_adjust_special(mut time: *mut timelib_time) {
         ::core::mem::size_of::<C2RustUnnamed_3>() as size_t,
     );
 }
-unsafe extern "C" fn do_adjust_special_early(mut time: *mut timelib_time) {
+unsafe fn do_adjust_special_early(mut time: *mut timelib_time) {
     if php_zend_type_core::value_is_nonzero((*time).relative.have_special_relative) {
         match (*time).relative.special.type_0 {
             2 => {
@@ -494,7 +494,7 @@ unsafe extern "C" fn do_adjust_special_early(mut time: *mut timelib_time) {
     }
     timelib_do_normalize(time);
 }
-unsafe extern "C" fn do_adjust_timezone(mut tz: *mut timelib_time, mut tzi: *mut timelib_tzinfo) {
+unsafe fn do_adjust_timezone(mut tz: *mut timelib_time, mut tzi: *mut timelib_tzinfo) {
     match (*tz).zone_type {
         1 => {
             (*tz).is_localtime = 1 as ::core::ffi::c_uint;

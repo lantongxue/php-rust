@@ -39,7 +39,7 @@ pub struct __loadu_si128 {
 pub type _zend_bcmath_globals = php_zend_layout::ZendBcmathGlobals<bc_num>;
 pub type zend_bcmath_globals = _zend_bcmath_globals;
 #[inline]
-unsafe extern "C" fn bc_count_digits(
+unsafe fn bc_count_digits(
     mut str: *const ::core::ffi::c_char,
     mut end: *const ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
@@ -69,7 +69,7 @@ unsafe extern "C" fn bc_count_digits(
     return str;
 }
 #[inline]
-unsafe extern "C" fn bc_skip_zero_reverse(
+unsafe fn bc_skip_zero_reverse(
     mut scanner: *const ::core::ffi::c_char,
     mut stop: *const ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {

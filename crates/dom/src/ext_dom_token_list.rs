@@ -643,20 +643,20 @@ unsafe extern "C" fn php_dom_token_list_from_obj(
         .offset(-(96 as ::core::ffi::c_ulong as isize)) as *mut dom_token_list_object;
 }
 #[inline]
-unsafe extern "C" fn php_dom_token_list_from_dom_obj(
+unsafe fn php_dom_token_list_from_dom_obj(
     mut obj: *mut dom_object,
 ) -> *mut dom_token_list_object {
     return (obj as *mut ::core::ffi::c_char)
         .offset(-(72 as ::core::ffi::c_ulong as isize)) as *mut dom_token_list_object;
 }
 #[inline(always)]
-unsafe extern "C" fn dom_contains_ascii_whitespace(
+unsafe fn dom_contains_ascii_whitespace(
     mut data: *const ::core::ffi::c_char,
 ) -> bool {
     return !strpbrk(data, ascii_whitespace).is_null();
 }
 #[inline(always)]
-unsafe extern "C" fn dom_add_token(mut ht: *mut HashTable, mut token: *mut zend_string) {
+unsafe fn dom_add_token(mut ht: *mut HashTable, mut token: *mut zend_string) {
     let mut zv: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -844,7 +844,7 @@ pub unsafe extern "C" fn dom_ordered_set_all_contained(
     }
     return php_zend_type_core::value_is_zero(still_needed);
 }
-unsafe extern "C" fn dom_ordered_set_serializer(
+unsafe fn dom_ordered_set_serializer(
     mut token_set: *mut HashTable,
 ) -> *mut ::core::ffi::c_char {
     let mut length: size_t = 0 as size_t;
@@ -1070,7 +1070,7 @@ unsafe extern "C" fn dom_ordered_set_serializer(
     return ret_0;
 }
 #[inline(always)]
-unsafe extern "C" fn dom_token_list_get_element(
+unsafe fn dom_token_list_get_element(
     mut intern: *mut dom_token_list_object,
 ) -> *mut xmlNode {
     let mut element_ptr: *mut php_libxml_node_ptr = (*intern).dom.ptr
@@ -1078,7 +1078,7 @@ unsafe extern "C" fn dom_token_list_get_element(
     return (*element_ptr).node as *mut xmlNode;
 }
 #[inline(always)]
-unsafe extern "C" fn dom_token_list_get_attr(
+unsafe fn dom_token_list_get_attr(
     mut intern: *mut dom_token_list_object,
 ) -> *const xmlAttr {
     let mut element_node: *const xmlNode = dom_token_list_get_element(intern);
@@ -1088,7 +1088,7 @@ unsafe extern "C" fn dom_token_list_get_attr(
         ::core::ptr::null::<xmlChar>(),
     ) as *const xmlAttr;
 }
-unsafe extern "C" fn dom_token_list_update(mut intern: *mut dom_token_list_object) {
+unsafe fn dom_token_list_update(mut intern: *mut dom_token_list_object) {
     let mut attr: *const xmlAttr = dom_token_list_get_attr(intern);
     let mut token_set: *mut HashTable = &raw mut (*intern).token_set;
     php_libxml_invalidate_cache_tag(&raw mut (*intern).cache_tag);
@@ -1106,7 +1106,7 @@ unsafe extern "C" fn dom_token_list_update(mut intern: *mut dom_token_list_objec
     _efree((*intern).cached_string as *mut ::core::ffi::c_void);
     (*intern).cached_string = value;
 }
-unsafe extern "C" fn dom_token_list_get_class_value(
+unsafe fn dom_token_list_get_class_value(
     mut attr: *const xmlAttr,
     mut should_free: *mut bool,
 ) -> *mut xmlChar {
@@ -1116,7 +1116,7 @@ unsafe extern "C" fn dom_token_list_get_class_value(
     *should_free = false_0 != 0;
     return ::core::ptr::null_mut::<xmlChar>();
 }
-unsafe extern "C" fn dom_token_list_update_set(
+unsafe fn dom_token_list_update_set(
     mut intern: *mut dom_token_list_object,
     mut token_set: *mut HashTable,
 ) {
@@ -1140,7 +1140,7 @@ unsafe extern "C" fn dom_token_list_update_set(
         xmlFree.expect("non-null function pointer")(value as *mut ::core::ffi::c_void);
     }
 }
-unsafe extern "C" fn dom_token_list_ensure_set_up_to_date(
+unsafe fn dom_token_list_ensure_set_up_to_date(
     mut intern: *mut dom_token_list_object,
 ) {
     let mut should_free: bool = false;
@@ -1199,7 +1199,7 @@ pub unsafe extern "C" fn dom_token_list_free_obj(mut object: *mut zend_object) {
         _efree((*intern).cached_string as *mut ::core::ffi::c_void);
     }
 }
-unsafe extern "C" fn dom_token_list_item_exists(
+unsafe fn dom_token_list_item_exists(
     mut token_list: *mut dom_token_list_object,
     mut index: zend_long,
 ) -> bool {
@@ -1208,7 +1208,7 @@ unsafe extern "C" fn dom_token_list_item_exists(
     return php_zend_type_core::value_is_nonnegative(index)
         && index < zend_hash_num_elements(token_set) as zend_long;
 }
-unsafe extern "C" fn dom_token_list_item_read(
+unsafe fn dom_token_list_item_read(
     mut token_list: *mut dom_token_list_object,
     mut retval: *mut zval,
     mut index: zend_long,
@@ -1243,7 +1243,7 @@ unsafe extern "C" fn dom_token_list_item_read(
         (*retval).u1.type_info = IS_NULL as uint32_t;
     };
 }
-unsafe extern "C" fn dom_token_list_offset_convert_to_long(
+unsafe fn dom_token_list_offset_convert_to_long(
     mut offset: *mut zval,
     mut failed: *mut bool,
 ) -> zend_long {
@@ -1582,7 +1582,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_contains(
         IS_FALSE
     }) as uint32_t;
 }
-unsafe extern "C" fn dom_validate_token(mut str: *const zend_string) -> bool {
+unsafe fn dom_validate_token(mut str: *const zend_string) -> bool {
     if php_zend_type_core::value_is_zero((*str).len) {
         php_dom_throw_error_with_message(
             SYNTAX_ERR,
@@ -1605,7 +1605,7 @@ unsafe extern "C" fn dom_validate_token(mut str: *const zend_string) -> bool {
     }
     return true_0 != 0;
 }
-unsafe extern "C" fn dom_validate_tokens_varargs(
+unsafe fn dom_validate_tokens_varargs(
     mut args: *const zval,
     mut argc: uint32_t,
 ) -> bool {

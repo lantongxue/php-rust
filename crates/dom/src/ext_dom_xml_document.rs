@@ -596,7 +596,7 @@ use php_zend_helpers::zend_string_realloc;
 use php_zend_helpers::zend_string_release_ex;
 
 #[inline]
-unsafe extern "C" fn php_is_stream_path(
+unsafe fn php_is_stream_path(
     mut filename: *const ::core::ffi::c_char,
 ) -> bool {
     let mut p: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
@@ -748,7 +748,7 @@ pub unsafe extern "C" fn zim_Dom_XMLDocument_createEmpty(
         return;
     };
 }
-unsafe extern "C" fn load_from_helper(
+unsafe fn load_from_helper(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut mode: ::core::ffi::c_int,
@@ -942,7 +942,7 @@ unsafe extern "C" fn php_new_dom_write_smart_str(
     smart_str_appendl(str, buffer, len as size_t);
     return len;
 }
-unsafe extern "C" fn get_private_data_from_node(
+unsafe fn get_private_data_from_node(
     mut node: xmlNodePtr,
 ) -> *mut php_dom_private_data {
     let mut intern: *mut dom_object = php_dom_object_get_data(node);
@@ -952,7 +952,7 @@ unsafe extern "C" fn get_private_data_from_node(
         ::core::ptr::null_mut::<php_dom_private_data>()
     };
 }
-unsafe extern "C" fn php_new_dom_dump_node_to_str_ex(
+unsafe fn php_new_dom_dump_node_to_str_ex(
     mut node: xmlNodePtr,
     mut options: ::core::ffi::c_int,
     mut format: bool,

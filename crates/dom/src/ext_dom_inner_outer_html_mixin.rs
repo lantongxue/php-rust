@@ -1250,7 +1250,7 @@ unsafe extern "C" fn dom_write_smart_str(
     smart_str_appendl(str, buffer, len as size_t);
     return len;
 }
-unsafe extern "C" fn dom_element_html_fragment_serialize(
+unsafe fn dom_element_html_fragment_serialize(
     mut obj: *mut dom_object,
     mut node: xmlNodePtr,
 ) -> *mut zend_string {
@@ -1379,7 +1379,7 @@ pub unsafe extern "C" fn dom_element_inner_html_read(
     }) as uint32_t;
     return SUCCESS;
 }
-unsafe extern "C" fn dom_html_fragment_lexbor_parse(
+unsafe fn dom_html_fragment_lexbor_parse(
     mut document: *mut lxb_html_document_t,
     mut element: *mut lxb_dom_element_t,
     mut input: *const zend_string,
@@ -1491,7 +1491,7 @@ extern "C" fn dom_translate_quirks_mode(
         }
     };
 }
-unsafe extern "C" fn dom_html_fragment_parsing_algorithm(
+unsafe fn dom_html_fragment_parsing_algorithm(
     mut obj: *mut dom_object,
     mut context_node: xmlNodePtr,
     mut input: *const zend_string,
@@ -1567,7 +1567,7 @@ unsafe extern "C" fn dom_html_fragment_parsing_algorithm(
     lxb_html_document_destroy(document);
     return fragment;
 }
-unsafe extern "C" fn dom_xml_parser_tag_name(
+unsafe fn dom_xml_parser_tag_name(
     mut context_node: *const xmlNode,
     mut parser: xmlParserCtxtPtr,
 ) {
@@ -1592,7 +1592,7 @@ unsafe extern "C" fn dom_xml_parser_tag_name(
         0 as ::core::ffi::c_int,
     );
 }
-unsafe extern "C" fn dom_xml_fragment_parsing_algorithm_parse(
+unsafe fn dom_xml_fragment_parsing_algorithm_parse(
     mut ns_mapper: *mut php_dom_libxml_ns_mapper,
     mut context_node: *const xmlNode,
     mut input: *const zend_string,
@@ -1696,7 +1696,7 @@ unsafe extern "C" fn dom_xml_fragment_parsing_algorithm_parse(
         1 as ::core::ffi::c_int,
     );
 }
-unsafe extern "C" fn dom_xml_fragment_parsing_algorithm(
+unsafe fn dom_xml_fragment_parsing_algorithm(
     mut obj: *mut dom_object,
     mut context_node: *const xmlNode,
     mut input: *const zend_string,
@@ -1781,7 +1781,7 @@ unsafe extern "C" fn dom_xml_fragment_parsing_algorithm(
     }
     return ::core::ptr::null_mut::<xmlNode>();
 }
-unsafe extern "C" fn dom_parse_fragment_ex(
+unsafe fn dom_parse_fragment_ex(
     mut obj: *mut dom_object,
     mut context_node: xmlNodePtr,
     mut input: *const zend_string,
@@ -1999,7 +1999,7 @@ pub unsafe extern "C" fn dom_element_outer_html_write(
 pub const LXB_ENCODING_REPLACEMENT_BYTES: *mut lxb_char_t = b"\xEF\xBF\xBD\0"
     as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t;
 #[inline]
-unsafe extern "C" fn lxb_encoding_decode_init_single(
+unsafe fn lxb_encoding_decode_init_single(
     mut decode: *mut lxb_encoding_decode_t,
     mut encoding_data: *const lxb_encoding_data_t,
 ) -> lxb_status_t {

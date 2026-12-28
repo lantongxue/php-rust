@@ -294,7 +294,7 @@ unsafe extern "C" fn apc_core_unmap(
     apc_rehandle_signal(signo, siginfo, context);
     kill(getpid(), signo);
 }
-unsafe extern "C" fn apc_rehandle_signal(
+unsafe fn apc_rehandle_signal(
     mut signo: ::core::ffi::c_int,
     mut siginfo: *mut siginfo_t,
     mut context: *mut ::core::ffi::c_void,
@@ -332,7 +332,7 @@ unsafe extern "C" fn apc_rehandle_signal(
         i += 1;
     }
 }
-unsafe extern "C" fn apc_register_signal(
+unsafe fn apc_register_signal(
     mut signo: ::core::ffi::c_int,
     mut handler: php_zend_layout::OptExternFn3<::core::ffi::c_int, *mut siginfo_t, *mut ::core::ffi::c_void, ()>,
 ) -> ::core::ffi::c_int {

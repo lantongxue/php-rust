@@ -46,7 +46,7 @@ pub const BCMATH_LEFT_GREATER: bcmath_compare_result = 1;
 pub const BCMATH_EQUAL: bcmath_compare_result = 0;
 pub type BC_VECTOR = uint64_t;
 #[inline]
-unsafe extern "C" fn bc_fast_div(
+unsafe fn bc_fast_div(
     mut numerator_vectors: *mut BC_VECTOR,
     mut numerator_arr_size: size_t,
     mut divisor_vector: BC_VECTOR,
@@ -107,7 +107,7 @@ unsafe extern "C" fn bc_fast_div(
         .wrapping_div(divisor_vector);
 }
 #[inline]
-unsafe extern "C" fn bc_standard_div(
+unsafe fn bc_standard_div(
     mut numerator_vectors: *mut BC_VECTOR,
     mut numerator_arr_size: size_t,
     mut divisor_vectors: *const BC_VECTOR,
@@ -246,7 +246,7 @@ unsafe extern "C" fn bc_standard_div(
         i = i.wrapping_add(1);
     }
 }
-unsafe extern "C" fn bc_do_div(
+unsafe fn bc_do_div(
     mut numerator: *const ::core::ffi::c_char,
     mut numerator_size: size_t,
     mut numerator_readable_size: size_t,
@@ -347,7 +347,7 @@ unsafe extern "C" fn bc_do_div(
     }
 }
 #[inline]
-unsafe extern "C" fn bc_divide_by_one(
+unsafe fn bc_divide_by_one(
     mut numerator: bc_num,
     mut quot: *mut bc_num,
     mut quot_scale: size_t,
@@ -370,7 +370,7 @@ unsafe extern "C" fn bc_divide_by_one(
     );
 }
 #[inline]
-unsafe extern "C" fn bc_divide_by_pow_10(
+unsafe fn bc_divide_by_pow_10(
     mut numeratorptr: *const ::core::ffi::c_char,
     mut numerator_readable_size: size_t,
     mut quot: *mut bc_num,
@@ -598,7 +598,7 @@ use php_zend_helpers::bc_partial_convert_to_vector;
 use php_zend_helpers::bc_convert_to_vector;
 
 #[inline]
-unsafe extern "C" fn bc_convert_to_vector_with_zero_pad(
+unsafe fn bc_convert_to_vector_with_zero_pad(
     mut n_vector: *mut BC_VECTOR,
     mut nend: *const ::core::ffi::c_char,
     mut nlen: size_t,

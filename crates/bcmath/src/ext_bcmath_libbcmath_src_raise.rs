@@ -52,7 +52,7 @@ pub const BC_RAISE_STATUS_LEN_IS_OVERFLOW: bc_raise_status = 1;
 pub const BC_RAISE_STATUS_OK: bc_raise_status = 0;
 pub type BC_VECTOR = uint64_t;
 #[inline]
-unsafe extern "C" fn bc_multiply_vector_ex(
+unsafe fn bc_multiply_vector_ex(
     mut n1_vector: *mut *mut BC_VECTOR,
     mut n1_arr_size: size_t,
     mut n2_vector: *mut BC_VECTOR,
@@ -79,7 +79,7 @@ unsafe extern "C" fn bc_multiply_vector_ex(
     return result_arr_size;
 }
 #[inline]
-unsafe extern "C" fn bc_square_vector_ex(
+unsafe fn bc_square_vector_ex(
     mut base_vector: *mut *mut BC_VECTOR,
     mut base_arr_size: size_t,
     mut result_vector: *mut *mut BC_VECTOR,
@@ -93,7 +93,7 @@ unsafe extern "C" fn bc_square_vector_ex(
     );
 }
 #[inline]
-unsafe extern "C" fn bc_fast_raise(
+unsafe fn bc_fast_raise(
     mut base_end: *const ::core::ffi::c_char,
     mut exponent: ::core::ffi::c_long,
     mut base_len: size_t,
@@ -133,7 +133,7 @@ unsafe extern "C" fn bc_fast_raise(
     }
     return power;
 }
-unsafe extern "C" fn bc_standard_raise(
+unsafe fn bc_standard_raise(
     mut base_ptr: *const ::core::ffi::c_char,
     mut base_end: *const ::core::ffi::c_char,
     mut exponent: ::core::ffi::c_long,

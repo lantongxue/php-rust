@@ -40,7 +40,7 @@ extern "C" fn positive_mod(mut x: timelib_sll, mut y: timelib_sll) -> timelib_sl
 extern "C" fn century_value(mut j: timelib_sll) -> timelib_sll {
     return 6 as timelib_sll - positive_mod(j, 4 as timelib_sll) * 2 as timelib_sll;
 }
-unsafe extern "C" fn timelib_day_of_week_ex(
+unsafe fn timelib_day_of_week_ex(
     mut y: timelib_sll,
     mut m: timelib_sll,
     mut d: timelib_sll,

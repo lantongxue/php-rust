@@ -1085,7 +1085,7 @@ static mut class_DlTestSuperClass_methods: [zend_function_entry; 2] = [_zend_fun
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 2];
-unsafe extern "C" fn register_dl_test_symbols(mut module_number: ::core::ffi::c_int) {
+unsafe fn register_dl_test_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_long_constant(
         b"DL_TEST_CONST\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
@@ -1095,7 +1095,7 @@ unsafe extern "C" fn register_dl_test_symbols(mut module_number: ::core::ffi::c_
         module_number,
     );
 }
-unsafe extern "C" fn register_class_DlTest() -> *mut zend_class_entry {
+unsafe fn register_class_DlTest() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -1255,7 +1255,7 @@ unsafe extern "C" fn register_class_DlTest() -> *mut zend_class_entry {
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_DlTestSuperClass() -> *mut zend_class_entry {
+unsafe fn register_class_DlTestSuperClass() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -1465,7 +1465,7 @@ unsafe extern "C" fn register_class_DlTestSuperClass() -> *mut zend_class_entry 
     zend_string_release(property_temporary_name as *mut zend_string);
     return class_entry;
 }
-unsafe extern "C" fn register_class_DlTestSubClass(
+unsafe fn register_class_DlTestSubClass(
     mut class_entry_DlTestSuperClass: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -1626,7 +1626,7 @@ unsafe extern "C" fn register_class_DlTestSubClass(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_DlTestAliasedClass() -> *mut zend_class_entry {
+unsafe fn register_class_DlTestAliasedClass() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),

@@ -665,7 +665,7 @@ pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_TRUE: ::core::ffi::c_int = 3;
 use php_dom_helpers::php_dom_obj_from_obj;
 
-unsafe extern "C" fn dom_quirks_opt(
+unsafe fn dom_quirks_opt(
     mut options: lxb_selectors_opt_t,
     mut intern: *const dom_object,
 ) -> lxb_selectors_opt_t {
@@ -724,7 +724,7 @@ pub unsafe extern "C" fn dom_query_selector_find_matches_callback(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-unsafe extern "C" fn dom_parse_selector(
+unsafe fn dom_parse_selector(
     mut parser: *mut lxb_css_parser_t,
     mut selectors: *mut lxb_selectors_t,
     mut selectors_str: *const zend_string,
@@ -793,7 +793,7 @@ unsafe extern "C" fn dom_parse_selector(
     }
     return list;
 }
-unsafe extern "C" fn dom_check_css_execution_status(
+unsafe fn dom_check_css_execution_status(
     mut status: lxb_status_t,
 ) -> lxb_status_t {
     if (status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t
@@ -808,7 +808,7 @@ unsafe extern "C" fn dom_check_css_execution_status(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-unsafe extern "C" fn dom_selector_cleanup(
+unsafe fn dom_selector_cleanup(
     mut parser: *mut lxb_css_parser_t,
     mut selectors: *mut lxb_selectors_t,
     mut list: *mut lxb_css_selector_list_t,
@@ -817,7 +817,7 @@ unsafe extern "C" fn dom_selector_cleanup(
     lxb_selectors_destroy(selectors);
     lxb_css_parser_destroy(parser, false_0 != 0);
 }
-unsafe extern "C" fn dom_query_selector_common(
+unsafe fn dom_query_selector_common(
     mut root: *const xmlNode,
     mut intern: *const dom_object,
     mut selectors_str: *const zend_string,
@@ -895,7 +895,7 @@ unsafe extern "C" fn dom_query_selector_common(
     dom_selector_cleanup(&raw mut parser, &raw mut selectors, list);
     return status;
 }
-unsafe extern "C" fn dom_query_matches(
+unsafe fn dom_query_matches(
     mut root: *const xmlNode,
     mut intern: *const dom_object,
     mut selectors_str: *const zend_string,
@@ -980,7 +980,7 @@ unsafe extern "C" fn dom_query_matches(
     dom_selector_cleanup(&raw mut parser, &raw mut selectors, list);
     return status;
 }
-unsafe extern "C" fn dom_query_closest(
+unsafe fn dom_query_closest(
     mut root: *const xmlNode,
     mut intern: *const dom_object,
     mut selectors_str: *const zend_string,
@@ -1203,7 +1203,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
 #[inline]
-unsafe extern "C" fn lxb_selectors_opt_set(
+unsafe fn lxb_selectors_opt_set(
     mut selectors: *mut lxb_selectors_t,
     mut opt: lxb_selectors_opt_t,
 ) {

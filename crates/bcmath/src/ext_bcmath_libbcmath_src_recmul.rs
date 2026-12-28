@@ -27,7 +27,7 @@ pub type uint32_t = __uint32_t;
 pub type uint64_t = __uint64_t;
 pub type BC_VECTOR = uint64_t;
 #[inline]
-unsafe extern "C" fn bc_mul_carry_calc(
+unsafe fn bc_mul_carry_calc(
     mut prod_vector: *mut BC_VECTOR,
     mut prod_arr_size: size_t,
 ) {
@@ -44,7 +44,7 @@ unsafe extern "C" fn bc_mul_carry_calc(
     }
 }
 #[inline]
-unsafe extern "C" fn bc_fast_mul(
+unsafe fn bc_fast_mul(
     mut n1: bc_num,
     mut n1len: size_t,
     mut n2: bc_num,
@@ -76,7 +76,7 @@ unsafe extern "C" fn bc_fast_mul(
     }
 }
 #[inline]
-unsafe extern "C" fn bc_standard_vector_mul(
+unsafe fn bc_standard_vector_mul(
     mut n1_vector: *const BC_VECTOR,
     mut n1_arr_size: size_t,
     mut n2_vector: *const BC_VECTOR,
@@ -117,7 +117,7 @@ unsafe extern "C" fn bc_standard_vector_mul(
     }
     bc_mul_carry_calc(prod_vector, prod_arr_size);
 }
-unsafe extern "C" fn bc_standard_mul(
+unsafe fn bc_standard_mul(
     mut n1: bc_num,
     mut n1len: size_t,
     mut n2: bc_num,

@@ -45,7 +45,7 @@ pub type __off_t = ::core::ffi::c_long;
 pub type int64_t = __int64_t;
 pub type zend_long = int64_t;
 pub const MAP_NOSYNC: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-unsafe extern "C" fn apc_mmap_hugepage_flags(
+unsafe fn apc_mmap_hugepage_flags(
     mut size: size_t,
     mut hugepage_size: zend_long,
 ) -> ::core::ffi::c_int {

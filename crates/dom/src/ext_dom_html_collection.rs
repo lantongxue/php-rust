@@ -409,7 +409,7 @@ use php_zend_helpers::zend_get_gc_buffer_use;
 
 use php_dom_helpers::php_dom_obj_from_obj;
 
-unsafe extern "C" fn dom_html_collection_named_item(
+unsafe fn dom_html_collection_named_item(
     mut key: *mut zend_string,
     mut zobj: *mut zend_object,
 ) -> dom_named_item {
@@ -479,7 +479,7 @@ unsafe extern "C" fn dom_html_collection_named_item(
     }
     return ret;
 }
-unsafe extern "C" fn dom_html_collection_named_item_into_zval(
+unsafe fn dom_html_collection_named_item_into_zval(
     mut return_value: *mut zval,
     mut key: *mut zend_string,
     mut zobj: *mut zend_object,

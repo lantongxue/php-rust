@@ -225,7 +225,7 @@ unsafe extern "C" fn timelib_get_nr(
     _efree(str as *mut ::core::ffi::c_void);
     return tmp_nr;
 }
-unsafe extern "C" fn timelib_get_unsigned_nr(
+unsafe fn timelib_get_unsigned_nr(
     mut ptr: *mut *const ::core::ffi::c_char,
     mut max_length: ::core::ffi::c_int,
 ) -> timelib_ull {
@@ -247,7 +247,7 @@ unsafe extern "C" fn timelib_get_unsigned_nr(
     }
     return dir.wrapping_mul(timelib_get_nr(ptr, max_length) as timelib_ull);
 }
-unsafe extern "C" fn scan(mut s: *mut Scanner) -> ::core::ffi::c_int {
+unsafe fn scan(mut s: *mut Scanner) -> ::core::ffi::c_int {
     let mut yych: uchar = 0;
     let mut yyaccept: ::core::ffi::c_uint = 0;
     static mut yybm: [::core::ffi::c_uchar; 256] = [

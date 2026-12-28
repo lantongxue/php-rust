@@ -584,7 +584,7 @@ pub unsafe extern "C" fn inifile_key_string(
         return ::core::ptr::null_mut::<::core::ffi::c_char>()
     };
 }
-unsafe extern "C" fn etrim(
+unsafe fn etrim(
     mut str: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
     let mut val: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -616,7 +616,7 @@ unsafe extern "C" fn etrim(
     }
     return _estrndup(val, l);
 }
-unsafe extern "C" fn inifile_read(
+unsafe fn inifile_read(
     mut dba: *mut inifile,
     mut ln: *mut line_type,
 ) -> ::core::ffi::c_int {
@@ -682,7 +682,7 @@ unsafe extern "C" fn inifile_read(
     inifile_line_free(ln);
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn inifile_key_cmp(
+unsafe fn inifile_key_cmp(
     mut k1: *const key_type,
     mut k2: *const key_type,
 ) -> ::core::ffi::c_int {
@@ -792,7 +792,7 @@ pub unsafe extern "C" fn inifile_nextkey(mut dba: *mut inifile) -> ::core::ffi::
     (*dba).curr = ln;
     return (php_zend_type_core::ptr_is_present(ln.key.group.is_null()) || php_zend_type_core::ptr_is_present(ln.key.name.is_null())) as ::core::ffi::c_int;
 }
-unsafe extern "C" fn inifile_truncate(
+unsafe fn inifile_truncate(
     mut dba: *mut inifile,
     mut size: size_t,
 ) -> ::core::ffi::c_int {
@@ -810,7 +810,7 @@ unsafe extern "C" fn inifile_truncate(
     _php_stream_seek((*dba).fp, size as zend_off_t, 0 as ::core::ffi::c_int);
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn inifile_find_group(
+unsafe fn inifile_find_group(
     mut dba: *mut inifile,
     mut key: *const key_type,
     mut pos_grp_start: *mut size_t,
@@ -852,7 +852,7 @@ unsafe extern "C" fn inifile_find_group(
     }
     return ret;
 }
-unsafe extern "C" fn inifile_next_group(
+unsafe fn inifile_next_group(
     mut dba: *mut inifile,
     mut key: *const key_type,
     mut pos_grp_start: *mut size_t,
@@ -881,7 +881,7 @@ unsafe extern "C" fn inifile_next_group(
     inifile_line_free(&raw mut ln);
     return ret;
 }
-unsafe extern "C" fn inifile_copy_to(
+unsafe fn inifile_copy_to(
     mut dba: *mut inifile,
     mut pos_start: size_t,
     mut pos_end: size_t,
@@ -931,7 +931,7 @@ unsafe extern "C" fn inifile_copy_to(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn inifile_filter(
+unsafe fn inifile_filter(
     mut dba: *mut inifile,
     mut from: *mut inifile,
     mut key: *const key_type,
@@ -1023,7 +1023,7 @@ unsafe extern "C" fn inifile_filter(
     inifile_line_free(&raw mut ln);
     return ret;
 }
-unsafe extern "C" fn inifile_delete_replace_append(
+unsafe fn inifile_delete_replace_append(
     mut dba: *mut inifile,
     mut key: *const key_type,
     mut value: *const val_type,

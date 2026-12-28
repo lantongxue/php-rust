@@ -240,7 +240,7 @@ pub type php_libxml_private_data_header = php_xml_layout::PhpLibxmlPrivateDataHe
 pub type php_dom_private_data = php_zend_layout::PhpDomPrivateData<HashTable, php_libxml_private_data_header, php_dom_libxml_ns_mapper>;
 pub type php_dom_libxml_ns_mapper = php_zend_layout::PhpDomLibxmlNsMapper<HashTable, xmlNsPtr>;
 pub type dom_html5_serialize_context = php_zend_layout::DomHtml5SerializeContext<zend_result, php_dom_private_data>;
-unsafe extern "C" fn dom_html5_serialize_doctype(
+unsafe fn dom_html5_serialize_doctype(
     mut ctx: *mut dom_html5_serialize_context,
     mut dtd: *const xmlDtd,
 ) -> zend_result {
@@ -277,7 +277,7 @@ unsafe extern "C" fn dom_html5_serialize_doctype(
         strlen(b">\0" as *const u8 as *const ::core::ffi::c_char),
     );
 }
-unsafe extern "C" fn dom_html5_serialize_comment(
+unsafe fn dom_html5_serialize_comment(
     mut ctx: *mut dom_html5_serialize_context,
     mut node: *const xmlNode,
 ) -> zend_result {
@@ -316,7 +316,7 @@ unsafe extern "C" fn dom_html5_serialize_comment(
         strlen(b"-->\0" as *const u8 as *const ::core::ffi::c_char),
     );
 }
-unsafe extern "C" fn dom_html5_serialize_processing_instruction(
+unsafe fn dom_html5_serialize_processing_instruction(
     mut ctx: *mut dom_html5_serialize_context,
     mut node: *const xmlNode,
 ) -> zend_result {
@@ -378,7 +378,7 @@ unsafe extern "C" fn dom_html5_serialize_processing_instruction(
         strlen(b">\0" as *const u8 as *const ::core::ffi::c_char),
     );
 }
-unsafe extern "C" fn dom_html5_serialize_entity_ref(
+unsafe fn dom_html5_serialize_entity_ref(
     mut ctx: *mut dom_html5_serialize_context,
     mut node: *const xmlNode,
 ) -> zend_result {
@@ -415,7 +415,7 @@ unsafe extern "C" fn dom_html5_serialize_entity_ref(
         strlen(b";\0" as *const u8 as *const ::core::ffi::c_char),
     );
 }
-unsafe extern "C" fn dom_html5_escape_string(
+unsafe fn dom_html5_escape_string(
     mut ctx: *mut dom_html5_serialize_context,
     mut content: *const ::core::ffi::c_char,
     mut attribute_mode: bool,
@@ -589,7 +589,7 @@ unsafe extern "C" fn dom_html5_escape_string(
         content.offset_from(last_output) as ::core::ffi::c_long as size_t,
     );
 }
-unsafe extern "C" fn dom_html5_serialize_text_node(
+unsafe fn dom_html5_serialize_text_node(
     mut ctx: *mut dom_html5_serialize_context,
     mut node: *const xmlNode,
 ) -> zend_result {
@@ -665,7 +665,7 @@ unsafe extern "C" fn dom_html5_serialize_text_node(
         false_0 != 0,
     );
 }
-unsafe extern "C" fn dom_html5_serialize_element_tag_name(
+unsafe fn dom_html5_serialize_element_tag_name(
     mut ctx: *mut dom_html5_serialize_context,
     mut node: *const xmlNode,
 ) -> zend_result {
@@ -709,7 +709,7 @@ unsafe extern "C" fn dom_html5_serialize_element_tag_name(
             "non-null function pointer",
         )((*ctx).application_data, (*node).name as *const ::core::ffi::c_char);
 }
-unsafe extern "C" fn dom_html5_serialize_element_start(
+unsafe fn dom_html5_serialize_element_start(
     mut ctx: *mut dom_html5_serialize_context,
     mut node: *const xmlNode,
 ) -> zend_result {
@@ -987,7 +987,7 @@ unsafe extern "C" fn dom_html5_serialize_element_start(
         strlen(b">\0" as *const u8 as *const ::core::ffi::c_char),
     );
 }
-unsafe extern "C" fn dom_html5_serializes_as_void(mut node: *const xmlNode) -> bool {
+unsafe fn dom_html5_serializes_as_void(mut node: *const xmlNode) -> bool {
     if php_dom_ns_is_fast(node, php_dom_ns_is_html_magic_token) {
         let mut name_length: size_t = strlen((*node).name as *const ::core::ffi::c_char);
         if dom_local_name_compare_ex(
@@ -1104,7 +1104,7 @@ unsafe extern "C" fn dom_html5_serializes_as_void(mut node: *const xmlNode) -> b
     }
     return false_0 != 0;
 }
-unsafe extern "C" fn dom_html5_serialize_element_end(
+unsafe fn dom_html5_serialize_element_end(
     mut ctx: *mut dom_html5_serialize_context,
     mut node: *const xmlNode,
 ) -> zend_result {
@@ -1140,7 +1140,7 @@ unsafe extern "C" fn dom_html5_serialize_element_end(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn dom_html5_serialize_node(
+unsafe fn dom_html5_serialize_node(
     mut ctx: *mut dom_html5_serialize_context,
     mut node: *const xmlNode,
     mut bound: *const xmlNode,

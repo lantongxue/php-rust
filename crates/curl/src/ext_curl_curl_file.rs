@@ -667,7 +667,7 @@ pub unsafe extern "C" fn zif_curl_file_create(
     object_init_ex(return_value, curl_CURLFile_class);
     curlfile_ctor(execute_data, return_value);
 }
-unsafe extern "C" fn curlfile_get_property(
+unsafe fn curlfile_get_property(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
     mut execute_data: *mut zend_execute_data,
@@ -712,7 +712,7 @@ unsafe extern "C" fn curlfile_get_property(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
 }
-unsafe extern "C" fn curlfile_set_property(
+unsafe fn curlfile_set_property(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
     mut execute_data: *mut zend_execute_data,
@@ -1105,7 +1105,7 @@ static mut class_CURLStringFile_methods: [zend_function_entry; 2] = [_zend_funct
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 2];
-unsafe extern "C" fn register_class_CURLFile() -> *mut zend_class_entry {
+unsafe fn register_class_CURLFile() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -1340,7 +1340,7 @@ unsafe extern "C" fn register_class_CURLFile() -> *mut zend_class_entry {
     zend_string_release(property_postname_name as *mut zend_string);
     return class_entry;
 }
-unsafe extern "C" fn register_class_CURLStringFile() -> *mut zend_class_entry {
+unsafe fn register_class_CURLStringFile() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),

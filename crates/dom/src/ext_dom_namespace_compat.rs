@@ -496,7 +496,7 @@ unsafe extern "C" fn php_dom_libxml_ns_mapper_prefix_map_element_dtor(
         _efree((*zv).value.ptr);
     }
 }
-unsafe extern "C" fn php_dom_libxml_ns_mapper_ensure_prefix_map(
+unsafe fn php_dom_libxml_ns_mapper_ensure_prefix_map(
     mut mapper: *mut php_dom_libxml_ns_mapper,
     mut uri: *mut *mut zend_string,
 ) -> *mut HashTable {
@@ -605,7 +605,7 @@ unsafe extern "C" fn php_dom_libxml_ns_mapper_ensure_prefix_map(
     }
     return prefix_map;
 }
-unsafe extern "C" fn php_dom_libxml_ns_mapper_ensure_cached_ns(
+unsafe fn php_dom_libxml_ns_mapper_ensure_cached_ns(
     mut mapper: *mut php_dom_libxml_ns_mapper,
     mut ptr: *mut xmlNsPtr,
     mut uri: *const ::core::ffi::c_char,
@@ -652,7 +652,7 @@ pub unsafe extern "C" fn php_dom_libxml_ns_mapper_ensure_prefixless_xmlns_ns(
         php_dom_ns_is_xmlns_magic_token as *const php_dom_ns_magic_token,
     );
 }
-unsafe extern "C" fn dom_create_owned_ns(
+unsafe fn dom_create_owned_ns(
     mut prefix: *mut zend_string,
     mut uri: *mut zend_string,
 ) -> xmlNsPtr {
@@ -799,7 +799,7 @@ pub unsafe extern "C" fn php_dom_libxml_ns_mapper_get_ns_raw_prefix_string(
     }
     return ns;
 }
-unsafe extern "C" fn php_dom_libxml_ns_mapper_get_ns_raw_strings_ex(
+unsafe fn php_dom_libxml_ns_mapper_get_ns_raw_strings_ex(
     mut mapper: *mut php_dom_libxml_ns_mapper,
     mut prefix: *const ::core::ffi::c_char,
     mut prefix_len: size_t,
@@ -819,7 +819,7 @@ unsafe extern "C" fn php_dom_libxml_ns_mapper_get_ns_raw_strings_ex(
     return ns;
 }
 #[inline(always)]
-unsafe extern "C" fn php_dom_libxml_ns_mapper_get_ns_raw_strings(
+unsafe fn php_dom_libxml_ns_mapper_get_ns_raw_strings(
     mut mapper: *mut php_dom_libxml_ns_mapper,
     mut prefix: *const ::core::ffi::c_char,
     mut uri: *const ::core::ffi::c_char,
@@ -846,7 +846,7 @@ pub unsafe extern "C" fn php_dom_libxml_ns_mapper_get_ns_raw_strings_nullsafe(
     }
     return php_dom_libxml_ns_mapper_get_ns_raw_strings(mapper, prefix, uri);
 }
-unsafe extern "C" fn php_dom_libxml_ns_mapper_store_and_normalize_parsed_ns(
+unsafe fn php_dom_libxml_ns_mapper_store_and_normalize_parsed_ns(
     mut mapper: *mut php_dom_libxml_ns_mapper,
     mut ns: xmlNsPtr,
 ) {
@@ -1006,7 +1006,7 @@ pub unsafe extern "C" fn php_dom_reconcile_attribute_namespace_after_insertion(
     }
 }
 #[inline(always)]
-unsafe extern "C" fn php_dom_libxml_reconcile_modern_single_node(
+unsafe fn php_dom_libxml_reconcile_modern_single_node(
     mut ctx: *mut dom_libxml_reconcile_ctx,
     mut node: xmlNodePtr,
 ) {
@@ -1043,14 +1043,14 @@ unsafe extern "C" fn php_dom_libxml_reconcile_modern_single_node(
     }
 }
 #[inline(always)]
-unsafe extern "C" fn dom_libxml_reconcile_fast_element_skip(
+unsafe fn dom_libxml_reconcile_fast_element_skip(
     mut node: xmlNodePtr,
 ) -> bool {
     return php_zend_type_core::ptr_is_absent((*node).children.is_null()) && php_zend_type_core::ptr_is_absent((*node).properties.is_null())
         && (*node).ns == (*node).nsDef;
 }
 #[inline(always)]
-unsafe extern "C" fn php_dom_libxml_reconcile_modern_single_element_node(
+unsafe fn php_dom_libxml_reconcile_modern_single_element_node(
     mut ctx: *mut dom_libxml_reconcile_ctx,
     mut node: xmlNodePtr,
 ) {
@@ -1299,7 +1299,7 @@ pub unsafe extern "C" fn php_dom_in_scope_ns_destroy(
             )((*in_scope_ns).list as *mut ::core::ffi::c_void);
     };
 }
-unsafe extern "C" fn dom_alloc_ns_decl(
+unsafe fn dom_alloc_ns_decl(
     mut links: *mut HashTable,
     mut node: xmlNodePtr,
 ) -> xmlNsPtr {
@@ -1328,7 +1328,7 @@ unsafe extern "C" fn dom_alloc_ns_decl(
     (*node).nsDef = ns as *mut xmlNs;
     return ns;
 }
-unsafe extern "C" fn dom_add_synthetic_ns_decl(
+unsafe fn dom_add_synthetic_ns_decl(
     mut links: *mut HashTable,
     mut node: xmlNodePtr,
     mut src_ns: xmlNsPtr,
@@ -1344,7 +1344,7 @@ unsafe extern "C" fn dom_add_synthetic_ns_decl(
         ::core::ptr::null_mut::<xmlChar>()
     };
 }
-unsafe extern "C" fn dom_add_synthetic_ns_decl_for_attr(
+unsafe fn dom_add_synthetic_ns_decl_for_attr(
     mut links: *mut HashTable,
     mut node: xmlNodePtr,
     mut src_ns: xmlNsPtr,
@@ -1358,7 +1358,7 @@ unsafe extern "C" fn dom_add_synthetic_ns_decl_for_attr(
     }
     dom_add_synthetic_ns_decl(links, node, src_ns);
 }
-unsafe extern "C" fn dom_relink_ns_decls_element(
+unsafe fn dom_relink_ns_decls_element(
     mut links: *mut HashTable,
     mut node: xmlNodePtr,
 ) {

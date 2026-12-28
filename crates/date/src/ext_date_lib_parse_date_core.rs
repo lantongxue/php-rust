@@ -8133,7 +8133,7 @@ unsafe extern "C" fn add_error(
     (*message).message = _estrdup(error);
 }
 
-unsafe extern "C" fn add_pbf_warning(
+unsafe fn add_pbf_warning(
     mut s: *mut Scanner,
     mut error_code: ::core::ffi::c_int,
     mut error: *const ::core::ffi::c_char,
@@ -8160,7 +8160,7 @@ unsafe extern "C" fn add_pbf_warning(
     (*message).character = *cptr;
     (*message).message = _estrdup(error);
 }
-unsafe extern "C" fn add_pbf_error(
+unsafe fn add_pbf_error(
     mut s: *mut Scanner,
     mut error_code: ::core::ffi::c_int,
     mut error: *const ::core::ffi::c_char,
@@ -8187,7 +8187,7 @@ unsafe extern "C" fn add_pbf_error(
     (*message).character = *cptr;
     (*message).message = _estrdup(error);
 }
-unsafe extern "C" fn timelib_meridian_with_check(
+unsafe fn timelib_meridian_with_check(
     mut ptr: *mut *const ::core::ffi::c_char,
     mut h: timelib_sll,
 ) -> timelib_sll {
@@ -8652,7 +8652,7 @@ unsafe extern "C" fn timelib_eat_spaces(mut ptr: *mut *const ::core::ffi::c_char
     };
 }
 
-unsafe extern "C" fn timelib_eat_until_separator(
+unsafe fn timelib_eat_until_separator(
     mut ptr: *mut *const ::core::ffi::c_char,
 ) {
     *ptr = (*ptr).offset(1);
@@ -8827,7 +8827,7 @@ unsafe extern "C" fn abbr_search(
     }
     return ::core::ptr::null::<timelib_tz_lookup_table>();
 }
-unsafe extern "C" fn timelib_parse_tz_minutes(
+unsafe fn timelib_parse_tz_minutes(
     mut ptr: *mut *const ::core::ffi::c_char,
     mut t: *mut timelib_time,
 ) -> timelib_long {
@@ -9369,7 +9369,7 @@ pub unsafe extern "C" fn timelib_strtotime(
     }
     return in_0.time;
 }
-unsafe extern "C" fn timelib_time_reset_fields(mut time: *mut timelib_time) {
+unsafe fn timelib_time_reset_fields(mut time: *mut timelib_time) {
     (*time).y = 1970 as timelib_sll;
     (*time).m = 1 as timelib_sll;
     (*time).d = 1 as timelib_sll;
@@ -9379,7 +9379,7 @@ unsafe extern "C" fn timelib_time_reset_fields(mut time: *mut timelib_time) {
     (*time).us = 0 as timelib_sll;
     (*time).tz_info = ::core::ptr::null_mut::<timelib_tzinfo>();
 }
-unsafe extern "C" fn timelib_time_reset_unset_fields(mut time: *mut timelib_time) {
+unsafe fn timelib_time_reset_unset_fields(mut time: *mut timelib_time) {
     let mut current_block_1: u64;
     if (*time).y == TIMELIB_UNSET as timelib_sll {
         current_block_1 = 9386390421034826751;
@@ -9661,7 +9661,7 @@ static mut default_format_config: timelib_format_config = {
         prefix_char: '\0' as i32 as ::core::ffi::c_char,
     }
 };
-unsafe extern "C" fn timelib_lookup_format(
+unsafe fn timelib_lookup_format(
     mut input: ::core::ffi::c_char,
     mut format_map: *const timelib_format_specifier,
 ) -> timelib_format_specifier_code {

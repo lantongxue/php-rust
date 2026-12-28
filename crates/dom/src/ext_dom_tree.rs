@@ -466,7 +466,7 @@ pub unsafe extern "C" fn dom_parent_node_child_element_count(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
-unsafe extern "C" fn dom_cannot_create_temp_nodes() {
+unsafe fn dom_cannot_create_temp_nodes() {
     php_dom_throw_error_with_message(
         INVALID_MODIFICATION_ERR,
         b"Unable to allocate temporary nodes\0" as *const u8
@@ -474,7 +474,7 @@ unsafe extern "C" fn dom_cannot_create_temp_nodes() {
         true_0 != 0,
     );
 }
-unsafe extern "C" fn dom_is_node_in_list(
+unsafe fn dom_is_node_in_list(
     mut nodes: *const zval,
     mut nodesc: uint32_t,
     mut node_to_find: *const xmlNode,
@@ -497,7 +497,7 @@ unsafe extern "C" fn dom_is_node_in_list(
     }
     return false_0 != 0;
 }
-unsafe extern "C" fn dom_doc_from_context_node(
+unsafe fn dom_doc_from_context_node(
     mut contextNode: xmlNodePtr,
 ) -> xmlDocPtr {
     if (*contextNode).type_0 as ::core::ffi::c_uint
@@ -510,7 +510,7 @@ unsafe extern "C" fn dom_doc_from_context_node(
         return (*contextNode).doc as xmlDocPtr
     };
 }
-unsafe extern "C" fn dom_add_child_without_merging(
+unsafe fn dom_add_child_without_merging(
     mut parent: xmlNodePtr,
     mut child: xmlNodePtr,
 ) {
@@ -524,7 +524,7 @@ unsafe extern "C" fn dom_add_child_without_merging(
     (*parent).last = child as *mut _xmlNode;
     (*child).parent = parent as *mut _xmlNode;
 }
-unsafe extern "C" fn dom_fragment_assign_parent_node(
+unsafe fn dom_fragment_assign_parent_node(
     mut parentNode: xmlNodePtr,
     mut fragment: xmlNodePtr,
 ) {
@@ -537,7 +537,7 @@ unsafe extern "C" fn dom_fragment_assign_parent_node(
         node = (*node).next as xmlNodePtr;
     }
 }
-unsafe extern "C" fn dom_fragment_common_hierarchy_check_part(
+unsafe fn dom_fragment_common_hierarchy_check_part(
     mut node: xmlNodePtr,
     mut seen_element: *mut bool,
 ) -> bool {
@@ -663,7 +663,7 @@ pub unsafe extern "C" fn php_dom_pre_insert_is_parent_invalid(
         && (*parent).type_0 as ::core::ffi::c_uint
             != XML_DOCUMENT_FRAG_NODE as ::core::ffi::c_int as ::core::ffi::c_uint;
 }
-unsafe extern "C" fn dom_is_pre_insert_valid_without_step_1(
+unsafe fn dom_is_pre_insert_valid_without_step_1(
     mut document: *mut php_libxml_ref_obj,
     mut parentNode: xmlNodePtr,
     mut node: xmlNodePtr,
@@ -804,7 +804,7 @@ unsafe extern "C" fn dom_is_pre_insert_valid_without_step_1(
     }
     return true_0 != 0;
 }
-unsafe extern "C" fn dom_free_node_after_zval_single_node_creation(
+unsafe fn dom_free_node_after_zval_single_node_creation(
     mut node: xmlNodePtr,
 ) {
     let mut next: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
@@ -927,7 +927,7 @@ pub unsafe extern "C" fn dom_zvals_to_single_node(
         }
     };
 }
-unsafe extern "C" fn dom_sanity_check_node_list_types(
+unsafe fn dom_sanity_check_node_list_types(
     mut nodes: *mut zval,
     mut nodesc: uint32_t,
     mut node_ce: *mut zend_class_entry,
@@ -975,7 +975,7 @@ unsafe extern "C" fn dom_sanity_check_node_list_types(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn php_dom_pre_insert_helper(
+unsafe fn php_dom_pre_insert_helper(
     mut insertion_point: xmlNodePtr,
     mut parentNode: xmlNodePtr,
     mut newchild: xmlNodePtr,
@@ -1001,7 +1001,7 @@ unsafe extern "C" fn php_dom_pre_insert_helper(
         }
     };
 }
-unsafe extern "C" fn dom_insert_node_list_cleanup(mut node: xmlNodePtr) {
+unsafe fn dom_insert_node_list_cleanup(mut node: xmlNodePtr) {
     if php_zend_type_core::ptr_is_present((*node)._private.is_null()) {
         return;
     }
@@ -1018,7 +1018,7 @@ unsafe extern "C" fn dom_insert_node_list_cleanup(mut node: xmlNodePtr) {
         unreachable!();
     };
 }
-unsafe extern "C" fn dom_insert_node_list_unchecked(
+unsafe fn dom_insert_node_list_unchecked(
     mut document: *mut php_libxml_ref_obj,
     mut node: xmlNodePtr,
     mut parent: xmlNodePtr,
@@ -1262,7 +1262,7 @@ pub unsafe extern "C" fn dom_parent_node_before(
         viable_previous_sibling,
     );
 }
-unsafe extern "C" fn dom_child_removal_preconditions(
+unsafe fn dom_child_removal_preconditions(
     mut child: *const xmlNode,
     mut context: *const dom_object,
 ) -> zend_result {

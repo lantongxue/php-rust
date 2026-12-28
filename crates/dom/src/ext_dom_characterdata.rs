@@ -368,7 +368,7 @@ use php_dom_helpers::php_dom_follow_spec_doc_ref;
 
 use php_dom_helpers::php_dom_follow_spec_intern;
 
-unsafe extern "C" fn dom_convert_number_unsigned(
+unsafe fn dom_convert_number_unsigned(
     mut intern: *mut dom_object,
     mut input: zend_long,
     mut output: *mut ::core::ffi::c_uint,
@@ -519,7 +519,7 @@ pub unsafe extern "C" fn zim_DOMCharacterData_substringData(
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     };
 }
-unsafe extern "C" fn dom_character_data_append_data(
+unsafe fn dom_character_data_append_data(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -569,7 +569,7 @@ pub unsafe extern "C" fn zim_Dom_CharacterData_appendData(
 ) {
     dom_character_data_append_data(execute_data, return_value);
 }
-unsafe extern "C" fn dom_character_data_insert_data(
+unsafe fn dom_character_data_insert_data(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut return_true: bool,
@@ -654,7 +654,7 @@ pub unsafe extern "C" fn zim_Dom_CharacterData_insertData(
 ) {
     dom_character_data_insert_data(execute_data, return_value, false_0 != 0);
 }
-unsafe extern "C" fn dom_character_data_delete_data(
+unsafe fn dom_character_data_delete_data(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut return_true: bool,
@@ -744,7 +744,7 @@ pub unsafe extern "C" fn zim_Dom_CharacterData_deleteData(
 ) {
     dom_character_data_delete_data(execute_data, return_value, false_0 != 0);
 }
-unsafe extern "C" fn dom_character_data_replace_data(
+unsafe fn dom_character_data_replace_data(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut return_true: bool,

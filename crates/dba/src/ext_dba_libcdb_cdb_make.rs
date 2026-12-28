@@ -307,7 +307,7 @@ pub struct cdb_make {
 }
 pub const SEEK_SET: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const CDB_HPLIST: ::core::ffi::c_int = 1000 as ::core::ffi::c_int;
-unsafe extern "C" fn cdb_make_write(
+unsafe fn cdb_make_write(
     mut c: *mut cdb_make,
     mut buf: *mut ::core::ffi::c_char,
     mut sz: uint32,
@@ -318,7 +318,7 @@ unsafe extern "C" fn cdb_make_write(
         -(1 as ::core::ffi::c_int)
     };
 }
-unsafe extern "C" fn cdb_posplus(
+unsafe fn cdb_posplus(
     mut c: *mut cdb_make,
     mut len: uint32,
 ) -> ::core::ffi::c_int {

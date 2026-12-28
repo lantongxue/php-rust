@@ -1148,7 +1148,7 @@ unsafe extern "C" fn timelib_get_signed_nr(
     return tmp_nr as timelib_ull;
 }
 
-unsafe extern "C" fn timelib_lookup_relative_text(
+unsafe fn timelib_lookup_relative_text(
     mut ptr: *mut *const ::core::ffi::c_char,
     mut behavior: *mut ::core::ffi::c_int,
 ) -> timelib_sll {
@@ -1199,7 +1199,7 @@ unsafe extern "C" fn timelib_lookup_relative_text(
     _efree(word as *mut ::core::ffi::c_void);
     return value;
 }
-unsafe extern "C" fn timelib_get_relative_text(
+unsafe fn timelib_get_relative_text(
     mut ptr: *mut *const ::core::ffi::c_char,
     mut behavior: *mut ::core::ffi::c_int,
 ) -> timelib_sll {

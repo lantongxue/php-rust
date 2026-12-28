@@ -357,14 +357,14 @@ use php_zend_helpers::zend_string_tolower;
 use php_zend_helpers::zend_object_release;
 
 #[inline(always)]
-unsafe extern "C" fn php_dom_is_cache_tag_stale_from_doc_ptr(
+unsafe fn php_dom_is_cache_tag_stale_from_doc_ptr(
     mut cache_tag: *const php_libxml_cache_tag,
     mut doc_ptr: *const php_libxml_ref_obj,
 ) -> bool {
     return php_libxml_is_cache_tag_stale(cache_tag, &raw const (*doc_ptr).cache_tag);
 }
 #[inline(always)]
-unsafe extern "C" fn php_dom_is_cache_tag_stale_from_node(
+unsafe fn php_dom_is_cache_tag_stale_from_node(
     mut cache_tag: *const php_libxml_cache_tag,
     mut node: *const xmlNode,
 ) -> bool {
@@ -384,7 +384,7 @@ unsafe extern "C" fn php_dom_is_cache_tag_stale_from_node(
     );
 }
 #[inline(always)]
-unsafe extern "C" fn php_dom_mark_cache_tag_up_to_date_from_node(
+unsafe fn php_dom_mark_cache_tag_up_to_date_from_node(
     mut cache_tag: *mut php_libxml_cache_tag,
     mut node: *const xmlNode,
 ) {
@@ -401,7 +401,7 @@ unsafe extern "C" fn php_dom_mark_cache_tag_up_to_date_from_node(
     }
 }
 #[inline(always)]
-unsafe extern "C" fn php_dom_first_child_of_container_node(
+unsafe fn php_dom_first_child_of_container_node(
     mut parent: xmlNodePtr,
 ) -> xmlNodePtr {
     if (*parent).type_0 as ::core::ffi::c_uint
@@ -430,7 +430,7 @@ use php_dom_helpers::php_dom_follow_spec_doc_ref;
 use php_dom_helpers::php_dom_follow_spec_intern;
 
 #[inline(always)]
-unsafe extern "C" fn objmap_cache_release_cached_obj(
+unsafe fn objmap_cache_release_cached_obj(
     mut objmap: *mut dom_nnodemap_object,
 ) {
     if php_zend_type_core::ptr_is_present((*objmap).cached_obj.is_null()) {
@@ -440,11 +440,11 @@ unsafe extern "C" fn objmap_cache_release_cached_obj(
     }
 }
 #[inline(always)]
-unsafe extern "C" fn reset_objmap_cache(mut objmap: *mut dom_nnodemap_object) {
+unsafe fn reset_objmap_cache(mut objmap: *mut dom_nnodemap_object) {
     objmap_cache_release_cached_obj(objmap);
     (*objmap).cached_length = -(1 as ::core::ffi::c_int) as zend_long;
 }
-unsafe extern "C" fn dom_matches_class_name(
+unsafe fn dom_matches_class_name(
     mut map: *const dom_nnodemap_object,
     mut nodep: *const xmlNode,
 ) -> bool {
@@ -587,7 +587,7 @@ extern "C" fn dom_map_get_zero_length(
 ) -> zend_long {
     return 0 as zend_long;
 }
-unsafe extern "C" fn dom_ret_node_to_zobj(
+unsafe fn dom_ret_node_to_zobj(
     mut map: *mut dom_nnodemap_object,
     mut node: xmlNodePtr,
     mut return_value: *mut zval,
@@ -658,7 +658,7 @@ unsafe extern "C" fn dom_map_get_nodeset_item(
         return;
     };
 }
-unsafe extern "C" fn dom_obj_map_get_start_point(
+unsafe fn dom_obj_map_get_start_point(
     mut map: *mut dom_nnodemap_object,
     mut basep: xmlNodePtr,
     mut index: zend_long,
@@ -693,7 +693,7 @@ unsafe extern "C" fn dom_obj_map_get_start_point(
     ret.index = relative_index;
     return ret;
 }
-unsafe extern "C" fn dom_map_cache_obj(
+unsafe fn dom_map_cache_obj(
     mut map: *mut dom_nnodemap_object,
     mut itemnode: xmlNodePtr,
     mut index: zend_long,

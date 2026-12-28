@@ -50,7 +50,7 @@ pub const TIMELIB_UNSET: ::core::ffi::c_int = -(9999999 as ::core::ffi::c_int);
 pub const SECS_PER_DAY: ::core::ffi::c_int = 86400 as ::core::ffi::c_int;
 pub const DAYS_PER_WEEK: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const DAYS_PER_YEAR: ::core::ffi::c_int = 365 as ::core::ffi::c_int;
-unsafe extern "C" fn read_description_numeric_abbr(
+unsafe fn read_description_numeric_abbr(
     mut ptr: *mut *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
     let mut begin: *const ::core::ffi::c_char = (*ptr).offset(1 as ::core::ffi::c_int as isize);
@@ -74,7 +74,7 @@ unsafe extern "C" fn read_description_numeric_abbr(
         ((*ptr).offset_from(begin) as ::core::ffi::c_long - 1 as ::core::ffi::c_long) as size_t,
     );
 }
-unsafe extern "C" fn read_description_abbr(
+unsafe fn read_description_abbr(
     mut ptr: *mut *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
     let mut begin: *const ::core::ffi::c_char = *ptr;
@@ -91,7 +91,7 @@ unsafe extern "C" fn read_description_abbr(
         (*ptr).offset_from(begin) as ::core::ffi::c_long as size_t,
     );
 }
-unsafe extern "C" fn read_description(
+unsafe fn read_description(
     mut ptr: *mut *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
     if **ptr as ::core::ffi::c_int == '<' as i32 {
@@ -100,7 +100,7 @@ unsafe extern "C" fn read_description(
         return read_description_abbr(ptr);
     };
 }
-unsafe extern "C" fn read_sign(mut ptr: *mut *mut ::core::ffi::c_char) -> ::core::ffi::c_int {
+unsafe fn read_sign(mut ptr: *mut *mut ::core::ffi::c_char) -> ::core::ffi::c_int {
     let mut bias: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
     if **ptr as ::core::ffi::c_int == '+' as i32 {
         *ptr = (*ptr).offset(1);
@@ -110,7 +110,7 @@ unsafe extern "C" fn read_sign(mut ptr: *mut *mut ::core::ffi::c_char) -> ::core
     }
     return bias;
 }
-unsafe extern "C" fn read_number(mut ptr: *mut *mut ::core::ffi::c_char) -> timelib_sll {
+unsafe fn read_number(mut ptr: *mut *mut ::core::ffi::c_char) -> timelib_sll {
     let mut begin: *const ::core::ffi::c_char = *ptr;
     let mut acc: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     while **ptr as ::core::ffi::c_int == '0' as i32 {
@@ -126,7 +126,7 @@ unsafe extern "C" fn read_number(mut ptr: *mut *mut ::core::ffi::c_char) -> time
     }
     return acc as timelib_sll;
 }
-unsafe extern "C" fn read_offset(mut ptr: *mut *mut ::core::ffi::c_char) -> timelib_sll {
+unsafe fn read_offset(mut ptr: *mut *mut ::core::ffi::c_char) -> timelib_sll {
     let mut begin: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut bias: ::core::ffi::c_int = read_sign(ptr);
     let mut hours: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -159,7 +159,7 @@ unsafe extern "C" fn read_offset(mut ptr: *mut *mut ::core::ffi::c_char) -> time
         * (hours * 3600 as ::core::ffi::c_int + minutes * 60 as ::core::ffi::c_int + seconds))
         as timelib_sll;
 }
-unsafe extern "C" fn read_trans_spec_mwd(
+unsafe fn read_trans_spec_mwd(
     mut ptr: *mut *mut ::core::ffi::c_char,
 ) -> *mut timelib_posix_trans_info {
     let mut tmp: *mut timelib_posix_trans_info = timelib_posix_trans_info_ctor();
@@ -184,7 +184,7 @@ unsafe extern "C" fn read_trans_spec_mwd(
     timelib_posix_trans_info_dtor(tmp);
     return ::core::ptr::null_mut::<timelib_posix_trans_info>();
 }
-unsafe extern "C" fn read_transition_spec(
+unsafe fn read_transition_spec(
     mut ptr: *mut *mut ::core::ffi::c_char,
 ) -> *mut timelib_posix_trans_info {
     let mut current_block: u64;
@@ -233,7 +233,7 @@ unsafe extern "C" fn read_transition_spec(
     timelib_posix_trans_info_dtor(tmp);
     return ::core::ptr::null_mut::<timelib_posix_trans_info>();
 }
-unsafe extern "C" fn timelib_posix_trans_info_ctor() -> *mut timelib_posix_trans_info {
+unsafe fn timelib_posix_trans_info_ctor() -> *mut timelib_posix_trans_info {
     let mut tmp: *mut timelib_posix_trans_info =
         ::core::ptr::null_mut::<timelib_posix_trans_info>();
     tmp = _ecalloc(
@@ -244,7 +244,7 @@ unsafe extern "C" fn timelib_posix_trans_info_ctor() -> *mut timelib_posix_trans
     (*tmp).hour = 2 as ::core::ffi::c_int * 3600 as ::core::ffi::c_int;
     return tmp;
 }
-unsafe extern "C" fn timelib_posix_trans_info_dtor(mut ts: *mut timelib_posix_trans_info) {
+unsafe fn timelib_posix_trans_info_dtor(mut ts: *mut timelib_posix_trans_info) {
     _efree(ts as *mut ::core::ffi::c_void);
 }
 #[no_mangle]
@@ -354,7 +354,7 @@ static mut month_lengths: [[::core::ffi::c_int; 12]; 2] = [
         31 as ::core::ffi::c_int,
     ],
 ];
-unsafe extern "C" fn calc_transition(
+unsafe fn calc_transition(
     mut psi: *mut timelib_posix_trans_info,
     mut year: timelib_sll,
 ) -> timelib_sll {

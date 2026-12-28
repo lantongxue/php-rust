@@ -78,7 +78,7 @@ pub type timelib_time = _timelib_time;
 pub const TIMELIB_ZONETYPE_ID: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const SECS_PER_DAY: ::core::ffi::c_int = 86400 as ::core::ffi::c_int;
 pub const SECS_PER_HOUR: ::core::ffi::c_int = 3600 as ::core::ffi::c_int;
-unsafe extern "C" fn swap_times(
+unsafe fn swap_times(
     mut one: *mut *mut timelib_time,
     mut two: *mut *mut timelib_time,
     mut rt: *mut timelib_rel_time,
@@ -89,7 +89,7 @@ unsafe extern "C" fn swap_times(
     *one = swp;
     (*rt).invert = 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn sort_old_to_new(
+unsafe fn sort_old_to_new(
     mut one: *mut *mut timelib_time,
     mut two: *mut *mut timelib_time,
     mut rt: *mut timelib_rel_time,
@@ -132,7 +132,7 @@ unsafe extern "C" fn sort_old_to_new(
         swap_times(one, two, rt);
     }
 }
-unsafe extern "C" fn timelib_diff_with_tzid(
+unsafe fn timelib_diff_with_tzid(
     mut one: *mut timelib_time,
     mut two: *mut timelib_time,
 ) -> *mut timelib_rel_time {

@@ -49,20 +49,20 @@ pub const PI: ::core::ffi::c_double = 3.1415926535897932384f64;
 pub const RADEG: ::core::ffi::c_double = 180.0f64 / PI;
 pub const DEGRAD: ::core::ffi::c_double = PI / 180.0f64;
 pub const INV360: ::core::ffi::c_double = 1.0f64 / 360.0f64;
-unsafe extern "C" fn astro_revolution(mut x: ::core::ffi::c_double) -> ::core::ffi::c_double {
+unsafe fn astro_revolution(mut x: ::core::ffi::c_double) -> ::core::ffi::c_double {
     return x - 360.0f64 * floor(x * INV360);
 }
-unsafe extern "C" fn astro_rev180(mut x: ::core::ffi::c_double) -> ::core::ffi::c_double {
+unsafe fn astro_rev180(mut x: ::core::ffi::c_double) -> ::core::ffi::c_double {
     return x - 360.0f64 * floor(x * INV360 + 0.5f64);
 }
-unsafe extern "C" fn astro_GMST0(mut d: ::core::ffi::c_double) -> ::core::ffi::c_double {
+unsafe fn astro_GMST0(mut d: ::core::ffi::c_double) -> ::core::ffi::c_double {
     let mut sidtim0: ::core::ffi::c_double = 0.;
     sidtim0 = astro_revolution(
         180.0f64 + 356.0470f64 + 282.9404f64 + (0.9856002585f64 + 4.70935E-5f64) * d,
     );
     return sidtim0;
 }
-unsafe extern "C" fn astro_sunpos(
+unsafe fn astro_sunpos(
     mut d: ::core::ffi::c_double,
     mut lon: *mut ::core::ffi::c_double,
     mut r: *mut ::core::ffi::c_double,
@@ -87,7 +87,7 @@ unsafe extern "C" fn astro_sunpos(
         *lon -= 360.0f64;
     }
 }
-unsafe extern "C" fn astro_sun_RA_dec(
+unsafe fn astro_sun_RA_dec(
     mut d: ::core::ffi::c_double,
     mut RA: *mut ::core::ffi::c_double,
     mut dec: *mut ::core::ffi::c_double,
