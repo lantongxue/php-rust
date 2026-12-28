@@ -1147,18 +1147,14 @@ unsafe extern "C" fn UpdateDefaultFilter(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    let mut size: ::core::ffi::c_int = (::core::mem::size_of::<[filter_list_entry; 21]>()
-        as usize)
-        .wrapping_div(::core::mem::size_of::<filter_list_entry>() as usize)
-        as ::core::ffi::c_int;
-    let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    while i < size {
-        if strcasecmp(
-            &raw mut (*new_value).val as *mut ::core::ffi::c_char,
-            filter_list[i as usize].name,
-        ) == 0 as ::core::ffi::c_int
+    if let Some(found_id) = crate::filter_core::filter_id_case_insensitive(
+        ::core::slice::from_raw_parts(
+            &raw const (*new_value).val as *const u8,
+            (*new_value).len,
+        ),
+    ) {
         {
-            filter_globals.default_filter = filter_list[i as usize].id as zend_long;
+            filter_globals.default_filter = found_id as zend_long;
             if filter_globals.default_filter != FILTER_DEFAULT as zend_long {
                 zend_error(
                     E_DEPRECATED,
@@ -1168,7 +1164,6 @@ unsafe extern "C" fn UpdateDefaultFilter(
             }
             return SUCCESS as ::core::ffi::c_int;
         }
-        i += 1;
     }
     filter_globals.default_filter = FILTER_DEFAULT as zend_long;
     return SUCCESS as ::core::ffi::c_int;
@@ -1303,26 +1298,7 @@ pub unsafe extern "C" fn zm_info_filter(mut zend_module: *mut zend_module_entry)
     display_ini_entries(zend_module);
 }
 unsafe fn php_find_filter(mut id: zend_long) -> filter_list_entry {
-    let mut i: ::core::ffi::c_int = 0;
-    let mut size: ::core::ffi::c_int = (::core::mem::size_of::<[filter_list_entry; 21]>()
-        as usize)
-        .wrapping_div(::core::mem::size_of::<filter_list_entry>() as usize)
-        as ::core::ffi::c_int;
-    i = 0 as ::core::ffi::c_int;
-    while i < size {
-        if filter_list[i as usize].id as zend_long == id {
-            return filter_list[i as usize];
-        }
-        i += 1;
-    }
-    i = 0 as ::core::ffi::c_int;
-    while i < size {
-        if filter_list[i as usize].id == FILTER_DEFAULT {
-            return filter_list[i as usize];
-        }
-        i += 1;
-    }
-    return filter_list[0 as ::core::ffi::c_int as usize];
+    filter_list[crate::filter_core::find_filter_index(id as i64)]
 }
 unsafe extern "C" fn php_sapi_filter_init() -> ::core::ffi::c_uint {
     filter_globals.get_array.u1.type_info = IS_UNDEF as uint32_t;
@@ -3127,15 +3103,13 @@ pub unsafe extern "C" fn zif_filter_id(
     {
         return;
     }
-    let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    while i < size {
-        if strcmp(filter_list[i as usize].name, filter) == 0 as ::core::ffi::c_int {
-            let mut __z: *mut zval = return_value;
-            (*__z).value.lval = filter_list[i as usize].id as zend_long;
-            (*__z).u1.type_info = IS_LONG as uint32_t;
-            return;
-        }
-        i += 1;
+    if let Some(found_id) = crate::filter_core::filter_id(
+        ::core::slice::from_raw_parts(filter as *const u8, filter_len),
+    ) {
+        let mut __z: *mut zval = return_value;
+        (*__z).value.lval = found_id as zend_long;
+        (*__z).u1.type_info = IS_LONG as uint32_t;
+        return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }

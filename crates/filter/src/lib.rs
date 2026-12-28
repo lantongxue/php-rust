@@ -9,6 +9,7 @@
 //! stay small.
 
 pub mod ext_filter_callback_filter;
+pub mod filter_core;
 pub mod ext_filter_filter;
 pub mod ext_filter_logical_filters;
 pub mod ext_filter_sanitizing_filters;
