@@ -972,10 +972,10 @@ unsafe fn php_hash_bin2hex(
     let mut i: size_t = 0;
     i = 0 as size_t;
     while i < in_len {
-        *out.offset(i.wrapping_mul(2 as size_t) as isize) = hexits
-            [(*in_0.offset(i as isize) as ::core::ffi::c_int >> 4 as ::core::ffi::c_int) as usize];
-        *out.offset(i.wrapping_mul(2 as size_t).wrapping_add(1 as size_t) as isize) = hexits
-            [(*in_0.offset(i as isize) as ::core::ffi::c_int & 0xf as ::core::ffi::c_int) as usize];
+        *out.offset(i.wrapping_mul(2 as size_t) as isize) =
+            crate::hash_core::hex_hi(*in_0.offset(i as isize)) as ::core::ffi::c_char;
+        *out.offset(i.wrapping_mul(2 as size_t).wrapping_add(1 as size_t) as isize) =
+            crate::hash_core::hex_lo(*in_0.offset(i as isize)) as ::core::ffi::c_char;
         i = i.wrapping_add(1);
     }
 }

@@ -10,6 +10,7 @@
 //! main-line merges stay small.
 
 pub mod ext_hash_adler32;
+pub mod hash_core;
 pub mod ext_hash_crc32;
 pub mod ext_hash_fnv;
 pub mod ext_hash_gost;
