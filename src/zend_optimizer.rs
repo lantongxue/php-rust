@@ -525,10 +525,8 @@ use php_zend_helpers::zend_gc_addref;
 
 use php_zend_helpers::zend_gc_delref;
 
-#[inline(always)]
-unsafe extern "C" fn zval_refcount_p(mut pz: *const zval) -> uint32_t {
-    return zend_gc_refcount(&raw mut (*(*pz).value.counted).gc);
-}
+use php_zend_helpers::zval_refcount_p;
+
 use php_zend_helpers::zval_addref_p;
 
 use php_zend_helpers::zval_delref_p;
@@ -725,14 +723,8 @@ pub const MODULE_PERSISTENT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_INI_SYSTEM: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
 pub const ZEND_MM_ALIGNMENT_MASK: size_t = !ZEND_MM_ALIGNMENT.wrapping_sub(1 as size_t);
-#[inline(always)]
-unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
-    return if crate::zend_type_core::value_is_nonzero((*s).h) {
-        (*s).h
-    } else {
-        zend_string_hash_func(s)
-    };
-}
+use php_zend_helpers::zend_string_hash_val;
+
 use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;

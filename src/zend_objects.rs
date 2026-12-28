@@ -360,10 +360,8 @@ use php_zend_helpers::zval_get_type;
 pub const GC_TYPE_MASK: ::core::ffi::c_int = 0xf as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zval_gc_type(mut gc_type_info: uint32_t) -> uint8_t {
-    return (gc_type_info & GC_TYPE_MASK as uint32_t) as uint8_t;
-}
+use php_zend_helpers::zval_gc_type;
+
 use php_zend_helpers::zval_gc_flags;
 
 pub const GC_IMMUTABLE: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int;
@@ -383,10 +381,8 @@ use php_zend_helpers::zend_gc_addref;
 
 use php_zend_helpers::zend_gc_delref;
 
-#[inline(always)]
-unsafe extern "C" fn zval_refcount_p(mut pz: *const zval) -> uint32_t {
-    return zend_gc_refcount(&raw mut (*(*pz).value.counted).gc);
-}
+use php_zend_helpers::zval_refcount_p;
+
 use php_zend_helpers::zval_delref_p;
 
 pub const IS_PROP_REINITABLE: ::core::ffi::c_int =
@@ -441,14 +437,8 @@ unsafe extern "C" fn zend_call_known_instance_method_with_0_params(
         ::core::ptr::null_mut::<zval>(),
     );
 }
-#[inline(always)]
-unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
-    return if crate::zend_type_core::value_is_nonzero((*s).h) {
-        (*s).h
-    } else {
-        zend_string_hash_func(s)
-    };
-}
+use php_zend_helpers::zend_string_hash_val;
+
 use php_zend_helpers::zend_string_addref;
 
 use php_zend_helpers::zend_string_release_ex;

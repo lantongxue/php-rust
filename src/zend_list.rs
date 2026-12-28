@@ -385,19 +385,8 @@ use php_zend_helpers::zend_string_release_ex;
 unsafe extern "C" fn zend_hash_next_free_element(mut ht: *const HashTable) -> zend_long {
     return (*ht).nNextFreeElement;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_hash_index_find_ptr(
-    mut ht: *const HashTable,
-    mut h: zend_ulong,
-) -> *mut ::core::ffi::c_void {
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    zv = zend_hash_index_find(ht, h);
-    if crate::zend_type_core::ptr_is_present(zv.is_null()) {
-        return (*zv).value.ptr;
-    } else {
-        return NULL;
-    };
-}
+use php_zend_helpers::zend_hash_index_find_ptr;
+
 #[no_mangle]
 pub static mut le_index_ptr: ::core::ffi::c_int = 0;
 static mut list_destructors: HashTable = _zend_array {

@@ -573,10 +573,8 @@ use php_zend_helpers::zend_gc_addref;
 
 use php_zend_helpers::zend_gc_delref;
 
-#[inline(always)]
-unsafe extern "C" fn zval_refcount_p(mut pz: *const zval) -> uint32_t {
-    return zend_gc_refcount(&raw mut (*(*pz).value.counted).gc);
-}
+use php_zend_helpers::zval_refcount_p;
+
 use php_zend_helpers::zval_addref_p;
 
 use php_zend_helpers::zval_delref_p;

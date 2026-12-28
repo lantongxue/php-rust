@@ -665,10 +665,8 @@ unsafe extern "C" fn zend_parse_arg_obj(
     }
     return true;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_hash_index_exists(mut ht: *const HashTable, mut h: zend_ulong) -> bool {
-    return !zend_hash_index_find(ht, h).is_null();
-}
+use php_zend_helpers::zend_hash_index_exists;
+
 #[inline(always)]
 unsafe extern "C" fn zend_hash_has_more_elements_ex(
     mut ht: *const HashTable,
@@ -701,19 +699,8 @@ unsafe extern "C" fn zend_hash_index_add_new_ptr(
     zv = zend_hash_index_add_new(ht, h, &raw mut tmp);
     return if crate::zend_type_core::ptr_is_present(zv.is_null()) { (*zv).value.ptr } else { NULL };
 }
-#[inline(always)]
-unsafe extern "C" fn zend_hash_index_find_ptr(
-    mut ht: *const HashTable,
-    mut h: zend_ulong,
-) -> *mut ::core::ffi::c_void {
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    zv = zend_hash_index_find(ht, h);
-    if crate::zend_type_core::ptr_is_present(zv.is_null()) {
-        return (*zv).value.ptr;
-    } else {
-        return NULL;
-    };
-}
+use php_zend_helpers::zend_hash_index_find_ptr;
+
 #[inline(always)]
 unsafe extern "C" fn zend_get_gc_buffer_add_zval(
     mut gc_buffer: *mut zend_get_gc_buffer,
