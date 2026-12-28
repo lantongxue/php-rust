@@ -11,4 +11,5 @@
 //! existing paths keep working and main-line merges stay
 //! small.
 
+pub mod ctype_core;
 pub mod ext_ctype;

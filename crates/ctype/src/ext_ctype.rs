@@ -335,48 +335,30 @@ unsafe extern "C" fn ctype_fallback(
             as *const ::core::ffi::c_char,
         zend_zval_type_name(c),
     );
-    if zval_get_type(c) as ::core::ffi::c_int == IS_LONG {
-        if (*c).value.lval <= 255 as zend_long && php_zend_type_core::value_is_nonnegative((*c).value.lval) {
-            (*return_value).u1.type_info = (if iswhat.expect("non-null function pointer")(
-                (*c).value.lval as ::core::ffi::c_int,
-            ) != 0
-            {
-                IS_TRUE
-            } else {
-                IS_FALSE
-            }) as uint32_t;
-            return;
-        } else if (*c).value.lval >= -(128 as ::core::ffi::c_int) as zend_long
-            && php_zend_type_core::value_is_negative((*c).value.lval)
-        {
-            (*return_value).u1.type_info = (if iswhat.expect("non-null function pointer")(
-                (*c).value.lval as ::core::ffi::c_int + 256 as ::core::ffi::c_int,
-            ) != 0
-            {
-                IS_TRUE
-            } else {
-                IS_FALSE
-            }) as uint32_t;
-            return;
-        } else if php_zend_type_core::value_is_nonnegative((*c).value.lval) {
-            (*return_value).u1.type_info = (if php_zend_type_core::value_is_nonzero(allow_digits as ::core::ffi::c_int) {
-                IS_TRUE
-            } else {
-                IS_FALSE
-            }) as uint32_t;
-            return;
+    let decision = crate::ctype_core::fallback_decision(
+        zval_get_type(c) as ::core::ffi::c_int == IS_LONG,
+        if zval_get_type(c) as ::core::ffi::c_int == IS_LONG {
+            (*c).value.lval
         } else {
-            (*return_value).u1.type_info = (if php_zend_type_core::value_is_nonzero(allow_minus as ::core::ffi::c_int) {
+            0
+        },
+    );
+    (*return_value).u1.type_info = (match decision {
+        crate::ctype_core::Fallback::Classify(ch) => {
+            if iswhat.expect("non-null function pointer")(ch) != 0 {
                 IS_TRUE
             } else {
                 IS_FALSE
-            }) as uint32_t;
-            return;
+            }
         }
-    } else {
-        (*return_value).u1.type_info = IS_FALSE as uint32_t;
-        return;
-    };
+        crate::ctype_core::Fallback::AllowDigits => {
+            if allow_digits { IS_TRUE } else { IS_FALSE }
+        }
+        crate::ctype_core::Fallback::AllowMinus => {
+            if allow_minus { IS_TRUE } else { IS_FALSE }
+        }
+        crate::ctype_core::Fallback::False => IS_FALSE,
+    }) as uint32_t;
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_ctype_alnum(
