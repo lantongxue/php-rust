@@ -375,10 +375,10 @@ pub type statement_handler_func_t = php_zend_layout::StatementHandlerFuncT<zend_
 pub type op_array_handler_func_t = php_zend_layout::OpArrayHandlerFuncT<zend_op_array>;
 pub type message_handler_func_t = php_zend_layout::MessageHandlerFuncT;
 pub type deactivate_func_t = php_zend_layout::DeactivateFuncT;
-pub type activate_func_t = Option<unsafe extern "C" fn() -> ()>;
-pub type shutdown_func_t = Option<unsafe extern "C" fn(*mut zend_extension) -> ()>;
+pub type activate_func_t = php_zend_layout::ActivateFuncT;
+pub type shutdown_func_t = php_zend_layout::ShutdownFuncT<zend_extension>;
 pub type zend_extension = _zend_extension;
-pub type startup_func_t = Option<unsafe extern "C" fn(*mut zend_extension) -> ::core::ffi::c_int>;
+pub type startup_func_t = php_zend_layout::StartupFuncT<zend_extension>;
 pub type zend_extension_persist_data = _zend_extension_persist_data;
 #[derive(Copy, Clone)]
 #[repr(C)]

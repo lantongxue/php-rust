@@ -490,13 +490,7 @@ pub type _zend_llist = php_zend_layout::ZendLlist;
 pub type zend_llist = _zend_llist;
 pub type zend_get_gc_buffer = php_zend_layout::ZendGetGcBuffer<zval>;
 pub type zend_stream_fsizer_t = php_zend_layout::ZendStreamFsizerT;
-pub type zend_stream_reader_t = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *mut ::core::ffi::c_char,
-        size_t,
-    ) -> ssize_t,
->;
+pub type zend_stream_reader_t = php_zend_layout::ZendStreamReaderT;
 pub type zend_stream_closer_t = php_zend_layout::ZendStreamCloserT;
 pub type _zend_stream = php_zend_layout::ZendStream;
 pub type zend_stream = _zend_stream;
@@ -568,10 +562,8 @@ pub const ZEND_FIBER_STATUS_SUSPENDED: zend_fiber_status = 2;
 pub const ZEND_FIBER_STATUS_RUNNING: zend_fiber_status = 1;
 pub const ZEND_FIBER_STATUS_INIT: zend_fiber_status = 0;
 pub type zend_fiber_stack = _zend_fiber_stack;
-pub type zend_fiber_clean = Option<unsafe extern "C" fn(*mut zend_fiber_context) -> ()>;
-pub type zend_fiber_coroutine = Option<
-    unsafe extern "C" fn(*mut zend_fiber_transfer) -> (),
->;
+pub type zend_fiber_clean = php_zend_layout::ZendFiberClean<zend_fiber_context>;
+pub type zend_fiber_coroutine = php_zend_layout::ZendFiberCoroutine<zend_fiber_transfer>;
 pub type zend_fiber_transfer = _zend_fiber_transfer;
 pub type _zend_fiber_transfer = php_zend_layout::ZendFiberTransfer<zval, zend_fiber_context>;
 pub type zend_objects_store = _zend_objects_store;

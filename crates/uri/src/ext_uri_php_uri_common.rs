@@ -391,15 +391,8 @@ pub type zend_expected_type = _zend_expected_type;
 pub type php_uri_parser = php_zend_layout::PhpUriParser<C2RustUnnamed_15, zend_string, zval, php_uri_recomposition_mode>;
 pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V9<php_uri_property_handler>;
 pub type php_uri_property_handler = php_zend_layout::PhpUriPropertyHandler<php_uri_property_handler_read, php_uri_property_handler_write>;
-pub type php_uri_property_handler_write =
-    Option<unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut zval, *mut zval) -> zend_result>;
-pub type php_uri_property_handler_read = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        php_uri_component_read_mode,
-        *mut zval,
-    ) -> zend_result,
->;
+pub type php_uri_property_handler_write = php_zend_layout::PhpUriPropertyHandlerWrite<zval>;
+pub type php_uri_property_handler_read = php_zend_layout::PhpUriPropertyHandlerRead<php_uri_component_read_mode, zval>;
 pub type php_uri_component_read_mode = ::core::ffi::c_uint;
 pub const PHP_URI_COMPONENT_READ_MODE_NORMALIZED_UNICODE: php_uri_component_read_mode = 2;
 pub const PHP_URI_COMPONENT_READ_MODE_NORMALIZED_ASCII: php_uri_component_read_mode = 1;

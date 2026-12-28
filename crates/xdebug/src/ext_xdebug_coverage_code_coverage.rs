@@ -425,15 +425,7 @@ pub type zend_ast_attr = uint16_t;
 pub type zend_ast_kind = uint16_t;
 pub type compare_func_t = php_zend_layout::CompareFuncT;
 pub type swap_func_t = php_zend_layout::SwapFuncT;
-pub type sort_func_t = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        size_t,
-        size_t,
-        compare_func_t,
-        swap_func_t,
-    ) -> (),
->;
+pub type sort_func_t = php_zend_layout::SortFuncT<compare_func_t, swap_func_t>;
 pub type HashPosition = uint32_t;
 pub type _HashTableIterator = php_zend_layout::HashTableIterator<HashTable>;
 pub type HashTableIterator = _HashTableIterator;
@@ -519,10 +511,8 @@ pub const ZEND_FIBER_STATUS_SUSPENDED: zend_fiber_status = 2;
 pub const ZEND_FIBER_STATUS_RUNNING: zend_fiber_status = 1;
 pub const ZEND_FIBER_STATUS_INIT: zend_fiber_status = 0;
 pub type zend_fiber_stack = _zend_fiber_stack;
-pub type zend_fiber_clean = Option<unsafe extern "C" fn(*mut zend_fiber_context) -> ()>;
-pub type zend_fiber_coroutine = Option<
-    unsafe extern "C" fn(*mut zend_fiber_transfer) -> (),
->;
+pub type zend_fiber_clean = php_zend_layout::ZendFiberClean<zend_fiber_context>;
+pub type zend_fiber_coroutine = php_zend_layout::ZendFiberCoroutine<zend_fiber_transfer>;
 pub type zend_fiber_transfer = _zend_fiber_transfer;
 pub type _zend_fiber_transfer = php_zend_layout::ZendFiberTransfer<zval, zend_fiber_context>;
 pub type zend_objects_store = _zend_objects_store;

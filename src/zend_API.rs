@@ -600,15 +600,7 @@ pub type zend_ast_attr = uint16_t;
 pub type zend_ast_kind = uint16_t;
 pub type compare_func_t = php_zend_layout::CompareFuncT;
 pub type swap_func_t = php_zend_layout::SwapFuncT;
-pub type sort_func_t = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        size_t,
-        size_t,
-        compare_func_t,
-        swap_func_t,
-    ) -> (),
->;
+pub type sort_func_t = php_zend_layout::SortFuncT<compare_func_t, swap_func_t>;
 pub type zend_type_list = php_zend_layout::ZendTypeList<zend_type>;
 pub type HashPosition = uint32_t;
 pub type _HashTableIterator = php_zend_layout::HashTableIterator<HashTable>;
@@ -720,7 +712,7 @@ pub const ZEND_STR_CLASS: _zend_known_string_id = 3;
 pub const ZEND_STR_FUNCTION: _zend_known_string_id = 2;
 pub const ZEND_STR_LINE: _zend_known_string_id = 1;
 pub const ZEND_STR_FILE: _zend_known_string_id = 0;
-pub type apply_func_t = Option<unsafe extern "C" fn(*mut zval) -> ::core::ffi::c_int>;
+pub type apply_func_t = php_zend_layout::ApplyFuncT<zval>;
 pub type apply_func_arg_t = php_zend_layout::ApplyFuncArgT<zval>;
 pub type bucket_compare_func_t =
     Option<unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int>;
@@ -763,8 +755,8 @@ pub const ZEND_FIBER_STATUS_SUSPENDED: zend_fiber_status = 2;
 pub const ZEND_FIBER_STATUS_RUNNING: zend_fiber_status = 1;
 pub const ZEND_FIBER_STATUS_INIT: zend_fiber_status = 0;
 pub type zend_fiber_stack = _zend_fiber_stack;
-pub type zend_fiber_clean = Option<unsafe extern "C" fn(*mut zend_fiber_context) -> ()>;
-pub type zend_fiber_coroutine = Option<unsafe extern "C" fn(*mut zend_fiber_transfer) -> ()>;
+pub type zend_fiber_clean = php_zend_layout::ZendFiberClean<zend_fiber_context>;
+pub type zend_fiber_coroutine = php_zend_layout::ZendFiberCoroutine<zend_fiber_transfer>;
 pub type zend_fiber_transfer = _zend_fiber_transfer;
 pub type _zend_fiber_transfer = php_zend_layout::ZendFiberTransfer<zval, zend_fiber_context>;
 pub type zend_lazy_objects_store = _zend_lazy_objects_store;
@@ -852,9 +844,9 @@ pub type statement_handler_func_t = php_zend_layout::StatementHandlerFuncT<zend_
 pub type op_array_handler_func_t = php_zend_layout::OpArrayHandlerFuncT<zend_op_array>;
 pub type message_handler_func_t = php_zend_layout::MessageHandlerFuncT;
 pub type deactivate_func_t = php_zend_layout::DeactivateFuncT;
-pub type activate_func_t = Option<unsafe extern "C" fn() -> ()>;
-pub type shutdown_func_t = Option<unsafe extern "C" fn(*mut zend_extension) -> ()>;
-pub type startup_func_t = Option<unsafe extern "C" fn(*mut zend_extension) -> ::core::ffi::c_int>;
+pub type activate_func_t = php_zend_layout::ActivateFuncT;
+pub type shutdown_func_t = php_zend_layout::ShutdownFuncT<zend_extension>;
+pub type startup_func_t = php_zend_layout::StartupFuncT<zend_extension>;
 pub type _zend_expected_type = ::core::ffi::c_uint;
 pub const Z_EXPECTED_LAST: _zend_expected_type = 34;
 pub const Z_EXPECTED_OBJECT_OR_STRING_OR_NULL: _zend_expected_type = 33;

@@ -524,7 +524,7 @@ pub type llist_apply_func_t = Option<unsafe extern "C" fn(*mut ::core::ffi::c_vo
 pub type _zend_llist = php_zend_layout::ZendLlist;
 pub type zend_llist = _zend_llist;
 pub type zend_get_gc_buffer = php_zend_layout::ZendGetGcBuffer<zval>;
-pub type apply_func_t = Option<unsafe extern "C" fn(*mut zval) -> ::core::ffi::c_int>;
+pub type apply_func_t = php_zend_layout::ApplyFuncT<zval>;
 pub type _zend_ast_kind = ::core::ffi::c_uint;
 pub const ZEND_AST_PARAM: _zend_ast_kind = 1536;
 pub const ZEND_AST_PROP_ELEM: _zend_ast_kind = 1027;
@@ -716,8 +716,8 @@ pub const ZEND_FIBER_STATUS_SUSPENDED: zend_fiber_status = 2;
 pub const ZEND_FIBER_STATUS_RUNNING: zend_fiber_status = 1;
 pub const ZEND_FIBER_STATUS_INIT: zend_fiber_status = 0;
 pub type zend_fiber_stack = _zend_fiber_stack;
-pub type zend_fiber_clean = Option<unsafe extern "C" fn(*mut zend_fiber_context) -> ()>;
-pub type zend_fiber_coroutine = Option<unsafe extern "C" fn(*mut zend_fiber_transfer) -> ()>;
+pub type zend_fiber_clean = php_zend_layout::ZendFiberClean<zend_fiber_context>;
+pub type zend_fiber_coroutine = php_zend_layout::ZendFiberCoroutine<zend_fiber_transfer>;
 pub type zend_fiber_transfer = _zend_fiber_transfer;
 pub type _zend_fiber_transfer = php_zend_layout::ZendFiberTransfer<zval, zend_fiber_context>;
 pub type zend_objects_store = _zend_objects_store;
@@ -773,9 +773,9 @@ pub type statement_handler_func_t = php_zend_layout::StatementHandlerFuncT<zend_
 pub type op_array_handler_func_t = php_zend_layout::OpArrayHandlerFuncT<zend_op_array>;
 pub type message_handler_func_t = php_zend_layout::MessageHandlerFuncT;
 pub type deactivate_func_t = php_zend_layout::DeactivateFuncT;
-pub type activate_func_t = Option<unsafe extern "C" fn() -> ()>;
-pub type shutdown_func_t = Option<unsafe extern "C" fn(*mut zend_extension) -> ()>;
-pub type startup_func_t = Option<unsafe extern "C" fn(*mut zend_extension) -> ::core::ffi::c_int>;
+pub type activate_func_t = php_zend_layout::ActivateFuncT;
+pub type shutdown_func_t = php_zend_layout::ShutdownFuncT<zend_extension>;
+pub type startup_func_t = php_zend_layout::StartupFuncT<zend_extension>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct itimerval {

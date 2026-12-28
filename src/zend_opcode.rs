@@ -408,9 +408,9 @@ pub type statement_handler_func_t = php_zend_layout::StatementHandlerFuncT<zend_
 pub type op_array_handler_func_t = php_zend_layout::OpArrayHandlerFuncT<zend_op_array>;
 pub type message_handler_func_t = php_zend_layout::MessageHandlerFuncT;
 pub type deactivate_func_t = php_zend_layout::DeactivateFuncT;
-pub type activate_func_t = Option<unsafe extern "C" fn() -> ()>;
-pub type shutdown_func_t = Option<unsafe extern "C" fn(*mut zend_extension) -> ()>;
-pub type startup_func_t = Option<unsafe extern "C" fn(*mut zend_extension) -> ::core::ffi::c_int>;
+pub type activate_func_t = php_zend_layout::ActivateFuncT;
+pub type shutdown_func_t = php_zend_layout::ShutdownFuncT<zend_extension>;
+pub type startup_func_t = php_zend_layout::StartupFuncT<zend_extension>;
 pub type zend_needs_live_range_cb =
     Option<unsafe extern "C" fn(*mut zend_op_array, *mut zend_op) -> bool>;
 pub const ZEND_MAX_RESERVED_RESOURCES: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
