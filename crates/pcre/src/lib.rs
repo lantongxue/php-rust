@@ -10,3 +10,4 @@
 //! main-line merges stay small.
 
 pub mod ext_pcre;
+pub mod pcre_core;

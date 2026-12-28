@@ -6983,29 +6983,10 @@ pub unsafe extern "C" fn zif_preg_quote(
         delim_char = *(&raw mut (*delim).val as *mut ::core::ffi::c_char)
             .offset(0 as ::core::ffi::c_int as isize);
     }
-    extra_len = 0 as size_t;
-    p = in_str;
-    loop {
-        c = *p;
-        match c as ::core::ffi::c_int {
-            46 | 92 | 43 | 42 | 63 | 91 | 94 | 93 | 36 | 40 | 41 | 123 | 125 | 61 | 33 | 62
-            | 60 | 124 | 58 | 45 | 35 => {
-                extra_len = extra_len.wrapping_add(1);
-            }
-            0 => {
-                extra_len = extra_len.wrapping_add(3 as size_t);
-            }
-            _ => {
-                if c as ::core::ffi::c_int == delim_char as ::core::ffi::c_int {
-                    extra_len = extra_len.wrapping_add(1);
-                }
-            }
-        }
-        p = p.offset(1);
-        if !(p != in_str_end) {
-            break;
-        }
-    }
+    extra_len = crate::pcre_core::quote_extra_len(
+        ::core::slice::from_raw_parts(in_str as *const u8, (*str).len),
+        delim_char as u8,
+    );
     if php_zend_type_core::value_is_zero(extra_len) {
         let mut __z_2: *mut zval = return_value;
         let mut __s_0: *mut zend_string = str;
@@ -7025,49 +7006,11 @@ pub unsafe extern "C" fn zif_preg_quote(
         false,
     ) as *mut zend_string;
     q = &raw mut (*out_str).val as *mut ::core::ffi::c_char;
-    p = in_str;
-    loop {
-        c = *p;
-        match c as ::core::ffi::c_int {
-            46 | 92 | 43 | 42 | 63 | 91 | 94 | 93 | 36 | 40 | 41 | 123 | 125 | 61 | 33 | 62
-            | 60 | 124 | 58 | 45 | 35 => {
-                let fresh11 = q;
-                q = q.offset(1);
-                *fresh11 = '\\' as i32 as ::core::ffi::c_char;
-                let fresh12 = q;
-                q = q.offset(1);
-                *fresh12 = c;
-            }
-            0 => {
-                let fresh13 = q;
-                q = q.offset(1);
-                *fresh13 = '\\' as i32 as ::core::ffi::c_char;
-                let fresh14 = q;
-                q = q.offset(1);
-                *fresh14 = '0' as i32 as ::core::ffi::c_char;
-                let fresh15 = q;
-                q = q.offset(1);
-                *fresh15 = '0' as i32 as ::core::ffi::c_char;
-                let fresh16 = q;
-                q = q.offset(1);
-                *fresh16 = '0' as i32 as ::core::ffi::c_char;
-            }
-            _ => {
-                if c as ::core::ffi::c_int == delim_char as ::core::ffi::c_int {
-                    let fresh17 = q;
-                    q = q.offset(1);
-                    *fresh17 = '\\' as i32 as ::core::ffi::c_char;
-                }
-                let fresh18 = q;
-                q = q.offset(1);
-                *fresh18 = c;
-            }
-        }
-        p = p.offset(1);
-        if !(p != in_str_end) {
-            break;
-        }
-    }
+    q = q.offset(crate::pcre_core::write_quoted(
+        ::core::slice::from_raw_parts(in_str as *const u8, (*str).len),
+        delim_char as u8,
+        ::core::slice::from_raw_parts_mut(q as *mut u8, (*out_str).len),
+    ) as isize);
     *q = '\0' as i32 as ::core::ffi::c_char;
     let mut __z_3: *mut zval = return_value;
     let mut __s_1: *mut zend_string = out_str;
