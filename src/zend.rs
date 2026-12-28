@@ -2152,7 +2152,7 @@ unsafe extern "C" fn module_destructor_zval(mut zv: *mut zval) {
     let mut module: *mut zend_module_entry = (*zv).value.ptr as *mut zend_module_entry;
     module_destructor(module);
 }
-unsafe extern "C" fn php_auto_globals_create_globals(mut name: *mut zend_string) -> bool {
+extern "C" fn php_auto_globals_create_globals(mut name: *mut zend_string) -> bool {
     return false;
 }
 #[no_mangle]

@@ -1027,7 +1027,7 @@ use php_zend_helpers::zend_ast_get_zval;
 use php_zend_helpers::zend_ast_get_str;
 
 #[inline(always)]
-unsafe extern "C" fn zend_ast_get_op_array(mut ast: *mut zend_ast) -> *mut zend_ast_op_array {
+extern "C" fn zend_ast_get_op_array(mut ast: *mut zend_ast) -> *mut zend_ast_op_array {
     return ast as *mut zend_ast_op_array;
 }
 use php_zend_helpers::zend_ast_get_constant_name;
@@ -1101,7 +1101,7 @@ unsafe extern "C" fn zend_ast_realloc(
     return new;
 }
 #[inline]
-unsafe extern "C" fn zend_ast_list_size(mut children: uint32_t) -> size_t {
+extern "C" fn zend_ast_list_size(mut children: uint32_t) -> size_t {
     return (::core::mem::size_of::<zend_ast_list>() as size_t)
         .wrapping_sub(::core::mem::size_of::<*mut zend_ast>() as size_t)
         .wrapping_add(
@@ -1624,7 +1624,7 @@ pub unsafe extern "C" fn zend_ast_create_concat_op(
     return zend_ast_create_binary_op(ZEND_CONCAT as uint32_t, op0, op1);
 }
 #[inline]
-unsafe extern "C" fn is_power_of_two(mut n: uint32_t) -> bool {
+extern "C" fn is_power_of_two(mut n: uint32_t) -> bool {
     return crate::zend_type_core::value_is_nonzero(n) && n == n & (!n).wrapping_add(1 as uint32_t);
 }
 #[no_mangle]
@@ -3769,7 +3769,7 @@ unsafe extern "C" fn zend_ast_export_ns_name(
     }
     zend_ast_export_ex(str, ast, priority, indent);
 }
-unsafe extern "C" fn zend_ast_valid_var_char(mut ch: ::core::ffi::c_char) -> bool {
+extern "C" fn zend_ast_valid_var_char(mut ch: ::core::ffi::c_char) -> bool {
     let mut c: ::core::ffi::c_uchar = ch as ::core::ffi::c_uchar;
     if c as ::core::ffi::c_int != '_' as i32
         && (c as ::core::ffi::c_int) < 127 as ::core::ffi::c_int
@@ -3813,7 +3813,7 @@ unsafe extern "C" fn zend_ast_valid_var_name(
     }
     return true;
 }
-unsafe extern "C" fn zend_ast_var_needs_braces(mut ch: ::core::ffi::c_char) -> bool {
+extern "C" fn zend_ast_var_needs_braces(mut ch: ::core::ffi::c_char) -> bool {
     return ch as ::core::ffi::c_int == '[' as i32
         || crate::zend_type_core::value_is_nonzero(zend_ast_valid_var_char(ch) as ::core::ffi::c_int);
 }

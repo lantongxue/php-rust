@@ -472,7 +472,7 @@ unsafe extern "C" fn s2b(
     }
     return b;
 }
-unsafe extern "C" fn hi0bits(mut x: uint32_t) -> ::core::ffi::c_int {
+extern "C" fn hi0bits(mut x: uint32_t) -> ::core::ffi::c_int {
     let mut k: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if x & 0xffff0000 as uint32_t == 0 {
         k = 16 as ::core::ffi::c_int;

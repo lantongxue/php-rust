@@ -930,7 +930,7 @@ pub const ZEND_ACC_PPP_MASK: ::core::ffi::c_int =
 pub const ZEND_ACC_PPP_SET_MASK: ::core::ffi::c_int =
     ZEND_ACC_PUBLIC_SET | ZEND_ACC_PROTECTED_SET | ZEND_ACC_PRIVATE_SET;
 #[inline(always)]
-unsafe extern "C" fn zend_visibility_to_set_visibility(mut visibility: uint32_t) -> uint32_t {
+extern "C" fn zend_visibility_to_set_visibility(mut visibility: uint32_t) -> uint32_t {
     match visibility {
         1 => return ZEND_ACC_PUBLIC_SET as uint32_t,
         2 => return ZEND_ACC_PROTECTED_SET as uint32_t,
@@ -1407,7 +1407,7 @@ unsafe extern "C" fn do_inherit_parent_constructor(mut ce: *mut zend_class_entry
     (*ce).constructor = (*parent).constructor;
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_visibility_string(
+pub extern "C" fn zend_visibility_string(
     mut fn_flags: uint32_t,
 ) -> *mut ::core::ffi::c_char {
     if crate::zend_type_core::flags_any_set(fn_flags, ZEND_ACC_PUBLIC as uint32_t) {
@@ -1419,7 +1419,7 @@ pub unsafe extern "C" fn zend_visibility_string(
             as *mut ::core::ffi::c_char;
     };
 }
-unsafe extern "C" fn zend_asymmetric_visibility_string(
+extern "C" fn zend_asymmetric_visibility_string(
     mut fn_flags: uint32_t,
 ) -> *const ::core::ffi::c_char {
     if crate::zend_type_core::flags_any_set(fn_flags, ZEND_ACC_PRIVATE_SET as uint32_t) {

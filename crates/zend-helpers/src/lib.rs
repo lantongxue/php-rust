@@ -60,7 +60,7 @@ pub unsafe extern "C" fn zval_get_type(pz: *const zval) -> u8 {
 }
 
 #[inline(always)]
-pub unsafe extern "C" fn zval_gc_flags(gc_type_info: u32) -> u32 {
+pub extern "C" fn zval_gc_flags(gc_type_info: u32) -> u32 {
     gc_type_info >> GC_FLAGS_SHIFT & (GC_FLAGS_MASK >> GC_FLAGS_SHIFT) as u32
 }
 
@@ -1375,7 +1375,7 @@ pub unsafe extern "C" fn zend_hash_str_update_ptr(
 }
 
 #[inline(always)]
-pub unsafe extern "C" fn zval_gc_type(gc_type_info: u32) -> u8 {
+pub extern "C" fn zval_gc_type(gc_type_info: u32) -> u8 {
     (gc_type_info & GC_TYPE_MASK) as u8
 }
 
@@ -2095,14 +2095,14 @@ pub unsafe extern "C" fn zend_get_gc_buffer_add_obj(
     (*gc_buffer).cur = (*gc_buffer).cur.offset(1);
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_call_stack_position() -> *mut ::core::ffi::c_void {
+pub extern "C" fn zend_call_stack_position() -> *mut ::core::ffi::c_void {
     // Header fallback for __builtin_frame_address(0): address of a
     // stack local; inline(always) keeps it in the caller frame.
     let slot: u8 = 0;
     &slot as *const u8 as *mut ::core::ffi::c_void
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_call_stack_overflowed(
+pub extern "C" fn zend_call_stack_overflowed(
     stack_limit: *mut ::core::ffi::c_void,
 ) -> bool {
     zend_call_stack_position() as usize <= stack_limit as usize
@@ -2134,7 +2134,7 @@ pub unsafe extern "C" fn zend_add_global_constant_attribute(
     )
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_is_long_compatible(
+pub extern "C" fn zend_is_long_compatible(
     d: ::core::ffi::c_double,
     l: zend_long,
 ) -> bool {
@@ -2205,17 +2205,17 @@ pub unsafe extern "C" fn atoll(nptr: *const ::core::ffi::c_char) -> ::core::ffi:
     strtoll(nptr, ::core::ptr::null_mut(), 10 as ::core::ffi::c_int)
 }
 #[inline]
-pub unsafe extern "C" fn __bswap_16(bsx: __uint16_t) -> __uint16_t {
+pub extern "C" fn __bswap_16(bsx: __uint16_t) -> __uint16_t {
     (bsx as ::core::ffi::c_int >> 8 as ::core::ffi::c_int & 0xff as ::core::ffi::c_int
         | (bsx as ::core::ffi::c_int & 0xff as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
         as __uint16_t
 }
 #[inline]
-pub unsafe extern "C" fn DBG_ENTER(_func_name: *const ::core::ffi::c_char) {}
+pub extern "C" fn DBG_ENTER(_func_name: *const ::core::ffi::c_char) {}
 #[inline]
 pub unsafe extern "C" fn DBG_INF_FMT(_format: *const ::core::ffi::c_char, mut _args: ...) {}
 #[inline]
-pub unsafe extern "C" fn DBG_INF(_msg: *const ::core::ffi::c_char) {}
+pub extern "C" fn DBG_INF(_msg: *const ::core::ffi::c_char) {}
 #[inline]
 pub unsafe extern "C" fn DBG_ERR_FMT(_format: *const ::core::ffi::c_char, mut _args: ...) {}
 #[inline]
@@ -2671,7 +2671,7 @@ pub unsafe extern "C" fn zend_symtable_find(
     }
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_ast_get_list(ast: *mut zend_ast) -> *mut zend_ast_list {
+pub extern "C" fn zend_ast_get_list(ast: *mut zend_ast) -> *mut zend_ast_list {
     ast as *mut zend_ast_list
 }
 #[inline(always)]
@@ -2702,14 +2702,14 @@ pub unsafe extern "C" fn add_assoc_null(arg: *mut zval, key: *const ::core::ffi:
     add_assoc_null_ex(arg, key, strlen(key));
 }
 #[inline]
-pub unsafe extern "C" fn __bswap_32(bsx: __uint32_t) -> __uint32_t {
+pub extern "C" fn __bswap_32(bsx: __uint32_t) -> __uint32_t {
     (bsx & 0xff000000 as __uint32_t) >> 24 as ::core::ffi::c_int
         | (bsx & 0xff0000 as __uint32_t) >> 8 as ::core::ffi::c_int
         | (bsx & 0xff00 as __uint32_t) << 8 as ::core::ffi::c_int
         | (bsx & 0xff as __uint32_t) << 24 as ::core::ffi::c_int
 }
 #[inline]
-pub unsafe extern "C" fn DBG_ERR(msg: *const ::core::ffi::c_char) {
+pub extern "C" fn DBG_ERR(msg: *const ::core::ffi::c_char) {
     let _ = msg;
 }
 #[inline]
@@ -2862,7 +2862,7 @@ pub unsafe extern "C" fn zend_memnstr(
     }
 }
 #[inline]
-pub unsafe extern "C" fn zend_bitset_len(n: uint32_t) -> uint32_t {
+pub extern "C" fn zend_bitset_len(n: uint32_t) -> uint32_t {
     (n as usize)
         .wrapping_add(
             (::core::mem::size_of::<zend_long>() as usize)
@@ -3079,7 +3079,7 @@ pub unsafe extern "C" fn php_hash_bin2hex(
     }
 }
 
-pub unsafe extern "C" fn zend_ulong_ntz(mut num: zend_ulong) -> ::core::ffi::c_int {
+pub extern "C" fn zend_ulong_ntz(mut num: zend_ulong) -> ::core::ffi::c_int {
     return num.trailing_zeros() as i32;
 }
 
@@ -3222,7 +3222,7 @@ pub unsafe extern "C" fn zend_string_starts_with_cstr_ci(
         ) == 0;
 }
 
-pub unsafe extern "C" fn zend_dval_to_lval_silent(mut d: ::core::ffi::c_double) -> zend_long {
+pub extern "C" fn zend_dval_to_lval_silent(mut d: ::core::ffi::c_double) -> zend_long {
     // pure-Rust line: logic in forbid php-zend-numeric-core.
     php_zend_numeric_core::dval_to_lval_silent(d)
 }
@@ -3918,7 +3918,7 @@ pub unsafe extern "C" fn php_base64_decode(
     return php_base64_decode_ex(str, len, false);
 }
 
-pub unsafe extern "C" fn __bswap_64(mut __bsx: __uint64_t) -> __uint64_t {
+pub extern "C" fn __bswap_64(mut __bsx: __uint64_t) -> __uint64_t {
     return ((__bsx as ::core::ffi::c_ulonglong
         & 0xff00000000000000 as ::core::ffi::c_ulonglong) >> 56 as ::core::ffi::c_int
         | (__bsx as ::core::ffi::c_ulonglong
@@ -4144,7 +4144,7 @@ pub unsafe extern "C" fn _zend_hash_append_ptr(
     return _zend_hash_append_ptr_ex(ht, key, ptr, false);
 }
 
-pub unsafe extern "C" fn zend_ast_size(mut children: uint32_t) -> size_t {
+pub extern "C" fn zend_ast_size(mut children: uint32_t) -> size_t {
     return (8 as size_t).wrapping_add(
         (::core::mem::size_of::<*mut zend_ast>() as size_t).wrapping_mul(children as size_t),
     );
@@ -4888,7 +4888,7 @@ pub unsafe extern "C" fn redis_cmd_ctx_free(mut ctx: RedisCmdCtx) {
     }
 }
 
-pub unsafe extern "C" fn redis_class_deny_serialization(mut ce: *mut zend_class_entry) {}
+pub extern "C" fn redis_class_deny_serialization(mut ce: *mut zend_class_entry) {}
 
 pub unsafe extern "C" fn bc_partial_convert_to_vector(
     mut n: *const ::core::ffi::c_char,

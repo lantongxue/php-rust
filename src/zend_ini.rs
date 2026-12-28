@@ -476,7 +476,7 @@ use php_zend_helpers::zend_hash_str_find_ptr;
 static mut registered_zend_ini_directives: *mut HashTable =
     ::core::ptr::null::<HashTable>() as *mut HashTable;
 #[inline]
-unsafe extern "C" fn zend_is_whitespace(mut c: ::core::ffi::c_char) -> bool {
+extern "C" fn zend_is_whitespace(mut c: ::core::ffi::c_char) -> bool {
     return c as ::core::ffi::c_int == ' ' as i32
         || c as ::core::ffi::c_int == '\t' as i32
         || c as ::core::ffi::c_int == '\n' as i32

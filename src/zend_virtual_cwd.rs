@@ -853,7 +853,7 @@ pub unsafe extern "C" fn realpath_cache_size() -> zend_long {
     return cwd_globals.realpath_cache_size;
 }
 #[no_mangle]
-pub unsafe extern "C" fn realpath_cache_max_buckets() -> zend_long {
+pub extern "C" fn realpath_cache_max_buckets() -> zend_long {
     return (::core::mem::size_of::<[*mut realpath_cache_bucket; 1024]>() as usize)
         .wrapping_div(::core::mem::size_of::<*mut realpath_cache_bucket>() as usize)
         as zend_long;

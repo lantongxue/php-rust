@@ -1003,7 +1003,7 @@ pub unsafe extern "C" fn sapi_activate() {
 /// storing it. This is why the oracle CLI's headers_list() is always
 /// empty.
 #[no_mangle]
-pub unsafe extern "C" fn sapi_cli_header_handler(
+pub extern "C" fn sapi_cli_header_handler(
     _h: *mut crate::ext_opcache_zend_accelerator::sapi_header_struct,
     _op: crate::ext_standard_head::sapi_header_op_enum,
     _s: *mut crate::ext_opcache_zend_accelerator::sapi_headers_struct,
@@ -1015,7 +1015,7 @@ pub unsafe extern "C" fn sapi_cli_header_handler(
 /// SAPI_HEADER_SENT_SUCCESSFULLY (1), preventing the fallback header
 /// handling from running.
 #[no_mangle]
-pub unsafe extern "C" fn sapi_cli_send_headers(
+pub extern "C" fn sapi_cli_send_headers(
     _sapi_headers: *mut crate::ext_opcache_zend_accelerator::sapi_headers_struct,
 ) -> ::core::ffi::c_int {
     1

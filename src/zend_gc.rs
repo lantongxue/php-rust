@@ -398,7 +398,7 @@ use php_zend_helpers::zval_gc_type;
 use php_zend_helpers::zval_gc_flags;
 
 #[inline(always)]
-unsafe extern "C" fn zval_gc_info(mut gc_type_info: uint32_t) -> uint32_t {
+extern "C" fn zval_gc_info(mut gc_type_info: uint32_t) -> uint32_t {
     return gc_type_info >> GC_INFO_SHIFT;
 }
 pub const GC_NOT_COLLECTABLE: ::core::ffi::c_int =
@@ -599,7 +599,7 @@ unsafe extern "C" fn gc_stack_free(mut stack: *mut gc_stack) {
     }
 }
 #[inline(always)]
-unsafe extern "C" fn gc_compress(mut idx: uint32_t) -> uint32_t {
+extern "C" fn gc_compress(mut idx: uint32_t) -> uint32_t {
     if (idx < (512 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as uint32_t)
     {
         return idx;

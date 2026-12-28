@@ -759,7 +759,7 @@ unsafe extern "C" fn pi_not_type_mask(mut phi: *mut zend_ssa_phi, mut type_mask:
     pi_type_mask(phi, !type_mask & relevant);
 }
 #[inline]
-unsafe extern "C" fn mask_for_type_check(mut type_0: uint32_t) -> uint32_t {
+extern "C" fn mask_for_type_check(mut type_0: uint32_t) -> uint32_t {
     if crate::zend_type_core::flags_any_set(type_0, MAY_BE_ARRAY as uint32_t) {
         return type_0
             | (MAY_BE_ARRAY_KEY_ANY | MAY_BE_ARRAY_OF_ANY | MAY_BE_ARRAY_OF_REF) as uint32_t;
@@ -6838,12 +6838,12 @@ pub unsafe extern "C" fn zend_ssa_rename_var_uses(
 use php_zend_helpers::_const_op_type;
 
 #[inline(always)]
-unsafe extern "C" fn zend_add_will_overflow(mut a: zend_long, mut b: zend_long) -> bool {
+extern "C" fn zend_add_will_overflow(mut a: zend_long, mut b: zend_long) -> bool {
     return crate::zend_type_core::value_is_positive(b) && a > ZEND_LONG_MAX as zend_long - b
         || crate::zend_type_core::value_is_negative(b) && a < ZEND_LONG_MIN as zend_long - b;
 }
 #[inline(always)]
-unsafe extern "C" fn zend_sub_will_overflow(mut a: zend_long, mut b: zend_long) -> bool {
+extern "C" fn zend_sub_will_overflow(mut a: zend_long, mut b: zend_long) -> bool {
     return crate::zend_type_core::value_is_positive(b) && a < ZEND_LONG_MIN as zend_long + b
         || crate::zend_type_core::value_is_negative(b) && a > ZEND_LONG_MAX as zend_long + b;
 }

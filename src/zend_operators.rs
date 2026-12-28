@@ -7715,7 +7715,7 @@ pub unsafe extern "C" fn zend_memnrstr_ex(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_dval_to_lval_slow(
+pub extern "C" fn zend_dval_to_lval_slow(
     mut d: ::core::ffi::c_double,
 ) -> zend_long {
     // pure-Rust line: logic in forbid php-zend-numeric-core.
@@ -7724,7 +7724,7 @@ pub unsafe extern "C" fn zend_dval_to_lval_slow(
 use php_zend_helpers::zend_dval_to_lval;
 
 #[inline(always)]
-unsafe extern "C" fn zend_dval_to_lval_cap(
+extern "C" fn zend_dval_to_lval_cap(
     mut d: ::core::ffi::c_double,
     mut s: *const zend_string,
 ) -> zend_long {

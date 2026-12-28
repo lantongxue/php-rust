@@ -2577,11 +2577,11 @@ pub unsafe extern "C" fn zend_register_weakref_ce() {
         Some(zend_weakmap_clone_obj);
 }
 #[inline(always)]
-unsafe extern "C" fn zend_object_to_weakref_key(mut object: *const zend_object) -> zend_ulong {
+extern "C" fn zend_object_to_weakref_key(mut object: *const zend_object) -> zend_ulong {
     return object as zend_ulong >> ZEND_MM_ALIGNMENT_LOG2;
 }
 #[inline(always)]
-unsafe extern "C" fn zend_weakref_key_to_object(mut key: zend_ulong) -> *mut zend_object {
+extern "C" fn zend_weakref_key_to_object(mut key: zend_ulong) -> *mut zend_object {
     return ((key as uintptr_t) << ZEND_MM_ALIGNMENT_LOG2) as *mut zend_object;
 }
 static mut arginfo_class_WeakReference___construct: [zend_internal_arg_info; 1] =

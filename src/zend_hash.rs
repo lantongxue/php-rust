@@ -378,7 +378,7 @@ pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_INFO_MASK: ::core::ffi::c_uint = 0xfffffc00 as ::core::ffi::c_uint;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline(always)]
-pub unsafe extern "C" fn zval_gc_flags(mut gc_type_info: uint32_t) -> uint32_t {
+pub extern "C" fn zval_gc_flags(mut gc_type_info: uint32_t) -> uint32_t {
     return gc_type_info >> GC_FLAGS_SHIFT & (GC_FLAGS_MASK >> GC_FLAGS_SHIFT) as uint32_t;
 }
 pub const GC_NOT_COLLECTABLE: ::core::ffi::c_int =
@@ -12413,7 +12413,7 @@ pub unsafe extern "C" fn zend_string_tolower(mut str: *mut zend_string) -> *mut 
     return zend_string_tolower_ex(str, false_0 != 0);
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_call_stack_overflowed(mut stack_limit: *mut ::core::ffi::c_void) -> bool {
+pub extern "C" fn zend_call_stack_overflowed(mut stack_limit: *mut ::core::ffi::c_void) -> bool {
     return zend_call_stack_position() as uintptr_t <= stack_limit as uintptr_t;
 }
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -12466,7 +12466,7 @@ static INIT_ARRAY: [php_zend_layout::ExternFn0<()>; 1] = [run_static_initializer
 // ---------------------------------------------------------------------------
 
 #[no_mangle]
-pub unsafe extern "C" fn zend_call_stack_position() -> *mut ::core::ffi::c_void {
+pub extern "C" fn zend_call_stack_position() -> *mut ::core::ffi::c_void {
     let slot: u8 = 0;
     &slot as *const u8 as *mut ::core::ffi::c_void
 }

@@ -5638,7 +5638,7 @@ pub unsafe extern "C" fn zend_std_compare_objects(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_objects_not_comparable(
+pub extern "C" fn zend_objects_not_comparable(
     mut o1: *mut zval,
     mut o2: *mut zval,
 ) -> ::core::ffi::c_int {

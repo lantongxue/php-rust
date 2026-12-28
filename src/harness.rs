@@ -349,7 +349,7 @@ pub static mut CLI_SHELL_CALLBACKS: CliShellCallbacks = CliShellCallbacks {
 };
 
 #[no_mangle]
-pub unsafe extern "C" fn php_cli_get_shell_callbacks() -> *mut CliShellCallbacks {
+pub extern "C" fn php_cli_get_shell_callbacks() -> *mut CliShellCallbacks {
     &raw mut CLI_SHELL_CALLBACKS
 }
 
@@ -1209,7 +1209,7 @@ static mut S_IN_PROCESS: *mut ms::php_stream = std::ptr::null_mut();
 /// Round 505: php_auto_globals_create_globals (Zend/zend.c:918) —
 /// $GLOBALS is registered as an auto-global but no variable is
 /// created for it; access is handled specially by the compiler.
-unsafe extern "C" fn php_auto_globals_create_globals(
+extern "C" fn php_auto_globals_create_globals(
     _name: *mut c::zend_string,
 ) -> bool {
     false
@@ -13439,7 +13439,7 @@ pub unsafe fn server_status_line() -> Option<String> {
 /// Round 55: clear SENT_STATUS_LINE for the next request.
 /// Called from the shim's sapi_activate, next to the live
 /// line's own reset.
-pub(crate) unsafe fn clear_sent_status_line() {
+pub(crate) fn clear_sent_status_line() {
     *SENT_STATUS_LINE.lock().unwrap() = None;
 }
 

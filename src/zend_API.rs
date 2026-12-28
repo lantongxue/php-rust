@@ -1080,7 +1080,7 @@ pub const ZEND_ACC_PPP_MASK: ::core::ffi::c_int =
 pub const ZEND_ACC_PPP_SET_MASK: ::core::ffi::c_int =
     ZEND_ACC_PUBLIC_SET | ZEND_ACC_PROTECTED_SET | ZEND_ACC_PRIVATE_SET;
 #[inline(always)]
-unsafe extern "C" fn zend_visibility_to_set_visibility(mut visibility: uint32_t) -> uint32_t {
+extern "C" fn zend_visibility_to_set_visibility(mut visibility: uint32_t) -> uint32_t {
     match visibility {
         1 => return ZEND_ACC_PUBLIC_SET as uint32_t,
         2 => return ZEND_ACC_PROTECTED_SET as uint32_t,
@@ -1431,7 +1431,7 @@ pub unsafe extern "C" fn zend_wrong_property_read(mut object: *mut zval, mut pro
     zend_tmp_string_release(tmp_property_name);
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_get_type_by_const(
+pub extern "C" fn zend_get_type_by_const(
     mut type_0: ::core::ffi::c_int,
 ) -> *const ::core::ffi::c_char {
     // pure-Rust line: dispatch in forbid zend_type_core.
@@ -12327,19 +12327,19 @@ pub struct VaListImpl<'a>(::core::ffi::VaList<'a>);
 
 #[cfg(all(target_arch = "aarch64", target_vendor = "apple"))]
 impl<'a> VaListImpl<'a> {
-    pub unsafe fn from_va_list(ap: ::core::ffi::VaList<'a>) -> Self {
+    pub fn from_va_list(ap: ::core::ffi::VaList<'a>) -> Self {
         Self(ap)
     }
 
-    pub unsafe fn as_va_list(&mut self) -> ::core::ffi::VaList<'a> {
+    pub fn as_va_list(&mut self) -> ::core::ffi::VaList<'a> {
         self.0.clone()
     }
 
-    pub unsafe fn arg<T: apple_va_arg::Arg>(&mut self) -> T {
+    pub fn arg<T: apple_va_arg::Arg>(&mut self) -> T {
         { T::next(&mut self.0) }
     }
 
-    pub unsafe fn arg_long_double(&mut self) -> f64 {
+    pub fn arg_long_double(&mut self) -> f64 {
         { self.0.next_arg() }
     }
 }
@@ -12351,13 +12351,13 @@ mod apple_va_arg {
     use core::ffi::VaList;
 
     pub trait Arg: Sized {
-        unsafe fn next(args: &mut VaList<'_>) -> Self;
+        fn next(args: &mut VaList<'_>) -> Self;
     }
 
     macro_rules! scalar_args {
         ($($t:ty),+ $(,)?) => {
             $(impl Arg for $t {
-                unsafe fn next(args: &mut VaList<'_>) -> Self {
+                fn next(args: &mut VaList<'_>) -> Self {
                     { args.next_arg::<$t>() }
                 }
             })+
@@ -12367,13 +12367,13 @@ mod apple_va_arg {
     scalar_args!(i32, i64, isize, u32, u64, usize, f64);
 
     impl<T> Arg for *mut T {
-        unsafe fn next(args: &mut VaList<'_>) -> Self {
+        fn next(args: &mut VaList<'_>) -> Self {
             { args.next_arg::<Self>() }
         }
     }
 
     impl<T> Arg for *const T {
-        unsafe fn next(args: &mut VaList<'_>) -> Self {
+        fn next(args: &mut VaList<'_>) -> Self {
             { args.next_arg::<Self>() }
         }
     }

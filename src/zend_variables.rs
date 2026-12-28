@@ -451,7 +451,7 @@ unsafe extern "C" fn zend_reference_destroy(mut ref_0: *mut zend_reference) {
         _efree(ref_0 as *mut ::core::ffi::c_void);
     };
 }
-unsafe extern "C" fn zend_empty_destroy(mut ref_0: *mut zend_reference) {}
+extern "C" fn zend_empty_destroy(mut ref_0: *mut zend_reference) {}
 #[no_mangle]
 pub unsafe extern "C" fn zval_ptr_dtor(mut zval_ptr: *mut zval) {
     i_zval_ptr_dtor(zval_ptr as *mut zval);

@@ -20,11 +20,11 @@ use crate::zend::zend_php_scanner_globals;
 use crate::ext_opcache_zend_persist::zend_script;
 
 #[no_mangle]
-pub unsafe extern "C" fn __msan_unpoison(a: *const ::core::ffi::c_void, size: size_t) {
+pub extern "C" fn __msan_unpoison(a: *const ::core::ffi::c_void, size: size_t) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn __msan_unpoison_string(a: *const ::core::ffi::c_char) {
+pub extern "C" fn __msan_unpoison_string(a: *const ::core::ffi::c_char) {
 }
 
 #[no_mangle]

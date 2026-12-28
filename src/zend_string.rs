@@ -264,7 +264,7 @@ pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline(always)]
-pub unsafe extern "C" fn zval_gc_flags(mut gc_type_info: uint32_t) -> uint32_t {
+pub extern "C" fn zval_gc_flags(mut gc_type_info: uint32_t) -> uint32_t {
     return gc_type_info >> GC_FLAGS_SHIFT & (GC_FLAGS_MASK >> GC_FLAGS_SHIFT) as uint32_t;
 }
 pub const GC_NOT_COLLECTABLE: ::core::ffi::c_int =

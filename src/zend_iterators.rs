@@ -374,7 +374,7 @@ unsafe extern "C" fn iter_wrapper_free(mut object: *mut zend_object) {
     let mut iter: *mut zend_object_iterator = object as *mut zend_object_iterator;
     (*(*iter).funcs).dtor.expect("non-null function pointer")(iter as *mut zend_object_iterator);
 }
-unsafe extern "C" fn iter_wrapper_dtor(mut object: *mut zend_object) {}
+extern "C" fn iter_wrapper_dtor(mut object: *mut zend_object) {}
 unsafe extern "C" fn iter_wrapper_get_gc(
     mut object: *mut zend_object,
     mut table: *mut *mut zval,

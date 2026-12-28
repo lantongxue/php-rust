@@ -1603,18 +1603,18 @@ unsafe extern "C" fn _ssa_result_info(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn zend_add_will_overflow(mut a: zend_long, mut b: zend_long) -> bool {
+extern "C" fn zend_add_will_overflow(mut a: zend_long, mut b: zend_long) -> bool {
     return crate::zend_type_core::value_is_positive(b) && a > ZEND_LONG_MAX as zend_long - b
         || crate::zend_type_core::value_is_negative(b) && a < ZEND_LONG_MIN as zend_long - b;
 }
 #[inline(always)]
-unsafe extern "C" fn zend_sub_will_overflow(mut a: zend_long, mut b: zend_long) -> bool {
+extern "C" fn zend_sub_will_overflow(mut a: zend_long, mut b: zend_long) -> bool {
     return crate::zend_type_core::value_is_positive(b) && a < ZEND_LONG_MIN as zend_long + b
         || crate::zend_type_core::value_is_negative(b) && a > ZEND_LONG_MAX as zend_long + b;
 }
 pub const RANGE_WARMUP_PASSES: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn add_will_overflow(mut a: zend_long, mut b: zend_long) -> bool {
+extern "C" fn add_will_overflow(mut a: zend_long, mut b: zend_long) -> bool {
     return crate::zend_type_core::value_is_positive(b) && a > ZEND_LONG_MAX as zend_long - b
         || crate::zend_type_core::value_is_negative(b) && a < ZEND_LONG_MIN as zend_long - b;
 }
@@ -3560,7 +3560,7 @@ pub unsafe extern "C" fn zend_ssa_find_false_dependencies(
         _ => {}
     };
 }
-unsafe extern "C" fn minOR(
+extern "C" fn minOR(
     mut a: zend_ulong,
     mut b: zend_ulong,
     mut c: zend_ulong,
@@ -3625,7 +3625,7 @@ unsafe extern "C" fn minOR(
     }
     return a | c;
 }
-unsafe extern "C" fn maxOR(
+extern "C" fn maxOR(
     mut a: zend_ulong,
     mut b: zend_ulong,
     mut c: zend_ulong,
@@ -3680,7 +3680,7 @@ unsafe extern "C" fn maxOR(
     }
     return b | d;
 }
-unsafe extern "C" fn minAND(
+extern "C" fn minAND(
     mut a: zend_ulong,
     mut b: zend_ulong,
     mut c: zend_ulong,
@@ -3735,7 +3735,7 @@ unsafe extern "C" fn minAND(
     }
     return a & c;
 }
-unsafe extern "C" fn maxAND(
+extern "C" fn maxAND(
     mut a: zend_ulong,
     mut b: zend_ulong,
     mut c: zend_ulong,
@@ -4096,11 +4096,11 @@ unsafe extern "C" fn zend_abs_range(
     return true;
 }
 #[inline]
-unsafe extern "C" fn safe_shift_left(mut n: zend_long, mut s: zend_long) -> zend_long {
+extern "C" fn safe_shift_left(mut n: zend_long, mut s: zend_long) -> zend_long {
     return ((n as zend_ulong) << s as zend_ulong) as zend_long;
 }
 #[inline]
-unsafe extern "C" fn shift_left_overflows(mut n: zend_long, mut s: zend_long) -> bool {
+extern "C" fn shift_left_overflows(mut n: zend_long, mut s: zend_long) -> bool {
     let mut current_block_1: u64;
     if (s as zend_ulong
         >= (8 as ::core::ffi::c_int * 8 as ::core::ffi::c_int) as zend_ulong)
@@ -11110,7 +11110,7 @@ unsafe extern "C" fn zend_infer_ranges(
         _ => {}
     };
 }
-unsafe extern "C" fn get_ssa_alias_types(mut alias: zend_ssa_alias_kind) -> uint32_t {
+extern "C" fn get_ssa_alias_types(mut alias: zend_ssa_alias_kind) -> uint32_t {
     let mut current_block_3: u64;
     if alias as ::core::ffi::c_uint
         == HTTP_RESPONSE_HEADER_ALIAS as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -11496,7 +11496,7 @@ pub unsafe extern "C" fn zend_array_type_info(mut zv: *const zval) -> uint32_t {
     return tmp;
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_array_element_type(
+pub extern "C" fn zend_array_element_type(
     mut t1: uint32_t,
     mut op_type: uint8_t,
     mut write: ::core::ffi::c_int,
@@ -11736,7 +11736,7 @@ pub unsafe extern "C" fn zend_array_element_type(
     }
     return tmp;
 }
-unsafe extern "C" fn assign_dim_array_result_type(
+extern "C" fn assign_dim_array_result_type(
     mut arr_type: uint32_t,
     mut dim_type: uint32_t,
     mut value_type: uint32_t,
@@ -11936,7 +11936,7 @@ unsafe extern "C" fn assign_dim_array_result_type(
     tmp &= !MAY_BE_ARRAY_EMPTY as uint32_t;
     return tmp;
 }
-unsafe extern "C" fn assign_dim_result_type(
+extern "C" fn assign_dim_result_type(
     mut arr_type: uint32_t,
     mut dim_type: uint32_t,
     mut value_type: uint32_t,
@@ -12305,7 +12305,7 @@ unsafe extern "C" fn binary_op_result_type(
     }
     return tmp;
 }
-unsafe extern "C" fn zend_convert_type_declaration_mask(
+extern "C" fn zend_convert_type_declaration_mask(
     mut type_mask: uint32_t,
 ) -> uint32_t {
     let mut result_mask: uint32_t = type_mask & MAY_BE_ANY as uint32_t;

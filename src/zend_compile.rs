@@ -3188,7 +3188,7 @@ unsafe extern "C" fn zend_do_free(mut op1: *mut znode) {
         zval_ptr_dtor_nogc(&raw mut (*op1).u.constant);
     }
 }
-unsafe extern "C" fn zend_modifier_token_to_string(
+extern "C" fn zend_modifier_token_to_string(
     mut token: uint32_t,
 ) -> *const ::core::ffi::c_char {
     match token {
@@ -5738,7 +5738,7 @@ unsafe extern "C" fn zend_delayed_compile_end(mut offset: uint32_t) -> *mut zend
     compiler_globals.delayed_oplines_stack.top = offset as ::core::ffi::c_int;
     return opline;
 }
-unsafe extern "C" fn zend_ast_kind_is_short_circuited(mut ast_kind: zend_ast_kind) -> bool {
+extern "C" fn zend_ast_kind_is_short_circuited(mut ast_kind: zend_ast_kind) -> bool {
     match ast_kind as ::core::ffi::c_int {
         512 | 513 | 514 | 515 | 768 | 769 | 770 => return crate::zend_type_core::c_bool_is_true(1),
         _ => return crate::zend_type_core::c_bool_is_true(0),
@@ -10023,7 +10023,7 @@ unsafe extern "C" fn zend_try_compile_special_func(
         FAILURE as ::core::ffi::c_int
     }) as zend_result;
 }
-unsafe extern "C" fn zend_get_cstring_from_property_hook_kind(
+extern "C" fn zend_get_cstring_from_property_hook_kind(
     mut kind: zend_property_hook_kind,
 ) -> *const ::core::ffi::c_char {
     match kind as ::core::ffi::c_uint {
@@ -18355,7 +18355,7 @@ unsafe extern "C" fn zend_get_import_ht(mut type_0: uint32_t) -> *mut HashTable 
         }
     };
 }
-unsafe extern "C" fn zend_get_use_type_str(mut type_0: uint32_t) -> *mut ::core::ffi::c_char {
+extern "C" fn zend_get_use_type_str(mut type_0: uint32_t) -> *mut ::core::ffi::c_char {
     match type_0 {
         1 => {
             return b"\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
@@ -21845,7 +21845,7 @@ unsafe extern "C" fn zend_compile_magic_const(mut result: *mut znode, mut ast: *
     );
     (*opline).op1.num = ZEND_FETCH_CLASS_SELF as uint32_t;
 }
-unsafe extern "C" fn zend_is_allowed_in_const_expr(mut kind: zend_ast_kind) -> bool {
+extern "C" fn zend_is_allowed_in_const_expr(mut kind: zend_ast_kind) -> bool {
     return kind as ::core::ffi::c_int == ZEND_AST_ZVAL as ::core::ffi::c_int
         || kind as ::core::ffi::c_int == ZEND_AST_BINARY_OP as ::core::ffi::c_int
         || kind as ::core::ffi::c_int == ZEND_AST_GREATER as ::core::ffi::c_int

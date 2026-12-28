@@ -1156,7 +1156,7 @@ unsafe extern "C" fn zend_mm_mmap(mut size: size_t) -> *mut ::core::ffi::c_void 
     return ptr;
 }
 #[inline(always)]
-unsafe extern "C" fn zend_mm_bitset_nts(
+extern "C" fn zend_mm_bitset_nts(
     mut bitset: zend_mm_bitset,
 ) -> ::core::ffi::c_int {
     return (!bitset).trailing_zeros() as i32;
@@ -1826,14 +1826,14 @@ unsafe extern "C" fn zend_mm_free_large(
     zend_mm_free_pages(heap, chunk, page_num, pages_count);
 }
 #[inline(always)]
-unsafe extern "C" fn zend_mm_small_size_to_bit(
+extern "C" fn zend_mm_small_size_to_bit(
     mut size: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     return ((size as ::core::ffi::c_uint).leading_zeros() as i32
         ^ 0x1f as ::core::ffi::c_int) + 1 as ::core::ffi::c_int;
 }
 #[inline(always)]
-unsafe extern "C" fn zend_mm_small_size_to_bin(mut size: size_t) -> ::core::ffi::c_int {
+extern "C" fn zend_mm_small_size_to_bin(mut size: size_t) -> ::core::ffi::c_int {
     let mut t1: ::core::ffi::c_uint = 0;
     let mut t2: ::core::ffi::c_uint = 0;
     if size <= 64 as size_t {
@@ -1858,7 +1858,7 @@ unsafe extern "C" fn zend_mm_encode_free_slot(
         as *mut zend_mm_free_slot;
 }
 #[inline(always)]
-unsafe extern "C" fn zend_mm_decode_free_slot_key(
+extern "C" fn zend_mm_decode_free_slot_key(
     mut shadow_key: uintptr_t,
     mut slot: *mut zend_mm_free_slot,
 ) -> *mut zend_mm_free_slot {
@@ -4877,7 +4877,7 @@ pub unsafe extern "C" fn _safe_ferealloc(
     (*alloc_globals.mm_heap).fallible = __was_fallible;
     return __result;
 }
-unsafe extern "C" fn scale_by_percent(
+extern "C" fn scale_by_percent(
     mut value: size_t,
     mut percent: zend_long,
 ) -> size_t {

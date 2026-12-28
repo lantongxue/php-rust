@@ -1009,7 +1009,7 @@ unsafe extern "C" fn try_remove_var_def(
     return false;
 }
 #[inline(always)]
-unsafe extern "C" fn may_be_refcounted(mut type_0: uint32_t) -> bool {
+extern "C" fn may_be_refcounted(mut type_0: uint32_t) -> bool {
     return type_0
         & (MAY_BE_STRING | MAY_BE_ARRAY | MAY_BE_OBJECT | MAY_BE_RESOURCE | MAY_BE_REF)
             as uint32_t

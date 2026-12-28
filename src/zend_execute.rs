@@ -2207,7 +2207,7 @@ pub const ZEND_USER_OPCODE_ENTER: ::core::ffi::c_int = 3;
 pub const ZEND_USER_OPCODE_LEAVE: ::core::ffi::c_int = 4;
 pub const CACHE_SPECIAL: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn zend_get_bad_ptr() -> *mut ::core::ffi::c_void {
+extern "C" fn zend_get_bad_ptr() -> *mut ::core::ffi::c_void {
     unreachable!();
 }
 #[inline(always)]
@@ -2263,7 +2263,7 @@ pub const _TMP_CODE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const _VAR_CODE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const _UNUSED_CODE: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const _CV_CODE: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
-unsafe extern "C" fn zif_pass(
+extern "C" fn zif_pass(
     mut execute_data: *mut php_zend_layout::NominalExecuteData,
     mut return_value: *mut zval,
 ) {
@@ -2362,7 +2362,7 @@ pub unsafe extern "C" fn zend_get_compiled_variable_value(
         as *mut zval;
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_gcc_global_regs() -> bool {
+pub extern "C" fn zend_gcc_global_regs() -> bool {
     return crate::zend_type_core::c_bool_is_true(1);
 }
 #[inline(always)]
@@ -8041,7 +8041,7 @@ unsafe extern "C" fn promotes_to_array(mut val: *mut zval) -> bool {
             && zval_get_type(&raw mut (*(*val).value.ref_0).val) as ::core::ffi::c_int <= IS_FALSE;
 }
 #[inline(always)]
-unsafe extern "C" fn check_type_array_assignable(mut type_0: zend_type) -> bool {
+extern "C" fn check_type_array_assignable(mut type_0: zend_type) -> bool {
     if !crate::zend_type_core::type_mask_bit_set(type_0.type_mask, _ZEND_TYPE_MASK as uint32_t) {
         return crate::zend_type_core::c_bool_is_true(1);
     }
@@ -177749,11 +177749,11 @@ pub unsafe extern "C" fn zend_get_halt_op() -> *const zend_op {
     return &raw const hybrid_halt_op;
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_get_interrupt_op() -> *const zend_op {
+pub extern "C" fn zend_get_interrupt_op() -> *const zend_op {
     return ::core::ptr::null::<zend_op>();
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_vm_kind() -> ::core::ffi::c_int {
+pub extern "C" fn zend_vm_kind() -> ::core::ffi::c_int {
     return ZEND_VM_KIND;
 }
 unsafe extern "C" fn zend_vm_get_opcode_handler_idx(

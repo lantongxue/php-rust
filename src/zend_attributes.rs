@@ -1133,7 +1133,7 @@ pub unsafe extern "C" fn zim_SensitiveParameterValue___debugInfo(
     (*__z).value.arr = &raw const zend_empty_array as *mut zend_array as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY as uint32_t;
 }
-unsafe extern "C" fn attributes_sensitive_parameter_value_get_properties_for(
+extern "C" fn attributes_sensitive_parameter_value_get_properties_for(
     mut zobj: *mut zend_object,
     mut purpose: zend_prop_purpose,
 ) -> *mut HashTable {

@@ -40,7 +40,7 @@ pub unsafe extern "C" fn lxb_dom_document_owner(
     return (*(document as *mut lxb_dom_node_t)).owner_document;
 }
 
-pub unsafe extern "C" fn lxb_html_tag_is_void(mut tag_id: lxb_tag_id_t) -> bool {
+pub extern "C" fn lxb_html_tag_is_void(mut tag_id: lxb_tag_id_t) -> bool {
     match tag_id {
         18 | 23 | 32 | 40 | 55 | 100 | 105 | 106 | 115 | 124 | 168 | 190 | 196 => {
             return true_0 != 0;
@@ -106,7 +106,7 @@ pub unsafe extern "C" fn lexbor_str_size(mut str: *mut lexbor_str_t) -> size_t {
     return lexbor_mraw_data_size((*str).data as *mut ::core::ffi::c_void);
 }
 
-pub unsafe extern "C" fn lexbor_mem_align(mut size: size_t) -> size_t {
+pub extern "C" fn lexbor_mem_align(mut size: size_t) -> size_t {
     return if size.wrapping_rem(LEXBOR_MEM_ALIGN_STEP) != 0 as size_t {
         size.wrapping_add(
             LEXBOR_MEM_ALIGN_STEP.wrapping_sub(size.wrapping_rem(LEXBOR_MEM_ALIGN_STEP)),
