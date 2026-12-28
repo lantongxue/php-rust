@@ -4802,3 +4802,55 @@ forbid crate 15 个，crate 总数 93。
 转段，再转 safe 化叶子 crate 与 class_entry
 名义化；批次边界合并主线必要维护提交。
 standard offset 下一片 1480。php-test 不刷新。
+
+### 第 106 轮（2026-12-28，先去重）
+无合并：主线整轮仍 R630，无维护提交。
+剩余 >=3 副本族逐个试清：b1（f2cef336）
+max_align_t 3 处（gen 剥 // 注释修注释词
+泛型污染）+ st_mysqli_warning 3 处
+（next 改 *mut Self 破自环）；conf_method_st、
+_spl_filesystem_object、clusterFoldItem、
+_sdlType 均 E0391 环锚点恢复。b2（eae4fe49）
+_realpath_cache_bucket、_php_stream_xport_param
+（位域 impl 迁入 layout）、pdo_pgsql_stmt；
+lexbor 四型与 _xmlXPathContext 均环锚点。
+b3（1a1d9122）zlog_stream 11 处、
+_php_output_buffer 6 处（impl 迁入 layout）；
+dba_info、php_dom_obj_map_handler、RedisSock
+环锚点。b4（edc24a11）_zend_accel_hash、
+_zend_accel_hash_entry 各 7 处（gen 剥 /* */
+块注释）；_zend_extension、_php_hashcontext_object、
+_phpdbg_watch_collision 环锚点。b5（f60f13c1）
+pdo_mysql_db_handle 3 处（impl 迁入 layout）；
+fpm_child_s、_zend_fiber_context、
+_mbfl_convert_filter、UriMemoryManagerStruct、
+_pdo_dbh_t/_pdo_stmt_t、pdo_pgsql_db_handle、
+st_mysqlnd_debug 均环锚点。首跑失败如实保留：
+各批首验 E0391/E0116/E0204 逐个锚点/迁 impl
+后重验，未以重跑替换首跑记录。隧道多次断开，
+同步/日志拉回重试，核 VPS 树后才续验。
+验证：zend-type-core 单测 239、zend-layout 15、
+lexbor-layout 2、xml-layout 1；各批 oracle 冒烟
+逐字节一致；standard offset1480 29/11 跳、
+1520 25/15、1560 23/17、1600 34/6、
+1640 27/13，Rust 独有失败 0；
+php -m Rust 79 行差仅 oracle 缺 PECL。构建
+增量 8 秒至 213 秒、等锁 0；sccache 不开。
+VPS 剩 15G、target 2.9G。
+度量拆分（grep -raIo）：unsafe 本身
+90,406→90,406、extern "C" 87,384→87,384
+（先去重阶段预期持平）；去重 *mut
+415,514→415,426，副本 census >=3 由
+2,486/61 型降至 2,436/51 型（519x3 为
+handlers/zval/function 锚点；余下 48 型
+均为已登记环/锚点：mysqlnd st_* 18 型、
+lxb css/html、fiber/mbfl/fpm/extension/
+hashcontext/watch/pdo/uri/dom-map/dba/
+RedisSock/xmlXPath 等）。
+forbid crate 15 个，crate 总数 93。
+尚未真正纯 Rust，不假装已纯。
+下一步：去重剩余均为登记锚点/环，下一轮
+登记确认后标记转段，转 safe 化叶子 crate
+与 class_entry 名义化（解 handlers 锚点）；
+批次边界合并主线必要维护提交。
+standard offset 下一片 1680。php-test 不刷新。
