@@ -371,39 +371,18 @@ pub unsafe extern "C" fn lxb_html_encoding_prescan(
         lxb_html_encoding_name_t,
     >();
     len = end.offset_from(data) as ::core::ffi::c_long as size_t;
-    if len >= 6 as size_t {
-        if *data.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-            == 0x3c as ::core::ffi::c_int
-            && *data.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                == 0 as ::core::ffi::c_int
-            && *data.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                == 0x3f as ::core::ffi::c_int
-            && *data.offset(3 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                == 0 as ::core::ffi::c_int
-            && *data.offset(4 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                == 0x78 as ::core::ffi::c_int
-            && *data.offset(5 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                == 0 as ::core::ffi::c_int
-        {
+    match crate::lexbor_html_core::utf16_xml_sniff(
+        ::core::slice::from_raw_parts(data, len),
+    ) {
+        1 => {
             *out_length = lxb_html_encoding_utf_16le.length;
             return lxb_html_encoding_utf_16le.data;
         }
-        if *data.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-            == 0 as ::core::ffi::c_int
-            && *data.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                == 0x3c as ::core::ffi::c_int
-            && *data.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                == 0 as ::core::ffi::c_int
-            && *data.offset(3 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                == 0x3f as ::core::ffi::c_int
-            && *data.offset(4 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                == 0 as ::core::ffi::c_int
-            && *data.offset(5 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                == 0x78 as ::core::ffi::c_int
-        {
+        2 => {
             *out_length = lxb_html_encoding_utf_16be.length;
             return lxb_html_encoding_utf_16be.data;
         }
+        _ => {}
     }
     status = lxb_html_encoding_determine(em, data, end);
     if !(status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t) {
@@ -498,29 +477,13 @@ pub unsafe extern "C" fn lxb_html_encoding_determine(
                 if data.offset(3 as ::core::ffi::c_int as isize) > end {
                     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
                 }
-                if !((*data as ::core::ffi::c_int - 0x41 as ::core::ffi::c_int)
-                    as ::core::ffi::c_uint
-                    <= (0x5a as ::core::ffi::c_int - 0x41 as ::core::ffi::c_int)
-                        as ::core::ffi::c_uint
-                    || (*data as ::core::ffi::c_int - 0x61 as ::core::ffi::c_int)
-                        as ::core::ffi::c_uint
-                        <= (0x7a as ::core::ffi::c_int - 0x61 as ::core::ffi::c_int)
-                            as ::core::ffi::c_uint)
-                {
+                if !crate::lexbor_html_core::is_ascii_alpha(*data) {
                     data = lxb_html_encoding_tag_end(data, end);
                     continue;
                 }
             }
             _ => {
-                if (*data as ::core::ffi::c_int - 0x41 as ::core::ffi::c_int)
-                    as ::core::ffi::c_uint
-                    > (0x5a as ::core::ffi::c_int - 0x41 as ::core::ffi::c_int)
-                        as ::core::ffi::c_uint
-                    && (*data as ::core::ffi::c_int - 0x61 as ::core::ffi::c_int)
-                        as ::core::ffi::c_uint
-                        > (0x7a as ::core::ffi::c_int - 0x61 as ::core::ffi::c_int)
-                            as ::core::ffi::c_uint
-                {
+                if !crate::lexbor_html_core::is_ascii_alpha(*data) {
                     continue;
                 }
                 if data.offset(6 as ::core::ffi::c_int as isize) > end {
