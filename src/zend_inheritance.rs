@@ -822,10 +822,8 @@ pub const Z_TYPE_FLAGS_MASK: ::core::ffi::c_int = 0xff00 as ::core::ffi::c_int;
 pub const GC_TYPE_MASK: ::core::ffi::c_int = 0xf as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zval_gc_type(mut gc_type_info: uint32_t) -> uint8_t {
-    return (gc_type_info & GC_TYPE_MASK as uint32_t) as uint8_t;
-}
+use php_zend_helpers::zval_gc_type;
+
 use php_zend_helpers::zval_gc_flags;
 
 pub const GC_PROTECTED: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int;
@@ -1020,14 +1018,8 @@ unsafe extern "C" fn zend_get_object_type_uc(
     return zend_get_object_type_case(ce, true_0 != 0);
 }
 pub const ZEND_MM_ALIGNMENT_MASK: size_t = !ZEND_MM_ALIGNMENT.wrapping_sub(1 as size_t);
-#[inline(always)]
-unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
-    return if crate::zend_type_core::value_is_nonzero((*s).h) {
-        (*s).h
-    } else {
-        zend_string_hash_func(s)
-    };
-}
+use php_zend_helpers::zend_string_hash_val;
+
 use php_zend_helpers::zend_string_addref;
 
 use php_zend_helpers::zend_string_copy;
@@ -1046,33 +1038,12 @@ pub const HASH_FLAG_STATIC_KEYS: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int;
 use php_zend_helpers::zend_hash_exists;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_index_exists(mut ht: *const HashTable, mut h: zend_ulong) -> bool {
-    return !zend_hash_index_find(ht, h).is_null();
-}
+use php_zend_helpers::zend_hash_index_exists;
+
 use php_zend_helpers::zend_hash_num_elements;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_add_ptr(
-    mut ht: *mut HashTable,
-    mut key: *mut zend_string,
-    mut pData: *mut ::core::ffi::c_void,
-) -> *mut ::core::ffi::c_void {
-    let mut tmp: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    tmp.value.ptr = pData;
-    tmp.u1.type_info = IS_PTR as uint32_t;
-    zv = zend_hash_add(ht, key, &raw mut tmp);
-    if crate::zend_type_core::ptr_is_present(zv.is_null()) {
-        return (*zv).value.ptr;
-    } else {
-        return NULL;
-    };
-}
+use php_zend_helpers::zend_hash_add_ptr;
+
 #[inline(always)]
 unsafe extern "C" fn zend_hash_add_new_ptr(
     mut ht: *mut HashTable,
@@ -1094,23 +1065,8 @@ unsafe extern "C" fn zend_hash_add_new_ptr(
         return NULL;
     };
 }
-#[inline(always)]
-unsafe extern "C" fn zend_hash_update_ptr(
-    mut ht: *mut HashTable,
-    mut key: *mut zend_string,
-    mut pData: *mut ::core::ffi::c_void,
-) -> *mut ::core::ffi::c_void {
-    let mut tmp: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    tmp.value.ptr = pData;
-    tmp.u1.type_info = IS_PTR as uint32_t;
-    zv = zend_hash_update(ht, key, &raw mut tmp);
-    return (*zv).value.ptr;
-}
+use php_zend_helpers::zend_hash_update_ptr;
+
 #[inline(always)]
 unsafe extern "C" fn zend_hash_index_add_new_ptr(
     mut ht: *mut HashTable,
@@ -1150,19 +1106,8 @@ unsafe extern "C" fn zend_hash_next_index_insert_ptr(
 }
 use php_zend_helpers::zend_hash_find_ptr;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_index_find_ptr(
-    mut ht: *const HashTable,
-    mut h: zend_ulong,
-) -> *mut ::core::ffi::c_void {
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    zv = zend_hash_index_find(ht, h);
-    if crate::zend_type_core::ptr_is_present(zv.is_null()) {
-        return (*zv).value.ptr;
-    } else {
-        return NULL;
-    };
-}
+use php_zend_helpers::zend_hash_index_find_ptr;
+
 #[inline(always)]
 unsafe extern "C" fn _zend_hash_append_ptr_ex(
     mut ht: *mut HashTable,
@@ -12199,27 +12144,14 @@ use php_zend_helpers::smart_str_fappendl_ex;
 
 use php_zend_helpers::smart_str_appendl_ex;
 
-#[inline(always)]
-unsafe extern "C" fn smart_str_append_ex(
-    mut dest: *mut smart_str,
-    mut src: *const zend_string,
-    mut persistent: bool,
-) {
-    smart_str_appendl_ex(
-        dest,
-        &raw const (*src).val as *const ::core::ffi::c_char,
-        (*src).len,
-        persistent,
-    );
-}
+use php_zend_helpers::smart_str_append_ex;
+
 use php_zend_helpers::smart_str_appendl;
 
 use php_zend_helpers::smart_str_appends;
 
-#[inline(always)]
-unsafe extern "C" fn smart_str_append(mut dest: *mut smart_str, mut src: *const zend_string) {
-    smart_str_append_ex(dest, src, false_0 != 0);
-}
+use php_zend_helpers::smart_str_append;
+
 use php_zend_helpers::smart_str_appendc;
 
 pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;

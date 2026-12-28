@@ -528,10 +528,8 @@ use php_zend_helpers::zend_gc_addref;
 
 use php_zend_helpers::zend_gc_delref;
 
-#[inline(always)]
-unsafe extern "C" fn zval_refcount_p(mut pz: *const zval) -> uint32_t {
-    return zend_gc_refcount(&raw mut (*(*pz).value.counted).gc);
-}
+use php_zend_helpers::zval_refcount_p;
+
 use php_zend_helpers::zval_delref_p;
 
 pub const ZEND_ACC_FINAL: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
@@ -1917,26 +1915,10 @@ use php_zend_helpers::smart_str_0;
 
 use php_zend_helpers::smart_str_trim_to_size_ex;
 
-#[inline(always)]
-unsafe extern "C" fn smart_str_extract_ex(
-    mut str: *mut smart_str,
-    mut persistent: bool,
-) -> *mut zend_string {
-    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
-        let mut res: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-        smart_str_0(str);
-        smart_str_trim_to_size_ex(str, persistent);
-        res = (*str).s;
-        (*str).s = ::core::ptr::null_mut::<zend_string>();
-        return res;
-    } else {
-        return zend_empty_string as *mut zend_string
-    };
-}
-#[inline(always)]
-unsafe extern "C" fn smart_str_extract(mut dest: *mut smart_str) -> *mut zend_string {
-    return smart_str_extract_ex(dest, false_0 != 0);
-}
+use php_zend_helpers::smart_str_extract_ex;
+
+use php_zend_helpers::smart_str_extract;
+
 pub const MSG_NOERROR: ::core::ffi::c_int = 0o10000 as ::core::ffi::c_int;
 pub const MSG_EXCEPT: ::core::ffi::c_int = 0o20000 as ::core::ffi::c_int;
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

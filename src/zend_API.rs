@@ -1309,85 +1309,14 @@ use php_zend_helpers::zend_parse_arg_string;
 
 use php_zend_helpers::zend_parse_arg_path_str;
 
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_path(
-    mut arg: *mut zval,
-    mut dest: *mut *mut ::core::ffi::c_char,
-    mut dest_len: *mut size_t,
-    mut check_null: bool,
-    mut arg_num: uint32_t,
-) -> bool {
-    let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if !zend_parse_arg_path_str(arg, &raw mut str, check_null, arg_num) {
-        return false;
-    }
-    if crate::zend_type_core::parse_arg_string_is_null(check_null, crate::zend_type_core::ptr_is_absent(str.is_null())) {
-        *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
-        *dest_len = 0 as size_t;
-    } else {
-        *dest = &raw mut (*str).val as *mut ::core::ffi::c_char;
-        *dest_len = (*str).len;
-    }
-    return true;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_array(
-    mut arg: *mut zval,
-    mut dest: *mut *mut zval,
-    mut check_null: bool,
-    mut or_object: bool,
-) -> bool {
-    // pure-Rust line: fast dispatch in forbid zend_type_core.
-    match crate::zend_type_core::parse_arg_array_decision(
-        zval_get_type(arg) as ::core::ffi::c_int,
-        check_null,
-        or_object,
-    ) {
-        crate::zend_type_core::ParseContainerDecision::Direct => {
-            *dest = arg;
-        }
-        crate::zend_type_core::ParseContainerDecision::Null => {
-            *dest = ::core::ptr::null_mut::<zval>();
-        }
-        _ => {
-            return false;
-        }
-    }
-    return true;
-}
+use php_zend_helpers::zend_parse_arg_path;
+
+use php_zend_helpers::zend_parse_arg_array;
+
 use php_zend_helpers::zend_parse_arg_array_ht;
 
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_object(
-    mut arg: *mut zval,
-    mut dest: *mut *mut zval,
-    mut ce: *mut zend_class_entry,
-    mut check_null: bool,
-) -> bool {
-    // pure-Rust line: fast dispatch in forbid zend_type_core;
-    // instanceof evaluated only for objects with a class.
-    let instanceof_ok = zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int
-        && crate::zend_type_core::ptr_is_present(ce.is_null())
-        && instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
-            != 0 as ::core::ffi::c_int;
-    match crate::zend_type_core::parse_arg_object_decision(
-        zval_get_type(arg) as ::core::ffi::c_int,
-        check_null,
-        crate::zend_type_core::ptr_is_absent(ce.is_null()),
-        instanceof_ok,
-    ) {
-        crate::zend_type_core::ParseContainerDecision::Direct => {
-            *dest = arg;
-        }
-        crate::zend_type_core::ParseContainerDecision::Null => {
-            *dest = ::core::ptr::null_mut::<zval>();
-        }
-        _ => {
-            return false;
-        }
-    }
-    return true;
-}
+use php_zend_helpers::zend_parse_arg_object;
+
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_resource(
     mut arg: *mut zval,
@@ -1414,14 +1343,8 @@ unsafe extern "C" fn zend_parse_arg_resource(
 use php_zend_helpers::zend_parse_arg_zval_deref;
 
 pub const ZEND_MM_ALIGNMENT_MASK: size_t = !ZEND_MM_ALIGNMENT.wrapping_sub(1 as size_t);
-#[inline(always)]
-unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
-    return if crate::zend_type_core::value_is_nonzero((*s).h) {
-        (*s).h
-    } else {
-        zend_string_hash_func(s)
-    };
-}
+use php_zend_helpers::zend_string_hash_val;
+
 use php_zend_helpers::zend_string_addref;
 
 use php_zend_helpers::zend_string_falloc;
@@ -1488,44 +1411,10 @@ unsafe extern "C" fn zend_symtable_str_update(
         return zend_hash_str_update(ht, str, len, pData);
     };
 }
-#[inline(always)]
-unsafe extern "C" fn zend_hash_add_ptr(
-    mut ht: *mut HashTable,
-    mut key: *mut zend_string,
-    mut pData: *mut ::core::ffi::c_void,
-) -> *mut ::core::ffi::c_void {
-    let mut tmp: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    tmp.value.ptr = pData;
-    tmp.u1.type_info = IS_PTR as uint32_t;
-    zv = zend_hash_add(ht, key, &raw mut tmp);
-    if crate::zend_type_core::ptr_is_present(zv.is_null()) {
-        return (*zv).value.ptr;
-    } else {
-        return NULL;
-    };
-}
-#[inline(always)]
-unsafe extern "C" fn zend_hash_update_ptr(
-    mut ht: *mut HashTable,
-    mut key: *mut zend_string,
-    mut pData: *mut ::core::ffi::c_void,
-) -> *mut ::core::ffi::c_void {
-    let mut tmp: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    tmp.value.ptr = pData;
-    tmp.u1.type_info = IS_PTR as uint32_t;
-    zv = zend_hash_update(ht, key, &raw mut tmp);
-    return (*zv).value.ptr;
-}
+use php_zend_helpers::zend_hash_add_ptr;
+
+use php_zend_helpers::zend_hash_update_ptr;
+
 use php_zend_helpers::zend_hash_find_ptr;
 
 use php_zend_helpers::zend_hash_str_find_ptr;

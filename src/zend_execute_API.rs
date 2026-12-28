@@ -836,10 +836,8 @@ pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const GC_TYPE_MASK: ::core::ffi::c_int = 0xf as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zval_gc_type(mut gc_type_info: uint32_t) -> uint8_t {
-    return (gc_type_info & GC_TYPE_MASK as uint32_t) as uint8_t;
-}
+use php_zend_helpers::zval_gc_type;
+
 use php_zend_helpers::zval_gc_flags;
 
 pub const GC_NOT_COLLECTABLE: ::core::ffi::c_int =
@@ -878,10 +876,8 @@ use php_zend_helpers::zend_gc_addref;
 
 use php_zend_helpers::zend_gc_delref;
 
-#[inline(always)]
-unsafe extern "C" fn zval_refcount_p(mut pz: *const zval) -> uint32_t {
-    return zend_gc_refcount(&raw mut (*(*pz).value.counted).gc);
-}
+use php_zend_helpers::zval_refcount_p;
+
 use php_zend_helpers::zval_addref_p;
 
 use php_zend_helpers::zval_delref_p;
@@ -1090,14 +1086,8 @@ unsafe extern "C" fn zend_call_known_instance_method(
         ::core::ptr::null_mut::<HashTable>(),
     );
 }
-#[inline(always)]
-unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
-    return if crate::zend_type_core::value_is_nonzero((*s).h) {
-        (*s).h
-    } else {
-        zend_string_hash_func(s)
-    };
-}
+use php_zend_helpers::zend_string_hash_val;
+
 use php_zend_helpers::zend_string_addref;
 
 use php_zend_helpers::zend_string_falloc;
@@ -1315,18 +1305,8 @@ pub const ZEND_HASH_APPLY_REMOVE: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 use php_zend_helpers::zend_hash_num_elements;
 
-#[inline(always)]
-unsafe extern "C" fn zend_array_release(mut array: *mut zend_array) {
-    if crate::zend_type_core::array_release_applies(
-        zval_gc_flags((*array).gc.u.type_info),
-    ) {
-        if crate::zend_type_core::object_release_destroy(
-            zend_gc_delref(&raw mut (*array).gc),
-        ) {
-            zend_array_destroy(array as *mut HashTable);
-        }
-    }
-}
+use php_zend_helpers::zend_array_release;
+
 #[inline(always)]
 unsafe extern "C" fn zend_hash_release(mut array: *mut zend_array) {
     if crate::zend_type_core::array_release_applies(

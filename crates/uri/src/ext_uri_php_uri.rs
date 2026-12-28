@@ -715,57 +715,12 @@ use php_zend_helpers::zend_parse_arg_str_ex;
 
 use php_zend_helpers::zend_parse_arg_str;
 
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_array(
-    mut arg: *mut zval,
-    mut dest: *mut *mut zval,
-    mut check_null: bool,
-    mut or_object: bool,
-) -> bool {
-    if (zval_get_type(arg) as ::core::ffi::c_int == 7 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-        || php_zend_type_core::value_is_nonzero(or_object as ::core::ffi::c_int)
-            && (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-    {
-        *dest = arg;
-    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-    {
-        *dest = ::core::ptr::null_mut::<zval>();
-    } else {
-        return false;
-    }
-    return true;
-}
+use php_zend_helpers::zend_parse_arg_array;
+
 use php_zend_helpers::zend_parse_arg_array_ht;
 
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_object(
-    mut arg: *mut zval,
-    mut dest: *mut *mut zval,
-    mut ce: *mut zend_class_entry,
-    mut check_null: bool,
-) -> bool {
-    if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-        && (php_zend_type_core::ptr_is_absent(ce.is_null())
-            || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
-                != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
-                as ::core::ffi::c_long
-                != 0)
-    {
-        *dest = arg;
-    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-    {
-        *dest = ::core::ptr::null_mut::<zval>();
-    } else {
-        return false;
-    }
-    return true;
-}
+use php_zend_helpers::zend_parse_arg_object;
+
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_obj(
     mut arg: *const zval,
@@ -814,27 +769,8 @@ pub const HASH_FLAG_PACKED: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
 use php_zend_helpers::zend_hash_num_elements;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_add_ptr(
-    mut ht: *mut HashTable,
-    mut key: *mut zend_string,
-    mut pData: *mut ::core::ffi::c_void,
-) -> *mut ::core::ffi::c_void {
-    let mut tmp: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    tmp.value.ptr = pData;
-    tmp.u1.type_info = IS_PTR as uint32_t;
-    zv = zend_hash_add(ht, key, &raw mut tmp);
-    if php_zend_type_core::ptr_is_present(zv.is_null()) {
-        return (*zv).value.ptr;
-    } else {
-        return NULL;
-    };
-}
+use php_zend_helpers::zend_hash_add_ptr;
+
 use php_zend_helpers::zend_hash_find_ptr;
 
 use php_zend_helpers::zend_hash_str_find_ptr;

@@ -1345,10 +1345,8 @@ pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const GC_TYPE_MASK: ::core::ffi::c_int = 0xf as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zval_gc_type(mut gc_type_info: uint32_t) -> uint8_t {
-    return (gc_type_info & GC_TYPE_MASK as uint32_t) as uint8_t;
-}
+use php_zend_helpers::zval_gc_type;
+
 use php_zend_helpers::zval_gc_flags;
 
 pub const GC_NOT_COLLECTABLE: ::core::ffi::c_int =
@@ -23714,27 +23712,8 @@ unsafe extern "C" fn zend_symtable_find(
         return zend_hash_find(ht, key);
     };
 }
-#[inline(always)]
-unsafe extern "C" fn zend_hash_add_ptr(
-    mut ht: *mut HashTable,
-    mut key: *mut zend_string,
-    mut pData: *mut ::core::ffi::c_void,
-) -> *mut ::core::ffi::c_void {
-    let mut tmp: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    tmp.value.ptr = pData;
-    tmp.u1.type_info = IS_PTR as uint32_t;
-    zv = zend_hash_add(ht, key, &raw mut tmp);
-    if crate::zend_type_core::ptr_is_present(zv.is_null()) {
-        return (*zv).value.ptr;
-    } else {
-        return NULL_0;
-    };
-}
+use php_zend_helpers::zend_hash_add_ptr;
+
 #[inline(always)]
 unsafe extern "C" fn zend_hash_add_mem(
     mut ht: *mut HashTable,
@@ -23956,19 +23935,8 @@ use php_zend_helpers::zend_hash_find_ptr;
 
 use php_zend_helpers::zend_hash_str_find_ptr;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_index_find_ptr(
-    mut ht: *const HashTable,
-    mut h: zend_ulong,
-) -> *mut ::core::ffi::c_void {
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    zv = zend_hash_index_find(ht, h);
-    if crate::zend_type_core::ptr_is_present(zv.is_null()) {
-        return (*zv).value.ptr;
-    } else {
-        return NULL_0;
-    };
-}
+use php_zend_helpers::zend_hash_index_find_ptr;
+
 #[inline(always)]
 unsafe extern "C" fn zend_dval_to_lval_silent(mut d: ::core::ffi::c_double) -> zend_long {
     // pure-Rust line: logic in forbid php-zend-numeric-core.
@@ -24037,24 +24005,10 @@ unsafe extern "C" fn zend_strnlen(mut s: *const ::core::ffi::c_char, mut maxlen:
 }
 use php_zend_helpers::zval_get_long;
 
-#[inline(always)]
-unsafe extern "C" fn zval_get_double(mut op: *const zval) -> ::core::ffi::c_double {
-    return if (zval_get_type(op) as ::core::ffi::c_int == 5 as ::core::ffi::c_int)
-    {
-        (*op).value.dval
-    } else {
-        zval_get_double_func(op)
-    };
-}
-#[inline(always)]
-unsafe extern "C" fn zval_get_string(mut op: *mut zval) -> *mut zend_string {
-    return if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-    {
-        zend_string_copy((*op).value.str_0 as *mut zend_string) as *mut zend_string
-    } else {
-        zval_get_string_func(op)
-    };
-}
+use php_zend_helpers::zval_get_double;
+
+use php_zend_helpers::zval_get_string;
+
 use php_zend_helpers::zend_tmp_string_release;
 
 #[inline(always)]
@@ -24120,14 +24074,8 @@ unsafe extern "C" fn zend_vm_calc_used_stack(
     }
     return (used_stack as usize).wrapping_mul(::core::mem::size_of::<zval>() as usize) as uint32_t;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
-    return if crate::zend_type_core::value_is_nonzero((*s).h) {
-        (*s).h
-    } else {
-        zend_string_hash_func(s)
-    };
-}
+use php_zend_helpers::zend_string_hash_val;
+
 use php_zend_helpers::zend_string_forget_hash_val;
 
 use php_zend_helpers::zend_string_addref;

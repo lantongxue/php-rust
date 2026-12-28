@@ -735,24 +735,10 @@ unsafe extern "C" fn is_numeric_string(
 }
 use php_zend_helpers::zval_get_long;
 
-#[inline(always)]
-unsafe extern "C" fn zval_get_double(mut op: *const zval) -> ::core::ffi::c_double {
-    return if (zval_get_type(op) as ::core::ffi::c_int == 5 as ::core::ffi::c_int)
-    {
-        (*op).value.dval
-    } else {
-        zval_get_double_func(op)
-    };
-}
-#[inline(always)]
-unsafe extern "C" fn zval_get_string(mut op: *mut zval) -> *mut zend_string {
-    return if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-    {
-        zend_string_copy((*op).value.str_0 as *mut zend_string) as *mut zend_string
-    } else {
-        zval_get_string_func(op)
-    };
-}
+use php_zend_helpers::zval_get_double;
+
+use php_zend_helpers::zval_get_string;
+
 #[no_mangle]
 pub unsafe extern "C" fn zif_gettype(
     mut execute_data: *mut zend_execute_data,

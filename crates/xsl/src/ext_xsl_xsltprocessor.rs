@@ -1267,15 +1267,8 @@ use php_zend_helpers::zend_string_alloc;
 
 use php_zend_helpers::zend_string_safe_falloc;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_safe_alloc(
-    mut n: size_t,
-    mut m: size_t,
-    mut l: size_t,
-    mut persistent: bool,
-) -> *mut zend_string {
-    return zend_string_safe_falloc(n, m, l, persistent, false_0 != 0);
-}
+use php_zend_helpers::zend_string_safe_alloc;
+
 use php_zend_helpers::zend_string_init;
 
 use php_zend_helpers::zend_string_copy;
@@ -1290,18 +1283,8 @@ pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 2 as ::core::ffi::c_int;
 use php_zend_helpers::instanceof_function;
 
-#[inline(always)]
-unsafe extern "C" fn zval_try_get_string(mut op: *mut zval) -> *mut zend_string {
-    if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-    {
-        let mut ret: *mut zend_string = zend_string_copy(
-            (*op).value.str_0 as *mut zend_string,
-        ) as *mut zend_string;
-        return ret;
-    } else {
-        return zval_try_get_string_func(op)
-    };
-}
+use php_zend_helpers::zval_try_get_string;
+
 use php_zend_helpers::zend_object_release;
 
 pub const XSL_SECPREF_NONE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

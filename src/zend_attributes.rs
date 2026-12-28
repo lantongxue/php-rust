@@ -593,10 +593,8 @@ pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const GC_TYPE_MASK: ::core::ffi::c_int = 0xf as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zval_gc_type(mut gc_type_info: uint32_t) -> uint8_t {
-    return (gc_type_info & GC_TYPE_MASK as uint32_t) as uint8_t;
-}
+use php_zend_helpers::zval_gc_type;
+
 use php_zend_helpers::zval_gc_flags;
 
 pub const GC_NOT_COLLECTABLE: ::core::ffi::c_int =
@@ -719,23 +717,8 @@ use php_zend_helpers::zend_string_equals;
 
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_hash_update_ptr(
-    mut ht: *mut HashTable,
-    mut key: *mut zend_string,
-    mut pData: *mut ::core::ffi::c_void,
-) -> *mut ::core::ffi::c_void {
-    let mut tmp: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    tmp.value.ptr = pData;
-    tmp.u1.type_info = IS_PTR as uint32_t;
-    zv = zend_hash_update(ht, key, &raw mut tmp);
-    return (*zv).value.ptr;
-}
+use php_zend_helpers::zend_hash_update_ptr;
+
 #[inline(always)]
 unsafe extern "C" fn zend_hash_next_index_insert_ptr(
     mut ht: *mut HashTable,
@@ -4860,26 +4843,10 @@ unsafe extern "C" fn smart_str_get_len(mut str: *mut smart_str) -> size_t {
 }
 use php_zend_helpers::smart_str_trim_to_size_ex;
 
-#[inline(always)]
-unsafe extern "C" fn smart_str_extract_ex(
-    mut str: *mut smart_str,
-    mut persistent: bool,
-) -> *mut zend_string {
-    if crate::zend_type_core::ptr_is_present((*str).s.is_null()) {
-        let mut res: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-        smart_str_0(str);
-        smart_str_trim_to_size_ex(str, persistent);
-        res = (*str).s;
-        (*str).s = ::core::ptr::null_mut::<zend_string>();
-        return res;
-    } else {
-        return zend_empty_string as *mut zend_string;
-    };
-}
-#[inline(always)]
-unsafe extern "C" fn smart_str_extract(mut dest: *mut smart_str) -> *mut zend_string {
-    return smart_str_extract_ex(dest, false_0 != 0);
-}
+use php_zend_helpers::smart_str_extract_ex;
+
+use php_zend_helpers::smart_str_extract;
+
 use php_zend_helpers::smart_str_fappendl_ex;
 
 use php_zend_helpers::smart_str_appendl_ex;
