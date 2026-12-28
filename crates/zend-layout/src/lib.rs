@@ -22705,3 +22705,18 @@ pub type FuncMysqlndLocalInfileEnd = Option<unsafe extern "C" fn(*mut core::ffi:
 pub type FuncMysqlndLocalInfileError = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *mut core::ffi::c_char, core::ffi::c_uint,) -> core::ffi::c_int>;
 pub type FuncMysqlndLocalInfileRead = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *mut core::ffi::c_uchar, core::ffi::c_uint,) -> core::ffi::c_int>;
 pub type FuncMysqlndLocalInfileInit = Option<unsafe extern "C" fn(*mut *mut core::ffi::c_void, *const core::ffi::c_char,) -> core::ffi::c_int>;
+
+/// Fn-typedef nominal cluster (round 109): duplicated
+/// callback typedefs, anchored types as parameters.
+pub type ZendObjectGetPropertiesForT<ZendObject, ZendArray> = Option<unsafe extern "C" fn(*mut ZendObject, core::ffi::c_uint) -> *mut ZendArray>;
+pub type ZendObjectCompareT<Zval> = Option<unsafe extern "C" fn(*mut Zval, *mut Zval) -> core::ffi::c_int>;
+pub type ZendObjectDoOperationT<Zval> = Option<unsafe extern "C" fn(u8, *mut Zval, *mut Zval, *mut Zval) -> core::ffi::c_int>;
+pub type ZendObjectGetDebugInfoT<ZendObject, HashTable> = Option<unsafe extern "C" fn(*mut ZendObject, *mut core::ffi::c_int) -> *mut HashTable>;
+pub type ZendObjectCountElementsT<ZendObject> = Option<unsafe extern "C" fn(*mut ZendObject, *mut i64) -> core::ffi::c_int>;
+pub type ZendObjectCastT<ZendObject, Zval> = Option<unsafe extern "C" fn(*mut ZendObject, *mut Zval, core::ffi::c_int) -> core::ffi::c_int>;
+pub type ZendObjectGetClassNameT<ZendObject, ZendString> = Option<unsafe extern "C" fn(*const ZendObject) -> *mut ZendString>;
+pub type ZendObjectGetConstructorT<ZendObject, ZendFunction> = Option<unsafe extern "C" fn(*mut ZendObject) -> *mut ZendFunction>;
+pub type ZendObjectGetPropertiesT<ZendObject, HashTable> = Option<unsafe extern "C" fn(*mut ZendObject) -> *mut HashTable>;
+pub type ZendObjectUnsetDimensionT<ZendObject, Zval> = Option<unsafe extern "C" fn(*mut ZendObject, *mut Zval) -> ()>;
+pub type ZendObjectWriteDimensionT<ZendObject, Zval> = Option<unsafe extern "C" fn(*mut ZendObject, *mut Zval, *mut Zval) -> ()>;
+pub type ZendObjectCloneObjT<ZendObject> = Option<unsafe extern "C" fn(*mut ZendObject) -> *mut ZendObject>;
