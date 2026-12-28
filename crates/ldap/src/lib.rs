@@ -9,3 +9,4 @@
 //! stay small.
 
 pub mod ext_ldap_ldap;
+pub mod ldap_core;

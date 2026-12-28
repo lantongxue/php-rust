@@ -9378,95 +9378,19 @@ unsafe fn php_ldap_do_escape(
     mut valuelen: size_t,
     mut flags: zend_long,
 ) -> *mut zend_string {
-    let mut hex: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"0123456789abcdef\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-    let mut i: size_t = 0;
-    let mut p: size_t = 0 as size_t;
-    let mut len: size_t = 0 as size_t;
-    let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    i = 0 as size_t;
-    while i < valuelen {
-        let mut addend: size_t = (if *map
-            .offset(*value.offset(i as isize) as ::core::ffi::c_uchar as isize)
-            as ::core::ffi::c_int != 0
-        {
-            3 as ::core::ffi::c_int
-        } else {
-            1 as ::core::ffi::c_int
-        }) as size_t;
-        if len > ZSTR_MAX_LEN.wrapping_sub(addend) {
-            return ::core::ptr::null_mut::<zend_string>();
-        }
-        len = len.wrapping_add(addend);
-        i = i.wrapping_add(1);
-    }
-    if php_zend_type_core::flags_any_set(flags, PHP_LDAP_ESCAPE_DN as zend_long)
-        && *value.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-            == ' ' as i32
-    {
-        if len > ZSTR_MAX_LEN.wrapping_sub(2 as size_t) {
-            return ::core::ptr::null_mut::<zend_string>();
-        }
-        len = len.wrapping_add(2 as size_t);
-    }
-    if php_zend_type_core::flags_any_set(flags, PHP_LDAP_ESCAPE_DN as zend_long)
-        && (valuelen > 1 as size_t
-            && *value.offset(valuelen.wrapping_sub(1 as size_t) as isize)
-                as ::core::ffi::c_int == ' ' as i32)
-    {
-        if len > ZSTR_MAX_LEN.wrapping_sub(2 as size_t) {
-            return ::core::ptr::null_mut::<zend_string>();
-        }
-        len = len.wrapping_add(2 as size_t);
-    }
-    ret = zend_string_alloc(len, false) as *mut zend_string;
-    i = 0 as size_t;
-    while i < valuelen {
-        let mut v: ::core::ffi::c_uchar = *value.offset(i as isize)
-            as ::core::ffi::c_uchar;
-        if php_zend_type_core::value_is_nonzero(*map.offset(v as isize) as ::core::ffi::c_int)
-            || php_zend_type_core::flags_any_set(flags, PHP_LDAP_ESCAPE_DN as zend_long)
-                && (php_zend_type_core::value_is_zero(i) || i.wrapping_add(1 as size_t) == valuelen)
-                && v as ::core::ffi::c_int == ' ' as i32
-        {
-            let fresh12 = p;
-            p = p.wrapping_add(1);
-            *(&raw mut (*ret).val as *mut ::core::ffi::c_char)
-                .offset(fresh12 as isize) = '\\' as i32 as ::core::ffi::c_char;
-            let fresh13 = p;
-            p = p.wrapping_add(1);
-            *(&raw mut (*ret).val as *mut ::core::ffi::c_char)
-                .offset(fresh13 as isize) = hex[(v as ::core::ffi::c_int
-                >> 4 as ::core::ffi::c_int) as usize];
-            let fresh14 = p;
-            p = p.wrapping_add(1);
-            *(&raw mut (*ret).val as *mut ::core::ffi::c_char)
-                .offset(fresh14 as isize) = hex[(v as ::core::ffi::c_int
-                & 0xf as ::core::ffi::c_int) as usize];
-        } else {
-            let fresh15 = p;
-            p = p.wrapping_add(1);
-            *(&raw mut (*ret).val as *mut ::core::ffi::c_char)
-                .offset(fresh15 as isize) = v as ::core::ffi::c_char;
-        }
-        i = i.wrapping_add(1);
-    }
+    let map_slice: &[bool; 256] = &*(map as *const [bool; 256]);
+    let value_slice = ::core::slice::from_raw_parts(value as *const u8, valuelen);
+    let len = match crate::ldap_core::escaped_len(map_slice, value_slice, flags, ZSTR_MAX_LEN) {
+        Some(len) => len,
+        None => return ::core::ptr::null_mut::<zend_string>(),
+    };
+    let ret: *mut zend_string = zend_string_alloc(len, false) as *mut zend_string;
+    let out = ::core::slice::from_raw_parts_mut(&raw mut (*ret).val as *mut u8, len);
+    let p = crate::ldap_core::write_escaped(map_slice, value_slice, flags, out);
     *(&raw mut (*ret).val as *mut ::core::ffi::c_char).offset(p as isize) = '\0' as i32
         as ::core::ffi::c_char;
     (*ret).len = p;
     return ret;
-}
-unsafe fn php_ldap_escape_map_set_chars(
-    mut map: *mut bool,
-    mut chars: *const ::core::ffi::c_char,
-    charslen: size_t,
-    mut escape: bool,
-) {
-    let mut i: size_t = 0 as size_t;
-    while i < charslen {
-        let fresh16 = i;
-        i = i.wrapping_add(1);
-        *map.offset(*chars.offset(fresh16 as isize) as ::core::ffi::c_uchar as isize) = escape;
-    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_ldap_escape(
@@ -9740,7 +9664,6 @@ pub unsafe extern "C" fn zif_ldap_escape(
         false,
         false,
     ];
-    let mut havecharlist: bool = false;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
         b"s|sl\0" as *const u8 as *const ::core::ffi::c_char,
@@ -9760,41 +9683,14 @@ pub unsafe extern "C" fn zif_ldap_escape(
         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
     }
-    if php_zend_type_core::flags_any_set(flags, PHP_LDAP_ESCAPE_FILTER as zend_long) {
-        havecharlist = true;
-        php_ldap_escape_map_set_chars(
-            &raw mut map as *mut bool,
-            b"\\*()\0\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            true_0 != 0,
-        );
-    }
-    if php_zend_type_core::flags_any_set(flags, PHP_LDAP_ESCAPE_DN as zend_long) {
-        havecharlist = true;
-        php_ldap_escape_map_set_chars(
-            &raw mut map as *mut bool,
-            b"\\,=+<>;\"#\r\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            true_0 != 0,
-        );
-    }
-    if !havecharlist {
-        let mut i: uint16_t = 0 as uint16_t;
-        while (i as ::core::ffi::c_int) < 256 as ::core::ffi::c_int {
-            map[i as usize] = true;
-            i = i.wrapping_add(1);
-        }
-    }
-    if php_zend_type_core::value_is_nonzero(ignoreslen) {
-        php_ldap_escape_map_set_chars(
-            &raw mut map as *mut bool,
-            ignores,
-            ignoreslen,
-            false_0 != 0,
-        );
-    }
+    map = crate::ldap_core::escape_map(
+        flags,
+        if php_zend_type_core::value_is_nonzero(ignoreslen) {
+            ::core::slice::from_raw_parts(ignores as *const u8, ignoreslen)
+        } else {
+            &[]
+        },
+    );
     let mut result: *mut zend_string = php_ldap_do_escape(
         &raw mut map as *mut bool,
         value,
