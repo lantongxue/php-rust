@@ -2900,7 +2900,7 @@ pub unsafe extern "C" fn get_unary_op(mut opcode: ::core::ffi::c_int) -> unary_o
             ));
         }
         _ => {
-            return ::core::mem::transmute::<*mut ::core::ffi::c_void, unary_op_type>(NULL);
+            return None;
         }
     };
 }
