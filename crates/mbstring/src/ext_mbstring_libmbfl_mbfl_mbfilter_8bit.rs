@@ -252,17 +252,11 @@ pub static mut mbfl_encoding_8bit: mbfl_encoding = unsafe {
         output_filter: &raw const vtbl_wchar_8bit,
         to_wchar: Some(
             mb_8bit_to_wchar
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_uchar,
-                    *mut size_t,
-                    *mut uint32_t,
-                    size_t,
-                    *mut ::core::ffi::c_uint,
-                ) -> size_t,
+               ,
         ),
         from_wchar: Some(
             mb_wchar_to_8bit
-                as unsafe extern "C" fn(*mut uint32_t, size_t, *mut mb_convert_buf, bool) -> (),
+               ,
         ),
         check: None,
         cut: None,
@@ -274,19 +268,16 @@ pub static mut vtbl_8bit_wchar: mbfl_convert_vtbl = unsafe {
         from: mbfl_no_encoding_8bit,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor as unsafe extern "C" fn(*mut mbfl_convert_filter) -> (),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
             mbfl_filt_conv_8bit_wchar
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    *mut mbfl_convert_filter,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         filter_flush: Some(
             mbfl_filt_conv_common_flush
-                as unsafe extern "C" fn(*mut mbfl_convert_filter) -> ::core::ffi::c_int,
+               ,
         ),
         filter_copy: None,
     }
@@ -297,19 +288,16 @@ pub static mut vtbl_wchar_8bit: mbfl_convert_vtbl = unsafe {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_8bit,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor as unsafe extern "C" fn(*mut mbfl_convert_filter) -> (),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
             mbfl_filt_conv_wchar_8bit
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    *mut mbfl_convert_filter,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         filter_flush: Some(
             mbfl_filt_conv_common_flush
-                as unsafe extern "C" fn(*mut mbfl_convert_filter) -> ::core::ffi::c_int,
+               ,
         ),
         filter_copy: None,
     }
@@ -401,12 +389,7 @@ unsafe extern "C" fn mb_wchar_to_8bit(
                 w,
                 Some(
                     mb_wchar_to_8bit
-                        as unsafe extern "C" fn(
-                            *mut uint32_t,
-                            size_t,
-                            *mut mb_convert_buf,
-                            bool,
-                        ) -> (),
+                       ,
                 ),
                 buf,
             );

@@ -333,22 +333,16 @@ pub unsafe extern "C" fn php_default_post_reader() {
 #[no_mangle]
 pub unsafe extern "C" fn php_startup_sapi_content_types() -> ::core::ffi::c_int {
     sapi_register_default_post_reader(Some(
-        php_default_post_reader as unsafe extern "C" fn() -> (),
+        php_default_post_reader,
     ));
     sapi_register_treat_data(Some(
         php_default_treat_data
-            as unsafe extern "C" fn(::core::ffi::c_int, *mut ::core::ffi::c_char, *mut zval) -> (),
+           ,
     ));
     sapi_register_input_filter(
         Some(
             php_default_input_filter
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    *const ::core::ffi::c_char,
-                    *mut *mut ::core::ffi::c_char,
-                    size_t,
-                    *mut size_t,
-                ) -> ::core::ffi::c_uint,
+               ,
         ),
         None,
     );
@@ -374,13 +368,10 @@ unsafe extern "C" fn run_static_initializers() {
             content_type: DEFAULT_POST_CONTENT_TYPE.as_ptr() as *mut ::core::ffi::c_char,
             content_type_len: (::core::mem::size_of::<[::core::ffi::c_char; 34]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
-            post_reader: Some(sapi_read_standard_form_data as unsafe extern "C" fn() -> ()),
+            post_reader: Some(sapi_read_standard_form_data),
             post_handler: Some(
                 php_std_post_handler
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_char,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
+                   ,
             ),
         },
         _sapi_post_entry {
@@ -390,10 +381,7 @@ unsafe extern "C" fn run_static_initializers() {
             post_reader: None,
             post_handler: Some(
                 rfc1867_post_handler
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_char,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
+                   ,
             ),
         },
         _sapi_post_entry {

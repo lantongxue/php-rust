@@ -1454,10 +1454,10 @@ unsafe extern "C" fn smart_str_appendl(
 }
 #[no_mangle]
 pub static mut php_import_environment_variables: Option<unsafe extern "C" fn(*mut zval) -> ()> =
-    unsafe { Some(_php_import_environment_variables as unsafe extern "C" fn(*mut zval) -> ()) };
+    unsafe { Some(_php_import_environment_variables) };
 #[no_mangle]
 pub static mut php_load_environment_variables: Option<unsafe extern "C" fn(*mut zval) -> ()> =
-    unsafe { Some(_php_load_environment_variables as unsafe extern "C" fn(*mut zval) -> ()) };
+    unsafe { Some(_php_load_environment_variables) };
 #[no_mangle]
 pub unsafe extern "C" fn php_register_variable(
     mut var: *const ::core::ffi::c_char,
@@ -11359,7 +11359,7 @@ pub unsafe extern "C" fn php_startup_auto_globals() {
             true,
         ) as *mut zend_string,
         false,
-        Some(php_auto_globals_create_get as unsafe extern "C" fn(*mut zend_string) -> bool),
+        Some(php_auto_globals_create_get),
     );
     zend_register_auto_global(
         zend_string_init_interned.expect("non-null function pointer")(
@@ -11369,7 +11369,7 @@ pub unsafe extern "C" fn php_startup_auto_globals() {
             true,
         ) as *mut zend_string,
         false,
-        Some(php_auto_globals_create_post as unsafe extern "C" fn(*mut zend_string) -> bool),
+        Some(php_auto_globals_create_post),
     );
     zend_register_auto_global(
         zend_string_init_interned.expect("non-null function pointer")(
@@ -11379,26 +11379,26 @@ pub unsafe extern "C" fn php_startup_auto_globals() {
             true,
         ) as *mut zend_string,
         false,
-        Some(php_auto_globals_create_cookie as unsafe extern "C" fn(*mut zend_string) -> bool),
+        Some(php_auto_globals_create_cookie),
     );
     zend_register_auto_global(
         *zend_known_strings.offset(ZEND_STR_AUTOGLOBAL_SERVER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         php_zend_type_core::value_is_nonzero(core_globals.auto_globals_jit as ::core::ffi::c_int)
             && (php_zend_type_core::value_is_nonzero(sapi_globals.request_info.argc) || !core_globals.register_argc_argv),
-        Some(php_auto_globals_create_server as unsafe extern "C" fn(*mut zend_string) -> bool),
+        Some(php_auto_globals_create_server),
     );
     zend_register_auto_global(
         *zend_known_strings.offset(ZEND_STR_AUTOGLOBAL_ENV as ::core::ffi::c_int as isize)
             as *mut zend_string,
         core_globals.auto_globals_jit,
-        Some(php_auto_globals_create_env as unsafe extern "C" fn(*mut zend_string) -> bool),
+        Some(php_auto_globals_create_env),
     );
     zend_register_auto_global(
         *zend_known_strings.offset(ZEND_STR_AUTOGLOBAL_REQUEST as ::core::ffi::c_int as isize)
             as *mut zend_string,
         core_globals.auto_globals_jit,
-        Some(php_auto_globals_create_request as unsafe extern "C" fn(*mut zend_string) -> bool),
+        Some(php_auto_globals_create_request),
     );
     zend_register_auto_global(
         zend_string_init_interned.expect("non-null function pointer")(
@@ -11408,7 +11408,7 @@ pub unsafe extern "C" fn php_startup_auto_globals() {
             true,
         ) as *mut zend_string,
         false,
-        Some(php_auto_globals_create_files as unsafe extern "C" fn(*mut zend_string) -> bool),
+        Some(php_auto_globals_create_files),
     );
 }
 pub const PARSE_POST: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

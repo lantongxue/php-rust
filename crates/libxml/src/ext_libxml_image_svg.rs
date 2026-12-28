@@ -867,11 +867,7 @@ pub unsafe extern "C" fn php_libxml_svg_image_handle(
     let mut reader: xmlTextReaderPtr = xmlReaderForIO(
         Some(
             php_libxml_svg_stream_read
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         None,
         stream as *mut ::core::ffi::c_void,
@@ -995,11 +991,11 @@ static mut svg_image_handler: php_image_handler = unsafe {
         const_name: b"IMAGETYPE_SVG\0" as *const u8 as *const ::core::ffi::c_char,
         identify: Some(
             php_libxml_svg_image_identify
-                as unsafe extern "C" fn(*mut php_stream) -> zend_result,
+               ,
         ),
         get_info: Some(
             php_libxml_svg_image_get_info
-                as unsafe extern "C" fn(*mut php_stream) -> *mut php_gfxinfo,
+               ,
         ),
     }
 };

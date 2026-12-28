@@ -178,19 +178,16 @@ pub static mut vtbl_pass: mbfl_convert_vtbl = unsafe {
         from: mbfl_no_encoding_pass,
         to: mbfl_no_encoding_pass,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor as unsafe extern "C" fn(*mut mbfl_convert_filter) -> (),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
             mbfl_filt_conv_pass
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    *mut mbfl_convert_filter,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         filter_flush: Some(
             mbfl_filt_conv_common_flush
-                as unsafe extern "C" fn(*mut mbfl_convert_filter) -> ::core::ffi::c_int,
+               ,
         ),
         filter_copy: None,
     }

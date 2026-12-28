@@ -2107,11 +2107,7 @@ pub unsafe extern "C" fn lxb_css_syntax_token_serialize_str(
         token,
         Some(
             lxb_css_syntax_token_str_cb
-                as unsafe extern "C" fn(
-                    *const lxb_char_t,
-                    size_t,
-                    *mut ::core::ffi::c_void,
-                ) -> lxb_status_t,
+               ,
         ),
         &raw mut ctx as *mut ::core::ffi::c_void,
     );
@@ -2145,11 +2141,7 @@ pub unsafe extern "C" fn lxb_css_syntax_token_serialize_char(
         token,
         Some(
             lexbor_serialize_length_cb
-                as unsafe extern "C" fn(
-                    *const lxb_char_t,
-                    size_t,
-                    *mut ::core::ffi::c_void,
-                ) -> lxb_status_t,
+               ,
         ),
         &raw mut length as *mut ::core::ffi::c_void,
     );
@@ -2161,11 +2153,7 @@ pub unsafe extern "C" fn lxb_css_syntax_token_serialize_char(
                 token,
                 Some(
                     lexbor_serialize_copy_cb
-                        as unsafe extern "C" fn(
-                            *const lxb_char_t,
-                            size_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> lxb_status_t,
+                       ,
                 ),
                 &raw mut str as *mut ::core::ffi::c_void,
             );

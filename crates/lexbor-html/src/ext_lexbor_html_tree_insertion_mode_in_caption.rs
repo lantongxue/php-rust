@@ -550,8 +550,8 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_caption_caption_closed(
     lxb_html_tree_active_formatting_up_to_last_marker(tree);
     (*tree).mode = Some(
         lxb_html_tree_insertion_mode_in_table
-            as unsafe extern "C" fn(*mut lxb_html_tree_t, *mut lxb_html_token_t) -> bool,
-    ) as lxb_html_tree_insertion_mode_f;
+           ,
+    );
     return true_0 != 0;
 }
 #[inline]
@@ -591,8 +591,8 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_caption_ct_open_closed(
     lxb_html_tree_active_formatting_up_to_last_marker(tree);
     (*tree).mode = Some(
         lxb_html_tree_insertion_mode_in_table
-            as unsafe extern "C" fn(*mut lxb_html_tree_t, *mut lxb_html_token_t) -> bool,
-    ) as lxb_html_tree_insertion_mode_f;
+           ,
+    );
     return false_0 != 0;
 }
 #[inline]

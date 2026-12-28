@@ -1368,7 +1368,7 @@ unsafe extern "C" fn php_ini_parser_cb(
                     _zend_hash_init(
                         option_arr.value.arr as *mut HashTable,
                         8 as uint32_t,
-                        Some(config_zval_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+                        Some(config_zval_dtor),
                         true,
                     );
                     find_arr = zend_hash_update(
@@ -1470,7 +1470,7 @@ unsafe extern "C" fn php_ini_parser_cb(
                             Option<unsafe extern "C" fn(*mut zval) -> ()>,
                             dtor_func_t,
                         >(Some(
-                            config_zval_dtor as unsafe extern "C" fn(*mut zval) -> (),
+                            config_zval_dtor,
                         )),
                         true,
                     );
@@ -1632,7 +1632,7 @@ pub unsafe extern "C" fn php_init_config() {
     _zend_hash_init(
         &raw mut configuration_hash,
         8 as uint32_t,
-        Some(config_zval_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(config_zval_dtor),
         true,
     );
     if sapi_module.ini_defaults.is_some() {
@@ -1645,7 +1645,7 @@ pub unsafe extern "C" fn php_init_config() {
             Option<unsafe extern "C" fn(*mut *mut ::core::ffi::c_char) -> ()>,
             llist_dtor_func_t,
         >(Some(
-            free_estring as unsafe extern "C" fn(*mut *mut ::core::ffi::c_char) -> (),
+            free_estring,
         )),
         true_0 as ::core::ffi::c_uchar,
     );
@@ -1656,7 +1656,7 @@ pub unsafe extern "C" fn php_init_config() {
             Option<unsafe extern "C" fn(*mut *mut ::core::ffi::c_char) -> ()>,
             llist_dtor_func_t,
         >(Some(
-            free_estring as unsafe extern "C" fn(*mut *mut ::core::ffi::c_char) -> (),
+            free_estring,
         )),
         true_0 as ::core::ffi::c_uchar,
     );
@@ -1900,13 +1900,7 @@ pub unsafe extern "C" fn php_init_config() {
                 zend_ini_parser_cb_t,
             >(Some(
                 php_ini_parser_cb
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        *mut zval,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        *mut HashTable,
-                    ) -> (),
+                   ,
             )),
             &raw mut configuration_hash as *mut ::core::ffi::c_void,
         );
@@ -1996,7 +1990,7 @@ pub unsafe extern "C" fn php_init_config() {
                 Option<unsafe extern "C" fn(*mut *mut ::core::ffi::c_char) -> ()>,
                 llist_dtor_func_t,
             >(Some(
-                free_estring as unsafe extern "C" fn(*mut *mut ::core::ffi::c_char) -> (),
+                free_estring,
             )),
             true_0 as ::core::ffi::c_uchar,
         );
@@ -2021,11 +2015,7 @@ pub unsafe extern "C" fn php_init_config() {
                     None,
                     Some(
                         alphasort
-                            as unsafe extern "C" fn(
-                                *mut *const dirent,
-                                *mut *const dirent,
-                            )
-                                -> ::core::ffi::c_int,
+                           ,
                     ),
                 );
                 ndir > 0 as ::core::ffi::c_int
@@ -2112,14 +2102,7 @@ pub unsafe extern "C" fn php_init_config() {
                                             zend_ini_parser_cb_t,
                                         >(Some(
                                             php_ini_parser_cb
-                                                as unsafe extern "C" fn(
-                                                    *mut zval,
-                                                    *mut zval,
-                                                    *mut zval,
-                                                    ::core::ffi::c_int,
-                                                    *mut HashTable,
-                                                )
-                                                    -> (),
+                                               ,
                                         )),
                                         &raw mut configuration_hash as *mut ::core::ffi::c_void,
                                     ) as ::core::ffi::c_int
@@ -2217,13 +2200,7 @@ pub unsafe extern "C" fn php_init_config() {
                 zend_ini_parser_cb_t,
             >(Some(
                 php_ini_parser_cb
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        *mut zval,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        *mut HashTable,
-                    ) -> (),
+                   ,
             )),
             &raw mut configuration_hash as *mut ::core::ffi::c_void,
         );
@@ -2245,11 +2222,11 @@ pub unsafe extern "C" fn php_shutdown_config() {
 pub unsafe extern "C" fn php_ini_register_extensions() {
     zend_llist_apply(
         &raw mut extension_lists.engine,
-        Some(php_load_zend_extension_cb as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()),
+        Some(php_load_zend_extension_cb),
     );
     zend_llist_apply(
         &raw mut extension_lists.functions,
-        Some(php_load_php_extension_cb as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()),
+        Some(php_load_php_extension_cb),
     );
     zend_llist_destroy(&raw mut extension_lists.engine);
     zend_llist_destroy(&raw mut extension_lists.functions);
@@ -2338,13 +2315,7 @@ pub unsafe extern "C" fn php_parse_user_ini_file(
                         zend_ini_parser_cb_t,
                     >(Some(
                         php_ini_parser_cb
-                            as unsafe extern "C" fn(
-                                *mut zval,
-                                *mut zval,
-                                *mut zval,
-                                ::core::ffi::c_int,
-                                *mut HashTable,
-                            ) -> (),
+                           ,
                     )),
                     target_hash as *mut ::core::ffi::c_void,
                 );

@@ -345,2307 +345,1027 @@ static mut lxb_css_syntax_state_res_map: [lxb_css_syntax_tokenizer_state_f; 256]
     [
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_whitespace
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_whitespace
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_whitespace
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_whitespace
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_whitespace
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_string
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_hash
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_string
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_lparenthesis
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_rparenthesis
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_plus
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_comma
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_minus
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_full_stop
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_comment
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_consume_before_numeric
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_consume_before_numeric
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_consume_before_numeric
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_consume_before_numeric
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_consume_before_numeric
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_consume_before_numeric
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_consume_before_numeric
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_consume_before_numeric
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_consume_before_numeric
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_consume_before_numeric
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_colon
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_semicolon
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_less_sign
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_at
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ls_bracket
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_rsolidus
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_rs_bracket
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_lc_bracket
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_rc_bracket
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_delim
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_surrogate
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
         Some(
             lxb_css_syntax_state_ident_like_not_url_start
-                as unsafe extern "C" fn(
-                    *mut lxb_css_syntax_tokenizer_t,
-                    *mut lxb_css_syntax_token_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
     ]
 };

@@ -562,10 +562,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_template_ct(
         tree,
         Some(
             lxb_html_tree_insertion_mode_in_table
-                as unsafe extern "C" fn(
-                    *mut lxb_html_tree_t,
-                    *mut lxb_html_token_t,
-                ) -> bool,
+               ,
         ),
     );
     if (*tree).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
@@ -573,8 +570,8 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_template_ct(
     }
     (*tree).mode = Some(
         lxb_html_tree_insertion_mode_in_table
-            as unsafe extern "C" fn(*mut lxb_html_tree_t, *mut lxb_html_token_t) -> bool,
-    ) as lxb_html_tree_insertion_mode_f;
+           ,
+    );
     return false_0 != 0;
 }
 #[inline]
@@ -587,10 +584,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_template_col(
         tree,
         Some(
             lxb_html_tree_insertion_mode_in_column_group
-                as unsafe extern "C" fn(
-                    *mut lxb_html_tree_t,
-                    *mut lxb_html_token_t,
-                ) -> bool,
+               ,
         ),
     );
     if (*tree).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
@@ -598,8 +592,8 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_template_col(
     }
     (*tree).mode = Some(
         lxb_html_tree_insertion_mode_in_column_group
-            as unsafe extern "C" fn(*mut lxb_html_tree_t, *mut lxb_html_token_t) -> bool,
-    ) as lxb_html_tree_insertion_mode_f;
+           ,
+    );
     return false_0 != 0;
 }
 #[inline]
@@ -612,10 +606,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_template_tr(
         tree,
         Some(
             lxb_html_tree_insertion_mode_in_table_body
-                as unsafe extern "C" fn(
-                    *mut lxb_html_tree_t,
-                    *mut lxb_html_token_t,
-                ) -> bool,
+               ,
         ),
     );
     if (*tree).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
@@ -623,8 +614,8 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_template_tr(
     }
     (*tree).mode = Some(
         lxb_html_tree_insertion_mode_in_table_body
-            as unsafe extern "C" fn(*mut lxb_html_tree_t, *mut lxb_html_token_t) -> bool,
-    ) as lxb_html_tree_insertion_mode_f;
+           ,
+    );
     return false_0 != 0;
 }
 #[inline]
@@ -637,10 +628,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_template_tdth(
         tree,
         Some(
             lxb_html_tree_insertion_mode_in_row
-                as unsafe extern "C" fn(
-                    *mut lxb_html_tree_t,
-                    *mut lxb_html_token_t,
-                ) -> bool,
+               ,
         ),
     );
     if (*tree).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
@@ -648,8 +636,8 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_template_tdth(
     }
     (*tree).mode = Some(
         lxb_html_tree_insertion_mode_in_row
-            as unsafe extern "C" fn(*mut lxb_html_tree_t, *mut lxb_html_token_t) -> bool,
-    ) as lxb_html_tree_insertion_mode_f;
+           ,
+    );
     return false_0 != 0;
 }
 #[inline]
@@ -693,10 +681,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_template_anything_else(
         tree,
         Some(
             lxb_html_tree_insertion_mode_in_body
-                as unsafe extern "C" fn(
-                    *mut lxb_html_tree_t,
-                    *mut lxb_html_token_t,
-                ) -> bool,
+               ,
         ),
     );
     if (*tree).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
@@ -704,8 +689,8 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_template_anything_else(
     }
     (*tree).mode = Some(
         lxb_html_tree_insertion_mode_in_body
-            as unsafe extern "C" fn(*mut lxb_html_tree_t, *mut lxb_html_token_t) -> bool,
-    ) as lxb_html_tree_insertion_mode_f;
+           ,
+    );
     return false_0 != 0;
 }
 #[no_mangle]

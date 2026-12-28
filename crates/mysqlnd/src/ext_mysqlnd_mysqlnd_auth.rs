@@ -2923,19 +2923,7 @@ static mut mysqlnd_native_auth_plugin: st_mysqlnd_authentication_plugin = unsafe
         methods: C2RustUnnamed_15 {
             get_auth_data: Some(
                 mysqlnd_native_auth_get_auth_data
-                    as unsafe extern "C" fn(
-                        *mut st_mysqlnd_authentication_plugin,
-                        *mut size_t,
-                        *mut MYSQLND_CONN_DATA,
-                        *const ::core::ffi::c_char,
-                        *const ::core::ffi::c_char,
-                        size_t,
-                        *mut zend_uchar,
-                        size_t,
-                        *const MYSQLND_SESSION_OPTIONS,
-                        *const MYSQLND_PFC_DATA,
-                        zend_ulong,
-                    ) -> *mut zend_uchar,
+                   ,
             ),
             handle_server_response: None,
         },
@@ -2983,19 +2971,7 @@ static mut mysqlnd_pam_authentication_plugin: st_mysqlnd_authentication_plugin =
         methods: C2RustUnnamed_15 {
             get_auth_data: Some(
                 mysqlnd_pam_auth_get_auth_data
-                    as unsafe extern "C" fn(
-                        *mut st_mysqlnd_authentication_plugin,
-                        *mut size_t,
-                        *mut MYSQLND_CONN_DATA,
-                        *const ::core::ffi::c_char,
-                        *const ::core::ffi::c_char,
-                        size_t,
-                        *mut zend_uchar,
-                        size_t,
-                        *const MYSQLND_SESSION_OPTIONS,
-                        *const MYSQLND_PFC_DATA,
-                        zend_ulong,
-                    ) -> *mut zend_uchar,
+                   ,
             ),
             handle_server_response: None,
         },

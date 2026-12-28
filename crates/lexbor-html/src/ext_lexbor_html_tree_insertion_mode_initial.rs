@@ -895,11 +895,8 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_initial(
             5 => {
                 (*tree).mode = Some(
                     lxb_html_tree_insertion_mode_before_html
-                        as unsafe extern "C" fn(
-                            *mut lxb_html_tree_t,
-                            *mut lxb_html_token_t,
-                        ) -> bool,
-                ) as lxb_html_tree_insertion_mode_f;
+                       ,
+                );
                 return lxb_html_tree_insertion_mode_initial_doctype(tree, token);
             }
             2 => {
@@ -922,11 +919,8 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_initial(
         }
         (*tree).mode = Some(
             lxb_html_tree_insertion_mode_before_html
-                as unsafe extern "C" fn(
-                    *mut lxb_html_tree_t,
-                    *mut lxb_html_token_t,
-                ) -> bool,
-        ) as lxb_html_tree_insertion_mode_f;
+               ,
+        );
         return false_0 != 0;
     }
     return true_0 != 0;

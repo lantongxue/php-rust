@@ -267,20 +267,14 @@ pub static mut mbfl_encoding_utf7imap: mbfl_encoding = unsafe {
         output_filter: &raw const vtbl_wchar_utf7imap,
         to_wchar: Some(
             mb_utf7imap_to_wchar
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_uchar,
-                    *mut size_t,
-                    *mut uint32_t,
-                    size_t,
-                    *mut ::core::ffi::c_uint,
-                ) -> size_t,
+               ,
         ),
         from_wchar: Some(
             mb_wchar_to_utf7imap
-                as unsafe extern "C" fn(*mut uint32_t, size_t, *mut mb_convert_buf, bool) -> (),
+               ,
         ),
         check: Some(
-            mb_check_utf7imap as unsafe extern "C" fn(*mut ::core::ffi::c_uchar, size_t) -> bool,
+            mb_check_utf7imap,
         ),
         cut: None,
     }
@@ -291,19 +285,16 @@ pub static mut vtbl_utf7imap_wchar: mbfl_convert_vtbl = unsafe {
         from: mbfl_no_encoding_utf7imap,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor as unsafe extern "C" fn(*mut mbfl_convert_filter) -> (),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
             mbfl_filt_conv_utf7imap_wchar
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    *mut mbfl_convert_filter,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         filter_flush: Some(
             mbfl_filt_conv_utf7imap_wchar_flush
-                as unsafe extern "C" fn(*mut mbfl_convert_filter) -> ::core::ffi::c_int,
+               ,
         ),
         filter_copy: None,
     }
@@ -314,19 +305,16 @@ pub static mut vtbl_wchar_utf7imap: mbfl_convert_vtbl = unsafe {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_utf7imap,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor as unsafe extern "C" fn(*mut mbfl_convert_filter) -> (),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
             mbfl_filt_conv_wchar_utf7imap
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    *mut mbfl_convert_filter,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         filter_flush: Some(
             mbfl_filt_conv_wchar_utf7imap_flush
-                as unsafe extern "C" fn(*mut mbfl_convert_filter) -> ::core::ffi::c_int,
+               ,
         ),
         filter_copy: None,
     }
@@ -1740,12 +1728,7 @@ unsafe extern "C" fn mb_wchar_to_utf7imap(
                     w,
                     Some(
                         mb_wchar_to_utf7imap
-                            as unsafe extern "C" fn(
-                                *mut uint32_t,
-                                size_t,
-                                *mut mb_convert_buf,
-                                bool,
-                            ) -> (),
+                           ,
                     ),
                     buf,
                 );
@@ -1832,12 +1815,7 @@ unsafe extern "C" fn mb_wchar_to_utf7imap(
                 w,
                 Some(
                     mb_wchar_to_utf7imap
-                        as unsafe extern "C" fn(
-                            *mut uint32_t,
-                            size_t,
-                            *mut mb_convert_buf,
-                            bool,
-                        ) -> (),
+                       ,
                 ),
                 buf,
             );

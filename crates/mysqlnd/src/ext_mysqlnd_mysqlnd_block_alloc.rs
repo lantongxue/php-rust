@@ -325,11 +325,9 @@ pub unsafe extern "C" fn mysqlnd_mempool_create(
     (*ret).checkpoint = NULL_0;
     (*ret).get_chunk = Some(
         mysqlnd_mempool_get_chunk
-            as unsafe extern "C" fn(*mut MYSQLND_MEMORY_POOL, size_t) -> *mut ::core::ffi::c_void,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(*mut MYSQLND_MEMORY_POOL, size_t) -> *mut ::core::ffi::c_void,
-        >;
+       ;
     return ret;
 }
 #[no_mangle]

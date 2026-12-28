@@ -2346,33 +2346,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY__UNDEF as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state__undef
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property__undef_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property__undef_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property__undef_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: ::core::ptr::null::<::core::ffi::c_void>()
                 as *mut ::core::ffi::c_void,
@@ -2384,33 +2370,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY__CUSTOM as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state__custom
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property__custom_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property__custom_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property__custom_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: LXB_CSS_PROPERTY__CUSTOM as ::core::ffi::c_int as uintptr_t
                 as *mut ::core::ffi::c_void,
@@ -2422,33 +2394,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_ALIGN_CONTENT as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_align_content
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_align_content_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_align_content_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_align_content_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_align_content_t {
                 type_0: 10,
@@ -2462,33 +2420,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_ALIGN_ITEMS as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_align_items
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_align_items_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_align_items_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_align_items_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_align_items_t {
                 type_0: 10,
@@ -2502,33 +2446,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_ALIGN_SELF as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_align_self
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_align_self_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_align_self_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_align_self_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_align_self_t {
                 type_0: 12,
@@ -2543,33 +2473,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
                 as uintptr_t,
             state: Some(
                 lxb_css_property_state_alignment_baseline
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_alignment_baseline_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_alignment_baseline_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_alignment_baseline_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_alignment_baseline_t {
                 type_0: 11,
@@ -2583,33 +2499,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_BACKGROUND_COLOR as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_background_color
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_background_color_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_background_color_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_background_color_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_text_decoration_color_t {
                 type_0: 50,
@@ -2634,33 +2536,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_BASELINE_SHIFT as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_baseline_shift
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_baseline_shift_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_baseline_shift_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_baseline_shift_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
                 type_0: 264,
@@ -2681,33 +2569,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_BASELINE_SOURCE as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_baseline_source
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_baseline_source_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_baseline_source_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_baseline_source_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_baseline_source_t {
                 type_0: 12,
@@ -2721,33 +2595,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_BORDER as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_border
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_border_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_border_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_border_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_border_left_t {
                 style: 31,
@@ -2785,33 +2645,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_BORDER_BOTTOM as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_border_bottom
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_border_bottom_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_border_bottom_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_border_bottom_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_border_left_t {
                 style: 31,
@@ -2850,33 +2696,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
                 as uintptr_t,
             state: Some(
                 lxb_css_property_state_border_bottom_color
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_border_bottom_color_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_border_bottom_color_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_border_bottom_color_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_text_decoration_color_t {
                 type_0: 49,
@@ -2902,33 +2734,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_BORDER_LEFT as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_border_left
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_border_left_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_border_left_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_border_left_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_border_left_t {
                 style: 31,
@@ -2967,33 +2785,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
                 as uintptr_t,
             state: Some(
                 lxb_css_property_state_border_left_color
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_border_left_color_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_border_left_color_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_border_left_color_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_text_decoration_color_t {
                 type_0: 49,
@@ -3018,33 +2822,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_BORDER_RIGHT as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_border_right
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_border_right_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_border_right_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_border_right_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_border_left_t {
                 style: 31,
@@ -3083,33 +2873,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
                 as uintptr_t,
             state: Some(
                 lxb_css_property_state_border_right_color
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_border_right_color_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_border_right_color_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_border_right_color_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_text_decoration_color_t {
                 type_0: 49,
@@ -3134,33 +2910,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_BORDER_TOP as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_border_top
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_border_top_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_border_top_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_border_top_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_border_left_t {
                 style: 31,
@@ -3198,33 +2960,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_BORDER_TOP_COLOR as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_border_top_color
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_border_top_color_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_border_top_color_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_border_top_color_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_text_decoration_color_t {
                 type_0: 49,
@@ -3249,33 +2997,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_BOTTOM as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_bottom
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_bottom_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_bottom_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_bottom_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
                 type_0: 12,
@@ -3296,33 +3030,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_BOX_SIZING as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_box_sizing
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_box_sizing_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_box_sizing_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_box_sizing_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_box_sizing_t {
                 type_0: 41,
@@ -3336,33 +3056,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_CLEAR as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_clear
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_clear_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_clear_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_clear_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_clear_t {
                 type_0: 31,
@@ -3376,33 +3082,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_COLOR as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_color
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_color_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_color_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_color_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_text_decoration_color_t {
                 type_0: 49,
@@ -3427,33 +3119,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_DIRECTION as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_direction
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_direction_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_direction_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_direction_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_direction_t {
                 type_0: 229,
@@ -3467,33 +3145,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_DISPLAY as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_display
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_display_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_display_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_display_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_display_t {
                 a: 232,
@@ -3510,33 +3174,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
                 as uintptr_t,
             state: Some(
                 lxb_css_property_state_dominant_baseline
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_dominant_baseline_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_dominant_baseline_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_dominant_baseline_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_dominant_baseline_t {
                 type_0: 12,
@@ -3550,33 +3200,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_FLEX as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_flex
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_flex_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_flex_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_flex_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_flex_t {
                 type_0: 0,
@@ -3617,33 +3253,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_FLEX_BASIS as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_flex_basis
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_flex_basis_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_flex_basis_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_flex_basis_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
                 type_0: 12,
@@ -3664,33 +3286,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_FLEX_DIRECTION as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_flex_direction
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_flex_direction_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_flex_direction_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_flex_direction_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_flex_direction_t {
                 type_0: 260,
@@ -3704,33 +3312,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_FLEX_FLOW as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_flex_flow
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_flex_flow_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_flex_flow_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_flex_flow_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_flex_flow_t {
                 type_direction: 260,
@@ -3745,33 +3339,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_FLEX_GROW as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_flex_grow
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_flex_grow_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_flex_grow_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_flex_grow_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_flex_shrink_t {
                 type_0: 264,
@@ -3789,33 +3369,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_FLEX_SHRINK as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_flex_shrink
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_flex_shrink_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_flex_shrink_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_flex_shrink_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_flex_shrink_t {
                 type_0: 264,
@@ -3833,33 +3399,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_FLEX_WRAP as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_flex_wrap
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_flex_wrap_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_flex_wrap_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_flex_wrap_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_flex_wrap_t {
                 type_0: 265,
@@ -3873,33 +3425,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_FLOAT as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_float
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_float_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_float_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_float_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_float_t {
                 type_0: 31,
@@ -3922,33 +3460,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_FLOAT_DEFER as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_float_defer
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_float_defer_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_float_defer_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_float_defer_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_z_index_t {
                 type_0: 31,
@@ -3963,33 +3487,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_FLOAT_OFFSET as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_float_offset
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_float_offset_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_float_offset_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_float_offset_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
                 type_0: 264,
@@ -4010,33 +3520,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_FLOAT_REFERENCE as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_float_reference
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_float_reference_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_float_reference_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_float_reference_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_float_reference_t {
                 type_0: 232,
@@ -4050,33 +3546,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_FONT_FAMILY as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_font_family
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_font_family_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_font_family_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_font_family_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: NULL,
         },
@@ -4087,33 +3569,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_FONT_SIZE as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_font_size
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_font_size_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_font_size_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_font_size_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_font_size_t {
                 type_0: 29,
@@ -4137,33 +3605,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_FONT_STRETCH as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_font_stretch
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_font_stretch_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_font_stretch_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_font_stretch_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_value_percentage_type_t {
                 type_0: 298,
@@ -4181,33 +3635,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_FONT_STYLE as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_font_style
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_font_style_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_font_style_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_font_style_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_font_style_t {
                 type_0: 298,
@@ -4226,33 +3666,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_FONT_WEIGHT as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_font_weight
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_font_weight_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_font_weight_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_font_weight_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_flex_shrink_t {
                 type_0: 298,
@@ -4271,33 +3697,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
                 as uintptr_t,
             state: Some(
                 lxb_css_property_state_hanging_punctuation
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_hanging_punctuation_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_hanging_punctuation_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_hanging_punctuation_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_hanging_punctuation_t {
                 type_first: 31,
@@ -4314,33 +3726,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_HEIGHT as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_height
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_height_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_height_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_height_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
                 type_0: 12,
@@ -4361,33 +3759,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_HYPHENS as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_hyphens
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_hyphens_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_hyphens_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_hyphens_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_hyphens_t {
                 type_0: 317,
@@ -4401,33 +3785,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_INSET_BLOCK_END as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_inset_block_end
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_inset_block_end_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_inset_block_end_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_inset_block_end_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
                 type_0: 12,
@@ -4449,33 +3819,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
                 as uintptr_t,
             state: Some(
                 lxb_css_property_state_inset_block_start
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_inset_block_start_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_inset_block_start_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_inset_block_start_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
                 type_0: 12,
@@ -4496,33 +3852,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_INSET_INLINE_END as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_inset_inline_end
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_inset_inline_end_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_inset_inline_end_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_inset_inline_end_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
                 type_0: 12,
@@ -4544,33 +3886,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
                 as uintptr_t,
             state: Some(
                 lxb_css_property_state_inset_inline_start
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_inset_inline_start_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_inset_inline_start_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_inset_inline_start_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
                 type_0: 12,
@@ -4591,33 +3919,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_JUSTIFY_CONTENT as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_justify_content
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_justify_content_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_justify_content_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_justify_content_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_justify_content_t {
                 type_0: 5,
@@ -4631,33 +3945,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_LEFT as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_left
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_left_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_left_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_left_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
                 type_0: 12,
@@ -4678,33 +3978,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_LETTER_SPACING as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_letter_spacing
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_letter_spacing_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_letter_spacing_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_letter_spacing_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_value_length_type_t {
                 type_0: 298,
@@ -4723,33 +4009,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_LINE_BREAK as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_line_break
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_line_break_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_line_break_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_line_break_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_line_break_t {
                 type_0: 12,
@@ -4763,33 +4035,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_LINE_HEIGHT as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_line_height
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_line_height_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_line_height_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_line_height_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_line_height_t {
                 type_0: 298,
@@ -4809,33 +4067,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_MARGIN as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_margin
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_margin_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_margin_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_margin_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_margin_t {
                 top: lxb_css_property_baseline_shift_t {
@@ -4892,33 +4136,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_MARGIN_BOTTOM as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_margin_bottom
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_margin_bottom_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_margin_bottom_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_margin_bottom_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
                 type_0: 20,
@@ -4939,33 +4169,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_MARGIN_LEFT as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_margin_left
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_margin_left_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_margin_left_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_margin_left_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
                 type_0: 20,
@@ -4986,33 +4202,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_MARGIN_RIGHT as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_margin_right
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_margin_right_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_margin_right_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_margin_right_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
                 type_0: 20,
@@ -5033,33 +4235,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_MARGIN_TOP as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_margin_top
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_margin_top_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_margin_top_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_margin_top_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
                 type_0: 20,
@@ -5080,33 +4268,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_MAX_HEIGHT as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_max_height
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_max_height_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_max_height_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_max_height_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
                 type_0: 31,
@@ -5127,33 +4301,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_MAX_WIDTH as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_max_width
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_max_width_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_max_width_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_max_width_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
                 type_0: 31,
@@ -5174,33 +4334,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_MIN_HEIGHT as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_min_height
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_min_height_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_min_height_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_min_height_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
                 type_0: 12,
@@ -5221,33 +4367,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_MIN_WIDTH as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_min_width
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_min_width_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_min_width_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_min_width_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
                 type_0: 12,
@@ -5268,33 +4400,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_OPACITY as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_opacity
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_opacity_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_opacity_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_opacity_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_value_number_percentage_t {
                 type_0: 264,
@@ -5314,33 +4432,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_ORDER as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_order
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_order_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_order_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_order_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_z_index_t {
                 type_0: 273,
@@ -5357,33 +4461,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_OVERFLOW_BLOCK as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_overflow_block
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_overflow_block_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_overflow_block_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_overflow_block_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_overflow_block_t {
                 type_0: 321,
@@ -5397,33 +4487,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_OVERFLOW_INLINE as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_overflow_inline
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_overflow_inline_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_overflow_inline_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_overflow_inline_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_overflow_inline_t {
                 type_0: 321,
@@ -5437,33 +4513,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_OVERFLOW_WRAP as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_overflow_wrap
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_overflow_wrap_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_overflow_wrap_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_overflow_wrap_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_overflow_wrap_t {
                 type_0: 298,
@@ -5477,33 +4539,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_OVERFLOW_X as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_overflow_x
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_overflow_x_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_overflow_x_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_overflow_x_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_overflow_x_t {
                 type_0: 321,
@@ -5517,33 +4565,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_OVERFLOW_Y as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_overflow_y
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_overflow_y_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_overflow_y_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_overflow_y_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_overflow_y_t {
                 type_0: 321,
@@ -5557,33 +4591,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_PADDING as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_padding
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_padding_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_padding_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_padding_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_padding_t {
                 top: lxb_css_property_baseline_shift_t {
@@ -5640,33 +4660,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_PADDING_BOTTOM as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_padding_bottom
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_padding_bottom_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_padding_bottom_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_padding_bottom_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
                 type_0: 20,
@@ -5687,33 +4693,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_PADDING_LEFT as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_padding_left
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_padding_left_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_padding_left_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_padding_left_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
                 type_0: 20,
@@ -5734,33 +4726,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_PADDING_RIGHT as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_padding_right
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_padding_right_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_padding_right_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_padding_right_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
                 type_0: 20,
@@ -5781,33 +4759,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_PADDING_TOP as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_padding_top
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_padding_top_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_padding_top_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_padding_top_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
                 type_0: 20,
@@ -5828,33 +4792,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_POSITION as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_position
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_position_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_position_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_position_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_position_t {
                 type_0: 325,
@@ -5868,33 +4818,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_RIGHT as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_right
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_right_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_right_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_right_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
                 type_0: 12,
@@ -5915,33 +4851,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_TAB_SIZE as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_tab_size
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_tab_size_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_tab_size_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_tab_size_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_tab_size_t {
                 type_0: 264,
@@ -5961,33 +4883,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_TEXT_ALIGN as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_text_align
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_text_align_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_text_align_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_text_align_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_text_align_t {
                 type_0: 269,
@@ -6001,33 +4909,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_TEXT_ALIGN_ALL as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_text_align_all
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_text_align_all_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_text_align_all_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_text_align_all_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_text_align_all_t {
                 type_0: 269,
@@ -6041,33 +4935,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_TEXT_ALIGN_LAST as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_text_align_last
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_text_align_last_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_text_align_last_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_text_align_last_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_text_align_last_t {
                 type_0: 12,
@@ -6082,33 +4962,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
                 as uintptr_t,
             state: Some(
                 lxb_css_property_state_text_combine_upright
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_text_combine_upright_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_text_combine_upright_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_text_combine_upright_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_text_combine_upright_t {
                 type_0: 31,
@@ -6124,33 +4990,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_TEXT_DECORATION as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_text_decoration
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_text_decoration_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_text_decoration_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_text_decoration_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_text_decoration_t {
                 line: lxb_css_property_text_decoration_line_t {
@@ -6191,33 +5043,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
                 as uintptr_t,
             state: Some(
                 lxb_css_property_state_text_decoration_color
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_text_decoration_color_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_text_decoration_color_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_text_decoration_color_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_text_decoration_color_t {
                 type_0: 49,
@@ -6244,33 +5082,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
                 as uintptr_t,
             state: Some(
                 lxb_css_property_state_text_decoration_line
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_text_decoration_line_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_text_decoration_line_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_text_decoration_line_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_text_decoration_line_t {
                 type_0: 31,
@@ -6290,33 +5114,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
                 as uintptr_t,
             state: Some(
                 lxb_css_property_state_text_decoration_style
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_text_decoration_style_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_text_decoration_style_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_text_decoration_style_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_text_decoration_style_t {
                 type_0: 35,
@@ -6331,33 +5141,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_TEXT_INDENT as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_text_indent
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_text_indent_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_text_indent_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_text_indent_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_text_indent_t {
                 length: lxb_css_property_baseline_shift_t {
@@ -6384,33 +5180,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_TEXT_JUSTIFY as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_text_justify
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_text_justify_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_text_justify_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_text_justify_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_text_justify_t {
                 type_0: 12,
@@ -6424,33 +5206,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_TEXT_ORIENTATION as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_text_orientation
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_text_orientation_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_text_orientation_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_text_orientation_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_text_orientation_t {
                 type_0: 343,
@@ -6464,33 +5232,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_TEXT_OVERFLOW as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_text_overflow
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_text_overflow_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_text_overflow_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_text_overflow_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_text_overflow_t {
                 type_0: 322,
@@ -6504,33 +5258,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_TEXT_TRANSFORM as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_text_transform
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_text_transform_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_text_transform_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_text_transform_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_text_transform_t {
                 type_case: 31,
@@ -6545,33 +5285,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_TOP as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_top
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_top_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_top_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_top_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
                 type_0: 12,
@@ -6592,33 +5318,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_UNICODE_BIDI as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_unicode_bidi
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_unicode_bidi_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_unicode_bidi_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_unicode_bidi_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_unicode_bidi_t {
                 type_0: 298,
@@ -6632,33 +5344,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_VERTICAL_ALIGN as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_vertical_align
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_vertical_align_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_vertical_align_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_vertical_align_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_vertical_align_t {
                 type_0: 11,
@@ -6685,33 +5383,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_VISIBILITY as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_visibility
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_visibility_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_visibility_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_visibility_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_visibility_t {
                 type_0: 321,
@@ -6725,33 +5409,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_WHITE_SPACE as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_white_space
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_white_space_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_white_space_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_white_space_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_white_space_t {
                 type_0: 298,
@@ -6765,33 +5435,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_WIDTH as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_width
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_width_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_width_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_width_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
                 type_0: 12,
@@ -6812,33 +5468,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_WORD_BREAK as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_word_break
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_word_break_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_word_break_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_word_break_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_word_break_t {
                 type_0: 298,
@@ -6852,33 +5494,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_WORD_SPACING as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_word_spacing
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_word_spacing_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_word_spacing_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_word_spacing_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_value_length_type_t {
                 type_0: 298,
@@ -6897,33 +5525,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_WORD_WRAP as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_word_wrap
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_word_wrap_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_word_wrap_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_word_wrap_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_word_wrap_t {
                 type_0: 298,
@@ -6937,33 +5551,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_WRAP_FLOW as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_wrap_flow
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_wrap_flow_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_wrap_flow_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_wrap_flow_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_wrap_flow_t {
                 type_0: 12,
@@ -6977,33 +5577,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_WRAP_THROUGH as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_wrap_through
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_wrap_through_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_wrap_through_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_wrap_through_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_wrap_through_t {
                 type_0: 266,
@@ -7017,33 +5603,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_WRITING_MODE as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_writing_mode
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_writing_mode_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_writing_mode_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_writing_mode_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_writing_mode_t {
                 type_0: 368,
@@ -7057,33 +5629,19 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = unsafe {
             unique: LXB_CSS_PROPERTY_Z_INDEX as ::core::ffi::c_int as uintptr_t,
             state: Some(
                 lxb_css_property_state_z_index
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             create: Some(
                 lxb_css_property_z_index_create
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             destroy: Some(
                 lxb_css_property_z_index_destroy
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_memory_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             ),
             serialize: Some(
                 lxb_css_property_z_index_serialize
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        lexbor_serialize_cb_f,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             initial: &lxb_css_property_z_index_t {
                 type_0: 12,
@@ -7220,11 +5778,7 @@ pub unsafe extern "C" fn lxb_css_property_serialize_name_str(
                 mraw,
                 Some(
                     lxb_css_property__undef_serialize_name
-                        as unsafe extern "C" fn(
-                            *const ::core::ffi::c_void,
-                            lexbor_serialize_cb_f,
-                            *mut ::core::ffi::c_void,
-                        ) -> lxb_status_t,
+                       ,
                 ),
             );
         }
@@ -7235,11 +5789,7 @@ pub unsafe extern "C" fn lxb_css_property_serialize_name_str(
                 mraw,
                 Some(
                     lxb_css_property__custom_serialize_name
-                        as unsafe extern "C" fn(
-                            *const ::core::ffi::c_void,
-                            lexbor_serialize_cb_f,
-                            *mut ::core::ffi::c_void,
-                        ) -> lxb_status_t,
+                       ,
                 ),
             );
         }

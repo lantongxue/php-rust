@@ -3634,7 +3634,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             r_func: Some(
                 link_affected_rows_read
-                    as unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result,
+                   ,
             ),
             w_func: None,
         },
@@ -3644,7 +3644,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             r_func: Some(
                 link_client_info_read
-                    as unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result,
+                   ,
             ),
             w_func: None,
         },
@@ -3654,7 +3654,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             r_func: Some(
                 link_client_version_read
-                    as unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result,
+                   ,
             ),
             w_func: None,
         },
@@ -3664,7 +3664,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             r_func: Some(
                 link_connect_errno_read
-                    as unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result,
+                   ,
             ),
             w_func: None,
         },
@@ -3674,7 +3674,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             r_func: Some(
                 link_connect_error_read
-                    as unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result,
+                   ,
             ),
             w_func: None,
         },
@@ -3684,7 +3684,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             r_func: Some(
                 link_errno_read
-                    as unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result,
+                   ,
             ),
             w_func: None,
         },
@@ -3694,7 +3694,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             r_func: Some(
                 link_error_read
-                    as unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result,
+                   ,
             ),
             w_func: None,
         },
@@ -3704,7 +3704,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             r_func: Some(
                 link_error_list_read
-                    as unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result,
+                   ,
             ),
             w_func: None,
         },
@@ -3714,7 +3714,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             r_func: Some(
                 link_field_count_read
-                    as unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result,
+                   ,
             ),
             w_func: None,
         },
@@ -3724,7 +3724,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             r_func: Some(
                 link_host_info_read
-                    as unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result,
+                   ,
             ),
             w_func: None,
         },
@@ -3734,7 +3734,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             r_func: Some(
                 link_info_read
-                    as unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result,
+                   ,
             ),
             w_func: None,
         },
@@ -3744,7 +3744,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             r_func: Some(
                 link_insert_id_read
-                    as unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result,
+                   ,
             ),
             w_func: None,
         },
@@ -3754,7 +3754,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             r_func: Some(
                 link_server_info_read
-                    as unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result,
+                   ,
             ),
             w_func: None,
         },
@@ -3764,7 +3764,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             r_func: Some(
                 link_server_version_read
-                    as unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result,
+                   ,
             ),
             w_func: None,
         },
@@ -3774,7 +3774,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             r_func: Some(
                 link_sqlstate_read
-                    as unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result,
+                   ,
             ),
             w_func: None,
         },
@@ -3784,7 +3784,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             r_func: Some(
                 link_protocol_version_read
-                    as unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result,
+                   ,
             ),
             w_func: None,
         },
@@ -3794,7 +3794,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             r_func: Some(
                 link_thread_id_read
-                    as unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result,
+                   ,
             ),
             w_func: None,
         },
@@ -3804,7 +3804,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             r_func: Some(
                 link_warning_count_read
-                    as unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result,
+                   ,
             ),
             w_func: None,
         },
@@ -3822,7 +3822,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             r_func: Some(
                 result_current_field_read
-                    as unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result,
+                   ,
             ),
             w_func: None,
         },
@@ -3832,7 +3832,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             r_func: Some(
                 result_field_count_read
-                    as unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result,
+                   ,
             ),
             w_func: None,
         },
@@ -3842,7 +3842,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             r_func: Some(
                 result_lengths_read
-                    as unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result,
+                   ,
             ),
             w_func: None,
         },
@@ -3852,7 +3852,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             r_func: Some(
                 result_num_rows_read
-                    as unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result,
+                   ,
             ),
             w_func: None,
         },
@@ -3862,7 +3862,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             r_func: Some(
                 result_type_read
-                    as unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result,
+                   ,
             ),
             w_func: None,
         },
@@ -3880,7 +3880,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             r_func: Some(
                 stmt_affected_rows_read
-                    as unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result,
+                   ,
             ),
             w_func: None,
         },
@@ -3890,7 +3890,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             r_func: Some(
                 stmt_insert_id_read
-                    as unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result,
+                   ,
             ),
             w_func: None,
         },
@@ -3900,7 +3900,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             r_func: Some(
                 stmt_num_rows_read
-                    as unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result,
+                   ,
             ),
             w_func: None,
         },
@@ -3910,7 +3910,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             r_func: Some(
                 stmt_param_count_read
-                    as unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result,
+                   ,
             ),
             w_func: None,
         },
@@ -3920,7 +3920,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             r_func: Some(
                 stmt_field_count_read
-                    as unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result,
+                   ,
             ),
             w_func: None,
         },
@@ -3930,7 +3930,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             r_func: Some(
                 stmt_errno_read
-                    as unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result,
+                   ,
             ),
             w_func: None,
         },
@@ -3940,7 +3940,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             r_func: Some(
                 stmt_error_read
-                    as unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result,
+                   ,
             ),
             w_func: None,
         },
@@ -3950,7 +3950,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             r_func: Some(
                 stmt_error_list_read
-                    as unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result,
+                   ,
             ),
             w_func: None,
         },
@@ -3960,7 +3960,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             r_func: Some(
                 stmt_sqlstate_read
-                    as unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result,
+                   ,
             ),
             w_func: None,
         },
@@ -3970,7 +3970,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             r_func: Some(
                 stmt_id_read
-                    as unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result,
+                   ,
             ),
             w_func: None,
         },

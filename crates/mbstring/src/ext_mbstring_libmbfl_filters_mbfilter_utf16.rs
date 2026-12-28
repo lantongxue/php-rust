@@ -534,63 +534,39 @@ pub unsafe extern "C" fn init_convert_utf16() {
     if std::arch::is_x86_feature_detected!("avx2") {
         utf16be_to_wchar_ptr = Some(
             mb_utf16be_to_wchar_avx2
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_uchar,
-                    *mut size_t,
-                    *mut uint32_t,
-                    size_t,
-                    *mut ::core::ffi::c_uint,
-                ) -> size_t,
-        ) as mb_to_wchar_fn;
+               ,
+        );
         wchar_to_utf16be_ptr = Some(
             mb_wchar_to_utf16be_avx2
-                as unsafe extern "C" fn(*mut uint32_t, size_t, *mut mb_convert_buf, bool) -> (),
-        ) as mb_from_wchar_fn;
+               ,
+        );
         utf16le_to_wchar_ptr = Some(
             mb_utf16le_to_wchar_avx2
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_uchar,
-                    *mut size_t,
-                    *mut uint32_t,
-                    size_t,
-                    *mut ::core::ffi::c_uint,
-                ) -> size_t,
-        ) as mb_to_wchar_fn;
+               ,
+        );
         wchar_to_utf16le_ptr = Some(
             mb_wchar_to_utf16le_avx2
-                as unsafe extern "C" fn(*mut uint32_t, size_t, *mut mb_convert_buf, bool) -> (),
-        ) as mb_from_wchar_fn;
+               ,
+        );
         return;
     }
     {
         utf16be_to_wchar_ptr = Some(
             mb_utf16be_to_wchar_default
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_uchar,
-                    *mut size_t,
-                    *mut uint32_t,
-                    size_t,
-                    *mut ::core::ffi::c_uint,
-                ) -> size_t,
-        ) as mb_to_wchar_fn;
+               ,
+        );
         wchar_to_utf16be_ptr = Some(
             mb_wchar_to_utf16be_default
-                as unsafe extern "C" fn(*mut uint32_t, size_t, *mut mb_convert_buf, bool) -> (),
-        ) as mb_from_wchar_fn;
+               ,
+        );
         utf16le_to_wchar_ptr = Some(
             mb_utf16le_to_wchar_default
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_uchar,
-                    *mut size_t,
-                    *mut uint32_t,
-                    size_t,
-                    *mut ::core::ffi::c_uint,
-                ) -> size_t,
-        ) as mb_to_wchar_fn;
+               ,
+        );
         wchar_to_utf16le_ptr = Some(
             mb_wchar_to_utf16le_default
-                as unsafe extern "C" fn(*mut uint32_t, size_t, *mut mb_convert_buf, bool) -> (),
-        ) as mb_from_wchar_fn;
+               ,
+        );
     };
 }
 static mut mbfl_encoding_utf16_aliases: [*const ::core::ffi::c_char; 2] = [
@@ -610,27 +586,16 @@ pub static mut mbfl_encoding_utf16: mbfl_encoding = unsafe {
         output_filter: &raw const vtbl_wchar_utf16,
         to_wchar: Some(
             mb_utf16_to_wchar
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_uchar,
-                    *mut size_t,
-                    *mut uint32_t,
-                    size_t,
-                    *mut ::core::ffi::c_uint,
-                ) -> size_t,
+               ,
         ),
         from_wchar: Some(
             mb_wchar_to_utf16be
-                as unsafe extern "C" fn(*mut uint32_t, size_t, *mut mb_convert_buf, bool) -> (),
+               ,
         ),
         check: None,
         cut: Some(
             mb_cut_utf16
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_uchar,
-                    size_t,
-                    size_t,
-                    *mut ::core::ffi::c_uchar,
-                ) -> *mut zend_string,
+               ,
         ),
     }
 };
@@ -648,27 +613,16 @@ pub static mut mbfl_encoding_utf16be: mbfl_encoding = unsafe {
         output_filter: &raw const vtbl_wchar_utf16be,
         to_wchar: Some(
             mb_utf16be_to_wchar
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_uchar,
-                    *mut size_t,
-                    *mut uint32_t,
-                    size_t,
-                    *mut ::core::ffi::c_uint,
-                ) -> size_t,
+               ,
         ),
         from_wchar: Some(
             mb_wchar_to_utf16be
-                as unsafe extern "C" fn(*mut uint32_t, size_t, *mut mb_convert_buf, bool) -> (),
+               ,
         ),
         check: None,
         cut: Some(
             mb_cut_utf16be
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_uchar,
-                    size_t,
-                    size_t,
-                    *mut ::core::ffi::c_uchar,
-                ) -> *mut zend_string,
+               ,
         ),
     }
 };
@@ -686,27 +640,16 @@ pub static mut mbfl_encoding_utf16le: mbfl_encoding = unsafe {
         output_filter: &raw const vtbl_wchar_utf16le,
         to_wchar: Some(
             mb_utf16le_to_wchar
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_uchar,
-                    *mut size_t,
-                    *mut uint32_t,
-                    size_t,
-                    *mut ::core::ffi::c_uint,
-                ) -> size_t,
+               ,
         ),
         from_wchar: Some(
             mb_wchar_to_utf16le
-                as unsafe extern "C" fn(*mut uint32_t, size_t, *mut mb_convert_buf, bool) -> (),
+               ,
         ),
         check: None,
         cut: Some(
             mb_cut_utf16le
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_uchar,
-                    size_t,
-                    size_t,
-                    *mut ::core::ffi::c_uchar,
-                ) -> *mut zend_string,
+               ,
         ),
     }
 };
@@ -716,19 +659,16 @@ pub static mut vtbl_utf16_wchar: mbfl_convert_vtbl = unsafe {
         from: mbfl_no_encoding_utf16,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor as unsafe extern "C" fn(*mut mbfl_convert_filter) -> (),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
             mbfl_filt_conv_utf16_wchar
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    *mut mbfl_convert_filter,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         filter_flush: Some(
             mbfl_filt_conv_utf16_wchar_flush
-                as unsafe extern "C" fn(*mut mbfl_convert_filter) -> ::core::ffi::c_int,
+               ,
         ),
         filter_copy: None,
     }
@@ -739,19 +679,16 @@ pub static mut vtbl_wchar_utf16: mbfl_convert_vtbl = unsafe {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_utf16,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor as unsafe extern "C" fn(*mut mbfl_convert_filter) -> (),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
             mbfl_filt_conv_wchar_utf16be
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    *mut mbfl_convert_filter,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         filter_flush: Some(
             mbfl_filt_conv_common_flush
-                as unsafe extern "C" fn(*mut mbfl_convert_filter) -> ::core::ffi::c_int,
+               ,
         ),
         filter_copy: None,
     }
@@ -762,19 +699,16 @@ pub static mut vtbl_utf16be_wchar: mbfl_convert_vtbl = unsafe {
         from: mbfl_no_encoding_utf16be,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor as unsafe extern "C" fn(*mut mbfl_convert_filter) -> (),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
             mbfl_filt_conv_utf16be_wchar
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    *mut mbfl_convert_filter,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         filter_flush: Some(
             mbfl_filt_conv_utf16_wchar_flush
-                as unsafe extern "C" fn(*mut mbfl_convert_filter) -> ::core::ffi::c_int,
+               ,
         ),
         filter_copy: None,
     }
@@ -785,19 +719,16 @@ pub static mut vtbl_wchar_utf16be: mbfl_convert_vtbl = unsafe {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_utf16be,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor as unsafe extern "C" fn(*mut mbfl_convert_filter) -> (),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
             mbfl_filt_conv_wchar_utf16be
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    *mut mbfl_convert_filter,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         filter_flush: Some(
             mbfl_filt_conv_common_flush
-                as unsafe extern "C" fn(*mut mbfl_convert_filter) -> ::core::ffi::c_int,
+               ,
         ),
         filter_copy: None,
     }
@@ -808,19 +739,16 @@ pub static mut vtbl_utf16le_wchar: mbfl_convert_vtbl = unsafe {
         from: mbfl_no_encoding_utf16le,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor as unsafe extern "C" fn(*mut mbfl_convert_filter) -> (),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
             mbfl_filt_conv_utf16le_wchar
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    *mut mbfl_convert_filter,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         filter_flush: Some(
             mbfl_filt_conv_utf16_wchar_flush
-                as unsafe extern "C" fn(*mut mbfl_convert_filter) -> ::core::ffi::c_int,
+               ,
         ),
         filter_copy: None,
     }
@@ -831,19 +759,16 @@ pub static mut vtbl_wchar_utf16le: mbfl_convert_vtbl = unsafe {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_utf16le,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor as unsafe extern "C" fn(*mut mbfl_convert_filter) -> (),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
             mbfl_filt_conv_wchar_utf16le
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    *mut mbfl_convert_filter,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         filter_flush: Some(
             mbfl_filt_conv_common_flush
-                as unsafe extern "C" fn(*mut mbfl_convert_filter) -> ::core::ffi::c_int,
+               ,
         ),
         filter_copy: None,
     }
@@ -864,31 +789,15 @@ pub unsafe extern "C" fn mbfl_filt_conv_utf16_wchar(
         if n == 0xfffe as ::core::ffi::c_int {
             (*filter).filter_function = Some(
                 mbfl_filt_conv_utf16le_wchar
-                    as unsafe extern "C" fn(
-                        ::core::ffi::c_int,
-                        *mut mbfl_convert_filter,
-                    ) -> ::core::ffi::c_int,
+                   ,
             )
-                as Option<
-                    unsafe extern "C" fn(
-                        ::core::ffi::c_int,
-                        *mut mbfl_convert_filter,
-                    ) -> ::core::ffi::c_int,
-                >;
+               ;
         } else {
             (*filter).filter_function = Some(
                 mbfl_filt_conv_utf16be_wchar
-                    as unsafe extern "C" fn(
-                        ::core::ffi::c_int,
-                        *mut mbfl_convert_filter,
-                    ) -> ::core::ffi::c_int,
+                   ,
             )
-                as Option<
-                    unsafe extern "C" fn(
-                        ::core::ffi::c_int,
-                        *mut mbfl_convert_filter,
-                    ) -> ::core::ffi::c_int,
-                >;
+               ;
             if n >= 0xd800 as ::core::ffi::c_int && n <= 0xdbff as ::core::ffi::c_int {
                 (*filter).cache = n & 0x3ff as ::core::ffi::c_int;
                 (*filter).status = 2 as ::core::ffi::c_int;
@@ -1546,12 +1455,7 @@ unsafe extern "C" fn mb_wchar_to_utf16be_default(
                 w,
                 Some(
                     mb_wchar_to_utf16be_default
-                        as unsafe extern "C" fn(
-                            *mut uint32_t,
-                            size_t,
-                            *mut mb_convert_buf,
-                            bool,
-                        ) -> (),
+                       ,
                 ),
                 buf,
             );
@@ -1727,12 +1631,7 @@ unsafe extern "C" fn mb_wchar_to_utf16le_default(
                 w,
                 Some(
                     mb_wchar_to_utf16le_default
-                        as unsafe extern "C" fn(
-                            *mut uint32_t,
-                            size_t,
-                            *mut mb_convert_buf,
-                            bool,
-                        ) -> (),
+                       ,
                 ),
                 buf,
             );
@@ -1888,13 +1787,7 @@ unsafe extern "C" fn mb_wchar_to_utf16be_avx2(
                             w,
                             Some(
                                 mb_wchar_to_utf16be_default
-                                    as unsafe extern "C" fn(
-                                        *mut uint32_t,
-                                        size_t,
-                                        *mut mb_convert_buf,
-                                        bool,
-                                    )
-                                        -> (),
+                                   ,
                             ),
                             buf,
                         );
@@ -2060,13 +1953,7 @@ unsafe extern "C" fn mb_wchar_to_utf16le_avx2(
                             w,
                             Some(
                                 mb_wchar_to_utf16le_default
-                                    as unsafe extern "C" fn(
-                                        *mut uint32_t,
-                                        size_t,
-                                        *mut mb_convert_buf,
-                                        bool,
-                                    )
-                                        -> (),
+                                   ,
                             ),
                             buf,
                         );

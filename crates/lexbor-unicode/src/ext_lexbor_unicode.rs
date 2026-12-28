@@ -432,21 +432,12 @@ pub unsafe extern "C" fn lxb_unicode_normalization_form_set(
         0 => {
             (*uc).decomposition = Some(
                 lxb_unicode_canonical_decomposition
-                    as unsafe extern "C" fn(
-                        *mut lxb_unicode_normalizer_t,
-                        lxb_codepoint_t,
-                        *mut *mut lxb_unicode_buffer_t,
-                        *mut *const lxb_unicode_buffer_t,
-                    ) -> *mut lxb_unicode_buffer_t,
-            ) as lxb_unicode_de_handler_f;
+                   ,
+            );
             (*uc).composition = Some(
                 lxb_unicode_canonical
-                    as unsafe extern "C" fn(
-                        *mut lxb_unicode_buffer_t,
-                        *mut lxb_unicode_buffer_t,
-                        *mut lxb_unicode_buffer_t,
-                    ) -> (),
-            ) as lxb_unicode_co_handler_f;
+                   ,
+            );
             (*uc).quick_type = (LXB_UNICODE_QUICK_NFC_NO as ::core::ffi::c_int
                 | LXB_UNICODE_QUICK_NFC_MAYBE as ::core::ffi::c_int)
                 as lxb_unicode_quick_type_t;
@@ -454,42 +445,24 @@ pub unsafe extern "C" fn lxb_unicode_normalization_form_set(
         1 => {
             (*uc).decomposition = Some(
                 lxb_unicode_canonical_decomposition
-                    as unsafe extern "C" fn(
-                        *mut lxb_unicode_normalizer_t,
-                        lxb_codepoint_t,
-                        *mut *mut lxb_unicode_buffer_t,
-                        *mut *const lxb_unicode_buffer_t,
-                    ) -> *mut lxb_unicode_buffer_t,
-            ) as lxb_unicode_de_handler_f;
+                   ,
+            );
             (*uc).composition = Some(
                 lxb_unicode_compatibility
-                    as unsafe extern "C" fn(
-                        *mut lxb_unicode_buffer_t,
-                        *mut lxb_unicode_buffer_t,
-                        *mut lxb_unicode_buffer_t,
-                    ) -> (),
-            ) as lxb_unicode_co_handler_f;
+                   ,
+            );
             (*uc).quick_type = LXB_UNICODE_QUICK_NFD_NO as ::core::ffi::c_int
                 as lxb_unicode_quick_type_t;
         }
         2 => {
             (*uc).decomposition = Some(
                 lxb_unicode_compatibility_decomposition
-                    as unsafe extern "C" fn(
-                        *mut lxb_unicode_normalizer_t,
-                        lxb_codepoint_t,
-                        *mut *mut lxb_unicode_buffer_t,
-                        *mut *const lxb_unicode_buffer_t,
-                    ) -> *mut lxb_unicode_buffer_t,
-            ) as lxb_unicode_de_handler_f;
+                   ,
+            );
             (*uc).composition = Some(
                 lxb_unicode_canonical
-                    as unsafe extern "C" fn(
-                        *mut lxb_unicode_buffer_t,
-                        *mut lxb_unicode_buffer_t,
-                        *mut lxb_unicode_buffer_t,
-                    ) -> (),
-            ) as lxb_unicode_co_handler_f;
+                   ,
+            );
             (*uc).quick_type = (LXB_UNICODE_QUICK_NFKC_NO as ::core::ffi::c_int
                 | LXB_UNICODE_QUICK_NFKC_MAYBE as ::core::ffi::c_int)
                 as lxb_unicode_quick_type_t;
@@ -497,21 +470,12 @@ pub unsafe extern "C" fn lxb_unicode_normalization_form_set(
         3 => {
             (*uc).decomposition = Some(
                 lxb_unicode_compatibility_decomposition
-                    as unsafe extern "C" fn(
-                        *mut lxb_unicode_normalizer_t,
-                        lxb_codepoint_t,
-                        *mut *mut lxb_unicode_buffer_t,
-                        *mut *const lxb_unicode_buffer_t,
-                    ) -> *mut lxb_unicode_buffer_t,
-            ) as lxb_unicode_de_handler_f;
+                   ,
+            );
             (*uc).composition = Some(
                 lxb_unicode_compatibility
-                    as unsafe extern "C" fn(
-                        *mut lxb_unicode_buffer_t,
-                        *mut lxb_unicode_buffer_t,
-                        *mut lxb_unicode_buffer_t,
-                    ) -> (),
-            ) as lxb_unicode_co_handler_f;
+                   ,
+            );
             (*uc).quick_type = LXB_UNICODE_QUICK_NFKD_NO as ::core::ffi::c_int
                 as lxb_unicode_quick_type_t;
         }
@@ -1627,9 +1591,7 @@ pub unsafe extern "C" fn lxb_unicode_idna_entry_by_cp(
     return (&raw const lxb_unicode_idna_entries as *const lxb_unicode_idna_entry_t)
         .offset(
             (*(lxb_unicode_entry
-                as unsafe extern "C" fn(
-                    lxb_codepoint_t,
-                ) -> *const lxb_unicode_entry_t)(cp))
+               )(cp))
                 .idna as isize,
         ) as *const lxb_unicode_idna_entry_t;
 }

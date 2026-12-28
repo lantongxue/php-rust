@@ -436,12 +436,8 @@ unsafe extern "C" fn lxb_css_syntax_parser_call_back(
     if (*parser).rules <= (*parser).rules_begin {
         (*rules).state = Some(
             lxb_css_state_stop
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut ::core::ffi::c_void,
-                ) -> bool,
-        ) as lxb_css_parser_state_f;
+               ,
+        );
         return token;
     }
     return (*rules).back.expect("non-null function pointer")(parser, token, rules);
@@ -540,27 +536,15 @@ pub unsafe extern "C" fn lxb_css_syntax_parser_list_rules_push(
     *rule = lxb_css_syntax_rule {
         phase: Some(
             lxb_css_syntax_parser_list_rules
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut lxb_css_syntax_rule_t,
-                ) -> *const lxb_css_syntax_token_t,
+               ,
         ),
         state: Some(
             lxb_css_state_blank
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut ::core::ffi::c_void,
-                ) -> bool,
+               ,
         ),
         back: Some(
             lxb_css_syntax_parser_list_rules_back
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut lxb_css_syntax_rule_t,
-                ) -> *const lxb_css_syntax_token_t,
+               ,
         ),
         back_state: None,
         context: ctx,
@@ -604,20 +588,12 @@ pub unsafe extern "C" fn lxb_css_syntax_parser_at_rule_push(
     *rule = lxb_css_syntax_rule {
         phase: Some(
             lxb_css_syntax_parser_at_rule
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut lxb_css_syntax_rule_t,
-                ) -> *const lxb_css_syntax_token_t,
+               ,
         ),
         state: (*at_rule).prelude,
         back: Some(
             lxb_css_syntax_parser_at_back_to_prelude
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut lxb_css_syntax_rule_t,
-                ) -> *const lxb_css_syntax_token_t,
+               ,
         ),
         back_state: None,
         context: ctx,
@@ -661,20 +637,12 @@ pub unsafe extern "C" fn lxb_css_syntax_parser_qualified_push(
     *rule = lxb_css_syntax_rule {
         phase: Some(
             lxb_css_syntax_parser_qualified_rule
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut lxb_css_syntax_rule_t,
-                ) -> *const lxb_css_syntax_token_t,
+               ,
         ),
         state: (*qualified).prelude,
         back: Some(
             lxb_css_syntax_parser_qualified_back_to_prelude
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut lxb_css_syntax_rule_t,
-                ) -> *const lxb_css_syntax_token_t,
+               ,
         ),
         back_state: None,
         context: ctx,
@@ -716,27 +684,15 @@ pub unsafe extern "C" fn lxb_css_syntax_parser_block_push(
     *rule = lxb_css_syntax_rule {
         phase: Some(
             lxb_css_syntax_parser_block
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut lxb_css_syntax_rule_t,
-                ) -> *const lxb_css_syntax_token_t,
+               ,
         ),
         state: Some(
             lxb_css_state_blank
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut ::core::ffi::c_void,
-                ) -> bool,
+               ,
         ),
         back: Some(
             lxb_css_syntax_parser_block_back
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut lxb_css_syntax_rule_t,
-                ) -> *const lxb_css_syntax_token_t,
+               ,
         ),
         back_state: None,
         context: ctx,
@@ -780,39 +736,23 @@ pub unsafe extern "C" fn lxb_css_syntax_parser_declarations_push(
     phase = (if !name_validate {
         Some(
             lxb_css_syntax_parser_declarations_begin
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut lxb_css_syntax_rule_t,
-                ) -> *const lxb_css_syntax_token_t,
+               ,
         )
     } else {
         Some(
             lxb_css_syntax_parser_declarations_validate
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut lxb_css_syntax_rule_t,
-                ) -> *const lxb_css_syntax_token_t,
+               ,
         )
-    }) as lxb_css_syntax_state_f;
+    });
     *rule = lxb_css_syntax_rule {
         phase: phase,
         state: Some(
             lxb_css_state_blank
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut ::core::ffi::c_void,
-                ) -> bool,
+               ,
         ),
         back: Some(
             lxb_css_syntax_parser_declaration_back_to_value
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut lxb_css_syntax_rule_t,
-                ) -> *const lxb_css_syntax_token_t,
+               ,
         ),
         back_state: None,
         context: ctx,
@@ -855,20 +795,12 @@ pub unsafe extern "C" fn lxb_css_syntax_parser_components_push(
     *rule = lxb_css_syntax_rule {
         phase: Some(
             lxb_css_syntax_parser_components
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut lxb_css_syntax_rule_t,
-                ) -> *const lxb_css_syntax_token_t,
+               ,
         ),
         state: (*comp).prelude,
         back: Some(
             lxb_css_syntax_parser_components_back_to_value
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut lxb_css_syntax_rule_t,
-                ) -> *const lxb_css_syntax_token_t,
+               ,
         ),
         back_state: None,
         context: ctx,
@@ -910,20 +842,12 @@ pub unsafe extern "C" fn lxb_css_syntax_parser_function_push(
     *rule = lxb_css_syntax_rule {
         phase: Some(
             lxb_css_syntax_parser_function
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut lxb_css_syntax_rule_t,
-                ) -> *const lxb_css_syntax_token_t,
+               ,
         ),
         state: (*func).value,
         back: Some(
             lxb_css_syntax_parser_function_back
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut lxb_css_syntax_rule_t,
-                ) -> *const lxb_css_syntax_token_t,
+               ,
         ),
         back_state: None,
         context: ctx,
@@ -964,20 +888,12 @@ pub unsafe extern "C" fn lxb_css_syntax_parser_pipe_push(
     *rule = lxb_css_syntax_rule {
         phase: Some(
             lxb_css_syntax_parser_pipe
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut lxb_css_syntax_rule_t,
-                ) -> *const lxb_css_syntax_token_t,
+               ,
         ),
         state: (*pipe).prelude,
         back: Some(
             lxb_css_syntax_parser_pipe_back
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut lxb_css_syntax_rule_t,
-                ) -> *const lxb_css_syntax_token_t,
+               ,
         ),
         back_state: None,
         context: ctx,
@@ -1029,12 +945,8 @@ unsafe extern "C" fn lxb_css_syntax_parser_list_rules(
             3 => {
                 (*rule).phase = Some(
                     lxb_css_syntax_parser_list_rules_at
-                        as unsafe extern "C" fn(
-                            *mut lxb_css_parser_t,
-                            *const lxb_css_syntax_token_t,
-                            *mut lxb_css_syntax_rule_t,
-                        ) -> *const lxb_css_syntax_token_t,
-                ) as lxb_css_syntax_state_f;
+                       ,
+                );
                 current_block = 3512920355445576850;
                 break;
             }
@@ -1060,23 +972,15 @@ unsafe extern "C" fn lxb_css_syntax_parser_list_rules(
         17806910910573613658 => {
             (*rule).phase = Some(
                 lxb_css_syntax_parser_end
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut lxb_css_syntax_rule_t,
-                    ) -> *const lxb_css_syntax_token_t,
-            ) as lxb_css_syntax_state_f;
+                   ,
+            );
             return lxb_css_parser_token_end(parser, 0 as size_t);
         }
         1856101646708284338 => {
             (*rule).phase = Some(
                 lxb_css_syntax_parser_list_rules_qualified
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut lxb_css_syntax_rule_t,
-                    ) -> *const lxb_css_syntax_token_t,
-            ) as lxb_css_syntax_state_f;
+                   ,
+            );
         }
         _ => {}
     }
@@ -1152,12 +1056,8 @@ unsafe extern "C" fn lxb_css_syntax_parser_list_rules_back(
 ) -> *const lxb_css_syntax_token_t {
     (*rule).phase = Some(
         lxb_css_syntax_parser_list_rules
-            as unsafe extern "C" fn(
-                *mut lxb_css_parser_t,
-                *const lxb_css_syntax_token_t,
-                *mut lxb_css_syntax_rule_t,
-            ) -> *const lxb_css_syntax_token_t,
-    ) as lxb_css_syntax_state_f;
+           ,
+    );
     (*rule).state = (*rule).back_state;
     (*rule).skip_consume = true_0 != 0;
     return token;
@@ -1239,12 +1139,8 @@ unsafe extern "C" fn lxb_css_syntax_parser_at_rule(
     {
         (*rule).phase = Some(
             lxb_css_syntax_parser_at_prelude_end
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut lxb_css_syntax_rule_t,
-                ) -> *const lxb_css_syntax_token_t,
-        ) as lxb_css_syntax_state_f;
+               ,
+        );
     } else {
         match (*token).type_0 as ::core::ffi::c_uint {
             21 => {
@@ -1265,20 +1161,12 @@ unsafe extern "C" fn lxb_css_syntax_parser_at_rule(
                 if php_zend_type_core::value_is_zero((*rule).deep) {
                     (*rule).phase = Some(
                         lxb_css_syntax_parser_at_block
-                            as unsafe extern "C" fn(
-                                *mut lxb_css_parser_t,
-                                *const lxb_css_syntax_token_t,
-                                *mut lxb_css_syntax_rule_t,
-                            ) -> *const lxb_css_syntax_token_t,
-                    ) as lxb_css_syntax_state_f;
+                           ,
+                    );
                     (*rule).back = Some(
                         lxb_css_syntax_parser_end_back
-                            as unsafe extern "C" fn(
-                                *mut lxb_css_parser_t,
-                                *const lxb_css_syntax_token_t,
-                                *mut lxb_css_syntax_rule_t,
-                            ) -> *const lxb_css_syntax_token_t,
-                    ) as lxb_css_syntax_state_f;
+                           ,
+                    );
                     (*rule).skip_consume = true_0 != 0;
                     return lxb_css_parser_token_end(parser, (*token).offset as size_t);
                 }
@@ -1314,12 +1202,8 @@ unsafe extern "C" fn lxb_css_syntax_parser_at_rule(
                     if (*rule).nested {
                         (*rule).phase = Some(
                             lxb_css_syntax_parser_at_prelude_end
-                                as unsafe extern "C" fn(
-                                    *mut lxb_css_parser_t,
-                                    *const lxb_css_syntax_token_t,
-                                    *mut lxb_css_syntax_rule_t,
-                                ) -> *const lxb_css_syntax_token_t,
-                        ) as lxb_css_syntax_state_f;
+                               ,
+                        );
                         current_block = 10180875127139519238;
                     } else {
                         current_block = 17478428563724192186;
@@ -1344,12 +1228,8 @@ unsafe extern "C" fn lxb_css_syntax_parser_at_rule(
                 if php_zend_type_core::value_is_zero((*rule).deep) {
                     (*rule).phase = Some(
                         lxb_css_syntax_parser_at_prelude_end_consule_token
-                            as unsafe extern "C" fn(
-                                *mut lxb_css_parser_t,
-                                *const lxb_css_syntax_token_t,
-                                *mut lxb_css_syntax_rule_t,
-                            ) -> *const lxb_css_syntax_token_t,
-                    ) as lxb_css_syntax_state_f;
+                           ,
+                    );
                 } else {
                     return token
                 }
@@ -1358,12 +1238,8 @@ unsafe extern "C" fn lxb_css_syntax_parser_at_rule(
             27 => {
                 (*rule).phase = Some(
                     lxb_css_syntax_parser_at_prelude_end
-                        as unsafe extern "C" fn(
-                            *mut lxb_css_parser_t,
-                            *const lxb_css_syntax_token_t,
-                            *mut lxb_css_syntax_rule_t,
-                        ) -> *const lxb_css_syntax_token_t,
-                ) as lxb_css_syntax_state_f;
+                       ,
+                );
                 current_block = 10180875127139519238;
             }
             _ => return token,
@@ -1414,20 +1290,12 @@ unsafe extern "C" fn lxb_css_syntax_parser_at_prelude_end(
     let mut at_rule: *const lxb_css_syntax_cb_at_rule_t = (*rule).cbx.at_rule;
     (*rule).phase = Some(
         lxb_css_syntax_parser_end
-            as unsafe extern "C" fn(
-                *mut lxb_css_parser_t,
-                *const lxb_css_syntax_token_t,
-                *mut lxb_css_syntax_rule_t,
-            ) -> *const lxb_css_syntax_token_t,
-    ) as lxb_css_syntax_state_f;
+           ,
+    );
     (*rule).state = Some(
         lxb_css_state_success
-            as unsafe extern "C" fn(
-                *mut lxb_css_parser_t,
-                *const lxb_css_syntax_token_t,
-                *mut ::core::ffi::c_void,
-            ) -> bool,
-    ) as lxb_css_parser_state_f;
+           ,
+    );
     status = (*at_rule)
         .prelude_end
         .expect(
@@ -1447,12 +1315,8 @@ unsafe extern "C" fn lxb_css_syntax_parser_at_prelude_end_consule_token(
     let mut at_rule: *const lxb_css_syntax_cb_at_rule_t = (*rule).cbx.at_rule;
     (*rule).phase = Some(
         lxb_css_syntax_parser_end_consume_token
-            as unsafe extern "C" fn(
-                *mut lxb_css_parser_t,
-                *const lxb_css_syntax_token_t,
-                *mut lxb_css_syntax_rule_t,
-            ) -> *const lxb_css_syntax_token_t,
-    ) as lxb_css_syntax_state_f;
+           ,
+    );
     status = (*at_rule)
         .prelude_end
         .expect(
@@ -1470,12 +1334,8 @@ unsafe extern "C" fn lxb_css_syntax_parser_at_back_to_prelude(
 ) -> *const lxb_css_syntax_token_t {
     (*rule).phase = Some(
         lxb_css_syntax_parser_at_rule
-            as unsafe extern "C" fn(
-                *mut lxb_css_parser_t,
-                *const lxb_css_syntax_token_t,
-                *mut lxb_css_syntax_rule_t,
-            ) -> *const lxb_css_syntax_token_t,
-    ) as lxb_css_syntax_state_f;
+           ,
+    );
     (*rule).state = (*rule).back_state;
     (*rule).skip_consume = false_0 != 0;
     return token;
@@ -1546,20 +1406,12 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                         if php_zend_type_core::value_is_zero((*rule).deep) {
                             (*rule).phase = Some(
                                 lxb_css_syntax_parser_qualified_rule_block
-                                    as unsafe extern "C" fn(
-                                        *mut lxb_css_parser_t,
-                                        *const lxb_css_syntax_token_t,
-                                        *mut lxb_css_syntax_rule_t,
-                                    ) -> *const lxb_css_syntax_token_t,
-                            ) as lxb_css_syntax_state_f;
+                                   ,
+                            );
                             (*rule).back = Some(
                                 lxb_css_syntax_parser_end_back
-                                    as unsafe extern "C" fn(
-                                        *mut lxb_css_parser_t,
-                                        *const lxb_css_syntax_token_t,
-                                        *mut lxb_css_syntax_rule_t,
-                                    ) -> *const lxb_css_syntax_token_t,
-                            ) as lxb_css_syntax_state_f;
+                                   ,
+                            );
                             (*rule).skip_consume = true_0 != 0;
                             return lxb_css_parser_token_end(
                                 parser,
@@ -1657,20 +1509,12 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                         if php_zend_type_core::value_is_zero((*rule).deep) {
                             (*rule).phase = Some(
                                 lxb_css_syntax_parser_qualified_rule_block
-                                    as unsafe extern "C" fn(
-                                        *mut lxb_css_parser_t,
-                                        *const lxb_css_syntax_token_t,
-                                        *mut lxb_css_syntax_rule_t,
-                                    ) -> *const lxb_css_syntax_token_t,
-                            ) as lxb_css_syntax_state_f;
+                                   ,
+                            );
                             (*rule).back = Some(
                                 lxb_css_syntax_parser_end_back
-                                    as unsafe extern "C" fn(
-                                        *mut lxb_css_parser_t,
-                                        *const lxb_css_syntax_token_t,
-                                        *mut lxb_css_syntax_rule_t,
-                                    ) -> *const lxb_css_syntax_token_t,
-                            ) as lxb_css_syntax_state_f;
+                                   ,
+                            );
                             (*rule).skip_consume = true_0 != 0;
                             return lxb_css_parser_token_end(
                                 parser,
@@ -1768,20 +1612,12 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                         if php_zend_type_core::value_is_zero((*rule).deep) {
                             (*rule).phase = Some(
                                 lxb_css_syntax_parser_qualified_rule_block
-                                    as unsafe extern "C" fn(
-                                        *mut lxb_css_parser_t,
-                                        *const lxb_css_syntax_token_t,
-                                        *mut lxb_css_syntax_rule_t,
-                                    ) -> *const lxb_css_syntax_token_t,
-                            ) as lxb_css_syntax_state_f;
+                                   ,
+                            );
                             (*rule).back = Some(
                                 lxb_css_syntax_parser_end_back
-                                    as unsafe extern "C" fn(
-                                        *mut lxb_css_parser_t,
-                                        *const lxb_css_syntax_token_t,
-                                        *mut lxb_css_syntax_rule_t,
-                                    ) -> *const lxb_css_syntax_token_t,
-                            ) as lxb_css_syntax_state_f;
+                                   ,
+                            );
                             (*rule).skip_consume = true_0 != 0;
                             return lxb_css_parser_token_end(
                                 parser,
@@ -1879,20 +1715,12 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                         if php_zend_type_core::value_is_zero((*rule).deep) {
                             (*rule).phase = Some(
                                 lxb_css_syntax_parser_qualified_rule_block
-                                    as unsafe extern "C" fn(
-                                        *mut lxb_css_parser_t,
-                                        *const lxb_css_syntax_token_t,
-                                        *mut lxb_css_syntax_rule_t,
-                                    ) -> *const lxb_css_syntax_token_t,
-                            ) as lxb_css_syntax_state_f;
+                                   ,
+                            );
                             (*rule).back = Some(
                                 lxb_css_syntax_parser_end_back
-                                    as unsafe extern "C" fn(
-                                        *mut lxb_css_parser_t,
-                                        *const lxb_css_syntax_token_t,
-                                        *mut lxb_css_syntax_rule_t,
-                                    ) -> *const lxb_css_syntax_token_t,
-                            ) as lxb_css_syntax_state_f;
+                                   ,
+                            );
                             (*rule).skip_consume = true_0 != 0;
                             return lxb_css_parser_token_end(
                                 parser,
@@ -1990,20 +1818,12 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                         if php_zend_type_core::value_is_zero((*rule).deep) {
                             (*rule).phase = Some(
                                 lxb_css_syntax_parser_qualified_rule_block
-                                    as unsafe extern "C" fn(
-                                        *mut lxb_css_parser_t,
-                                        *const lxb_css_syntax_token_t,
-                                        *mut lxb_css_syntax_rule_t,
-                                    ) -> *const lxb_css_syntax_token_t,
-                            ) as lxb_css_syntax_state_f;
+                                   ,
+                            );
                             (*rule).back = Some(
                                 lxb_css_syntax_parser_end_back
-                                    as unsafe extern "C" fn(
-                                        *mut lxb_css_parser_t,
-                                        *const lxb_css_syntax_token_t,
-                                        *mut lxb_css_syntax_rule_t,
-                                    ) -> *const lxb_css_syntax_token_t,
-                            ) as lxb_css_syntax_state_f;
+                                   ,
+                            );
                             (*rule).skip_consume = true_0 != 0;
                             return lxb_css_parser_token_end(
                                 parser,
@@ -2102,20 +1922,12 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                         if php_zend_type_core::value_is_zero((*rule).deep) {
                             (*rule).phase = Some(
                                 lxb_css_syntax_parser_qualified_rule_block
-                                    as unsafe extern "C" fn(
-                                        *mut lxb_css_parser_t,
-                                        *const lxb_css_syntax_token_t,
-                                        *mut lxb_css_syntax_rule_t,
-                                    ) -> *const lxb_css_syntax_token_t,
-                            ) as lxb_css_syntax_state_f;
+                                   ,
+                            );
                             (*rule).back = Some(
                                 lxb_css_syntax_parser_end_back
-                                    as unsafe extern "C" fn(
-                                        *mut lxb_css_parser_t,
-                                        *const lxb_css_syntax_token_t,
-                                        *mut lxb_css_syntax_rule_t,
-                                    ) -> *const lxb_css_syntax_token_t,
-                            ) as lxb_css_syntax_state_f;
+                                   ,
+                            );
                             (*rule).skip_consume = true_0 != 0;
                             return lxb_css_parser_token_end(
                                 parser,
@@ -2172,12 +1984,8 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
     }
     (*rule).phase = Some(
         lxb_css_syntax_parser_qualified_prelude_end
-            as unsafe extern "C" fn(
-                *mut lxb_css_parser_t,
-                *const lxb_css_syntax_token_t,
-                *mut lxb_css_syntax_rule_t,
-            ) -> *const lxb_css_syntax_token_t,
-    ) as lxb_css_syntax_state_f;
+           ,
+    );
     (*rule).skip_consume = true_0 != 0;
     return lxb_css_parser_token_end(parser, (*token).offset as size_t);
 }
@@ -2225,20 +2033,12 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_prelude_end(
     }
     (*rule).phase = Some(
         lxb_css_syntax_parser_end
-            as unsafe extern "C" fn(
-                *mut lxb_css_parser_t,
-                *const lxb_css_syntax_token_t,
-                *mut lxb_css_syntax_rule_t,
-            ) -> *const lxb_css_syntax_token_t,
-    ) as lxb_css_syntax_state_f;
+           ,
+    );
     (*rule).state = Some(
         lxb_css_state_success
-            as unsafe extern "C" fn(
-                *mut lxb_css_parser_t,
-                *const lxb_css_syntax_token_t,
-                *mut ::core::ffi::c_void,
-            ) -> bool,
-    ) as lxb_css_parser_state_f;
+           ,
+    );
     return lxb_css_syntax_token_parser_do_phase_again(parser);
 }
 unsafe extern "C" fn lxb_css_syntax_parser_qualified_back_to_prelude(
@@ -2248,12 +2048,8 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_back_to_prelude(
 ) -> *const lxb_css_syntax_token_t {
     (*rule).phase = Some(
         lxb_css_syntax_parser_qualified_rule
-            as unsafe extern "C" fn(
-                *mut lxb_css_parser_t,
-                *const lxb_css_syntax_token_t,
-                *mut lxb_css_syntax_rule_t,
-            ) -> *const lxb_css_syntax_token_t,
-    ) as lxb_css_syntax_state_f;
+           ,
+    );
     (*rule).state = (*rule).back_state;
     (*rule).skip_consume = false_0 != 0;
     return token;
@@ -2331,24 +2127,16 @@ unsafe extern "C" fn lxb_css_syntax_parser_block(
             27 => {
                 (*rule).phase = Some(
                     lxb_css_syntax_parser_end
-                        as unsafe extern "C" fn(
-                            *mut lxb_css_parser_t,
-                            *const lxb_css_syntax_token_t,
-                            *mut lxb_css_syntax_rule_t,
-                        ) -> *const lxb_css_syntax_token_t,
-                ) as lxb_css_syntax_state_f;
+                       ,
+                );
                 current_block = 12147880666119273379;
                 break;
             }
             3 => {
                 (*rule).phase = Some(
                     lxb_css_syntax_parser_block_at
-                        as unsafe extern "C" fn(
-                            *mut lxb_css_parser_t,
-                            *const lxb_css_syntax_token_t,
-                            *mut lxb_css_syntax_rule_t,
-                        ) -> *const lxb_css_syntax_token_t,
-                ) as lxb_css_syntax_state_f;
+                       ,
+                );
                 current_block = 12147880666119273379;
                 break;
             }
@@ -2380,32 +2168,20 @@ unsafe extern "C" fn lxb_css_syntax_parser_block(
         2497345631158940666 => {
             (*rule).phase = Some(
                 lxb_css_syntax_parser_block_qualified
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut lxb_css_syntax_rule_t,
-                    ) -> *const lxb_css_syntax_token_t,
-            ) as lxb_css_syntax_state_f;
+                   ,
+            );
         }
         17216689946888361452 => {
             (*rule).phase = Some(
                 lxb_css_syntax_parser_end_consume_token
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut lxb_css_syntax_rule_t,
-                    ) -> *const lxb_css_syntax_token_t,
-            ) as lxb_css_syntax_state_f;
+                   ,
+            );
         }
         4956146061682418353 => {
             (*rule).phase = Some(
                 lxb_css_syntax_parser_block_declarations
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut lxb_css_syntax_rule_t,
-                    ) -> *const lxb_css_syntax_token_t,
-            ) as lxb_css_syntax_state_f;
+                   ,
+            );
         }
         _ => {}
     }
@@ -2531,12 +2307,8 @@ unsafe extern "C" fn lxb_css_syntax_parser_block_back(
 ) -> *const lxb_css_syntax_token_t {
     (*rule).phase = Some(
         lxb_css_syntax_parser_block
-            as unsafe extern "C" fn(
-                *mut lxb_css_parser_t,
-                *const lxb_css_syntax_token_t,
-                *mut lxb_css_syntax_rule_t,
-            ) -> *const lxb_css_syntax_token_t,
-    ) as lxb_css_syntax_state_f;
+           ,
+    );
     (*rule).state = (*rule).back_state;
     (*rule).skip_consume = true_0 != 0;
     return token;
@@ -2552,12 +2324,8 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_validate(
     {
         (*rule).phase = Some(
             lxb_css_syntax_parser_declarations_drop
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut lxb_css_syntax_rule_t,
-                ) -> *const lxb_css_syntax_token_t,
-        ) as lxb_css_syntax_state_f;
+               ,
+        );
         (*rule).state = (*(*rule).cbx.cb).failed;
         (*rule).begin = (*token).offset as size_t;
         (*rule).context_old = (*rule).context;
@@ -2591,12 +2359,8 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_begin(
     }
     (*rule).phase = Some(
         lxb_css_syntax_parser_declarations_name
-            as unsafe extern "C" fn(
-                *mut lxb_css_parser_t,
-                *const lxb_css_syntax_token_t,
-                *mut lxb_css_syntax_rule_t,
-            ) -> *const lxb_css_syntax_token_t,
-    ) as lxb_css_syntax_state_f;
+           ,
+    );
     (*rule).context_old = (*rule).context;
     (*rule).context = declr_ctx;
     (*rule).skip_consume = false_0 != 0;
@@ -2640,12 +2404,8 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_name(
     (*parser).offset.value_end = 0 as size_t;
     (*rule).phase = Some(
         lxb_css_syntax_parser_declarations_value
-            as unsafe extern "C" fn(
-                *mut lxb_css_parser_t,
-                *const lxb_css_syntax_token_t,
-                *mut lxb_css_syntax_rule_t,
-            ) -> *const lxb_css_syntax_token_t,
-    ) as lxb_css_syntax_state_f;
+           ,
+    );
     return lxb_css_syntax_parser_declarations_value(parser, token, rule);
 }
 unsafe extern "C" fn lxb_css_syntax_parser_declarations_value(
@@ -2748,12 +2508,8 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_value(
                 if php_zend_type_core::value_is_zero((*rule).deep) {
                     (*rule).phase = Some(
                         lxb_css_syntax_parser_declarations_next
-                            as unsafe extern "C" fn(
-                                *mut lxb_css_parser_t,
-                                *const lxb_css_syntax_token_t,
-                                *mut lxb_css_syntax_rule_t,
-                            ) -> *const lxb_css_syntax_token_t,
-                    ) as lxb_css_syntax_state_f;
+                           ,
+                    );
                     offset = (*token).offset as size_t;
                     (*parser).offset.value_begin = (*rule).begin;
                     (*parser).offset.end = offset;
@@ -2873,12 +2629,8 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_value(
             }
             (*rule).phase = Some(
                 lxb_css_syntax_parser_declaration_end
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut lxb_css_syntax_rule_t,
-                    ) -> *const lxb_css_syntax_token_t,
-            ) as lxb_css_syntax_state_f;
+                   ,
+            );
             (*rule).skip_consume = true_0 != 0;
             return lxb_css_parser_token_end(parser, (*token).offset as size_t);
         }
@@ -2942,12 +2694,8 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                         if php_zend_type_core::value_is_zero((*rule).deep) {
                             (*rule).phase = Some(
                                 lxb_css_syntax_parser_declarations_next
-                                    as unsafe extern "C" fn(
-                                        *mut lxb_css_parser_t,
-                                        *const lxb_css_syntax_token_t,
-                                        *mut lxb_css_syntax_rule_t,
-                                    ) -> *const lxb_css_syntax_token_t,
-                            ) as lxb_css_syntax_state_f;
+                                   ,
+                            );
                             offset = (*token).offset as size_t;
                             (*parser).offset.value_begin = (*rule).begin;
                             (*parser).offset.end = offset;
@@ -3040,12 +2788,8 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                         if php_zend_type_core::value_is_zero((*rule).deep) {
                             (*rule).phase = Some(
                                 lxb_css_syntax_parser_declarations_next
-                                    as unsafe extern "C" fn(
-                                        *mut lxb_css_parser_t,
-                                        *const lxb_css_syntax_token_t,
-                                        *mut lxb_css_syntax_rule_t,
-                                    ) -> *const lxb_css_syntax_token_t,
-                            ) as lxb_css_syntax_state_f;
+                                   ,
+                            );
                             offset = (*token).offset as size_t;
                             (*parser).offset.value_begin = (*rule).begin;
                             (*parser).offset.end = offset;
@@ -3138,12 +2882,8 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                         if php_zend_type_core::value_is_zero((*rule).deep) {
                             (*rule).phase = Some(
                                 lxb_css_syntax_parser_declarations_next
-                                    as unsafe extern "C" fn(
-                                        *mut lxb_css_parser_t,
-                                        *const lxb_css_syntax_token_t,
-                                        *mut lxb_css_syntax_rule_t,
-                                    ) -> *const lxb_css_syntax_token_t,
-                            ) as lxb_css_syntax_state_f;
+                                   ,
+                            );
                             offset = (*token).offset as size_t;
                             (*parser).offset.value_begin = (*rule).begin;
                             (*parser).offset.end = offset;
@@ -3236,12 +2976,8 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                         if php_zend_type_core::value_is_zero((*rule).deep) {
                             (*rule).phase = Some(
                                 lxb_css_syntax_parser_declarations_next
-                                    as unsafe extern "C" fn(
-                                        *mut lxb_css_parser_t,
-                                        *const lxb_css_syntax_token_t,
-                                        *mut lxb_css_syntax_rule_t,
-                                    ) -> *const lxb_css_syntax_token_t,
-                            ) as lxb_css_syntax_state_f;
+                                   ,
+                            );
                             offset = (*token).offset as size_t;
                             (*parser).offset.value_begin = (*rule).begin;
                             (*parser).offset.end = offset;
@@ -3334,12 +3070,8 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                         if php_zend_type_core::value_is_zero((*rule).deep) {
                             (*rule).phase = Some(
                                 lxb_css_syntax_parser_declarations_next
-                                    as unsafe extern "C" fn(
-                                        *mut lxb_css_parser_t,
-                                        *const lxb_css_syntax_token_t,
-                                        *mut lxb_css_syntax_rule_t,
-                                    ) -> *const lxb_css_syntax_token_t,
-                            ) as lxb_css_syntax_state_f;
+                                   ,
+                            );
                             offset = (*token).offset as size_t;
                             (*parser).offset.value_begin = (*rule).begin;
                             (*parser).offset.end = offset;
@@ -3432,12 +3164,8 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                         if php_zend_type_core::value_is_zero((*rule).deep) {
                             (*rule).phase = Some(
                                 lxb_css_syntax_parser_declarations_next
-                                    as unsafe extern "C" fn(
-                                        *mut lxb_css_parser_t,
-                                        *const lxb_css_syntax_token_t,
-                                        *mut lxb_css_syntax_rule_t,
-                                    ) -> *const lxb_css_syntax_token_t,
-                            ) as lxb_css_syntax_state_f;
+                                   ,
+                            );
                             offset = (*token).offset as size_t;
                             (*parser).offset.value_begin = (*rule).begin;
                             (*parser).offset.end = offset;
@@ -3531,12 +3259,8 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                         if php_zend_type_core::value_is_zero((*rule).deep) {
                             (*rule).phase = Some(
                                 lxb_css_syntax_parser_declarations_next
-                                    as unsafe extern "C" fn(
-                                        *mut lxb_css_parser_t,
-                                        *const lxb_css_syntax_token_t,
-                                        *mut lxb_css_syntax_rule_t,
-                                    ) -> *const lxb_css_syntax_token_t,
-                            ) as lxb_css_syntax_state_f;
+                                   ,
+                            );
                             offset = (*token).offset as size_t;
                             (*parser).offset.value_begin = (*rule).begin;
                             (*parser).offset.end = offset;
@@ -3608,12 +3332,8 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
     }
     (*rule).phase = Some(
         lxb_css_syntax_parser_declaration_end
-            as unsafe extern "C" fn(
-                *mut lxb_css_parser_t,
-                *const lxb_css_syntax_token_t,
-                *mut lxb_css_syntax_rule_t,
-            ) -> *const lxb_css_syntax_token_t,
-    ) as lxb_css_syntax_state_f;
+           ,
+    );
     (*rule).skip_consume = true_0 != 0;
     return lxb_css_parser_token_end(parser, (*token).offset as size_t);
 }
@@ -3630,11 +3350,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_next(
     if (*rule).state
         != Some(
             lxb_css_state_success
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut ::core::ffi::c_void,
-                ) -> bool,
+               ,
         )
     {
         (*rule).skip_consume = true_0 != 0;
@@ -3669,12 +3385,8 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_next(
             27 => {
                 (*rule).phase = Some(
                     lxb_css_syntax_parser_declarations_end
-                        as unsafe extern "C" fn(
-                            *mut lxb_css_parser_t,
-                            *const lxb_css_syntax_token_t,
-                            *mut lxb_css_syntax_rule_t,
-                        ) -> *const lxb_css_syntax_token_t,
-                ) as lxb_css_syntax_state_f;
+                       ,
+                );
                 current_block_35 = 5689316957504528238;
                 break;
             }
@@ -3713,33 +3425,21 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_next(
             lxb_css_syntax_token_consume((*parser).tkz);
             (*rule).phase = Some(
                 lxb_css_syntax_parser_declarations_name
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut lxb_css_syntax_rule_t,
-                    ) -> *const lxb_css_syntax_token_t,
-            ) as lxb_css_syntax_state_f;
+                   ,
+            );
             (*rule).context = out_rule;
         }
         12213493055128581218 => {
             if (*rule).nested {
                 (*rule).phase = Some(
                     lxb_css_syntax_parser_declarations_end
-                        as unsafe extern "C" fn(
-                            *mut lxb_css_parser_t,
-                            *const lxb_css_syntax_token_t,
-                            *mut lxb_css_syntax_rule_t,
-                        ) -> *const lxb_css_syntax_token_t,
-                ) as lxb_css_syntax_state_f;
+                       ,
+                );
             } else {
                 (*rule).phase = Some(
                     lxb_css_syntax_parser_declarations_drop
-                        as unsafe extern "C" fn(
-                            *mut lxb_css_parser_t,
-                            *const lxb_css_syntax_token_t,
-                            *mut lxb_css_syntax_rule_t,
-                        ) -> *const lxb_css_syntax_token_t,
-                ) as lxb_css_syntax_state_f;
+                       ,
+                );
                 (*rule).state = (*(*rule).cbx.cb).failed;
                 (*rule).begin = (*token).offset as size_t;
                 (*rule).context = NULL;
@@ -3762,12 +3462,8 @@ unsafe extern "C" fn lxb_css_syntax_parser_declaration_back_to_value(
 ) -> *const lxb_css_syntax_token_t {
     (*rule).phase = Some(
         lxb_css_syntax_parser_declarations_value
-            as unsafe extern "C" fn(
-                *mut lxb_css_parser_t,
-                *const lxb_css_syntax_token_t,
-                *mut lxb_css_syntax_rule_t,
-            ) -> *const lxb_css_syntax_token_t,
-    ) as lxb_css_syntax_state_f;
+           ,
+    );
     (*rule).state = (*rule).back_state;
     (*rule).skip_consume = false_0 != 0;
     return token;
@@ -3794,11 +3490,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declaration_end_handler(
     if (*rule).state
         != Some(
             lxb_css_state_success
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut ::core::ffi::c_void,
-                ) -> bool,
+               ,
         )
     {
         (*rule).skip_consume = true_0 != 0;
@@ -4087,12 +3779,8 @@ unsafe extern "C" fn lxb_css_syntax_parser_components(
     }
     (*rule).phase = Some(
         lxb_css_syntax_parser_end
-            as unsafe extern "C" fn(
-                *mut lxb_css_parser_t,
-                *const lxb_css_syntax_token_t,
-                *mut lxb_css_syntax_rule_t,
-            ) -> *const lxb_css_syntax_token_t,
-    ) as lxb_css_syntax_state_f;
+           ,
+    );
     (*rule).skip_consume = true_0 != 0;
     return lxb_css_parser_token_end(parser, (*token).offset as size_t);
 }
@@ -4103,12 +3791,8 @@ unsafe extern "C" fn lxb_css_syntax_parser_components_back_to_value(
 ) -> *const lxb_css_syntax_token_t {
     (*rule).phase = Some(
         lxb_css_syntax_parser_components
-            as unsafe extern "C" fn(
-                *mut lxb_css_parser_t,
-                *const lxb_css_syntax_token_t,
-                *mut lxb_css_syntax_rule_t,
-            ) -> *const lxb_css_syntax_token_t,
-    ) as lxb_css_syntax_state_f;
+           ,
+    );
     (*rule).state = (*rule).back_state;
     (*rule).skip_consume = false_0 != 0;
     return token;
@@ -4147,12 +3831,8 @@ unsafe extern "C" fn lxb_css_syntax_parser_function(
             if php_zend_type_core::value_is_zero((*rule).deep) {
                 (*rule).phase = Some(
                     lxb_css_syntax_parser_end_consume_token
-                        as unsafe extern "C" fn(
-                            *mut lxb_css_parser_t,
-                            *const lxb_css_syntax_token_t,
-                            *mut lxb_css_syntax_rule_t,
-                        ) -> *const lxb_css_syntax_token_t,
-                ) as lxb_css_syntax_state_f;
+                       ,
+                );
             } else {
                 if *(*parser).types_pos.offset(-(1 as ::core::ffi::c_int) as isize)
                     as ::core::ffi::c_uint == (*token).type_0 as ::core::ffi::c_uint
@@ -4177,12 +3857,8 @@ unsafe extern "C" fn lxb_css_syntax_parser_function(
         27 => {
             (*rule).phase = Some(
                 lxb_css_syntax_parser_end
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut lxb_css_syntax_rule_t,
-                    ) -> *const lxb_css_syntax_token_t,
-            ) as lxb_css_syntax_state_f;
+                   ,
+            );
             current_block = 3301674529067098861;
         }
         _ => return token,
@@ -4208,12 +3884,8 @@ unsafe extern "C" fn lxb_css_syntax_parser_function_back(
 ) -> *const lxb_css_syntax_token_t {
     (*rule).phase = Some(
         lxb_css_syntax_parser_function
-            as unsafe extern "C" fn(
-                *mut lxb_css_parser_t,
-                *const lxb_css_syntax_token_t,
-                *mut lxb_css_syntax_rule_t,
-            ) -> *const lxb_css_syntax_token_t,
-    ) as lxb_css_syntax_state_f;
+           ,
+    );
     (*rule).state = (*rule).back_state;
     (*rule).skip_consume = false_0 != 0;
     return token;
@@ -4230,12 +3902,8 @@ unsafe extern "C" fn lxb_css_syntax_parser_pipe(
     {
         (*rule).phase = Some(
             lxb_css_syntax_parser_end
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut lxb_css_syntax_rule_t,
-                ) -> *const lxb_css_syntax_token_t,
-        ) as lxb_css_syntax_state_f;
+               ,
+        );
         (*rule).skip_consume = true_0 != 0;
         return lxb_css_parser_token_end(parser, (*token).offset as size_t);
     }
@@ -4248,12 +3916,8 @@ unsafe extern "C" fn lxb_css_syntax_parser_pipe_back(
 ) -> *const lxb_css_syntax_token_t {
     (*rule).phase = Some(
         lxb_css_syntax_parser_pipe
-            as unsafe extern "C" fn(
-                *mut lxb_css_parser_t,
-                *const lxb_css_syntax_token_t,
-                *mut lxb_css_syntax_rule_t,
-            ) -> *const lxb_css_syntax_token_t,
-    ) as lxb_css_syntax_state_f;
+           ,
+    );
     (*rule).state = (*rule).back_state;
     (*rule).skip_consume = false_0 != 0;
     return token;
@@ -4265,20 +3929,12 @@ unsafe extern "C" fn lxb_css_syntax_parser_end_back(
 ) -> *const lxb_css_syntax_token_t {
     (*rule).phase = Some(
         lxb_css_syntax_parser_end
-            as unsafe extern "C" fn(
-                *mut lxb_css_parser_t,
-                *const lxb_css_syntax_token_t,
-                *mut lxb_css_syntax_rule_t,
-            ) -> *const lxb_css_syntax_token_t,
-    ) as lxb_css_syntax_state_f;
+           ,
+    );
     (*rule).state = Some(
         lxb_css_state_blank
-            as unsafe extern "C" fn(
-                *mut lxb_css_parser_t,
-                *const lxb_css_syntax_token_t,
-                *mut ::core::ffi::c_void,
-            ) -> bool,
-    ) as lxb_css_parser_state_f;
+           ,
+    );
     return token;
 }
 #[no_mangle]
@@ -4295,11 +3951,7 @@ pub unsafe extern "C" fn lxb_css_syntax_parser_end(
     if (*rule).state
         != Some(
             lxb_css_state_success
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut ::core::ffi::c_void,
-                ) -> bool,
+               ,
         )
     {
         return lxb_css_parser_token_end(parser, (*token).offset as size_t);
@@ -4330,11 +3982,7 @@ pub unsafe extern "C" fn lxb_css_syntax_parser_end_consume_token(
     if (*rule).state
         != Some(
             lxb_css_state_success
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut ::core::ffi::c_void,
-                ) -> bool,
+               ,
         )
     {
         return lxb_css_parser_token_end(parser, (*token).offset as size_t);

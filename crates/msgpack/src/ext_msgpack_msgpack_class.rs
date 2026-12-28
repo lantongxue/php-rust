@@ -1014,11 +1014,7 @@ unsafe extern "C" fn i_zend_is_true(mut op: *const zval) -> bool {
                 if ((*(*(*op).value.obj).handlers).cast_object
                     == Some(
                         zend_std_cast_object_tostring
-                            as unsafe extern "C" fn(
-                                *mut zend_object,
-                                *mut zval,
-                                ::core::ffi::c_int,
-                            ) -> zend_result,
+                           ,
                     )) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     result = 1 as ::core::ffi::c_int != 0;
@@ -3074,8 +3070,8 @@ pub unsafe extern "C" fn msgpack_init_class() {
     msgpack_ce = zend_register_internal_class(&raw mut ce);
     (*msgpack_ce).c2rust_unnamed_0.create_object = Some(
         php_msgpack_base_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     memcpy(
         &raw mut msgpack_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -3083,8 +3079,8 @@ pub unsafe extern "C" fn msgpack_init_class() {
     );
     msgpack_handlers.offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     msgpack_handlers.free_obj = Some(
-        php_msgpack_base_free as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        php_msgpack_base_free,
+    );
     zend_declare_class_constant_long(
         msgpack_ce,
         b"OPT_PHPONLY\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3125,8 +3121,8 @@ pub unsafe extern "C" fn msgpack_init_class() {
     msgpack_unpacker_ce = zend_register_internal_class(&raw mut ce);
     (*msgpack_unpacker_ce).c2rust_unnamed_0.create_object = Some(
         php_msgpack_unpacker_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     memcpy(
         &raw mut msgpack_unpacker_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -3135,8 +3131,8 @@ pub unsafe extern "C" fn msgpack_init_class() {
     msgpack_unpacker_handlers.offset = 41104 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
     msgpack_unpacker_handlers.free_obj = Some(
-        php_msgpack_unpacker_free as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        php_msgpack_unpacker_free,
+    );
     msgpack_unpacker_handlers.clone_obj = None;
 }
 pub const MSGPACK_CLASS_OPT_PHPONLY: ::core::ffi::c_int = -(1001 as ::core::ffi::c_int);

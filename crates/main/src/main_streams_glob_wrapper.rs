@@ -929,26 +929,17 @@ pub static mut php_glob_stream_ops: php_stream_ops = unsafe {
         write: None,
         read: Some(
             php_glob_stream_read
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *mut ::core::ffi::c_char,
-                    size_t,
-                ) -> ssize_t,
+               ,
         ),
         close: Some(
             php_glob_stream_close
-                as unsafe extern "C" fn(*mut php_stream, ::core::ffi::c_int) -> ::core::ffi::c_int,
+               ,
         ),
         flush: None,
         label: b"glob\0" as *const u8 as *const ::core::ffi::c_char,
         seek: Some(
             php_glob_stream_rewind
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    zend_off_t,
-                    ::core::ffi::c_int,
-                    *mut zend_off_t,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         cast: None,
         stat: None,
@@ -1057,14 +1048,7 @@ static mut php_glob_stream_wrapper_ops: php_stream_wrapper_ops = unsafe {
         url_stat: None,
         dir_opener: Some(
             php_glob_stream_opener
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    *mut *mut zend_string,
-                    *mut php_stream_context,
-                ) -> *mut php_stream,
+               ,
         ),
         label: b"glob\0" as *const u8 as *const ::core::ffi::c_char,
         unlink: None,

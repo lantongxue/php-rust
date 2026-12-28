@@ -596,11 +596,7 @@ unsafe extern "C" fn lxb_unicode_idna_processing_body(
                     buf_p.offset_from(buf) as ::core::ffi::c_long as size_t,
                     Some(
                         lxb_unicode_idna_norm_c_cb
-                            as unsafe extern "C" fn(
-                                *const lxb_codepoint_t,
-                                size_t,
-                                *mut ::core::ffi::c_void,
-                            ) -> lxb_status_t,
+                           ,
                     ),
                     &raw mut context as *mut ::core::ffi::c_void,
                     true_0 != 0,
@@ -671,11 +667,7 @@ unsafe extern "C" fn lxb_unicode_idna_norm_c_send(
             p.offset_from(cps) as ::core::ffi::c_long as size_t,
             Some(
                 lxb_unicode_idna_punycode_cb
-                    as unsafe extern "C" fn(
-                        *const lxb_codepoint_t,
-                        size_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             context as *mut ::core::ffi::c_void,
         );
@@ -798,12 +790,7 @@ unsafe extern "C" fn lxb_unicode_idna_to_ascii_body(
             length,
             Some(
                 lxb_unicode_idna_to_ascii_cb
-                    as unsafe extern "C" fn(
-                        *const lxb_codepoint_t,
-                        size_t,
-                        *mut ::core::ffi::c_void,
-                        lxb_status_t,
-                    ) -> lxb_status_t,
+                   ,
             ),
             &raw mut context as *mut ::core::ffi::c_void,
             flags,
@@ -815,12 +802,7 @@ unsafe extern "C" fn lxb_unicode_idna_to_ascii_body(
             length,
             Some(
                 lxb_unicode_idna_to_ascii_cb
-                    as unsafe extern "C" fn(
-                        *const lxb_codepoint_t,
-                        size_t,
-                        *mut ::core::ffi::c_void,
-                        lxb_status_t,
-                    ) -> lxb_status_t,
+                   ,
             ),
             &raw mut context as *mut ::core::ffi::c_void,
             flags,
@@ -852,12 +834,7 @@ unsafe extern "C" fn lxb_unicode_idna_to_ascii_cb(
         len,
         Some(
             lxb_unicode_idna_ascii_puny_cb
-                as unsafe extern "C" fn(
-                    *const lxb_char_t,
-                    size_t,
-                    *mut ::core::ffi::c_void,
-                    bool,
-                ) -> lxb_status_t,
+               ,
         ),
         ctx,
     );
@@ -1156,12 +1133,7 @@ unsafe extern "C" fn lxb_unicode_idna_to_unicode_body(
             length,
             Some(
                 lxb_unicode_idna_to_unicode_cb
-                    as unsafe extern "C" fn(
-                        *const lxb_codepoint_t,
-                        size_t,
-                        *mut ::core::ffi::c_void,
-                        lxb_status_t,
-                    ) -> lxb_status_t,
+                   ,
             ),
             &raw mut context as *mut ::core::ffi::c_void,
             flags,
@@ -1173,12 +1145,7 @@ unsafe extern "C" fn lxb_unicode_idna_to_unicode_body(
             length,
             Some(
                 lxb_unicode_idna_to_unicode_cb
-                    as unsafe extern "C" fn(
-                        *const lxb_codepoint_t,
-                        size_t,
-                        *mut ::core::ffi::c_void,
-                        lxb_status_t,
-                    ) -> lxb_status_t,
+                   ,
             ),
             &raw mut context as *mut ::core::ffi::c_void,
             flags,

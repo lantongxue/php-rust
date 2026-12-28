@@ -1358,8 +1358,8 @@ unsafe extern "C" fn fcgi_setup_signals() {
     sigemptyset(&raw mut new_sa.sa_mask);
     new_sa.sa_flags = 0 as ::core::ffi::c_int;
     new_sa.__sigaction_handler.sa_handler = Some(
-        fcgi_signal_handler as unsafe extern "C" fn(::core::ffi::c_int) -> (),
-    ) as __sighandler_t;
+        fcgi_signal_handler,
+    );
     sigaction(SIGUSR1, &raw mut new_sa, ::core::ptr::null_mut::<sigaction>());
     sigaction(SIGTERM, &raw mut new_sa, ::core::ptr::null_mut::<sigaction>());
     sigaction(SIGPIPE, ::core::ptr::null::<sigaction>(), &raw mut old_sa);
@@ -1416,7 +1416,7 @@ pub unsafe extern "C" fn fcgi_init() -> ::core::ffi::c_int {
         _zend_hash_init(
             &raw mut fcgi_mgmt_vars,
             8 as uint32_t,
-            Some(fcgi_free_mgmt_var_cb as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(fcgi_free_mgmt_var_cb),
             true,
         );
         fcgi_set_mgmt_var(
@@ -1808,20 +1808,20 @@ pub unsafe extern "C" fn fcgi_init_request(
     (*req).id = -(1 as ::core::ffi::c_int);
     (*req).out_pos = &raw mut (*req).out_buf as *mut ::core::ffi::c_uchar;
     (*req).hook.on_accept = (if on_accept.is_some() {
-        on_accept as Option<unsafe extern "C" fn() -> ()>
+        on_accept
     } else {
-        Some(fcgi_hook_dummy as unsafe extern "C" fn() -> ())
-    }) as Option<unsafe extern "C" fn() -> ()>;
+        Some(fcgi_hook_dummy)
+    });
     (*req).hook.on_read = (if on_read.is_some() {
-        on_read as Option<unsafe extern "C" fn() -> ()>
+        on_read
     } else {
-        Some(fcgi_hook_dummy as unsafe extern "C" fn() -> ())
-    }) as Option<unsafe extern "C" fn() -> ()>;
+        Some(fcgi_hook_dummy)
+    });
     (*req).hook.on_close = (if on_close.is_some() {
-        on_close as Option<unsafe extern "C" fn() -> ()>
+        on_close
     } else {
-        Some(fcgi_hook_dummy as unsafe extern "C" fn() -> ())
-    }) as Option<unsafe extern "C" fn() -> ()>;
+        Some(fcgi_hook_dummy)
+    });
     fcgi_hash_init(&raw mut (*req).env);
     return req;
 }

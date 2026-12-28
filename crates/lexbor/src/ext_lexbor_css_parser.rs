@@ -910,12 +910,8 @@ pub unsafe extern "C" fn lxb_css_parser_success(
 ) -> bool {
     (*(*parser).rules).state = Some(
         lxb_css_state_success
-            as unsafe extern "C" fn(
-                *mut lxb_css_parser_t,
-                *const lxb_css_syntax_token_t,
-                *mut ::core::ffi::c_void,
-            ) -> bool,
-    ) as lxb_css_parser_state_f;
+           ,
+    );
     return true_0 != 0;
 }
 #[no_mangle]

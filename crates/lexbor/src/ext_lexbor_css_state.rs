@@ -936,47 +936,24 @@ static mut lxb_css_state_list_rules: lxb_css_syntax_cb_list_rules_t = unsafe {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
                 lxb_css_state_failed
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             end: Some(
                 lxb_css_state_list_rules_end
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> lxb_status_t,
+                   ,
             ),
         },
         next: Some(
             lxb_css_state_list_rules_next
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut ::core::ffi::c_void,
-                ) -> bool,
+               ,
         ),
         at_rule: Some(
             lxb_css_state_at_rule_begin
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut ::core::ffi::c_void,
-                    *mut *mut ::core::ffi::c_void,
-                ) -> *const lxb_css_syntax_cb_at_rule_t,
+               ,
         ),
         qualified_rule: Some(
             lxb_css_state_qualified_rule_begin
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut ::core::ffi::c_void,
-                    *mut *mut ::core::ffi::c_void,
-                ) -> *const lxb_css_syntax_cb_qualified_rule_t,
+               ,
         ),
     }
 };
@@ -985,47 +962,24 @@ static mut lxb_css_state_at_rule: lxb_css_syntax_cb_at_rule_t = unsafe {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
                 lxb_css_state_at_rule_prelude_failed
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             end: Some(
                 lxb_css_state_at_rule_end
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> lxb_status_t,
+                   ,
             ),
         },
         prelude: Some(
             lxb_css_state_at_rule_prelude
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut ::core::ffi::c_void,
-                ) -> bool,
+               ,
         ),
         prelude_end: Some(
             lxb_css_state_at_rule_prelude_end
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut ::core::ffi::c_void,
-                    bool,
-                ) -> lxb_status_t,
+               ,
         ),
         block: Some(
             lxb_css_state_at_rule_block_begin
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut ::core::ffi::c_void,
-                    *mut *mut ::core::ffi::c_void,
-                ) -> *const lxb_css_syntax_cb_block_t,
+               ,
         ),
     }
 };
@@ -1034,47 +988,24 @@ static mut lxb_css_state_qualified_rule: lxb_css_syntax_cb_qualified_rule_t = un
         cb: lxb_css_syntax_cb_base {
             failed: Some(
                 lxb_css_state_qualified_rule_prelude_failed
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             end: Some(
                 lxb_css_state_qualified_rule_end
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> lxb_status_t,
+                   ,
             ),
         },
         prelude: Some(
             lxb_css_state_qualified_rule_prelude
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut ::core::ffi::c_void,
-                ) -> bool,
+               ,
         ),
         prelude_end: Some(
             lxb_css_state_qualified_rule_prelude_end
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut ::core::ffi::c_void,
-                    bool,
-                ) -> lxb_status_t,
+               ,
         ),
         block: Some(
             lxb_css_state_qualified_rule_block_begin
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut ::core::ffi::c_void,
-                    *mut *mut ::core::ffi::c_void,
-                ) -> *const lxb_css_syntax_cb_block_t,
+               ,
         ),
     }
 };
@@ -1083,56 +1014,28 @@ static mut lxb_css_state_block: lxb_css_syntax_cb_block_t = unsafe {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
                 lxb_css_state_failed
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             end: Some(
                 lxb_css_state_block_end
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> lxb_status_t,
+                   ,
             ),
         },
         next: Some(
             lxb_css_state_block_next
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut ::core::ffi::c_void,
-                ) -> bool,
+               ,
         ),
         at_rule: Some(
             lxb_css_state_at_rule_begin
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut ::core::ffi::c_void,
-                    *mut *mut ::core::ffi::c_void,
-                ) -> *const lxb_css_syntax_cb_at_rule_t,
+               ,
         ),
         declarations: Some(
             lxb_css_state_declarations_begin
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut ::core::ffi::c_void,
-                    *mut *mut ::core::ffi::c_void,
-                ) -> *const lxb_css_syntax_cb_declarations_t,
+               ,
         ),
         qualified_rule: Some(
             lxb_css_state_qualified_rule_begin
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut ::core::ffi::c_void,
-                    *mut *mut ::core::ffi::c_void,
-                ) -> *const lxb_css_syntax_cb_qualified_rule_t,
+               ,
         ),
     }
 };
@@ -1141,42 +1044,20 @@ static mut lxb_css_state_declaration: lxb_css_syntax_cb_declarations_t = unsafe 
         cb: lxb_css_syntax_cb_base {
             failed: Some(
                 lxb_css_state_declarations_bad
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             end: Some(
                 lxb_css_state_declarations_end
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> lxb_status_t,
+                   ,
             ),
         },
         name: Some(
             lxb_css_state_declaration_name
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut ::core::ffi::c_void,
-                    *mut *mut ::core::ffi::c_void,
-                ) -> lxb_css_parser_state_f,
+               ,
         ),
         end: Some(
             lxb_css_state_declaration_end
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *mut ::core::ffi::c_void,
-                    *mut ::core::ffi::c_void,
-                    *const lxb_css_syntax_token_t,
-                    *mut lxb_css_syntax_declaration_offset_t,
-                    bool,
-                    bool,
-                ) -> lxb_status_t,
+               ,
         ),
     }
 };
@@ -1404,11 +1285,7 @@ unsafe extern "C" fn lxb_css_state_qualified_rule_prelude(
         parser,
         Some(
             lxb_css_selectors_state_complex_list
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut ::core::ffi::c_void,
-                ) -> bool,
+               ,
         ),
     );
     (*style).prelude_begin = (*token).offset as size_t;

@@ -450,29 +450,16 @@ static mut lxb_css_syntax_anb_pipe: lxb_css_syntax_cb_pipe_t = unsafe {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
                 lxb_css_state_failed
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             end: Some(
                 lxb_css_syntax_anb_end
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> lxb_status_t,
+                   ,
             ),
         },
         prelude: Some(
             lxb_css_syntax_anb_state
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut ::core::ffi::c_void,
-                ) -> bool,
+               ,
         ),
     }
 };
@@ -994,11 +981,7 @@ pub unsafe extern "C" fn lxb_css_syntax_anb_serialize_char(
         anb,
         Some(
             lexbor_serialize_length_cb
-                as unsafe extern "C" fn(
-                    *const lxb_char_t,
-                    size_t,
-                    *mut ::core::ffi::c_void,
-                ) -> lxb_status_t,
+               ,
         ),
         &raw mut length as *mut ::core::ffi::c_void,
     );
@@ -1010,11 +993,7 @@ pub unsafe extern "C" fn lxb_css_syntax_anb_serialize_char(
                 anb,
                 Some(
                     lexbor_serialize_copy_cb
-                        as unsafe extern "C" fn(
-                            *const lxb_char_t,
-                            size_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> lxb_status_t,
+                       ,
                 ),
                 &raw mut str as *mut ::core::ffi::c_void,
             );

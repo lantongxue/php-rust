@@ -3232,21 +3232,21 @@ pub static mut mbstring_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_mbstring
-                as unsafe extern "C" fn(::core::ffi::c_int, ::core::ffi::c_int) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_mbstring
-                as unsafe extern "C" fn(::core::ffi::c_int, ::core::ffi::c_int) -> zend_result,
+               ,
         ),
         request_startup_func: Some(
             zm_activate_mbstring
-                as unsafe extern "C" fn(::core::ffi::c_int, ::core::ffi::c_int) -> zend_result,
+               ,
         ),
         request_shutdown_func: Some(
             zm_deactivate_mbstring
-                as unsafe extern "C" fn(::core::ffi::c_int, ::core::ffi::c_int) -> zend_result,
+               ,
         ),
-        info_func: Some(zm_info_mbstring as unsafe extern "C" fn(*mut zend_module_entry) -> ()),
+        info_func: Some(zm_info_mbstring),
         version: PHP_MBSTRING_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_mbstring_globals>() as size_t,
         globals_ptr: &raw const mbstring_globals as *mut zend_mbstring_globals
@@ -3255,13 +3255,13 @@ pub static mut mbstring_module_entry: zend_module_entry = unsafe {
             Option<unsafe extern "C" fn(*mut zend_mbstring_globals) -> ()>,
             Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
         >(Some(
-            zm_globals_ctor_mbstring as unsafe extern "C" fn(*mut zend_mbstring_globals) -> (),
+            zm_globals_ctor_mbstring,
         )),
         globals_dtor: ::core::mem::transmute::<
             Option<unsafe extern "C" fn(*mut zend_mbstring_globals) -> ()>,
             Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
         >(Some(
-            zm_globals_dtor_mbstring as unsafe extern "C" fn(*mut zend_mbstring_globals) -> (),
+            zm_globals_dtor_mbstring,
         )),
         post_deactivate_func: None,
         module_started: 0 as ::core::ffi::c_int,
@@ -3783,52 +3783,34 @@ static mut php_mb_zend_multibyte_functions: zend_multibyte_functions = unsafe {
         provider_name: b"mbstring\0" as *const u8 as *const ::core::ffi::c_char,
         encoding_fetcher: Some(
             php_mb_zend_encoding_fetcher
-                as unsafe extern "C" fn(*const ::core::ffi::c_char) -> *const zend_encoding,
+               ,
         ),
         encoding_name_getter: Some(
             php_mb_zend_encoding_name_getter
-                as unsafe extern "C" fn(*const zend_encoding) -> *const ::core::ffi::c_char,
+               ,
         ),
         lexer_compatibility_checker: Some(
             php_mb_zend_encoding_lexer_compatibility_checker
-                as unsafe extern "C" fn(*const zend_encoding) -> bool,
+               ,
         ),
         encoding_detector: Some(
             php_mb_zend_encoding_detector
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_uchar,
-                    size_t,
-                    *mut *const zend_encoding,
-                    size_t,
-                ) -> *const zend_encoding,
+               ,
         ),
         encoding_converter: Some(
             php_mb_zend_encoding_converter
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_uchar,
-                    *mut size_t,
-                    *const ::core::ffi::c_uchar,
-                    size_t,
-                    *const zend_encoding,
-                    *const zend_encoding,
-                ) -> size_t,
+               ,
         ),
         encoding_list_parser: Some(
             php_mb_zend_encoding_list_parser
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    size_t,
-                    *mut *mut *const zend_encoding,
-                    *mut size_t,
-                    bool,
-                ) -> zend_result,
+               ,
         ),
         internal_encoding_getter: Some(
-            php_mb_zend_internal_encoding_getter as unsafe extern "C" fn() -> *const zend_encoding,
+            php_mb_zend_internal_encoding_getter,
         ),
         internal_encoding_setter: Some(
             php_mb_zend_internal_encoding_setter
-                as unsafe extern "C" fn(*const zend_encoding) -> zend_result,
+               ,
         ),
     }
 };
@@ -4655,12 +4637,12 @@ pub unsafe extern "C" fn zm_startup_mbstring(
         );
     }
     php_internal_encoding_changed =
-        Some(mbstring_internal_encoding_changed_hook as unsafe extern "C" fn() -> ())
-            as Option<unsafe extern "C" fn() -> ()>;
+        Some(mbstring_internal_encoding_changed_hook)
+           ;
     mbstring_internal_encoding_changed_hook();
     sapi_register_treat_data(Some(
         mbstr_treat_data
-            as unsafe extern "C" fn(::core::ffi::c_int, *mut ::core::ffi::c_char, *mut zval) -> (),
+           ,
     ));
     if mbstring_globals.encoding_translation {
         sapi_register_post_entries(&raw const mbstr_post_entries as *const sapi_post_entry);
@@ -4676,33 +4658,23 @@ pub unsafe extern "C" fn zm_startup_mbstring(
         return FAILURE;
     }
     php_rfc1867_set_multibyte_callbacks(
-        Some(php_mb_encoding_translation as unsafe extern "C" fn() -> ::core::ffi::c_int),
+        Some(php_mb_encoding_translation),
         Some(
             php_mb_gpc_get_detect_order
-                as unsafe extern "C" fn(*mut *mut *const zend_encoding, *mut size_t) -> (),
+               ,
         ),
-        Some(php_mb_gpc_set_input_encoding as unsafe extern "C" fn(*const zend_encoding) -> ()),
+        Some(php_mb_gpc_set_input_encoding),
         Some(
             php_mb_rfc1867_getword
-                as unsafe extern "C" fn(
-                    *const zend_encoding,
-                    *mut *mut ::core::ffi::c_char,
-                    ::core::ffi::c_char,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         Some(
             php_mb_rfc1867_getword_conf
-                as unsafe extern "C" fn(
-                    *const zend_encoding,
-                    *mut ::core::ffi::c_char,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         Some(
             php_mb_rfc1867_basename
-                as unsafe extern "C" fn(
-                    *const zend_encoding,
-                    *mut ::core::ffi::c_char,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
     );
     init_convert_utf16();
@@ -11827,7 +11799,7 @@ pub unsafe extern "C" fn zif_mb_list_encodings(
         _zend_hash_init(
             array,
             80 as uint32_t,
-            Some(zval_ptr_dtor_str as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(zval_ptr_dtor_str),
             false,
         );
         let mut encodings: *mut *const mbfl_encoding = mbfl_get_supported_encodings();
@@ -14311,7 +14283,7 @@ pub unsafe extern "C" fn zif_mb_send_mail(
     _zend_hash_init(
         &raw mut ht_headers,
         0 as uint32_t,
-        Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(zval_ptr_dtor),
         false,
     );
     if php_zend_type_core::ptr_is_present(str_headers.is_null()) {
@@ -21842,13 +21814,10 @@ unsafe extern "C" fn run_static_initializers() {
             content_type: DEFAULT_POST_CONTENT_TYPE.as_ptr() as *mut ::core::ffi::c_char,
             content_type_len: (::core::mem::size_of::<[::core::ffi::c_char; 34]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
-            post_reader: Some(sapi_read_standard_form_data as unsafe extern "C" fn() -> ()),
+            post_reader: Some(sapi_read_standard_form_data),
             post_handler: Some(
                 php_mb_post_handler
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_char,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
+                   ,
             ),
         },
         _sapi_post_entry {
@@ -21858,10 +21827,7 @@ unsafe extern "C" fn run_static_initializers() {
             post_reader: None,
             post_handler: Some(
                 rfc1867_post_handler
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_char,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
+                   ,
             ),
         },
         _sapi_post_entry {
@@ -21876,14 +21842,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"mbstring.language\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdate_mbstring_language
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -21903,14 +21862,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"mbstring.detect_order\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdate_mbstring_detect_order
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -21930,14 +21882,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"mbstring.http_input\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdate_mbstring_http_input
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -21957,14 +21902,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"mbstring.http_output\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdate_mbstring_http_output
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -21984,14 +21922,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"mbstring.internal_encoding\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdate_mbstring_internal_encoding
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: &raw mut mbstring_globals as *mut ::core::ffi::c_void,
@@ -22011,14 +21942,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"mbstring.substitute_character\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdate_mbstring_substitute_character
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -22038,14 +21962,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"mbstring.encoding_translation\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdate_mbstring_encoding_translation
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 172 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut mbstring_globals as *mut ::core::ffi::c_void,
@@ -22053,7 +21970,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(*mut zend_ini_entry, ::core::ffi::c_int) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -22068,14 +21985,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdate_mbstring_http_output_conv_mimetypes
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -22095,14 +22005,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"mbstring.strict_detection\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 173 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut mbstring_globals as *mut ::core::ffi::c_void,
@@ -22110,7 +22013,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(*mut zend_ini_entry, ::core::ffi::c_int) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -22125,14 +22028,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"mbstring.regex_stack_limit\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 208 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut mbstring_globals as *mut ::core::ffi::c_void,
@@ -22152,14 +22048,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"mbstring.regex_retry_limit\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 240 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut mbstring_globals as *mut ::core::ffi::c_void,
@@ -22193,13 +22082,10 @@ unsafe extern "C" fn run_static_initializers() {
             content_type: DEFAULT_POST_CONTENT_TYPE.as_ptr() as *mut ::core::ffi::c_char,
             content_type_len: (::core::mem::size_of::<[::core::ffi::c_char; 34]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
-            post_reader: Some(sapi_read_standard_form_data as unsafe extern "C" fn() -> ()),
+            post_reader: Some(sapi_read_standard_form_data),
             post_handler: Some(
                 php_std_post_handler
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_char,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
+                   ,
             ),
         },
         _sapi_post_entry {
@@ -22209,10 +22095,7 @@ unsafe extern "C" fn run_static_initializers() {
             post_reader: None,
             post_handler: Some(
                 rfc1867_post_handler
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_char,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
+                   ,
             ),
         },
         _sapi_post_entry {

@@ -2138,60 +2138,35 @@ pub static mut php_stream_stdio_ops: php_stream_ops = unsafe {
     _php_stream_ops {
         write: Some(
             php_stdiop_write
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> ssize_t,
+               ,
         ),
         read: Some(
             php_stdiop_read
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *mut ::core::ffi::c_char,
-                    size_t,
-                ) -> ssize_t,
+               ,
         ),
         close: Some(
             php_stdiop_close
-                as unsafe extern "C" fn(*mut php_stream, ::core::ffi::c_int) -> ::core::ffi::c_int,
+               ,
         ),
         flush: Some(
-            php_stdiop_flush as unsafe extern "C" fn(*mut php_stream) -> ::core::ffi::c_int,
+            php_stdiop_flush,
         ),
         label: b"STDIO\0" as *const u8 as *const ::core::ffi::c_char,
         seek: Some(
             php_stdiop_seek
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    zend_off_t,
-                    ::core::ffi::c_int,
-                    *mut zend_off_t,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         cast: Some(
             php_stdiop_cast
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    ::core::ffi::c_int,
-                    *mut *mut ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         stat: Some(
             php_stdiop_stat
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *mut php_stream_statbuf,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         set_option: Some(
             php_stdiop_set_option
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                    *mut ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
     }
 };
@@ -2243,26 +2218,17 @@ static mut php_plain_files_dirstream_ops: php_stream_ops = unsafe {
         write: None,
         read: Some(
             php_plain_files_dirstream_read
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *mut ::core::ffi::c_char,
-                    size_t,
-                ) -> ssize_t,
+               ,
         ),
         close: Some(
             php_plain_files_dirstream_close
-                as unsafe extern "C" fn(*mut php_stream, ::core::ffi::c_int) -> ::core::ffi::c_int,
+               ,
         ),
         flush: None,
         label: b"dir\0" as *const u8 as *const ::core::ffi::c_char,
         seek: Some(
             php_plain_files_dirstream_rewind
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    zend_off_t,
-                    ::core::ffi::c_int,
-                    *mut zend_off_t,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         cast: None,
         stat: None,
@@ -3060,86 +3026,38 @@ static mut php_plain_files_wrapper_ops: php_stream_wrapper_ops = unsafe {
     _php_stream_wrapper_ops {
         stream_opener: Some(
             php_plain_files_stream_opener
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    *mut *mut zend_string,
-                    *mut php_stream_context,
-                ) -> *mut php_stream,
+               ,
         ),
         stream_closer: None,
         stream_stat: None,
         url_stat: Some(
             php_plain_files_url_stater
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    *mut php_stream_statbuf,
-                    *mut php_stream_context,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         dir_opener: Some(
             php_plain_files_dir_opener
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    *mut *mut zend_string,
-                    *mut php_stream_context,
-                ) -> *mut php_stream,
+               ,
         ),
         label: b"plainfile\0" as *const u8 as *const ::core::ffi::c_char,
         unlink: Some(
             php_plain_files_unlink
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    *mut php_stream_context,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         rename: Some(
             php_plain_files_rename
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    *mut php_stream_context,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         stream_mkdir: Some(
             php_plain_files_mkdir
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                    *mut php_stream_context,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         stream_rmdir: Some(
             php_plain_files_rmdir
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    *mut php_stream_context,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         stream_metadata: Some(
             php_plain_files_metadata
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    *mut ::core::ffi::c_void,
-                    *mut php_stream_context,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
     }
 };

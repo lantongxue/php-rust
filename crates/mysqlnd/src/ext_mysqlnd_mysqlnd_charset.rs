@@ -3716,33 +3716,19 @@ static mut mysqlnd_plugin_charsets_plugin: st_mysqlnd_plugin_charsets = unsafe {
         methods: C2RustUnnamed_1 {
             find_charset_by_nr: Some(
                 mysqlnd_find_charset_nr
-                    as unsafe extern "C" fn(
-                        ::core::ffi::c_uint,
-                    ) -> *const MYSQLND_CHARSET,
+                   ,
             ),
             find_charset_by_name: Some(
                 mysqlnd_find_charset_name
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_char,
-                    ) -> *const MYSQLND_CHARSET,
+                   ,
             ),
             escape_quotes: Some(
                 mysqlnd_cset_escape_quotes
-                    as unsafe extern "C" fn(
-                        *const MYSQLND_CHARSET,
-                        *mut ::core::ffi::c_char,
-                        *const ::core::ffi::c_char,
-                        size_t,
-                    ) -> zend_ulong,
+                   ,
             ),
             escape_slashes: Some(
                 mysqlnd_cset_escape_slashes
-                    as unsafe extern "C" fn(
-                        *const MYSQLND_CHARSET,
-                        *mut ::core::ffi::c_char,
-                        *const ::core::ffi::c_char,
-                        size_t,
-                    ) -> zend_ulong,
+                   ,
             ),
         },
     }

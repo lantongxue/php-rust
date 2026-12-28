@@ -437,29 +437,16 @@ static mut lxb_css_selectors_complex_list_cb: lxb_css_syntax_cb_components_t = u
         cb: lxb_css_syntax_cb_base {
             failed: Some(
                 lxb_css_state_failed
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             end: Some(
                 lxb_css_selectors_components_end
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> lxb_status_t,
+                   ,
             ),
         },
         prelude: Some(
             lxb_css_selectors_state_complex_list
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut ::core::ffi::c_void,
-                ) -> bool,
+               ,
         ),
     }
 };
@@ -468,29 +455,16 @@ static mut lxb_css_selectors_compound_list_cb: lxb_css_syntax_cb_components_t = 
         cb: lxb_css_syntax_cb_base {
             failed: Some(
                 lxb_css_state_failed
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             end: Some(
                 lxb_css_selectors_components_end
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> lxb_status_t,
+                   ,
             ),
         },
         prelude: Some(
             lxb_css_selectors_state_compound_list
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut ::core::ffi::c_void,
-                ) -> bool,
+               ,
         ),
     }
 };
@@ -499,29 +473,16 @@ static mut lxb_css_selectors_simple_list_cb: lxb_css_syntax_cb_components_t = un
         cb: lxb_css_syntax_cb_base {
             failed: Some(
                 lxb_css_state_failed
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             end: Some(
                 lxb_css_selectors_components_end
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> lxb_status_t,
+                   ,
             ),
         },
         prelude: Some(
             lxb_css_selectors_state_simple_list
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut ::core::ffi::c_void,
-                ) -> bool,
+               ,
         ),
     }
 };
@@ -530,29 +491,16 @@ static mut lxb_css_selectors_relative_list_cb: lxb_css_syntax_cb_components_t = 
         cb: lxb_css_syntax_cb_base {
             failed: Some(
                 lxb_css_state_failed
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             end: Some(
                 lxb_css_selectors_components_end
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> lxb_status_t,
+                   ,
             ),
         },
         prelude: Some(
             lxb_css_selectors_state_relative_list
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut ::core::ffi::c_void,
-                ) -> bool,
+               ,
         ),
     }
 };
@@ -561,29 +509,16 @@ static mut lxb_css_selectors_complex_cb: lxb_css_syntax_cb_components_t = unsafe
         cb: lxb_css_syntax_cb_base {
             failed: Some(
                 lxb_css_state_failed
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             end: Some(
                 lxb_css_selectors_components_end
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> lxb_status_t,
+                   ,
             ),
         },
         prelude: Some(
             lxb_css_selectors_state_complex
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut ::core::ffi::c_void,
-                ) -> bool,
+               ,
         ),
     }
 };
@@ -592,29 +527,16 @@ static mut lxb_css_selectors_compound_cb: lxb_css_syntax_cb_components_t = unsaf
         cb: lxb_css_syntax_cb_base {
             failed: Some(
                 lxb_css_state_failed
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             end: Some(
                 lxb_css_selectors_components_end
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> lxb_status_t,
+                   ,
             ),
         },
         prelude: Some(
             lxb_css_selectors_state_compound
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut ::core::ffi::c_void,
-                ) -> bool,
+               ,
         ),
     }
 };
@@ -623,29 +545,16 @@ static mut lxb_css_selectors_simple_cb: lxb_css_syntax_cb_components_t = unsafe 
         cb: lxb_css_syntax_cb_base {
             failed: Some(
                 lxb_css_state_failed
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             end: Some(
                 lxb_css_selectors_components_end
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> lxb_status_t,
+                   ,
             ),
         },
         prelude: Some(
             lxb_css_selectors_state_simple
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut ::core::ffi::c_void,
-                ) -> bool,
+               ,
         ),
     }
 };
@@ -654,29 +563,16 @@ static mut lxb_css_selectors_relative_cb: lxb_css_syntax_cb_components_t = unsaf
         cb: lxb_css_syntax_cb_base {
             failed: Some(
                 lxb_css_state_failed
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> bool,
+                   ,
             ),
             end: Some(
                 lxb_css_selectors_components_end
-                    as unsafe extern "C" fn(
-                        *mut lxb_css_parser_t,
-                        *const lxb_css_syntax_token_t,
-                        *mut ::core::ffi::c_void,
-                        bool,
-                    ) -> lxb_status_t,
+                   ,
             ),
         },
         prelude: Some(
             lxb_css_selectors_state_relative
-                as unsafe extern "C" fn(
-                    *mut lxb_css_parser_t,
-                    *const lxb_css_syntax_token_t,
-                    *mut ::core::ffi::c_void,
-                ) -> bool,
+               ,
         ),
     }
 };

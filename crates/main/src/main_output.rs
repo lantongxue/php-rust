@@ -1374,7 +1374,7 @@ unsafe extern "C" fn php_output_stderr(
 pub static mut php_output_direct: Option<
     unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> size_t,
 > = unsafe {
-    Some(php_output_stderr as unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> size_t)
+    Some(php_output_stderr)
 };
 unsafe extern "C" fn php_output_header() {
     if php_zend_type_core::value_is_zero(sapi_globals.headers_sent) {
@@ -1418,20 +1418,20 @@ pub unsafe extern "C" fn php_output_startup() {
     _zend_hash_init(
         &raw mut php_output_handler_reverse_conflicts,
         8 as uint32_t,
-        Some(reverse_conflict_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(reverse_conflict_dtor),
         true,
     );
     php_output_direct = Some(
-        php_output_stdout as unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> size_t,
+        php_output_stdout,
     )
-        as Option<unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> size_t>;
+       ;
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_output_shutdown() {
     php_output_direct = Some(
-        php_output_stderr as unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> size_t,
+        php_output_stderr,
     )
-        as Option<unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> size_t>;
+       ;
     zend_hash_destroy(&raw mut php_output_handler_aliases);
     zend_hash_destroy(&raw mut php_output_handler_conflicts);
     zend_hash_destroy(&raw mut php_output_handler_reverse_conflicts);
@@ -1624,10 +1624,7 @@ pub unsafe extern "C" fn php_output_clean_all() {
             ZEND_STACK_APPLY_TOPDOWN,
             Some(
                 php_output_stack_apply_clean
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             &raw mut context as *mut ::core::ffi::c_void,
         );
@@ -1713,10 +1710,7 @@ pub unsafe extern "C" fn php_output_start_default() -> zend_result {
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t).wrapping_sub(1 as size_t),
         Some(
             php_output_handler_default_func
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_void,
-                    *mut php_output_context,
-                ) -> zend_result,
+               ,
         ),
         0 as size_t,
         PHP_OUTPUT_HANDLER_STDFLAGS,
@@ -1735,10 +1729,7 @@ pub unsafe extern "C" fn php_output_start_devnull() -> zend_result {
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t).wrapping_sub(1 as size_t),
         Some(
             php_output_handler_devnull_func
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_void,
-                    *mut php_output_context,
-                ) -> zend_result,
+               ,
         ),
         PHP_OUTPUT_HANDLER_DEFAULT_SIZE as size_t,
         0 as ::core::ffi::c_int,
@@ -1765,10 +1756,7 @@ pub unsafe extern "C" fn php_output_start_user(
                 .wrapping_sub(1 as size_t),
             Some(
                 php_output_handler_default_func
-                    as unsafe extern "C" fn(
-                        *mut *mut ::core::ffi::c_void,
-                        *mut php_output_context,
-                    ) -> zend_result,
+                   ,
             ),
             chunk_size,
             flags,
@@ -1794,10 +1782,7 @@ pub unsafe extern "C" fn php_output_start_internal(
         name_len,
         Some(
             php_output_handler_compat_func
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_void,
-                    *mut php_output_context,
-                ) -> zend_result,
+               ,
         ),
         chunk_size,
         flags,
@@ -1836,10 +1821,7 @@ pub unsafe extern "C" fn php_output_handler_create_user(
                     .wrapping_sub(1 as size_t),
                 Some(
                     php_output_handler_default_func
-                        as unsafe extern "C" fn(
-                            *mut *mut ::core::ffi::c_void,
-                            *mut php_output_context,
-                        ) -> zend_result,
+                       ,
                 ),
                 chunk_size,
                 flags,
@@ -2811,10 +2793,7 @@ unsafe extern "C" fn php_output_op(
                 ZEND_STACK_APPLY_TOPDOWN,
                 Some(
                     php_output_stack_apply_op
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            *mut ::core::ffi::c_void,
-                        ) -> ::core::ffi::c_int,
+                       ,
                 ),
                 &raw mut context as *mut ::core::ffi::c_void,
             );
@@ -3487,10 +3466,7 @@ pub unsafe extern "C" fn zif_ob_list_handlers(
         ZEND_STACK_APPLY_BOTTOMUP,
         Some(
             php_output_stack_apply_list
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         return_value as *mut ::core::ffi::c_void,
     );
@@ -3543,10 +3519,7 @@ pub unsafe extern "C" fn zif_ob_get_status(
             ZEND_STACK_APPLY_BOTTOMUP,
             Some(
                 php_output_stack_apply_status
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             return_value as *mut ::core::ffi::c_void,
         );

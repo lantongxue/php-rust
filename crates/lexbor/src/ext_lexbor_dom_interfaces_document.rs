@@ -556,24 +556,15 @@ pub unsafe extern "C" fn lxb_dom_document_interface_create(
         document,
         Some(
             lxb_dom_interface_create
-                as unsafe extern "C" fn(
-                    *mut lxb_dom_document_t,
-                    lxb_tag_id_t,
-                    lxb_ns_id_t,
-                ) -> *mut ::core::ffi::c_void,
+               ,
         ),
         Some(
             lxb_dom_interface_clone
-                as unsafe extern "C" fn(
-                    *mut lxb_dom_document_t,
-                    *const ::core::ffi::c_void,
-                ) -> *mut ::core::ffi::c_void,
+               ,
         ),
         Some(
             lxb_dom_interface_destroy
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                ) -> *mut ::core::ffi::c_void,
+               ,
         ),
         LXB_DOM_DOCUMENT_DTYPE_UNDEF,
         0 as ::core::ffi::c_uint,

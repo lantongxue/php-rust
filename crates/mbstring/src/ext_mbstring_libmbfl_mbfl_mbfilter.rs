@@ -375,10 +375,7 @@ pub unsafe extern "C" fn mbfl_strcut(
             (*string).encoding,
             Some(
                 mbfl_memory_device_output
-                    as unsafe extern "C" fn(
-                        ::core::ffi::c_int,
-                        *mut ::core::ffi::c_void,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             None,
             &raw mut device as *mut ::core::ffi::c_void,
@@ -391,10 +388,7 @@ pub unsafe extern "C" fn mbfl_strcut(
             &raw const mbfl_encoding_wchar,
             Some(
                 mbfl_filter_output_null
-                    as unsafe extern "C" fn(
-                        ::core::ffi::c_int,
-                        *mut ::core::ffi::c_void,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             None,
             NULL,

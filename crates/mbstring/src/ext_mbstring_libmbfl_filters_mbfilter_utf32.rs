@@ -264,17 +264,11 @@ pub static mut mbfl_encoding_utf32: mbfl_encoding = unsafe {
         output_filter: &raw const vtbl_wchar_utf32,
         to_wchar: Some(
             mb_utf32_to_wchar
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_uchar,
-                    *mut size_t,
-                    *mut uint32_t,
-                    size_t,
-                    *mut ::core::ffi::c_uint,
-                ) -> size_t,
+               ,
         ),
         from_wchar: Some(
             mb_wchar_to_utf32be
-                as unsafe extern "C" fn(*mut uint32_t, size_t, *mut mb_convert_buf, bool) -> (),
+               ,
         ),
         check: None,
         cut: None,
@@ -294,17 +288,11 @@ pub static mut mbfl_encoding_utf32be: mbfl_encoding = unsafe {
         output_filter: &raw const vtbl_wchar_utf32be,
         to_wchar: Some(
             mb_utf32be_to_wchar
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_uchar,
-                    *mut size_t,
-                    *mut uint32_t,
-                    size_t,
-                    *mut ::core::ffi::c_uint,
-                ) -> size_t,
+               ,
         ),
         from_wchar: Some(
             mb_wchar_to_utf32be
-                as unsafe extern "C" fn(*mut uint32_t, size_t, *mut mb_convert_buf, bool) -> (),
+               ,
         ),
         check: None,
         cut: None,
@@ -324,17 +312,11 @@ pub static mut mbfl_encoding_utf32le: mbfl_encoding = unsafe {
         output_filter: &raw const vtbl_wchar_utf32le,
         to_wchar: Some(
             mb_utf32le_to_wchar
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_uchar,
-                    *mut size_t,
-                    *mut uint32_t,
-                    size_t,
-                    *mut ::core::ffi::c_uint,
-                ) -> size_t,
+               ,
         ),
         from_wchar: Some(
             mb_wchar_to_utf32le
-                as unsafe extern "C" fn(*mut uint32_t, size_t, *mut mb_convert_buf, bool) -> (),
+               ,
         ),
         check: None,
         cut: None,
@@ -346,19 +328,16 @@ pub static mut vtbl_utf32_wchar: mbfl_convert_vtbl = unsafe {
         from: mbfl_no_encoding_utf32,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor as unsafe extern "C" fn(*mut mbfl_convert_filter) -> (),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
             mbfl_filt_conv_utf32_wchar
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    *mut mbfl_convert_filter,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         filter_flush: Some(
             mbfl_filt_conv_utf32_wchar_flush
-                as unsafe extern "C" fn(*mut mbfl_convert_filter) -> ::core::ffi::c_int,
+               ,
         ),
         filter_copy: None,
     }
@@ -369,19 +348,16 @@ pub static mut vtbl_wchar_utf32: mbfl_convert_vtbl = unsafe {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_utf32,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor as unsafe extern "C" fn(*mut mbfl_convert_filter) -> (),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
             mbfl_filt_conv_wchar_utf32be
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    *mut mbfl_convert_filter,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         filter_flush: Some(
             mbfl_filt_conv_common_flush
-                as unsafe extern "C" fn(*mut mbfl_convert_filter) -> ::core::ffi::c_int,
+               ,
         ),
         filter_copy: None,
     }
@@ -392,19 +368,16 @@ pub static mut vtbl_utf32be_wchar: mbfl_convert_vtbl = unsafe {
         from: mbfl_no_encoding_utf32be,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor as unsafe extern "C" fn(*mut mbfl_convert_filter) -> (),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
             mbfl_filt_conv_utf32be_wchar
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    *mut mbfl_convert_filter,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         filter_flush: Some(
             mbfl_filt_conv_utf32_wchar_flush
-                as unsafe extern "C" fn(*mut mbfl_convert_filter) -> ::core::ffi::c_int,
+               ,
         ),
         filter_copy: None,
     }
@@ -415,19 +388,16 @@ pub static mut vtbl_wchar_utf32be: mbfl_convert_vtbl = unsafe {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_utf32be,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor as unsafe extern "C" fn(*mut mbfl_convert_filter) -> (),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
             mbfl_filt_conv_wchar_utf32be
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    *mut mbfl_convert_filter,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         filter_flush: Some(
             mbfl_filt_conv_common_flush
-                as unsafe extern "C" fn(*mut mbfl_convert_filter) -> ::core::ffi::c_int,
+               ,
         ),
         filter_copy: None,
     }
@@ -438,19 +408,16 @@ pub static mut vtbl_utf32le_wchar: mbfl_convert_vtbl = unsafe {
         from: mbfl_no_encoding_utf32le,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor as unsafe extern "C" fn(*mut mbfl_convert_filter) -> (),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
             mbfl_filt_conv_utf32le_wchar
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    *mut mbfl_convert_filter,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         filter_flush: Some(
             mbfl_filt_conv_utf32_wchar_flush
-                as unsafe extern "C" fn(*mut mbfl_convert_filter) -> ::core::ffi::c_int,
+               ,
         ),
         filter_copy: None,
     }
@@ -461,19 +428,16 @@ pub static mut vtbl_wchar_utf32le: mbfl_convert_vtbl = unsafe {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_utf32le,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor as unsafe extern "C" fn(*mut mbfl_convert_filter) -> (),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
             mbfl_filt_conv_wchar_utf32le
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    *mut mbfl_convert_filter,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         filter_flush: Some(
             mbfl_filt_conv_common_flush
-                as unsafe extern "C" fn(*mut mbfl_convert_filter) -> ::core::ffi::c_int,
+               ,
         ),
         filter_copy: None,
     }
@@ -527,31 +491,15 @@ pub unsafe extern "C" fn mbfl_filt_conv_utf32_wchar(
         if n as ::core::ffi::c_uint == 0xfffe0000 as ::core::ffi::c_uint {
             (*filter).filter_function = Some(
                 mbfl_filt_conv_utf32le_wchar
-                    as unsafe extern "C" fn(
-                        ::core::ffi::c_int,
-                        *mut mbfl_convert_filter,
-                    ) -> ::core::ffi::c_int,
+                   ,
             )
-                as Option<
-                    unsafe extern "C" fn(
-                        ::core::ffi::c_int,
-                        *mut mbfl_convert_filter,
-                    ) -> ::core::ffi::c_int,
-                >;
+               ;
         } else {
             (*filter).filter_function = Some(
                 mbfl_filt_conv_utf32be_wchar
-                    as unsafe extern "C" fn(
-                        ::core::ffi::c_int,
-                        *mut mbfl_convert_filter,
-                    ) -> ::core::ffi::c_int,
+                   ,
             )
-                as Option<
-                    unsafe extern "C" fn(
-                        ::core::ffi::c_int,
-                        *mut mbfl_convert_filter,
-                    ) -> ::core::ffi::c_int,
-                >;
+               ;
             if n != 0xfeff as ::core::ffi::c_int {
                 if emit_char_if_valid(n, filter) < 0 as ::core::ffi::c_int {
                     return -(1 as ::core::ffi::c_int);
@@ -908,12 +856,7 @@ unsafe extern "C" fn mb_wchar_to_utf32be(
                 w,
                 Some(
                     mb_wchar_to_utf32be
-                        as unsafe extern "C" fn(
-                            *mut uint32_t,
-                            size_t,
-                            *mut mb_convert_buf,
-                            bool,
-                        ) -> (),
+                       ,
                 ),
                 buf,
             );
@@ -1031,12 +974,7 @@ unsafe extern "C" fn mb_wchar_to_utf32le(
                 w,
                 Some(
                     mb_wchar_to_utf32le
-                        as unsafe extern "C" fn(
-                            *mut uint32_t,
-                            size_t,
-                            *mut mb_convert_buf,
-                            bool,
-                        ) -> (),
+                       ,
                 ),
                 buf,
             );

@@ -778,7 +778,7 @@ unsafe extern "C" fn collect_an_http_quoted_string_with_extract_value(
             end,
             Some(
                 is_not_quote_or_backslash
-                    as unsafe extern "C" fn(::core::ffi::c_char) -> bool,
+                   ,
             ),
         );
         memcpy(
@@ -881,7 +881,7 @@ pub unsafe extern "C" fn php_libxml_sniff_charset_from_string(
     let mut type_length: size_t = collect_a_sequence_of_code_points(
         start,
         end,
-        Some(is_not_slash as unsafe extern "C" fn(::core::ffi::c_char) -> bool),
+        Some(is_not_slash),
     );
     if is_empty_string_or_does_not_solely_contain_http_token_code_points(
         start,
@@ -897,7 +897,7 @@ pub unsafe extern "C" fn php_libxml_sniff_charset_from_string(
     let mut subtype_length: size_t = collect_a_sequence_of_code_points(
         start,
         end,
-        Some(is_not_semicolon as unsafe extern "C" fn(::core::ffi::c_char) -> bool),
+        Some(is_not_semicolon),
     );
     if is_empty_string_or_does_not_solely_contain_http_token_code_points(
         start,
@@ -911,7 +911,7 @@ pub unsafe extern "C" fn php_libxml_sniff_charset_from_string(
         let mut whitespace_length: size_t = collect_a_sequence_of_code_points(
             start,
             end,
-            Some(is_http_whitespace as unsafe extern "C" fn(::core::ffi::c_char) -> bool),
+            Some(is_http_whitespace),
         );
         start = start.offset(whitespace_length as isize);
         let mut parameter_name_length: size_t = collect_a_sequence_of_code_points(
@@ -919,7 +919,7 @@ pub unsafe extern "C" fn php_libxml_sniff_charset_from_string(
             end,
             Some(
                 is_not_semicolon_or_equals
-                    as unsafe extern "C" fn(::core::ffi::c_char) -> bool,
+                   ,
             ),
         );
         let mut parameter_name: *const ::core::ffi::c_char = start;
@@ -947,7 +947,7 @@ pub unsafe extern "C" fn php_libxml_sniff_charset_from_string(
                         end,
                         Some(
                             is_not_semicolon
-                                as unsafe extern "C" fn(::core::ffi::c_char) -> bool,
+                               ,
                         ),
                     ) as isize,
                 );
@@ -956,7 +956,7 @@ pub unsafe extern "C" fn php_libxml_sniff_charset_from_string(
                 start,
                 end,
                 Some(
-                    is_not_semicolon as unsafe extern "C" fn(::core::ffi::c_char) -> bool,
+                    is_not_semicolon,
                 ),
             );
             parameter_value = zend_string_init(

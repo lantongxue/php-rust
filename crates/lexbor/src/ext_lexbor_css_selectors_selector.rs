@@ -865,29 +865,16 @@ static mut lxb_css_selectors_pseudo_data_pseudo_class_function: [lxb_css_selecto
                 cb: lxb_css_syntax_cb_base {
                     failed: Some(
                         lxb_css_state_failed
-                            as unsafe extern "C" fn(
-                                *mut lxb_css_parser_t,
-                                *const lxb_css_syntax_token_t,
-                                *mut ::core::ffi::c_void,
-                            ) -> bool,
+                           ,
                     ),
                     end: Some(
                         lxb_css_selectors_state_function_end
-                            as unsafe extern "C" fn(
-                                *mut lxb_css_parser_t,
-                                *const lxb_css_syntax_token_t,
-                                *mut ::core::ffi::c_void,
-                                bool,
-                            ) -> lxb_status_t,
+                           ,
                     ),
                 },
                 value: Some(
                     lxb_css_selectors_state_pseudo_class_function__undef
-                        as unsafe extern "C" fn(
-                            *mut lxb_css_parser_t,
-                            *const lxb_css_syntax_token_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> bool,
+                       ,
                 ),
             },
             forgiving: false_0 != 0,
@@ -905,29 +892,16 @@ static mut lxb_css_selectors_pseudo_data_pseudo_class_function: [lxb_css_selecto
                 cb: lxb_css_syntax_cb_base {
                     failed: Some(
                         lxb_css_state_failed
-                            as unsafe extern "C" fn(
-                                *mut lxb_css_parser_t,
-                                *const lxb_css_syntax_token_t,
-                                *mut ::core::ffi::c_void,
-                            ) -> bool,
+                           ,
                     ),
                     end: Some(
                         lxb_css_selectors_state_function_end
-                            as unsafe extern "C" fn(
-                                *mut lxb_css_parser_t,
-                                *const lxb_css_syntax_token_t,
-                                *mut ::core::ffi::c_void,
-                                bool,
-                            ) -> lxb_status_t,
+                           ,
                     ),
                 },
                 value: Some(
                     lxb_css_selectors_state_pseudo_class_function_current
-                        as unsafe extern "C" fn(
-                            *mut lxb_css_parser_t,
-                            *const lxb_css_syntax_token_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> bool,
+                       ,
                 ),
             },
             forgiving: false_0 != 0,
@@ -944,29 +918,16 @@ static mut lxb_css_selectors_pseudo_data_pseudo_class_function: [lxb_css_selecto
                 cb: lxb_css_syntax_cb_base {
                     failed: Some(
                         lxb_css_state_failed
-                            as unsafe extern "C" fn(
-                                *mut lxb_css_parser_t,
-                                *const lxb_css_syntax_token_t,
-                                *mut ::core::ffi::c_void,
-                            ) -> bool,
+                           ,
                     ),
                     end: Some(
                         lxb_css_selectors_state_function_end
-                            as unsafe extern "C" fn(
-                                *mut lxb_css_parser_t,
-                                *const lxb_css_syntax_token_t,
-                                *mut ::core::ffi::c_void,
-                                bool,
-                            ) -> lxb_status_t,
+                           ,
                     ),
                 },
                 value: Some(
                     lxb_css_selectors_state_pseudo_class_function_dir
-                        as unsafe extern "C" fn(
-                            *mut lxb_css_parser_t,
-                            *const lxb_css_syntax_token_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> bool,
+                       ,
                 ),
             },
             forgiving: false_0 != 0,
@@ -983,29 +944,16 @@ static mut lxb_css_selectors_pseudo_data_pseudo_class_function: [lxb_css_selecto
                 cb: lxb_css_syntax_cb_base {
                     failed: Some(
                         lxb_css_state_failed
-                            as unsafe extern "C" fn(
-                                *mut lxb_css_parser_t,
-                                *const lxb_css_syntax_token_t,
-                                *mut ::core::ffi::c_void,
-                            ) -> bool,
+                           ,
                     ),
                     end: Some(
                         lxb_css_selectors_state_function_forgiving_relative
-                            as unsafe extern "C" fn(
-                                *mut lxb_css_parser_t,
-                                *const lxb_css_syntax_token_t,
-                                *mut ::core::ffi::c_void,
-                                bool,
-                            ) -> lxb_status_t,
+                           ,
                     ),
                 },
                 value: Some(
                     lxb_css_selectors_state_pseudo_class_function_has
-                        as unsafe extern "C" fn(
-                            *mut lxb_css_parser_t,
-                            *const lxb_css_syntax_token_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> bool,
+                       ,
                 ),
             },
             forgiving: true_0 != 0,
@@ -1022,29 +970,16 @@ static mut lxb_css_selectors_pseudo_data_pseudo_class_function: [lxb_css_selecto
                 cb: lxb_css_syntax_cb_base {
                     failed: Some(
                         lxb_css_state_failed
-                            as unsafe extern "C" fn(
-                                *mut lxb_css_parser_t,
-                                *const lxb_css_syntax_token_t,
-                                *mut ::core::ffi::c_void,
-                            ) -> bool,
+                           ,
                     ),
                     end: Some(
                         lxb_css_selectors_state_function_forgiving
-                            as unsafe extern "C" fn(
-                                *mut lxb_css_parser_t,
-                                *const lxb_css_syntax_token_t,
-                                *mut ::core::ffi::c_void,
-                                bool,
-                            ) -> lxb_status_t,
+                           ,
                     ),
                 },
                 value: Some(
                     lxb_css_selectors_state_pseudo_class_function_is
-                        as unsafe extern "C" fn(
-                            *mut lxb_css_parser_t,
-                            *const lxb_css_syntax_token_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> bool,
+                       ,
                 ),
             },
             forgiving: true_0 != 0,
@@ -1062,29 +997,16 @@ static mut lxb_css_selectors_pseudo_data_pseudo_class_function: [lxb_css_selecto
                 cb: lxb_css_syntax_cb_base {
                     failed: Some(
                         lxb_css_state_failed
-                            as unsafe extern "C" fn(
-                                *mut lxb_css_parser_t,
-                                *const lxb_css_syntax_token_t,
-                                *mut ::core::ffi::c_void,
-                            ) -> bool,
+                           ,
                     ),
                     end: Some(
                         lxb_css_selectors_state_function_end
-                            as unsafe extern "C" fn(
-                                *mut lxb_css_parser_t,
-                                *const lxb_css_syntax_token_t,
-                                *mut ::core::ffi::c_void,
-                                bool,
-                            ) -> lxb_status_t,
+                           ,
                     ),
                 },
                 value: Some(
                     lxb_css_selectors_state_pseudo_class_function_lang
-                        as unsafe extern "C" fn(
-                            *mut lxb_css_parser_t,
-                            *const lxb_css_syntax_token_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> bool,
+                       ,
                 ),
             },
             forgiving: false_0 != 0,
@@ -1102,29 +1024,16 @@ static mut lxb_css_selectors_pseudo_data_pseudo_class_function: [lxb_css_selecto
                 cb: lxb_css_syntax_cb_base {
                     failed: Some(
                         lxb_css_state_failed
-                            as unsafe extern "C" fn(
-                                *mut lxb_css_parser_t,
-                                *const lxb_css_syntax_token_t,
-                                *mut ::core::ffi::c_void,
-                            ) -> bool,
+                           ,
                     ),
                     end: Some(
                         lxb_css_selectors_state_function_end
-                            as unsafe extern "C" fn(
-                                *mut lxb_css_parser_t,
-                                *const lxb_css_syntax_token_t,
-                                *mut ::core::ffi::c_void,
-                                bool,
-                            ) -> lxb_status_t,
+                           ,
                     ),
                 },
                 value: Some(
                     lxb_css_selectors_state_pseudo_class_function_lexbor_contains
-                        as unsafe extern "C" fn(
-                            *mut lxb_css_parser_t,
-                            *const lxb_css_syntax_token_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> bool,
+                       ,
                 ),
             },
             forgiving: false_0 != 0,
@@ -1141,29 +1050,16 @@ static mut lxb_css_selectors_pseudo_data_pseudo_class_function: [lxb_css_selecto
                 cb: lxb_css_syntax_cb_base {
                     failed: Some(
                         lxb_css_state_failed
-                            as unsafe extern "C" fn(
-                                *mut lxb_css_parser_t,
-                                *const lxb_css_syntax_token_t,
-                                *mut ::core::ffi::c_void,
-                            ) -> bool,
+                           ,
                     ),
                     end: Some(
                         lxb_css_selectors_state_function_end
-                            as unsafe extern "C" fn(
-                                *mut lxb_css_parser_t,
-                                *const lxb_css_syntax_token_t,
-                                *mut ::core::ffi::c_void,
-                                bool,
-                            ) -> lxb_status_t,
+                           ,
                     ),
                 },
                 value: Some(
                     lxb_css_selectors_state_pseudo_class_function_not
-                        as unsafe extern "C" fn(
-                            *mut lxb_css_parser_t,
-                            *const lxb_css_syntax_token_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> bool,
+                       ,
                 ),
             },
             forgiving: false_0 != 0,
@@ -1181,29 +1077,16 @@ static mut lxb_css_selectors_pseudo_data_pseudo_class_function: [lxb_css_selecto
                 cb: lxb_css_syntax_cb_base {
                     failed: Some(
                         lxb_css_state_failed
-                            as unsafe extern "C" fn(
-                                *mut lxb_css_parser_t,
-                                *const lxb_css_syntax_token_t,
-                                *mut ::core::ffi::c_void,
-                            ) -> bool,
+                           ,
                     ),
                     end: Some(
                         lxb_css_selectors_state_function_end
-                            as unsafe extern "C" fn(
-                                *mut lxb_css_parser_t,
-                                *const lxb_css_syntax_token_t,
-                                *mut ::core::ffi::c_void,
-                                bool,
-                            ) -> lxb_status_t,
+                           ,
                     ),
                 },
                 value: Some(
                     lxb_css_selectors_state_pseudo_class_function_nth_child
-                        as unsafe extern "C" fn(
-                            *mut lxb_css_parser_t,
-                            *const lxb_css_syntax_token_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> bool,
+                       ,
                 ),
             },
             forgiving: false_0 != 0,
@@ -1221,29 +1104,16 @@ static mut lxb_css_selectors_pseudo_data_pseudo_class_function: [lxb_css_selecto
                 cb: lxb_css_syntax_cb_base {
                     failed: Some(
                         lxb_css_state_failed
-                            as unsafe extern "C" fn(
-                                *mut lxb_css_parser_t,
-                                *const lxb_css_syntax_token_t,
-                                *mut ::core::ffi::c_void,
-                            ) -> bool,
+                           ,
                     ),
                     end: Some(
                         lxb_css_selectors_state_function_end
-                            as unsafe extern "C" fn(
-                                *mut lxb_css_parser_t,
-                                *const lxb_css_syntax_token_t,
-                                *mut ::core::ffi::c_void,
-                                bool,
-                            ) -> lxb_status_t,
+                           ,
                     ),
                 },
                 value: Some(
                     lxb_css_selectors_state_pseudo_class_function_nth_col
-                        as unsafe extern "C" fn(
-                            *mut lxb_css_parser_t,
-                            *const lxb_css_syntax_token_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> bool,
+                       ,
                 ),
             },
             forgiving: false_0 != 0,
@@ -1261,29 +1131,16 @@ static mut lxb_css_selectors_pseudo_data_pseudo_class_function: [lxb_css_selecto
                 cb: lxb_css_syntax_cb_base {
                     failed: Some(
                         lxb_css_state_failed
-                            as unsafe extern "C" fn(
-                                *mut lxb_css_parser_t,
-                                *const lxb_css_syntax_token_t,
-                                *mut ::core::ffi::c_void,
-                            ) -> bool,
+                           ,
                     ),
                     end: Some(
                         lxb_css_selectors_state_function_end
-                            as unsafe extern "C" fn(
-                                *mut lxb_css_parser_t,
-                                *const lxb_css_syntax_token_t,
-                                *mut ::core::ffi::c_void,
-                                bool,
-                            ) -> lxb_status_t,
+                           ,
                     ),
                 },
                 value: Some(
                     lxb_css_selectors_state_pseudo_class_function_nth_last_child
-                        as unsafe extern "C" fn(
-                            *mut lxb_css_parser_t,
-                            *const lxb_css_syntax_token_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> bool,
+                       ,
                 ),
             },
             forgiving: false_0 != 0,
@@ -1301,29 +1158,16 @@ static mut lxb_css_selectors_pseudo_data_pseudo_class_function: [lxb_css_selecto
                 cb: lxb_css_syntax_cb_base {
                     failed: Some(
                         lxb_css_state_failed
-                            as unsafe extern "C" fn(
-                                *mut lxb_css_parser_t,
-                                *const lxb_css_syntax_token_t,
-                                *mut ::core::ffi::c_void,
-                            ) -> bool,
+                           ,
                     ),
                     end: Some(
                         lxb_css_selectors_state_function_end
-                            as unsafe extern "C" fn(
-                                *mut lxb_css_parser_t,
-                                *const lxb_css_syntax_token_t,
-                                *mut ::core::ffi::c_void,
-                                bool,
-                            ) -> lxb_status_t,
+                           ,
                     ),
                 },
                 value: Some(
                     lxb_css_selectors_state_pseudo_class_function_nth_last_col
-                        as unsafe extern "C" fn(
-                            *mut lxb_css_parser_t,
-                            *const lxb_css_syntax_token_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> bool,
+                       ,
                 ),
             },
             forgiving: false_0 != 0,
@@ -1341,29 +1185,16 @@ static mut lxb_css_selectors_pseudo_data_pseudo_class_function: [lxb_css_selecto
                 cb: lxb_css_syntax_cb_base {
                     failed: Some(
                         lxb_css_state_failed
-                            as unsafe extern "C" fn(
-                                *mut lxb_css_parser_t,
-                                *const lxb_css_syntax_token_t,
-                                *mut ::core::ffi::c_void,
-                            ) -> bool,
+                           ,
                     ),
                     end: Some(
                         lxb_css_selectors_state_function_end
-                            as unsafe extern "C" fn(
-                                *mut lxb_css_parser_t,
-                                *const lxb_css_syntax_token_t,
-                                *mut ::core::ffi::c_void,
-                                bool,
-                            ) -> lxb_status_t,
+                           ,
                     ),
                 },
                 value: Some(
                     lxb_css_selectors_state_pseudo_class_function_nth_last_of_type
-                        as unsafe extern "C" fn(
-                            *mut lxb_css_parser_t,
-                            *const lxb_css_syntax_token_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> bool,
+                       ,
                 ),
             },
             forgiving: false_0 != 0,
@@ -1381,29 +1212,16 @@ static mut lxb_css_selectors_pseudo_data_pseudo_class_function: [lxb_css_selecto
                 cb: lxb_css_syntax_cb_base {
                     failed: Some(
                         lxb_css_state_failed
-                            as unsafe extern "C" fn(
-                                *mut lxb_css_parser_t,
-                                *const lxb_css_syntax_token_t,
-                                *mut ::core::ffi::c_void,
-                            ) -> bool,
+                           ,
                     ),
                     end: Some(
                         lxb_css_selectors_state_function_end
-                            as unsafe extern "C" fn(
-                                *mut lxb_css_parser_t,
-                                *const lxb_css_syntax_token_t,
-                                *mut ::core::ffi::c_void,
-                                bool,
-                            ) -> lxb_status_t,
+                           ,
                     ),
                 },
                 value: Some(
                     lxb_css_selectors_state_pseudo_class_function_nth_of_type
-                        as unsafe extern "C" fn(
-                            *mut lxb_css_parser_t,
-                            *const lxb_css_syntax_token_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> bool,
+                       ,
                 ),
             },
             forgiving: false_0 != 0,
@@ -1421,29 +1239,16 @@ static mut lxb_css_selectors_pseudo_data_pseudo_class_function: [lxb_css_selecto
                 cb: lxb_css_syntax_cb_base {
                     failed: Some(
                         lxb_css_state_failed
-                            as unsafe extern "C" fn(
-                                *mut lxb_css_parser_t,
-                                *const lxb_css_syntax_token_t,
-                                *mut ::core::ffi::c_void,
-                            ) -> bool,
+                           ,
                     ),
                     end: Some(
                         lxb_css_selectors_state_function_forgiving
-                            as unsafe extern "C" fn(
-                                *mut lxb_css_parser_t,
-                                *const lxb_css_syntax_token_t,
-                                *mut ::core::ffi::c_void,
-                                bool,
-                            ) -> lxb_status_t,
+                           ,
                     ),
                 },
                 value: Some(
                     lxb_css_selectors_state_pseudo_class_function_where
-                        as unsafe extern "C" fn(
-                            *mut lxb_css_parser_t,
-                            *const lxb_css_syntax_token_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> bool,
+                       ,
                 ),
             },
             forgiving: true_0 != 0,
@@ -1544,73 +1349,43 @@ static mut lxb_selector_destroy_map: [lxb_css_selector_destroy_f; 10] = unsafe {
     [
         Some(
             lxb_css_selector_destroy_undef
-                as unsafe extern "C" fn(
-                    *mut lxb_css_selector_t,
-                    *mut lxb_css_memory_t,
-                ) -> (),
+               ,
         ),
         Some(
             lxb_css_selector_destroy_any
-                as unsafe extern "C" fn(
-                    *mut lxb_css_selector_t,
-                    *mut lxb_css_memory_t,
-                ) -> (),
+               ,
         ),
         Some(
             lxb_css_selector_destroy_any
-                as unsafe extern "C" fn(
-                    *mut lxb_css_selector_t,
-                    *mut lxb_css_memory_t,
-                ) -> (),
+               ,
         ),
         Some(
             lxb_css_selector_destroy_id
-                as unsafe extern "C" fn(
-                    *mut lxb_css_selector_t,
-                    *mut lxb_css_memory_t,
-                ) -> (),
+               ,
         ),
         Some(
             lxb_css_selector_destroy_id
-                as unsafe extern "C" fn(
-                    *mut lxb_css_selector_t,
-                    *mut lxb_css_memory_t,
-                ) -> (),
+               ,
         ),
         Some(
             lxb_css_selector_destroy_attribute
-                as unsafe extern "C" fn(
-                    *mut lxb_css_selector_t,
-                    *mut lxb_css_memory_t,
-                ) -> (),
+               ,
         ),
         Some(
             lxb_css_selector_destroy_undef
-                as unsafe extern "C" fn(
-                    *mut lxb_css_selector_t,
-                    *mut lxb_css_memory_t,
-                ) -> (),
+               ,
         ),
         Some(
             lxb_css_selector_destroy_pseudo_class_function
-                as unsafe extern "C" fn(
-                    *mut lxb_css_selector_t,
-                    *mut lxb_css_memory_t,
-                ) -> (),
+               ,
         ),
         Some(
             lxb_css_selector_destroy_undef
-                as unsafe extern "C" fn(
-                    *mut lxb_css_selector_t,
-                    *mut lxb_css_memory_t,
-                ) -> (),
+               ,
         ),
         Some(
             lxb_css_selector_destroy_pseudo_element_function
-                as unsafe extern "C" fn(
-                    *mut lxb_css_selector_t,
-                    *mut lxb_css_memory_t,
-                ) -> (),
+               ,
         ),
     ]
 };
@@ -1618,83 +1393,43 @@ static mut lxb_selector_serialize_map: [lxb_css_selector_serialize_f; 10] = unsa
     [
         Some(
             lxb_css_selector_serialize_undef
-                as unsafe extern "C" fn(
-                    *mut lxb_css_selector_t,
-                    lexbor_serialize_cb_f,
-                    *mut ::core::ffi::c_void,
-                ) -> lxb_status_t,
+               ,
         ),
         Some(
             lxb_css_selector_serialize_any
-                as unsafe extern "C" fn(
-                    *mut lxb_css_selector_t,
-                    lexbor_serialize_cb_f,
-                    *mut ::core::ffi::c_void,
-                ) -> lxb_status_t,
+               ,
         ),
         Some(
             lxb_css_selector_serialize_any
-                as unsafe extern "C" fn(
-                    *mut lxb_css_selector_t,
-                    lexbor_serialize_cb_f,
-                    *mut ::core::ffi::c_void,
-                ) -> lxb_status_t,
+               ,
         ),
         Some(
             lxb_css_selector_serialize_id
-                as unsafe extern "C" fn(
-                    *mut lxb_css_selector_t,
-                    lexbor_serialize_cb_f,
-                    *mut ::core::ffi::c_void,
-                ) -> lxb_status_t,
+               ,
         ),
         Some(
             lxb_css_selector_serialize_class
-                as unsafe extern "C" fn(
-                    *mut lxb_css_selector_t,
-                    lexbor_serialize_cb_f,
-                    *mut ::core::ffi::c_void,
-                ) -> lxb_status_t,
+               ,
         ),
         Some(
             lxb_css_selector_serialize_attribute
-                as unsafe extern "C" fn(
-                    *mut lxb_css_selector_t,
-                    lexbor_serialize_cb_f,
-                    *mut ::core::ffi::c_void,
-                ) -> lxb_status_t,
+               ,
         ),
         Some(
             lxb_css_selector_serialize_pseudo_class
-                as unsafe extern "C" fn(
-                    *mut lxb_css_selector_t,
-                    lexbor_serialize_cb_f,
-                    *mut ::core::ffi::c_void,
-                ) -> lxb_status_t,
+               ,
         ),
         Some(
             lxb_css_selector_serialize_pseudo_class_function
-                as unsafe extern "C" fn(
-                    *mut lxb_css_selector_t,
-                    lexbor_serialize_cb_f,
-                    *mut ::core::ffi::c_void,
-                ) -> lxb_status_t,
+               ,
         ),
         Some(
             lxb_css_selector_serialize_pseudo_element
-                as unsafe extern "C" fn(
-                    *mut lxb_css_selector_t,
-                    lexbor_serialize_cb_f,
-                    *mut ::core::ffi::c_void,
-                ) -> lxb_status_t,
+               ,
         ),
         Some(
             lxb_css_selector_serialize_pseudo_element_function
-                as unsafe extern "C" fn(
-                    *mut lxb_css_selector_t,
-                    lexbor_serialize_cb_f,
-                    *mut ::core::ffi::c_void,
-                ) -> lxb_status_t,
+               ,
         ),
     ]
 };
@@ -2009,11 +1744,7 @@ pub unsafe extern "C" fn lxb_css_selector_serialize_chain_char(
         selector,
         Some(
             lexbor_serialize_length_cb
-                as unsafe extern "C" fn(
-                    *const lxb_char_t,
-                    size_t,
-                    *mut ::core::ffi::c_void,
-                ) -> lxb_status_t,
+               ,
         ),
         &raw mut length as *mut ::core::ffi::c_void,
     );
@@ -2025,11 +1756,7 @@ pub unsafe extern "C" fn lxb_css_selector_serialize_chain_char(
                 selector,
                 Some(
                     lexbor_serialize_copy_cb
-                        as unsafe extern "C" fn(
-                            *const lxb_char_t,
-                            size_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> lxb_status_t,
+                       ,
                 ),
                 &raw mut str as *mut ::core::ffi::c_void,
             );
@@ -2075,11 +1802,7 @@ pub unsafe extern "C" fn lxb_css_selector_serialize_list_char(
         list,
         Some(
             lexbor_serialize_length_cb
-                as unsafe extern "C" fn(
-                    *const lxb_char_t,
-                    size_t,
-                    *mut ::core::ffi::c_void,
-                ) -> lxb_status_t,
+               ,
         ),
         &raw mut length as *mut ::core::ffi::c_void,
     );
@@ -2091,11 +1814,7 @@ pub unsafe extern "C" fn lxb_css_selector_serialize_list_char(
                 list,
                 Some(
                     lexbor_serialize_copy_cb
-                        as unsafe extern "C" fn(
-                            *const lxb_char_t,
-                            size_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> lxb_status_t,
+                       ,
                 ),
                 &raw mut str as *mut ::core::ffi::c_void,
             );
@@ -2165,11 +1884,7 @@ pub unsafe extern "C" fn lxb_css_selector_serialize_list_chain_char(
         list,
         Some(
             lexbor_serialize_length_cb
-                as unsafe extern "C" fn(
-                    *const lxb_char_t,
-                    size_t,
-                    *mut ::core::ffi::c_void,
-                ) -> lxb_status_t,
+               ,
         ),
         &raw mut length as *mut ::core::ffi::c_void,
     );
@@ -2181,11 +1896,7 @@ pub unsafe extern "C" fn lxb_css_selector_serialize_list_chain_char(
                 list,
                 Some(
                     lexbor_serialize_copy_cb
-                        as unsafe extern "C" fn(
-                            *const lxb_char_t,
-                            size_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> lxb_status_t,
+                       ,
                 ),
                 &raw mut str as *mut ::core::ffi::c_void,
             );

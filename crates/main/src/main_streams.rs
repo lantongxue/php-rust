@@ -2238,7 +2238,7 @@ pub unsafe extern "C" fn php_stream_wrapper_log_error(
             _zend_hash_init(
                 file_globals.wrapper_errors,
                 8 as uint32_t,
-                Some(wrapper_list_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+                Some(wrapper_list_dtor),
                 false,
             );
         } else {
@@ -2261,7 +2261,7 @@ pub unsafe extern "C" fn php_stream_wrapper_log_error(
             zend_llist_init(
                 &raw mut new_list,
                 ::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t,
-                Some(wrapper_error_dtor as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()),
+                Some(wrapper_error_dtor),
                 0 as ::core::ffi::c_uchar,
             );
             list = zend_hash_str_update_mem(
@@ -2575,10 +2575,7 @@ pub unsafe extern "C" fn _php_stream_free(
                 &raw mut executor_globals.persistent_list,
                 Some(
                     _php_stream_free_persistent
-                        as unsafe extern "C" fn(
-                            *mut zval,
-                            *mut ::core::ffi::c_void,
-                        ) -> ::core::ffi::c_int,
+                       ,
                 ),
                 stream as *mut ::core::ffi::c_void,
             );
@@ -4419,14 +4416,14 @@ pub unsafe extern "C" fn php_init_stream_wrappers(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     le_stream = zend_register_list_destructors_ex(
-        Some(stream_resource_regular_dtor as unsafe extern "C" fn(*mut zend_resource) -> ()),
+        Some(stream_resource_regular_dtor),
         None,
         b"stream\0" as *const u8 as *const ::core::ffi::c_char,
         module_number,
     );
     le_pstream = zend_register_list_destructors_ex(
         None,
-        Some(stream_resource_persistent_dtor as unsafe extern "C" fn(*mut zend_resource) -> ()),
+        Some(stream_resource_persistent_dtor),
         b"persistent stream\0" as *const u8 as *const ::core::ffi::c_char,
         module_number,
     );
@@ -4458,68 +4455,28 @@ pub unsafe extern "C" fn php_init_stream_wrappers(
         b"tcp\0" as *const u8 as *const ::core::ffi::c_char,
         Some(
             php_stream_generic_socket_factory
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    size_t,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                    *mut timeval,
-                    *mut php_stream_context,
-                ) -> *mut php_stream,
+               ,
         ),
     ) == SUCCESS as ::core::ffi::c_int
         && php_stream_xport_register(
             b"udp\0" as *const u8 as *const ::core::ffi::c_char,
             Some(
                 php_stream_generic_socket_factory
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_char,
-                        size_t,
-                        *const ::core::ffi::c_char,
-                        size_t,
-                        *const ::core::ffi::c_char,
-                        ::core::ffi::c_int,
-                        ::core::ffi::c_int,
-                        *mut timeval,
-                        *mut php_stream_context,
-                    ) -> *mut php_stream,
+                   ,
             ),
         ) == SUCCESS as ::core::ffi::c_int
         && php_stream_xport_register(
             b"unix\0" as *const u8 as *const ::core::ffi::c_char,
             Some(
                 php_stream_generic_socket_factory
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_char,
-                        size_t,
-                        *const ::core::ffi::c_char,
-                        size_t,
-                        *const ::core::ffi::c_char,
-                        ::core::ffi::c_int,
-                        ::core::ffi::c_int,
-                        *mut timeval,
-                        *mut php_stream_context,
-                    ) -> *mut php_stream,
+                   ,
             ),
         ) == SUCCESS as ::core::ffi::c_int
         && php_stream_xport_register(
             b"udg\0" as *const u8 as *const ::core::ffi::c_char,
             Some(
                 php_stream_generic_socket_factory
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_char,
-                        size_t,
-                        *const ::core::ffi::c_char,
-                        size_t,
-                        *const ::core::ffi::c_char,
-                        ::core::ffi::c_int,
-                        ::core::ffi::c_int,
-                        *mut timeval,
-                        *mut php_stream_context,
-                    ) -> *mut php_stream,
+                   ,
             ),
         ) == SUCCESS as ::core::ffi::c_int
     {

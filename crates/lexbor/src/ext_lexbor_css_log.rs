@@ -388,11 +388,7 @@ pub unsafe extern "C" fn lxb_css_log_serialize_char(
         log,
         Some(
             lexbor_serialize_length_cb
-                as unsafe extern "C" fn(
-                    *const lxb_char_t,
-                    size_t,
-                    *mut ::core::ffi::c_void,
-                ) -> lxb_status_t,
+               ,
         ),
         &raw mut length as *mut ::core::ffi::c_void,
         indent,
@@ -406,11 +402,7 @@ pub unsafe extern "C" fn lxb_css_log_serialize_char(
                 log,
                 Some(
                     lexbor_serialize_copy_cb
-                        as unsafe extern "C" fn(
-                            *const lxb_char_t,
-                            size_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> lxb_status_t,
+                       ,
                 ),
                 &raw mut str as *mut ::core::ffi::c_void,
                 indent,
@@ -480,11 +472,7 @@ pub unsafe extern "C" fn lxb_css_log_message_serialize_char(
         msg,
         Some(
             lexbor_serialize_length_cb
-                as unsafe extern "C" fn(
-                    *const lxb_char_t,
-                    size_t,
-                    *mut ::core::ffi::c_void,
-                ) -> lxb_status_t,
+               ,
         ),
         &raw mut length as *mut ::core::ffi::c_void,
     );
@@ -496,11 +484,7 @@ pub unsafe extern "C" fn lxb_css_log_message_serialize_char(
                 msg,
                 Some(
                     lexbor_serialize_copy_cb
-                        as unsafe extern "C" fn(
-                            *const lxb_char_t,
-                            size_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> lxb_status_t,
+                       ,
                 ),
                 &raw mut str as *mut ::core::ffi::c_void,
             );

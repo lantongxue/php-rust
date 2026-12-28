@@ -3382,64 +3382,42 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
 pub static mut mysqlnd_allocator: st_mysqlnd_allocator_methods = unsafe {
     st_mysqlnd_allocator_methods {
         m_emalloc: Some(
-            _mysqlnd_emalloc as unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void,
+            _mysqlnd_emalloc,
         ),
         m_pemalloc: Some(
-            _mysqlnd_pemalloc as unsafe extern "C" fn(size_t, bool) -> *mut ::core::ffi::c_void,
+            _mysqlnd_pemalloc,
         ),
         m_ecalloc: Some(
             _mysqlnd_ecalloc
-                as unsafe extern "C" fn(::core::ffi::c_uint, size_t) -> *mut ::core::ffi::c_void,
+               ,
         ),
         m_pecalloc: Some(
             _mysqlnd_pecalloc
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_uint,
-                    size_t,
-                    bool,
-                ) -> *mut ::core::ffi::c_void,
+               ,
         ),
         m_erealloc: Some(
             _mysqlnd_erealloc
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    size_t,
-                ) -> *mut ::core::ffi::c_void,
+               ,
         ),
         m_perealloc: Some(
             _mysqlnd_perealloc
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    size_t,
-                    bool,
-                ) -> *mut ::core::ffi::c_void,
+               ,
         ),
-        m_efree: Some(_mysqlnd_efree as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()),
+        m_efree: Some(_mysqlnd_efree),
         m_pefree: Some(
-            _mysqlnd_pefree as unsafe extern "C" fn(*mut ::core::ffi::c_void, bool) -> (),
+            _mysqlnd_pefree,
         ),
         m_pememdup: Some(
             _mysqlnd_pememdup
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    size_t,
-                    bool,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         m_pestrndup: Some(
             _mysqlnd_pestrndup
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    size_t,
-                    bool,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         m_pestrdup: Some(
             _mysqlnd_pestrdup
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    bool,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
     }
 };

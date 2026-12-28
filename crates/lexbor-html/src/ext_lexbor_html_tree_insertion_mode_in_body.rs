@@ -1106,8 +1106,8 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_frameset(
     }
     (*tree).mode = Some(
         lxb_html_tree_insertion_mode_in_frameset
-            as unsafe extern "C" fn(*mut lxb_html_tree_t, *mut lxb_html_token_t) -> bool,
-    ) as lxb_html_tree_insertion_mode_f;
+           ,
+    );
     return true_0 != 0;
 }
 #[inline]
@@ -1150,8 +1150,8 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_body_closed(
     }
     (*tree).mode = Some(
         lxb_html_tree_insertion_mode_after_body
-            as unsafe extern "C" fn(*mut lxb_html_tree_t, *mut lxb_html_token_t) -> bool,
-    ) as lxb_html_tree_insertion_mode_f;
+           ,
+    );
     return true_0 != 0;
 }
 #[inline]
@@ -1176,8 +1176,8 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_html_closed(
     }
     (*tree).mode = Some(
         lxb_html_tree_insertion_mode_after_body
-            as unsafe extern "C" fn(*mut lxb_html_tree_t, *mut lxb_html_token_t) -> bool,
-    ) as lxb_html_tree_insertion_mode_f;
+           ,
+    );
     return false_0 != 0;
 }
 #[inline]
@@ -1270,8 +1270,8 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_pre_listing(
     (*tree).original_mode = (*tree).mode;
     (*tree).mode = Some(
         lxb_html_tree_insertion_mode_in_body_skip_new_line
-            as unsafe extern "C" fn(*mut lxb_html_tree_t, *mut lxb_html_token_t) -> bool,
-    ) as lxb_html_tree_insertion_mode_f;
+           ,
+    );
     (*tree).frameset_ok = false_0 != 0;
     return true_0 != 0;
 }
@@ -1547,11 +1547,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_plaintext(
         (*tree).tkz_ref,
         Some(
             lxb_html_tokenizer_state_plaintext_before
-                as unsafe extern "C" fn(
-                    *mut lxb_html_tokenizer_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
     );
     return true_0 != 0;
@@ -2039,8 +2035,8 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_table(
     (*tree).frameset_ok = false_0 != 0;
     (*tree).mode = Some(
         lxb_html_tree_insertion_mode_in_table
-            as unsafe extern "C" fn(*mut lxb_html_tree_t, *mut lxb_html_token_t) -> bool,
-    ) as lxb_html_tree_insertion_mode_f;
+           ,
+    );
     return true_0 != 0;
 }
 #[inline]
@@ -2267,19 +2263,15 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_textarea(
         (*tree).tkz_ref,
         Some(
             lxb_html_tokenizer_state_rcdata_before
-                as unsafe extern "C" fn(
-                    *mut lxb_html_tokenizer_t,
-                    *const lxb_char_t,
-                    *const lxb_char_t,
-                ) -> *const lxb_char_t,
+               ,
         ),
     );
     (*tree).frameset_ok = false_0 != 0;
     (*tree).original_mode = (*tree).mode;
     (*tree).mode = Some(
         lxb_html_tree_insertion_mode_in_body_skip_new_line_textarea
-            as unsafe extern "C" fn(*mut lxb_html_tree_t, *mut lxb_html_token_t) -> bool,
-    ) as lxb_html_tree_insertion_mode_f;
+           ,
+    );
     return true_0 != 0;
 }
 #[inline]
@@ -2577,12 +2569,8 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_math(
     }
     (*tree).before_append_attr = Some(
         lxb_html_tree_adjust_attributes_mathml
-            as unsafe extern "C" fn(
-                *mut lxb_html_tree_t,
-                *mut lxb_dom_attr_t,
-                *mut ::core::ffi::c_void,
-            ) -> lxb_status_t,
-    ) as lxb_html_tree_append_attr_f;
+           ,
+    );
     element = lxb_html_tree_insert_foreign_element(
         tree,
         token,
@@ -2617,12 +2605,8 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_svg(
     }
     (*tree).before_append_attr = Some(
         lxb_html_tree_adjust_attributes_svg
-            as unsafe extern "C" fn(
-                *mut lxb_html_tree_t,
-                *mut lxb_dom_attr_t,
-                *mut ::core::ffi::c_void,
-            ) -> lxb_status_t,
-    ) as lxb_html_tree_append_attr_f;
+           ,
+    );
     element = lxb_html_tree_insert_foreign_element(
         tree,
         token,

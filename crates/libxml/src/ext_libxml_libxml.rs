@@ -3308,34 +3308,22 @@ pub static mut libxml_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_libxml
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_libxml
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_startup_func: Some(
             zm_activate_libxml
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_shutdown_func: Some(
             zm_deactivate_libxml
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         info_func: Some(
-            zm_info_libxml as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_libxml,
         ),
         version: PHP_LIBXML_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_libxml_globals>() as size_t,
@@ -3347,12 +3335,12 @@ pub static mut libxml_module_entry: zend_module_entry = unsafe {
         >(
             Some(
                 zm_globals_ctor_libxml
-                    as unsafe extern "C" fn(*mut zend_libxml_globals) -> (),
+                   ,
             ),
         ),
         globals_dtor: None,
         post_deactivate_func: Some(
-            php_libxml_post_deactivate as unsafe extern "C" fn() -> zend_result,
+            php_libxml_post_deactivate,
         ),
         module_started: 0 as ::core::ffi::c_int,
         type_0: 0 as ::core::ffi::c_uchar,
@@ -3365,39 +3353,19 @@ static mut php_libxml_default_document_handlers: php_libxml_document_handlers = 
     php_libxml_document_handlers {
         dump_node_to_str: Some(
             php_libxml_default_dump_node_to_str
-                as unsafe extern "C" fn(
-                    xmlDocPtr,
-                    xmlNodePtr,
-                    bool,
-                    *const ::core::ffi::c_char,
-                ) -> *mut zend_string,
+               ,
         ),
         dump_doc_to_str: Some(
             php_libxml_default_dump_doc_to_str
-                as unsafe extern "C" fn(
-                    xmlDocPtr,
-                    ::core::ffi::c_int,
-                    *const ::core::ffi::c_char,
-                ) -> *mut zend_string,
+               ,
         ),
         dump_node_to_file: Some(
             php_libxml_dump_node_to_file
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    xmlDocPtr,
-                    xmlNodePtr,
-                    bool,
-                    *const ::core::ffi::c_char,
-                ) -> zend_long,
+               ,
         ),
         dump_doc_to_file: Some(
             php_libxml_default_dump_doc_to_file
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    xmlDocPtr,
-                    bool,
-                    *const ::core::ffi::c_char,
-                ) -> zend_long,
+               ,
         ),
     }
 };
@@ -3660,11 +3628,7 @@ unsafe extern "C" fn php_libxml_node_free(mut node: xmlNodePtr) {
                     (*dtd).entities as xmlHashTablePtr,
                     Some(
                         php_libxml_unlink_entity
-                            as unsafe extern "C" fn(
-                                *mut ::core::ffi::c_void,
-                                *mut ::core::ffi::c_void,
-                                *const xmlChar,
-                            ) -> (),
+                           ,
                     ),
                     (*dtd).entities,
                 );
@@ -3672,11 +3636,7 @@ unsafe extern "C" fn php_libxml_node_free(mut node: xmlNodePtr) {
                     (*dtd).pentities as xmlHashTablePtr,
                     Some(
                         php_libxml_unlink_entity
-                            as unsafe extern "C" fn(
-                                *mut ::core::ffi::c_void,
-                                *mut ::core::ffi::c_void,
-                                *const xmlChar,
-                            ) -> (),
+                           ,
                     ),
                     (*dtd).pentities,
                 );
@@ -4056,15 +4016,11 @@ unsafe extern "C" fn php_libxml_input_buffer_create_filename(
     ret = xmlParserInputBufferCreateIO(
         Some(
             php_libxml_streams_IO_read
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         Some(
             php_libxml_streams_IO_close
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ::core::ffi::c_int,
+               ,
         ),
         context,
         enc,
@@ -4122,17 +4078,11 @@ unsafe extern "C" fn php_libxml_output_buffer_create_filename(
                 ret = xmlOutputBufferCreateIO(
                     Some(
                         php_libxml_streams_IO_write
-                            as unsafe extern "C" fn(
-                                *mut ::core::ffi::c_void,
-                                *const ::core::ffi::c_char,
-                                ::core::ffi::c_int,
-                            ) -> ::core::ffi::c_int,
+                           ,
                     ),
                     Some(
                         php_libxml_streams_IO_close
-                            as unsafe extern "C" fn(
-                                *mut ::core::ffi::c_void,
-                            ) -> ::core::ffi::c_int,
+                           ,
                     ),
                     context,
                     encoder,
@@ -4552,18 +4502,12 @@ unsafe extern "C" fn php_libxml_external_entity_loader(
                     (*pib).context = stream as *mut ::core::ffi::c_void;
                     (*pib).readcallback = Some(
                         php_libxml_streams_IO_read
-                            as unsafe extern "C" fn(
-                                *mut ::core::ffi::c_void,
-                                *mut ::core::ffi::c_char,
-                                ::core::ffi::c_int,
-                            ) -> ::core::ffi::c_int,
-                    ) as xmlInputReadCallback;
+                           ,
+                    );
                     (*pib).closecallback = Some(
                         php_libxml_streams_IO_close
-                            as unsafe extern "C" fn(
-                                *mut ::core::ffi::c_void,
-                            ) -> ::core::ffi::c_int,
-                    ) as xmlInputCloseCallback;
+                           ,
+                    );
                     ret = xmlNewIOInputStream(context, pib, enc);
                     if php_zend_type_core::ptr_is_absent(ret.is_null()) {
                         xmlFreeParserInputBuffer(pib);
@@ -4631,11 +4575,7 @@ unsafe extern "C" fn php_libxml_pre_ext_ent_loader(
     if *__xmlGenericError()
         == Some(
             php_libxml_error_handler
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_char,
-                    ...
-                ) -> (),
+               ,
         ) && php_zend_type_core::value_is_nonzero(core_globals.modules_activated as ::core::ffi::c_int)
     {
         return php_libxml_external_entity_loader(URL, ID, context)
@@ -4719,11 +4659,7 @@ pub unsafe extern "C" fn php_libxml_initialize() {
         xmlSetExternalEntityLoader(
             Some(
                 php_libxml_pre_ext_ent_loader
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_char,
-                        *const ::core::ffi::c_char,
-                        xmlParserCtxtPtr,
-                    ) -> xmlParserInputPtr,
+                   ,
             ),
         );
         _zend_hash_init(
@@ -4797,30 +4733,19 @@ pub unsafe extern "C" fn zm_startup_libxml(
             NULL_1,
             Some(
                 php_libxml_error_handler
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *const ::core::ffi::c_char,
-                        ...
-                    ) -> (),
+                   ,
             ),
         );
         xmlParserInputBufferCreateFilenameDefault(
             Some(
                 php_libxml_input_buffer_create_filename
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_char,
-                        xmlCharEncoding,
-                    ) -> xmlParserInputBufferPtr,
+                   ,
             ),
         );
         xmlOutputBufferCreateFilenameDefault(
             Some(
                 php_libxml_output_buffer_create_filename
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_char,
-                        xmlCharEncodingHandlerPtr,
-                        ::core::ffi::c_int,
-                    ) -> xmlOutputBufferPtr,
+                   ,
             ),
         );
     }
@@ -4836,30 +4761,19 @@ pub unsafe extern "C" fn zm_activate_libxml(
             NULL_1,
             Some(
                 php_libxml_error_handler
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *const ::core::ffi::c_char,
-                        ...
-                    ) -> (),
+                   ,
             ),
         );
         xmlParserInputBufferCreateFilenameDefault(
             Some(
                 php_libxml_input_buffer_create_filename
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_char,
-                        xmlCharEncoding,
-                    ) -> xmlParserInputBufferPtr,
+                   ,
             ),
         );
         xmlOutputBufferCreateFilenameDefault(
             Some(
                 php_libxml_output_buffer_create_filename
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_char,
-                        xmlCharEncodingHandlerPtr,
-                        ::core::ffi::c_int,
-                    ) -> xmlOutputBufferPtr,
+                   ,
             ),
         );
     }
@@ -5040,7 +4954,7 @@ pub unsafe extern "C" fn php_libxml_uses_internal_errors() -> bool {
     return *__xmlStructuredError()
         == Some(
             php_libxml_structured_error_handler
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void, xmlErrorPtr) -> (),
+               ,
         );
 }
 #[no_mangle]
@@ -5141,7 +5055,7 @@ pub unsafe extern "C" fn zif_libxml_use_internal_errors(
             NULL_1,
             Some(
                 php_libxml_structured_error_handler
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_void, xmlErrorPtr) -> (),
+                   ,
             ),
         );
         if php_zend_type_core::ptr_is_absent(libxml_globals.error_list.is_null()) {
@@ -5228,7 +5142,7 @@ pub unsafe extern "C" fn zif_libxml_use_internal_errors(
                 ::core::mem::size_of::<xmlError>() as size_t,
                 Some(
                     php_libxml_free_error
-                        as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+                       ,
                 ),
                 0 as ::core::ffi::c_uchar,
             );
@@ -6325,11 +6239,7 @@ unsafe extern "C" fn php_libxml_default_dump_doc_to_str(
     let mut ctxt: xmlSaveCtxtPtr = xmlSaveToIO(
         Some(
             php_libxml_write_smart_str
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         None,
         &raw mut str as *mut ::core::ffi::c_void,
@@ -6360,11 +6270,7 @@ unsafe extern "C" fn php_libxml_default_dump_node_to_str(
     let mut buf: xmlOutputBufferPtr = xmlOutputBufferCreateIO(
         Some(
             php_libxml_write_smart_str
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         None,
         &raw mut str as *mut ::core::ffi::c_void,

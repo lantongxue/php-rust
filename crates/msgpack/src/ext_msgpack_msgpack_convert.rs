@@ -861,36 +861,16 @@ pub unsafe extern "C" fn msgpack_convert_array(
                         IS_ARRAY => {
                             convert_function = Some(
                                 msgpack_convert_array
-                                    as unsafe extern "C" fn(
-                                        *mut zval,
-                                        *mut zval,
-                                        *mut zval,
-                                    ) -> ::core::ffi::c_int,
+                                   ,
                             )
-                                as Option<
-                                    unsafe extern "C" fn(
-                                        *mut zval,
-                                        *mut zval,
-                                        *mut zval,
-                                    ) -> ::core::ffi::c_int,
-                                >;
+                               ;
                         }
                         IS_OBJECT => {
                             convert_function = Some(
                                 msgpack_convert_object
-                                    as unsafe extern "C" fn(
-                                        *mut zval,
-                                        *mut zval,
-                                        *mut zval,
-                                    ) -> ::core::ffi::c_int,
+                                   ,
                             )
-                                as Option<
-                                    unsafe extern "C" fn(
-                                        *mut zval,
-                                        *mut zval,
-                                        *mut zval,
-                                    ) -> ::core::ffi::c_int,
-                                >;
+                               ;
                         }
                         _ => {}
                     }
@@ -1000,36 +980,16 @@ pub unsafe extern "C" fn msgpack_convert_array(
             IS_ARRAY => {
                 convert_function_0 = Some(
                     msgpack_convert_array
-                        as unsafe extern "C" fn(
-                            *mut zval,
-                            *mut zval,
-                            *mut zval,
-                        ) -> ::core::ffi::c_int,
+                       ,
                 )
-                    as Option<
-                        unsafe extern "C" fn(
-                            *mut zval,
-                            *mut zval,
-                            *mut zval,
-                        ) -> ::core::ffi::c_int,
-                    >;
+                   ;
             }
             IS_OBJECT | IS_STRING => {
                 convert_function_0 = Some(
                     msgpack_convert_object
-                        as unsafe extern "C" fn(
-                            *mut zval,
-                            *mut zval,
-                            *mut zval,
-                        ) -> ::core::ffi::c_int,
+                       ,
                 )
-                    as Option<
-                        unsafe extern "C" fn(
-                            *mut zval,
-                            *mut zval,
-                            *mut zval,
-                        ) -> ::core::ffi::c_int,
-                    >;
+                   ;
             }
             _ => {}
         }
@@ -1835,36 +1795,16 @@ pub unsafe extern "C" fn msgpack_convert_object(
                                 IS_ARRAY => {
                                     convert_function = Some(
                                         msgpack_convert_array
-                                            as unsafe extern "C" fn(
-                                                *mut zval,
-                                                *mut zval,
-                                                *mut zval,
-                                            ) -> ::core::ffi::c_int,
+                                           ,
                                     )
-                                        as Option<
-                                            unsafe extern "C" fn(
-                                                *mut zval,
-                                                *mut zval,
-                                                *mut zval,
-                                            ) -> ::core::ffi::c_int,
-                                        >;
+                                       ;
                                 }
                                 IS_OBJECT => {
                                     convert_function = Some(
                                         msgpack_convert_object
-                                            as unsafe extern "C" fn(
-                                                *mut zval,
-                                                *mut zval,
-                                                *mut zval,
-                                            ) -> ::core::ffi::c_int,
+                                           ,
                                     )
-                                        as Option<
-                                            unsafe extern "C" fn(
-                                                *mut zval,
-                                                *mut zval,
-                                                *mut zval,
-                                            ) -> ::core::ffi::c_int,
-                                        >;
+                                       ;
                                 }
                                 _ => {}
                             }

@@ -1614,10 +1614,7 @@ pub unsafe extern "C" fn lxb_dom_node_by_id(
         root,
         Some(
             lxb_dom_node_by_id_cb
-                as unsafe extern "C" fn(
-                    *mut lxb_dom_node_t,
-                    *mut ::core::ffi::c_void,
-                ) -> lexbor_action_t,
+               ,
         ),
         &raw mut ctx as *mut ::core::ffi::c_void,
     );
@@ -1676,10 +1673,7 @@ pub unsafe extern "C" fn lxb_dom_node_by_tag_name(
             root,
             Some(
                 lxb_dom_node_by_tag_name_cb_all
-                    as unsafe extern "C" fn(
-                        *mut lxb_dom_node_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> lexbor_action_t,
+                   ,
             ),
             &raw mut cb_ctx as *mut ::core::ffi::c_void,
         );
@@ -1701,10 +1695,7 @@ pub unsafe extern "C" fn lxb_dom_node_by_tag_name(
         root,
         Some(
             lxb_dom_node_by_tag_name_cb
-                as unsafe extern "C" fn(
-                    *mut lxb_dom_node_t,
-                    *mut ::core::ffi::c_void,
-                ) -> lexbor_action_t,
+               ,
         ),
         &raw mut cb_ctx as *mut ::core::ffi::c_void,
     );
@@ -1776,10 +1767,7 @@ pub unsafe extern "C" fn lxb_dom_node_by_class_name(
         root,
         Some(
             lxb_dom_node_by_class_name_cb
-                as unsafe extern "C" fn(
-                    *mut lxb_dom_node_t,
-                    *mut ::core::ffi::c_void,
-                ) -> lexbor_action_t,
+               ,
         ),
         &raw mut cb_ctx as *mut ::core::ffi::c_void,
     );
@@ -1918,28 +1906,19 @@ pub unsafe extern "C" fn lxb_dom_node_by_attr(
     if case_insensitive {
         cb_ctx.cmp_func = Some(
             lxb_dom_node_by_attr_cmp_full_case
-                as unsafe extern "C" fn(
-                    *mut lxb_dom_node_cb_ctx_t,
-                    *mut lxb_dom_attr_t,
-                ) -> bool,
-        ) as lxb_dom_node_attr_cmp_f;
+               ,
+        );
     } else {
         cb_ctx.cmp_func = Some(
             lxb_dom_node_by_attr_cmp_full
-                as unsafe extern "C" fn(
-                    *mut lxb_dom_node_cb_ctx_t,
-                    *mut lxb_dom_attr_t,
-                ) -> bool,
-        ) as lxb_dom_node_attr_cmp_f;
+               ,
+        );
     }
     lxb_dom_node_simple_walk(
         root,
         Some(
             lxb_dom_node_by_attr_cb
-                as unsafe extern "C" fn(
-                    *mut lxb_dom_node_t,
-                    *mut ::core::ffi::c_void,
-                ) -> lexbor_action_t,
+               ,
         ),
         &raw mut cb_ctx as *mut ::core::ffi::c_void,
     );
@@ -1983,28 +1962,19 @@ pub unsafe extern "C" fn lxb_dom_node_by_attr_begin(
     if case_insensitive {
         cb_ctx.cmp_func = Some(
             lxb_dom_node_by_attr_cmp_begin_case
-                as unsafe extern "C" fn(
-                    *mut lxb_dom_node_cb_ctx_t,
-                    *mut lxb_dom_attr_t,
-                ) -> bool,
-        ) as lxb_dom_node_attr_cmp_f;
+               ,
+        );
     } else {
         cb_ctx.cmp_func = Some(
             lxb_dom_node_by_attr_cmp_begin
-                as unsafe extern "C" fn(
-                    *mut lxb_dom_node_cb_ctx_t,
-                    *mut lxb_dom_attr_t,
-                ) -> bool,
-        ) as lxb_dom_node_attr_cmp_f;
+               ,
+        );
     }
     lxb_dom_node_simple_walk(
         root,
         Some(
             lxb_dom_node_by_attr_cb
-                as unsafe extern "C" fn(
-                    *mut lxb_dom_node_t,
-                    *mut ::core::ffi::c_void,
-                ) -> lexbor_action_t,
+               ,
         ),
         &raw mut cb_ctx as *mut ::core::ffi::c_void,
     );
@@ -2048,28 +2018,19 @@ pub unsafe extern "C" fn lxb_dom_node_by_attr_end(
     if case_insensitive {
         cb_ctx.cmp_func = Some(
             lxb_dom_node_by_attr_cmp_end_case
-                as unsafe extern "C" fn(
-                    *mut lxb_dom_node_cb_ctx_t,
-                    *mut lxb_dom_attr_t,
-                ) -> bool,
-        ) as lxb_dom_node_attr_cmp_f;
+               ,
+        );
     } else {
         cb_ctx.cmp_func = Some(
             lxb_dom_node_by_attr_cmp_end
-                as unsafe extern "C" fn(
-                    *mut lxb_dom_node_cb_ctx_t,
-                    *mut lxb_dom_attr_t,
-                ) -> bool,
-        ) as lxb_dom_node_attr_cmp_f;
+               ,
+        );
     }
     lxb_dom_node_simple_walk(
         root,
         Some(
             lxb_dom_node_by_attr_cb
-                as unsafe extern "C" fn(
-                    *mut lxb_dom_node_t,
-                    *mut ::core::ffi::c_void,
-                ) -> lexbor_action_t,
+               ,
         ),
         &raw mut cb_ctx as *mut ::core::ffi::c_void,
     );
@@ -2113,28 +2074,19 @@ pub unsafe extern "C" fn lxb_dom_node_by_attr_contain(
     if case_insensitive {
         cb_ctx.cmp_func = Some(
             lxb_dom_node_by_attr_cmp_contain_case
-                as unsafe extern "C" fn(
-                    *mut lxb_dom_node_cb_ctx_t,
-                    *mut lxb_dom_attr_t,
-                ) -> bool,
-        ) as lxb_dom_node_attr_cmp_f;
+               ,
+        );
     } else {
         cb_ctx.cmp_func = Some(
             lxb_dom_node_by_attr_cmp_contain
-                as unsafe extern "C" fn(
-                    *mut lxb_dom_node_cb_ctx_t,
-                    *mut lxb_dom_attr_t,
-                ) -> bool,
-        ) as lxb_dom_node_attr_cmp_f;
+               ,
+        );
     }
     lxb_dom_node_simple_walk(
         root,
         Some(
             lxb_dom_node_by_attr_cb
-                as unsafe extern "C" fn(
-                    *mut lxb_dom_node_t,
-                    *mut ::core::ffi::c_void,
-                ) -> lexbor_action_t,
+               ,
         ),
         &raw mut cb_ctx as *mut ::core::ffi::c_void,
     );
@@ -2303,10 +2255,7 @@ pub unsafe extern "C" fn lxb_dom_node_text_content(
                 node,
                 Some(
                     lxb_dom_node_text_content_size
-                        as unsafe extern "C" fn(
-                            *mut lxb_dom_node_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> lexbor_action_t,
+                       ,
                 ),
                 &raw mut length as *mut ::core::ffi::c_void,
             );
@@ -2321,10 +2270,7 @@ pub unsafe extern "C" fn lxb_dom_node_text_content(
                     node,
                     Some(
                         lxb_dom_node_text_content_concatenate
-                            as unsafe extern "C" fn(
-                                *mut lxb_dom_node_t,
-                                *mut ::core::ffi::c_void,
-                            ) -> lexbor_action_t,
+                           ,
                     ),
                     &raw mut text as *mut ::core::ffi::c_void,
                 );

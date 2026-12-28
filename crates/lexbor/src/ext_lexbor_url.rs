@@ -5873,11 +5873,7 @@ unsafe extern "C" fn lxb_url_host_parse(
             (*domain).length,
             Some(
                 lxb_url_host_idna_cb
-                    as unsafe extern "C" fn(
-                        *const lxb_char_t,
-                        size_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             &raw mut context as *mut ::core::ffi::c_void,
             (LXB_UNICODE_IDNA_FLAG_CHECK_BIDI as ::core::ffi::c_int
@@ -8124,11 +8120,7 @@ pub unsafe extern "C" fn lxb_url_search_params_delete(
         value_length,
         Some(
             lxb_url_search_params_delete_cb
-                as unsafe extern "C" fn(
-                    *mut lxb_url_search_params_t,
-                    *mut lxb_url_search_entry_t,
-                    *mut ::core::ffi::c_void,
-                ) -> lexbor_action_t,
+               ,
         ),
         NULL,
     );
@@ -8213,11 +8205,7 @@ pub unsafe extern "C" fn lxb_url_search_params_get_all(
         0 as size_t,
         Some(
             lxb_url_search_params_get_all_cb
-                as unsafe extern "C" fn(
-                    *mut lxb_url_search_params_t,
-                    *mut lxb_url_search_entry_t,
-                    *mut ::core::ffi::c_void,
-                ) -> lexbor_action_t,
+               ,
         ),
         &raw mut ctx as *mut ::core::ffi::c_void,
     );
@@ -8247,11 +8235,7 @@ pub unsafe extern "C" fn lxb_url_search_params_get_count(
         0 as size_t,
         Some(
             lxb_url_search_params_get_count_cb
-                as unsafe extern "C" fn(
-                    *mut lxb_url_search_params_t,
-                    *mut lxb_url_search_entry_t,
-                    *mut ::core::ffi::c_void,
-                ) -> lexbor_action_t,
+               ,
         ),
         &raw mut count as *mut ::core::ffi::c_void,
     );
@@ -8384,11 +8368,7 @@ pub unsafe extern "C" fn lxb_url_search_params_has(
         value_length,
         Some(
             lxb_url_search_params_has_cb
-                as unsafe extern "C" fn(
-                    *mut lxb_url_search_params_t,
-                    *mut lxb_url_search_entry_t,
-                    *mut ::core::ffi::c_void,
-                ) -> lexbor_action_t,
+               ,
         ),
         &raw mut is as *mut ::core::ffi::c_void,
     );

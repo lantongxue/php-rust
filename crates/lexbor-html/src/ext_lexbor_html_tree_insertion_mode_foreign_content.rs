@@ -705,21 +705,13 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_foreign_content_anything_else(
     if (*node).ns == LXB_NS_MATH as ::core::ffi::c_int as uintptr_t {
         (*tree).before_append_attr = Some(
             lxb_html_tree_adjust_attributes_mathml
-                as unsafe extern "C" fn(
-                    *mut lxb_html_tree_t,
-                    *mut lxb_dom_attr_t,
-                    *mut ::core::ffi::c_void,
-                ) -> lxb_status_t,
-        ) as lxb_html_tree_append_attr_f;
+               ,
+        );
     } else if (*node).ns == LXB_NS_SVG as ::core::ffi::c_int as uintptr_t {
         (*tree).before_append_attr = Some(
             lxb_html_tree_adjust_attributes_svg
-                as unsafe extern "C" fn(
-                    *mut lxb_html_tree_t,
-                    *mut lxb_dom_attr_t,
-                    *mut ::core::ffi::c_void,
-                ) -> lxb_status_t,
-        ) as lxb_html_tree_append_attr_f;
+               ,
+        );
     }
     element = lxb_html_tree_insert_foreign_element(
         tree,

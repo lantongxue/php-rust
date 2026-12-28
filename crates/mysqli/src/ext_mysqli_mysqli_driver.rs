@@ -696,7 +696,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             r_func: Some(
                 driver_client_info_read
-                    as unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result,
+                   ,
             ),
             w_func: None,
         },
@@ -706,7 +706,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             r_func: Some(
                 driver_client_version_read
-                    as unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result,
+                   ,
             ),
             w_func: None,
         },
@@ -716,7 +716,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             r_func: Some(
                 driver_driver_version_read
-                    as unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result,
+                   ,
             ),
             w_func: None,
         },
@@ -726,11 +726,11 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             r_func: Some(
                 driver_report_read
-                    as unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result,
+                   ,
             ),
             w_func: Some(
                 driver_report_write
-                    as unsafe extern "C" fn(*mut mysqli_object, *mut zval) -> zend_result,
+                   ,
             ),
         },
         _mysqli_property_entry {

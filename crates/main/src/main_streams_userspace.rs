@@ -1084,92 +1084,41 @@ static mut user_stream_wops: php_stream_wrapper_ops = unsafe {
     _php_stream_wrapper_ops {
         stream_opener: Some(
             user_wrapper_opener
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    *mut *mut zend_string,
-                    *mut php_stream_context,
-                ) -> *mut php_stream,
+               ,
         ),
         stream_closer: Some(
             user_wrapper_close
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *mut php_stream,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         stream_stat: None,
         url_stat: Some(
             user_wrapper_stat_url
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    *mut php_stream_statbuf,
-                    *mut php_stream_context,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         dir_opener: Some(
             user_wrapper_opendir
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    *mut *mut zend_string,
-                    *mut php_stream_context,
-                ) -> *mut php_stream,
+               ,
         ),
         label: b"user-space\0" as *const u8 as *const ::core::ffi::c_char,
         unlink: Some(
             user_wrapper_unlink
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    *mut php_stream_context,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         rename: Some(
             user_wrapper_rename
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    *mut php_stream_context,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         stream_mkdir: Some(
             user_wrapper_mkdir
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                    *mut php_stream_context,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         stream_rmdir: Some(
             user_wrapper_rmdir
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    *mut php_stream_context,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         stream_metadata: Some(
             user_wrapper_metadata
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    *mut ::core::ffi::c_void,
-                    *mut php_stream_context,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
     }
 };
@@ -1184,7 +1133,7 @@ pub unsafe extern "C" fn zm_startup_user_streams(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     le_protocols = zend_register_list_destructors_ex(
-        Some(stream_wrapper_dtor as unsafe extern "C" fn(*mut zend_resource) -> ()),
+        Some(stream_wrapper_dtor),
         None,
         b"stream factory\0" as *const u8 as *const ::core::ffi::c_char,
         0 as ::core::ffi::c_int,
@@ -3550,60 +3499,35 @@ pub static mut php_stream_userspace_ops: php_stream_ops = unsafe {
     _php_stream_ops {
         write: Some(
             php_userstreamop_write
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> ssize_t,
+               ,
         ),
         read: Some(
             php_userstreamop_read
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *mut ::core::ffi::c_char,
-                    size_t,
-                ) -> ssize_t,
+               ,
         ),
         close: Some(
             php_userstreamop_close
-                as unsafe extern "C" fn(*mut php_stream, ::core::ffi::c_int) -> ::core::ffi::c_int,
+               ,
         ),
         flush: Some(
-            php_userstreamop_flush as unsafe extern "C" fn(*mut php_stream) -> ::core::ffi::c_int,
+            php_userstreamop_flush,
         ),
         label: b"user-space\0" as *const u8 as *const ::core::ffi::c_char,
         seek: Some(
             php_userstreamop_seek
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    zend_off_t,
-                    ::core::ffi::c_int,
-                    *mut zend_off_t,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         cast: Some(
             php_userstreamop_cast
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    ::core::ffi::c_int,
-                    *mut *mut ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         stat: Some(
             php_userstreamop_stat
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *mut php_stream_statbuf,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         set_option: Some(
             php_userstreamop_set_option
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                    *mut ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
     }
 };
@@ -3613,26 +3537,17 @@ pub static mut php_stream_userspace_dir_ops: php_stream_ops = unsafe {
         write: None,
         read: Some(
             php_userstreamop_readdir
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *mut ::core::ffi::c_char,
-                    size_t,
-                ) -> ssize_t,
+               ,
         ),
         close: Some(
             php_userstreamop_closedir
-                as unsafe extern "C" fn(*mut php_stream, ::core::ffi::c_int) -> ::core::ffi::c_int,
+               ,
         ),
         flush: None,
         label: b"user-space-dir\0" as *const u8 as *const ::core::ffi::c_char,
         seek: Some(
             php_userstreamop_rewinddir
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    zend_off_t,
-                    ::core::ffi::c_int,
-                    *mut zend_off_t,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         cast: None,
         stat: None,

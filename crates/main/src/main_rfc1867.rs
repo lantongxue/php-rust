@@ -1173,26 +1173,19 @@ unsafe extern "C" fn dummy_encoding_translation() -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;
 }
 static mut php_rfc1867_encoding_translation: php_rfc1867_encoding_translation_t =
-    unsafe { Some(dummy_encoding_translation as unsafe extern "C" fn() -> ::core::ffi::c_int) };
+    unsafe { Some(dummy_encoding_translation) };
 static mut php_rfc1867_get_detect_order: php_rfc1867_get_detect_order_t = None;
 static mut php_rfc1867_set_input_encoding: php_rfc1867_set_input_encoding_t = None;
 static mut php_rfc1867_getword: php_rfc1867_getword_t = unsafe {
     Some(
         php_ap_getword
-            as unsafe extern "C" fn(
-                *const zend_encoding,
-                *mut *mut ::core::ffi::c_char,
-                ::core::ffi::c_char,
-            ) -> *mut ::core::ffi::c_char,
+           ,
     )
 };
 static mut php_rfc1867_getword_conf: php_rfc1867_getword_conf_t = unsafe {
     Some(
         php_ap_getword_conf
-            as unsafe extern "C" fn(
-                *const zend_encoding,
-                *mut ::core::ffi::c_char,
-            ) -> *mut ::core::ffi::c_char,
+           ,
     )
 };
 static mut php_rfc1867_basename: php_rfc1867_basename_t = None;
@@ -2204,26 +2197,16 @@ pub unsafe extern "C" fn rfc1867_post_handler(
     } else {
         getword = Some(
             php_ap_getword
-                as unsafe extern "C" fn(
-                    *const zend_encoding,
-                    *mut *mut ::core::ffi::c_char,
-                    ::core::ffi::c_char,
-                ) -> *mut ::core::ffi::c_char,
-        ) as php_rfc1867_getword_t;
+               ,
+        );
         getword_conf = Some(
             php_ap_getword_conf
-                as unsafe extern "C" fn(
-                    *const zend_encoding,
-                    *mut ::core::ffi::c_char,
-                ) -> *mut ::core::ffi::c_char,
-        ) as php_rfc1867_getword_conf_t;
+               ,
+        );
         _basename = Some(
             php_ap_basename
-                as unsafe extern "C" fn(
-                    *const zend_encoding,
-                    *mut ::core::ffi::c_char,
-                ) -> *mut ::core::ffi::c_char,
-        ) as php_rfc1867_basename_t;
+               ,
+        );
     }
     if php_zend_type_core::value_is_positive(post_max_size) && sapi_globals.request_info.content_length > post_max_size {
         if throw_exceptions {
@@ -2415,7 +2398,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
         _zend_hash_init(
             sapi_globals.rfc1867_uploaded_files,
             8 as uint32_t,
-            Some(free_filename as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(free_filename),
             false,
         );
     }
@@ -2446,7 +2429,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
             Option<unsafe extern "C" fn(*mut mime_header_entry) -> ()>,
             llist_dtor_func_t,
         >(Some(
-            php_free_hdr_entry as unsafe extern "C" fn(*mut mime_header_entry) -> (),
+            php_free_hdr_entry,
         )),
         0 as ::core::ffi::c_uchar,
     );

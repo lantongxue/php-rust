@@ -275,10 +275,7 @@ pub unsafe extern "C" fn php_remove_tick_function(
         &raw mut tmp as *mut ::core::ffi::c_void,
         Some(
             php_compare_tick_functions
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
     );
 }
@@ -301,7 +298,7 @@ pub unsafe extern "C" fn php_run_ticks(mut count: ::core::ffi::c_int) {
             llist_apply_with_arg_func_t,
         >(Some(
             php_tick_iterator
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_void) -> (),
+               ,
         )),
         &raw mut count as *mut ::core::ffi::c_void,
     );

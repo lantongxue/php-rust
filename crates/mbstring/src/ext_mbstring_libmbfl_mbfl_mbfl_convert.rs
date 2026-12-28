@@ -585,11 +585,8 @@ unsafe extern "C" fn mbfl_convert_filter_init(
     } else {
         (*filter).output_function = Some(
             mbfl_filter_output_null
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    *mut ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
-        ) as output_function_t;
+               ,
+        );
     }
     (*filter).flush_function = flush_function;
     (*filter).data = data;
@@ -597,20 +594,15 @@ unsafe extern "C" fn mbfl_convert_filter_init(
     (*filter).illegal_substchar = '?' as i32 as uint32_t;
     (*filter).num_illegalchar = 0 as size_t;
     (*filter).filter_dtor =
-        (*vtbl).filter_dtor as Option<unsafe extern "C" fn(*mut mbfl_convert_filter) -> ()>;
+        (*vtbl).filter_dtor;
     (*filter).filter_function = (*vtbl).filter_function
-        as Option<
-            unsafe extern "C" fn(
-                ::core::ffi::c_int,
-                *mut mbfl_convert_filter,
-            ) -> ::core::ffi::c_int,
-        >;
+       ;
     (*filter).filter_flush = ::core::mem::transmute::<
         Option<unsafe extern "C" fn(*mut _mbfl_convert_filter) -> ::core::ffi::c_int>,
         filter_flush_t,
     >((*vtbl).filter_flush);
     (*filter).filter_copy = (*vtbl).filter_copy
-        as Option<unsafe extern "C" fn(*mut mbfl_convert_filter, *mut mbfl_convert_filter) -> ()>;
+       ;
     Some((*vtbl).filter_ctor.expect("non-null function pointer"))
         .expect("non-null function pointer")(filter as *mut _mbfl_convert_filter);
 }

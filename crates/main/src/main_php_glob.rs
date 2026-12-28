@@ -747,10 +747,7 @@ unsafe extern "C" fn glob0(
                 ::core::mem::size_of::<glob_path_stat>() as size_t,
                 Some(
                     compare_gps
-                        as unsafe extern "C" fn(
-                            *const ::core::ffi::c_void,
-                            *const ::core::ffi::c_void,
-                        ) -> ::core::ffi::c_int,
+                       ,
                 ),
             );
             i = 0 as size_t;
@@ -772,10 +769,7 @@ unsafe extern "C" fn glob0(
                 ::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t,
                 Some(
                     compare
-                        as unsafe extern "C" fn(
-                            *const ::core::ffi::c_void,
-                            *const ::core::ffi::c_void,
-                        ) -> ::core::ffi::c_int,
+                       ,
                 ),
             );
         }
@@ -995,7 +989,7 @@ unsafe extern "C" fn glob3(
             Option<unsafe extern "C" fn(*mut DIR) -> *mut dirent>,
             Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> *mut dirent>,
         >(Some(
-            readdir as unsafe extern "C" fn(*mut DIR) -> *mut dirent,
+            readdir,
         ));
     }
     loop {
@@ -1498,73 +1492,73 @@ static mut cclasses: [cclass; 13] = unsafe {
         cclass {
             name: b"alnum\0" as *const u8 as *const ::core::ffi::c_char,
             isctype: Some(
-                isalnum as unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int,
+                isalnum,
             ),
         },
         cclass {
             name: b"alpha\0" as *const u8 as *const ::core::ffi::c_char,
             isctype: Some(
-                isalpha as unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int,
+                isalpha,
             ),
         },
         cclass {
             name: b"blank\0" as *const u8 as *const ::core::ffi::c_char,
             isctype: Some(
-                isblank as unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int,
+                isblank,
             ),
         },
         cclass {
             name: b"cntrl\0" as *const u8 as *const ::core::ffi::c_char,
             isctype: Some(
-                iscntrl as unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int,
+                iscntrl,
             ),
         },
         cclass {
             name: b"digit\0" as *const u8 as *const ::core::ffi::c_char,
             isctype: Some(
-                isdigit as unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int,
+                isdigit,
             ),
         },
         cclass {
             name: b"graph\0" as *const u8 as *const ::core::ffi::c_char,
             isctype: Some(
-                isgraph as unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int,
+                isgraph,
             ),
         },
         cclass {
             name: b"lower\0" as *const u8 as *const ::core::ffi::c_char,
             isctype: Some(
-                islower as unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int,
+                islower,
             ),
         },
         cclass {
             name: b"print\0" as *const u8 as *const ::core::ffi::c_char,
             isctype: Some(
-                isprint as unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int,
+                isprint,
             ),
         },
         cclass {
             name: b"punct\0" as *const u8 as *const ::core::ffi::c_char,
             isctype: Some(
-                ispunct as unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int,
+                ispunct,
             ),
         },
         cclass {
             name: b"space\0" as *const u8 as *const ::core::ffi::c_char,
             isctype: Some(
-                isspace as unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int,
+                isspace,
             ),
         },
         cclass {
             name: b"upper\0" as *const u8 as *const ::core::ffi::c_char,
             isctype: Some(
-                isupper as unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int,
+                isupper,
             ),
         },
         cclass {
             name: b"xdigit\0" as *const u8 as *const ::core::ffi::c_char,
             isctype: Some(
-                isxdigit as unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int,
+                isxdigit,
             ),
         },
         cclass {

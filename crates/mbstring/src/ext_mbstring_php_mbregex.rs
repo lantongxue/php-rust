@@ -1741,7 +1741,7 @@ pub unsafe extern "C" fn zm_activate_mb_regex(
     _zend_hash_init(
         &raw mut (*mbstring_globals.mb_regex_globals).ht_rc,
         0 as uint32_t,
-        Some(php_mb_regex_free_cache as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(php_mb_regex_free_cache),
         false,
     );
     return SUCCESS;
@@ -2696,15 +2696,7 @@ unsafe extern "C" fn _php_mb_regex_ereg_exec(
                         re as OnigRegex,
                         Some(
                             mb_regex_groups_iter
-                                as unsafe extern "C" fn(
-                                    *const OnigUChar,
-                                    *const OnigUChar,
-                                    ::core::ffi::c_int,
-                                    *mut ::core::ffi::c_int,
-                                    *mut php_mb_regex_t,
-                                    *mut ::core::ffi::c_void,
-                                )
-                                    -> ::core::ffi::c_int,
+                               ,
                         ),
                         &raw mut args as *mut ::core::ffi::c_void,
                     );
@@ -2943,15 +2935,7 @@ unsafe extern "C" fn _php_mb_regex_ereg_replace_exec(
                             re as OnigRegex,
                             Some(
                                 mb_regex_groups_iter
-                                    as unsafe extern "C" fn(
-                                        *const OnigUChar,
-                                        *const OnigUChar,
-                                        ::core::ffi::c_int,
-                                        *mut ::core::ffi::c_int,
-                                        *mut php_mb_regex_t,
-                                        *mut ::core::ffi::c_void,
-                                    )
-                                        -> ::core::ffi::c_int,
+                                   ,
                             ),
                             &raw mut args_0 as *mut ::core::ffi::c_void,
                         );
@@ -3474,15 +3458,7 @@ unsafe extern "C" fn _php_mb_regex_ereg_search_exec(
                         (*mbstring_globals.mb_regex_globals).search_re as OnigRegex,
                         Some(
                             mb_regex_groups_iter
-                                as unsafe extern "C" fn(
-                                    *const OnigUChar,
-                                    *const OnigUChar,
-                                    ::core::ffi::c_int,
-                                    *mut ::core::ffi::c_int,
-                                    *mut php_mb_regex_t,
-                                    *mut ::core::ffi::c_void,
-                                )
-                                    -> ::core::ffi::c_int,
+                               ,
                         ),
                         &raw mut args as *mut ::core::ffi::c_void,
                     );
@@ -3691,14 +3667,7 @@ pub unsafe extern "C" fn zif_mb_ereg_search_getregs(
                 (*mbstring_globals.mb_regex_globals).search_re as OnigRegex,
                 Some(
                     mb_regex_groups_iter
-                        as unsafe extern "C" fn(
-                            *const OnigUChar,
-                            *const OnigUChar,
-                            ::core::ffi::c_int,
-                            *mut ::core::ffi::c_int,
-                            *mut php_mb_regex_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> ::core::ffi::c_int,
+                       ,
                 ),
                 &raw mut args as *mut ::core::ffi::c_void,
             );

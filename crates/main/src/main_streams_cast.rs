@@ -439,31 +439,19 @@ static mut stream_cookie_functions: cookie_io_functions_t = unsafe {
     _IO_cookie_io_functions_t {
         read: Some(
             stream_cookie_reader
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut ::core::ffi::c_char,
-                    size_t,
-                ) -> __ssize_t,
+               ,
         ),
         write: Some(
             stream_cookie_writer
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> __ssize_t,
+               ,
         ),
         seek: Some(
             stream_cookie_seeker
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut off64_t,
-                    ::core::ffi::c_int,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         close: Some(
             stream_cookie_closer
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ::core::ffi::c_int,
+               ,
         ),
     }
 };
