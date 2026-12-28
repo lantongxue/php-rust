@@ -122,6 +122,66 @@ pub fn valid_time(h: i64, i: i64, s: i64) -> bool {
     !(h < 0 || h > 23 || i < 0 || i > 59 || s < 0 || s > 59)
 }
 
+/// php_idate format dispatch: adapter supplies broken-down
+/// fields plus timelib-derived dow/doy/iso values and the
+/// zone offset/dst (0 for GMT); unknown format yields -1,
+/// 'B' swatch beats and 'U' truncate through c_int as
+/// upstream.
+#[allow(clippy::too_many_arguments)]
+pub fn idate_value(
+    format: u8,
+    d: i64,
+    m: i64,
+    y: i64,
+    h: i64,
+    i: i64,
+    s: i64,
+    iso_dow: i64,
+    dow: i64,
+    doy: i64,
+    isoweek: i64,
+    isoyear: i64,
+    dim: i64,
+    is_dst: i64,
+    offset: i64,
+    sse: i64,
+) -> i64 {
+    match format {
+        b'd' | b'j' => d,
+        b'N' => iso_dow,
+        b'w' => dow,
+        b'z' => doy,
+        b'W' => isoweek,
+        b'm' | b'n' => m,
+        b't' => dim,
+        b'L' => is_leap(y) as i64,
+        b'y' => y % 100,
+        b'Y' => y,
+        b'o' => isoyear,
+        b'B' => {
+            let mut v = ((sse - (sse % 86400 + 3600)) * 10) as i32;
+            if v < 0 {
+                v += 864000;
+            }
+            (v / 864 % 1000) as i64
+        }
+        b'g' | b'h' => {
+            if h % 12 != 0 {
+                h % 12
+            } else {
+                12
+            }
+        }
+        b'H' | b'G' => h,
+        b'i' => i,
+        b's' => s,
+        b'I' => is_dst,
+        b'Z' => offset,
+        b'U' => sse as i32 as i64,
+        _ => -1,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -166,5 +226,33 @@ mod tests {
         assert!(!valid_time(24, 0, 0));
         assert!(!valid_time(0, 60, 0));
         assert!(!valid_time(0, 0, -1));
+        // idate dispatch: 2026-12-29 13:05:09 fields.
+        let f = |fmt: u8| idate_value(fmt, 29, 12, 2026, 13, 5, 9, 2, 2, 362, 1, 2026, 31, 0, 28800, 1798527909);
+        assert_eq!(f(b'd'), 29);
+        assert_eq!(f(b'j'), 29);
+        assert_eq!(f(b'N'), 2);
+        assert_eq!(f(b'w'), 2);
+        assert_eq!(f(b'z'), 362);
+        assert_eq!(f(b'W'), 1);
+        assert_eq!(f(b'm'), 12);
+        assert_eq!(f(b'n'), 12);
+        assert_eq!(f(b't'), 31);
+        assert_eq!(f(b'L'), 0);
+        assert_eq!(f(b'y'), 26);
+        assert_eq!(f(b'Y'), 2026);
+        assert_eq!(f(b'o'), 2026);
+        assert_eq!(f(b'g'), 1);
+        assert_eq!(f(b'h'), 1);
+        assert_eq!(f(b'H'), 13);
+        assert_eq!(f(b'G'), 13);
+        assert_eq!(f(b'i'), 5);
+        assert_eq!(f(b's'), 9);
+        assert_eq!(f(b'I'), 0);
+        assert_eq!(f(b'Z'), 28800);
+        assert_eq!(f(b'U'), 1798527909);
+        assert_eq!(f(b'x'), -1);
+        assert_eq!(idate_value(b'L', 1, 1, 2024, 0, 0, 0, 1, 1, 0, 1, 2024, 31, 0, 0, 0), 1);
+        assert_eq!(idate_value(b'g', 1, 1, 2024, 0, 0, 0, 1, 1, 0, 1, 2024, 31, 0, 0, 0), 12);
+        assert_eq!(idate_value(b'B', 1, 1, 1970, 0, 0, 0, 4, 4, 0, 1, 1970, 31, 0, 0, 0), 958);
     }
 }

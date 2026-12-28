@@ -3322,91 +3322,32 @@ pub unsafe extern "C" fn php_idate(
         }
     }
     timelib_isoweek_from_date((*t).y, (*t).m, (*t).d, &raw mut isoweek, &raw mut isoyear);
-    match format as ::core::ffi::c_int {
-        100 | 106 => {
-            retval = (*t).d as ::core::ffi::c_int;
-        }
-        78 => {
-            retval = timelib_iso_day_of_week((*t).y, (*t).m, (*t).d) as ::core::ffi::c_int;
-        }
-        119 => {
-            retval = timelib_day_of_week((*t).y, (*t).m, (*t).d) as ::core::ffi::c_int;
-        }
-        122 => {
-            retval = timelib_day_of_year((*t).y, (*t).m, (*t).d) as ::core::ffi::c_int;
-        }
-        87 => {
-            retval = isoweek as ::core::ffi::c_int;
-        }
-        109 | 110 => {
-            retval = (*t).m as ::core::ffi::c_int;
-        }
-        116 => {
-            retval = timelib_days_in_month((*t).y, (*t).m) as ::core::ffi::c_int;
-        }
-        76 => {
-            retval = ((*t).y as ::core::ffi::c_int % 4 as ::core::ffi::c_int
-                == 0 as ::core::ffi::c_int
-                && ((*t).y as ::core::ffi::c_int % 100 as ::core::ffi::c_int
-                    != 0 as ::core::ffi::c_int
-                    || (*t).y as ::core::ffi::c_int % 400 as ::core::ffi::c_int
-                        == 0 as ::core::ffi::c_int)) as ::core::ffi::c_int;
-        }
-        121 => {
-            retval = ((*t).y % 100 as timelib_sll) as ::core::ffi::c_int;
-        }
-        89 => {
-            retval = (*t).y as ::core::ffi::c_int;
-        }
-        111 => {
-            retval = isoyear as ::core::ffi::c_int;
-        }
-        66 => {
-            retval = (((*t).sse as ::core::ffi::c_long
-                - ((*t).sse as ::core::ffi::c_long
-                    - ((*t).sse as ::core::ffi::c_long % 86400 as ::core::ffi::c_long
-                        + 3600 as ::core::ffi::c_long)))
-                * 10 as ::core::ffi::c_long) as ::core::ffi::c_int;
-            if retval < 0 as ::core::ffi::c_int {
-                retval += 864000 as ::core::ffi::c_int;
-            }
-            retval = retval / 864 as ::core::ffi::c_int % 1000 as ::core::ffi::c_int;
-        }
-        103 | 104 => {
-            retval = if (*t).h % 12 as timelib_sll != 0 {
-                (*t).h as ::core::ffi::c_int % 12 as ::core::ffi::c_int
-            } else {
-                12 as ::core::ffi::c_int
-            };
-        }
-        72 | 71 => {
-            retval = (*t).h as ::core::ffi::c_int;
-        }
-        105 => {
-            retval = (*t).i as ::core::ffi::c_int;
-        }
-        115 => {
-            retval = (*t).s as ::core::ffi::c_int;
-        }
-        73 => {
-            retval = (if !localtime {
-                (*offset).is_dst
-            } else {
-                0 as ::core::ffi::c_uint
-            }) as ::core::ffi::c_int;
-        }
-        90 => {
-            retval = (if !localtime {
-                (*offset).offset
-            } else {
-                0 as int32_t
-            }) as ::core::ffi::c_int;
-        }
-        85 => {
-            retval = (*t).sse as ::core::ffi::c_int;
-        }
-        _ => {}
-    }
+    retval = crate::date_core::idate_value(
+        format as u8,
+        (*t).d,
+        (*t).m,
+        (*t).y,
+        (*t).h,
+        (*t).i,
+        (*t).s,
+        timelib_iso_day_of_week((*t).y, (*t).m, (*t).d),
+        timelib_day_of_week((*t).y, (*t).m, (*t).d),
+        timelib_day_of_year((*t).y, (*t).m, (*t).d),
+        isoweek,
+        isoyear,
+        crate::date_core::days_in_month((*t).y, (*t).m),
+        if !localtime {
+            (*offset).is_dst as i64
+        } else {
+            0
+        },
+        if !localtime {
+            (*offset).offset as i64
+        } else {
+            0
+        },
+        (*t).sse,
+    ) as ::core::ffi::c_int;
     if !localtime {
         timelib_time_offset_dtor(offset);
     }
