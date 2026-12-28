@@ -6360,10 +6360,8 @@ unsafe extern "C" fn zend_assign_to_variable_ex(
     zend_copy_to_variable(variable_ptr, value, value_type as uint8_t);
     return variable_ptr;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_object_store_ctor_failed(mut obj: *mut zend_object) {
-    (*obj).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*obj).gc.u.type_info).with_gc_flags_set(1 << 8).bits();
-}
+use php_zend_helpers::zend_object_store_ctor_failed;
+
 use php_zend_helpers::zend_object_release;
 
 use php_zend_helpers::zend_check_method_accessible;

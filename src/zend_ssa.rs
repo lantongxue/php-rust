@@ -416,10 +416,8 @@ pub const ZEND_SSA_RC_INFERENCE: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int;
 pub const ZEND_SSA_USE_CV_RESULTS: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 22 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn _zend_ssa_remove_def(mut var: *mut zend_ssa_var) {
-    (*var).definition = -(1 as ::core::ffi::c_int);
-}
+use php_zend_helpers::_zend_ssa_remove_def;
+
 #[inline(always)]
 unsafe extern "C" fn zend_ssa_remove_result_def(
     mut ssa: *mut zend_ssa,

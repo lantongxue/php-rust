@@ -1114,30 +1114,8 @@ pub const ZEND_SEND_PREFER_REF: ::core::ffi::c_uint = 2 as ::core::ffi::c_uint;
 pub const _ZEND_SEND_MODE_SHIFT: ::core::ffi::c_int = _ZEND_TYPE_EXTRA_FLAGS_SHIFT;
 pub const _ZEND_IS_VARIADIC_BIT: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << _ZEND_TYPE_EXTRA_FLAGS_SHIFT + 2 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_check_arg_send_type(
-    mut zf: *const zend_function,
-    mut arg_num: uint32_t,
-    mut mask: uint32_t,
-) -> bool {
-    arg_num = arg_num.wrapping_sub(1);
-    if (arg_num >= (*zf).common.num_args) {
-        if ((*zf).common.fn_flags
-            & ((1 as ::core::ffi::c_int) << 14 as ::core::ffi::c_int) as uint32_t
-            == 0 as uint32_t)
-        {
-            return false;
-        }
-        arg_num = (*zf).common.num_args;
-    }
-    return ((*(*zf).common.arg_info.offset(arg_num as isize))
-        .type_0
-        .type_mask
-        >> 25 as ::core::ffi::c_int
-        & 3 as uint32_t
-        & mask
-        != 0 as uint32_t);
-}
+use php_zend_helpers::zend_check_arg_send_type;
+
 pub const ZEND_COMPILE_NO_CONSTANT_SUBSTITUTION: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int;
 pub const ZEND_COMPILE_NO_PERSISTENT_CONSTANT_SUBSTITUTION: ::core::ffi::c_int =
@@ -1159,40 +1137,10 @@ pub const IS_CALLABLE_CHECK_SYNTAX_ONLY: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 pub const IS_CALLABLE_SUPPRESS_DEPRECATIONS: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_class_constants_table(mut ce: *mut zend_class_entry) -> *mut HashTable {
-    if crate::zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_HAS_AST_CONSTANTS as uint32_t)
-        && crate::zend_type_core::ptr_is_present((*ce).mutable_data__ptr.is_null())
-    {
-        let mut mutable_data: *mut zend_class_mutable_data =
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
-                .offset((*ce).mutable_data__ptr as intptr_t as isize)
-                as *mut *mut ::core::ffi::c_void) as *mut zend_class_mutable_data;
-        if crate::zend_type_core::ptr_is_present(mutable_data.is_null()) && crate::zend_type_core::ptr_is_present((*mutable_data).constants_table.is_null()) {
-            return (*mutable_data).constants_table;
-        } else {
-            return zend_separate_class_constants_table(ce);
-        }
-    } else {
-        return &raw mut (*ce).constants_table;
-    };
-}
-#[inline(always)]
-unsafe extern "C" fn zend_class_default_properties_table(
-    mut ce: *mut zend_class_entry,
-) -> *mut zval {
-    if crate::zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_HAS_AST_PROPERTIES as uint32_t)
-        && crate::zend_type_core::ptr_is_present((*ce).mutable_data__ptr.is_null())
-    {
-        let mut mutable_data: *mut zend_class_mutable_data =
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
-                .offset((*ce).mutable_data__ptr as intptr_t as isize)
-                as *mut *mut ::core::ffi::c_void) as *mut zend_class_mutable_data;
-        return (*mutable_data).default_properties_table as *mut zval;
-    } else {
-        return (*ce).default_properties_table as *mut zval;
-    };
-}
+use php_zend_helpers::zend_class_constants_table;
+
+use php_zend_helpers::zend_class_default_properties_table;
+
 #[inline(always)]
 unsafe extern "C" fn zend_get_object_type(
     mut ce: *const zend_class_entry,
@@ -12130,10 +12078,8 @@ use php_zend_helpers::try_convert_to_string;
 
 use php_zend_helpers::zend_string_tolower;
 
-#[inline(always)]
-unsafe extern "C" fn zend_object_store_ctor_failed(mut obj: *mut zend_object) {
-    (*obj).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*obj).gc.u.type_info).with_gc_flags_set(1 << 8).bits();
-}
+use php_zend_helpers::zend_object_store_ctor_failed;
+
 use php_zend_helpers::zend_object_release;
 
 use php_zend_helpers::zend_check_method_accessible;

@@ -795,24 +795,8 @@ use php_zend_helpers::zend_ast_get_zval;
 
 pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_class_constants_table(mut ce: *mut zend_class_entry) -> *mut HashTable {
-    if crate::zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_HAS_AST_CONSTANTS as uint32_t)
-        && crate::zend_type_core::ptr_is_present((*ce).mutable_data__ptr.is_null())
-    {
-        let mut mutable_data: *mut zend_class_mutable_data =
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
-                .offset((*ce).mutable_data__ptr as intptr_t as isize)
-                as *mut *mut ::core::ffi::c_void) as *mut zend_class_mutable_data;
-        if crate::zend_type_core::ptr_is_present(mutable_data.is_null()) && crate::zend_type_core::ptr_is_present((*mutable_data).constants_table.is_null()) {
-            return (*mutable_data).constants_table;
-        } else {
-            return zend_separate_class_constants_table(ce);
-        }
-    } else {
-        return &raw mut (*ce).constants_table;
-    };
-}
+use php_zend_helpers::zend_class_constants_table;
+
 #[inline(always)]
 unsafe extern "C" fn zend_class_set_backed_enum_table(
     mut ce: *mut zend_class_entry,
@@ -870,22 +854,8 @@ use php_zend_helpers::zend_string_equals;
 
 use php_zend_helpers::zend_hash_str_exists;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_release(mut array: *mut zend_array) {
-    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*array).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
-        if zend_gc_delref(&raw mut (*array).gc) == 0 as uint32_t {
-            zend_hash_destroy(array as *mut HashTable);
-            if zval_gc_flags((*array).gc.u.type_info)
-                & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
-                != 0
-            {
-                free(array as *mut ::core::ffi::c_void);
-            } else {
-                _efree(array as *mut ::core::ffi::c_void);
-            };
-        }
-    }
-}
+use php_zend_helpers::zend_hash_release;
+
 use php_zend_helpers::zend_hash_add_ptr;
 
 use php_zend_helpers::zend_hash_find_ptr;

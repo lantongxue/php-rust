@@ -575,10 +575,8 @@ pub const ZEND_SSA_DEBUG_PHI_PLACEMENT: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 28 as ::core::ffi::c_int;
 pub const ZEND_CFG_NO_ENTRY_PREDECESSORS: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn _zend_ssa_remove_def(mut var: *mut zend_ssa_var) {
-    (*var).definition = -(1 as ::core::ffi::c_int);
-}
+use php_zend_helpers::_zend_ssa_remove_def;
+
 #[inline(always)]
 unsafe extern "C" fn zend_ssa_remove_result_def(
     mut ssa: *mut zend_ssa,

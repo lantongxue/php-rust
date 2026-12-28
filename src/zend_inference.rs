@@ -834,13 +834,8 @@ use php_zend_helpers::zend_bitset_in;
 
 use php_zend_helpers::zend_bitset_incl;
 
-#[inline]
-unsafe extern "C" fn zend_bitset_excl(mut set: zend_bitset, mut n: uint32_t) {
-    let ref mut fresh7 = *set.offset((n >> 6 as ::core::ffi::c_int) as isize);
-    *fresh7 = (*fresh7 as ::core::ffi::c_ulong
-        & !((1 as ::core::ffi::c_ulong) << (n as zend_ulong & 0x3f as zend_ulong)))
-        as zend_ulong;
-}
+use php_zend_helpers::zend_bitset_excl;
+
 use php_zend_helpers::zend_bitset_clear;
 
 #[inline]

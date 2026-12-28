@@ -459,22 +459,8 @@ use php_zend_helpers::zend_lazy_object_initialized;
 
 use php_zend_helpers::zend_lazy_object_must_init;
 
-#[inline(always)]
-unsafe extern "C" fn zend_class_default_properties_table(
-    mut ce: *mut zend_class_entry,
-) -> *mut zval {
-    if crate::zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_HAS_AST_PROPERTIES as uint32_t)
-        && crate::zend_type_core::ptr_is_present((*ce).mutable_data__ptr.is_null())
-    {
-        let mut mutable_data: *mut zend_class_mutable_data =
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
-                .offset((*ce).mutable_data__ptr as intptr_t as isize)
-                as *mut *mut ::core::ffi::c_void) as *mut zend_class_mutable_data;
-        return (*mutable_data).default_properties_table as *mut zval;
-    } else {
-        return (*ce).default_properties_table as *mut zval;
-    };
-}
+use php_zend_helpers::zend_class_default_properties_table;
+
 pub const empty_fcall_info_cache: zend_fcall_info_cache = _zend_fcall_info_cache {
     function_handler: ::core::ptr::null_mut::<zend_function>(),
     calling_scope: ::core::ptr::null_mut::<zend_class_entry>(),

@@ -23470,10 +23470,8 @@ use php_zend_helpers::is_numeric_string;
 
 use php_zend_helpers::zend_memrchr;
 
-#[inline(always)]
-unsafe extern "C" fn zend_strnlen(mut s: *const ::core::ffi::c_char, mut maxlen: size_t) -> size_t {
-    return strnlen(s, maxlen);
-}
+use php_zend_helpers::zend_strnlen;
+
 use php_zend_helpers::zval_get_long;
 
 use php_zend_helpers::zval_get_double;

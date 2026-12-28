@@ -286,30 +286,8 @@ pub const ZEND_USER_FUNCTION: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const ZEND_SEND_BY_REF: ::core::ffi::c_uint = 1 as ::core::ffi::c_uint;
 pub const ZEND_SEND_PREFER_REF: ::core::ffi::c_uint = 2 as ::core::ffi::c_uint;
 pub const _ZEND_SEND_MODE_SHIFT: ::core::ffi::c_int = _ZEND_TYPE_EXTRA_FLAGS_SHIFT;
-#[inline(always)]
-unsafe extern "C" fn zend_check_arg_send_type(
-    mut zf: *const zend_function,
-    mut arg_num: uint32_t,
-    mut mask: uint32_t,
-) -> bool {
-    arg_num = arg_num.wrapping_sub(1);
-    if (arg_num >= (*zf).common.num_args) {
-        if ((*zf).common.fn_flags
-            & ((1 as ::core::ffi::c_int) << 14 as ::core::ffi::c_int) as uint32_t
-            == 0 as uint32_t)
-        {
-            return false;
-        }
-        arg_num = (*zf).common.num_args;
-    }
-    return ((*(*zf).common.arg_info.offset(arg_num as isize))
-        .type_0
-        .type_mask
-        >> 25 as ::core::ffi::c_int
-        & 3 as uint32_t
-        & mask
-        != 0 as uint32_t);
-}
+use php_zend_helpers::zend_check_arg_send_type;
+
 pub const ZEND_NOP: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZEND_QM_ASSIGN: ::core::ffi::c_int = 31 as ::core::ffi::c_int;
 pub const ZEND_SEND_VAR_NO_REF_EX: ::core::ffi::c_int = 50;

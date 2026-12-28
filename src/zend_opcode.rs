@@ -590,22 +590,8 @@ pub const HASH_FLAG_PACKED: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
 use php_zend_helpers::zend_hash_num_elements;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_release(mut array: *mut zend_array) {
-    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*array).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
-        if zend_gc_delref(&raw mut (*array).gc) == 0 as uint32_t {
-            zend_hash_destroy(array as *mut HashTable);
-            if zval_gc_flags((*array).gc.u.type_info)
-                & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
-                != 0
-            {
-                free(array as *mut ::core::ffi::c_void);
-            } else {
-                _efree(array as *mut ::core::ffi::c_void);
-            };
-        }
-    }
-}
+use php_zend_helpers::zend_hash_release;
+
 use php_zend_helpers::zval_ptr_dtor_nogc;
 
 use php_zend_helpers::i_zval_ptr_dtor;

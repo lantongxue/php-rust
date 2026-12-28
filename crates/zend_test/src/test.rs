@@ -1447,29 +1447,8 @@ use php_zend_helpers::zend_parse_arg_func;
 
 use php_zend_helpers::zend_parse_arg_zval_deref;
 
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_obj_or_str(
-    mut arg: *mut zval,
-    mut destination_object: *mut *mut zend_object,
-    mut base_ce: *mut zend_class_entry,
-    mut destination_string: *mut *mut zend_string,
-    mut allow_null: bool,
-    mut arg_num: uint32_t,
-) -> bool {
-    if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-    {
-        if php_zend_type_core::ptr_is_absent(base_ce.is_null())
-            || instanceof_function((*(*arg).value.obj).ce, base_ce) as ::core::ffi::c_int
-                as ::core::ffi::c_long != 0
-        {
-            *destination_object = (*arg).value.obj as *mut zend_object;
-            *destination_string = ::core::ptr::null_mut::<zend_string>();
-            return true;
-        }
-    }
-    *destination_object = ::core::ptr::null_mut::<zend_object>();
-    return zend_parse_arg_str(arg, destination_string, allow_null, arg_num);
-}
+use php_zend_helpers::zend_parse_arg_obj_or_str;
+
 use php_zend_helpers::zend_string_addref;
 
 use php_zend_helpers::zend_string_falloc;
@@ -1490,17 +1469,8 @@ use php_zend_helpers::zend_hash_str_find_ptr;
 
 use php_zend_helpers::instanceof_function;
 
-#[inline(always)]
-unsafe extern "C" fn zend_arena_destroy(mut arena: *mut zend_arena) {
-    loop {
-        let mut prev: *mut zend_arena = (*arena).prev;
-        _efree(arena as *mut ::core::ffi::c_void);
-        arena = prev;
-        if php_zend_type_core::ptr_is_absent(arena.is_null()) {
-            break;
-        }
-    };
-}
+use php_zend_helpers::zend_arena_destroy;
+
 use php_zend_helpers::zend_call_stack_overflowed;
 
 #[inline]
@@ -9404,26 +9374,8 @@ pub const ZEND_ATTRIBUTE_TARGET_CLASS: ::core::ffi::c_int = (1 as ::core::ffi::c
     << 0 as ::core::ffi::c_int;
 pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 0 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_add_class_attribute(
-    mut ce: *mut zend_class_entry,
-    mut name: *mut zend_string,
-    mut argc: uint32_t,
-) -> *mut zend_attribute {
-    let mut flags: uint32_t = (if (*ce).type_0 as ::core::ffi::c_int != ZEND_USER_CLASS {
-        ZEND_ATTRIBUTE_PERSISTENT
-    } else {
-        0 as ::core::ffi::c_int
-    }) as uint32_t;
-    return zend_add_attribute(
-        &raw mut (*ce).attributes,
-        name,
-        argc,
-        flags,
-        0 as uint32_t,
-        0 as uint32_t,
-    );
-}
+use php_zend_helpers::zend_add_class_attribute;
+
 use php_zend_helpers::zend_add_function_attribute;
 
 use php_zend_helpers::zend_add_parameter_attribute;

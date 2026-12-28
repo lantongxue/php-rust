@@ -670,54 +670,12 @@ use php_zend_helpers::instanceof_function;
 
 use php_zend_helpers::zend_vm_init_call_frame;
 
-#[inline(always)]
-unsafe extern "C" fn zend_vm_stack_push_call_frame_ex(
-    mut used_stack: uint32_t,
-    mut call_info: uint32_t,
-    mut func: *mut zend_function,
-    mut num_args: uint32_t,
-    mut object_or_called_scope: *mut ::core::ffi::c_void,
-) -> *mut zend_execute_data {
-    let mut call: *mut zend_execute_data = executor_globals.vm_stack_top as *mut zend_execute_data;
-    if (used_stack as size_t
-        > (executor_globals.vm_stack_end as *mut ::core::ffi::c_char)
-            .offset_from(call as *mut ::core::ffi::c_char) as ::core::ffi::c_long
-            as size_t)
-    {
-        call = zend_vm_stack_extend(used_stack as size_t) as *mut zend_execute_data;
-        zend_vm_init_call_frame(
-            call,
-            call_info | ZEND_CALL_ALLOCATED as uint32_t,
-            func,
-            num_args,
-            object_or_called_scope,
-        );
-        return call;
-    } else {
-        executor_globals.vm_stack_top =
-            (call as *mut ::core::ffi::c_char).offset(used_stack as isize) as *mut zval;
-        zend_vm_init_call_frame(call, call_info, func, num_args, object_or_called_scope);
-        return call;
-    };
-}
+use php_zend_helpers::zend_vm_stack_push_call_frame_ex;
+
 use php_zend_helpers::zend_vm_calc_used_stack;
 
-#[inline(always)]
-unsafe extern "C" fn zend_vm_stack_push_call_frame(
-    mut call_info: uint32_t,
-    mut func: *mut zend_function,
-    mut num_args: uint32_t,
-    mut object_or_called_scope: *mut ::core::ffi::c_void,
-) -> *mut zend_execute_data {
-    let mut used_stack: uint32_t = zend_vm_calc_used_stack(num_args, func);
-    return zend_vm_stack_push_call_frame_ex(
-        used_stack,
-        call_info,
-        func,
-        num_args,
-        object_or_called_scope,
-    );
-}
+use php_zend_helpers::zend_vm_stack_push_call_frame;
+
 #[inline(always)]
 unsafe extern "C" fn zend_vm_stack_free_extra_args_ex(
     mut call_info: uint32_t,

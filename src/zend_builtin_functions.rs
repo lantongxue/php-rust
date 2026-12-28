@@ -961,22 +961,8 @@ pub const ZEND_INI_STAGE_RUNTIME: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int;
 pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_class_default_properties_table(
-    mut ce: *mut zend_class_entry,
-) -> *mut zval {
-    if crate::zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_HAS_AST_PROPERTIES as uint32_t)
-        && crate::zend_type_core::ptr_is_present((*ce).mutable_data__ptr.is_null())
-    {
-        let mut mutable_data: *mut zend_class_mutable_data =
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
-                .offset((*ce).mutable_data__ptr as intptr_t as isize)
-                as *mut *mut ::core::ffi::c_void) as *mut zend_class_mutable_data;
-        return (*mutable_data).default_properties_table as *mut zval;
-    } else {
-        return (*ce).default_properties_table as *mut zval;
-    };
-}
+use php_zend_helpers::zend_class_default_properties_table;
+
 #[inline(always)]
 unsafe extern "C" fn _array_finit_ex(
     mut arg: *mut zval,
@@ -1172,26 +1158,8 @@ use php_zend_helpers::zend_check_method_accessible;
 pub const PHP_USER_CONSTANT: ::core::ffi::c_int = 0x7fffff as ::core::ffi::c_int;
 pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_add_class_attribute(
-    mut ce: *mut zend_class_entry,
-    mut name: *mut zend_string,
-    mut argc: uint32_t,
-) -> *mut zend_attribute {
-    let mut flags: uint32_t = (if (*ce).type_0 as ::core::ffi::c_int != ZEND_USER_CLASS {
-        ZEND_ATTRIBUTE_PERSISTENT
-    } else {
-        0 as ::core::ffi::c_int
-    }) as uint32_t;
-    return zend_add_attribute(
-        &raw mut (*ce).attributes,
-        name,
-        argc,
-        flags,
-        0 as uint32_t,
-        0 as uint32_t,
-    );
-}
+use php_zend_helpers::zend_add_class_attribute;
+
 #[no_mangle]
 pub unsafe extern "C" fn zm_startup_core(
     mut type_0: ::core::ffi::c_int,

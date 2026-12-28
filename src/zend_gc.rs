@@ -3248,21 +3248,7 @@ pub const ZEND_MM_MAX_LARGE_SIZE: size_t =
     ZEND_MM_CHUNK_SIZE.wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_hrtime() -> zend_hrtime_t {
-    let mut ts: timespec = timespec {
-        tv_sec: 0 as __time_t,
-        tv_nsec: 0 as __syscall_slong_t,
-    };
-    if (0 as ::core::ffi::c_int == clock_gettime(1 as clockid_t, &raw mut ts)) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
-        return (ts.tv_sec as zend_hrtime_t)
-            .wrapping_mul(1000000000 as ::core::ffi::c_ulong as zend_hrtime_t)
-            .wrapping_add(ts.tv_nsec as zend_hrtime_t);
-    }
-    return 0 as zend_hrtime_t;
-}
+use php_zend_helpers::zend_hrtime;
+
 pub const E_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long;
 pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_long;

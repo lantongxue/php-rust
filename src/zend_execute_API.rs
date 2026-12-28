@@ -923,30 +923,8 @@ pub const ZEND_INTERNAL_CLASS: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_USER_CLASS: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const ZEND_SEND_BY_REF: ::core::ffi::c_uint = 1 as ::core::ffi::c_uint;
 pub const ZEND_SEND_PREFER_REF: ::core::ffi::c_uint = 2 as ::core::ffi::c_uint;
-#[inline(always)]
-unsafe extern "C" fn zend_check_arg_send_type(
-    mut zf: *const zend_function,
-    mut arg_num: uint32_t,
-    mut mask: uint32_t,
-) -> bool {
-    arg_num = arg_num.wrapping_sub(1);
-    if (arg_num >= (*zf).common.num_args) {
-        if ((*zf).common.fn_flags
-            & ((1 as ::core::ffi::c_int) << 14 as ::core::ffi::c_int) as uint32_t
-            == 0 as uint32_t)
-        {
-            return false;
-        }
-        arg_num = (*zf).common.num_args;
-    }
-    return ((*(*zf).common.arg_info.offset(arg_num as isize))
-        .type_0
-        .type_mask
-        >> 25 as ::core::ffi::c_int
-        & 3 as uint32_t
-        & mask
-        != 0 as uint32_t);
-}
+use php_zend_helpers::zend_check_arg_send_type;
+
 pub const ZEND_COMPILE_DEFAULT_FOR_EVAL: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 use php_zend_helpers::zend_ast_get_constant_name;
 
@@ -1040,22 +1018,8 @@ unsafe extern "C" fn zend_vm_calc_used_stack(
         );
     return (used_stack as usize).wrapping_mul(::core::mem::size_of::<zval>() as usize) as uint32_t;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_vm_stack_push_call_frame(
-    mut call_info: uint32_t,
-    mut func: *mut zend_function,
-    mut num_args: uint32_t,
-    mut object_or_called_scope: *mut ::core::ffi::c_void,
-) -> *mut zend_execute_data {
-    let mut used_stack: uint32_t = zend_vm_calc_used_stack(num_args, func);
-    return zend_vm_stack_push_call_frame_ex(
-        used_stack,
-        call_info,
-        func,
-        num_args,
-        object_or_called_scope,
-    );
-}
+use php_zend_helpers::zend_vm_stack_push_call_frame;
+
 #[inline(always)]
 unsafe extern "C" fn zend_vm_stack_free_args(mut call: *mut zend_execute_data) {
     let mut num_args: uint32_t = (*call).This.u2.num_args;
