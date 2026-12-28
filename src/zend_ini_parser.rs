@@ -505,11 +505,8 @@ use php_zend_helpers::zend_gc_delref;
 pub const ZEND_INI_PARSER_ENTRY: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_INI_PARSER_SECTION: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const ZEND_INI_PARSER_POP_ENTRY: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_string_forget_hash_val(mut s: *mut zend_string) {
-    (*s).h = 0 as zend_ulong;
-    (*s).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*s).gc.u.type_info).with_gc_flags_cleared(1 << 9).bits();
-}
+use php_zend_helpers::zend_string_forget_hash_val;
+
 use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;
@@ -664,12 +661,8 @@ unsafe extern "C" fn zval_get_tmp_string(
         return *tmp;
     };
 }
-#[inline(always)]
-unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
-    if crate::zend_type_core::ptr_is_present(tmp.is_null()) {
-        zend_string_release_ex(tmp as *mut zend_string, false);
-    }
-}
+use php_zend_helpers::zend_tmp_string_release;
+
 pub const INI_ZVAL_IS_NUMBER: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 unsafe extern "C" fn get_int_val(mut op: *mut zval) -> ::core::ffi::c_int {
     match zval_get_type(op) as ::core::ffi::c_int {

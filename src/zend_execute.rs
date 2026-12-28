@@ -1535,10 +1535,8 @@ unsafe extern "C" fn zend_call_known_instance_method_with_0_params(
         ::core::ptr::null_mut::<zval>(),
     );
 }
-#[inline(always)]
-unsafe extern "C" fn zend_str_has_nul_byte(mut str: *const zend_string) -> bool {
-    return (*str).len != strlen(&raw const (*str).val as *const ::core::ffi::c_char);
-}
+use php_zend_helpers::zend_str_has_nul_byte;
+
 pub const ZEND_MM_ALIGNMENT_MASK: size_t = !ZEND_MM_ALIGNMENT.wrapping_sub(1 as size_t);
 #[inline(always)]
 unsafe extern "C" fn instanceof_function(
@@ -1634,15 +1632,8 @@ unsafe extern "C" fn zend_memrchr(
 ) -> *const ::core::ffi::c_void {
     return memrchr(s, c, n) as *const ::core::ffi::c_void;
 }
-#[inline(always)]
-unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
-    return if (crate::zend_type_core::zval_type_is_long(zval_get_type(op) as ::core::ffi::c_int))
-    {
-        (*op).value.lval
-    } else {
-        zval_get_long_func(op, crate::zend_type_core::c_bool_is_true(false_0))
-    };
-}
+use php_zend_helpers::zval_get_long;
+
 #[inline(always)]
 unsafe extern "C" fn zval_get_long_ex(mut op: *const zval, mut is_strict: bool) -> zend_long {
     return if (crate::zend_type_core::zval_type_is_long(zval_get_type(op) as ::core::ffi::c_int))
@@ -1686,12 +1677,8 @@ unsafe extern "C" fn zval_get_tmp_string(
         return *tmp;
     };
 }
-#[inline(always)]
-unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
-    if crate::zend_type_core::ptr_is_present(tmp.is_null()) {
-        zend_string_release_ex(tmp as *mut zend_string, crate::zend_type_core::c_bool_is_true(0));
-    }
-}
+use php_zend_helpers::zend_tmp_string_release;
+
 #[inline(always)]
 unsafe extern "C" fn zval_try_get_tmp_string(
     mut op: *mut zval,
@@ -12846,18 +12833,10 @@ pub unsafe extern "C" fn zend_get_zval_ptr(
 }
 pub const ZSTR_COPYABLE_CONCAT_PROPERTIES: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_string_forget_hash_val(mut s: *mut zend_string) {
-    (*s).h = 0 as zend_ulong;
-    (*s).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*s).gc.u.type_info).with_gc_flags_cleared(1 << 9).bits();
-}
-#[inline(always)]
-unsafe extern "C" fn zend_string_addref(mut s: *mut zend_string) -> uint32_t {
-    if !crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        return zend_gc_addref(&raw mut (*s).gc);
-    }
-    return 1 as uint32_t;
-}
+use php_zend_helpers::zend_string_forget_hash_val;
+
+use php_zend_helpers::zend_string_addref;
+
 use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;
@@ -12958,27 +12937,14 @@ unsafe extern "C" fn zend_string_extend(
 ) -> *mut zend_string {
     return zend_string_fextend(s, len, persistent, crate::zend_type_core::c_bool_is_true(false_0));
 }
-#[inline(always)]
-unsafe extern "C" fn zend_string_efree(mut s: *mut zend_string) {
-    _efree(s as *mut ::core::ffi::c_void);
-}
+use php_zend_helpers::zend_string_efree;
+
 use php_zend_helpers::zend_string_release;
 
 use php_zend_helpers::zend_string_release_ex;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_equals_cstr(
-    mut s1: *const zend_string,
-    mut s2: *const ::core::ffi::c_char,
-    mut s2_length: size_t,
-) -> bool {
-    return (*s1).len == s2_length
-        && memcmp(
-            &raw const (*s1).val as *const ::core::ffi::c_char as *const ::core::ffi::c_void,
-            s2 as *const ::core::ffi::c_void,
-            s2_length,
-        ) == 0;
-}
+use php_zend_helpers::zend_string_equals_cstr;
+
 #[inline(always)]
 unsafe extern "C" fn zend_string_equal_val(
     mut s1: *const zend_string,
@@ -12990,20 +12956,10 @@ unsafe extern "C" fn zend_string_equal_val(
         (*s1).len,
     ) == 0;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_string_equal_content(
-    mut s1: *const zend_string,
-    mut s2: *const zend_string,
-) -> bool {
-    return (*s1).len == (*s2).len && crate::zend_type_core::value_is_nonzero(zend_string_equal_val(s1, s2) as ::core::ffi::c_int);
-}
-#[inline(always)]
-unsafe extern "C" fn zend_string_equals(
-    mut s1: *const zend_string,
-    mut s2: *const zend_string,
-) -> bool {
-    return s1 == s2 || crate::zend_type_core::value_is_nonzero(zend_string_equal_content(s1, s2) as ::core::ffi::c_int);
-}
+use php_zend_helpers::zend_string_equal_content;
+
+use php_zend_helpers::zend_string_equals;
+
 #[inline(always)]
 unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
     if ((*ref_0).gc.u.type_info

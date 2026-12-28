@@ -611,20 +611,8 @@ unsafe extern "C" fn zend_parse_arg_func(
     }
     return true;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_zval_deref(
-    mut arg: *mut zval,
-    mut dest: *mut *mut zval,
-    mut check_null: bool,
-) {
-    *dest = if crate::zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && (crate::zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-    {
-        ::core::ptr::null_mut::<zval>()
-    } else {
-        arg
-    };
-}
+use php_zend_helpers::zend_parse_arg_zval_deref;
+
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
 #[inline(always)]
