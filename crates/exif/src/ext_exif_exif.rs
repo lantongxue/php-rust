@@ -5385,29 +5385,17 @@ unsafe fn exif_get_tagname_key(
     );
     return buf;
 }
-unsafe fn php_jpg_get16(
-    mut value: *mut ::core::ffi::c_void,
-) -> ::core::ffi::c_int {
-    return (*(value as *mut uchar).offset(0 as ::core::ffi::c_int as isize)
-        as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-        | *(value as *mut uchar).offset(1 as ::core::ffi::c_int as isize)
-            as ::core::ffi::c_int;
+unsafe fn php_jpg_get16(mut value: *mut ::core::ffi::c_void) -> ::core::ffi::c_int {
+    return crate::exif_core::jpg_get16(&*(value as *const [u8; 2]));
 }
 unsafe fn php_ifd_get16u(
     mut value: *mut ::core::ffi::c_void,
     mut motorola_intel: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if php_zend_type_core::value_is_nonzero(motorola_intel) {
-        return (*(value as *mut uchar).offset(0 as ::core::ffi::c_int as isize)
-            as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-            | *(value as *mut uchar).offset(1 as ::core::ffi::c_int as isize)
-                as ::core::ffi::c_int
-    } else {
-        return (*(value as *mut uchar).offset(1 as ::core::ffi::c_int as isize)
-            as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
-            | *(value as *mut uchar).offset(0 as ::core::ffi::c_int as isize)
-                as ::core::ffi::c_int
-    };
+    return crate::exif_core::ifd_get16u(
+        &*(value as *const [u8; 2]),
+        php_zend_type_core::value_is_nonzero(motorola_intel),
+    );
 }
 unsafe fn php_ifd_get16s(
     mut value: *mut ::core::ffi::c_void,
@@ -5419,63 +5407,19 @@ unsafe fn php_ifd_get32u(
     mut void_value: *mut ::core::ffi::c_void,
     mut motorola_intel: ::core::ffi::c_int,
 ) -> ::core::ffi::c_uint {
-    let mut value: *mut uchar = void_value as *mut uchar;
-    if php_zend_type_core::value_is_nonzero(motorola_intel) {
-        return (*value.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_uint)
-            << 24 as ::core::ffi::c_int
-            | (*value.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_uint)
-                << 16 as ::core::ffi::c_int
-            | (*value.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_uint)
-                << 8 as ::core::ffi::c_int
-            | *value.offset(3 as ::core::ffi::c_int as isize) as ::core::ffi::c_uint
-    } else {
-        return (*value.offset(3 as ::core::ffi::c_int as isize) as ::core::ffi::c_uint)
-            << 24 as ::core::ffi::c_int
-            | (*value.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_uint)
-                << 16 as ::core::ffi::c_int
-            | (*value.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_uint)
-                << 8 as ::core::ffi::c_int
-            | *value.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_uint
-    };
+    return crate::exif_core::ifd_get32u(
+        &*(void_value as *const [u8; 4]),
+        php_zend_type_core::value_is_nonzero(motorola_intel),
+    );
 }
 unsafe fn php_ifd_get64u(
     mut void_value: *mut ::core::ffi::c_void,
     mut motorola_intel: ::core::ffi::c_int,
 ) -> uint64_t {
-    let mut value: *mut uchar = void_value as *mut uchar;
-    if php_zend_type_core::value_is_nonzero(motorola_intel) {
-        return (*value.offset(0 as ::core::ffi::c_int as isize) as uint64_t)
-            << 56 as ::core::ffi::c_int
-            | (*value.offset(1 as ::core::ffi::c_int as isize) as uint64_t)
-                << 48 as ::core::ffi::c_int
-            | (*value.offset(2 as ::core::ffi::c_int as isize) as uint64_t)
-                << 40 as ::core::ffi::c_int
-            | (*value.offset(3 as ::core::ffi::c_int as isize) as uint64_t)
-                << 32 as ::core::ffi::c_int
-            | (*value.offset(4 as ::core::ffi::c_int as isize) as uint64_t)
-                << 24 as ::core::ffi::c_int
-            | (*value.offset(5 as ::core::ffi::c_int as isize) as uint64_t)
-                << 16 as ::core::ffi::c_int
-            | (*value.offset(6 as ::core::ffi::c_int as isize) as uint64_t)
-                << 8 as ::core::ffi::c_int
-            | *value.offset(7 as ::core::ffi::c_int as isize) as uint64_t
-    } else {
-        return (*value.offset(7 as ::core::ffi::c_int as isize) as uint64_t)
-            << 56 as ::core::ffi::c_int
-            | (*value.offset(6 as ::core::ffi::c_int as isize) as uint64_t)
-                << 48 as ::core::ffi::c_int
-            | (*value.offset(5 as ::core::ffi::c_int as isize) as uint64_t)
-                << 40 as ::core::ffi::c_int
-            | (*value.offset(4 as ::core::ffi::c_int as isize) as uint64_t)
-                << 32 as ::core::ffi::c_int
-            | (*value.offset(3 as ::core::ffi::c_int as isize) as uint64_t)
-                << 24 as ::core::ffi::c_int
-            | (*value.offset(2 as ::core::ffi::c_int as isize) as uint64_t)
-                << 16 as ::core::ffi::c_int
-            | (*value.offset(1 as ::core::ffi::c_int as isize) as uint64_t)
-                << 8 as ::core::ffi::c_int
-            | *value.offset(0 as ::core::ffi::c_int as isize) as uint64_t
-    };
+    return crate::exif_core::ifd_get64u(
+        &*(void_value as *const [u8; 8]),
+        php_zend_type_core::value_is_nonzero(motorola_intel),
+    );
 }
 unsafe fn php_ifd_get32s(
     mut value: *mut ::core::ffi::c_void,
@@ -5489,63 +5433,28 @@ unsafe fn php_ifd_set16u(
     mut value: ::core::ffi::c_uint,
     mut motorola_intel: ::core::ffi::c_int,
 ) {
-    if php_zend_type_core::value_is_nonzero(motorola_intel) {
-        *data.offset(0 as ::core::ffi::c_int as isize) = ((value
-            & 0xff00 as ::core::ffi::c_uint) >> 8 as ::core::ffi::c_int)
-            as ::core::ffi::c_char;
-        *data.offset(1 as ::core::ffi::c_int as isize) = (value
-            & 0xff as ::core::ffi::c_uint) as ::core::ffi::c_char;
-    } else {
-        *data.offset(1 as ::core::ffi::c_int as isize) = ((value
-            & 0xff00 as ::core::ffi::c_uint) >> 8 as ::core::ffi::c_int)
-            as ::core::ffi::c_char;
-        *data.offset(0 as ::core::ffi::c_int as isize) = (value
-            & 0xff as ::core::ffi::c_uint) as ::core::ffi::c_char;
-    };
+    let bytes = crate::exif_core::ifd_set16u(
+        value,
+        php_zend_type_core::value_is_nonzero(motorola_intel),
+    );
+    ::core::ptr::copy_nonoverlapping(bytes.as_ptr() as *const ::core::ffi::c_char, data, 2);
 }
 unsafe fn php_ifd_set32u(
     mut data: *mut ::core::ffi::c_char,
     mut value: size_t,
     mut motorola_intel: ::core::ffi::c_int,
 ) {
-    if php_zend_type_core::value_is_nonzero(motorola_intel) {
-        *data.offset(0 as ::core::ffi::c_int as isize) = ((value
-            & 0xff000000 as ::core::ffi::c_uint as size_t) >> 24 as ::core::ffi::c_int)
-            as ::core::ffi::c_char;
-        *data.offset(1 as ::core::ffi::c_int as isize) = ((value
-            & 0xff0000 as ::core::ffi::c_int as size_t) >> 16 as ::core::ffi::c_int)
-            as ::core::ffi::c_char;
-        *data.offset(2 as ::core::ffi::c_int as isize) = ((value & 0xff00 as size_t)
-            >> 8 as ::core::ffi::c_int) as ::core::ffi::c_char;
-        *data.offset(3 as ::core::ffi::c_int as isize) = (value & 0xff as size_t)
-            as ::core::ffi::c_char;
-    } else {
-        *data.offset(3 as ::core::ffi::c_int as isize) = ((value
-            & 0xff000000 as ::core::ffi::c_uint as size_t) >> 24 as ::core::ffi::c_int)
-            as ::core::ffi::c_char;
-        *data.offset(2 as ::core::ffi::c_int as isize) = ((value
-            & 0xff0000 as ::core::ffi::c_int as size_t) >> 16 as ::core::ffi::c_int)
-            as ::core::ffi::c_char;
-        *data.offset(1 as ::core::ffi::c_int as isize) = ((value & 0xff00 as size_t)
-            >> 8 as ::core::ffi::c_int) as ::core::ffi::c_char;
-        *data.offset(0 as ::core::ffi::c_int as isize) = (value & 0xff as size_t)
-            as ::core::ffi::c_char;
-    };
+    let bytes = crate::exif_core::ifd_set32u(
+        value,
+        php_zend_type_core::value_is_nonzero(motorola_intel),
+    );
+    ::core::ptr::copy_nonoverlapping(bytes.as_ptr() as *const ::core::ffi::c_char, data, 4);
 }
-unsafe fn php_ifd_get_float(
-    mut data: *mut ::core::ffi::c_char,
-) -> ::core::ffi::c_float {
-    let mut u: C2RustUnnamed_16 = C2RustUnnamed_16 { i: 0 };
-    u.i = php_ifd_get32u(data as *mut ::core::ffi::c_void, 0 as ::core::ffi::c_int)
-        as uint32_t;
-    return u.f;
+unsafe fn php_ifd_get_float(mut data: *mut ::core::ffi::c_char) -> ::core::ffi::c_float {
+    return crate::exif_core::ifd_get_float(&*(data as *const [u8; 4]));
 }
-unsafe fn php_ifd_get_double(
-    mut data: *mut ::core::ffi::c_char,
-) -> ::core::ffi::c_double {
-    let mut u: C2RustUnnamed_15 = C2RustUnnamed_15 { i: 0 };
-    u.i = php_ifd_get64u(data as *mut ::core::ffi::c_void, 0 as ::core::ffi::c_int);
-    return u.f;
+unsafe fn php_ifd_get_double(mut data: *mut ::core::ffi::c_char) -> ::core::ffi::c_double {
+    return crate::exif_core::ifd_get_double(&*(data as *const [u8; 8]));
 }
 unsafe fn exif_convert_any_format(
     mut value: *mut ::core::ffi::c_void,

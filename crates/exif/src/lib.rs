@@ -9,3 +9,4 @@
 //! stay small.
 
 pub mod ext_exif_exif;
+pub mod exif_core;
