@@ -2128,13 +2128,100 @@ unsafe fn zend_get_unqualified_name(
     }
     return crate::zend_type_core::c_bool_is_true(0);
 }
-static mut reserved_class_names: [reserved_class_name; 18] = [reserved_class_name {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    len: 0,
-}; 18];
+static reserved_class_names: php_zend_helpers::SyncStatic<[reserved_class_name; 18]> = php_zend_helpers::SyncStatic([
+        reserved_class_name {
+            name: b"bool\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        reserved_class_name {
+            name: b"false\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        reserved_class_name {
+            name: b"float\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        reserved_class_name {
+            name: b"int\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        reserved_class_name {
+            name: b"null\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        reserved_class_name {
+            name: b"parent\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        reserved_class_name {
+            name: b"self\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        reserved_class_name {
+            name: b"static\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        reserved_class_name {
+            name: b"string\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        reserved_class_name {
+            name: b"true\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        reserved_class_name {
+            name: b"void\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        reserved_class_name {
+            name: b"never\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        reserved_class_name {
+            name: b"iterable\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        reserved_class_name {
+            name: b"object\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        reserved_class_name {
+            name: b"mixed\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        reserved_class_name {
+            name: b"array\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        reserved_class_name {
+            name: b"callable\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        reserved_class_name {
+            name: ::core::ptr::null::<::core::ffi::c_char>(),
+            len: 0 as size_t,
+        },
+    ]);
 unsafe fn zend_is_reserved_class_name(mut name: *const zend_string) -> bool {
     let mut reserved: *const reserved_class_name =
-        &raw const reserved_class_names as *const reserved_class_name;
+        &raw const reserved_class_names.0 as *const reserved_class_name;
     let mut uqname: *const ::core::ffi::c_char =
         &raw const (*name).val as *const ::core::ffi::c_char;
     let mut uqname_len: size_t = (*name).len;
@@ -2177,19 +2264,125 @@ pub unsafe extern "C" fn zend_assert_valid_class_name(
         );
     }
 }
-static mut builtin_types: [builtin_type_info; 14] = [_builtin_type_info {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    name_len: 0,
-    type_0: 0,
-}; 14];
-static mut confusable_types: [confusable_type_info; 5] = [confusable_type_info {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    name_len: 0,
-    correct_name: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 5];
+static builtin_types: php_zend_helpers::SyncStatic<[builtin_type_info; 14]> = php_zend_helpers::SyncStatic([
+        _builtin_type_info {
+            name: b"null\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            type_0: IS_NULL as uint8_t,
+        },
+        _builtin_type_info {
+            name: b"true\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            type_0: IS_TRUE as uint8_t,
+        },
+        _builtin_type_info {
+            name: b"false\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            type_0: IS_FALSE as uint8_t,
+        },
+        _builtin_type_info {
+            name: b"int\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            type_0: IS_LONG as uint8_t,
+        },
+        _builtin_type_info {
+            name: b"float\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            type_0: IS_DOUBLE as uint8_t,
+        },
+        _builtin_type_info {
+            name: b"string\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            type_0: IS_STRING as uint8_t,
+        },
+        _builtin_type_info {
+            name: b"bool\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            type_0: _IS_BOOL as uint8_t,
+        },
+        _builtin_type_info {
+            name: b"void\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            type_0: IS_VOID as uint8_t,
+        },
+        _builtin_type_info {
+            name: b"never\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            type_0: IS_NEVER as uint8_t,
+        },
+        _builtin_type_info {
+            name: b"iterable\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            type_0: IS_ITERABLE as uint8_t,
+        },
+        _builtin_type_info {
+            name: b"object\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            type_0: IS_OBJECT as uint8_t,
+        },
+        _builtin_type_info {
+            name: b"mixed\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            type_0: IS_MIXED as uint8_t,
+        },
+        _builtin_type_info {
+            name: b"static\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            type_0: IS_STATIC as uint8_t,
+        },
+        _builtin_type_info {
+            name: ::core::ptr::null::<::core::ffi::c_char>(),
+            name_len: 0 as size_t,
+            type_0: IS_UNDEF as uint8_t,
+        },
+    ]);
+static confusable_types: php_zend_helpers::SyncStatic<[confusable_type_info; 5]> = php_zend_helpers::SyncStatic([
+        confusable_type_info {
+            name: b"boolean\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            correct_name: b"bool\0" as *const u8 as *const ::core::ffi::c_char,
+        },
+        confusable_type_info {
+            name: b"integer\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            correct_name: b"int\0" as *const u8 as *const ::core::ffi::c_char,
+        },
+        confusable_type_info {
+            name: b"double\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            correct_name: b"float\0" as *const u8 as *const ::core::ffi::c_char,
+        },
+        confusable_type_info {
+            name: b"resource\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            correct_name: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        confusable_type_info {
+            name: ::core::ptr::null::<::core::ffi::c_char>(),
+            name_len: 0 as size_t,
+            correct_name: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+    ]);
 #[inline(always)]
 unsafe fn zend_lookup_builtin_type_by_name(mut name: *const zend_string) -> uint8_t {
-    let mut info: *const builtin_type_info = (&raw const builtin_types as *const builtin_type_info)
+    let mut info: *const builtin_type_info = (&raw const builtin_types.0 as *const builtin_type_info)
         .offset(0 as ::core::ffi::c_int as isize)
         as *const builtin_type_info;
     while crate::zend_type_core::ptr_is_present((*info).name.is_null()) {
@@ -2213,7 +2406,7 @@ unsafe fn zend_is_confusable_type(
     mut correct_name: *mut *const ::core::ffi::c_char,
 ) -> bool {
     let mut info: *const confusable_type_info =
-        &raw const confusable_types as *const confusable_type_info;
+        &raw const confusable_types.0 as *const confusable_type_info;
     while crate::zend_type_core::ptr_is_present((*info).name.is_null()) {
         if zend_string_equals_cstr(name as *const zend_string, (*info).name, (*info).name_len) {
             *correct_name = (*info).correct_name;
@@ -23570,213 +23763,6 @@ pub const MAY_BE_NEVER: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << IS_NEV
 pub const MAY_BE_STATIC: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << IS_STATIC;
 pub const MAXPATHLEN: ::core::ffi::c_int = PATH_MAX;
 unsafe extern "C" fn run_static_initializers() {
-    confusable_types = [
-        confusable_type_info {
-            name: b"boolean\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            correct_name: b"bool\0" as *const u8 as *const ::core::ffi::c_char,
-        },
-        confusable_type_info {
-            name: b"integer\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            correct_name: b"int\0" as *const u8 as *const ::core::ffi::c_char,
-        },
-        confusable_type_info {
-            name: b"double\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            correct_name: b"float\0" as *const u8 as *const ::core::ffi::c_char,
-        },
-        confusable_type_info {
-            name: b"resource\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            correct_name: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        confusable_type_info {
-            name: ::core::ptr::null::<::core::ffi::c_char>(),
-            name_len: 0 as size_t,
-            correct_name: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-    ];
-    reserved_class_names = [
-        reserved_class_name {
-            name: b"bool\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        reserved_class_name {
-            name: b"false\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        reserved_class_name {
-            name: b"float\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        reserved_class_name {
-            name: b"int\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        reserved_class_name {
-            name: b"null\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        reserved_class_name {
-            name: b"parent\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        reserved_class_name {
-            name: b"self\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        reserved_class_name {
-            name: b"static\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        reserved_class_name {
-            name: b"string\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        reserved_class_name {
-            name: b"true\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        reserved_class_name {
-            name: b"void\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        reserved_class_name {
-            name: b"never\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        reserved_class_name {
-            name: b"iterable\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        reserved_class_name {
-            name: b"object\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        reserved_class_name {
-            name: b"mixed\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        reserved_class_name {
-            name: b"array\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        reserved_class_name {
-            name: b"callable\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        reserved_class_name {
-            name: ::core::ptr::null::<::core::ffi::c_char>(),
-            len: 0 as size_t,
-        },
-    ];
-    builtin_types = [
-        _builtin_type_info {
-            name: b"null\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            type_0: IS_NULL as uint8_t,
-        },
-        _builtin_type_info {
-            name: b"true\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            type_0: IS_TRUE as uint8_t,
-        },
-        _builtin_type_info {
-            name: b"false\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            type_0: IS_FALSE as uint8_t,
-        },
-        _builtin_type_info {
-            name: b"int\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            type_0: IS_LONG as uint8_t,
-        },
-        _builtin_type_info {
-            name: b"float\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            type_0: IS_DOUBLE as uint8_t,
-        },
-        _builtin_type_info {
-            name: b"string\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            type_0: IS_STRING as uint8_t,
-        },
-        _builtin_type_info {
-            name: b"bool\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            type_0: _IS_BOOL as uint8_t,
-        },
-        _builtin_type_info {
-            name: b"void\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            type_0: IS_VOID as uint8_t,
-        },
-        _builtin_type_info {
-            name: b"never\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            type_0: IS_NEVER as uint8_t,
-        },
-        _builtin_type_info {
-            name: b"iterable\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            type_0: IS_ITERABLE as uint8_t,
-        },
-        _builtin_type_info {
-            name: b"object\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            type_0: IS_OBJECT as uint8_t,
-        },
-        _builtin_type_info {
-            name: b"mixed\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            type_0: IS_MIXED as uint8_t,
-        },
-        _builtin_type_info {
-            name: b"static\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            type_0: IS_STATIC as uint8_t,
-        },
-        _builtin_type_info {
-            name: ::core::ptr::null::<::core::ffi::c_char>(),
-            name_len: 0 as size_t,
-            type_0: IS_UNDEF as uint8_t,
-        },
-    ];
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

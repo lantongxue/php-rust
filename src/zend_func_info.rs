@@ -402,12 +402,16 @@ unsafe extern "C" fn zend_range_info(
             | MAY_BE_ARRAY_OF_STRING) as uint32_t;
     };
 }
-static mut old_func_infos: [func_info_t; 1] = [_func_info_t {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    name_len: 0,
-    info: 0,
-    info_func: None,
-}; 1];
+static old_func_infos: php_zend_helpers::SyncStatic<[func_info_t; 1]> = php_zend_helpers::SyncStatic([_func_info_t {
+        name: b"range\0" as *const u8 as *const ::core::ffi::c_char,
+        name_len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as usize)
+            .wrapping_sub(1 as usize) as ::core::ffi::c_uint,
+        info: 0 as uint32_t,
+        info_func: Some(
+            zend_range_info
+               ,
+        ),
+    }]);
 static mut func_info: HashTable = _zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
@@ -567,12 +571,12 @@ pub unsafe extern "C" fn zend_func_info_startup() -> zend_result {
             true,
         );
         zend_func_info_add(
-            &raw const old_func_infos as *const func_info_t,
+            &raw const old_func_infos.0 as *const func_info_t,
             (::core::mem::size_of::<[func_info_t; 1]>() as size_t)
                 .wrapping_div(::core::mem::size_of::<func_info_t>() as size_t),
         );
         zend_func_info_add(
-            &raw const func_infos as *const func_info_t,
+            &raw const func_infos.0 as *const func_info_t,
             (::core::mem::size_of::<[func_info_t; 522]>() as size_t)
                 .wrapping_div(::core::mem::size_of::<func_info_t>() as size_t),
         );
@@ -592,60 +596,7 @@ use php_zend_helpers::_const_op_type;
 use php_zend_helpers::get_ssa_var_info;
 
 use crate::dce::_ssa_op1_info as _ssa_op1_info;
-static mut func_infos: [func_info_t; 522] = [_func_info_t {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    name_len: 0,
-    info: 0,
-    info_func: None,
-}; 522];
-pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-use php_zend_helpers::zend_string_release_ex;
-
-pub const MAY_BE_UNDEF: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << IS_UNDEF;
-pub const MAY_BE_NULL: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << IS_NULL;
-pub const MAY_BE_FALSE: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << IS_FALSE;
-pub const MAY_BE_TRUE: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << IS_TRUE;
-pub const MAY_BE_LONG: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << IS_LONG;
-pub const MAY_BE_DOUBLE: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << IS_DOUBLE;
-pub const MAY_BE_STRING: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << IS_STRING;
-pub const MAY_BE_ARRAY: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << IS_ARRAY;
-pub const MAY_BE_OBJECT: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << IS_OBJECT;
-pub const MAY_BE_RESOURCE: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << IS_RESOURCE;
-pub const MAY_BE_ANY: ::core::ffi::c_int = MAY_BE_NULL
-    | MAY_BE_FALSE
-    | MAY_BE_TRUE
-    | MAY_BE_LONG
-    | MAY_BE_DOUBLE
-    | MAY_BE_STRING
-    | MAY_BE_ARRAY
-    | MAY_BE_OBJECT
-    | MAY_BE_RESOURCE;
-pub const MAY_BE_REF: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << IS_REFERENCE;
-pub const MAY_BE_ARRAY_SHIFT: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
-pub const MAY_BE_ARRAY_OF_LONG: ::core::ffi::c_int = MAY_BE_LONG << MAY_BE_ARRAY_SHIFT;
-pub const MAY_BE_ARRAY_OF_DOUBLE: ::core::ffi::c_int = MAY_BE_DOUBLE << MAY_BE_ARRAY_SHIFT;
-pub const MAY_BE_ARRAY_OF_STRING: ::core::ffi::c_int = MAY_BE_STRING << MAY_BE_ARRAY_SHIFT;
-pub const MAY_BE_ARRAY_OF_ANY: ::core::ffi::c_int = MAY_BE_ANY << MAY_BE_ARRAY_SHIFT;
-pub const MAY_BE_ARRAY_OF_REF: ::core::ffi::c_int = MAY_BE_REF << MAY_BE_ARRAY_SHIFT;
-pub const MAY_BE_ARRAY_PACKED: ::core::ffi::c_int =
-    (1 as ::core::ffi::c_int) << 21 as ::core::ffi::c_int;
-pub const MAY_BE_ARRAY_NUMERIC_HASH: ::core::ffi::c_int =
-    (1 as ::core::ffi::c_int) << 22 as ::core::ffi::c_int;
-pub const MAY_BE_ARRAY_STRING_HASH: ::core::ffi::c_int =
-    (1 as ::core::ffi::c_int) << 23 as ::core::ffi::c_int;
-pub const MAY_BE_ARRAY_EMPTY: ::core::ffi::c_int =
-    (1 as ::core::ffi::c_int) << 29 as ::core::ffi::c_int;
-pub const MAY_BE_ARRAY_KEY_LONG: ::core::ffi::c_int =
-    MAY_BE_ARRAY_PACKED | MAY_BE_ARRAY_NUMERIC_HASH;
-pub const MAY_BE_ARRAY_KEY_STRING: ::core::ffi::c_int = MAY_BE_ARRAY_STRING_HASH;
-pub const MAY_BE_ARRAY_KEY_ANY: ::core::ffi::c_int =
-    MAY_BE_ARRAY_KEY_LONG | MAY_BE_ARRAY_KEY_STRING | MAY_BE_ARRAY_EMPTY;
-pub const MAY_BE_INDIRECT: ::core::ffi::c_int =
-    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int;
-pub const MAY_BE_RC1: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 30 as ::core::ffi::c_int;
-pub const MAY_BE_RCN: ::core::ffi::c_uint = (1 as ::core::ffi::c_uint) << 31 as ::core::ffi::c_int;
-unsafe extern "C" fn run_static_initializers() {
-    func_infos = [
+static func_infos: php_zend_helpers::SyncStatic<[func_info_t; 522]> = php_zend_helpers::SyncStatic([
         _func_info_t {
             name: b"zend_version\0" as *const u8 as *const ::core::ffi::c_char,
             name_len: (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as usize)
@@ -6821,17 +6772,54 @@ unsafe extern "C" fn run_static_initializers() {
                 as uint32_t,
             info_func: None,
         },
-    ];
-    old_func_infos = [_func_info_t {
-        name: b"range\0" as *const u8 as *const ::core::ffi::c_char,
-        name_len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as usize)
-            .wrapping_sub(1 as usize) as ::core::ffi::c_uint,
-        info: 0 as uint32_t,
-        info_func: Some(
-            zend_range_info
-               ,
-        ),
-    }];
+    ]);
+pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
+use php_zend_helpers::zend_string_release_ex;
+
+pub const MAY_BE_UNDEF: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << IS_UNDEF;
+pub const MAY_BE_NULL: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << IS_NULL;
+pub const MAY_BE_FALSE: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << IS_FALSE;
+pub const MAY_BE_TRUE: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << IS_TRUE;
+pub const MAY_BE_LONG: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << IS_LONG;
+pub const MAY_BE_DOUBLE: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << IS_DOUBLE;
+pub const MAY_BE_STRING: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << IS_STRING;
+pub const MAY_BE_ARRAY: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << IS_ARRAY;
+pub const MAY_BE_OBJECT: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << IS_OBJECT;
+pub const MAY_BE_RESOURCE: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << IS_RESOURCE;
+pub const MAY_BE_ANY: ::core::ffi::c_int = MAY_BE_NULL
+    | MAY_BE_FALSE
+    | MAY_BE_TRUE
+    | MAY_BE_LONG
+    | MAY_BE_DOUBLE
+    | MAY_BE_STRING
+    | MAY_BE_ARRAY
+    | MAY_BE_OBJECT
+    | MAY_BE_RESOURCE;
+pub const MAY_BE_REF: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << IS_REFERENCE;
+pub const MAY_BE_ARRAY_SHIFT: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
+pub const MAY_BE_ARRAY_OF_LONG: ::core::ffi::c_int = MAY_BE_LONG << MAY_BE_ARRAY_SHIFT;
+pub const MAY_BE_ARRAY_OF_DOUBLE: ::core::ffi::c_int = MAY_BE_DOUBLE << MAY_BE_ARRAY_SHIFT;
+pub const MAY_BE_ARRAY_OF_STRING: ::core::ffi::c_int = MAY_BE_STRING << MAY_BE_ARRAY_SHIFT;
+pub const MAY_BE_ARRAY_OF_ANY: ::core::ffi::c_int = MAY_BE_ANY << MAY_BE_ARRAY_SHIFT;
+pub const MAY_BE_ARRAY_OF_REF: ::core::ffi::c_int = MAY_BE_REF << MAY_BE_ARRAY_SHIFT;
+pub const MAY_BE_ARRAY_PACKED: ::core::ffi::c_int =
+    (1 as ::core::ffi::c_int) << 21 as ::core::ffi::c_int;
+pub const MAY_BE_ARRAY_NUMERIC_HASH: ::core::ffi::c_int =
+    (1 as ::core::ffi::c_int) << 22 as ::core::ffi::c_int;
+pub const MAY_BE_ARRAY_STRING_HASH: ::core::ffi::c_int =
+    (1 as ::core::ffi::c_int) << 23 as ::core::ffi::c_int;
+pub const MAY_BE_ARRAY_EMPTY: ::core::ffi::c_int =
+    (1 as ::core::ffi::c_int) << 29 as ::core::ffi::c_int;
+pub const MAY_BE_ARRAY_KEY_LONG: ::core::ffi::c_int =
+    MAY_BE_ARRAY_PACKED | MAY_BE_ARRAY_NUMERIC_HASH;
+pub const MAY_BE_ARRAY_KEY_STRING: ::core::ffi::c_int = MAY_BE_ARRAY_STRING_HASH;
+pub const MAY_BE_ARRAY_KEY_ANY: ::core::ffi::c_int =
+    MAY_BE_ARRAY_KEY_LONG | MAY_BE_ARRAY_KEY_STRING | MAY_BE_ARRAY_EMPTY;
+pub const MAY_BE_INDIRECT: ::core::ffi::c_int =
+    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int;
+pub const MAY_BE_RC1: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 30 as ::core::ffi::c_int;
+pub const MAY_BE_RCN: ::core::ffi::c_uint = (1 as ::core::ffi::c_uint) << 31 as ::core::ffi::c_int;
+unsafe extern "C" fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

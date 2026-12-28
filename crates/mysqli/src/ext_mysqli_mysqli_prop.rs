@@ -2593,40 +2593,7 @@ unsafe extern "C" fn stmt_sqlstate_read(
     return SUCCESS;
 }
 #[no_mangle]
-pub static mut mysqli_link_property_entries: [mysqli_property_entry; 19] =
-    [_mysqli_property_entry {
-        pname: ::core::ptr::null::<::core::ffi::c_char>(),
-        pname_length: 0,
-        r_func: None,
-        w_func: None,
-    }; 19];
-#[no_mangle]
-pub static mut mysqli_result_property_entries: [mysqli_property_entry; 6] =
-    [_mysqli_property_entry {
-        pname: ::core::ptr::null::<::core::ffi::c_char>(),
-        pname_length: 0,
-        r_func: None,
-        w_func: None,
-    }; 6];
-#[no_mangle]
-pub static mut mysqli_stmt_property_entries: [mysqli_property_entry; 11] =
-    [_mysqli_property_entry {
-        pname: ::core::ptr::null::<::core::ffi::c_char>(),
-        pname_length: 0,
-        r_func: None,
-        w_func: None,
-    }; 11];
-pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const ZEND_MM_CHUNK_SIZE: size_t =
-    (2 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;
-pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int =
-    4 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int;
-pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub const ZEND_MM_MAX_LARGE_SIZE: size_t =
-    ZEND_MM_CHUNK_SIZE.wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
-unsafe extern "C" fn run_static_initializers() {
-    mysqli_link_property_entries = [
+pub static mysqli_link_property_entries: php_zend_helpers::SyncStatic<[mysqli_property_entry; 19]> = php_zend_helpers::SyncStatic([
         _mysqli_property_entry {
             pname: b"affected_rows\0" as *const u8 as *const ::core::ffi::c_char,
             pname_length: (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
@@ -2813,8 +2780,9 @@ unsafe extern "C" fn run_static_initializers() {
             r_func: None,
             w_func: None,
         },
-    ];
-    mysqli_result_property_entries = [
+    ]);
+#[no_mangle]
+pub static mysqli_result_property_entries: php_zend_helpers::SyncStatic<[mysqli_property_entry; 6]> = php_zend_helpers::SyncStatic([
         _mysqli_property_entry {
             pname: b"current_field\0" as *const u8 as *const ::core::ffi::c_char,
             pname_length: (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
@@ -2871,8 +2839,9 @@ unsafe extern "C" fn run_static_initializers() {
             r_func: None,
             w_func: None,
         },
-    ];
-    mysqli_stmt_property_entries = [
+    ]);
+#[no_mangle]
+pub static mysqli_stmt_property_entries: php_zend_helpers::SyncStatic<[mysqli_property_entry; 11]> = php_zend_helpers::SyncStatic([
         _mysqli_property_entry {
             pname: b"affected_rows\0" as *const u8 as *const ::core::ffi::c_char,
             pname_length: (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
@@ -2979,7 +2948,17 @@ unsafe extern "C" fn run_static_initializers() {
             r_func: None,
             w_func: None,
         },
-    ];
+    ]);
+pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
+pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+pub const ZEND_MM_CHUNK_SIZE: size_t =
+    (2 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;
+pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int =
+    4 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int;
+pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
+pub const ZEND_MM_MAX_LARGE_SIZE: size_t =
+    ZEND_MM_CHUNK_SIZE.wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
+unsafe extern "C" fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

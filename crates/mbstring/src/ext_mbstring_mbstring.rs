@@ -1984,18 +1984,62 @@ pub static mut mbstring_module_entry: zend_module_entry = unsafe {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-static mut php_post_entries: [sapi_post_entry; 3] = [_sapi_post_entry {
-    content_type: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-    content_type_len: 0,
-    post_reader: None,
-    post_handler: None,
-}; 3];
-static mut mbstr_post_entries: [sapi_post_entry; 3] = [_sapi_post_entry {
-    content_type: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-    content_type_len: 0,
-    post_reader: None,
-    post_handler: None,
-}; 3];
+static php_post_entries: php_zend_helpers::SyncStatic<[sapi_post_entry; 3]> = php_zend_helpers::SyncStatic([
+        _sapi_post_entry {
+            content_type: DEFAULT_POST_CONTENT_TYPE.as_ptr() as *mut ::core::ffi::c_char,
+            content_type_len: (::core::mem::size_of::<[::core::ffi::c_char; 34]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            post_reader: Some(sapi_read_standard_form_data),
+            post_handler: Some(
+                php_std_post_handler
+                   ,
+            ),
+        },
+        _sapi_post_entry {
+            content_type: MULTIPART_CONTENT_TYPE.as_ptr() as *mut ::core::ffi::c_char,
+            content_type_len: (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            post_reader: None,
+            post_handler: Some(
+                rfc1867_post_handler
+                   ,
+            ),
+        },
+        _sapi_post_entry {
+            content_type: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            content_type_len: 0 as uint32_t,
+            post_reader: None,
+            post_handler: None,
+        },
+    ]);
+static mbstr_post_entries: php_zend_helpers::SyncStatic<[sapi_post_entry; 3]> = php_zend_helpers::SyncStatic([
+        _sapi_post_entry {
+            content_type: DEFAULT_POST_CONTENT_TYPE.as_ptr() as *mut ::core::ffi::c_char,
+            content_type_len: (::core::mem::size_of::<[::core::ffi::c_char; 34]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            post_reader: Some(sapi_read_standard_form_data),
+            post_handler: Some(
+                php_mb_post_handler
+                   ,
+            ),
+        },
+        _sapi_post_entry {
+            content_type: MULTIPART_CONTENT_TYPE.as_ptr() as *mut ::core::ffi::c_char,
+            content_type_len: (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            post_reader: None,
+            post_handler: Some(
+                rfc1867_post_handler
+                   ,
+            ),
+        },
+        _sapi_post_entry {
+            content_type: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            content_type_len: 0 as uint32_t,
+            post_reader: None,
+            post_handler: None,
+        },
+    ]);
 unsafe fn php_mb_get_encoding(
     mut encoding_name: *mut zend_string,
     mut arg_num: uint32_t,
@@ -3207,11 +3251,11 @@ unsafe extern "C" fn OnUpdate_mbstring_encoding_translation(
     }
     OnUpdateBool(entry, new_value, mh_arg1, mh_arg2, mh_arg3, stage);
     if mbstring_globals.encoding_translation {
-        sapi_unregister_post_entry(&raw const php_post_entries as *const sapi_post_entry);
-        sapi_register_post_entries(&raw const mbstr_post_entries as *const sapi_post_entry);
+        sapi_unregister_post_entry(&raw const php_post_entries.0 as *const sapi_post_entry);
+        sapi_register_post_entries(&raw const mbstr_post_entries.0 as *const sapi_post_entry);
     } else {
-        sapi_unregister_post_entry(&raw const mbstr_post_entries as *const sapi_post_entry);
-        sapi_register_post_entries(&raw const php_post_entries as *const sapi_post_entry);
+        sapi_unregister_post_entry(&raw const mbstr_post_entries.0 as *const sapi_post_entry);
+        sapi_register_post_entries(&raw const php_post_entries.0 as *const sapi_post_entry);
     }
     return SUCCESS as ::core::ffi::c_int;
 }
@@ -3358,7 +3402,7 @@ pub unsafe extern "C" fn zm_startup_mbstring(
            ,
     ));
     if mbstring_globals.encoding_translation {
-        sapi_register_post_entries(&raw const mbstr_post_entries as *const sapi_post_entry);
+        sapi_register_post_entries(&raw const mbstr_post_entries.0 as *const sapi_post_entry);
     }
     zm_startup_mb_regex(type_0, module_number);
     // NOTE (round 36): register_mbstring_symbols() is NOT called
@@ -26770,34 +26814,6 @@ pub const MBFL_ENCTYPE_GL_UNSAFE: ::core::ffi::c_int = 0x4000 as ::core::ffi::c_
 pub const MBFL_BAD_INPUT: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 pub const MBFL_OUTPUTFILTER_ILLEGAL_MODE_BADUTF8: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 unsafe extern "C" fn run_static_initializers() {
-    mbstr_post_entries = [
-        _sapi_post_entry {
-            content_type: DEFAULT_POST_CONTENT_TYPE.as_ptr() as *mut ::core::ffi::c_char,
-            content_type_len: (::core::mem::size_of::<[::core::ffi::c_char; 34]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            post_reader: Some(sapi_read_standard_form_data),
-            post_handler: Some(
-                php_mb_post_handler
-                   ,
-            ),
-        },
-        _sapi_post_entry {
-            content_type: MULTIPART_CONTENT_TYPE.as_ptr() as *mut ::core::ffi::c_char,
-            content_type_len: (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            post_reader: None,
-            post_handler: Some(
-                rfc1867_post_handler
-                   ,
-            ),
-        },
-        _sapi_post_entry {
-            content_type: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            content_type_len: 0 as uint32_t,
-            post_reader: None,
-            post_handler: None,
-        },
-    ];
     ini_entries = [
         _zend_ini_entry_def {
             name: b"mbstring.language\0" as *const u8 as *const ::core::ffi::c_char,
@@ -27036,34 +27052,6 @@ unsafe extern "C" fn run_static_initializers() {
             value_length: 0 as uint32_t,
             name_length: 0 as uint16_t,
             modifiable: 0 as uint8_t,
-        },
-    ];
-    php_post_entries = [
-        _sapi_post_entry {
-            content_type: DEFAULT_POST_CONTENT_TYPE.as_ptr() as *mut ::core::ffi::c_char,
-            content_type_len: (::core::mem::size_of::<[::core::ffi::c_char; 34]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            post_reader: Some(sapi_read_standard_form_data),
-            post_handler: Some(
-                php_std_post_handler
-                   ,
-            ),
-        },
-        _sapi_post_entry {
-            content_type: MULTIPART_CONTENT_TYPE.as_ptr() as *mut ::core::ffi::c_char,
-            content_type_len: (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            post_reader: None,
-            post_handler: Some(
-                rfc1867_post_handler
-                   ,
-            ),
-        },
-        _sapi_post_entry {
-            content_type: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            content_type_len: 0 as uint32_t,
-            post_reader: None,
-            post_handler: None,
         },
     ];
     php_mb_default_identify_list = [

@@ -202,103 +202,7 @@ use php_zend_helpers::zend_safe_address_guarded;
 use php_zend_helpers::DBG_ENTER;
 
 #[no_mangle]
-pub static mut mysqlnd_stats_values_names: [MYSQLND_STRING; 163] = [st_mysqlnd_string {
-    s: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-    l: 0,
-}; 163];
-#[no_mangle]
-pub unsafe extern "C" fn mysqlnd_fill_stats_hash(
-    stats: *const MYSQLND_STATS,
-    mut names: *const MYSQLND_STRING,
-    mut return_value: *mut zval,
-) {
-    let mut i: ::core::ffi::c_uint = 0;
-    let mut __arr: *mut zend_array = if false {
-        if (*stats).count as uint32_t <= 8 as uint32_t {
-            _zend_new_array_0() as *mut zend_array
-        } else {
-            _zend_new_array((*stats).count as uint32_t) as *mut zend_array
-        }
-    } else {
-        _zend_new_array((*stats).count as uint32_t) as *mut zend_array
-    };
-    let mut __z: *mut zval = return_value;
-    (*__z).value.arr = __arr as *mut zend_array;
-    (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    i = 0 as ::core::ffi::c_uint;
-    while (i as size_t) < (*stats).count {
-        let mut tmp: [::core::ffi::c_char; 25] = [0; 25];
-        ap_php_snprintf(
-            &raw mut tmp as *mut ::core::ffi::c_char,
-            ::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t,
-            b"%lu\0" as *const u8 as *const ::core::ffi::c_char,
-            *(&raw const (*stats).values as *const uint64_t).offset(i as isize),
-        );
-        add_assoc_string_ex(
-            return_value,
-            (*names.offset(i as isize)).s,
-            (*names.offset(i as isize)).l,
-            &raw mut tmp as *mut ::core::ffi::c_char,
-        );
-        i = i.wrapping_add(1);
-    }
-}
-#[no_mangle]
-pub unsafe extern "C" fn mysqlnd_stats_init(
-    mut stats: *mut *mut MYSQLND_STATS,
-    statistic_count: size_t,
-    persistent: bool,
-) {
-    let mut size: size_t = zend_safe_address_guarded(
-        statistic_count,
-        ::core::mem::size_of::<uint64_t>() as size_t,
-        ::core::mem::size_of::<MYSQLND_STATS>() as size_t,
-    );
-    *stats = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
-        __zend_calloc(1 as size_t, size)
-    } else {
-        _ecalloc(1 as size_t, size)
-    }) as *mut MYSQLND_STATS;
-    (**stats).count = statistic_count;
-}
-#[no_mangle]
-pub unsafe extern "C" fn mysqlnd_stats_end(mut stats: *mut MYSQLND_STATS, persistent: bool) {
-    if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
-        free(stats as *mut ::core::ffi::c_void);
-    } else {
-        _efree(stats as *mut ::core::ffi::c_void);
-    };
-}
-#[no_mangle]
-pub unsafe extern "C" fn _mysqlnd_get_client_stats(
-    mut stats_ptr: *mut MYSQLND_STATS,
-    mut return_value: *mut zval,
-) {
-    DBG_ENTER(b"_mysqlnd_get_client_stats\0" as *const u8 as *const ::core::ffi::c_char);
-    if php_zend_type_core::ptr_is_present(stats_ptr.is_null()) {
-        mysqlnd_fill_stats_hash(
-            stats_ptr,
-            &raw const mysqlnd_stats_values_names as *const MYSQLND_STRING,
-            return_value,
-        );
-    } else {
-        let mut __arr: *mut zend_array = if false {
-            if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
-                _zend_new_array_0() as *mut zend_array
-            } else {
-                _zend_new_array(0 as uint32_t) as *mut zend_array
-            }
-        } else {
-            _zend_new_array(0 as uint32_t) as *mut zend_array
-        };
-        let mut __z: *mut zval = return_value;
-        (*__z).value.arr = __arr as *mut zend_array;
-        (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    };
-}
-pub const E_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long;
-unsafe extern "C" fn run_static_initializers() {
-    mysqlnd_stats_values_names = [
+pub static mysqlnd_stats_values_names: php_zend_helpers::SyncStatic<[MYSQLND_STRING; 163]> = php_zend_helpers::SyncStatic([
         st_mysqlnd_string {
             s: b"bytes_sent\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
@@ -1274,7 +1178,99 @@ unsafe extern "C" fn run_static_initializers() {
             l: (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as size_t)
                 .wrapping_sub(1 as size_t),
         },
-    ];
+    ]);
+#[no_mangle]
+pub unsafe extern "C" fn mysqlnd_fill_stats_hash(
+    stats: *const MYSQLND_STATS,
+    mut names: *const MYSQLND_STRING,
+    mut return_value: *mut zval,
+) {
+    let mut i: ::core::ffi::c_uint = 0;
+    let mut __arr: *mut zend_array = if false {
+        if (*stats).count as uint32_t <= 8 as uint32_t {
+            _zend_new_array_0() as *mut zend_array
+        } else {
+            _zend_new_array((*stats).count as uint32_t) as *mut zend_array
+        }
+    } else {
+        _zend_new_array((*stats).count as uint32_t) as *mut zend_array
+    };
+    let mut __z: *mut zval = return_value;
+    (*__z).value.arr = __arr as *mut zend_array;
+    (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
+    i = 0 as ::core::ffi::c_uint;
+    while (i as size_t) < (*stats).count {
+        let mut tmp: [::core::ffi::c_char; 25] = [0; 25];
+        ap_php_snprintf(
+            &raw mut tmp as *mut ::core::ffi::c_char,
+            ::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t,
+            b"%lu\0" as *const u8 as *const ::core::ffi::c_char,
+            *(&raw const (*stats).values as *const uint64_t).offset(i as isize),
+        );
+        add_assoc_string_ex(
+            return_value,
+            (*names.offset(i as isize)).s,
+            (*names.offset(i as isize)).l,
+            &raw mut tmp as *mut ::core::ffi::c_char,
+        );
+        i = i.wrapping_add(1);
+    }
+}
+#[no_mangle]
+pub unsafe extern "C" fn mysqlnd_stats_init(
+    mut stats: *mut *mut MYSQLND_STATS,
+    statistic_count: size_t,
+    persistent: bool,
+) {
+    let mut size: size_t = zend_safe_address_guarded(
+        statistic_count,
+        ::core::mem::size_of::<uint64_t>() as size_t,
+        ::core::mem::size_of::<MYSQLND_STATS>() as size_t,
+    );
+    *stats = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
+        __zend_calloc(1 as size_t, size)
+    } else {
+        _ecalloc(1 as size_t, size)
+    }) as *mut MYSQLND_STATS;
+    (**stats).count = statistic_count;
+}
+#[no_mangle]
+pub unsafe extern "C" fn mysqlnd_stats_end(mut stats: *mut MYSQLND_STATS, persistent: bool) {
+    if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
+        free(stats as *mut ::core::ffi::c_void);
+    } else {
+        _efree(stats as *mut ::core::ffi::c_void);
+    };
+}
+#[no_mangle]
+pub unsafe extern "C" fn _mysqlnd_get_client_stats(
+    mut stats_ptr: *mut MYSQLND_STATS,
+    mut return_value: *mut zval,
+) {
+    DBG_ENTER(b"_mysqlnd_get_client_stats\0" as *const u8 as *const ::core::ffi::c_char);
+    if php_zend_type_core::ptr_is_present(stats_ptr.is_null()) {
+        mysqlnd_fill_stats_hash(
+            stats_ptr,
+            &raw const mysqlnd_stats_values_names.0 as *const MYSQLND_STRING,
+            return_value,
+        );
+    } else {
+        let mut __arr: *mut zend_array = if false {
+            if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
+                _zend_new_array_0() as *mut zend_array
+            } else {
+                _zend_new_array(0 as uint32_t) as *mut zend_array
+            }
+        } else {
+            _zend_new_array(0 as uint32_t) as *mut zend_array
+        };
+        let mut __z: *mut zval = return_value;
+        (*__z).value.arr = __arr as *mut zend_array;
+        (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
+    };
+}
+pub const E_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long;
+unsafe extern "C" fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

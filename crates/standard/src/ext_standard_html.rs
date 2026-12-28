@@ -3350,11 +3350,206 @@ pub const ENT_HTML_SUBSTITUTE_DISALLOWED_CHARS: ::core::ffi::c_int = 128 as ::co
 pub const PHP_HTML_SPECIALCHARS: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ENT_QUOTES: ::core::ffi::c_int = ENT_HTML_QUOTE_DOUBLE | ENT_HTML_QUOTE_SINGLE;
 pub const ENT_SUBSTITUTE: ::core::ffi::c_int = ENT_HTML_SUBSTITUTE_ERRORS;
-static mut charset_map: [C2RustUnnamed_16; 33] = [C2RustUnnamed_16 {
-    codeset: ::core::ptr::null::<::core::ffi::c_char>(),
-    codeset_len: 0,
-    charset: cs_utf_8,
-}; 33];
+static charset_map: php_zend_helpers::SyncStatic<[C2RustUnnamed_16; 33]> = php_zend_helpers::SyncStatic([
+        C2RustUnnamed_16 {
+            codeset: b"ISO-8859-1\0" as *const u8 as *const ::core::ffi::c_char,
+            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            charset: cs_8859_1,
+        },
+        C2RustUnnamed_16 {
+            codeset: b"ISO8859-1\0" as *const u8 as *const ::core::ffi::c_char,
+            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            charset: cs_8859_1,
+        },
+        C2RustUnnamed_16 {
+            codeset: b"ISO-8859-15\0" as *const u8 as *const ::core::ffi::c_char,
+            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            charset: cs_8859_15,
+        },
+        C2RustUnnamed_16 {
+            codeset: b"ISO8859-15\0" as *const u8 as *const ::core::ffi::c_char,
+            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            charset: cs_8859_15,
+        },
+        C2RustUnnamed_16 {
+            codeset: b"utf-8\0" as *const u8 as *const ::core::ffi::c_char,
+            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            charset: cs_utf_8,
+        },
+        C2RustUnnamed_16 {
+            codeset: b"cp1252\0" as *const u8 as *const ::core::ffi::c_char,
+            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            charset: cs_cp1252,
+        },
+        C2RustUnnamed_16 {
+            codeset: b"Windows-1252\0" as *const u8 as *const ::core::ffi::c_char,
+            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            charset: cs_cp1252,
+        },
+        C2RustUnnamed_16 {
+            codeset: b"1252\0" as *const u8 as *const ::core::ffi::c_char,
+            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            charset: cs_cp1252,
+        },
+        C2RustUnnamed_16 {
+            codeset: b"BIG5\0" as *const u8 as *const ::core::ffi::c_char,
+            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            charset: cs_big5,
+        },
+        C2RustUnnamed_16 {
+            codeset: b"950\0" as *const u8 as *const ::core::ffi::c_char,
+            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            charset: cs_big5,
+        },
+        C2RustUnnamed_16 {
+            codeset: b"GB2312\0" as *const u8 as *const ::core::ffi::c_char,
+            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            charset: cs_gb2312,
+        },
+        C2RustUnnamed_16 {
+            codeset: b"936\0" as *const u8 as *const ::core::ffi::c_char,
+            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            charset: cs_gb2312,
+        },
+        C2RustUnnamed_16 {
+            codeset: b"BIG5-HKSCS\0" as *const u8 as *const ::core::ffi::c_char,
+            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            charset: cs_big5hkscs,
+        },
+        C2RustUnnamed_16 {
+            codeset: b"Shift_JIS\0" as *const u8 as *const ::core::ffi::c_char,
+            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            charset: cs_sjis,
+        },
+        C2RustUnnamed_16 {
+            codeset: b"SJIS\0" as *const u8 as *const ::core::ffi::c_char,
+            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            charset: cs_sjis,
+        },
+        C2RustUnnamed_16 {
+            codeset: b"932\0" as *const u8 as *const ::core::ffi::c_char,
+            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            charset: cs_sjis,
+        },
+        C2RustUnnamed_16 {
+            codeset: b"SJIS-win\0" as *const u8 as *const ::core::ffi::c_char,
+            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            charset: cs_sjis,
+        },
+        C2RustUnnamed_16 {
+            codeset: b"CP932\0" as *const u8 as *const ::core::ffi::c_char,
+            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            charset: cs_sjis,
+        },
+        C2RustUnnamed_16 {
+            codeset: b"EUCJP\0" as *const u8 as *const ::core::ffi::c_char,
+            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            charset: cs_eucjp,
+        },
+        C2RustUnnamed_16 {
+            codeset: b"EUC-JP\0" as *const u8 as *const ::core::ffi::c_char,
+            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            charset: cs_eucjp,
+        },
+        C2RustUnnamed_16 {
+            codeset: b"eucJP-win\0" as *const u8 as *const ::core::ffi::c_char,
+            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            charset: cs_eucjp,
+        },
+        C2RustUnnamed_16 {
+            codeset: b"KOI8-R\0" as *const u8 as *const ::core::ffi::c_char,
+            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            charset: cs_koi8r,
+        },
+        C2RustUnnamed_16 {
+            codeset: b"koi8-ru\0" as *const u8 as *const ::core::ffi::c_char,
+            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            charset: cs_koi8r,
+        },
+        C2RustUnnamed_16 {
+            codeset: b"koi8r\0" as *const u8 as *const ::core::ffi::c_char,
+            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            charset: cs_koi8r,
+        },
+        C2RustUnnamed_16 {
+            codeset: b"cp1251\0" as *const u8 as *const ::core::ffi::c_char,
+            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            charset: cs_cp1251,
+        },
+        C2RustUnnamed_16 {
+            codeset: b"Windows-1251\0" as *const u8 as *const ::core::ffi::c_char,
+            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            charset: cs_cp1251,
+        },
+        C2RustUnnamed_16 {
+            codeset: b"win-1251\0" as *const u8 as *const ::core::ffi::c_char,
+            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            charset: cs_cp1251,
+        },
+        C2RustUnnamed_16 {
+            codeset: b"iso8859-5\0" as *const u8 as *const ::core::ffi::c_char,
+            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            charset: cs_8859_5,
+        },
+        C2RustUnnamed_16 {
+            codeset: b"iso-8859-5\0" as *const u8 as *const ::core::ffi::c_char,
+            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            charset: cs_8859_5,
+        },
+        C2RustUnnamed_16 {
+            codeset: b"cp866\0" as *const u8 as *const ::core::ffi::c_char,
+            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            charset: cs_cp866,
+        },
+        C2RustUnnamed_16 {
+            codeset: b"866\0" as *const u8 as *const ::core::ffi::c_char,
+            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            charset: cs_cp866,
+        },
+        C2RustUnnamed_16 {
+            codeset: b"ibm866\0" as *const u8 as *const ::core::ffi::c_char,
+            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            charset: cs_cp866,
+        },
+        C2RustUnnamed_16 {
+            codeset: b"MacRoman\0" as *const u8 as *const ::core::ffi::c_char,
+            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            charset: cs_macroman,
+        },
+    ]);
 static enc_to_uni_s2_iso88591_00: enc_to_uni_stage2 = enc_to_uni_stage2 {
     uni_cp: [
         0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -88390,206 +88585,6 @@ pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_MM_MAX_LARGE_SIZE: size_t =
     ZEND_MM_CHUNK_SIZE.wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
 unsafe extern "C" fn run_static_initializers() {
-    charset_map = [
-        C2RustUnnamed_16 {
-            codeset: b"ISO-8859-1\0" as *const u8 as *const ::core::ffi::c_char,
-            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            charset: cs_8859_1,
-        },
-        C2RustUnnamed_16 {
-            codeset: b"ISO8859-1\0" as *const u8 as *const ::core::ffi::c_char,
-            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            charset: cs_8859_1,
-        },
-        C2RustUnnamed_16 {
-            codeset: b"ISO-8859-15\0" as *const u8 as *const ::core::ffi::c_char,
-            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            charset: cs_8859_15,
-        },
-        C2RustUnnamed_16 {
-            codeset: b"ISO8859-15\0" as *const u8 as *const ::core::ffi::c_char,
-            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            charset: cs_8859_15,
-        },
-        C2RustUnnamed_16 {
-            codeset: b"utf-8\0" as *const u8 as *const ::core::ffi::c_char,
-            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            charset: cs_utf_8,
-        },
-        C2RustUnnamed_16 {
-            codeset: b"cp1252\0" as *const u8 as *const ::core::ffi::c_char,
-            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            charset: cs_cp1252,
-        },
-        C2RustUnnamed_16 {
-            codeset: b"Windows-1252\0" as *const u8 as *const ::core::ffi::c_char,
-            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            charset: cs_cp1252,
-        },
-        C2RustUnnamed_16 {
-            codeset: b"1252\0" as *const u8 as *const ::core::ffi::c_char,
-            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            charset: cs_cp1252,
-        },
-        C2RustUnnamed_16 {
-            codeset: b"BIG5\0" as *const u8 as *const ::core::ffi::c_char,
-            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            charset: cs_big5,
-        },
-        C2RustUnnamed_16 {
-            codeset: b"950\0" as *const u8 as *const ::core::ffi::c_char,
-            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            charset: cs_big5,
-        },
-        C2RustUnnamed_16 {
-            codeset: b"GB2312\0" as *const u8 as *const ::core::ffi::c_char,
-            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            charset: cs_gb2312,
-        },
-        C2RustUnnamed_16 {
-            codeset: b"936\0" as *const u8 as *const ::core::ffi::c_char,
-            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            charset: cs_gb2312,
-        },
-        C2RustUnnamed_16 {
-            codeset: b"BIG5-HKSCS\0" as *const u8 as *const ::core::ffi::c_char,
-            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            charset: cs_big5hkscs,
-        },
-        C2RustUnnamed_16 {
-            codeset: b"Shift_JIS\0" as *const u8 as *const ::core::ffi::c_char,
-            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            charset: cs_sjis,
-        },
-        C2RustUnnamed_16 {
-            codeset: b"SJIS\0" as *const u8 as *const ::core::ffi::c_char,
-            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            charset: cs_sjis,
-        },
-        C2RustUnnamed_16 {
-            codeset: b"932\0" as *const u8 as *const ::core::ffi::c_char,
-            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            charset: cs_sjis,
-        },
-        C2RustUnnamed_16 {
-            codeset: b"SJIS-win\0" as *const u8 as *const ::core::ffi::c_char,
-            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            charset: cs_sjis,
-        },
-        C2RustUnnamed_16 {
-            codeset: b"CP932\0" as *const u8 as *const ::core::ffi::c_char,
-            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            charset: cs_sjis,
-        },
-        C2RustUnnamed_16 {
-            codeset: b"EUCJP\0" as *const u8 as *const ::core::ffi::c_char,
-            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            charset: cs_eucjp,
-        },
-        C2RustUnnamed_16 {
-            codeset: b"EUC-JP\0" as *const u8 as *const ::core::ffi::c_char,
-            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            charset: cs_eucjp,
-        },
-        C2RustUnnamed_16 {
-            codeset: b"eucJP-win\0" as *const u8 as *const ::core::ffi::c_char,
-            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            charset: cs_eucjp,
-        },
-        C2RustUnnamed_16 {
-            codeset: b"KOI8-R\0" as *const u8 as *const ::core::ffi::c_char,
-            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            charset: cs_koi8r,
-        },
-        C2RustUnnamed_16 {
-            codeset: b"koi8-ru\0" as *const u8 as *const ::core::ffi::c_char,
-            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            charset: cs_koi8r,
-        },
-        C2RustUnnamed_16 {
-            codeset: b"koi8r\0" as *const u8 as *const ::core::ffi::c_char,
-            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            charset: cs_koi8r,
-        },
-        C2RustUnnamed_16 {
-            codeset: b"cp1251\0" as *const u8 as *const ::core::ffi::c_char,
-            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            charset: cs_cp1251,
-        },
-        C2RustUnnamed_16 {
-            codeset: b"Windows-1251\0" as *const u8 as *const ::core::ffi::c_char,
-            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            charset: cs_cp1251,
-        },
-        C2RustUnnamed_16 {
-            codeset: b"win-1251\0" as *const u8 as *const ::core::ffi::c_char,
-            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            charset: cs_cp1251,
-        },
-        C2RustUnnamed_16 {
-            codeset: b"iso8859-5\0" as *const u8 as *const ::core::ffi::c_char,
-            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            charset: cs_8859_5,
-        },
-        C2RustUnnamed_16 {
-            codeset: b"iso-8859-5\0" as *const u8 as *const ::core::ffi::c_char,
-            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            charset: cs_8859_5,
-        },
-        C2RustUnnamed_16 {
-            codeset: b"cp866\0" as *const u8 as *const ::core::ffi::c_char,
-            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            charset: cs_cp866,
-        },
-        C2RustUnnamed_16 {
-            codeset: b"866\0" as *const u8 as *const ::core::ffi::c_char,
-            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            charset: cs_cp866,
-        },
-        C2RustUnnamed_16 {
-            codeset: b"ibm866\0" as *const u8 as *const ::core::ffi::c_char,
-            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            charset: cs_cp866,
-        },
-        C2RustUnnamed_16 {
-            codeset: b"MacRoman\0" as *const u8 as *const ::core::ffi::c_char,
-            codeset_len: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            charset: cs_macroman,
-        },
-    ];
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

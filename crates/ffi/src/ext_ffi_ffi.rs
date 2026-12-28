@@ -1122,10 +1122,47 @@ static mut names: [C2RustUnnamed_26; 20] = [C2RustUnnamed_26 {
     len: 0,
     name: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 20];
-static mut names_0: [C2RustUnnamed_28; 8] = [C2RustUnnamed_28 {
-    len: 0,
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 8];
+static names_0: php_zend_helpers::SyncStatic<[C2RustUnnamed_28; 8]> = php_zend_helpers::SyncStatic([
+        C2RustUnnamed_28 {
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            name: b"regparam\0" as *const u8 as *const ::core::ffi::c_char,
+        },
+        C2RustUnnamed_28 {
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            name: b"aligned\0" as *const u8 as *const ::core::ffi::c_char,
+        },
+        C2RustUnnamed_28 {
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            name: b"mode\0" as *const u8 as *const ::core::ffi::c_char,
+        },
+        C2RustUnnamed_28 {
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            name: b"nonnull\0" as *const u8 as *const ::core::ffi::c_char,
+        },
+        C2RustUnnamed_28 {
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            name: b"alloc_size\0" as *const u8 as *const ::core::ffi::c_char,
+        },
+        C2RustUnnamed_28 {
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            name: b"format\0" as *const u8 as *const ::core::ffi::c_char,
+        },
+        C2RustUnnamed_28 {
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            name: b"deprecated\0" as *const u8 as *const ::core::ffi::c_char,
+        },
+        C2RustUnnamed_28 {
+            len: 0 as size_t,
+            name: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+    ]);
 pub const RTLD_LAZY: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const RTLD_GLOBAL: ::core::ffi::c_int = 0x100 as ::core::ffi::c_int;
 pub const RTLD_DEFAULT: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
@@ -29586,47 +29623,6 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"warn_unused_result\0" as *const u8 as *const ::core::ffi::c_char,
         },
         C2RustUnnamed_26 {
-            len: 0 as size_t,
-            name: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-    ];
-    names_0 = [
-        C2RustUnnamed_28 {
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            name: b"regparam\0" as *const u8 as *const ::core::ffi::c_char,
-        },
-        C2RustUnnamed_28 {
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            name: b"aligned\0" as *const u8 as *const ::core::ffi::c_char,
-        },
-        C2RustUnnamed_28 {
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            name: b"mode\0" as *const u8 as *const ::core::ffi::c_char,
-        },
-        C2RustUnnamed_28 {
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            name: b"nonnull\0" as *const u8 as *const ::core::ffi::c_char,
-        },
-        C2RustUnnamed_28 {
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            name: b"alloc_size\0" as *const u8 as *const ::core::ffi::c_char,
-        },
-        C2RustUnnamed_28 {
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            name: b"format\0" as *const u8 as *const ::core::ffi::c_char,
-        },
-        C2RustUnnamed_28 {
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            name: b"deprecated\0" as *const u8 as *const ::core::ffi::c_char,
-        },
-        C2RustUnnamed_28 {
             len: 0 as size_t,
             name: ::core::ptr::null::<::core::ffi::c_char>(),
         },

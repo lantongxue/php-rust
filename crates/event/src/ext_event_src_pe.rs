@@ -759,60 +759,7 @@ unsafe extern "C" fn event_ssl_context_local_pk_prop_read(
     return retval;
 }
 #[no_mangle]
-pub static mut event_property_entries: [php_event_property_entry_t; 3] = [_php_event_property_entry_t {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    name_length: 0,
-    read_func: None,
-    write_func: None,
-    get_ptr_ptr_func: None,
-}; 3];
-#[no_mangle]
-pub static mut event_bevent_property_entries: [php_event_property_entry_t; 6] = [_php_event_property_entry_t {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    name_length: 0,
-    read_func: None,
-    write_func: None,
-    get_ptr_ptr_func: None,
-}; 6];
-#[no_mangle]
-pub static mut event_buffer_property_entries: [php_event_property_entry_t; 3] = [_php_event_property_entry_t {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    name_length: 0,
-    read_func: None,
-    write_func: None,
-    get_ptr_ptr_func: None,
-}; 3];
-#[no_mangle]
-pub static mut event_listener_property_entries: [php_event_property_entry_t; 2] = [_php_event_property_entry_t {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    name_length: 0,
-    read_func: None,
-    write_func: None,
-    get_ptr_ptr_func: None,
-}; 2];
-#[no_mangle]
-pub static mut event_ssl_context_property_entries: [php_event_property_entry_t; 3] = [_php_event_property_entry_t {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    name_length: 0,
-    read_func: None,
-    write_func: None,
-    get_ptr_ptr_func: None,
-}; 3];
-use php_zend_helpers::php_event_buffer_fetch_object;
-
-pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
-    ::core::ffi::c_void,
->();
-pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const ZEND_MM_CHUNK_SIZE: size_t = (2 as ::core::ffi::c_int
-    * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;
-pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int = 4 as ::core::ffi::c_int
-    * 1024 as ::core::ffi::c_int;
-pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
-    .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
-unsafe extern "C" fn run_static_initializers() {
-    event_property_entries = [
+pub static event_property_entries: php_zend_helpers::SyncStatic<[php_event_property_entry_t; 3]> = php_zend_helpers::SyncStatic([
         _php_event_property_entry_t {
             name: b"pending\0" as *const u8 as *const ::core::ffi::c_char,
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
@@ -848,8 +795,9 @@ unsafe extern "C" fn run_static_initializers() {
             write_func: None,
             get_ptr_ptr_func: None,
         },
-    ];
-    event_bevent_property_entries = [
+    ]);
+#[no_mangle]
+pub static event_bevent_property_entries: php_zend_helpers::SyncStatic<[php_event_property_entry_t; 6]> = php_zend_helpers::SyncStatic([
         _php_event_property_entry_t {
             name: b"priority\0" as *const u8 as *const ::core::ffi::c_char,
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
@@ -925,8 +873,9 @@ unsafe extern "C" fn run_static_initializers() {
             write_func: None,
             get_ptr_ptr_func: None,
         },
-    ];
-    event_buffer_property_entries = [
+    ]);
+#[no_mangle]
+pub static event_buffer_property_entries: php_zend_helpers::SyncStatic<[php_event_property_entry_t; 3]> = php_zend_helpers::SyncStatic([
         _php_event_property_entry_t {
             name: b"length\0" as *const u8 as *const ::core::ffi::c_char,
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
@@ -956,8 +905,9 @@ unsafe extern "C" fn run_static_initializers() {
             write_func: None,
             get_ptr_ptr_func: None,
         },
-    ];
-    event_listener_property_entries = [
+    ]);
+#[no_mangle]
+pub static event_listener_property_entries: php_zend_helpers::SyncStatic<[php_event_property_entry_t; 2]> = php_zend_helpers::SyncStatic([
         _php_event_property_entry_t {
             name: b"fd\0" as *const u8 as *const ::core::ffi::c_char,
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
@@ -976,8 +926,9 @@ unsafe extern "C" fn run_static_initializers() {
             write_func: None,
             get_ptr_ptr_func: None,
         },
-    ];
-    event_ssl_context_property_entries = [
+    ]);
+#[no_mangle]
+pub static event_ssl_context_property_entries: php_zend_helpers::SyncStatic<[php_event_property_entry_t; 3]> = php_zend_helpers::SyncStatic([
         _php_event_property_entry_t {
             name: b"local_cert\0" as *const u8 as *const ::core::ffi::c_char,
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
@@ -1013,7 +964,21 @@ unsafe extern "C" fn run_static_initializers() {
             write_func: None,
             get_ptr_ptr_func: None,
         },
-    ];
+    ]);
+use php_zend_helpers::php_event_buffer_fetch_object;
+
+pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
+    ::core::ffi::c_void,
+>();
+pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+pub const ZEND_MM_CHUNK_SIZE: size_t = (2 as ::core::ffi::c_int
+    * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;
+pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int = 4 as ::core::ffi::c_int
+    * 1024 as ::core::ffi::c_int;
+pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
+pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
+    .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
+unsafe extern "C" fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

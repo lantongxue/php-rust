@@ -2823,12 +2823,16 @@ unsafe extern "C" fn pdo_sqlite_handle_factory(
     return ret;
 }
 #[no_mangle]
-pub static mut pdo_sqlite_driver: pdo_driver_t = pdo_driver_t {
-    driver_name: ::core::ptr::null::<::core::ffi::c_char>(),
-    driver_name_len: 0,
-    api_version: 0,
-    db_handle_factory: None,
-};
+pub static pdo_sqlite_driver: php_zend_helpers::SyncStatic<pdo_driver_t> = php_zend_helpers::SyncStatic(pdo_driver_t {
+        driver_name: b"sqlite\0" as *const u8 as *const ::core::ffi::c_char,
+        driver_name_len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        api_version: PDO_DRIVER_API as zend_ulong,
+        db_handle_factory: Some(
+            pdo_sqlite_handle_factory
+               ,
+        ),
+    });
 static arginfo_class_PDO_SQLite_Ext_sqliteCreateFunction: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 5]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {
             name: 2 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
@@ -3457,16 +3461,6 @@ pub const ZEND_MM_MAX_LARGE_SIZE: size_t =
     ZEND_MM_CHUNK_SIZE.wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
 pub const __INT_MAX__: ::core::ffi::c_int = 2147483647 as ::core::ffi::c_int;
 unsafe extern "C" fn run_static_initializers() {
-    pdo_sqlite_driver = pdo_driver_t {
-        driver_name: b"sqlite\0" as *const u8 as *const ::core::ffi::c_char,
-        driver_name_len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        api_version: PDO_DRIVER_API as zend_ulong,
-        db_handle_factory: Some(
-            pdo_sqlite_handle_factory
-               ,
-        ),
-    };
     class_PDO_SQLite_Ext_methods = [
         _zend_function_entry {
             fname: b"sqliteCreateFunction\0" as *const u8 as *const ::core::ffi::c_char,

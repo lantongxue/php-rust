@@ -7018,12 +7018,115 @@ unsafe extern "C" fn free_php_snmp_properties(mut el: *mut zval) {
     };
 }
 #[no_mangle]
-pub static mut php_snmp_property_entries: [php_snmp_prop_handler; 9] = [_ptp_snmp_prop_handler {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    name_length: 0,
-    read_func: None,
-    write_func: None,
-}; 9];
+pub static php_snmp_property_entries: php_zend_helpers::SyncStatic<[php_snmp_prop_handler; 9]> = php_zend_helpers::SyncStatic([
+        _ptp_snmp_prop_handler {
+            name: b"info\0" as *const u8 as *const ::core::ffi::c_char,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            read_func: Some(
+                php_snmp_read_info
+                   ,
+            ),
+            write_func: None,
+        },
+        _ptp_snmp_prop_handler {
+            name: b"max_oids\0" as *const u8 as *const ::core::ffi::c_char,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            read_func: Some(
+                php_snmp_read_max_oids
+                   ,
+            ),
+            write_func: Some(
+                php_snmp_write_max_oids
+                   ,
+            ),
+        },
+        _ptp_snmp_prop_handler {
+            name: b"valueretrieval\0" as *const u8 as *const ::core::ffi::c_char,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            read_func: Some(
+                php_snmp_read_valueretrieval
+                   ,
+            ),
+            write_func: Some(
+                php_snmp_write_valueretrieval
+                   ,
+            ),
+        },
+        _ptp_snmp_prop_handler {
+            name: b"quick_print\0" as *const u8 as *const ::core::ffi::c_char,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            read_func: Some(
+                php_snmp_read_quick_print
+                   ,
+            ),
+            write_func: Some(
+                php_snmp_write_quick_print
+                   ,
+            ),
+        },
+        _ptp_snmp_prop_handler {
+            name: b"enum_print\0" as *const u8 as *const ::core::ffi::c_char,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            read_func: Some(
+                php_snmp_read_enum_print
+                   ,
+            ),
+            write_func: Some(
+                php_snmp_write_enum_print
+                   ,
+            ),
+        },
+        _ptp_snmp_prop_handler {
+            name: b"oid_output_format\0" as *const u8 as *const ::core::ffi::c_char,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            read_func: Some(
+                php_snmp_read_oid_output_format
+                   ,
+            ),
+            write_func: Some(
+                php_snmp_write_oid_output_format
+                   ,
+            ),
+        },
+        _ptp_snmp_prop_handler {
+            name: b"oid_increasing_check\0" as *const u8 as *const ::core::ffi::c_char,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            read_func: Some(
+                php_snmp_read_oid_increasing_check
+                   ,
+            ),
+            write_func: Some(
+                php_snmp_write_oid_increasing_check
+                   ,
+            ),
+        },
+        _ptp_snmp_prop_handler {
+            name: b"exceptions_enabled\0" as *const u8 as *const ::core::ffi::c_char,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            read_func: Some(
+                php_snmp_read_exceptions_enabled
+                   ,
+            ),
+            write_func: Some(
+                php_snmp_write_exceptions_enabled
+                   ,
+            ),
+        },
+        _ptp_snmp_prop_handler {
+            name: ::core::ptr::null::<::core::ffi::c_char>(),
+            name_length: 0 as size_t,
+            read_func: None,
+            write_func: None,
+        },
+    ]);
 #[no_mangle]
 pub unsafe extern "C" fn zm_startup_snmp(
     mut type_0: ::core::ffi::c_int,
@@ -12519,115 +12622,6 @@ pub const __SHRT_MAX__: ::core::ffi::c_int = 32767 as ::core::ffi::c_int;
 pub const __INT_MAX__: ::core::ffi::c_int = 2147483647 as ::core::ffi::c_int;
 pub const __LONG_MAX__: ::core::ffi::c_long = 9223372036854775807 as ::core::ffi::c_long;
 unsafe extern "C" fn run_static_initializers() {
-    php_snmp_property_entries = [
-        _ptp_snmp_prop_handler {
-            name: b"info\0" as *const u8 as *const ::core::ffi::c_char,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            read_func: Some(
-                php_snmp_read_info
-                   ,
-            ),
-            write_func: None,
-        },
-        _ptp_snmp_prop_handler {
-            name: b"max_oids\0" as *const u8 as *const ::core::ffi::c_char,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            read_func: Some(
-                php_snmp_read_max_oids
-                   ,
-            ),
-            write_func: Some(
-                php_snmp_write_max_oids
-                   ,
-            ),
-        },
-        _ptp_snmp_prop_handler {
-            name: b"valueretrieval\0" as *const u8 as *const ::core::ffi::c_char,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            read_func: Some(
-                php_snmp_read_valueretrieval
-                   ,
-            ),
-            write_func: Some(
-                php_snmp_write_valueretrieval
-                   ,
-            ),
-        },
-        _ptp_snmp_prop_handler {
-            name: b"quick_print\0" as *const u8 as *const ::core::ffi::c_char,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            read_func: Some(
-                php_snmp_read_quick_print
-                   ,
-            ),
-            write_func: Some(
-                php_snmp_write_quick_print
-                   ,
-            ),
-        },
-        _ptp_snmp_prop_handler {
-            name: b"enum_print\0" as *const u8 as *const ::core::ffi::c_char,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            read_func: Some(
-                php_snmp_read_enum_print
-                   ,
-            ),
-            write_func: Some(
-                php_snmp_write_enum_print
-                   ,
-            ),
-        },
-        _ptp_snmp_prop_handler {
-            name: b"oid_output_format\0" as *const u8 as *const ::core::ffi::c_char,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            read_func: Some(
-                php_snmp_read_oid_output_format
-                   ,
-            ),
-            write_func: Some(
-                php_snmp_write_oid_output_format
-                   ,
-            ),
-        },
-        _ptp_snmp_prop_handler {
-            name: b"oid_increasing_check\0" as *const u8 as *const ::core::ffi::c_char,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            read_func: Some(
-                php_snmp_read_oid_increasing_check
-                   ,
-            ),
-            write_func: Some(
-                php_snmp_write_oid_increasing_check
-                   ,
-            ),
-        },
-        _ptp_snmp_prop_handler {
-            name: b"exceptions_enabled\0" as *const u8 as *const ::core::ffi::c_char,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            read_func: Some(
-                php_snmp_read_exceptions_enabled
-                   ,
-            ),
-            write_func: Some(
-                php_snmp_write_exceptions_enabled
-                   ,
-            ),
-        },
-        _ptp_snmp_prop_handler {
-            name: ::core::ptr::null::<::core::ffi::c_char>(),
-            name_length: 0 as size_t,
-            read_func: None,
-            write_func: None,
-        },
-    ];
     class_SNMP_methods = [
         _zend_function_entry {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,

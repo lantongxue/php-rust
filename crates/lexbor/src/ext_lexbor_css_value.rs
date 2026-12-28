@@ -696,10 +696,11 @@ pub const LXB_CSS_COLOR_ANTIQUEWHITE: C2RustUnnamed_7 = 53;
 pub const LXB_CSS_COLOR_ALICEBLUE: C2RustUnnamed_7 = 52;
 pub const LXB_CSS_COLOR_TRANSPARENT: C2RustUnnamed_7 = 50;
 pub const LXB_CSS_COLOR_CURRENTCOLOR: C2RustUnnamed_7 = 49;
-static mut str_per: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
-    length: 0,
-};
+static str_per: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b"%\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
 static mut str_lch: lexbor_str_t = lexbor_str_t {
     data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
     length: 0,
@@ -5726,22 +5727,26 @@ static mut lxb_css_value_shs: [lexbor_shs_entry_t; 373] = {
         },
     ]
 };
-static mut lxb_css_value_str_ws: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
-    length: 0,
-};
-static mut lxb_str_comma: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
-    length: 0,
-};
-static mut lxb_str_alpha: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
-    length: 0,
-};
-static mut lxb_str_rp: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
-    length: 0,
-};
+static lxb_css_value_str_ws: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b" \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
+static lxb_str_comma: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b", \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
+static lxb_str_alpha: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b" / \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
+static lxb_str_rp: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b")\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
 #[no_mangle]
 pub unsafe extern "C" fn lxb_css_value_by_id(
     mut id: uintptr_t,
@@ -6178,9 +6183,9 @@ unsafe fn lxb_css_value_color_rgb_sr(
         }
     }
     sep = if php_zend_type_core::value_is_nonzero((*rgb).old as ::core::ffi::c_int) {
-        &raw const lxb_str_comma
+        &raw const lxb_str_comma.0
     } else {
-        &raw const lxb_css_value_str_ws
+        &raw const lxb_css_value_str_ws.0
     };
     status = lxb_css_value_number_percentage_sr(&raw const (*rgb).r, cb, ctx);
     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
@@ -6211,9 +6216,9 @@ unsafe fn lxb_css_value_color_rgb_sr(
             )(lxb_str_rp.data, lxb_str_rp.length, ctx);
     }
     sep = if php_zend_type_core::value_is_nonzero((*rgb).old as ::core::ffi::c_int) {
-        &raw const lxb_str_comma
+        &raw const lxb_str_comma.0
     } else {
-        &raw const lxb_str_alpha
+        &raw const lxb_str_alpha.0
     };
     status = cb.expect("non-null function pointer")((*sep).data, (*sep).length, ctx);
     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
@@ -6255,9 +6260,9 @@ unsafe fn lxb_css_value_color_hsl_sr(
         return status;
     }
     sep = if php_zend_type_core::value_is_nonzero((*hsl).old as ::core::ffi::c_int) {
-        &raw const lxb_str_comma
+        &raw const lxb_str_comma.0
     } else {
-        &raw const lxb_css_value_str_ws
+        &raw const lxb_css_value_str_ws.0
     };
     status = lxb_css_value_hue_sr(&raw const (*hsl).h, cb, ctx);
     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
@@ -6288,9 +6293,9 @@ unsafe fn lxb_css_value_color_hsl_sr(
             )(lxb_str_rp.data, lxb_str_rp.length, ctx);
     }
     sep = if php_zend_type_core::value_is_nonzero((*hsl).old as ::core::ffi::c_int) {
-        &raw const lxb_str_comma
+        &raw const lxb_str_comma.0
     } else {
-        &raw const lxb_str_alpha
+        &raw const lxb_str_alpha.0
     };
     status = cb.expect("non-null function pointer")((*sep).data, (*sep).length, ctx);
     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
@@ -6491,11 +6496,6 @@ pub unsafe extern "C" fn lxb_css_value_color_serialize(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 unsafe extern "C" fn run_static_initializers() {
-    str_per = lexbor_str_t {
-        data: b"%\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
     str_lch = lexbor_str_t {
         data: b"lch(\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
         length: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
@@ -6504,21 +6504,6 @@ unsafe extern "C" fn run_static_initializers() {
     str_oklch = lexbor_str_t {
         data: b"oklch(\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
         length: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
-    lxb_str_rp = lexbor_str_t {
-        data: b")\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
-    lxb_str_alpha = lexbor_str_t {
-        data: b" / \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
-    lxb_css_value_str_ws = lexbor_str_t {
-        data: b" \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
             .wrapping_sub(1 as size_t),
     };
     str_lab = lexbor_str_t {
@@ -6544,11 +6529,6 @@ unsafe extern "C" fn run_static_initializers() {
     str_hwb = lexbor_str_t {
         data: b"hwb(\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
         length: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
-    lxb_str_comma = lexbor_str_t {
-        data: b", \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
             .wrapping_sub(1 as size_t),
     };
     str_rgb = lexbor_str_t {

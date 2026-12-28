@@ -16,54 +16,7 @@ pub struct lexbor_diyfp_cpe_t {
 pub const LEXBOR_DECIMAL_EXPONENT_OFF: ::core::ffi::c_int = 348 as ::core::ffi::c_int;
 pub const LEXBOR_DECIMAL_EXPONENT_MIN: ::core::ffi::c_int = -(348 as ::core::ffi::c_int);
 pub const LEXBOR_DECIMAL_EXPONENT_DIST: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
-static mut lexbor_cached_powers: [lexbor_diyfp_cpe_t; 87] = [lexbor_diyfp_cpe_t {
-    significand: 0,
-    bin_exp: 0,
-    dec_exp: 0,
-}; 87];
-pub const LEXBOR_DIYFP_D_1_LOG2_10: ::core::ffi::c_double = 0.30102999566398114f64;
-#[no_mangle]
-pub unsafe extern "C" fn lexbor_cached_power_dec(
-    mut exp: ::core::ffi::c_int,
-    mut dec_exp: *mut ::core::ffi::c_int,
-) -> lexbor_diyfp_t {
-    let mut index: ::core::ffi::c_uint = 0;
-    let mut cp: *const lexbor_diyfp_cpe_t = ::core::ptr::null::<lexbor_diyfp_cpe_t>();
-    index = ((exp + LEXBOR_DECIMAL_EXPONENT_OFF) / LEXBOR_DECIMAL_EXPONENT_DIST)
-        as ::core::ffi::c_uint;
-    cp = (&raw const lexbor_cached_powers as *const lexbor_diyfp_cpe_t)
-        .offset(index as isize) as *const lexbor_diyfp_cpe_t;
-    *dec_exp = (*cp).dec_exp as ::core::ffi::c_int;
-    return lexbor_diyfp_t {
-        significand: (*cp).significand,
-        exp: (*cp).bin_exp as ::core::ffi::c_int,
-    };
-}
-#[no_mangle]
-pub unsafe extern "C" fn lexbor_cached_power_bin(
-    mut exp: ::core::ffi::c_int,
-    mut dec_exp: *mut ::core::ffi::c_int,
-) -> lexbor_diyfp_t {
-    let mut k: ::core::ffi::c_int = 0;
-    let mut index: ::core::ffi::c_uint = 0;
-    let mut cp: *const lexbor_diyfp_cpe_t = ::core::ptr::null::<lexbor_diyfp_cpe_t>();
-    k = ceil(
-        (-(61 as ::core::ffi::c_int) - exp) as ::core::ffi::c_double
-            * LEXBOR_DIYFP_D_1_LOG2_10,
-    ) as ::core::ffi::c_int + LEXBOR_DECIMAL_EXPONENT_OFF - 1 as ::core::ffi::c_int;
-    index = ((k >> 3 as ::core::ffi::c_int) as ::core::ffi::c_uint)
-        .wrapping_add(1 as ::core::ffi::c_uint);
-    cp = (&raw const lexbor_cached_powers as *const lexbor_diyfp_cpe_t)
-        .offset(index as isize) as *const lexbor_diyfp_cpe_t;
-    *dec_exp = -(LEXBOR_DECIMAL_EXPONENT_MIN
-        + (index << 3 as ::core::ffi::c_int) as ::core::ffi::c_int);
-    return lexbor_diyfp_t {
-        significand: (*cp).significand,
-        exp: (*cp).bin_exp as ::core::ffi::c_int,
-    };
-}
-unsafe extern "C" fn run_static_initializers() {
-    lexbor_cached_powers = [
+static lexbor_cached_powers: php_zend_helpers::SyncStatic<[lexbor_diyfp_cpe_t; 87]> = php_zend_helpers::SyncStatic([
         lexbor_diyfp_cpe_t {
             significand: ((0xfa8fd5a0 as ::core::ffi::c_uint as uint64_t)
                 << 32 as ::core::ffi::c_int)
@@ -673,7 +626,49 @@ unsafe extern "C" fn run_static_initializers() {
             bin_exp: 1066 as int16_t,
             dec_exp: 340 as int16_t,
         },
-    ];
+    ]);
+pub const LEXBOR_DIYFP_D_1_LOG2_10: ::core::ffi::c_double = 0.30102999566398114f64;
+#[no_mangle]
+pub unsafe extern "C" fn lexbor_cached_power_dec(
+    mut exp: ::core::ffi::c_int,
+    mut dec_exp: *mut ::core::ffi::c_int,
+) -> lexbor_diyfp_t {
+    let mut index: ::core::ffi::c_uint = 0;
+    let mut cp: *const lexbor_diyfp_cpe_t = ::core::ptr::null::<lexbor_diyfp_cpe_t>();
+    index = ((exp + LEXBOR_DECIMAL_EXPONENT_OFF) / LEXBOR_DECIMAL_EXPONENT_DIST)
+        as ::core::ffi::c_uint;
+    cp = (&raw const lexbor_cached_powers.0 as *const lexbor_diyfp_cpe_t)
+        .offset(index as isize) as *const lexbor_diyfp_cpe_t;
+    *dec_exp = (*cp).dec_exp as ::core::ffi::c_int;
+    return lexbor_diyfp_t {
+        significand: (*cp).significand,
+        exp: (*cp).bin_exp as ::core::ffi::c_int,
+    };
+}
+#[no_mangle]
+pub unsafe extern "C" fn lexbor_cached_power_bin(
+    mut exp: ::core::ffi::c_int,
+    mut dec_exp: *mut ::core::ffi::c_int,
+) -> lexbor_diyfp_t {
+    let mut k: ::core::ffi::c_int = 0;
+    let mut index: ::core::ffi::c_uint = 0;
+    let mut cp: *const lexbor_diyfp_cpe_t = ::core::ptr::null::<lexbor_diyfp_cpe_t>();
+    k = ceil(
+        (-(61 as ::core::ffi::c_int) - exp) as ::core::ffi::c_double
+            * LEXBOR_DIYFP_D_1_LOG2_10,
+    ) as ::core::ffi::c_int + LEXBOR_DECIMAL_EXPONENT_OFF - 1 as ::core::ffi::c_int;
+    index = ((k >> 3 as ::core::ffi::c_int) as ::core::ffi::c_uint)
+        .wrapping_add(1 as ::core::ffi::c_uint);
+    cp = (&raw const lexbor_cached_powers.0 as *const lexbor_diyfp_cpe_t)
+        .offset(index as isize) as *const lexbor_diyfp_cpe_t;
+    *dec_exp = -(LEXBOR_DECIMAL_EXPONENT_MIN
+        + (index << 3 as ::core::ffi::c_int) as ::core::ffi::c_int);
+    return lexbor_diyfp_t {
+        significand: (*cp).significand,
+        exp: (*cp).bin_exp as ::core::ffi::c_int,
+    };
+}
+unsafe extern "C" fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

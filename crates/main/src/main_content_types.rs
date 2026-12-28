@@ -279,12 +279,34 @@ pub type sapi_request_parse_body_context = php_zend_layout::SapiRequestParseBody
 pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V5;
 pub type _sapi_globals_struct = php_zend_layout::SapiGlobals<sapi_request_info, sapi_headers_struct, zend_stat_t, HashTable, zval, zend_fcall_info_cache, sapi_request_parse_body_context>;
 pub type sapi_globals_struct = _sapi_globals_struct;
-static mut php_post_entries: [sapi_post_entry; 3] = [_sapi_post_entry {
-    content_type: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-    content_type_len: 0,
-    post_reader: None,
-    post_handler: None,
-}; 3];
+static php_post_entries: php_zend_helpers::SyncStatic<[sapi_post_entry; 3]> = php_zend_helpers::SyncStatic([
+        _sapi_post_entry {
+            content_type: DEFAULT_POST_CONTENT_TYPE.as_ptr() as *mut ::core::ffi::c_char,
+            content_type_len: (::core::mem::size_of::<[::core::ffi::c_char; 34]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            post_reader: Some(sapi_read_standard_form_data),
+            post_handler: Some(
+                php_std_post_handler
+                   ,
+            ),
+        },
+        _sapi_post_entry {
+            content_type: MULTIPART_CONTENT_TYPE.as_ptr() as *mut ::core::ffi::c_char,
+            content_type_len: (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            post_reader: None,
+            post_handler: Some(
+                rfc1867_post_handler
+                   ,
+            ),
+        },
+        _sapi_post_entry {
+            content_type: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            content_type_len: 0 as uint32_t,
+            post_reader: None,
+            post_handler: None,
+        },
+    ]);
 #[no_mangle]
 pub unsafe extern "C" fn php_default_post_reader() {
     if strcmp(
@@ -317,41 +339,13 @@ pub unsafe extern "C" fn php_startup_sapi_content_types() -> ::core::ffi::c_int 
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_setup_sapi_content_types() -> ::core::ffi::c_int {
-    sapi_register_post_entries(&raw const php_post_entries as *const sapi_post_entry);
+    sapi_register_post_entries(&raw const php_post_entries.0 as *const sapi_post_entry);
     return SUCCESS as ::core::ffi::c_int;
 }
 pub const MULTIPART_CONTENT_TYPE: [::core::ffi::c_char; 20] = { const __S: &[u8; 20] = b"multipart/form-data\0"; let mut __a = [0 as ::core::ffi::c_char; 20]; let mut __i = 0usize; while __i < 20 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const DEFAULT_POST_CONTENT_TYPE: [::core::ffi::c_char; 34] = { const __S: &[u8; 34] = b"application/x-www-form-urlencoded\0"; let mut __a = [0 as ::core::ffi::c_char; 34]; let mut __i = 0usize; while __i < 34 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 unsafe extern "C" fn run_static_initializers() {
-    php_post_entries = [
-        _sapi_post_entry {
-            content_type: DEFAULT_POST_CONTENT_TYPE.as_ptr() as *mut ::core::ffi::c_char,
-            content_type_len: (::core::mem::size_of::<[::core::ffi::c_char; 34]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            post_reader: Some(sapi_read_standard_form_data),
-            post_handler: Some(
-                php_std_post_handler
-                   ,
-            ),
-        },
-        _sapi_post_entry {
-            content_type: MULTIPART_CONTENT_TYPE.as_ptr() as *mut ::core::ffi::c_char,
-            content_type_len: (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            post_reader: None,
-            post_handler: Some(
-                rfc1867_post_handler
-                   ,
-            ),
-        },
-        _sapi_post_entry {
-            content_type: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            content_type_len: 0 as uint32_t,
-            post_reader: None,
-            post_handler: None,
-        },
-    ];
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

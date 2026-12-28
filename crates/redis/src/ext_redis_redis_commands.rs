@@ -1010,10 +1010,28 @@ pub const REDIS_LMOVEM_COUNT_NONE: redisLmovemCountType = 0;
 pub type php_socket_t = ::core::ffi::c_int;
 pub type php_netstream_data_t = _php_netstream_data_t;
 pub type _php_netstream_data_t = php_zend_layout::PhpNetstreamData<php_socket_t, timeval>;
-static mut keywords: [C2RustUnnamed_23; 4] = [C2RustUnnamed_23 {
-    str_0: ::core::ptr::null::<::core::ffi::c_char>(),
-    len: 0,
-}; 4];
+static keywords: php_zend_helpers::SyncStatic<[C2RustUnnamed_23; 4]> = php_zend_helpers::SyncStatic([
+        C2RustUnnamed_23 {
+            str_0: b"SCAN\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        C2RustUnnamed_23 {
+            str_0: b"SSCAN\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        C2RustUnnamed_23 {
+            str_0: b"HSCAN\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        C2RustUnnamed_23 {
+            str_0: b"ZSCAN\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+    ]);
 use php_zend_helpers::atol;
 
 pub const INT64_MAX: i64 = i64::MAX;
@@ -34975,28 +34993,6 @@ pub const SOL_SOCKET: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const SO_KEEPALIVE: ::core::ffi::c_int = 9 as ::core::ffi::c_int;
 pub const __INT_MAX__: ::core::ffi::c_int = 2147483647 as ::core::ffi::c_int;
 unsafe extern "C" fn run_static_initializers() {
-    keywords = [
-        C2RustUnnamed_23 {
-            str_0: b"SCAN\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        C2RustUnnamed_23 {
-            str_0: b"SSCAN\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        C2RustUnnamed_23 {
-            str_0: b"HSCAN\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        C2RustUnnamed_23 {
-            str_0: b"ZSCAN\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-    ];
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

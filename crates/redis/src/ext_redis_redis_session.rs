@@ -816,12 +816,26 @@ unsafe extern "C" fn redis_cmd_free(mut cmd: *mut RedisCmd) {
 }
 
 pub const CLUSTER_SESSION_PREFIX: [::core::ffi::c_char; 26] = { const __S: &[u8; 26] = b"PHPREDIS_CLUSTER_SESSION:\0"; let mut __a = [0 as ::core::ffi::c_char; 26]; let mut __i = 0usize; while __i < 26 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-static mut lua_cmd: [evalCmd; 2] = [evalCmd {
-    kw: ::core::ptr::null::<::core::ffi::c_char>(),
-    kw_len: 0,
-    str_0: ::core::ptr::null::<::core::ffi::c_char>(),
-    len: 0,
-}; 2];
+static lua_cmd: php_zend_helpers::SyncStatic<[evalCmd; 2]> = php_zend_helpers::SyncStatic([
+        evalCmd {
+            kw: b"EVALSHA\0" as *const u8 as *const ::core::ffi::c_char,
+            kw_len: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            str_0: b"b70c2384248f88e6b75b9f89241a180f856ad852\0" as *const u8
+                as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 41]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        evalCmd {
+            kw: b"EVAL\0" as *const u8 as *const ::core::ffi::c_char,
+            kw_len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            str_0: b"if redis.call(\"get\",KEYS[1]) == ARGV[1] then return redis.call(\"del\",KEYS[1]) else return 0 end\0"
+                as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 96]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+    ]);
 #[inline]
 unsafe fn is_redis_ok(
     mut str: *const ::core::ffi::c_char,
@@ -3470,26 +3484,6 @@ pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
 pub const __INT_MAX__: ::core::ffi::c_int = 2147483647 as ::core::ffi::c_int;
 pub const HOST_NAME_MAX: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
 unsafe extern "C" fn run_static_initializers() {
-    lua_cmd = [
-        evalCmd {
-            kw: b"EVALSHA\0" as *const u8 as *const ::core::ffi::c_char,
-            kw_len: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            str_0: b"b70c2384248f88e6b75b9f89241a180f856ad852\0" as *const u8
-                as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 41]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        evalCmd {
-            kw: b"EVAL\0" as *const u8 as *const ::core::ffi::c_char,
-            kw_len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            str_0: b"if redis.call(\"get\",KEYS[1]) == ARGV[1] then return redis.call(\"del\",KEYS[1]) else return 0 end\0"
-                as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 96]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-    ];
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

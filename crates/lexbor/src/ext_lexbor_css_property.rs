@@ -2180,74 +2180,91 @@ pub type lxb_css_property_min_height_t = lxb_css_value_length_percentage_t;
 pub type lxb_css_property_max_width_t = lxb_css_value_length_percentage_t;
 pub type lxb_css_property_max_height_t = lxb_css_value_length_percentage_t;
 pub type lexbor_shs_entry_t = php_lexbor_layout::LexborShsEntry;
-static mut str_ws: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
-    length: 0,
-};
-static mut str_ws_0: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
-    length: 0,
-};
-static mut str_ws_1: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
-    length: 0,
-};
-static mut str_ws_2: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
-    length: 0,
-};
-static mut str_ws_3: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
-    length: 0,
-};
-static mut str_ws_4: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
-    length: 0,
-};
-static mut str_ws_5: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
-    length: 0,
-};
-static mut str_ws_6: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
-    length: 0,
-};
-static mut str_ws_7: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
-    length: 0,
-};
-static mut str_comma: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
-    length: 0,
-};
-static mut str_o: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
-    length: 0,
-};
-static mut str_cm: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
-    length: 0,
-};
-static mut str_c: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
-    length: 0,
-};
-static mut str_ws_8: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
-    length: 0,
-};
-static mut str_ws_9: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
-    length: 0,
-};
-static mut str_ws_10: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
-    length: 0,
-};
-static mut str_ws_11: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
-    length: 0,
-};
+static str_ws: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b" \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
+static str_ws_0: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b" \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
+static str_ws_1: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b" \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
+static str_ws_2: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b" \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
+static str_ws_3: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b" \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
+static str_ws_4: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b" \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
+static str_ws_5: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b" \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
+static str_ws_6: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b" \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
+static str_ws_7: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b" \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
+static str_comma: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b", \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
+static str_o: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b"(\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
+static str_cm: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b", \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
+static str_c: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b")\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
+static str_ws_8: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b" \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
+static str_ws_9: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b" \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
+static str_ws_10: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b" \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
+static str_ws_11: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b" \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
@@ -10727,91 +10744,6 @@ unsafe extern "C" fn run_static_initializers() {
             next: 0 as size_t,
         },
     ];
-    str_ws = lexbor_str_t {
-        data: b" \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
-    str_ws_0 = lexbor_str_t {
-        data: b" \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
-    str_ws_1 = lexbor_str_t {
-        data: b" \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
-    str_ws_2 = lexbor_str_t {
-        data: b" \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
-    str_ws_3 = lexbor_str_t {
-        data: b" \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
-    str_ws_4 = lexbor_str_t {
-        data: b" \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
-    str_ws_5 = lexbor_str_t {
-        data: b" \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
-    str_ws_6 = lexbor_str_t {
-        data: b" \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
-    str_ws_7 = lexbor_str_t {
-        data: b" \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
-    str_comma = lexbor_str_t {
-        data: b", \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
-    str_o = lexbor_str_t {
-        data: b"(\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
-    str_cm = lexbor_str_t {
-        data: b", \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
-    str_c = lexbor_str_t {
-        data: b")\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
-    str_ws_8 = lexbor_str_t {
-        data: b" \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
-    str_ws_9 = lexbor_str_t {
-        data: b" \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
-    str_ws_10 = lexbor_str_t {
-        data: b" \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
-    str_ws_11 = lexbor_str_t {
-        data: b" \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

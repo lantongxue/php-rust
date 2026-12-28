@@ -340,10 +340,12 @@ unsafe extern "C" fn lxb_css_parser_token_end(
     (*parser).token_end.offset = offset as uintptr_t;
     return &raw mut (*parser).token_end;
 }
-static mut lxb_css_err_rc: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
-    length: 0,
-};
+static lxb_css_err_rc: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b"Unexpected token in qualified rule: RC_BRACKET\0" as *const u8
+            as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 47]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
 #[inline]
 unsafe fn lxb_css_syntax_parser_failed(
     mut parser: *mut lxb_css_parser_t,
@@ -1126,7 +1128,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_at_rule(
                         (*parser).log,
                         LXB_CSS_LOG_SYNTAX_ERROR,
                         b"%S\0" as *const u8 as *const ::core::ffi::c_char,
-                        &raw const lxb_css_err_rc,
+                        &raw const lxb_css_err_rc.0,
                     );
                     if php_zend_type_core::ptr_is_absent(msg.is_null()) {
                         return lxb_css_syntax_parser_failed(
@@ -1318,7 +1320,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                                 (*parser).log,
                                 LXB_CSS_LOG_SYNTAX_ERROR,
                                 b"%S\0" as *const u8 as *const ::core::ffi::c_char,
-                                &raw const lxb_css_err_rc,
+                                &raw const lxb_css_err_rc.0,
                             );
                             if php_zend_type_core::ptr_is_absent(msg.is_null()) {
                                 return lxb_css_syntax_parser_failed(
@@ -1421,7 +1423,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                                 (*parser).log,
                                 LXB_CSS_LOG_SYNTAX_ERROR,
                                 b"%S\0" as *const u8 as *const ::core::ffi::c_char,
-                                &raw const lxb_css_err_rc,
+                                &raw const lxb_css_err_rc.0,
                             );
                             if php_zend_type_core::ptr_is_absent(msg.is_null()) {
                                 return lxb_css_syntax_parser_failed(
@@ -1524,7 +1526,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                                 (*parser).log,
                                 LXB_CSS_LOG_SYNTAX_ERROR,
                                 b"%S\0" as *const u8 as *const ::core::ffi::c_char,
-                                &raw const lxb_css_err_rc,
+                                &raw const lxb_css_err_rc.0,
                             );
                             if php_zend_type_core::ptr_is_absent(msg.is_null()) {
                                 return lxb_css_syntax_parser_failed(
@@ -1627,7 +1629,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                                 (*parser).log,
                                 LXB_CSS_LOG_SYNTAX_ERROR,
                                 b"%S\0" as *const u8 as *const ::core::ffi::c_char,
-                                &raw const lxb_css_err_rc,
+                                &raw const lxb_css_err_rc.0,
                             );
                             if php_zend_type_core::ptr_is_absent(msg.is_null()) {
                                 return lxb_css_syntax_parser_failed(
@@ -1730,7 +1732,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                                 (*parser).log,
                                 LXB_CSS_LOG_SYNTAX_ERROR,
                                 b"%S\0" as *const u8 as *const ::core::ffi::c_char,
-                                &raw const lxb_css_err_rc,
+                                &raw const lxb_css_err_rc.0,
                             );
                             if php_zend_type_core::ptr_is_absent(msg.is_null()) {
                                 return lxb_css_syntax_parser_failed(
@@ -1834,7 +1836,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                                 (*parser).log,
                                 LXB_CSS_LOG_SYNTAX_ERROR,
                                 b"%S\0" as *const u8 as *const ::core::ffi::c_char,
-                                &raw const lxb_css_err_rc,
+                                &raw const lxb_css_err_rc.0,
                             );
                             if php_zend_type_core::ptr_is_absent(msg.is_null()) {
                                 return lxb_css_syntax_parser_failed(
@@ -3941,12 +3943,6 @@ pub unsafe extern "C" fn lxb_css_syntax_parser_end_consume_token(
     return lxb_css_syntax_parser_call_back(parser, token);
 }
 unsafe extern "C" fn run_static_initializers() {
-    lxb_css_err_rc = lexbor_str_t {
-        data: b"Unexpected token in qualified rule: RC_BRACKET\0" as *const u8
-            as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 47]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

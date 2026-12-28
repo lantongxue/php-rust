@@ -504,13 +504,176 @@ pub const REDIS_MB_HDR: [::core::ffi::c_char; 14] = { const __S: &[u8; 14] = b"P
 pub const REDIS_MB_HDR_LEN: usize = (::core::mem::size_of::<[::core::ffi::c_char; 14]>()
     as usize)
     .wrapping_sub(1 as usize);
-static mut bulk_header: [RespHeader; 33] = [RespHeader {
-    str_0: ::core::ptr::null::<::core::ffi::c_char>(),
-    len: 0,
-}; 33];
+static bulk_header: php_zend_helpers::SyncStatic<[RespHeader; 33]> = php_zend_helpers::SyncStatic([
+        RespHeader {
+            str_0: b"$0\r\n\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        RespHeader {
+            str_0: b"$1\r\n\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        RespHeader {
+            str_0: b"$2\r\n\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        RespHeader {
+            str_0: b"$3\r\n\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        RespHeader {
+            str_0: b"$4\r\n\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        RespHeader {
+            str_0: b"$5\r\n\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        RespHeader {
+            str_0: b"$6\r\n\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        RespHeader {
+            str_0: b"$7\r\n\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        RespHeader {
+            str_0: b"$8\r\n\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        RespHeader {
+            str_0: b"$9\r\n\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        RespHeader {
+            str_0: b"$10\r\n\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        RespHeader {
+            str_0: b"$11\r\n\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        RespHeader {
+            str_0: b"$12\r\n\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        RespHeader {
+            str_0: b"$13\r\n\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        RespHeader {
+            str_0: b"$14\r\n\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        RespHeader {
+            str_0: b"$15\r\n\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        RespHeader {
+            str_0: b"$16\r\n\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        RespHeader {
+            str_0: b"$17\r\n\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        RespHeader {
+            str_0: b"$18\r\n\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        RespHeader {
+            str_0: b"$19\r\n\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        RespHeader {
+            str_0: b"$20\r\n\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        RespHeader {
+            str_0: b"$21\r\n\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        RespHeader {
+            str_0: b"$22\r\n\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        RespHeader {
+            str_0: b"$23\r\n\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        RespHeader {
+            str_0: b"$24\r\n\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        RespHeader {
+            str_0: b"$25\r\n\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        RespHeader {
+            str_0: b"$26\r\n\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        RespHeader {
+            str_0: b"$27\r\n\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        RespHeader {
+            str_0: b"$28\r\n\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        RespHeader {
+            str_0: b"$29\r\n\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        RespHeader {
+            str_0: b"$30\r\n\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        RespHeader {
+            str_0: b"$31\r\n\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+        RespHeader {
+            str_0: b"$32\r\n\0" as *const u8 as *const ::core::ffi::c_char,
+            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        },
+    ]);
 #[inline(always)]
 unsafe fn bulk_header_get(mut n: size_t) -> *const RespHeader {
-    return (&raw const bulk_header as *const RespHeader).offset(n as isize)
+    return (&raw const bulk_header.0 as *const RespHeader).offset(n as isize)
         as *const RespHeader;
 }
 #[inline]
@@ -1202,173 +1365,6 @@ pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const E_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 0 as ::core::ffi::c_long;
 unsafe extern "C" fn run_static_initializers() {
-    bulk_header = [
-        RespHeader {
-            str_0: b"$0\r\n\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        RespHeader {
-            str_0: b"$1\r\n\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        RespHeader {
-            str_0: b"$2\r\n\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        RespHeader {
-            str_0: b"$3\r\n\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        RespHeader {
-            str_0: b"$4\r\n\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        RespHeader {
-            str_0: b"$5\r\n\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        RespHeader {
-            str_0: b"$6\r\n\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        RespHeader {
-            str_0: b"$7\r\n\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        RespHeader {
-            str_0: b"$8\r\n\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        RespHeader {
-            str_0: b"$9\r\n\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        RespHeader {
-            str_0: b"$10\r\n\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        RespHeader {
-            str_0: b"$11\r\n\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        RespHeader {
-            str_0: b"$12\r\n\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        RespHeader {
-            str_0: b"$13\r\n\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        RespHeader {
-            str_0: b"$14\r\n\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        RespHeader {
-            str_0: b"$15\r\n\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        RespHeader {
-            str_0: b"$16\r\n\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        RespHeader {
-            str_0: b"$17\r\n\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        RespHeader {
-            str_0: b"$18\r\n\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        RespHeader {
-            str_0: b"$19\r\n\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        RespHeader {
-            str_0: b"$20\r\n\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        RespHeader {
-            str_0: b"$21\r\n\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        RespHeader {
-            str_0: b"$22\r\n\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        RespHeader {
-            str_0: b"$23\r\n\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        RespHeader {
-            str_0: b"$24\r\n\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        RespHeader {
-            str_0: b"$25\r\n\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        RespHeader {
-            str_0: b"$26\r\n\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        RespHeader {
-            str_0: b"$27\r\n\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        RespHeader {
-            str_0: b"$28\r\n\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        RespHeader {
-            str_0: b"$29\r\n\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        RespHeader {
-            str_0: b"$30\r\n\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        RespHeader {
-            str_0: b"$31\r\n\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-        RespHeader {
-            str_0: b"$32\r\n\0" as *const u8 as *const ::core::ffi::c_char,
-            len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        },
-    ];
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

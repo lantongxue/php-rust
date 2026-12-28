@@ -1839,12 +1839,16 @@ unsafe extern "C" fn pdo_dblib_handle_factory(
     return ret;
 }
 #[no_mangle]
-pub static mut pdo_dblib_driver: pdo_driver_t = pdo_driver_t {
-    driver_name: ::core::ptr::null::<::core::ffi::c_char>(),
-    driver_name_len: 0,
-    api_version: 0,
-    db_handle_factory: None,
-};
+pub static pdo_dblib_driver: php_zend_helpers::SyncStatic<pdo_driver_t> = php_zend_helpers::SyncStatic(pdo_driver_t {
+        driver_name: b"dblib\0" as *const u8 as *const ::core::ffi::c_char,
+        driver_name_len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        api_version: PDO_DRIVER_API as zend_ulong,
+        db_handle_factory: Some(
+            pdo_dblib_handle_factory
+               ,
+        ),
+    });
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
@@ -1858,16 +1862,6 @@ pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
     .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
 unsafe extern "C" fn run_static_initializers() {
-    pdo_dblib_driver = pdo_driver_t {
-        driver_name: b"dblib\0" as *const u8 as *const ::core::ffi::c_char,
-        driver_name_len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        api_version: PDO_DRIVER_API as zend_ulong,
-        db_handle_factory: Some(
-            pdo_dblib_handle_factory
-               ,
-        ),
-    };
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

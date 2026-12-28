@@ -1309,30 +1309,7 @@ pub unsafe extern "C" fn zim_mysqli_warning___construct(
     );
 }
 #[no_mangle]
-pub static mut mysqli_warning_property_entries: [mysqli_property_entry; 4] =
-    [_mysqli_property_entry {
-        pname: ::core::ptr::null::<::core::ffi::c_char>(),
-        pname_length: 0,
-        r_func: None,
-        w_func: None,
-    }; 4];
-use php_zend_helpers::zend_hash_move_forward;
-
-use php_zend_helpers::zend_hash_get_current_data;
-
-use php_zend_helpers::zend_hash_internal_pointer_reset;
-
-pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const ZEND_MM_CHUNK_SIZE: size_t =
-    (2 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;
-pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int =
-    4 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int;
-pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub const ZEND_MM_MAX_LARGE_SIZE: size_t =
-    ZEND_MM_CHUNK_SIZE.wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
-unsafe extern "C" fn run_static_initializers() {
-    mysqli_warning_property_entries = [
+pub static mysqli_warning_property_entries: php_zend_helpers::SyncStatic<[mysqli_property_entry; 4]> = php_zend_helpers::SyncStatic([
         _mysqli_property_entry {
             pname: b"message\0" as *const u8 as *const ::core::ffi::c_char,
             pname_length: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
@@ -1369,7 +1346,23 @@ unsafe extern "C" fn run_static_initializers() {
             r_func: None,
             w_func: None,
         },
-    ];
+    ]);
+use php_zend_helpers::zend_hash_move_forward;
+
+use php_zend_helpers::zend_hash_get_current_data;
+
+use php_zend_helpers::zend_hash_internal_pointer_reset;
+
+pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
+pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+pub const ZEND_MM_CHUNK_SIZE: size_t =
+    (2 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;
+pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int =
+    4 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int;
+pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
+pub const ZEND_MM_MAX_LARGE_SIZE: size_t =
+    ZEND_MM_CHUNK_SIZE.wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
+unsafe extern "C" fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

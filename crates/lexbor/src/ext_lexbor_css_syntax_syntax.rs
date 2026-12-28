@@ -379,26 +379,31 @@ pub type lxb_css_rule_list = php_lexbor_layout::LxbCssRuleList<lxb_css_rule_t>;
 pub type lxb_css_rule_list_t = lxb_css_rule_list;
 pub type lxb_css_rule_declaration_list_t = lxb_css_rule_declaration_list;
 pub type lxb_css_rule_declaration_list = php_lexbor_layout::LxbCssRuleDeclarationList<lxb_css_rule_t>;
-static mut str_s: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
-    length: 0,
-};
-static mut str_s_0: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
-    length: 0,
-};
-static mut str_dk: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
-    length: 0,
-};
-static mut str_ds: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
-    length: 0,
-};
-static mut str_dks: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
-    length: 0,
-};
+static str_s: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b"\\\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
+static str_s_0: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b"\\\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
+static str_dk: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b"\"\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
+static str_ds: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b"\\\\\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
+static str_dks: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b"\\\"\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
@@ -450,10 +455,11 @@ pub(crate) unsafe extern "C" fn lxb_css_parser_buffer_set(
 ) {
     lxb_css_syntax_tokenizer_buffer_set((*parser).tkz, data, length);
 }
-static mut lxb_css_syntax_str_ws: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
-    length: 0,
-};
+static lxb_css_syntax_str_ws: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b" \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
 #[no_mangle]
 pub unsafe extern "C" fn lxb_css_syntax_parse_list_rules(
     mut parser: *mut lxb_css_parser_t,
@@ -1107,36 +1113,6 @@ pub unsafe extern "C" fn lxb_css_syntax_ident_or_string_serialize(
     return cb.expect("non-null function pointer")(data, length, ctx);
 }
 unsafe extern "C" fn run_static_initializers() {
-    str_s = lexbor_str_t {
-        data: b"\\\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
-    lxb_css_syntax_str_ws = lexbor_str_t {
-        data: b" \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
-    str_s_0 = lexbor_str_t {
-        data: b"\\\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
-    str_dk = lexbor_str_t {
-        data: b"\"\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
-    str_ds = lexbor_str_t {
-        data: b"\\\\\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
-    str_dks = lexbor_str_t {
-        data: b"\\\"\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

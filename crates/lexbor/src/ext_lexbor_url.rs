@@ -490,50 +490,62 @@ pub struct lxb_url_search_params_ctx_t {
     pub out_length: size_t,
     pub out_size: size_t,
 }
-static mut mp_str: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null_mut::<lxb_char_t>(),
-    length: 0,
-};
-static mut lh_str: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null_mut::<lxb_char_t>(),
-    length: 0,
-};
-static mut esc_str: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null_mut::<lxb_char_t>(),
-    length: 0,
-};
-static mut colon_str: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null_mut::<lxb_char_t>(),
-    length: 0,
-};
-static mut dsol_str: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null_mut::<lxb_char_t>(),
-    length: 0,
-};
-static mut at_str: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null_mut::<lxb_char_t>(),
-    length: 0,
-};
-static mut dt_str: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null_mut::<lxb_char_t>(),
-    length: 0,
-};
-static mut qm_str: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null_mut::<lxb_char_t>(),
-    length: 0,
-};
-static mut hs_str: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null_mut::<lxb_char_t>(),
-    length: 0,
-};
-static mut ob_str: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null_mut::<lxb_char_t>(),
-    length: 0,
-};
-static mut cb_str: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null_mut::<lxb_char_t>(),
-    length: 0,
-};
+static mp_str: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b"\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 1]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
+static lh_str: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b"localhost\0" as *const u8 as *const ::core::ffi::c_char
+            as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
+static esc_str: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b"%26%23\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
+static colon_str: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b":\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
+static dsol_str: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b"//\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
+static at_str: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b"@\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
+static dt_str: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b"/.\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
+static qm_str: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b"?\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
+static hs_str: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b"#\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
+static ob_str: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b"[\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
+static cb_str: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b"]\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
 pub const UINT32_MAX: ::core::ffi::c_uint = 4294967295 as ::core::ffi::c_uint;
 use php_lexbor_helpers::lexbor_mraw_data_size;
 
@@ -1846,14 +1858,88 @@ static lxb_url_path_map: [lxb_char_t; 256] = [
     0x2 as ::core::ffi::c_int as lxb_char_t,
     0x2 as ::core::ffi::c_int as lxb_char_t,
 ];
-static mut lxb_url_scheme_res: [lxb_url_scheme_data_t; 8] = [lxb_url_scheme_data_t {
-    name: lexbor_str_t {
-        data: ::core::ptr::null_mut::<lxb_char_t>(),
-        length: 0,
-    },
-    port: 0,
-    type_0: LXB_URL_SCHEMEL_TYPE__UNDEF,
-}; 8];
+static lxb_url_scheme_res: php_zend_helpers::SyncStatic<[lxb_url_scheme_data_t; 8]> = php_zend_helpers::SyncStatic([
+        lxb_url_scheme_data_t {
+            name: lexbor_str_t {
+                data: b"#undef\0" as *const u8 as *const ::core::ffi::c_char
+                    as *mut lxb_char_t,
+                length: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
+                    .wrapping_sub(1 as size_t),
+            },
+            port: 0 as uint16_t,
+            type_0: LXB_URL_SCHEMEL_TYPE__UNDEF,
+        },
+        lxb_url_scheme_data_t {
+            name: lexbor_str_t {
+                data: b"#unknown\0" as *const u8 as *const ::core::ffi::c_char
+                    as *mut lxb_char_t,
+                length: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
+                    .wrapping_sub(1 as size_t),
+            },
+            port: 0 as uint16_t,
+            type_0: LXB_URL_SCHEMEL_TYPE__UNKNOWN,
+        },
+        lxb_url_scheme_data_t {
+            name: lexbor_str_t {
+                data: b"http\0" as *const u8 as *const ::core::ffi::c_char
+                    as *mut lxb_char_t,
+                length: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
+                    .wrapping_sub(1 as size_t),
+            },
+            port: 80 as uint16_t,
+            type_0: LXB_URL_SCHEMEL_TYPE_HTTP,
+        },
+        lxb_url_scheme_data_t {
+            name: lexbor_str_t {
+                data: b"https\0" as *const u8 as *const ::core::ffi::c_char
+                    as *mut lxb_char_t,
+                length: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                    .wrapping_sub(1 as size_t),
+            },
+            port: 443 as uint16_t,
+            type_0: LXB_URL_SCHEMEL_TYPE_HTTPS,
+        },
+        lxb_url_scheme_data_t {
+            name: lexbor_str_t {
+                data: b"ws\0" as *const u8 as *const ::core::ffi::c_char
+                    as *mut lxb_char_t,
+                length: (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
+                    .wrapping_sub(1 as size_t),
+            },
+            port: 80 as uint16_t,
+            type_0: LXB_URL_SCHEMEL_TYPE_WS,
+        },
+        lxb_url_scheme_data_t {
+            name: lexbor_str_t {
+                data: b"wss\0" as *const u8 as *const ::core::ffi::c_char
+                    as *mut lxb_char_t,
+                length: (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
+                    .wrapping_sub(1 as size_t),
+            },
+            port: 443 as uint16_t,
+            type_0: LXB_URL_SCHEMEL_TYPE_WSS,
+        },
+        lxb_url_scheme_data_t {
+            name: lexbor_str_t {
+                data: b"ftp\0" as *const u8 as *const ::core::ffi::c_char
+                    as *mut lxb_char_t,
+                length: (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
+                    .wrapping_sub(1 as size_t),
+            },
+            port: 21 as uint16_t,
+            type_0: LXB_URL_SCHEMEL_TYPE_FTP,
+        },
+        lxb_url_scheme_data_t {
+            name: lexbor_str_t {
+                data: b"file\0" as *const u8 as *const ::core::ffi::c_char
+                    as *mut lxb_char_t,
+                length: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
+                    .wrapping_sub(1 as size_t),
+            },
+            port: 0 as uint16_t,
+            type_0: LXB_URL_SCHEMEL_TYPE_FILE,
+        },
+    ]);
 static mut lxb_url_scheme_length: size_t = 0;
 #[no_mangle]
 pub unsafe extern "C" fn lxb_url_parser_create() -> *mut lxb_url_parser_t {
@@ -2047,7 +2133,7 @@ unsafe fn lxb_url_is_special(mut url: *const lxb_url_t) -> bool {
 unsafe fn lxb_url_scheme_by_type(
     mut type_0: lxb_url_scheme_type_t,
 ) -> *const lxb_url_scheme_data_t {
-    return (&raw const lxb_url_scheme_res as *const lxb_url_scheme_data_t)
+    return (&raw const lxb_url_scheme_res.0 as *const lxb_url_scheme_data_t)
         .offset(type_0 as isize) as *const lxb_url_scheme_data_t;
 }
 #[inline]
@@ -5386,7 +5472,7 @@ unsafe fn lxb_url_scheme_find(
     let mut i: size_t = (LXB_URL_SCHEMEL_TYPE__UNKNOWN as ::core::ffi::c_int
         + 1 as ::core::ffi::c_int) as size_t;
     while i < lxb_url_scheme_length {
-        schm = (&raw const lxb_url_scheme_res as *const lxb_url_scheme_data_t)
+        schm = (&raw const lxb_url_scheme_res.0 as *const lxb_url_scheme_data_t)
             .offset(i as isize) as *const lxb_url_scheme_data_t;
         if (*schm).name.length == length {
             if lexbor_str_data_ncasecmp((*schm).name.data, data, length) {
@@ -5395,7 +5481,7 @@ unsafe fn lxb_url_scheme_find(
         }
         i = i.wrapping_add(1);
     }
-    return (&raw const lxb_url_scheme_res as *const lxb_url_scheme_data_t)
+    return (&raw const lxb_url_scheme_res.0 as *const lxb_url_scheme_data_t)
         .offset(LXB_URL_SCHEMEL_TYPE__UNKNOWN as ::core::ffi::c_int as isize)
         as *const lxb_url_scheme_data_t;
 }
@@ -8567,147 +8653,9 @@ pub const LEXBOR_MEM_ALIGN_STEP: ::core::ffi::c_ulong =
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 unsafe extern "C" fn run_static_initializers() {
-    mp_str = lexbor_str_t {
-        data: b"\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 1]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
-    lh_str = lexbor_str_t {
-        data: b"localhost\0" as *const u8 as *const ::core::ffi::c_char
-            as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
-    esc_str = lexbor_str_t {
-        data: b"%26%23\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
-    lxb_url_scheme_res = [
-        lxb_url_scheme_data_t {
-            name: lexbor_str_t {
-                data: b"#undef\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut lxb_char_t,
-                length: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            },
-            port: 0 as uint16_t,
-            type_0: LXB_URL_SCHEMEL_TYPE__UNDEF,
-        },
-        lxb_url_scheme_data_t {
-            name: lexbor_str_t {
-                data: b"#unknown\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut lxb_char_t,
-                length: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            },
-            port: 0 as uint16_t,
-            type_0: LXB_URL_SCHEMEL_TYPE__UNKNOWN,
-        },
-        lxb_url_scheme_data_t {
-            name: lexbor_str_t {
-                data: b"http\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut lxb_char_t,
-                length: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            },
-            port: 80 as uint16_t,
-            type_0: LXB_URL_SCHEMEL_TYPE_HTTP,
-        },
-        lxb_url_scheme_data_t {
-            name: lexbor_str_t {
-                data: b"https\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut lxb_char_t,
-                length: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            },
-            port: 443 as uint16_t,
-            type_0: LXB_URL_SCHEMEL_TYPE_HTTPS,
-        },
-        lxb_url_scheme_data_t {
-            name: lexbor_str_t {
-                data: b"ws\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut lxb_char_t,
-                length: (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            },
-            port: 80 as uint16_t,
-            type_0: LXB_URL_SCHEMEL_TYPE_WS,
-        },
-        lxb_url_scheme_data_t {
-            name: lexbor_str_t {
-                data: b"wss\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut lxb_char_t,
-                length: (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            },
-            port: 443 as uint16_t,
-            type_0: LXB_URL_SCHEMEL_TYPE_WSS,
-        },
-        lxb_url_scheme_data_t {
-            name: lexbor_str_t {
-                data: b"ftp\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut lxb_char_t,
-                length: (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            },
-            port: 21 as uint16_t,
-            type_0: LXB_URL_SCHEMEL_TYPE_FTP,
-        },
-        lxb_url_scheme_data_t {
-            name: lexbor_str_t {
-                data: b"file\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut lxb_char_t,
-                length: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            },
-            port: 0 as uint16_t,
-            type_0: LXB_URL_SCHEMEL_TYPE_FILE,
-        },
-    ];
     lxb_url_scheme_length = (::core::mem::size_of::<[lxb_url_scheme_data_t; 8]>()
         as size_t)
         .wrapping_div(::core::mem::size_of::<lxb_url_scheme_data_t>() as size_t);
-    colon_str = lexbor_str_t {
-        data: b":\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
-    dsol_str = lexbor_str_t {
-        data: b"//\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
-    at_str = lexbor_str_t {
-        data: b"@\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
-    dt_str = lexbor_str_t {
-        data: b"/.\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
-    qm_str = lexbor_str_t {
-        data: b"?\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
-    hs_str = lexbor_str_t {
-        data: b"#\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
-    ob_str = lexbor_str_t {
-        data: b"[\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
-    cb_str = lexbor_str_t {
-        data: b"]\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]
