@@ -8,5 +8,6 @@
 //! dependency: libbz2 (link still emitted by crates/ext build.rs). `crates/ext` re-exports the modules so
 //! existing paths keep working and main-line merges stay small.
 
+pub mod bz2_core;
 pub mod ext_bz2_bz2;
 pub mod ext_bz2_bz2_filter;

@@ -1131,15 +1131,10 @@ pub unsafe extern "C" fn _php_stream_bz2open(
     {
         path = path.offset(17 as ::core::ffi::c_int as isize);
     }
-    if *mode.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-        == '\0' as i32
-        || *mode.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-            != 'w' as i32
-            && *mode.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                != 'r' as i32
-            && *mode.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                != '\0' as i32
-    {
+    if crate::bz2_core::wrapper_mode_invalid(
+        *mode.offset(0 as isize) as u8,
+        *mode.offset(1 as isize) as u8,
+    ) {
         return ::core::ptr::null_mut::<php_stream>();
     }
     path_copy = path as *mut ::core::ffi::c_char;
@@ -1430,12 +1425,10 @@ pub unsafe extern "C" fn zif_bzopen(
     {
         return;
     }
-    if php_zend_type_core::value_is_not_one(mode_len)
-        || *mode.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-            != 'r' as i32
-            && *mode.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                != 'w' as i32
-    {
+    if !crate::bz2_core::is_valid_rw_mode(::core::slice::from_raw_parts(
+        mode as *const u8,
+        mode_len,
+    )) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be either \"r\" or \"w\"\0" as *const u8 as *const ::core::ffi::c_char,

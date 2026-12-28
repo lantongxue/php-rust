@@ -16,6 +16,7 @@ extern "C" {
         __src: *const ::core::ffi::c_void,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
+    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn strcasecmp(
         __s1: *const ::core::ffi::c_char,
         __s2: *const ::core::ffi::c_char,
@@ -1005,10 +1006,10 @@ unsafe extern "C" fn php_bz2_filter_create(
         _emalloc((*data).outbuf_len)
     }) as *mut ::core::ffi::c_char;
     (*data).strm.next_out = (*data).outbuf;
-    if strcasecmp(
-        filtername,
-        b"bzip2.decompress\0" as *const u8 as *const ::core::ffi::c_char,
-    ) == 0 as ::core::ffi::c_int
+    if crate::bz2_core::filter_kind(::core::slice::from_raw_parts(
+        filtername as *const u8,
+        strlen(filtername),
+    )) == 0
     {
         (*data).set_small_footprint(0 as ::core::ffi::c_uint as ::core::ffi::c_uint);
         (*data).set_expect_concatenated(0 as ::core::ffi::c_uint as ::core::ffi::c_uint);
@@ -1064,10 +1065,10 @@ unsafe extern "C" fn php_bz2_filter_create(
         }
         (*data).status = PHP_BZ2_UNINITIALIZED;
         fops = &raw const php_bz2_decompress_ops;
-    } else if strcasecmp(
-        filtername,
-        b"bzip2.compress\0" as *const u8 as *const ::core::ffi::c_char,
-    ) == 0 as ::core::ffi::c_int
+    } else if crate::bz2_core::filter_kind(::core::slice::from_raw_parts(
+        filtername as *const u8,
+        strlen(filtername),
+    )) == 1
     {
         let mut blockSize100k: ::core::ffi::c_int = PHP_BZ2_FILTER_DEFAULT_BLOCKSIZE;
         let mut workFactor: ::core::ffi::c_int = PHP_BZ2_FILTER_DEFAULT_WORKFACTOR;
