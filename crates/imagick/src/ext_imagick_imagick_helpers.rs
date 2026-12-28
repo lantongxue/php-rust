@@ -1329,131 +1329,29 @@ pub unsafe extern "C" fn php_imagick_thumbnail_dimensions(
     let mut orig_height: zend_long = 0;
     orig_width = MagickGetImageWidth(magick_wand) as zend_long;
     orig_height = MagickGetImageHeight(magick_wand) as zend_long;
-    if orig_width == desired_width && orig_height == desired_height {
-        *new_width = desired_width;
-        *new_height = desired_height;
-        return true;
+    match crate::imagick_core::thumbnail_dimensions(
+        orig_width,
+        orig_height,
+        bestfit,
+        desired_width,
+        desired_height,
+        legacy,
+    ) {
+        Some((w, h)) => {
+            *new_width = w;
+            *new_height = h;
+            return true;
+        }
+        None => return false,
     }
-    if bestfit {
-        let mut ratio_x: ::core::ffi::c_double = 0.;
-        let mut ratio_y: ::core::ffi::c_double = 0.;
-        if php_zend_type_core::value_is_nonpositive(desired_width) || php_zend_type_core::value_is_nonpositive(desired_height) {
-            return false;
-        }
-        ratio_x = desired_width as ::core::ffi::c_double
-            / orig_width as ::core::ffi::c_double;
-        ratio_y = desired_height as ::core::ffi::c_double
-            / orig_height as ::core::ffi::c_double;
-        if ratio_x == ratio_y {
-            *new_width = desired_width;
-            *new_height = desired_height;
-        } else if ratio_x < ratio_y {
-            *new_width = desired_width;
-            if legacy {
-                *new_height = (ratio_x * orig_height as ::core::ffi::c_double)
-                    as zend_long;
-            } else {
-                *new_height = im_round_helper(
-                    ratio_x * orig_height as ::core::ffi::c_double,
-                ) as zend_long;
-            }
-        } else {
-            *new_height = desired_height;
-            if legacy {
-                *new_width = (ratio_y * orig_width as ::core::ffi::c_double)
-                    as zend_long;
-            } else {
-                *new_width = im_round_helper(
-                    ratio_y * orig_width as ::core::ffi::c_double,
-                ) as zend_long;
-            }
-        }
-        *new_width = if *new_width < 1 as zend_long {
-            1 as zend_long
-        } else {
-            *new_width
-        };
-        *new_height = if *new_height < 1 as zend_long {
-            1 as zend_long
-        } else {
-            *new_height
-        };
-    } else {
-        let mut ratio: ::core::ffi::c_double = 0.;
-        if php_zend_type_core::value_is_nonpositive(desired_width) && php_zend_type_core::value_is_nonpositive(desired_height) {
-            return false;
-        }
-        if php_zend_type_core::value_is_nonpositive(desired_width) || php_zend_type_core::value_is_nonpositive(desired_height) {
-            if php_zend_type_core::value_is_nonpositive(desired_width) {
-                ratio = orig_height as ::core::ffi::c_double
-                    / desired_height as ::core::ffi::c_double;
-                if legacy {
-                    *new_width = (orig_width as ::core::ffi::c_double / ratio)
-                        as zend_long;
-                } else {
-                    *new_width = im_round_helper(
-                        orig_width as ::core::ffi::c_double / ratio,
-                    ) as zend_long;
-                }
-                *new_height = desired_height;
-            } else {
-                ratio = orig_width as ::core::ffi::c_double
-                    / desired_width as ::core::ffi::c_double;
-                if legacy {
-                    *new_height = (orig_height as ::core::ffi::c_double / ratio)
-                        as zend_long;
-                } else {
-                    *new_height = im_round_helper(
-                        orig_height as ::core::ffi::c_double / ratio,
-                    ) as zend_long;
-                }
-                *new_width = desired_width;
-            }
-        } else {
-            *new_width = desired_width;
-            *new_height = desired_height;
-        }
-    }
-    return true;
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_imagick_validate_map(
     mut map: *const ::core::ffi::c_char,
 ) -> zend_bool {
-    let mut match_0: zend_bool = false;
-    let mut p: *const ::core::ffi::c_char = map;
-    let mut allow_map: [::core::ffi::c_char; 11] = [
-        'R' as i32 as ::core::ffi::c_char,
-        'G' as i32 as ::core::ffi::c_char,
-        'B' as i32 as ::core::ffi::c_char,
-        'A' as i32 as ::core::ffi::c_char,
-        'O' as i32 as ::core::ffi::c_char,
-        'C' as i32 as ::core::ffi::c_char,
-        'Y' as i32 as ::core::ffi::c_char,
-        'M' as i32 as ::core::ffi::c_char,
-        'K' as i32 as ::core::ffi::c_char,
-        'I' as i32 as ::core::ffi::c_char,
-        'P' as i32 as ::core::ffi::c_char,
-    ];
-    while *p as ::core::ffi::c_int != '\0' as i32 {
-        let mut it: *mut ::core::ffi::c_char = &raw mut allow_map
-            as *mut ::core::ffi::c_char;
-        match_0 = false;
-        while *it as ::core::ffi::c_int != '\0' as i32 {
-            let fresh0 = it;
-            it = it.offset(1);
-            if !(*fresh0 as ::core::ffi::c_int == *p as ::core::ffi::c_int) {
-                continue;
-            }
-            match_0 = true;
-            break;
-        }
-        if !match_0 {
-            return false;
-        }
-        p = p.offset(1);
-    }
-    return true;
+    return crate::imagick_core::validate_map(
+        ::core::ffi::CStr::from_ptr(map).to_bytes(),
+    );
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_imagick_zval_to_double_array(

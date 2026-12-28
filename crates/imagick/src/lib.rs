@@ -35,6 +35,7 @@
 //! ini entries.
 
 pub mod valist;
+pub mod imagick_core;
 pub mod ext_imagick_imagick_file;
 pub mod ext_imagick_imagick_class;
 pub mod ext_imagick_imagickdraw_class;
