@@ -419,9 +419,7 @@ pub type zend_hash_key_type = ::core::ffi::c_uint;
 pub const HASH_KEY_NON_EXISTENT: zend_hash_key_type = 3;
 pub const HASH_KEY_IS_LONG: zend_hash_key_type = 2;
 pub const HASH_KEY_IS_STRING: zend_hash_key_type = 1;
-pub type bucket_compare_func_t = Option<
-    unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int,
->;
+pub type bucket_compare_func_t = php_zend_layout::BucketCompareFuncT<Bucket>;
 pub type stat = php_zend_layout::Stat;
 pub type zend_stat_t = stat;
 pub type _php_stream = php_zend_layout::PhpStream<zval, zend_resource, zend_string, ssize_t>;

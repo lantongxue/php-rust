@@ -805,9 +805,7 @@ pub const PDO_PARAM_BOOL: pdo_param_type = 5;
 pub const PDO_PARAM_NULL: pdo_param_type = 0;
 pub type pdo_stmt_get_col_data_func = php_zend_layout::PdoStmtGetColDataFunc<pdo_stmt_t, zval, pdo_param_type>;
 pub type pdo_stmt_describe_col_func = php_zend_layout::PdoStmtDescribeColFunc<pdo_stmt_t>;
-pub type pdo_stmt_fetch_func = Option<
-    unsafe extern "C" fn(*mut pdo_stmt_t, pdo_fetch_orientation, zend_long) -> ::core::ffi::c_int,
->;
+pub type pdo_stmt_fetch_func = php_zend_layout::PdoStmtFetchFunc<pdo_stmt_t, pdo_fetch_orientation>;
 pub type pdo_fetch_orientation = ::core::ffi::c_uint;
 pub const PDO_FETCH_ORI_REL: pdo_fetch_orientation = 5;
 pub const PDO_FETCH_ORI_ABS: pdo_fetch_orientation = 4;
@@ -825,20 +823,15 @@ pub type _pdo_scanner_t = php_zend_layout::PdoScanner;
 pub type pdo_dbh_get_gc_func = php_zend_layout::PdoDbhGetGcFunc<pdo_dbh_t, zend_get_gc_buffer>;
 pub type pdo_dbh_txn_func = php_zend_layout::PdoDbhTxnFunc<pdo_dbh_t>;
 pub type pdo_dbh_request_shutdown = php_zend_layout::PdoDbhRequestShutdown<pdo_dbh_t>;
-pub type pdo_dbh_get_driver_methods_func =
-    Option<unsafe extern "C" fn(*mut pdo_dbh_t, ::core::ffi::c_int) -> *const zend_function_entry>;
+pub type pdo_dbh_get_driver_methods_func = php_zend_layout::PdoDbhGetDriverMethodsFunc<pdo_dbh_t, zend_function_entry>;
 pub type pdo_dbh_check_liveness_func = php_zend_layout::PdoDbhCheckLivenessFunc<pdo_dbh_t>;
 pub type pdo_dbh_get_attr_func = php_zend_layout::PdoDbhGetAttrFunc<pdo_dbh_t, zval>;
 pub type pdo_dbh_fetch_error_func = php_zend_layout::PdoDbhFetchErrorFunc<pdo_dbh_t, pdo_stmt_t, zval>;
 pub type pdo_dbh_last_id_func = php_zend_layout::PdoDbhLastIdFunc<pdo_dbh_t, zend_string>;
 pub type pdo_dbh_set_attr_func = php_zend_layout::PdoDbhSetAttrFunc<pdo_dbh_t, zval>;
-pub type pdo_dbh_quote_func = Option<
-    unsafe extern "C" fn(*mut pdo_dbh_t, *const zend_string, pdo_param_type) -> *mut zend_string,
->;
+pub type pdo_dbh_quote_func = php_zend_layout::PdoDbhQuoteFunc<pdo_dbh_t, zend_string, pdo_param_type>;
 pub type pdo_dbh_do_func = php_zend_layout::PdoDbhDoFunc<pdo_dbh_t, zend_string>;
-pub type pdo_dbh_prepare_func = Option<
-    unsafe extern "C" fn(*mut pdo_dbh_t, *mut zend_string, *mut pdo_stmt_t, *mut zval) -> bool,
->;
+pub type pdo_dbh_prepare_func = php_zend_layout::PdoDbhPrepareFunc<pdo_dbh_t, zend_string, pdo_stmt_t, zval>;
 pub type pdo_dbh_close_func = php_zend_layout::PdoDbhCloseFunc<pdo_dbh_t>;
 pub type _pdo_dbh_object_t = php_zend_layout::PdoDbhObject<pdo_dbh_t, zend_object>;
 pub type pdo_dbh_object_t = _pdo_dbh_object_t;

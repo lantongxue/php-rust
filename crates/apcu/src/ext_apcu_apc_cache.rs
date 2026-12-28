@@ -492,22 +492,8 @@ pub type php_stream_statbuf = _php_stream_statbuf;
 pub type _php_stream_statbuf = php_zend_layout::PhpStreamStatbuf;
 pub type dirent = php_zend_layout::Dirent<__ino_t, __off_t>;
 pub type zend_bool = bool;
-pub type apc_serialize_t = Option<
-    unsafe extern "C" fn(
-        *mut *mut ::core::ffi::c_uchar,
-        *mut size_t,
-        *const zval,
-        *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int,
->;
-pub type apc_unserialize_t = Option<
-    unsafe extern "C" fn(
-        *mut zval,
-        *mut ::core::ffi::c_uchar,
-        size_t,
-        *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int,
->;
+pub type apc_serialize_t = php_zend_layout::ApcSerializeT<zval>;
+pub type apc_unserialize_t = php_zend_layout::ApcUnserializeT<zval>;
 pub type apc_serializer_t = php_zend_layout::ApcSerializer<apc_serialize_t, apc_unserialize_t>;
 pub type php_basic_globals = _php_basic_globals;
 pub type _php_basic_globals = php_zend_layout::PhpBasicGlobals<C2RustUnnamed_26, C2RustUnnamed_25, zend_string, zval, HashTable, zend_fcall_info, zend_fcall_info_cache, zend_llist, time_t, php_stream_statbuf, url_adapt_state_ex_t>;

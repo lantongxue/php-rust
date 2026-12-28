@@ -457,9 +457,7 @@ pub type _phpdbg_param = php_zend_layout::PhpdbgParam<C2RustUnnamed_31, C2RustUn
 pub type phpdbg_param_t = _phpdbg_param;
 pub type C2RustUnnamed_30 = php_zend_layout::C2rustunnamed30;
 pub type C2RustUnnamed_31 = php_zend_layout::C2rustunnamed31;
-pub type phpdbg_command_handler_t = Option<
-    unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
->;
+pub type phpdbg_command_handler_t = php_zend_layout::PhpdbgCommandHandlerT<phpdbg_param_t>;
 pub type _phpdbg_command_t = php_zend_layout::PhpdbgCommand<phpdbg_command_handler_t>;
 pub type phpdbg_command_t = _phpdbg_command_t;
 pub type phpdbg_frame_t = php_zend_layout::PhpdbgFrame<zend_execute_data, zend_generator>;

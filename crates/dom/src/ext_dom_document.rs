@@ -764,29 +764,13 @@ pub type UChar = uint16_t;
 pub type iconv_t = *mut ::core::ffi::c_void;
 pub type xmlCharEncodingOutputFunc = php_zend_layout::XmlCharEncodingOutputFunc;
 pub type xmlCharEncodingInputFunc = php_zend_layout::XmlCharEncodingInputFunc;
-pub type xmlInputCloseCallback = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ::core::ffi::c_int,
->;
-pub type xmlInputReadCallback = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *mut ::core::ffi::c_char,
-        ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int,
->;
+pub type xmlInputCloseCallback = php_zend_layout::XmlInputCloseCallback;
+pub type xmlInputReadCallback = php_zend_layout::XmlInputReadCallback;
 pub type xmlParserInputBuffer = _xmlParserInputBuffer;
 pub type xmlParserInputBufferPtr = *mut xmlParserInputBuffer;
 pub type _xmlOutputBuffer = php_xml_layout::Xmloutputbuffer<xmlOutputWriteCallback, xmlOutputCloseCallback, xmlCharEncodingHandlerPtr, xmlBufPtr>;
-pub type xmlOutputCloseCallback = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ::core::ffi::c_int,
->;
-pub type xmlOutputWriteCallback = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *const ::core::ffi::c_char,
-        ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int,
->;
+pub type xmlOutputCloseCallback = php_zend_layout::XmlOutputCloseCallback;
+pub type xmlOutputWriteCallback = php_zend_layout::XmlOutputWriteCallback;
 pub type xmlOutputBuffer = _xmlOutputBuffer;
 pub type xmlOutputBufferPtr = *mut xmlOutputBuffer;
 pub type _xmlParserInput = php_xml_layout::Xmlparserinput<xmlParserInputBufferPtr, xmlChar, xmlParserInputDeallocate, xmlEntityPtr>;
@@ -840,7 +824,7 @@ pub const XML_ATTRIBUTE_IDREFS: xmlAttributeType = 4;
 pub const XML_ATTRIBUTE_IDREF: xmlAttributeType = 3;
 pub const XML_ATTRIBUTE_ID: xmlAttributeType = 2;
 pub const XML_ATTRIBUTE_CDATA: xmlAttributeType = 1;
-pub type xmlParserInputDeallocate = Option<unsafe extern "C" fn(*mut xmlChar) -> ()>;
+pub type xmlParserInputDeallocate = php_zend_layout::XmlParserInputDeallocate<xmlChar>;
 pub type xmlParserInput = _xmlParserInput;
 pub type xmlParserInputPtr = *mut xmlParserInput;
 pub type _xmlParserCtxt = php_xml_layout::Xmlparserctxt<_xmlSAXHandler, xmlDocPtr, xmlChar, xmlParserInputPtr, xmlNodePtr, xmlParserNodeInfoSeq, xmlValidCtxt, xmlParserInputState, xmlDictPtr, xmlStartTag, xmlHashTablePtr, xmlAttrPtr, xmlError, xmlParserMode, xmlParserNodeInfo>;
@@ -897,127 +881,36 @@ pub type xmlAutomata = _xmlAutomata;
 pub type xmlValidState = _xmlValidState;
 pub type xmlDocPtr = *mut xmlDoc;
 pub type xmlDoc = _xmlDoc;
-pub type xmlValidityWarningFunc = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *const ::core::ffi::c_char, ...) -> (),
->;
-pub type xmlValidityErrorFunc = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *const ::core::ffi::c_char, ...) -> (),
->;
+pub type xmlValidityWarningFunc = php_zend_layout::XmlValidityWarningFunc;
+pub type xmlValidityErrorFunc = php_zend_layout::XmlValidityErrorFunc;
 pub type xmlParserNodeInfoSeq = _xmlParserNodeInfoSeq;
 pub type _xmlParserNodeInfoSeq = php_xml_layout::Xmlparsernodeinfoseq<xmlParserNodeInfo>;
 pub type _xmlSAXHandler = php_xml_layout::Xmlsaxhandler<internalSubsetSAXFunc, isStandaloneSAXFunc, hasInternalSubsetSAXFunc, hasExternalSubsetSAXFunc, resolveEntitySAXFunc, getEntitySAXFunc, entityDeclSAXFunc, notationDeclSAXFunc, attributeDeclSAXFunc, elementDeclSAXFunc, unparsedEntityDeclSAXFunc, setDocumentLocatorSAXFunc, startDocumentSAXFunc, endDocumentSAXFunc, startElementSAXFunc, endElementSAXFunc, referenceSAXFunc, charactersSAXFunc, ignorableWhitespaceSAXFunc, processingInstructionSAXFunc, commentSAXFunc, warningSAXFunc, errorSAXFunc, fatalErrorSAXFunc, getParameterEntitySAXFunc, cdataBlockSAXFunc, externalSubsetSAXFunc, startElementNsSAX2Func, endElementNsSAX2Func, xmlStructuredErrorFunc>;
 pub type xmlStructuredErrorFunc = php_zend_layout::XmlStructuredErrorFunc<xmlErrorPtr>;
 pub type xmlErrorPtr = *mut xmlError;
-pub type endElementNsSAX2Func = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *const xmlChar,
-        *const xmlChar,
-        *const xmlChar,
-    ) -> (),
->;
-pub type startElementNsSAX2Func = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *const xmlChar,
-        *const xmlChar,
-        *const xmlChar,
-        ::core::ffi::c_int,
-        *mut *const xmlChar,
-        ::core::ffi::c_int,
-        ::core::ffi::c_int,
-        *mut *const xmlChar,
-    ) -> (),
->;
-pub type externalSubsetSAXFunc = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *const xmlChar,
-        *const xmlChar,
-        *const xmlChar,
-    ) -> (),
->;
-pub type cdataBlockSAXFunc = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *const xmlChar,
-        ::core::ffi::c_int,
-    ) -> (),
->;
-pub type getParameterEntitySAXFunc = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *const xmlChar) -> xmlEntityPtr,
->;
-pub type fatalErrorSAXFunc = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *const ::core::ffi::c_char, ...) -> (),
->;
-pub type errorSAXFunc = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *const ::core::ffi::c_char, ...) -> (),
->;
-pub type warningSAXFunc = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *const ::core::ffi::c_char, ...) -> (),
->;
-pub type commentSAXFunc = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *const xmlChar) -> (),
->;
-pub type processingInstructionSAXFunc = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *const xmlChar, *const xmlChar) -> (),
->;
-pub type ignorableWhitespaceSAXFunc = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *const xmlChar,
-        ::core::ffi::c_int,
-    ) -> (),
->;
-pub type charactersSAXFunc = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *const xmlChar,
-        ::core::ffi::c_int,
-    ) -> (),
->;
-pub type referenceSAXFunc = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *const xmlChar) -> (),
->;
-pub type endElementSAXFunc = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *const xmlChar) -> (),
->;
-pub type startElementSAXFunc = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *const xmlChar,
-        *mut *const xmlChar,
-    ) -> (),
->;
-pub type endDocumentSAXFunc = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
->;
-pub type startDocumentSAXFunc = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
->;
-pub type setDocumentLocatorSAXFunc = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, xmlSAXLocatorPtr) -> (),
->;
+pub type endElementNsSAX2Func = php_zend_layout::EndElementNsSAX2Func<xmlChar>;
+pub type startElementNsSAX2Func = php_zend_layout::StartElementNsSAX2Func<xmlChar>;
+pub type externalSubsetSAXFunc = php_zend_layout::ExternalSubsetSAXFunc<xmlChar>;
+pub type cdataBlockSAXFunc = php_zend_layout::CdataBlockSAXFunc<xmlChar>;
+pub type getParameterEntitySAXFunc = php_zend_layout::GetParameterEntitySAXFunc<xmlChar, xmlEntityPtr>;
+pub type fatalErrorSAXFunc = php_zend_layout::FatalErrorSAXFunc;
+pub type errorSAXFunc = php_zend_layout::ErrorSAXFunc;
+pub type warningSAXFunc = php_zend_layout::WarningSAXFunc;
+pub type commentSAXFunc = php_zend_layout::CommentSAXFunc<xmlChar>;
+pub type processingInstructionSAXFunc = php_zend_layout::ProcessingInstructionSAXFunc<xmlChar>;
+pub type ignorableWhitespaceSAXFunc = php_zend_layout::IgnorableWhitespaceSAXFunc<xmlChar>;
+pub type charactersSAXFunc = php_zend_layout::CharactersSAXFunc<xmlChar>;
+pub type referenceSAXFunc = php_zend_layout::ReferenceSAXFunc<xmlChar>;
+pub type endElementSAXFunc = php_zend_layout::EndElementSAXFunc<xmlChar>;
+pub type startElementSAXFunc = php_zend_layout::StartElementSAXFunc<xmlChar>;
+pub type endDocumentSAXFunc = php_zend_layout::EndDocumentSAXFunc;
+pub type startDocumentSAXFunc = php_zend_layout::StartDocumentSAXFunc;
+pub type setDocumentLocatorSAXFunc = php_zend_layout::SetDocumentLocatorSAXFunc<xmlSAXLocatorPtr>;
 pub type xmlSAXLocatorPtr = *mut xmlSAXLocator;
 pub type xmlSAXLocator = _xmlSAXLocator;
 pub type _xmlSAXLocator = php_xml_layout::Xmlsaxlocator<xmlChar>;
-pub type unparsedEntityDeclSAXFunc = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *const xmlChar,
-        *const xmlChar,
-        *const xmlChar,
-        *const xmlChar,
-    ) -> (),
->;
-pub type elementDeclSAXFunc = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *const xmlChar,
-        ::core::ffi::c_int,
-        xmlElementContentPtr,
-    ) -> (),
->;
+pub type unparsedEntityDeclSAXFunc = php_zend_layout::UnparsedEntityDeclSAXFunc<xmlChar>;
+pub type elementDeclSAXFunc = php_zend_layout::ElementDeclSAXFunc<xmlChar, xmlElementContentPtr>;
 pub type xmlElementContentPtr = *mut xmlElementContent;
 pub type xmlElementContent = _xmlElementContent;
 pub type _xmlElementContent = php_xml_layout::Xmlelementcontent<xmlElementContentType, xmlElementContentOccur, xmlChar>;
@@ -1031,65 +924,18 @@ pub const XML_ELEMENT_CONTENT_OR: xmlElementContentType = 4;
 pub const XML_ELEMENT_CONTENT_SEQ: xmlElementContentType = 3;
 pub const XML_ELEMENT_CONTENT_ELEMENT: xmlElementContentType = 2;
 pub const XML_ELEMENT_CONTENT_PCDATA: xmlElementContentType = 1;
-pub type attributeDeclSAXFunc = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *const xmlChar,
-        *const xmlChar,
-        ::core::ffi::c_int,
-        ::core::ffi::c_int,
-        *const xmlChar,
-        xmlEnumerationPtr,
-    ) -> (),
->;
+pub type attributeDeclSAXFunc = php_zend_layout::AttributeDeclSAXFunc<xmlChar, xmlEnumerationPtr>;
 pub type xmlEnumerationPtr = *mut xmlEnumeration;
 pub type xmlEnumeration = _xmlEnumeration;
 pub type _xmlEnumeration = php_xml_layout::Xmlenumeration<xmlChar>;
-pub type notationDeclSAXFunc = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *const xmlChar,
-        *const xmlChar,
-        *const xmlChar,
-    ) -> (),
->;
-pub type entityDeclSAXFunc = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *const xmlChar,
-        ::core::ffi::c_int,
-        *const xmlChar,
-        *const xmlChar,
-        *mut xmlChar,
-    ) -> (),
->;
-pub type getEntitySAXFunc = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *const xmlChar) -> xmlEntityPtr,
->;
-pub type resolveEntitySAXFunc = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *const xmlChar,
-        *const xmlChar,
-    ) -> xmlParserInputPtr,
->;
-pub type hasExternalSubsetSAXFunc = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ::core::ffi::c_int,
->;
-pub type hasInternalSubsetSAXFunc = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ::core::ffi::c_int,
->;
-pub type isStandaloneSAXFunc = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ::core::ffi::c_int,
->;
-pub type internalSubsetSAXFunc = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *const xmlChar,
-        *const xmlChar,
-        *const xmlChar,
-    ) -> (),
->;
+pub type notationDeclSAXFunc = php_zend_layout::NotationDeclSAXFunc<xmlChar>;
+pub type entityDeclSAXFunc = php_zend_layout::EntityDeclSAXFunc<xmlChar>;
+pub type getEntitySAXFunc = php_zend_layout::GetEntitySAXFunc<xmlChar, xmlEntityPtr>;
+pub type resolveEntitySAXFunc = php_zend_layout::ResolveEntitySAXFunc<xmlChar, xmlParserInputPtr>;
+pub type hasExternalSubsetSAXFunc = php_zend_layout::HasExternalSubsetSAXFunc;
+pub type hasInternalSubsetSAXFunc = php_zend_layout::HasInternalSubsetSAXFunc;
+pub type isStandaloneSAXFunc = php_zend_layout::IsStandaloneSAXFunc;
+pub type internalSubsetSAXFunc = php_zend_layout::InternalSubsetSAXFunc<xmlChar>;
 pub type xmlParserCtxt = _xmlParserCtxt;
 pub type xmlParserCtxtPtr = *mut xmlParserCtxt;
 pub type xmlBufferAllocationScheme = ::core::ffi::c_uint;

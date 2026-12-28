@@ -677,9 +677,7 @@ pub type _zend_llist = php_zend_layout::ZendLlist;
 pub type zend_llist = _zend_llist;
 pub type zend_llist_position = *mut zend_llist_element;
 pub type zend_get_gc_buffer = php_zend_layout::ZendGetGcBuffer<zval>;
-pub type bucket_compare_func_t = Option<
-    unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int,
->;
+pub type bucket_compare_func_t = php_zend_layout::BucketCompareFuncT<Bucket>;
 pub type stat = php_zend_layout::Stat;
 pub type zend_stream_fsizer_t = php_zend_layout::ZendStreamFsizerT;
 pub type zend_stream_reader_t = php_zend_layout::ZendStreamReaderT;
@@ -690,7 +688,7 @@ pub type _zend_file_handle = php_zend_layout::ZendFileHandle<C2RustUnnamed_15, z
 pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15<FILE, zend_stream>;
 pub type zend_file_handle = _zend_file_handle;
 pub type zend_stat_t = stat;
-pub type __sighandler_t = Option<unsafe extern "C" fn(::core::ffi::c_int) -> ()>;
+pub type __sighandler_t = php_zend_layout::SighandlerT;
 pub type zend_error_handling_t = ::core::ffi::c_uint;
 pub const EH_THROW: zend_error_handling_t = 1;
 pub const EH_NORMAL: zend_error_handling_t = 0;

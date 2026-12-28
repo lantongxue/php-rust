@@ -216,22 +216,8 @@ pub type zend_object_clone_obj_with_t = php_zend_layout::NominalObjectCloneObjWi
 pub type zend_object_clone_obj_t = php_zend_layout::NominalObjectCloneObj;
 pub type zend_object_dtor_obj_t = php_zend_layout::NominalObjectDtorObj;
 pub type zend_object_free_obj_t = php_zend_layout::NominalObjectFreeObj;
-pub type apc_serialize_t = Option<
-    unsafe extern "C" fn(
-        *mut *mut ::core::ffi::c_uchar,
-        *mut size_t,
-        *const zval,
-        *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int,
->;
-pub type apc_unserialize_t = Option<
-    unsafe extern "C" fn(
-        *mut zval,
-        *mut ::core::ffi::c_uchar,
-        size_t,
-        *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int,
->;
+pub type apc_serialize_t = php_zend_layout::ApcSerializeT<zval>;
+pub type apc_unserialize_t = php_zend_layout::ApcUnserializeT<zval>;
 pub type apc_serializer_t = php_zend_layout::ApcSerializer<apc_serialize_t, apc_unserialize_t>;
 pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;

@@ -380,12 +380,8 @@ pub type xmlAutomata = _xmlAutomata;
 pub type xmlValidState = _xmlValidState;
 pub type xmlDocPtr = *mut xmlDoc;
 pub type xmlDoc = _xmlDoc;
-pub type xmlValidityWarningFunc = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *const ::core::ffi::c_char, ...) -> (),
->;
-pub type xmlValidityErrorFunc = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *const ::core::ffi::c_char, ...) -> (),
->;
+pub type xmlValidityWarningFunc = php_zend_layout::XmlValidityWarningFunc;
+pub type xmlValidityErrorFunc = php_zend_layout::XmlValidityErrorFunc;
 pub type xmlNsPtr = *mut xmlNs;
 pub type xmlDtd = _xmlDtd;
 pub type xmlDtdPtr = *mut xmlDtd;

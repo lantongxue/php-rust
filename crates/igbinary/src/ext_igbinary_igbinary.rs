@@ -630,22 +630,8 @@ pub type ps_serializer_struct = php_zend_layout::PsSerializerStruct<zend_string,
 pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V24<zval>;
 pub type php_ps_globals = _php_ps_globals;
 pub type zend_ps_globals = php_ps_globals;
-pub type apc_serialize_t = Option<
-    unsafe extern "C" fn(
-        *mut *mut ::core::ffi::c_uchar,
-        *mut size_t,
-        *const zval,
-        *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int,
->;
-pub type apc_unserialize_t = Option<
-    unsafe extern "C" fn(
-        *mut zval,
-        *mut ::core::ffi::c_uchar,
-        size_t,
-        *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int,
->;
+pub type apc_serialize_t = php_zend_layout::ApcSerializeT<zval>;
+pub type apc_unserialize_t = php_zend_layout::ApcUnserializeT<zval>;
 pub type apc_register_serializer_t = Option<
     unsafe extern "C" fn(
         *const ::core::ffi::c_char,

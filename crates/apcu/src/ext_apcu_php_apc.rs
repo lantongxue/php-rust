@@ -513,9 +513,7 @@ pub type zend_llist_element = _zend_llist_element;
 pub type llist_dtor_func_t = php_zend_layout::LlistDtorFuncT;
 pub type _zend_llist = php_zend_layout::ZendLlist;
 pub type zend_llist = _zend_llist;
-pub type zend_new_interned_string_func_t = Option<
-    unsafe extern "C" fn(*mut zend_string) -> *mut zend_string,
->;
+pub type zend_new_interned_string_func_t = php_zend_layout::ZendNewInternedStringFuncT<zend_string>;
 pub type zend_stat_t = stat;
 pub type smart_str = php_zend_layout::SmartStr<zend_string>;
 pub type _zend_fcall_info = php_zend_layout::ZendFcallInfo<zval, zend_object, HashTable>;
@@ -563,22 +561,8 @@ pub const Z_EXPECTED_LONG_OR_NULL: _zend_expected_type = 1;
 pub const Z_EXPECTED_LONG: _zend_expected_type = 0;
 pub type zend_expected_type = _zend_expected_type;
 pub type zend_bool = bool;
-pub type apc_serialize_t = Option<
-    unsafe extern "C" fn(
-        *mut *mut ::core::ffi::c_uchar,
-        *mut size_t,
-        *const zval,
-        *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int,
->;
-pub type apc_unserialize_t = Option<
-    unsafe extern "C" fn(
-        *mut zval,
-        *mut ::core::ffi::c_uchar,
-        size_t,
-        *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int,
->;
+pub type apc_serialize_t = php_zend_layout::ApcSerializeT<zval>;
+pub type apc_unserialize_t = php_zend_layout::ApcUnserializeT<zval>;
 pub type apc_serializer_t = php_zend_layout::ApcSerializer<apc_serialize_t, apc_unserialize_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]

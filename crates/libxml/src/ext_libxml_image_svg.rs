@@ -335,16 +335,8 @@ pub type xmlTextReader = _xmlTextReader;
 pub const XML_PARSE_NONET: C2RustUnnamed_15 = 2048;
 pub const XML_PARSE_NOERROR: C2RustUnnamed_15 = 32;
 pub const XML_PARSE_NOWARNING: C2RustUnnamed_15 = 64;
-pub type xmlInputCloseCallback = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ::core::ffi::c_int,
->;
-pub type xmlInputReadCallback = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *mut ::core::ffi::c_char,
-        ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int,
->;
+pub type xmlInputCloseCallback = php_zend_layout::XmlInputCloseCallback;
+pub type xmlInputReadCallback = php_zend_layout::XmlInputReadCallback;
 pub type xmlChar = ::core::ffi::c_uchar;
 pub type xmlFreeFunc = php_zend_layout::XmlFreeFunc;
 pub const XML_READER_TYPE_ELEMENT: C2RustUnnamed_16 = 1;

@@ -736,8 +736,7 @@ pub type zend_llist = _zend_llist;
 pub type __sigval_t = sigval;
 pub type sigval = php_zend_layout::Sigval;
 pub type zend_get_gc_buffer = php_zend_layout::ZendGetGcBuffer<zval>;
-pub type zend_new_interned_string_func_t =
-    Option<unsafe extern "C" fn(*mut zend_string) -> *mut zend_string>;
+pub type zend_new_interned_string_func_t = php_zend_layout::ZendNewInternedStringFuncT<zend_string>;
 pub type zend_string_init_interned_func_t = php_zend_layout::ZendStringInitInternedFuncT<zend_string>;
 pub type zend_string_init_existing_interned_func_t =
     Option<unsafe extern "C" fn(*const ::core::ffi::c_char, size_t, bool) -> *mut zend_string>;
@@ -831,8 +830,7 @@ pub const ZEND_STR_CLASS: _zend_known_string_id = 3;
 pub const ZEND_STR_FUNCTION: _zend_known_string_id = 2;
 pub const ZEND_STR_LINE: _zend_known_string_id = 1;
 pub const ZEND_STR_FILE: _zend_known_string_id = 0;
-pub type bucket_compare_func_t =
-    Option<unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int>;
+pub type bucket_compare_func_t = php_zend_layout::BucketCompareFuncT<Bucket>;
 pub type stat = php_zend_layout::Stat;
 pub type zend_stream_fsizer_t = php_zend_layout::ZendStreamFsizerT;
 pub type zend_stream_reader_t = php_zend_layout::ZendStreamReaderT;

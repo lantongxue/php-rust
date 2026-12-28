@@ -644,9 +644,7 @@ pub type zend_object_free_obj_t = php_zend_layout::NominalObjectFreeObj;
 pub type compare_func_t = php_zend_layout::CompareFuncT;
 pub type swap_func_t = php_zend_layout::SwapFuncT;
 pub type sort_func_t = php_zend_layout::SortFuncT<compare_func_t, swap_func_t>;
-pub type bucket_compare_func_t = Option<
-    unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int,
->;
+pub type bucket_compare_func_t = php_zend_layout::BucketCompareFuncT<Bucket>;
 pub type asn1_string_st = php_zend_layout::Asn1StringSt;
 pub type ASN1_INTEGER = asn1_string_st;
 pub type ASN1_ENUMERATED = asn1_string_st;

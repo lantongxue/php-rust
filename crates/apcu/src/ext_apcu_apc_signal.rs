@@ -249,22 +249,8 @@ pub type __sighandler_t = php_zend_layout::SighandlerT;
 pub type sigaction = php_zend_layout::Sigaction<C2RustUnnamed_25, __sigset_t>;
 pub type C2RustUnnamed_25 = php_zend_layout::C2rustunnamed25V3<__sighandler_t, siginfo_t>;
 pub type zend_bool = bool;
-pub type apc_serialize_t = Option<
-    unsafe extern "C" fn(
-        *mut *mut ::core::ffi::c_uchar,
-        *mut size_t,
-        *const zval,
-        *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int,
->;
-pub type apc_unserialize_t = Option<
-    unsafe extern "C" fn(
-        *mut zval,
-        *mut ::core::ffi::c_uchar,
-        size_t,
-        *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int,
->;
+pub type apc_serialize_t = php_zend_layout::ApcSerializeT<zval>;
+pub type apc_unserialize_t = php_zend_layout::ApcUnserializeT<zval>;
 pub type apc_serializer_t = php_zend_layout::ApcSerializer<apc_serialize_t, apc_unserialize_t>;
 pub type _zend_apcu_globals = php_zend_layout::ZendApcuGlobals<time_t>;
 pub type zend_apcu_globals = _zend_apcu_globals;

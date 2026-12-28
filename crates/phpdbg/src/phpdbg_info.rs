@@ -291,7 +291,7 @@ pub type C2RustUnnamed_22 = php_zend_layout::C2rustunnamed22<__pid_t, __uid_t, _
 pub type C2RustUnnamed_23 = php_zend_layout::C2rustunnamed23<__pid_t, __uid_t, __sigval_t>;
 pub type C2RustUnnamed_24 = php_zend_layout::C2rustunnamed24<__sigval_t>;
 pub type C2RustUnnamed_25 = php_zend_layout::C2rustunnamed25<__pid_t, __uid_t>;
-pub type __sighandler_t = Option<unsafe extern "C" fn(::core::ffi::c_int) -> ()>;
+pub type __sighandler_t = php_zend_layout::SighandlerT;
 pub type sigaction = php_zend_layout::Sigaction<C2RustUnnamed_26, __sigset_t>;
 pub type C2RustUnnamed_26 = php_zend_layout::C2rustunnamed26<__sighandler_t, siginfo_t>;
 pub type zend_error_handling_t = ::core::ffi::c_uint;
@@ -419,9 +419,7 @@ pub type _phpdbg_param = php_zend_layout::PhpdbgParam<C2RustUnnamed_31, C2RustUn
 pub type phpdbg_param_t = _phpdbg_param;
 pub type C2RustUnnamed_30 = php_zend_layout::C2rustunnamed30;
 pub type C2RustUnnamed_31 = php_zend_layout::C2rustunnamed31;
-pub type phpdbg_command_handler_t = Option<
-    unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
->;
+pub type phpdbg_command_handler_t = php_zend_layout::PhpdbgCommandHandlerT<phpdbg_param_t>;
 pub type _phpdbg_command_t = php_zend_layout::PhpdbgCommand<phpdbg_command_handler_t>;
 pub type phpdbg_command_t = _phpdbg_command_t;
 pub type phpdbg_frame_t = php_zend_layout::PhpdbgFrame<zend_execute_data, zend_generator>;

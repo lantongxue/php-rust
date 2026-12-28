@@ -740,9 +740,7 @@ pub type C2RustUnnamed_26 = php_zend_layout::C2rustunnamed26V2<__pid_t, __uid_t>
 pub type __sighandler_t = php_zend_layout::SighandlerT;
 pub type sigaction = php_zend_layout::Sigaction<C2RustUnnamed_27, __sigset_t>;
 pub type C2RustUnnamed_27 = php_zend_layout::C2rustunnamed27V7<__sighandler_t, siginfo_t>;
-pub type zend_write_func_t = Option<
-    unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> size_t,
->;
+pub type zend_write_func_t = php_zend_layout::ZendWriteFuncT;
 pub type zend_error_handling_t = ::core::ffi::c_uint;
 pub const EH_THROW: zend_error_handling_t = 1;
 pub const EH_NORMAL: zend_error_handling_t = 0;
@@ -839,9 +837,7 @@ pub type _phpdbg_param = php_zend_layout::PhpdbgParam<C2RustUnnamed_32, C2RustUn
 pub type phpdbg_param_t = _phpdbg_param;
 pub type C2RustUnnamed_31 = php_zend_layout::C2rustunnamed31V2;
 pub type C2RustUnnamed_32 = php_zend_layout::C2rustunnamed32V2;
-pub type phpdbg_command_handler_t = Option<
-    unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
->;
+pub type phpdbg_command_handler_t = php_zend_layout::PhpdbgCommandHandlerT<phpdbg_param_t>;
 pub type _phpdbg_command_t = php_zend_layout::PhpdbgCommand<phpdbg_command_handler_t>;
 pub type phpdbg_command_t = _phpdbg_command_t;
 pub type phpdbg_frame_t = php_zend_layout::PhpdbgFrame<zend_execute_data, zend_generator>;

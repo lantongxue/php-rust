@@ -598,7 +598,7 @@ pub struct RedisSock {
 }
 pub type fold_item = php_zend_layout::FoldItem<FailableResultCallback, RedisCmdCtx>;
 pub type RedisCmdCtx = php_zend_layout::Rediscmdctx<C2RustUnnamed_16, RedisCmdCtxDtor>;
-pub type RedisCmdCtxDtor = unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ();
+pub type RedisCmdCtxDtor = php_zend_layout::RedisCmdCtxDtor;
 pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V42<RedisCtxMode>;
 pub type RedisCtxMode = ::core::ffi::c_uint;
 pub const REDIS_CTX_HELLO_VERSION: RedisCtxMode = 23;
@@ -625,15 +625,7 @@ pub const REDIS_CTX_LONG: RedisCtxMode = 3;
 pub const REDIS_CTX_STRING: RedisCtxMode = 2;
 pub const REDIS_CTX_BOOL: RedisCtxMode = 1;
 pub const REDIS_CTX_DEFAULT: RedisCtxMode = 0;
-pub type FailableResultCallback = Option<
-    unsafe extern "C" fn(
-        *mut zend_execute_data,
-        *mut zval,
-        *mut RedisSock,
-        *mut zval,
-        RedisCmdCtx,
-    ) -> ::core::ffi::c_int,
->;
+pub type FailableResultCallback = php_zend_layout::FailableResultCallback<zend_execute_data, zval, RedisSock, RedisCmdCtx>;
 pub type RedisCmd = php_zend_layout::Rediscmd<RedisSock, smart_string, RedisCmdCtx>;
 pub type ps_module_struct = php_zend_layout::PsModuleStruct<zend_string, zend_result>;
 pub type ps_module = ps_module_struct;
